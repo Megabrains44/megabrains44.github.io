@@ -46,7 +46,19 @@ function renderItem(item) {
   if (item.solution) {
     links.appendChild(createLink('Solution', item.solution, 'item-link'));
   }
-  if (!item.problem && !item.solution) {
+  if (item.problem_tex) {
+    links.appendChild(createLink('Problem TEX', item.problem_tex, 'item-link'));
+  }
+  if (item.solution_tex) {
+    links.appendChild(createLink('Solution TEX', item.solution_tex, 'item-link'));
+  }
+  if (item.figures) {
+    links.appendChild(createLink('Figures', item.figures, 'item-link'));
+  }
+  if (item.answer_sheet) {
+    links.appendChild(createLink('Answer Sheet', item.answer_sheet, 'item-link'));
+  }
+  if (!item.problem && !item.solution && !item.problem_tex && !item.solution_tex) {
     const empty = document.createElement('span');
     empty.textContent = 'No PDF available';
     links.appendChild(empty);

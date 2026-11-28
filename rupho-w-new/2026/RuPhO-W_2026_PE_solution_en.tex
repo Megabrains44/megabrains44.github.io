@@ -1,0 +1,341 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newfontfamily\lmr{Latin Modern Roman}
+\newcommand{\figA}{\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}[x=0.23993pt,y=-0.23993pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=280pt]{sfigs/img1.png}};
+\fill[white] (68,44) rectangle (126,73);
+\node[anchor=base west,rotate=0,inner sep=0pt,font=\lmr\fontsize{6.5}{7.8}\selectfont] at (71.0,68.5) {Pa};
+\fill[white] (147,50) rectangle (177,73);
+\node[anchor=base west,rotate=0,inner sep=0pt,font=\lmr\fontsize{6.5}{7.8}\selectfont] at (151.0,68.5) {s};
+\end{tikzpicture}}\par\vspace{4pt}}
+\newcommand{\figD}{\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}[x=0.27254pt,y=-0.27254pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=260pt]{sfigs/img4.png}};
+\fill[white] (72,40) rectangle (126,74);
+\node[anchor=base west,rotate=0,inner sep=0pt,font=\lmr\fontsize{10.6}{12.8}\selectfont] at (76.0,70.0) {Pa};
+\fill[white] (164,48) rectangle (196,74);
+\node[anchor=base west,rotate=0,inner sep=0pt,font=\lmr\fontsize{10.6}{12.8}\selectfont] at (168.0,70.0) {s};
+\end{tikzpicture}}\par\vspace{4pt}}
+
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Measuring the Viscosity of a Mixture}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A}
+
+\qbox{A1}{Express the molar concentration of water $n_w$ in the solution in terms of the mass concentration of glycerol $w_g$, $\mu_w$ and $\mu_g$.}{0.5}
+
+The amount of substance in the mixture is defined as:
+\[\nu=\dfrac{m}{\mu},\]
+where $m$ is the mass of the substance and $\mu$ is its molar mass.
+
+We write the formula for the molar concentration of water:
+\[n_w=1-n_g=1-\dfrac{\nu_g}{\nu_g+\nu_w},\]
+hence:
+\ans{\[n_w=1-\frac{w_g\mu_w}{\mu_g-w_g(\mu_g-\mu_w)}\]}
+
+\qbox{A2}{Using equation $(2)$, convert the values of $T_g$ into values of $w_g$.}{2.0}
+
+Using the Table method or the simple iteration method with $a=0.9$, we obtain:
+\ans{\begin{center}\small\begin{tabular}{|c|c|c|}\hline
+$T_g,~\mathrm{K}$ & $w_g$ & $\eta,~\mathrm{Pa}\cdot\mathrm{s}$ \\ \hline
+195.2 & 1.000 & 0.906 \\ \hline
+194.8 & 0.996 & 0.839 \\ \hline
+194.6 & 0.994 & 0.767 \\ \hline
+193.9 & 0.987 & 0.655 \\ \hline
+193.1 & 0.979 & 0.558 \\ \hline
+191.8 & 0.965 & 0.479 \\ \hline
+190.8 & 0.954 & 0.373 \\ \hline
+188.6 & 0.930 & 0.202 \\ \hline
+183.4 & 0.869 & 0.0674 \\ \hline
+173.0 & 0.728 & 0.0278 \\ \hline
+170.0 & 0.682 & 0.0134 \\ \hline
+154.6 & 0.384 & 0.0026 \\ \hline
+149.3 & 0.252 & 0.0017 \\ \hline
+143.8 & 0.100 & 0.0012 \\ \hline
+140.3 & 0 & 0.0009 \\ \hline
+\end{tabular}\end{center}}
+
+\qbox{A3}{Propose a linearization describing the system with a small molar concentration of water, with the help of which the parameters $\xi$ and $k$ can be determined.}{0.3}
+
+\ans{The dependence $\operatorname{ln}\dfrac{\eta}{1~\mathrm{Pa}\cdot \mathrm{s}}(n_w)$ is linear.}
+
+\qbox{A4}{Plot the graph of the linearized dependence in the range $n_w \in [0, 0.2]$. Determine the parameters $\xi$ and $k$ using the graph obtained.}{1.2}
+
+We convert the points into the dependence $\operatorname{ln}\dfrac{\eta}{1~\mathrm{Pa}\cdot \mathrm{s}}(n_w)$.
+
+\begin{center}\small\begin{tabular}{|c|c|c|c|c|}\hline
+$T_g,~\mathrm{K}$ & $w_g$ & $\eta,~\mathrm{Pa}\cdot\mathrm{s}$ & $n_w$ & $\operatorname{ln} \eta$ \\ \hline
+195.2 & 1.000 & 0.906 & 0 & -0.099 \\ \hline
+194.8 & 0.996 & 0.839 & 0.020 & -0.176 \\ \hline
+194.6 & 0.994 & 0.767 & 0.030 & -0.265 \\ \hline
+193.9 & 0.987 & 0.655 & 0.063 & -0.423 \\ \hline
+193.1 & 0.979 & 0.558 & 0.099 & -0.583 \\ \hline
+191.8 & 0.965 & 0.479 & 0.156 & -0.736 \\ \hline
+190.8 & 0.954 & 0.373 & 0.198 & -0.986 \\ \hline
+188.6 & 0.930 & 0.202 & 0.278 & -1.600 \\ \hline
+183.4 & 0.869 & 0.0674 & ~ & ~ \\ \hline
+173.0 & 0.728 & 0.0278 & ~ & ~ \\ \hline
+170.0 & 0.682 & 0.0134 & ~ & ~ \\ \hline
+154.6 & 0.384 & 0.0026 & ~ & ~ \\ \hline
+149.3 & 0.252 & 0.0017 & ~ & ~ \\ \hline
+143.8 & 0.100 & 0.0012 & ~ & ~ \\ \hline
+140.3 & 0 & 0.0009 & ~ & ~ \\ \hline
+\end{tabular}\end{center}
+
+\figA
+
+\begin{center}$\operatorname{ln}\dfrac{\eta}{1~\mathrm{Pa}\cdot \mathrm{s}}(n_w)$\end{center}
+
+Approximating the dependence by a straight line, we obtain:
+\[k=4.31,\] \[\operatorname{ln}\dfrac{\xi}{1~\mathrm{Pa}\cdot \mathrm{s}}=-0.12,\]
+from which it follows that:
+\ans{\[k=4.31\]\[\xi=0.887~\mathrm{Pa}\cdot \mathrm{s}\]}
+
+\qbox{A5}{Knowing the parameters $\xi$ and $k$, propose a linearization that allows the values of the parameters $a$ and $b$ to be determined.}{0.3}
+
+\ans{The dependence $\operatorname{ln}|\dfrac{\xi \operatorname{exp}(-kn_w)}{\eta}-1|(n_w)$ is linear.}
+
+\qbox{A6}{Plot the graph of the linearized dependence. From the graph, determine $a$ and $b$.\\
+\textbf{Note:} because of the inaccuracy of the experimental data, some values cannot be converted. There are no more than 5 such values.}{1.2}
+
+We continue converting the points:
+
+\begin{center}\small\begin{tabular}{|c|c|c|c|c|}\hline
+$T_g,~\mathrm{K}$ & $w_g$ & $\eta,~\mathrm{Pa}\cdot\mathrm{s}$ & $n_w$ & $\operatorname{ln}|\dfrac{\xi \operatorname{exp}(-kn_w)}{\eta}-1|$~ \\ \hline
+195.2 & 1.000 & 0.906 & 0 & -3.92 \\ \hline
+194.8 & 0.996 & 0.839 & 0.020 & -3.54 \\ \hline
+194.6 & 0.994 & 0.767 & 0.030 & -4.12 \\ \hline
+193.9 & 0.987 & 0.655 & 0.063 & -3.44 \\ \hline
+193.1 & 0.979 & 0.558 & 0.099 & -3.28 \\ \hline
+191.8 & 0.965 & 0.479 & 0.156 & -2.91 \\ \hline
+190.8 & 0.954 & 0.373 & 0.198 & -4.35 \\ \hline
+188.6 & 0.930 & 0.202 & 0.278 & -1.12 \\ \hline
+183.4 & 0.869 & 0.0674 & 0.435 & 0.02 \\ \hline
+173.0 & 0.728 & 0.0278 & 0.656 & -0.12 \\ \hline
+170.0 & 0.682 & 0.0134 & 0.704 & 0.78 \\ \hline
+154.6 & 0.384 & 0.0026 & 0.891 & 1.85 \\ \hline
+149.3 & 0.252 & 0.0017 & 0.938 & 2.10 \\ \hline
+143.8 & 0.100 & 0.0012 & 0.979 & 2.29 \\ \hline
+140.3 & 0 & 0.0009 & 1 & 2.50 \\ \hline
+\end{tabular}\end{center}
+
+We plot the points obtained on a graph:
+
+\begin{center}\phimg[250pt]{sfigs/img2.png}\end{center}
+
+\begin{center}$\operatorname{ln}|\dfrac{\xi \operatorname{exp}(-kn_w)}{\eta}-1|(n_w)$\end{center}
+
+In the range $n_w \in [0, 0.2]$ the expression under the logarithm changes sign and is close to zero, so the function behaves non-monotonically in this region. To draw the line, we take into account only the points in the range $n_w \in [0.7, 1].$
+
+\begin{center}\phimg[250pt]{sfigs/img3.png}\end{center}
+
+\begin{center}$\operatorname{ln}|\dfrac{\xi \operatorname{exp}(-kn_w)}{\eta}-1|(n_w)$ in the range $n_w \in [0.7, 1]$ (not required from participants)\end{center}
+
+For $n_w>0.7$ we have $\dfrac{\xi \operatorname{exp}(-kn_w)}{\eta}>1$, so $a>0$.
+
+Drawing the approximating line, we find:
+\[b=5.66,\]\[\operatorname {ln} a=-3.21,\]
+hence:
+\ans{\[a=0.040\]\[b=5.66\]}
+
+\qbox{A7}{On one sheet of graph paper, plot the graphs of the theoretical and experimental dependences $\eta(n_w)$.}{1.0}
+
+We calculate the theoretical values of $\eta(n_w)$:
+
+\begin{center}\small\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+$T_g,~\mathrm{K}$ & $w_g$ & $\eta,~\mathrm{Pa}\cdot\mathrm{s}$ & $n_w$ & $\operatorname{ln} \eta$ & $\operatorname{ln}|\dfrac{\xi \operatorname{exp}(-kn_w)}{\eta}-1|$~ & $\eta_{\text{theor}},~\mathrm{Pa}\cdot\mathrm{s}$ \\ \hline
+195.2 & 1.000 & 0.906 & 0 & -0.099 & -3.92 & 0.853 \\ \hline
+194.8 & 0.996 & 0.839 & 0.020 & -0.176 & -3.54 & 0.779 \\ \hline
+194.6 & 0.994 & 0.767 & 0.030 & -0.265 & -4.12 & 0.744 \\ \hline
+193.9 & 0.987 & 0.655 & 0.063 & -0.423 & -3.44 & 0.640 \\ \hline
+193.1 & 0.979 & 0.558 & 0.099 & -0.583 & -3.28 & 0.541 \\ \hline
+191.8 & 0.965 & 0.479 & 0.156 & -0.736 & -2.91 & 0.413 \\ \hline
+190.8 & 0.954 & 0.373 & 0.198 & -0.986 & -4.35 & 0.337 \\ \hline
+188.6 & 0.930 & 0.202 & 0.278 & -1.600 & -1.12 & 0.224 \\ \hline
+183.4 & 0.869 & 0.0674 & 0.435 & ~ & 0.02 & 0.0926 \\ \hline
+173.0 & 0.728 & 0.0278 & 0.656 & ~ & -0.12 & 0.0199 \\ \hline
+170.0 & 0.682 & 0.0134 & 0.704 & ~ & 0.78 & 0.0135 \\ \hline
+154.6 & 0.384 & 0.0026 & 0.891 & ~ & 1.85 & 0.0026 \\ \hline
+149.3 & 0.252 & 0.0017 & 0.938 & ~ & 2.10 & 0.0017 \\ \hline
+143.8 & 0.100 & 0.0012 & 0.979 & ~ & 2.29 & 0.0012 \\ \hline
+140.3 & 0 & 0.0009 & 1 & ~ & 2.50 & 0.0010 \\ \hline
+\end{tabular}\end{center}
+
+We plot the graphs of the dependences obtained:
+
+\figD
+
+\begin{center}$\eta(n_w)$\end{center}
+
+Drawing smooth curves, we conclude that the equation is applicable over the whole range ($n_w \in [0, 1]$).
+
+\parthead{Part B}
+
+\qbox{B1}{Using equation $(2)$, determine the glass transition temperature $T_g$ of the solution.}{0.5}
+
+We express $w_g$:
+\[w_g=\dfrac{m_g}{m_g+m_w}=\dfrac{\rho_gc_g}{(\rho_g-\rho_w)c_g+\rho_w},\]
+then:
+\ans{\begin{center}\begin{adjustbox}{max width=\linewidth}$\displaystyle T_g=\left(140.3+35.272\dfrac{\rho_gc_g}{(\rho_g-\rho_w)c_g+\rho_w}-3.879\left(\dfrac{\rho_gc_g}{(\rho_g-\rho_w)c_g+\rho_w}\right)^2+23.467\left(\dfrac{\rho_gc_g}{(\rho_g-\rho_w)c_g+\rho_w}\right)^3\right)~\mathrm{K}\approx 162.8~\mathrm{K}$\end{adjustbox}\end{center}}
+
+\qbox{B2}{Propose a linearization that allows the values of the parameters $D$ and $T_0$ to be determined. By plotting the graph of the linearized dependence, determine the values of these parameters.}{2.0}
+
+The dependence $\dfrac{1}{\operatorname {ln}\dfrac{\eta}{\eta_0}}(T)$ is linear with slope $k=\dfrac{1}{DT_0}$ and intercept $b=-\dfrac{1}{D}$. We convert the points using this formula and plot the graph of the linearized dependence:
+
+\begin{center}\small\begin{tabular}{|c|c|c|c|}\hline
+$T,~^\circ C$ & $\eta,~\mathrm{Pa}\cdot\mathrm{s}$ & $T,~\mathrm{K}$ & $\dfrac{1}{\operatorname {ln}\dfrac{\eta}{\eta_0}}$ \\ \hline
+1 & 0.0201 & 274 & 0.556 \\ \hline
+4 & 0.0173 & 277 & 0.607 \\ \hline
+11 & 0.0128 & 284 & 0.743 \\ \hline
+15 & 0.0104 & 288 & 0.878 \\ \hline
+35 & 0.0046 & 308 & 3.10 \\ \hline
+44 & 0.0034 & 317 & 48.1 \\ \hline
+50 & 0.0031 & 323 & -14.0 \\ \hline
+56 & 0.0026 & 329 & -4.04 \\ \hline
+60 & 0.0022 & 333 & -2.41 \\ \hline
+67 & 0.0020 & 340 & -1.96 \\ \hline
+71 & 0.0017 & 344 & -1.487 \\ \hline
+76 & 0.00145 & 349 & -1.20 \\ \hline
+85 & 0.0013 & 358 & -1.06 \\ \hline
+90 & 0.0011 & 363 & -0.903 \\ \hline
+96 & 0.0010 & 369 & -0.831 \\ \hline
+100 & 0.0009 & 373 & -0.764 \\ \hline
+\end{tabular}\end{center}
+
+We plot the graph of the dependence obtained:
+
+\begin{center}\phimg[250pt]{sfigs/img5.png}\end{center}
+
+\begin{center}$\dfrac{1}{\operatorname {ln}\dfrac{\eta}{\eta_0}}(T)$\end{center}
+
+It follows from the proposed equation that it can hold only at sufficiently low temperatures. The graph shows that the equation is applicable for the first 4 points of the graph (at $T<288~\mathrm{K}$). Let us demonstrate this clearly:
+
+\begin{center}\phimg[250pt]{sfigs/img6.png}\end{center}
+
+\begin{center}$\dfrac{1}{\operatorname {ln}\dfrac{\eta}{\eta_0}}(T)$ at $T<288~\mathrm{K}$ (not required from participants)\end{center}
+
+Having determined the parameters of the approximating line, we obtain a system of equations:
+\[\begin{cases}-\dfrac{1}{D}=-5.60\\ \dfrac{1}{DT_0}=0.022~\mathrm{K}^{-1},\end{cases}\]
+from which it follows that:
+\ans{\[T_0=255~\mathrm{K}\]\[D=0.18\]}
+
+\parthead{Part C}
+
+\qbox{C1}{Determine the viscosity of the mixture $\eta_n$ at a volume concentration of glycerol $c_g=0.5$ and a temperature $T=25~^\circ \mathrm C$, using the dependence on the molar concentration of water.}{0.4}
+
+The equation obtained for $\eta_n(n_w)$ is applicable over the whole range. Therefore it is sufficient to convert $c_g$ into $n_w$:
+\[n_w=1-\frac{w_g\mu_w}{\mu_g-w_g(\mu_g-\mu_w)}=1-\frac{\dfrac{\rho_gc_g}{(\rho_g-\rho_w)c_g+\rho_w}\mu_w}{\mu_g-\dfrac{\rho_gc_g}{(\rho_g-\rho_w)c_g+\rho_w}(\mu_g-\mu_w)}\approx 0.80\]
+and substitute it into the equation obtained. Thus we obtain:
+\ans{$\eta_n=6.0~\mathrm{mPa}\cdot \mathrm{s}$}
+
+\qbox{C2}{Determine the viscosity of the mixture $\eta_t$ under the same conditions, using the dependence on temperature.}{0.4}
+
+The equation obtained for $\eta_t(T)$ is not applicable at $T=25^\circ C$. The viscosity at this temperature can be determined, for example, graphically by plotting the curve $\eta_t(T)$; however, a linear approximation gives the answer with good accuracy:
+\[\eta_{25}\approx\dfrac{\eta_{15}+\eta_{35}}{2}=7.5~\mathrm{mPa}\cdot \mathrm{s}.\]
+\ans{\[\eta_t=7.5~\mathrm{mPa}\cdot \mathrm{s}\]}
+
+\qbox{C3}{Compare the results obtained. If there are discrepancies, suggest a possible reason for them.}{0.2}
+
+\ans{The values of $\eta_t$ and $\eta_n$ disagree. One of the main possible reasons for the mismatch is a poorly measured temperature (for example, if the temperature in the room changed during the experiment), since the dependence of the viscosity of the mixture on temperature is very strong.}
+
+\end{document}

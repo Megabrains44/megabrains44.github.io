@@ -1,0 +1,292 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Transformers}
+\end{center}
+\vspace{13.4pt}
+
+%================ PART A
+\parthead{Part A}
+
+\qbox{A1}{What are the magnetic fluxes through the primary and secondary windings, $\Phi_1$ and $\Phi_2$? Express the answers in terms of $\Phi$, $N_1$ and $N_2$.}{0.2}
+
+\ans{\[\Phi_1=\Phi \cdot N_1,\qquad \Phi_2 =- \Phi \cdot N_2\]}
+
+\qbox{A2}{Using the circulation theorem for the magnetic field strength vector $\vec H$, find the magnetic flux $\Phi$ in the core. Express the answer in terms of $S$, $\ell$, $\mu$, $I_1$, $I_2$, $N_1$ and $N_2$.}{0.2}
+
+We write the circulation theorem for the whole transformer:
+\[H\cdot l = N_1I_1-N_2I_2,\]
+We express the magnetic flux:
+\ans{\[\Phi=BS=\mu \mu_0HS= \frac{\mu\mu_0S}{l}(N_1I_1 - N_2I_2)\]}
+
+\qbox{A3}{Obtain expressions for the inductances of the windings $L_1$, $L_2$ and their mutual inductance $M$. Express the answer in terms of $S$, $\ell$, $\mu$, $I_1$, $I_2$, $N_1$ and $N_2$.}{0.3}
+
+\ans{\[\begin{aligned} & L_1=\frac{\partial \Phi_1}{\partial I_1}=\frac{\mu \mu_0 S N_1^2}{l} \\ & L_2=\frac{\partial \Phi_2}{\partial I_2}=\frac{\mu \mu_0 S N_2^2}{l} \\ & M=\frac{\partial \Phi_1}{\partial I_2}=\frac{\partial \Phi_2}{\partial I_1}=-\frac{\mu \mu_0 S N_1N_2}{l} \end{aligned}\]}
+
+\qbox{A4}{Find the induced emfs $\mathcal E_{1}$ and $\mathcal E_{2}$ arising in the primary and secondary windings, respectively. Express the answer in terms of $\dot{{I}_{1}}$, $\dot{{I}_{2}}$, $L_{1}$, $L_{2}$ and $M$.
+
+\textbf{Notes:}
+\begin{itemize}[leftmargin=17pt, labelsep=6pt, topsep=1pt, itemsep=1pt, parsep=0pt]
+\item The emf $\mathcal E_{1}$ is considered positive if the electrostatic potential at the upper point a1 is higher than at the lower point a2.
+\item The emf $\mathcal E_{2}$ is considered positive if the electrostatic potential at the upper point b1 is higher than at the lower point b2.
+\end{itemize}}{0.4}
+
+\ans{\[\begin{aligned} & \mathcal E_1=\dot\Phi_1=N_1 \dot{\Phi}=L_1 \dot{I}_1+M \dot{I}_2 \\ & \mathcal E_2=-\dot\Phi_2=N_2 \dot{\Phi}=-L_2 \dot{I}_2-M \dot{I}_1 \end{aligned}\]}
+
+\qbox{A5}{Obtain an expression for the current transformation ratio $k_{I}\equiv{\left|\tilde{I}_{1}\right|}/{\left|\tilde{I}_{2}\right|}$. The answer may contain $L_1$, $L_2$, $\omega$ and $Z$.}{0.5}
+
+Using the equations from \textbf{A4} and the following relations:
+\[\begin{gathered}U_2 = I_2Z\\ M^2=L_1L_2\end{gathered}\]
+\[\begin{gathered}I_2 Z=\mathcal E_2=-L_2 \dot{I}_2-M \dot{I}_1 \\ I_2\left(Z-i \omega L_2\right)=i \omega M I_1\end{gathered}\]
+we obtain
+\ans{\[k_I=\left|\frac{\tilde{I}_1}{\tilde{I}_2}\right|=\left|\frac{Z-i \omega L_2}{i \omega M}\right|=\frac{\sqrt{(\operatorname{Re} Z)^2+\left(\text{Im}~ Z-\omega L_2\right)^2}}{\omega \sqrt{L_1 L_2}}\]}
+
+\qbox{A6}{What is the voltage transformation ratio $k_{U}={\left|\tilde{U}_{2}\right|}/{\left|\tilde{U}_{1}\right|}$? The answer may contain $L_1$, $L_2$, $\omega$ and $Z$.}{0.5}
+
+Writing the equations from the previous questions:
+\[\begin{gathered}U_2=-L_2 \dot{I}_2-M \dot{I}_1 \\ U_2=I_2 \cdot Z \\ U_1=L_1 \dot{I}_1+M \dot{I}_2\end{gathered}\]
+we express $U_2$ in terms of $U_1$:
+\[\begin{gathered}U_2=i \omega L_2 \frac{U_2}{Z}+i \omega M I_1 \\ U_1=-i \omega L_1 I_1-i \omega M \frac{U_2}{Z} \\ U_2\left(1-\frac{i \omega L_2}{Z}\right)=\frac{M}{L_1}\left(U_1-\frac{i \omega M}{Z} U_2\right)\\ \frac{U_2}{U_1}=\frac{\frac{M}{L_1}}{1-\frac{i \omega L_2}{Z}+\frac{i \omega M^2}{Z L_1}}=\frac{M}{L_1}=-\frac{N_2}{N_1}\end{gathered}\]
+we obtain:
+\ans{\[k_U=\left|-\frac{N_2}{N_1}\right|=\sqrt{\dfrac{L_2}{L_1}}\]}
+
+\qbox{A7}{Write the condition on the numbers of turns in the windings $N_{1}$ and $N_{2}$ under which expression $(1)$ holds.}{0.3}
+
+\ans{\[N_2 \gg N_1\]}
+
+\qbox{A8}{Determine the phase difference $\Delta\varphi$ by which the voltage $U_1$ leads the current $I_1$. The answer may contain $L_1$, $L_2$, $\omega$ and $Z$.}{0.6}
+
+\[\begin{aligned} & U_1+\frac{i \omega M}{Z} \cdot U_2=-i \omega L_1 I_1 \\ & U_1\left(1-\frac{i \omega M N_2}{Z N_1}\right)=-i \omega L_1 I_1\\ & U_1 = \frac{-i\omega L_1 Z N_1}{ZN_1 - i\omega MN_2}I_1 \end{aligned}\]
+after transformations:
+\ans{\[\tan{\Delta\varphi}=\frac{|Z|^2- \omega L_2 \cdot \text{Im}~Z}{\omega L_2 \text{Re}~Z}\]}
+
+Or, which is convenient for further calculations,
+\[\cos{\Delta \varphi} = \frac{\omega L_2 \text{Re}~Z}{|Z|\sqrt{(\text{Re}~Z)^2+(\omega L_2-\text{Im}~Z)^2}}\]
+
+\qbox{A9}{Determine the time-averaged power $P$ of the source $U_1$. The answer may contain $U_0$, $Z$, $N_1$ and $N_2$.}{0.6}
+
+The average power is found as:
+\[P=\frac{1}{2} |I_1| |U_1|\cos{\Delta \varphi}\]
+Substituting, we obtain:
+\ans{\[P = \frac{U_1^2 \text{Re}~Z}{2 |Z|^2}\cdot \frac{N_2^2}{N_1^2}\]}
+
+The calculations could have been shortened considerably by using the following formula for the power:
+\[P=\text{Re}\left(\frac{1}{2} I_1 U_1^*\right)\]
+
+%================ PART B
+\parthead{Part B}
+
+\qbox{B1}{Find the ratio $I / I_{A}$.}{0.5}
+
+Using the formula for $k_I$ we obtain the answer:
+\ans{\[\frac{I}{I_A}=\sqrt{\frac{L_1}{L_2}} = N\]}
+
+%================ PART C
+\parthead{Part C}
+
+\qbox{C1}{Obtain an expression for the average power $P_0$ dissipated in the load if the resistance of the windings can be neglected. Express the answer in terms of the input voltage amplitude $U_0$ and the load resistance $R$. Calculate it for the transformer whose parameters were given earlier in the problem.}{0.2}
+
+Applying the formula for the average power:
+\ans{\[P_0=\frac{U_0^2}{2R} = \frac{U_\mathrm{rms}^2}{R} = 303 ~\text{W}\]}
+
+\qbox{C2}{By analogy with part \textbf{A}, write the equations relating the complex amplitudes $\tilde U_1$, $\tilde U_2$, $\tilde I_1$ and $\tilde I_2$. The answer may also contain $R$, $r$, the inductance of one winding $L$ and the angular frequency $\omega$.}{0.3}
+
+\ans{\[\begin{gathered}\tilde{U_1}=-i \omega L \tilde{I}_1+i \omega L \tilde{I}_2+r \tilde{I}_1 \\ \tilde{U}_2=(R+r) \tilde{I}_2 \\ \tilde{U}_2=i \omega L \tilde{I}_2-i \omega L \tilde{I}_1\end{gathered}\]}
+
+\qbox{C3}{Express $\tilde I_1$ and $\tilde I_2$ in terms of $\tilde U_1$ and other quantities you need, which may include $R$, $r$, $L$ and $\omega$.}{0.4}
+
+We express:
+\[\begin{gathered} \tilde{I}_2(R+r-i \omega L)=-i \omega L \tilde{I}_1 \\ \tilde{U}_1=\left(-i \omega L+r+\frac{\omega^2 L^2}{R+r-i \omega L}\right) \tilde{I}_1 \\ \tilde{I}_1=\frac{(R+r-i \omega L) \tilde{U}_1}{(r-i \omega L)(R+r-i \omega L)+\omega^2 L^2} \end{gathered}\]
+we obtain:
+\ans{\[\tilde{I}_1=\frac{R+r-i \omega L}{r(R+r)-i \omega L(R+2 r)} \tilde{U}_1\]\[\tilde{I}_2=\frac{-i \omega L}{r(R+r)-i \omega L(R+2 r)} \tilde{U}_1\]}
+
+\qbox{C4}{Here and below, work in the limit $r\ll R, \omega L$.
+
+Obtain expressions for the Joule loss powers $P_{r1}$ and $P_{r2}$ dissipated in the primary and secondary windings. Express the answer in terms of the input voltage amplitude $U_0$, and also $r$, $\omega$ and $L$.
+
+Calculate the total Joule loss power in the windings $P_{r} =P_{r1} + P_{r2}$ for the transformer whose parameters were given earlier in the problem. Show detailed calculations on your solution sheets.}{1.1}
+
+We write the power dissipated in the first and second windings:
+\[P_{r1}=\frac{|\tilde{I_1}|^2r}{2}=\frac{U_0^2r}{2}\cdot \left| \frac{R+r-i \omega L}{r(R+r)-i \omega L(R+2 r)}\right|^2\]\[P_{r2}=\frac{|\tilde{I_2}|^2r}{2}=\frac{U_0^2r}{2}\cdot \left| \frac{-i \omega L}{r(R+r)-i \omega L(R+2 r)}\right|^2\]
+Assuming that $r \ll R, \omega L$, we obtain:
+\ans{\[P_{r1}=\frac{U_0^2r}{2}\cdot\frac{R^2+\omega^2 L^2}{\omega^2L^2R^2} ,\qquad P_{r2}=\frac{U_0^2r}{2R^2}\]}
+
+Then the total loss power is
+\[P_r = \frac{U_0^2r}{2}\cdot\frac{R^2+2\omega^2 L^2}{\omega^2L^2R^2}\]
+Let us carry out the calculations:
+\[\begin{gathered}U_0 = U_{\text{rms}}\cdot \sqrt{2}=311~\text{V}\\ \omega = 2\pi f = 314~ \frac{\text{rad}}{\text{s}}\\ L=\frac{\mu\mu_0SN^2}{l} = 0.503~ \text{H}\end{gathered}\]
+the length of one turn:
+\[c= 2\pi \cdot \sqrt{\frac{S}{\pi}}=35.4 ~\text{cm}\]
+The resistance of a winding:
+\[r = \frac{1}{\sigma_\text{w}}\cdot\frac{Nc}{\frac{\pi d^2}{4}}=2.16~ \Omega\]
+then
+\ans{\[P_r = 12.4 ~\text{W}\]}
+
+%================ PART D
+\parthead{Part D}
+
+\qbox{D1}{Write the expression for the tangential electric field $E(r,t)$.}{0.3}
+
+We write the magnetic flux through a circle of radius $r$:
+\[\Phi=B\pi r^2\]
+The law of electromagnetic induction for a circle of radius $r$:
+\[\begin{gathered}\mathcal{E}=-\dot{\Phi}\\ 2\pi r E(r,t)=i\omega\pi r^2B_0 e^{-i\omega t}\end{gathered}\]
+\ans{\[E(r, t) = \text{Re}\left(\frac{B_0\omega r}{2}e^{\frac{i\pi}{2}-i\omega t}\right)= \frac{B_0\omega r}{2} \sin{\omega t}\]}
+
+\qbox{D2}{Obtain an expression for the average Joule loss power $P_\mathrm{eddy}$ dissipated in the core. Express the answer in terms of the conductivity of the core material $\sigma_\mathrm c$, its cross-sectional area $S$, the length $\ell$, and also $B_0$ and $f$.}{0.7}
+
+We write the Joule loss power per unit volume:
+\[p_\mathrm{eddy}(r, t) = \sigma_c E^2=\frac{\sigma_c B_0^2 \omega^2 r^2}{4}\sin^2\omega t\]
+averaging over time, we obtain:
+\[\overline{p_\mathrm{eddy}} = \frac{\sigma_c B_0^2 \omega^2 r^2}{8}\]
+Then the average power dissipated in the whole core is
+\[P_\mathrm{eddy} = \frac{\sigma_c B_0^2 \omega^2 l}{8} \cdot \int_0^{\sqrt{\frac{S}{\pi}}}2\pi r^3 dr\]
+calculating,
+\ans{\[P_\mathrm{eddy} = \frac{\pi}{4}\cdot \sigma_c B_0^2 f^2 S^2 l\]}
+
+\qbox{D3}{Find the factor $A$.}{0.3}
+
+We write the law of electromagnetic induction for a rectangle of size $2z\times 2x$:
+\[\begin{gathered}E_x(z, t)\cdot 4x = -\dot{\Phi} = 2x\cdot 2z\cdot \text{Re}~(i\omega B_0 e^{-i\omega t}) \\ E_x(z,t) =\text{Re}~(i\omega B_0 z e^{-i\omega t})\end{gathered}\]
+\ans{\[A = i\omega B_0\]}
+
+\qbox{D4}{Write the expression for the power $\mathrm dP/\mathrm dV$ dissipated per unit volume in such a plate, averaged over the whole height of the plate and over time. The answer may contain $S$, $\ell$, $B_0$, $h$, $\sigma_{\mathrm c}$ and $f$.
+
+Now let the core be assembled from plates with the parameters given above in the problem. The load $R$ is still connected to the secondary winding. Express the power $P'_\mathrm{eddy}$ that would be dissipated in the core due to eddy currents in terms of the parameters given in the problem. Calculate this power.}{1.4}
+
+We write the expression for the instantaneous power at a given point per unit area:
+\[\frac{\mathrm dP}{\mathrm dV}(z, t) = \sigma_c E^2(z, t) = \sigma_c \omega^2 B_0^2 z^2\sin^2{\omega t}\]
+averaging over time, we obtain:
+\[\frac{\mathrm dP}{\mathrm dV}(z) =\frac{1}{2} \sigma_c \omega^2 B_0^2 z^2\]
+now we average over the height $z$:
+\[\frac{\mathrm dP}{\mathrm dV} =\frac{1}{2} \sigma_c \omega^2 B_0^2\cdot \frac{1}h\displaystyle\int\limits^{{h}/2}_{-{h}/2} z^2 dz = \frac{1}{24}\sigma_c \omega^2B_0^2h^2\]
+\ans{\[\frac{\mathrm dP}{\mathrm dV} = \frac{\pi^2}{6}\sigma_cB_0^2 f^2h^2\]}
+
+We find the expression for the power dissipated in the whole transformer:
+\[P'_{eddy}=\frac{\mathrm dP}{\mathrm dV}\cdot Sl = \frac{\pi^2}{6}\sigma_cB_0^2 f^2h^2Sl\]
+Note that here the power is proportional to $S$ rather than $S^2$ (as was the case for a solid core), so the loss power will be much lower.
+
+Now we find the amplitude of the magnetic field $B_0$. We use the equation relating the magnetic flux through the core and the voltage across the winding from part $A$:
+\[\begin{gathered}U_1 = N\dot{\Phi} = NS(-i\omega B)\\ B_0= \frac{U_0}{2\pi fNS} = 0.99 ~\text{T}\end{gathered}\]
+we calculate $P'_\mathrm{eddy}$:
+\ans{\[P'_\mathrm{eddy}=0.048 ~ \text{W}\]}
+
+%================ PART E
+\parthead{Part E}
+
+\qbox{E1}{For simplicity, consider a transformer without load. Write the energy that the source transfers to the core when a current $I$ flows through the primary winding and the flux through the core changes by $\mathrm d\Phi$. Then express this energy in terms of $H$, $\mathrm dB$ and the parameters of the core.}{0.4}
+
+\ans{\[\mathrm dW =N\cdot I\,\mathrm d\Phi= N\frac{Hl}{N}S\,\mathrm dB=Sl\cdot H\,\mathrm dB\]}
+
+\qbox{E2}{Assume that the last expression is valid in the general case. Write the expression for the average power $P_{\mathrm{hyst}}$ of hysteresis losses. Express the answer in terms of $H_\mathrm c$, $B_\mathrm s$ and the quantities given at the beginning of part \textbf{C}. Also obtain the numerical value.}{0.3}
+
+During one period, one complete hysteresis loop is traced on the $B(H)$ graph, so the energy lost is
+\[\Delta W = Sl\cdot\Delta H \Delta B = Sl\cdot2H_c\cdot2B_s = 4SlH_cB_s\]
+Then the average power lost due to hysteresis is
+\[P_\mathrm{hyst} = \frac{\Delta W}{T}\]
+\ans{\[P_\mathrm{hyst} = 4SlH_cB_sf= 15~ \text{W}\]}
+
+\qbox{E3}{Treating all the contributions calculated in parts \textbf{C}, \textbf{D} and \textbf{E} as small and independent, calculate the overall efficiency of the transformer $\eta$.}{0.5}
+
+\[\eta = 1-\frac{P_r+P_\mathrm{eddy}+P_\mathrm{hyst}}{P_0}\]
+\ans{\[\eta = 91~\%\]}
+
+\end{document}

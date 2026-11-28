@@ -1,0 +1,209 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\parskip}{0pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Physics of the Synchrotron (8 points)}
+\end{center}
+\vspace{4.0pt}
+
+A synchrotron is a cyclic resonant accelerator for both light and heavy particles. In a synchrotron the orbit of the accelerated particles remains constant, while the magnetic field changes as the particle energy grows, ensuring the cyclic motion of the particles (along a circular or a more complex orbit) and the stability of the motion by means of weak or strong focusing. The particles are accelerated by a high-frequency alternating electromagnetic field; the accelerating systems are placed, as a rule, in straight sections free of magnetic field.
+
+In this problem the following notation will be used:
+
+\vspace{6pt}
+\begin{center}
+{\renewcommand{\arraystretch}{1}\setlength{\tabcolsep}{10pt}%
+\begin{tabular}{|p{178pt}|p{169pt}|}\hline
+\rule[-6.9pt]{0pt}{20.3pt}$e$ & magnitude of the elementary charge \\ \hline
+\rule[-6.9pt]{0pt}{20.3pt}$m_e$ & electron mass \\ \hline
+\rule[-6.9pt]{0pt}{20.3pt}$m_p$ & proton mass \\ \hline
+\rule[-6.9pt]{0pt}{20.3pt}$v$ & particle velocity \\ \hline
+\rule[-6.9pt]{0pt}{20.3pt}$c$ & speed of light \\ \hline
+\rule[-6.9pt]{0pt}{20.3pt}$\gamma$ & gamma factor of the particles \\ \hline
+\end{tabular}}
+\end{center}
+
+\vspace{-10.2pt}
+\parthead{Part A. Equilibrium particles (1.4 points)}
+\noindent The particles enter the acceleration cycle of the synchrotron with a non-zero energy. A linear or another cyclic accelerator is used for the initial acceleration. The initial energy usually exceeds several tens of MeV, but is no more than $100-200~\mathrm{MeV}$, so the motion of electrons (rest energy $0.511~\mathrm{MeV}$) is initially highly relativistic, while that of protons (rest energy $938~\mathrm{MeV}$) is non-relativistic. A synchrotron makes it possible to reach energies of tens of GeV (that is, even protons become relativistic). For this reason we will consider the electron and proton synchrotrons separately.
+
+\vspace{15pt}
+\noindent\hspace*{64pt}\begin{tikzpicture}[x=1pt,y=-1pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics{figs/f1.pdf}};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{9.96}{12}\selectfont] at (12.3,26.3) {Particle source};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{9.96}{12}\selectfont] at (254.8,22.9) {Accelerating element};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{9.96}{12}\selectfont] at (280.7,111.4) {Electromagnet};
+\end{tikzpicture}
+
+\vspace{3pt}
+\textbf{Electron synchrotron} Consider the motion of an electron along a circular orbit of radius $R$. During the acceleration the period of motion $T$ practically does not change, since the speed of the electron is always approximately equal to the speed of light. The magnitude of the magnetic field $B$ is controlled so that the radius of the electron orbit does not change.
+
+\qbox{A1}{Determine the magnitude of the magnetic field $B(t)$ of the electromagnets at the moment when the energy of the electrons is $E(t)$. Express the answer in terms of $E(t)$, $T$ and physical constants.}{0.5}
+
+\newpage
+
+\vspace*{-1.0pt}
+In the accelerating element the voltage varies harmonically with frequency $\omega_U = n \cdot 2 \pi /T$, where $n$ is a natural number. During one revolution of the particle its energy changes by
+\[\Delta E = T\frac{dE}{dt} = eU\cos\varphi,\]
+where $U$ is the voltage amplitude on the accelerating element and $\varphi$ is the phase of the electromagnetic field at the moment when the particle passes through the accelerator.
+
+A particle is called an equilibrium particle if the phase $\varphi$ remains constant (during one revolution of the particle it changes by $2\pi n$, which can be ignored, since it does not affect the acceleration).
+
+\qbox{A2}{Determine for what relation between $T$, $U$ and $dB/dt$ equilibrium electrons exist.}{0.4}
+
+\textbf{Proton synchrotron} The main difference of the proton synchrotron is the need to take into account the growth of the particle velocity. The frequency of the resonators of the accelerating elements must then change with time. Consider the motion of a proton along a circular orbit of radius $R$. The frequency of the accelerating electromagnetic field is controlled so that it is always $n$ times greater than the angular velocity of the protons. The magnitude of the magnetic field $B$ is controlled so that the radius of the proton orbit does not change.
+
+\qbox{A3}{Find the time dependence of the frequency $\omega_U(t)$. Express the answer in terms of $B(t)$, $n$, $R$ and physical constants.}{0.5}
+
+\vspace{-11.3pt}
+\parthead{Part B. Critical energy (2.5 points)}
+\noindent Now consider the behaviour of non-equilibrium particles, already accelerated in different ways, between passages through the accelerating element (the magnetic field does not change in time). For such particles the phase $\varphi$ is different at each passage (during one period it changes by an amount that is not a multiple of $2 \pi$). In accelerators with complex geometry the magnetic field is not uniform, and the trajectory of the particles may not be a circle.
+
+The orbit expansion coefficient $\alpha$ shows how the orbit length $L$ of a particle changes when its momentum changes:
+\[\alpha = \frac{p}{L}\frac{\partial L}{\partial p},\]
+\noindent where $L$ is the orbit length (for motion along a circle, $L = 2\pi R$). From general considerations it is clear that in an accelerator it is desirable to have $\alpha$ as small as possible. Then the orbit reacts weakly to a change in momentum, that is, it is more stable.
+
+Weak focusing. In this design of the accelerator the field of the electromagnets is uniform along the circular orbit of equilibrium and non-equilibrium particles. The dependence of the field on the orbit radius has the form:
+\[B(R) = \frac{\text{const}}{R^\xi},\]
+
+where $0 < \xi < 1$.
+
+\vspace{9.9pt}
+\qbox{B1}{Obtain the value of $\alpha$ for the case of weak focusing.}{0.5}
+
+Strong focusing. In this design of the accelerator a system with a non-uniform magnetic field is used, which makes it possible to obtain $\alpha \ll 1$.
+
+Denote by $\omega=2\pi/T$ the angular frequency of the periodic motion of the particles in the accelerator. We will be interested in the quantity:
+\[K = \frac{E}{\omega}\frac{\partial \omega}{\partial E},\]
+\noindent which shows how strongly the angular frequencies of motion of particles with close energies differ.
+
+\vspace{10.5pt}
+\qbox{B2}{Express $K$ in terms of $\gamma$ and $\alpha$.}{1.5}
+
+The critical energy is the particle energy at which $K = 0$.
+
+\qbox{B3}{State for which type of focusing a critical energy exists. Find $\gamma$ of the particles with the critical energy.}{0.5}
+
+\newpage
+
+\vspace*{-22.1pt}
+\parthead{Part C. Phase oscillations (4.1 points)}
+\noindent Consider the process of acceleration of non-equilibrium particles. Denote by $\omega_0$ and $\omega$ the angular frequencies, by $\varphi_0$ and $\varphi$ the phases of the accelerating element, and by $E_0$ and $E$ the energies of the equilibrium and non-equilibrium particles, respectively.
+
+The frequency of the accelerating electromagnetic field equals $n\omega_0$ and the equilibrium phase is $\varphi_0 = \text{const}$. For non-equilibrium particles the phase $\varphi$ is different at each passage (during one period it changes by an amount that is not a multiple of $2 \pi$). Denote by $\mathcal{E} = E - E_0$ the difference between the energy of a non-equilibrium particle and that of the equilibrium one.
+
+\qbox{C1}{Taking into account that the initial energies of the particles differ only slightly, express $\dot \varphi$ in terms of $K$, $\mathcal E$, $n$, $\omega_0$ and $E_0$. Ignore changes of the phase $\varphi$ by an integer multiple of $2\pi$.}{0.9}
+
+The change in the particle energy during one revolution equals $eU\cos\varphi$. From now on, assume that the changes of $K$, $E_0$ and $\omega_0$ with time are small and can be neglected when considering the changes of $\mathcal E$ and $\varphi$.
+
+\qbox{C2}{Express $\dot{\mathcal{E}}$ in terms of $\varphi_0$, $\varphi$, $U$, $\omega_0$ and physical constants. Use the fact that the difference between $\omega$ and $\omega_0$ is small enough to be neglected in this case.}{0.3}
+
+\qbox{C3}{Obtain an expression for $\ddot\varphi$ in terms of $K$, $E_0$, $\omega_0$, $U$, $\varphi_0$, $\varphi$, $n$ and physical constants. Determine for which $\varphi_0$ the equilibrium orbit is stable (that is, initially infinitesimal deviations of $\varphi$ do not grow with time).}{0.6}
+
+At the initial moment of time the phase of a certain particle is $\varphi = \varphi_i \in [-\pi,\pi]$, and its energy deviation from the equilibrium one is $\mathcal{E} = \mathcal{E}_i$.
+
+\qbox{C4}{Express $\dot \varphi^2$ in terms of $K$, $E_0$, $\omega_0$, $U$, $\varphi_0$, $\varphi$, $n$, $\varphi_i$ and $\mathcal{E}_i$ and physical constants.}{0.5}
+
+\qbox{C5}{Determine for which values of $\varphi_i$ and $\mathcal E_i$ the particle is drawn into the acceleration process, that is, on average it gains as much energy as the equilibrium particle.\\
+Sketch qualitatively the boundaries of the region found in the $(\varphi_i, \mathcal E_i)$ plane for $\varphi_0=0$ (resonant acceleration) and $\varphi=\pi/4$.}{1.8}
+
+\end{document}

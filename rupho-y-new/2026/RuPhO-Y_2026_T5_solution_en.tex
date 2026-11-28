@@ -1,0 +1,287 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Faraday Effect in an Electron Gas}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A}
+
+\qbox{A1}{Show that the frequency dependence of the conductivity in the model under consideration has the form
+\[\sigma = \frac{D}{-i \omega + \frac{1}{\tau}}.\]
+Express the coefficient $D$ in terms of $n$, $q$, $m$.}{0.3}
+
+The equation of motion of an electron has the form
+\[m \dot{\vec{v}} = - \frac{m}{\tau} \vec{v}  - q \vec{E}.\]
+Substituting a solution in the form of exponentials, we obtain
+\[m\vec{v}_0\left( -i \omega + \frac{1}{\tau}\right) = - q \vec{E}_0,\]
+whence
+\[\vec{v_0} = \frac{-q\vec{E}_0/m}{-i \omega + 1/\tau}.\]
+Then the current density is
+\[\vec{j} = -q n \vec{v} = \frac{n q^2/m}{-i \omega + 1/\tau} \vec{E},\]
+and the conductivity is
+\[\sigma = \frac{n q^2/m}{-i \omega + 1/\tau}.\]
+\ans{\[D = \frac{n q^2}{m}\]}
+
+\qbox{A2}{Now let the system be placed in a magnetic field $B$ directed along the $z$ axis. The complex amplitude of the electric field $\vec{E}_0$ lies in the $xy$ plane; its components are $E_{0x}$, $E_{0y}$. Write down the equations determining the components of the steady-state velocity of the electrons $v_{0x}$, $v_{0y}$.}{0.5}
+
+The equations of motion taking the magnetic field into account have the form
+\[m \dot{\vec{v}} = - \frac{m}{\tau} \vec{v}  - q( \vec{E} + \vec{v} \times \vec{B}).\]
+Substituting the solution in exponential form and writing out the vector product in components, we obtain
+\ans{\begin{align*}
+m v_{0x}\left( -i \omega + \frac{1}{\tau}\right) = - q \left(E_{0x}+ v_{0y}B \right), \\
+m v_{0y}\left( -i \omega + \frac{1}{\tau}\right) = - q \left(E_{0y} - v_{0x} B\right)
+\end{align*}}
+
+\qbox{A3}{Show that the conductivities in a magnetic field satisfy the relations $\sigma_{xx} = \sigma_{yy}$, $\sigma_{xy} = - \sigma_{yx}$. Express $\sigma_{xx}$ and $\sigma_{xy}$ in terms of $\omega$, $D$, $\tau$ and the frequency of motion of the electrons in the magnetic field $\omega_B = qB/m$.}{1.2}
+
+We move the terms containing the velocity to the left-hand side, divide the equations by the mass and introduce the frequency $\omega_B$ instead of the magnetic field:
+\begin{align*}
+\left( -i \omega + \frac{1}{\tau}\right) v_{0x} +\omega_B v_{0y} = - \frac{q}{m} E_{0x}, \\
+- \omega_B v_{0x} +\left( -i \omega + \frac{1}{\tau}\right) v_{0y} = - \frac{q}{m} E_{0y} .
+\end{align*}
+Multiplying the first equation by $(-i\omega + 1/\tau)$ and the second by $-\omega_B$ and adding, we obtain
+\[\left( (-i\omega + 1/\tau)^2 + \omega_B^2\right) v_{0x} = - \frac{q}{m}\left((-i\omega + 1/\tau) E_{0x} - \omega_B E_{0y} \right).\]
+Similarly, we multiply the first equation by $\omega_B$ and the second by $(-i\omega + 1/\tau)$:
+\[\left( (-i\omega + 1/\tau)^2 + \omega_B^2\right) v_{0y} = - \frac{q}{m}\left(\omega_B E_{0x} + (-i\omega + 1/\tau) E_{0y}  \right).\]
+Using the relation between the current density and the velocity, $\vec{j} = -q n \vec{v}$, we find (the exponential factors are the same, so the currents satisfy the same relations as the amplitudes)
+\[j_x = \frac{nq^2}{m} \frac{(-i\omega + 1/\tau) E_{x} - \omega_B E_{y} }{ (-i\omega + 1/\tau)^2 + \omega_B^2}, \quad j_y = \frac{nq^2}{m} \frac{\omega_B E_{x} + (-i\omega + 1/\tau) E_{y}  }{ (-i\omega + 1/\tau)^2 + \omega_B^2}.\]
+Note that for zero magnetic field $\omega_B = 0$ and we recover the relation from the previous question. The form of these expressions coincides with that given in the statement; from it the expressions for the conductivities can be obtained, and the equalities $\sigma_{xx} = \sigma_{yy}$ and $\sigma_{xy} = - \sigma_{yx}$ follow directly from these expressions.
+\ans{\begin{align*}
+\sigma_{xx} = \sigma_{yy} = \frac{D (-i \omega + 1/\tau)}{(-i\omega + 1/\tau)^2 + \omega_B^2},\\
+\sigma_{xy} = - \sigma_{yx} = -\frac{D \omega_B}{(-i\omega + 1/\tau)^2 + \omega_B^2}
+\end{align*}}
+
+\parthead{Part B}
+
+\qbox{B1}{Find the ratio of the complex field amplitudes $E_{0y}/E_{0x}$ for right and left circular polarization.}{0.3}
+
+A field with right circular polarization rotates counterclockwise in the $xy$ plane; in real form the dependence is
+\[E_{x} = A \cos \omega t, \quad E_{y} = A \sin \omega t.\]
+Changing to complex notation, we obtain
+\[E_{x} = \mathrm{Re}(A e^{-i \omega t}), \quad E_{y} = \mathrm{Re}(iA e^{-i \omega t}).\]
+Therefore, for right polarization $E_{0y}/E_{0x} = i$. For left polarization the opposite direction of rotation can be obtained by changing the sign of $E_y$.
+\ans{Right polarization: $E_{0y}/E_{0x} = i$; left polarization: $E_{0y}/E_{0x} =- i$}
+
+\qbox{B2}{Show that for circular polarizations the relations $\vec{j} = \sigma_{\pm} \vec{E}$ hold and find the corresponding values of the conductivity $\sigma_{\pm}$. Express the answer in terms of the conductivities $\sigma_{xx}$ and $\sigma_{xy}$.}{0.5}
+
+First we substitute the field with right polarization, i.e.\ $E_{0x} = A$, $E_{0y }= iA$, into the formula for the current density:
+\[j_{0x} = \sigma_{xx} A + i \sigma_{xy} A, \quad j_{0y} = - \sigma_{xy} A + i \sigma_{xx} A.\]
+Here in the second equality the relation between the conductivities was used. From this we obtain $j_{0y} = i j_{0x}$, and hence
+\[\vec{j} = (\sigma_{xx} + i \sigma_{xy}) \vec{E}, \quad \sigma_{+} =\sigma_{xx} + i \sigma_{xy}.\]
+The analogous calculation for left polarization differs only in the sign in front of $\sigma_{xy}$.
+\ans{\[\sigma_{+} =\sigma_{xx} + i \sigma_{xy}, \quad \sigma_{-} =\sigma_{xx} - i \sigma_{xy}\]}
+
+\qbox{B3}{For a medium with the relation $\vec{j} = \sigma(\omega) \vec{E}$, determine the permittivity $\varepsilon(\omega)$ and the corresponding refractive index $n$; express the answer in terms of $\sigma$, $\omega$ and fundamental constants.}{0.4}
+
+The electric displacement vector is expressed through the electric field and the polarization vector by the relations
+\[\vec{D} = \varepsilon_0 \varepsilon \vec{E}  = \varepsilon_0 \vec{E} + \vec{P}.\]
+Hence
+\[\vec{P} = \varepsilon_0 (\varepsilon - 1) \vec{E}.\]
+We express the current density through the derivative of the polarization vector and compare it with the expression in terms of the conductivity:
+\[\vec{j} = - i \omega  \varepsilon_0 (\varepsilon - 1) \vec{E} = \sigma \vec{E}.\]
+From this we obtain
+\ans{\[\varepsilon = 1 + \frac{i \sigma}{\varepsilon_0 \omega}, \quad n = \sqrt{\varepsilon} = \sqrt{1 + \frac{i \sigma}{\varepsilon_0 \omega}}\]}
+
+\qbox{B4}{Assuming that the refractive indices are close to $1$, find the difference between the refractive indices for waves with right and left polarization, $\Delta n = n_{+} - n_{-}$. Express the answer in terms of $\omega$, $\sigma_{xx}$, $\sigma_{xy}$ and fundamental constants.}{0.5}
+
+Since the refractive index is close to 1, the expression from the previous question can be expanded to first order; for the circular polarizations we obtain
+\[n_{\pm} = 1 + \frac{i \sigma_{\pm}}{2 \varepsilon_0 \omega} = 1 + \frac{i (\sigma_{xx} \pm i \sigma_{xy})}{2 \varepsilon_0 \omega}.\]
+Calculating the difference, we find
+\[\Delta n  = \frac{i (\sigma_{xx} + i \sigma_{xy})}{2 \varepsilon_0 \omega} - \frac{i (\sigma_{xx} - i \sigma_{xy})}{2 \varepsilon_0 \omega} = - \frac{\sigma_{xy}}{\varepsilon_0 \omega}.\]
+Note that the conductivity $\sigma_{xx}$ cancels in first order.
+\ans{\[\Delta n = - \frac{\sigma_{xy}}{\varepsilon_0 \omega}.\]}
+
+\qbox{B5}{Let a plane monochromatic linearly polarized wave be incident on a layer of the medium of thickness $h$. The boundaries of the medium are perpendicular to the $z$ axis, and the wave propagates along the $z$ axis. Show that after passing through the medium the direction of polarization is rotated by an angle $\theta_F$. Express this angle in terms of $h$, $\sigma_{xy}$ and fundamental constants.}{0.8}
+
+Without loss of generality we may assume that the wave is initially polarized along the $x$ axis, with amplitude $A$. We represent it as a superposition of two circularly polarized waves, writing the complex amplitude vectors as columns:
+\[\vec{E}_{0} = \begin{pmatrix} A \\ 0\end{pmatrix} = \frac{A}{2} \begin{pmatrix} 1 \\ i \end{pmatrix} + \frac{A}{2} \begin{pmatrix} 1 \\ -i \end{pmatrix}.\]
+After passing through the medium, the different circular polarizations acquire different phases; the field amplitude after passing through the medium is
+\[\vec{E}_1 = \frac{A}{2} \begin{pmatrix} 1 \\ i \end{pmatrix} e^{i k n_+ h}+ \frac{A}{2} \begin{pmatrix} 1 \\ -i \end{pmatrix} e^{i k n_- h}.\]
+Here $k$ is the wave number in vacuum. Taking out the common phase $\Delta \varphi_0 = kh (n_+ + n_-)/2$, we obtain
+\[\vec{E}_1 = e^{i \Delta \varphi_0} \frac{A}{2} \begin{pmatrix} e^{i k \Delta n h/2} +  e^{-i k \Delta n h/2}\\ i (e^{i k \Delta n h/2} -  e^{-i k \Delta n h/2})\end{pmatrix} = A e^{i \Delta \varphi_0} \begin{pmatrix} \cos \frac{k h \Delta n}{2} \\ - \sin\frac{k h \Delta n}{2} \end{pmatrix}.\]
+We have obtained an expression for linear polarization rotated by the angle
+\[\theta_F = - \frac{k \Delta n h}{2}.\]
+The $-$ sign means that the rotation is clockwise. Substituting the expression for the difference of the refractive indices and using the relation between the frequency and the wave number in vacuum, $\omega  = c k$, we obtain
+\[\theta_F = \frac{k h \sigma_{xy}}{2 \varepsilon_0 \omega} = \frac{\sigma_{xy} h}{2 \varepsilon_0 c}.\]
+\ans{\[\theta_F = \frac{\sigma_{xy} h}{2 \varepsilon_0 c}\]}
+
+\begin{center}\phimg[230pt]{sfigs/img1.png}\end{center}
+
+The same result for the angle of rotation can be obtained using vector diagrams. A linearly polarized wave can be represented as a superposition of two circularly polarized waves of equal amplitudes. These waves can be represented as a pair of vectors in the $xy$ plane rotating counterclockwise and clockwise, respectively. The oscillations in the linearly polarized wave then occur along the bisector of the angle between the two circular-polarization vectors; initially this is the $x$ axis. After passing through the medium, an additional phase difference $\Delta \varphi$ arises between the circularly polarized waves. This means that, for the same position of the vector of the left-polarized wave, the vector of the right-polarized wave is rotated by $\Delta \varphi = - k h \Delta n$. The $-$ sign is due to the fact that the oscillation has the form
+\[\operatorname{Re} e^{-i \omega t + i kh\Delta n} = \cos (\omega t - \Delta \varphi).\]
+The resulting oscillation is still the sum of two circularly polarized waves of equal amplitudes, but the bisector between their vectors is rotated by the angle $\theta_F = \Delta \varphi/2$, which coincides with the answer found earlier.
+
+\qbox{B6}{Using the result of question \textbf{A3}, obtain a real expression for the angle of rotation of the plane of polarization $\theta_F$. Keep the real part of the expression obtained above. Express the answer in terms of $D$, $h$, $\tau$, $\omega_B$, $\omega$ and fundamental constants.}{0.5}
+
+We substitute the expression for the conductivity:
+\[\theta_F = - \frac{D \omega_B h}{2 \varepsilon_0 c}\frac{1}{(-i\omega + 1/\tau)^2 + \omega_B^2}.\]
+The rotation of the plane of polarization is due to the real part of this expression. To isolate it, we expand the brackets in the denominator and multiply the numerator and the denominator by the complex conjugate:
+\[\frac{1}{(-i\omega + 1/\tau)^2 + \omega_B^2} = \frac{1}{\omega_B^2 + 1/\tau^2- \omega^2 - 2 i \omega/\tau} = \frac{\omega_B^2 + 1/\tau^2- \omega^2 + 2 i \omega/\tau}{(\omega_B^2 + 1/\tau^2- \omega^2)^2 +4 \omega^2/\tau^2}.\]
+Taking the real part, we obtain
+\ans{\[\theta_F = - \frac{D \omega_B h}{2 \varepsilon_0 c}\frac{\omega_B^2 + 1/\tau^2- \omega^2 }{(\omega_B^2 + 1/\tau^2- \omega^2)^2 +4 \omega^2/\tau^2}.\]}
+
+\qbox{B7}{In general, the refractive indices for both circular polarizations will contain different imaginary parts, which in general leads to elliptical polarization. Let the parameters of the system be such that $kn_+h = 0.73 +0.18i$, $k n_- h = 1.17 + 0.35i$, where unimportant terms that are multiples of $2\pi$ have been dropped. Here $k$ is the wave number in vacuum. The polarization of the incident wave is directed along the $x$ axis. Find the ratio of the semi-axes $a/b$ and the angle $\psi$ between the major semi-axis and the $x$ axis for the ellipse of the final polarization.}{1.5}
+
+As in the previous part, the difference of the real parts of the products $kh (n_+ - n_-)$ leads to a change in the direction of polarization, with the angle of rotation
+\[\psi_1 = - \frac{k h}{2}\mathrm{Re} \Delta n = 0.22 ~\text{rad} \approx 12.6^\circ.\]
+We choose the new axis $x'$ along the rotated direction of polarization, and $y'$ perpendicular to it. The difference of the imaginary components leads to a change in the amplitudes of the circular polarizations, so in the rotated axes the complex amplitude has the form (we ignore the unimportant common phase)
+\[\vec{E}_1 = \frac{A}{2} \begin{pmatrix} 1\\ i \end{pmatrix} e^{- \gamma_1} +  \frac{A}{2} \begin{pmatrix} 1\\ -i \end{pmatrix} e^{-\gamma_2} = \frac{A}{2} \begin{pmatrix} e^{- \gamma_1} + e^{-\gamma_2} \\ i(e^{-\gamma_1} - e^{-\gamma_2})\end{pmatrix}.\]
+{\sloppy Here the exponents $\gamma$ are determined by the imaginary parts of the expressions from the statement: $\gamma_1 = k h \mathrm{Im}\, n_+ = 0.18$, $\gamma_2 = k h \mathrm{Im}\, n_- = 0.35$. After taking the attenuation into account, the phase shift between the oscillations along the $x'$ and $y'$ axes is still $\pi/2$, so these axes coincide with the principal axes of the polarization ellipse. Hence the ratio of the axes is\par}
+\[\frac{a}{b} = \frac{e^{-\gamma_1} + e^{- \gamma_2}}{e^{-\gamma_1} - e^{- \gamma_2}} \approx 11.8,\]
+and the major axis is rotated by the angle $\psi = \psi_1$ relative to the original axis.
+\ans{\[\psi \approx 0.22 ~\text{rad} \approx 12.6^\circ, \quad \frac{a}{b} \approx 11.8, \quad \frac{b}{a} \approx 0.0845\]}
+
+\parthead{Part C}
+
+\qbox{C1}{Find the frequency $\omega_B$ of motion of an electron with energy $\varepsilon_F$ in a magnetic field. Express the answer in terms of $v_F$, $q$, $B$, $\varepsilon_F$.}{0.5}
+
+Since the standard expression for the Lorentz force applies, the magnetic force acting on the electron is equal in magnitude to $qv_F B$ and is directed perpendicular to the velocity. The magnitude of the electron's momentum remains constant by the law of conservation of energy, so the motion takes place along a circle, and the law of change of momentum has the form
+\[\omega_B p= q v_F B.\]
+Substituting the expression for the magnitude of the momentum, $p = \varepsilon_F/v_F$, we find
+\ans{\[\omega_B = \frac{q v_F^2 B}{\varepsilon_F}\]}
+
+\qbox{C2}{Having analysed the graph given, determine the parameters $D_2$, $\tau$ and $\omega_B$ for the graphene sample studied. The magnetic field is $B = 7~\mathrm{T}$. When analysing the graph, you may assume that $\omega_B \tau \gg 1$.}{1.5}
+
+We will analyse the graph using the formula from \textbf{B6} with the substitutions indicated in the statement:
+\[\theta_F =  C\frac{1 +\tau^2( \omega_B^2 - \omega^2) }{(1 +\tau^2( \omega_B^2 - \omega^2))^2 +4 \omega^2\tau^2}, \quad C = \frac{D_2 \omega_B  \tau^2}{2 \varepsilon_0 c}.\]
+The overall sign is unimportant, since the direction of rotation is not specified. Because of the condition $\omega_B^2 \tau \gg 1$, the 1 can be neglected in the numerator and in the first bracket of the denominator:
+\[\theta_F =  C\frac{ \omega_B^2 - \omega^2}{\tau^2(\omega^2 - \omega_B^2)^2 +4 \omega^2}.\]
+
+The angle of rotation vanishes at $\omega^2 = \omega_B^2$. From the graph it can be seen that in the region of negative $\theta_F$ there is a maximum of the magnitude of the rotation angle. Let us find its position analytically. To do this, we introduce the auxiliary variable $y =  \omega_B^2 - \omega^2$. The rotation angle is expressed through it as
+\[\theta_F = C \frac{y}{y^2 \tau^2 + 4\omega_B^2 - 4 y} = \frac{C}{y \tau^2 + \frac{4 \omega_B^2}{y}- 4}.\]
+The denominator is minimal at $y = \pm 2 \omega_B/\tau$; for the maximum of the magnitude on the graph $\omega > \omega_B$, and the negative root must be chosen. The corresponding value of the angle is
+\[\theta_1 =- \frac{C}{ 4 (\omega_B \tau + 1)}\]
+From the graph, zero and the maximum of the magnitude correspond to the frequencies
+\[f_0 \approx 4.7 ~\text{THz}, \quad f_{\text{max}} \approx 6.5~\text{THz}.\]
+From this we immediately find $\omega_B = 2\pi f_0 \approx  29.5 \cdot10^{12} ~\text{s}^{-1}$. From the position of the maximum,
+\[(2\pi f_{\text{max}})^2 = \omega_B^2 + \frac{2 \omega_B}{\tau},\]
+whence we find
+\[\frac{1}{\tau} = 13.5\cdot 10^{12} ~\text{s}^{-1}, \quad \tau = 7.4 \cdot 10^{-14} ~\text{s}.\]
+The value $\omega_B \tau \approx 2$ is not very large; however, in calculating the position of the maximum the square of this expression enters the answer, which gives an error of the order of $20\%$.
+
+From the value at the maximum, $\theta_1 \approx -0.055$, we find
+\[C \approx 0.70,\]
+and obtain the Drude weight
+\[D_2 = \frac{2 \varepsilon_0 c}{\omega_B \tau^2} C \approx 2.3\cdot 10^{10} ~\text{C} ^2\cdot \text{kg}^{-1} \cdot \text{m}^{-2}.\]
+
+\qbox{C3}{Using the results of the previous question, determine the values of $\varepsilon_F$ (in electronvolts) and $v_F$.}{0.5}
+
+Using the value of $D_2$, we find
+\[\varepsilon_F = \frac{2\hbar^2}{q^2} D_2 \approx 0.125 ~\text{eV}.\]
+From the formula for the frequency of motion in a magnetic field,
+\[v_F = \sqrt{\frac{\varepsilon_F \omega_B}{q B}} \approx 0.7 \cdot 10^6~\text{m}/\text{s}.\]
+
+\parthead{Part D}
+
+\qbox{D1}{Let natural light of intensity $I_0$ be incident on the system from the left. Find the intensity $I_1$ of the radiation at the exit from the system. Also find the intensity $I_2$ at the exit if the same natural light is incident on the system from the right. For what values of $B_z$ will the ratio of intensities $I_2/I_1$ be minimal?}{1.0}
+
+After passing through the first polaroid the intensity decreases by a factor of 2, and the polarization is directed along the $x$ axis. During the motion along the $z$ axis the polarization rotates by the angle $\varphi$ towards the $y$ axis, and the intensity of the transmitted light will be
+\[I_1 = \frac{I_0}{2} \cos^2 (\psi - \varphi) = \frac{I_0}{2} \cos^2 (\psi - V h B).\]
+When the light travels in the opposite direction, the direction of rotation of the polarization changes, so the expression for the intensity is
+\[I_2 = \frac{I_0}{2} \cos^2 (\psi + \varphi) = \frac{I_0}{2} \cos^2 (\psi + V h B).\]
+The ratio $I_2/I_1$ is minimal when there is no transmitted light and $I_2 = 0$. This is achieved for
+\[\psi + Vh B = \frac{\pi }{2} + \pi m,\]
+\ans{\[B = \frac{\psi - \pi/2 - \pi m}{V h}.\]}
+
+\end{document}

@@ -1,6 +1,4 @@
 \documentclass[11pt,a4paper]{article}
-% Shared preamble for RuPhO English problem statements (match T1 2026 style).
-% Use: \input{latex/rupho_en_preamble.tex} after \documentclass.
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -12,11 +10,9 @@
 \usepackage{hyperref}
 
 \captionsetup{font=small,labelfont=bf,skip=6pt}
-
 \setlist[itemize]{leftmargin=1.2cm}
 \setlist[enumerate]{leftmargin=1.2cm}
 
-% One outer box per subproblem: [id | statement | points] (no inner rules)
 \newcommand{\problembox}[3]{%
   \par\addvspace{0.42em}%
   \noindent
@@ -32,89 +28,122 @@
   \par\addvspace{0.32em}%
 }
 
-
-\title{\textbf{Physics of raindrops}}
-\author{\normalsize X24 (2024) --- English translation}
+\title{\textbf{Tidal locking phenomenon}}
+\author{\normalsize X23 (2023) --- English translation}
 \date{}
 \begin{document}
 \maketitle
 
-The mechanism of cloud formation can be summarized as follows. Moist air rises and cools with altitude, causing water vapor to become supersaturated, that is, its partial pressure becomes greater than the saturated vapor pressure at the corresponding temperature. In this case, water vapor begins to condense and form water droplets. As long as these droplets are small enough, they fall slowly enough and remain in the cloud. If the size of the drops is large enough that they can reach the Earth without evaporating, it begins to rain. This problem examines the mechanism of droplet formation in supersaturated water vapor and their further growth due to diffusion.
+If an isolated spherical planet is covered with a thin layer of liquid, the shape of the liquid surface tends to be spherical due to the principle of minimum potential energy. If other bodies are present nearby, they distort the liquid surface shape through tidal forces, which arise because different parts of the liquid are attracted to the external body with different forces. These forces cause the tides observed on planetary surfaces.
 
-The following notation and numerical values are used in the problem: 
-\begin{itemize}
-    \item $\sigma = 7.5 \cdot 10^{-2} ~\text{N}/\text{m}$ -- coefficient of surface tension of water;
-    \item $T = 283~\text{K}$ -- atmospheric temperature;
-    \item $p_s = 1.23~\text{kPa}$ -- pressure of saturated water vapor at the considered atmospheric temperature;
-    \item $\rho_s$ -- density of saturated water vapor at a given temperature;
-    \item $p_v$, $\rho_v$ -- pressure and density of water vapor in the atmosphere;
-    \item $\varphi = \rho_v/\rho_s = p_v/p_s$ -- water vapor supersaturation coefficient;
-    \item $\rho_L = 1.0 \cdot 10^3 ~\text{kg}/\text{m}^3$ -- density of water;
-    \item $\mu = 0.018 ~\text{kg}/\text{mol}$ -- molar mass of water;
-    \item $m$ -- mass of water molecules;
-    \item $k = 1.38 \cdot 10^{-23}~\text{J}/\text{K}$ -- Boltzmann constant;
-    \item $L = 2.48 ~\text{MJ}/\text{K}$ -- specific heat of water vaporization;
-    \item $R = 8.31~\text{J}/(\text{mol} \cdot \text{K})$ -- universal gas constant;
-    \item $N_A = 6.02 \cdot 10^{23}~\text{mol}^{-1}$ -- Avogadro's constant
-\end{itemize}
-. Water vapor can be considered an ideal gas in all parts of the problem.
+The problem considers the following system. Two homogeneous spherical bodies (planets) with masses $m$ (small body) and $M$ (large body, $M>m$) move in circular orbits around their common centre of mass. The distance between the centres is $L$, the radius of the large body is $R$ ($L\gg R$), and the small body is treated as a point mass. The surface of the large body is covered with a thin layer of liquid of density $\rho$, whose shape is the object of study. You must determine the shape of the large body's surface during synchronous rotation (when the orbital angular velocity equals the large body's spin angular velocity), and then describe the dynamics of tidal capture, i.e.\ the transition to synchronous rotation.
 
-\section*{Part A. Drops in a homogeneous atmosphere (4 points)}
+\section*{Part A. Synchronous rotation (2.7 points)}
 
-Let the atmosphere consist only of air and water vapor without impurities. When a drop forms, additional energy must be expended to create the surface of the water. Therefore, even in the case of supersaturated water vapor, the formation of droplets is complicated by the fact that at a small size the relative value of the surface energy is large.
+This part considers synchronous rotation: the large body spins with angular velocity $\omega$ equal to the orbital angular velocity.
 
-It is known from thermodynamics that for a process at constant energy its possibility is determined by the value of the Gibbs free energy $G$. The greater the free energy required, the less likely the process. Let us investigate how the free energy required for the formation of a drop depends on its radius $r$. To do this you will need the following facts: The free energy of a liquid surface of area $A$ is equal to $\Delta G_{surf} = \sigma A$, $\sigma$ is the coefficient of surface tension. The free energy of one mole of saturated water vapor is equal to the free energy of a mole of water (ignoring surface energy) at the same temperature and pressure. The difference between the free energy of one mole of supersaturated water vapor and saturated water vapor at the same temperature is $\Delta G_v= R T \ln \varphi$ ($\varphi = \rho_v/\rho_s > 1$ is the steam supersaturation coefficient). The free energy of water vapor is proportional to its amount of matter.
+\problembox{A1}{Obtain an exact expression for the orbital angular velocity $\omega$. Express your answer in terms of $G$, $m$, $M$ and $L$.}{0.70}
 
-\problembox{A1}{Find the change in the free energy of water vapor if a drop of radius $r$ is formed from it. Express your answer in terms of $r$, $\sigma$, $\varphi$, $R$, $T$, $\rho_L$, $\mu$.}{1.00}
+Let us work in the non-inertial frame tied to the centre $O$ of the large body, rotating so that the small body is at rest. The acceleration in a non-inertial frame with origin $O$ moving with acceleration $\vec{a}_0$, whose axes rotate with angular velocity $\vec{\omega}$ and angular acceleration $\vec{\varepsilon}$, is
+$$\vec{a}_\text{rel}=\vec{a}-\vec{a}_0+\omega^2\vec{r}_\perp -[\vec{\varepsilon}\times\vec{r}]-2[\vec{\omega}\times\vec{v}_\text{rel}].$$
+Here $\vec{a}$ is the acceleration in the inertial frame, $\vec{r}_\perp$ is the component of the particle's position vector perpendicular to the rotation axis, and $\vec{v}_\text{rel}$ is the particle's velocity relative to the non-inertial frame. Throughout all parts of the problem include only the first three terms:
+$$\vec{a}_\text{rel}\approx\vec{a}-\vec{a}_0+\omega^2\vec{r}_\perp.$$
+Since the problem is planar, take $\vec{r}_\perp=\vec{r}$ unless stated otherwise.
 
-\problembox{A2}{Find the critical value of the droplet radius $r_c$ at which $\Delta G$ is maximum, as well as the corresponding value $\Delta G_c$. Express your answer using $\sigma$, $\varphi$, $R$, $T$, $\rho_L$, $\mu$. Find the numerical value of $r_c$ at $\varphi = 1.01$.}{0.80}
+Let $O$ denote the centre of the large body. Throughout the problem (unless stated otherwise) we study the shape of the large body's surface in the cross-section perpendicular to the orbital rotation axis that contains the small body and $O$. Consider a point $P$ on the large body's surface lying on a ray from $O$ at angle $\theta$ to the line joining the small body to $O$; let $r(\theta)$ denote the distance $OP$.
 
-Until the drop has reached the radius $r_c$, its growth is accompanied by an increase in free energy and is therefore unlikely. As soon as the radius exceeds the critical one, further growth will occur without difficulty with a decrease in free energy. Therefore, when studying the number of droplets generated, one can focus on droplets of the critical radius. A drop can form around any of the water molecules, but the probability of such a process is small and is determined by the required free energy. From statistical mechanics it follows that the concentration of centers around which condensation can actually occur is equal to $$ n_c = n e^{- \Delta G_c/ kT}, $$ where $n$ is the concentration of water molecules in the vapor, $\Delta G_c$ was found in the previous paragraph.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{T3_EN_assets/fig1.jpg}
+    \caption{}
+\end{figure}
 
-\problembox{A3}{Consider a drop of critical radius $r_c$. Determine the time $\tau$ during which the number of molecules in it will increase by $g$. Express your answer using $r_c$, $g$, $p_s$, $m$, $k$, $T$, $\varphi$. Assume that during the growth process the radius of the drop does not change; the evaporation of molecules from the drop can be neglected. It is known that $$ dN = dt\, dS \frac{p_v}{\sqrt{2\pi m k T}} $$ molecules. Here $p_v$ is the vapor pressure, $m$ is the mass of the molecules, $T$ is the gas temperature, falling on the surface area $dS$ in time $dt$.}{0.70}
+\problembox{A2}{Obtain an exact expression for the gravitational potential difference $\Delta\varphi_\text{grav}=\varphi_{\text{grav},P}-\varphi_{\text{grav},O}$ between points $P$ and $O$ due to the small body. Express your answer using $G$, $m$, $L$, $\theta$ and $r(\theta)$.}{0.20}
 
-We will consider time $\tau$ to be the characteristic time of growth of droplets from the embryo. During time $\tau$, all nuclei present in the system turn into drops of critical radius, and in their place new nuclei appear in the same quantity.
+\problembox{A3}{Obtain an exact expression for the inertial-force potential difference $\Delta\varphi_\text{iner}=\varphi_{\text{iner},P}-\varphi_{\text{iner},O}$ between $P$ and $O$. Express your answer using $G$, $m$, $M$, $L$, $\theta$ and $r(\theta)$.}{0.50}
 
-\problembox{A4}{Find the number of drops $J$ that are formed per unit time in a unit volume of supersaturated water vapor. Express your answer in terms of $\sigma$, $\varphi$, $p_s$, $r_c$, $T$, $g$.}{0.60}
+Write the surface shape as $r(\theta)=R+h(\theta)$, where $h(\theta)\ll R$ and $h(\pi/2)=0$.
 
-\problembox{A5}{From the results of the previous paragraph it follows that the rate of droplet formation very much depends on the steam supersaturation coefficient. Determine numerically the value of the vapor supersaturation coefficient $\varphi$, at which one drop per second is born at a temperature $T = 283~\text{K}$ in $1~\text{cm}^3$ air. Consider that $g = 100$. The remaining numerical data are given at the beginning of the problem.}{0.90}
+\problembox{A4}{Find $h(\theta)$. Express your answer in terms of $m$, $M$, $R$, $L$ and $\theta$, simplified as much as possible. Sketch qualitatively the surface shape in the cross-section under study and on the same figure sketch the unperturbed surface. \textit{Hint: use the approximation} $$\frac{1}{\sqrt{1+a^2-2a\cos\theta}}\approx 1+a\cos\theta+\frac{a^2(3\cos^2\theta-1)}{2}.$$}{1.30}
 
-\section*{Part B. Diffusion growth of droplets (4 points)}
+\section*{Part B. Oscillating surface (3.8 points)}
 
-In this part we will use the following notations (in addition to those given at the beginning of the problem): 
-\begin{itemize}
-    \item $\rho_v$ -- density of water vapor at a large distance from the drop;
-    \item $\rho_r$ -- density of water vapor near the surface of the drop;
-    \item $\rho_s$ -- density of saturated water vapor at atmospheric temperature at a large distance to a drop;
-    \item $T = 283~\text{K}$ -- atmospheric temperature at a large distance to the drop;
-    \item $T_r$ -- drop temperature;
-    \item $K =2.40 \cdot 10^{-2} ~\text{J}/ (\text{m} \cdot \text{s} \cdot \text{K})$ -- air thermal conductivity coefficient;
-    \item $D = 2.36 \cdot 10^{-5}~\text{m}^2/\text{s}$ -- diffusion coefficient of water vapor in air;
-    \item $r$ -- drop radius;
-    \item $M$ -- drop mass.
-\end{itemize}
+We have studied the steady state. Now we investigate the transient processes that lead to equalisation of the orbital angular velocity and the spin angular velocity of the large body.
 
-The drop grows due to diffusion. The rate of change in the mass of the drop and the rate of heat removal are given by the relations $$ \frac{dM}{dt} = 4 \pi r D (\rho_v - \rho_r); \quad \frac{dQ}{dt} = 4\pi Kr (T_r - T). $$ We assume that the temperature of the drop during its growth remains constant, and all the heat is released only due to the condensation of water.
+In this part the large body's spin angular velocity $\Omega$ is treated as constant. We move to the non-inertial frame tied to $O$ and rotating with angular velocity $\Omega$, and study the same cross-section as in Part A. Define:
+$$\omega_1=\omega-\Omega.$$
+We need the component $F_\tau$ of the net force directed along $\vec{e}_\theta$. It is determined by the inertial forces and the gravitational pull of the small body, and depends on angle $\theta$ and time $t$. We measure time $t$ from the instant shown in the figure.
 
-\problembox{B1}{For saturated vapor in equilibrium with a liquid, express the derivative of pressure with respect to temperature $dp_s/dT$ in terms of $p_s$, $L$, $R$, $T$, $\mu$. Using the result obtained, find the relative change in the density of saturated water vapor $\Delta \rho_s/\rho_s$ with a small change in temperature $\Delta T$. Express your answer using $\Delta T$, $T$, $L$, $\mu$, $R$. You can use the relationship between small changes in pressure, density and temperature of an ideal gas $$ \frac{\Delta p_s}{p_s} = \frac{\Delta \rho_s}{\rho_s} +\frac {\Delta T}{T}. $$}{0.80}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{T3_EN_assets/fig2.jpg}
+    \caption{}
+\end{figure}
 
-\problembox{B2}{Express $dQ/dt$ in terms of $dM/dt$ and $L$.}{0.20}
+\problembox{B1}{Show that the tangential force component $F_\tau(t,\theta)$ acting on a fluid particle of mass $\Delta m$ at angle $\theta$ on the large body's surface can be written as $$F_\tau(t,\theta)=\Delta m\,\alpha\sin(2\omega_1 t-2\theta).$$ Find $\alpha$. Express your answer in terms of $G$, $m$, $L$ and $r(\theta)$. \textit{Note: use the result of A4.}}{0.50}
 
-\problembox{B3}{Using the result of the previous paragraph and the heat equation, express the temperature difference between the drop and the atmosphere, $T_r- T$, in terms of $dM/dt$, as well as $r$, $L$, $K$.}{0.30}
+From the angular momentum equation for a surface fluid element, its motion is equivalent to forced oscillations:
+$$\Delta m\,R^2\!\left(\ddot{\theta}+2\gamma\dot{\theta}+\omega_0^2(\theta-\theta_0)\right)=F_\tau(t,\theta)R,$$
+where $\gamma$ and $\omega_0$ are constants and $\theta_0$ is the equilibrium position. Assume $\omega_0\gg\sqrt{Gm/L^3}$. Throughout assume $\theta-\theta_0\ll 1$ so that $F(t,\theta)\approx F(t,\theta_0)$.
 
-\problembox{B4}{We assume that near the surface of the drop the density of water vapor is equal to the density of saturated vapor at the temperature of the drop. Assuming the temperature and density differences are small and using the results B1, B3, express the ratio $(\rho_r - \rho_s)/\rho_s$ ($\rho_r$ is the vapor pressure near the surface of the drop) in terms of $L$, $r$, $K$, $\mu$, $R$, $T$ and $dM/dt$.}{0.30}
+\problembox{B2}{Show that the solution $\theta(t,\theta_0)$ takes the form $$\theta(t)=\theta_0+A\sin(2\omega_1 t-2\theta_0-\varphi_0).$$ Find $A$ and $\varphi_0$. Express your answers in terms of $G$, $m$, $L$, $\gamma$, $\omega_0$, $\omega$, $\Omega$ and $\theta_0$.}{0.80}
 
-\problembox{B5}{Using the diffusion equation, express the ratio $(\rho_r - \rho_v)/\rho_s$ in terms of $dM/dt$, $r$, $D$, $\rho_s$.}{0.30}
+For convenience define $\varphi_1=2\theta_0+\varphi_0$, so that
+$$\theta(t,\theta_0)=\theta_0+A\sin(2\omega_1 t-\varphi_1).$$
 
-\problembox{B6}{By excluding the vapor density near the surface of the drop $\rho_r$ from the answers in the two previous paragraphs, you obtain an expression for $dM/dt$. Express your answer in terms of $\varphi$, $\mu$, $R$, $T$, $D$, $p_s$, $L$, $K$, $r$.}{0.60}
+To find $h(t,\theta)$ write it as $h(t,\theta)=h_0+h'(t,\theta)$ with $h'(t,\theta)\ll h_0$. Consider a rectangular parallelepiped with sides $h$, $Rd\theta_0$ and $dz$ corresponding to angle $\theta_0$, where $dz$, $\theta_0$ and $d\theta_0$ are constants. The volume of water in this element is $dV=hR\,d\theta_0\,dz$. This volume changes because liquid enters and exits through the $h\,dz$ faces at different velocities, altering the height $h$. Assume no flow through the $hR\,d\theta_0$ faces. The liquid is incompressible.
 
-\problembox{B7}{The rate of increase in the radius of the drop has the form $$ \frac{dr}{dt} = \frac{\xi}{r^k}. $$ Determine $k$ and $\xi$, express the answer in terms of $\varphi $, $\rho_L$, $\mu$, $R$, $T$, $D$, $p_s$, $L$, $K$.}{0.50}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{T3_EN_assets/fig3.jpg}
+    \caption{}
+\end{figure}
 
-\problembox{B8}{Find the dependence of the radius of the drop on time. The initial radius of the drop is $r_0$. Express your answer in terms of $r_0$, $\xi$, $t$.}{0.50}
+\problembox{B3}{Obtain an expression for the rate of change $\dot{h}'(t,\theta_0)$ at time $t$ at angle $\theta_0$. Express your answer in terms of $h_0$ and $\dfrac{d\dot{\theta}}{d\theta_0}$.}{0.40}
 
-\problembox{B9}{Let the initial radius of the drop be $r_0 = 0.7~\mu\text{m}$. Find the numerical value of the time during which it will grow to size $r_1 = 10~\mu\text{m}$ with a supersaturation coefficient $\varphi = 1.1$. The remaining numerical values are given at the beginning of this part.}{0.50}
+\problembox{B4}{Assuming the oscillation amplitude of $h'$ is the same for all $\theta_0$, find $h(t)$. Express your answer in terms of $h_0$, $A$, $\omega_1$, $\varphi_1$ and $t$.}{0.30}
+
+\problembox{B5}{At time $t$, determine the angles $\theta_0$ corresponding to the maximum of $h(t,\theta_0)$. Express your answers in terms of $\omega_1$, $t$ and $\varphi_0$.}{0.40}
+
+To find the torque on the large body, consider an arbitrary cross-section at angle $\beta$ from the spin axis; the cross-sectional radius is $r=R\sin\beta$. To describe $\theta(t,\theta_0,\beta)$ and $h'(t,\theta_0,\beta)$ it suffices to replace $R$ everywhere by $R\sin\beta$.
+
+\problembox{B6}{Find the torque $M_z$ exerted by the small body on the large body's liquid surface about the $z$-axis. Express your answer in terms of $G$, $m$, $\rho$, $R$, $h_0$, $L$, $A$ and $\varphi_0$.}{1.40}
+
+\section*{Part C. Tidal locking in the Earth–Moon system (3.5 points)}
+
+Tidal locking is the equalisation of the orbital and spin angular velocities. In this part you will determine the model parameters $\omega_0$ and $\gamma$ from Part B and estimate the timescale for tidal locking in the Earth–Moon system.
+
+Take the following data as known:
+\begin{enumerate}
+    \item Earth's mass: $M = 5.97\cdot10^{24}~\text{kg}$
+    \item Moon's mass: $m = 7.36\cdot10^{22}~\text{kg}$
+    \item Earth's radius: $R = 6.38\cdot10^{6}~\text{m}$
+    \item Water density: $\rho = 1.00\cdot10^{3}~\text{kg/m}^3$
+    \item Gravitational constant: $G = 6.67\cdot10^{-11}~\text{N}\cdot\text{m}^2/\text{kg}^2$
+    \item Current Earth–Moon distance: $L_0 = 3.84\cdot10^{8}~\text{m}$
+    \item Current Earth spin rate: $\Omega_0 = 7.27\cdot10^{-5}~\text{s}^{-1}$
+\end{enumerate}
+
+\problembox{C1}{Find the orbital angular velocity $\omega_\text{sync}$ and the Earth–Moon distance $L_\text{sync}$ at synchronous rotation. Express your answers in terms of $m$, $M$, $R$, $G$, $L_0$, $\Omega_0$ and find numerical values. \textit{Note: at synchronous rotation, the angular momentum of Earth's spin may be neglected.}}{0.80}
+
+\problembox{C2}{The Earth–Moon distance is currently increasing at $\dot{L}_0=1~\text{cm/yr}$. Find the mean angular acceleration of the Earth $\dot{\Omega}_0$. Express your answer in terms of $m$, $M$, $R$, $G$, $L_0$, $\Omega_0$, $\dot{L}_0$ and give a numerical value.}{0.70}
+
+To determine $\omega_0$ and $\gamma$ numerically, use the following additional data:
+\begin{enumerate}
+    \item The current tide lags behind the Moon by $\beta=3^\circ$ in the direction of the Moon's orbital motion relative to Earth (the lag implies $\omega_0>2|\omega_1|$).
+    \item The current difference between high and low tide heights is $0.24~\text{m}$.
+    \item The mean depth of the World Ocean is $h_0=3.74~\text{km}$.
+\end{enumerate}
+
+\problembox{C3}{Find numerical values of $\omega_0$ and $\gamma$.}{0.80}
+
+\problembox{C4}{Within this model, find the angular acceleration $\dot{\Omega}_{0,\text{mod}}$ of the Earth from the result of B6. Compare it with $\dot{\Omega}_0$ from C2 and draw a conclusion about the applicability of the model (consider it applicable if the two values agree within a factor of 10).}{0.50}
+
+Tidal locking in the Earth–Moon system proceeds in two stages: (1) a relatively rapid transition to orbital rotation at angular velocity $\omega_\text{sync}$, during which the Earth–Moon distance stays close to $L_\text{sync}$; (2) a slow equalisation of the orbital and spin angular velocities of the Earth. The characteristic time of the second stage $\tau_2$ is the timescale for tidal locking.
+
+\problembox{C5}{Estimate the numerical value of $\tau_2$. Express your answer in years.}{0.70}
 
 \vspace{1em}
-\noindent\textit{Source:} \url{https://pho.rs/p/3732}
+\noindent\textit{Source:} \url{https://pho.rs/p/3134}
 
 \end{document}

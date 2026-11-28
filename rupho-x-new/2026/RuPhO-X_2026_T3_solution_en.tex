@@ -1,0 +1,238 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qneedlines}{7}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Problems of Photography (8 points)}
+\end{center}
+\vspace{13.4pt}
+
+%================ PART A
+\parthead{Part A}
+
+\qbox{A1}{Find the position and shape of the wire if its length is minimal.}{2.0}
+
+The image of the wire is symmetric with respect to $Y$, so the wire lies in the $xy$ plane. Note that each point of the wire gives on the screen either a point (if the camera is focused on this point) or a circle (from the similarity of cones).
+
+\phimg[300pt]{sfigs/img1.png}
+
+Let us find the position of the circle and its size for a point with coordinates $(x,y,0)$. The coordinates of the centre of the circle, from similar triangles:
+\[\left(Y,Z\right) = \left(\cfrac{yl}{x},0\right).\]
+For the diameter:
+\[\cfrac{d}{D} = \cfrac{a-l}{a} = 1-\cfrac{l}{a}.\]
+We substitute the value of $1/a$ from the thin lens formula:
+\[\cfrac{d}{D} = 1-l\left(\cfrac{1}{f}-\cfrac{1}{x}\right) = 1 - \cfrac{l\left(x-f\right)}{fx}.\]
+Let us find the dependence of $d$ on $Y$ for $Y>0$.
+
+\phimg[260pt]{sfigs/img2.png}
+
+By the problem statement, $\tan \theta = k$.
+\[d = 2Y\sin\theta = \frac{2k}{\sqrt{1+k^2}} \cdot Y = \gamma Y = \gamma \cdot \cfrac{yl}{x},\]
+where $\gamma = \frac{2k}{\sqrt{1+k^2}}$.
+
+We substitute this into the expression for $d$ obtained earlier:
+\[\cfrac{d}{D} = \cfrac{\gamma yl}{Dx} = 1 - \cfrac{l\left(x-f\right)}{fx}\]
+We express $y(x)$:
+\[y = \cfrac{Dx}{\gamma l} - \cfrac{D\left(x-f\right)}{\gamma f} = \cfrac{D}{\gamma} - \cfrac{Dx}{\gamma} \left(\cfrac{1}{f}-\cfrac{1}{l}\right) = \cfrac{D}{\gamma} - \cfrac{Dx\left(l-f\right)}{\gamma fl}.\]
+Note that since the wire is located in the region $x>0$ and the image of the point of the wire at the centre of the screen is a point, the camera is focused on one of the points of the wire, so $l > f$.
+
+Note that we have considered the case $a\geqslant l$; if this is not so, all the equations remain valid, but the sign of $d$ changes. That is, to consider $a < l$ it is enough to change the sign of $\gamma$ in the expressions obtained. Thus we find that the possible positions of the points that determine the shape of the image are
+\[y = \pm\cfrac{D\left(l-f\right)\sqrt{1+k^2}}{2k lf} \left(\cfrac{lf}{l-f}-x\right).\]
+The wire might contain further segments whose images are covered by the images of points on these lines, but then the wire would be longer, which contradicts the condition. Therefore it lies entirely on these lines.
+
+\phimg[260pt]{sfigs/img3.png}
+
+Note that the angular size of the parts $1'$ and $2'$ of the lines is less than $90^\circ$, so in the image they can give circles with a bounded segment of centre positions; moreover, for a fixed angular size the length of the wire on segments $1$ and $2$ is always smaller, so the wire has the shape of a corner formed by segments $1$ and $2$:
+\ans{\[y = \pm\cfrac{D\left(l-f\right)\sqrt{1+k^2}}{2k lf} \left(\cfrac{lf}{l-f}-x\right)\]for $x \in \left[0, \cfrac{lf}{l-f}\right]$.}
+
+%================ PART B
+\parthead{Part B}
+
+\qbox{B1}{Using a compass and an unmarked straightedge, construct on the answer sheets a straight line parallel to the direction of the puck's velocity. For convenience, you are given two additional identical sheets with the photograph. \textbf{If the compass is damaged or becomes blunt, a new one will not be issued!}}{2.0}
+
+Let us understand how the image is formed. We introduce coordinates $XY$ attached to the puck and denoting the position of a point on it, and $xy$ determining the position on the photograph. Let the speed of the line being captured by the camera at a given moment be $u$; the centre of the puck was photographed at the point $(x_0,y_0)$ at the moment $t_0$.
+
+\phimg[280pt]{sfigs/img4.png}
+
+Denote the angle between the velocity of the puck and the $x$ axis by $\alpha$. Let us find the coordinates on the photograph of an arbitrary point $(X,Y)$ of the puck. The moment at which this point is photographed:
+\[t = t_0 + \frac{Y}{u-v\sin\alpha}.\]
+The coordinates are
+\[x = x_0 + X + v\cos\alpha\left(t-t_0\right) = x_0+X+\frac{v\cos\alpha}{u-v\sin\alpha}Y,\]\[y = y_0 + u\left(t-t_0\right) = y_0+\frac{u}{u-v\sin\alpha}Y.\]
+Note that the coordinate transformation is linear. Hence straight lines on the puck are straight lines in the image.
+
+Let us construct the possible directions of the velocity. We obtain the image of the line $X=0$: to do this, draw horizontal lines; the image of $X = 0$ is the straight line passing through the midpoints of the intersections of the horizontal lines with the image of the puck (since for fixed $Y$, and correspondingly fixed $y$, the coordinates $x$ and $X$ differ only by a constant).
+
+\phimg[280pt]{sfigs/img5.png}
+
+Now we obtain a segment whose length equals the diameter. To do this it is enough to draw a horizontal segment through the centre of the image of $X=0$.
+
+\phimg[280pt]{sfigs/img6.png}
+
+Next, there are two possible ways the photograph can be taken, depending on the velocity of the puck. If $u > v\sin\alpha$, the top point of the image is the top point of the puck. Conversely, if $u < v\sin\alpha$, the top point of the image is the bottom point of the puck. Let us draw the initial and final positions of the puck depending on the ratio of the velocities.
+
+\noindent\begin{minipage}[t]{0.5\textwidth}\centering $u > v\sin\alpha:$\\[4pt]\includegraphics[width=230pt]{sfigs/img7.png}\end{minipage}%
+\begin{minipage}[t]{0.5\textwidth}\centering $u < v\sin\alpha:$\\[4pt]\includegraphics[width=170pt]{sfigs/img8.png}\end{minipage}
+
+\medskip
+Note that in this way we can obtain a possible direction of the velocity: we obtain the point $A$ by constructing a vertical segment of length $d$ with one end at the top point of the image of the puck; the velocity is directed along $\overrightarrow{AA'}$.
+\ans{\phimg[200pt]{sfigs/img9.png}}
+
+\qbox{B2}{Additionally using a graduated ruler, find the magnitude of the puck's velocity.}{1.0}
+
+It remains to determine the magnitude of the velocity. We have constructed the displacement of the point $A$ during the time $\tau$ in which the puck is captured. We can express this time through the total time of taking the photograph, $T$.
+
+\phimg[210pt]{sfigs/img10.png}
+
+\[\tau = \frac{l}{L}T=0.5\cdot T = 5\text{ ms}\]
+From the photograph we can determine the displacement of the puck:
+\[\frac{S_1}{d} = 2.24;\qquad\frac{S_2}{d} = 1.00.\]\[S_1 = 17.1\text{ cm};\qquad S_2 = 7.62\text{ cm}\]
+It remains to calculate the magnitude of the velocity, $v = S/\tau$.
+\ans{\[v_1 = 34.1\text{ m/s};\qquad v_2 = 15.2\text{ m/s}\]}
+
+%================ PART C
+\parthead{Part C}
+
+\qbox{C1}{Show that the linear magnification of the pinhole camera is constant, and find $\alpha$.}{0.5}
+
+Let us consider how the image of one point is formed.
+
+\phimg[220pt]{sfigs/img11.png}
+
+From similarity we obtain:
+\[\frac{R}{r} = \frac{l}{L}.\]
+The expression obtained does not depend on the position of the point, so no distortion is observed.
+\ans{\[\alpha = \frac{l}{L}\]}
+
+\qbox{C2}{Sketch the qualitative appearance of a photograph of the part of a sheet of squared paper shown in the figure below, in the cases $\beta>0$ (positive distortion) and $\beta<0$ (negative distortion). Assume that $\alpha>0$.
+
+\vspace{4pt}\centerline{\includegraphics[width=150pt]{sfigs/img12.png}}}{0.5}
+
+In the case $\beta > 0$, the images of graph paper (shown for a more detailed illustration) and of the square look like this:
+
+\phimg[165pt]{sfigs/img13.png}
+
+\ans{\phimg[165pt]{sfigs/img14.png}}
+
+In the case $\beta < 0$:
+
+\phimg[165pt]{sfigs/img15.png}
+
+\ans{\phimg[165pt]{sfigs/img16.png}}
+
+\qbox{C3}{Determine the coefficients $\alpha$ and $\beta$ in this case. What kind of distortion is observed in such a system: positive ($\alpha$ and $\beta$ of the same sign) or negative ($\alpha$ and $\beta$ of different signs)?}{2.0}
+
+Note that we are considering third-order effects for paraxial rays, so all formulas can be expanded up to third order.
+
+Let us find the relation between $R$ and $r$.
+
+\phimg[230pt]{sfigs/img17.png}
+
+We express the sizes through the angles:
+\[R = l\tan\varphi;\]\[r = \left(L - h\right)\tan\varphi + h\tan\psi.\]
+The relation between the angles:
+\[n\sin\psi = \sin\varphi.\]\[\psi = \arcsin\left(\frac{\sin\varphi}{n}\right) \approx \arcsin\left(\frac{\varphi}{n}-\frac{\varphi^3}{6n}\right)\approx\frac{\varphi}{n}-\frac{\varphi^3}{6n} + \frac{\varphi^3}{6n^3} = \frac{\varphi}{n}-\frac{\varphi^3\left(n^2-1\right)}{6n^3}\]\[\tan\psi \approx \psi + \frac{\psi^3}{3}\approx\frac{\varphi}{n}-\frac{\varphi^3\left(n^2-1\right)}{6n^3} + \frac{\varphi^3}{3n^3} = \frac{\varphi}{n}-\frac{\varphi^3\left(n^2-3\right)}{6n^3}\]\[\varphi = \arctan\left(\frac{R}{l}\right)\approx\frac{R}{l}-\frac{R^3}{3l^3}\]\[\tan\psi \approx \frac{R}{nl} - \frac{R^3}{3l^3n}-\frac{R^3\left(n^2-3\right)}{6l^3n^3} = \frac{R}{nl} - \frac{R^3\left(n^2-1\right)}{2l^3n^3}\]\[r = \frac{L-h}{l}R+\frac{h}{nl}R - \frac{h\left(n^2-1\right)}{2l^3n^3}R^3=\frac{nL-\left(n-1\right)h}{nl}R - \frac{h\left(n^2-1\right)}{2l^3n^3}R^3\]
+It remains to express $R$. We introduce the notation:
+\[A = \frac{nL-\left(n-1\right)h}{nl};\qquad B = \frac{h\left(n^2-1\right)}{2l^3n^3}.\]\[r=AR-BR^3\]\[r \approx A\left(\alpha r + \beta r^3\right) - B\alpha^3r^3 = A\alpha r + \left(A\beta - B\alpha^3\right)r^3\]
+We equate the coefficients of equal powers and express the required coefficients:
+\[\begin{cases} A\alpha = 1;\\ A\beta - B\alpha^3 = 0. \end{cases}\]\[\alpha = \frac{1}{A} = \frac{nl}{nL-\left(n-1\right)h}\]\[\beta = \frac{B}{A^4} = \frac{hnl\left(n^2-1\right)}{2\left(nL-\left(n-1\right)h\right)^4}\]
+\ans{Positive distortion is observed.
+
+\[\alpha = \frac{nl}{nL-\left(n-1\right)h}\qquad\qquad\beta = \frac{hnl\left(n^2-1\right)}{2\left(nL-\left(n-1\right)h\right)^4}\]}
+
+\end{document}

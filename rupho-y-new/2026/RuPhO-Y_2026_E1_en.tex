@@ -1,0 +1,252 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\capt}[1]{\par\centerline{\fontsize{10}{12}\selectfont #1}\par}
+\begin{document}
+
+\vspace*{-20.8pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Topological Insulator}
+\end{center}
+\vspace{6pt}
+
+\textbf{No error estimation is required in this problem!}
+
+\vspace{7.4pt}
+\parthead{Introduction}
+\noindent At the end of the 20th century, the Su--Schrieffer--Heeger model (SSH chain) was proposed to describe the electrical conductivity of polyacetylene; it marked the beginning of topological physics. Topologically protected edge states arise at the ends of topologically nontrivial systems.
+
+In this problem we will consider an LC circuit, the simplest system that models a polyacetylene molecule and has topological properties.
+
+\vspace{6pt}
+\noindent\hspace*{77.94pt}\includegraphics[width=340.1pt]{figs/f1.png}
+
+\vspace{6pt}
+\capt{Fig.~1. Polyacetylene molecule}
+
+\vspace{8.6pt}
+\parthead{Equipment}
+\vspace{6.6pt}
+\noindent\hspace*{35.44pt}\includegraphics[width=425.2pt]{figs/f2.jpg}
+
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=10pt, itemsep=4.1pt, parsep=0pt]
+\item Board with an LC circuit consisting of capacitors of unknown capacitances $C_1$ and $C_2$ ($C_1 < C_2$) and inductors $L=18~\mu\mathrm{H}$
+\item Resistor $R=200~\Omega$
+\item Oscilloscope
+\item Generator (apply a voltage with amplitude no more than $2$ V)
+\item Female--banana wires (5 pcs.)
+\item BNC--crocodile wires (3 pcs.)
+\end{enumerate}
+
+\newpage
+
+\vspace*{-15.6pt}
+\textbf{Note.} Pull the female--banana wire out of the board strictly vertically so as not to damage the contacts!
+
+\vspace{17.2pt}
+\noindent\hspace*{35.44pt}\includegraphics[width=425.2pt]{figs/f3.png}
+
+\vspace{7.1pt}
+\capt{Fig.~2. Board with the LC circuit}
+
+For measurements, the contacts \textbf{J5}, \textbf{J2} and \textbf{GND} are available on the board (see Fig.~1):
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=4.1pt, parsep=0pt]
+\item each of the contacts \textbf{J5} is responsible for connection to the circuit unit with number $n$;
+\item \textbf{J2} is responsible for connection to the input of the circuit;
+\item the ground of the generator and of the oscilloscope must be connected to \textbf{GND}.
+\end{itemize}
+
+\vspace{5.7pt}
+\parthead{Part A. Dispersion relation of the circuit (5 points)}
+\noindent Consider a chain consisting of capacitors $C_1$ and $C_2$ ($C_1 < C_2$) and inductors $L$. A generator is connected to the leftmost unit of the circuit and excites voltage waves in the circuit. We will assume that there is no reflected wave: the travelling wave propagates from left to right.
+
+The circuit is shown in Fig.~3. One unit is marked with a red rectangle. Denote the potential of node $A$ at the input of the unit by $V$, and that of node $B$ by $u$. The lower branch of the chain is grounded.
+
+\vspace{-0.8pt}
+\noindent\hspace*{72.94pt}\includegraphics{figs/f4.pdf}
+
+\vspace{11.2pt}
+\capt{Fig.~3. LC circuit}
+
+We represent the voltage wave in complex form
+\[V(n,t) = Ve^{-i\omega t+iqn},\] \[u(n,t) = ue^{-i\omega t+iqn},\]
+\noindent where $n$ is the number of the unit of the chain, $\omega$ is the angular frequency of the signal, and $q$ is the wave vector. The dependence $q(\omega)$ is called the dispersion relation.
+
+\newpage
+
+\vspace*{-17.0pt}
+\qbox{A1}{Using Kirchhoff's rules, obtain a system of equations relating $V$, $u$ and $q$. Express the answer in terms of $V$, $u$, $q$, $L$, $C_1$, $C_2$ and $\omega$.}{0.4}
+
+Note that the equations obtained hold both for a finite and for an infinite circuit.
+
+\vspace{11.4pt}
+\qbox{A2}{From the system obtained, express $\cos q$ in terms of $\omega$, $L$, $C_1$ and $C_2$.}{0.8}
+
+Depending on the value of the argument, the real and imaginary parts of the arccosine of a real number are expressed as follows
+\[ \mathrm{Re}\bigl(\arccos x\bigr)= \begin{cases} \arccos x, & |x|\le 1,\\[4pt] 0, & x>1,\\[4pt] \pi, & x<-1, \end{cases} \qquad \mathrm{Im}\bigl(\arccos x\bigr)= \begin{cases} 0, & |x|\le 1,\\[4pt] \mathrm{arcosh}\, x, & x>1,\\[6pt] \mathrm{arcosh}\, x, & x<-1. \end{cases} \]
+
+\vspace{8.7pt}
+\qbox{A3}{Determine at which frequencies the wave vector $q$ has an imaginary part. Express the answer in terms of $L$, $C_1$ and $C_2$.}{0.6}
+
+If you were unable to do question A2, assume from now on that the dependence of $\cos{q}$ on $\omega$ has the form
+\[\cos q = 1-\dfrac{A}{\omega^2}+\dfrac{B}{\omega^4}.\]
+\noindent A positive imaginary part of the wave vector is responsible for the exponential decay of the voltage amplitude from unit to unit, and the real part for the phase shift between the voltage amplitudes of the units:
+\[ V_{n+1} = V_n e^{-\mathrm{Im} (q)} e^{i \mathrm{Re} (q)}. \]
+
+Connect the generator to \textbf{J2}, connecting its ground to the \textbf{GND} contact. Using the contacts labelled \textbf{J5}, measure the voltage on the corresponding units of the circuit to determine the wave vector $q$.
+
+\vspace{15.6pt}
+\qbox{A4}{Measure the dependence of the real and imaginary components of the wave vector, $\mathrm{Re}(q)$ and $\mathrm{Im}(q)$, on the frequency $f$. Describe the measurement method. Carry out the measurements in the frequency range from $650~\mathrm{kHz}$ to $1300~\mathrm{kHz}$ in steps of $50~\mathrm{kHz}$. For each frequency $f$ you must obtain the values of both $\mathrm{Re}(q)$ and $\mathrm{Im}(q)$.}{1.5}
+
+The dependences obtained make it possible to obtain the dispersion relation for this circuit. Using the imaginary part $\mathrm{Im}(q)$ and the real part $\mathrm{Re}(q)$ of $q$, one can determine $\cos{q}$, which will be a complex number determined by the parameters of the system and the angular frequency $\omega$.
+\[\cos{q}=\cos{\mathrm{Re}(q)} \cosh{\mathrm{Im}(q)}-i\sin{\mathrm{Re}(q)}\sinh{\mathrm{Im}(q)}.\]
+\noindent Since over almost the entire measurement range either the imaginary or the real part of $q$ is zero, we will neglect the imaginary part of $\cos{q}$ from now on.
+
+\vspace{9pt}
+\qbox{A5}{Linearize the dependence of $\mathrm{Re}(\cos{q})$ on the generator frequency $f$ and determine the coefficients of the linear dependence.}{1.0}
+
+\qbox{A6}{Using the coefficients found in A5, determine the capacitances of the capacitors $C_1$ and $C_2$ ($C_1 < C_2$).}{0.7}
+
+\newpage
+
+\vspace*{-27.7pt}
+\parthead{Part B. Study of the conduction band (5 points)}
+\noindent In part A of the problem we did not take into account the reflected wave, which can also propagate in the circuit. However, at high frequencies the wave travelling from the generator is practically not attenuated, so the reflected wave cannot be neglected.
+
+Consider a circuit that is connected to the generator on the left and has $N$ units (see Fig.~5). Denote the wave travelling to the right by the index $r$ (it was this wave that was studied in part~A), and the one travelling to the left by the index $l$; then the voltages in these waves depend on the unit number $n$ and time $t$ as
+\[V_r(n,t) = V_{0r}e^{-i\omega t+iqn},\] \[V_l(n,t) = V_{0l}e^{-i\omega t-iqn}.\]
+\noindent Thus, all the equations written for the wave travelling to the right are analogous to the equations for the wave travelling to the left with the replacement $q \rightarrow -q$. The currents in each of the waves (see Fig.~4) are related to the voltage through the impedance
+\[z_r = \frac{V_r(n,t)}{I_r(n,t)},\quad z_l = \frac{V_l(n,t)}{I_l(n,t)}.\]
+\par\vspace{7.5pt}
+\noindent The total impedance of the circuit is the quantity
+\[z = \frac{V(0,t)}{I(0,t)}.\]
+
+\vspace{2.5pt}
+\noindent\hspace*{72.94pt}\includegraphics{figs/f5.pdf}
+
+\vspace{6pt}
+\capt{Fig.~4. Waves in the LC circuit}
+
+\vspace{6pt}
+\noindent\hspace*{37.94pt}\includegraphics{figs/f6.pdf}
+
+\vspace{6pt}
+\capt{Fig.~5. Finite LC circuit}
+
+\newpage
+
+\vspace*{-16.6pt}
+\qbox{B1}{Express the impedances $z_{r}$ and $z_{l}$ for the waves travelling to the right and to the left. Express the answer in terms of $C_1$, $C_2$, $L$, $q$ and $\omega$.}{0.8}
+
+\qbox{B2}{Write down the boundary condition relating the complex voltage amplitudes $V_r(0,t)$ and $V_l(0,t)$. In the answer, obtain an equation containing $V_r(0,t)$, $V_l(0,t)$, $z_{r}$, $z_{l}$, $q$ and $N$.}{0.6}
+
+From now on, assume that $\omega \gg \dfrac{1}{\sqrt{LC_1}}, \dfrac{1}{\sqrt{LC_2}}$.
+
+\qbox{B3}{Obtain an expression for the magnitude of the total impedance $|z|$ of a circuit consisting of $N$ units. Express the answer in terms of $N$, $q$ and $|z_r|$.}{1.2}
+
+\qbox{B4}{Using the results obtained in part A, write an equation for the frequencies at which the maximum of the impedance magnitude is reached. Express the answer in terms of $N$, $C_1$, $C_2$, $L$, $\omega$ and an integer parameter $m$.}{0.6}
+
+Connect the ground of the generator to the \textbf{GND} contact, and connect the ``plus'' of the generator through the resistor to the \textbf{J2} contact. On the board you will get a circuit consisting of $N$ units, shown in Fig.~4. By measuring the voltage across the resistor you can obtain the current in the circuit, and by measuring the voltage across the contacts \textbf{J2-GND}, the voltage in the circuit. In this way the impedance of the circuit can be determined.
+
+\emph{Note.} You may notice that the real circuit has one more inductor connected in parallel with the units. However, its presence does not affect the positions of the maxima of the impedance magnitude, so it can be ignored when solving the problem.
+
+\qbox{B5}{Measure the frequencies at which the maximum of the impedance magnitude is reached. The measurements should be carried out at frequencies $1400 ~\mathrm{kHz} < f < 6000~\mathrm{kHz}$, at which the LC circuit enters the conduction band.}{1.0}
+
+\qbox{B6}{Linearize the dependence measured in question B5 and plot the linearized graph, from which determine the number of units $N$ in the circuit.}{0.8}
+
+\end{document}

@@ -1,0 +1,287 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+% header/footer of this document: header and "Problem: page N of M" only on page 1, plain page numbers after
+\renewcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \ifnum\value{page}=1
+    \node[anchor=base west, inner sep=0pt, text=headgray, font=\ptsans\fontsize{35}{35}\selectfont]
+      at ([shift={(51.0pt,-51.8pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black, font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-823.8pt)}]current page.north west) {Problem: page \thepage\ of \pageref{LastPage}};
+    \else
+    \node[anchor=base, inner sep=0pt, font=\fontsize{10}{12}\selectfont]
+      at ([shift={(299.0pt,-820.8pt)}]current page.north west) {\thepage};
+    \fi
+  \end{tikzpicture}%
+}
+\begin{document}
+
+\vspace*{-12pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Transformers}
+\end{center}
+\vspace{13.4pt}
+
+A transformer is an electromagnetic device that has two or more inductively coupled windings. It is designed to convert an alternating current system with some parameters into an alternating current system with other parameters. Most often voltage and current are transformed, while the frequency of the signal does not change.
+
+In all questions of the problem you may use $\mu_0$ in formula answers where necessary. For calculations use $\mu_0=4\pi\cdot10^{-7}~\mathrm{H/m}$.
+
+Unit vectors along directions are denoted by a letter with a $\wedge$. For example, the unit vector along the $x$ axis is denoted $\hat x$.
+
+Give all numerical answers in SI units.
+
+\parthead{Part A. Single-phase transformer (3.6 points)}
+\noindent The simplest transformer consists of a ferromagnetic core with two windings wound on it, with numbers of turns $N_1$ and $N_2$. The ohmic resistance of the windings can be neglected everywhere except in part \textbf{C}. The magnetic permeability of the core is $\mu\gg 1$, so that complete magnetic coupling between the windings of the transformer is ensured, that is, the magnetic flux $\Phi$ inside the core can be considered not to leak.
+
+\parthead{Notes}
+\begin{itemize}[leftmargin=17pt, labelsep=6pt, topsep=0pt, itemsep=2pt, parsep=0pt]
+\item The positive direction of the magnetic flux in a winding is taken to be the direction of the flux that would be created by a current flowing in this winding in the current directions shown in the figure.
+\item The positive direction of the magnetic flux through the cross-section of the core is taken to be the direction of the flux marked in the figure by the letter $\Phi$.
+\item The positive direction of the current is shown in the figure.
+\item The voltage across a winding equals the potential of the upper point minus the potential of the lower point in the figure.
+\item The mutual inductance of windings $i$ and $j$ is defined as\[M=\dfrac{\partial \Phi_j}{\partial I_i},\]where $\Phi_j$ is the flux through winding $j$, and $I_i$ is the current in winding $i$.
+\end{itemize}
+
+\fig{figs/fig1.pdf}{8pt}{0pt}
+
+\newpage
+
+\vspace*{-6pt}
+\noindent In questions \textbf{A1}--\textbf{A3} we find the inductances of the windings $L_1$, $L_2$ and their mutual inductance $M$.
+
+\qbox{A1}{What are the magnetic fluxes through the primary and secondary windings, $\Phi_1$ and $\Phi_2$? Express the answers in terms of $\Phi$, $N_1$ and $N_2$.}{0.2}
+
+To simplify the calculations, assume that the cross-sectional area of the core $S$ is constant. The length of the core is $\ell\gg\sqrt{S}$.
+
+\qbox{A2}{Using the circulation theorem for the magnetic field strength vector $\vec H$, find the magnetic flux $\Phi$ in the core. Express the answer in terms of $S$, $\ell$, $\mu$, $I_1$, $I_2$, $N_1$ and $N_2$.}{0.2}
+\qbox{A3}{Obtain expressions for the inductances of the windings $L_1$, $L_2$ and their mutual inductance $M$. Express the answer in terms of $S$, $\ell$, $\mu$, $I_1$, $I_2$, $N_1$ and $N_2$.}{0.3}
+
+The interaction of the two windings is completely described by the quantities $L_{1}$, $L_{2}$ and $M$ found above. In circuit diagrams a transformer is drawn as follows:
+
+\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}
+  \node[anchor=north west, inner sep=0pt] at (0,0) {\includegraphics{figs/fig2.pdf}};
+  \node[anchor=base, inner sep=0pt, font=\fontsize{10}{12}\selectfont] at (110pt,-12.6pt) {Core};
+  \node[anchor=base east, inner sep=0pt, font=\fontsize{10}{12}\selectfont] at (71.2pt,-64.6pt) {Primary};
+  \node[anchor=base east, inner sep=0pt, font=\fontsize{10}{12}\selectfont] at (71.2pt,-77.1pt) {winding};
+  \node[anchor=base west, inner sep=0pt, font=\fontsize{10}{12}\selectfont] at (137.8pt,-64.6pt) {Secondary};
+  \node[anchor=base west, inner sep=0pt, font=\fontsize{10}{12}\selectfont] at (137.8pt,-77.1pt) {winding};
+\end{tikzpicture}}\par
+
+\qbox{A4}{Find the induced emfs $\mathcal E_{1}$ and $\mathcal E_{2}$ arising in the primary and secondary windings, respectively. Express the answer in terms of $\dot{{I}_{1}}$, $\dot{{I}_{2}}$, $L_{1}$, $L_{2}$ and $M$.
+
+\textbf{Notes:}
+\begin{itemize}[leftmargin=17pt, labelsep=6pt, topsep=1pt, itemsep=1pt, parsep=0pt]
+\item The emf $\mathcal E_{1}$ is considered positive if the electrostatic potential at the upper point a1 is higher than at the lower point a2.
+\item The emf $\mathcal E_{2}$ is considered positive if the electrostatic potential at the upper point b1 is higher than at the lower point b2.
+\end{itemize}}{0.4}
+
+\vspace{14pt}
+A sinusoidal voltage $U_1(t)=\operatorname{Re}\left[\tilde U_{1} e^{-i \omega t}\right]$ with amplitude $U_0=|\tilde U_1|$ is applied to the primary winding. All quantities in the system will also vary sinusoidally, so we can introduce the corresponding complex amplitudes:
+\[I_{1}(t)=\operatorname{Re}\left[\tilde{I}_{1} e^{-i \omega t} \right],\quad I_{2}(t)=\operatorname{Re}\left[\tilde{I}_{2} e^{-i \omega t} \right],\quad U_{2}(t)=\operatorname{Re}\left[\tilde{U}_{2} e^{-i \omega t}\right].\]
+Let a circuit with impedance $Z$ be connected to the secondary winding. In writing your answers you may explicitly use the real and imaginary parts of $Z$: $\operatorname{Re}Z$ and $\operatorname{Im}Z$, respectively.
+
+\qbox{A5}{Obtain an expression for the current transformation ratio $k_{I}\equiv{\left|\tilde{I}_{1}\right|}/{\left|\tilde{I}_{2}\right|}$. The answer may contain $L_1$, $L_2$, $\omega$ and $Z$.}{0.5}
+\qbox{A6}{What is the voltage transformation ratio $k_{U}={\left|\tilde{U}_{2}\right|}/{\left|\tilde{U}_{1}\right|}$? The answer may contain $L_1$, $L_2$, $\omega$ and $Z$.}{0.5}
+
+\newpage
+
+\vspace*{0.5pt}
+The main application of transformers is reducing the current amplitude (and, correspondingly, increasing the voltage amplitude) before feeding it into a power line. This is necessary to reduce the ohmic losses in the wires. For such transformers, called power transformers:
+\[ k_{I}, k_{U} \gg 1 \tag{1}\]
+
+\qbox{A7}{Write the condition on the numbers of turns in the windings $N_{1}$ and $N_{2}$ under which expression $(1)$ holds.}{0.3}
+
+Owing to the mutual inductance, the voltage source $U_1$ can do work even though no active resistance is connected directly to it.
+
+\qbox{A8}{Determine the phase difference $\Delta\varphi$ by which the voltage $U_1$ leads the current $I_1$. The answer may contain $L_1$, $L_2$, $\omega$ and $Z$.}{0.6}
+\qbox{A9}{Determine the time-averaged power $P$ of the source $U_1$. The answer may contain $U_0$, $Z$, $N_1$ and $N_2$.}{0.6}
+
+\parthead{Part B. Current measuring transformer (0.5 points)}
+\noindent If you have ever done an experiment with electricity, you should know how easily an ammeter can burn out at high currents! To prevent such mishaps, a current measuring transformer is used, which reduces the current by a fixed factor. The primary winding of the transformer is the conductor carrying the alternating current $I$ to be measured, and an ammeter is connected to the secondary winding with $N$ turns. The internal resistance of the ammeter is very small, so the secondary winding of the transformer actually operates in a mode close to a short circuit. The magnetic permeability of the core is $\mu\gg 1$; its radius is $R$ and is much larger than the thickness of the wire.
+
+\fig{figs/fig3.pdf}{6pt}{0pt}
+
+\qbox{B1}{Find the ratio $I / I_{A}$.}{0.5}
+
+\parthead{Energy losses in transformers}
+\noindent To use transformers for industrial purposes, one must be able to determine and minimize the energy losses in them. Energy in transformers is lost mainly due to the following factors:
+\begin{enumerate}[leftmargin=17pt, labelsep=6pt, topsep=2pt, itemsep=1pt, parsep=0pt]
+\item Joule losses in the windings
+\item Joule losses in the bulk of the core due to induced eddy currents
+\item Remagnetization (ferromagnetic hysteresis)
+\end{enumerate}
+
+\newpage
+
+\vspace*{-6pt}
+In the following parts, the influence of each of these factors will be studied, assuming these factors to be \textbf{independent and small}, and the efficiency of the transformer will be calculated. For simplicity we assume that the numbers of turns in the primary and secondary windings are \textbf{the same}.
+
+For numerical calculations use the following values:
+\begin{itemize}[leftmargin=17pt, labelsep=6pt, topsep=2pt, itemsep=1pt, parsep=0pt]
+\item Length of the core $\ell=25~\mathrm{cm}$
+\item Cross-sectional area of the core $S=100~\mathrm{cm^2}$; its radius can be considered constant
+\item Saturation induction of the core material $B_\mathrm s=1.5~\mathrm{T}$
+\item Coercive force of the core material $H_\mathrm c=20~\mathrm{A/m}$
+\item Magnetic permeability of the core material $\mu=1000$
+\item Number of turns in each of the transformer windings $N=100$
+\item Wire diameter $d=0.6~\mathrm{mm}$
+\item Conductivity of copper $\sigma_\mathrm w=5.8\cdot 10^7~\Omega^{-1}\cdot \mathrm{m}^{-1}$
+\item Conductivity of the core material $\sigma_\mathrm c=30\cdot 10^3~\Omega^{-1}\cdot \mathrm{m}^{-1}$
+\item Frequency of the applied voltage $f=50~\mathrm{Hz}$
+\item Thickness of the core plates $h=0.4~\mathrm{mm}$
+\item Resistance of the supplied load $R=160~\Omega$
+\item Effective (root-mean-square) voltage of the source $U_{\mathrm{rms}}=220~\mathrm{V}$
+\end{itemize}
+
+\vspace{23pt}
+\parthead{Part C. Ohmic losses in the windings (2 points)}
+\noindent We model the resistance of the windings by adding a small resistance $r$ to the primary and secondary windings (see the figure below).
+
+\fig{figs/fig4.pdf}{6pt}{0pt}
+
+\qbox{C1}{Obtain an expression for the average power $P_0$ dissipated in the load if the resistance of the windings can be neglected. Express the answer in terms of the input voltage amplitude $U_0$ and the load resistance $R$. Calculate it for the transformer whose parameters were given earlier in the problem.}{0.2}
+\qbox{C2}{By analogy with part \textbf{A}, write the equations relating the complex amplitudes $\tilde U_1$, $\tilde U_2$, $\tilde I_1$ and $\tilde I_2$. The answer may also contain $R$, $r$, the inductance of one winding $L$ and the angular frequency $\omega$.}{0.3}
+\qbox{C3}{Express $\tilde I_1$ and $\tilde I_2$ in terms of $\tilde U_1$ and other quantities you need, which may include $R$, $r$, $L$ and $\omega$.}{0.4}
+\qbox{C4}{Here and below, work in the limit $r\ll R, \omega L$.
+
+Obtain expressions for the Joule loss powers $P_{r1}$ and $P_{r2}$ dissipated in the primary and secondary windings. Express the answer in terms of the input voltage amplitude $U_0$, and also $r$, $\omega$ and $L$.
+
+Calculate the total Joule loss power in the windings $P_{r} =P_{r1} + P_{r2}$ for the transformer whose parameters were given earlier in the problem. Show detailed calculations on your solution sheets.}{1.1}
+
+\newpage
+
+\vspace*{-19pt}
+\parthead{Part D. Eddy currents (2.7 points)}
+\noindent If an alternating magnetic field is created in a conducting material, a vortex electric field and the associated \textbf{eddy currents} (Foucault currents) arise in it. This leads to additional energy losses. Consider a long cylindrical core with cross-section $S$ and length $\ell$ (we assume that $\ell\gg\sqrt{S}$). The magnetic field $\vec B(t)=\operatorname{Re}\left[B_0 \hat z e^{-i\omega t}\right]$ penetrates this core along its $z$ axis. Neglect the influence of the eddy currents on the magnetic field distribution.
+
+\fig{figs/fig5.pdf}{4pt}{0pt}
+
+\qbox{D1}{Write the expression for the tangential electric field $E(r,t)$.}{0.3}
+\qbox{D2}{Obtain an expression for the average Joule loss power $P_\mathrm{eddy}$ dissipated in the core. Express the answer in terms of the conductivity of the core material $\sigma_\mathrm c$, its cross-sectional area $S$, the length $\ell$, and also $B_0$ and $f$.}{0.7}
+
+To reduce the losses, the core is made \textbf{laminated along its axis}: thin layers of non-conducting material are placed between the layers of ferromagnet. In this case eddy currents can be excited only separately in each plate.
+
+\fig{figs/fig6.pdf}{4pt}{0pt}
+\centerline{\fontsize{10}{12}\selectfont\parbox{400pt}{\centering A single-phase transformer. Its core is assembled from plates insulated from each other to reduce eddy current losses}}
+
+\medskip
+Consider such a plate of thickness $h$ in the external field $\vec B(t)=\operatorname{Re}\left[B_0 \hat y e^{-i\omega t}\right]$ directed \textbf{parallel to it}.
+
+\fig{figs/fig7.pdf}{4pt}{0pt}
+
+It is easy to show that in such a system the excited electric field is also parallel to the plate and perpendicular to the magnetic field. We look for it in the form:
+\[\vec E(z,t)=\operatorname{Re}\left[Az\hat xe^{-i\omega t}\right].\]
+
+\newpage
+
+\vspace*{-6.7pt}
+\qbox{D3}{Find the factor $A$.}{0.3}
+\qbox{D4}{Write the expression for the power $\mathrm dP/\mathrm dV$ dissipated per unit volume in such a plate, averaged over the whole height of the plate and over time. The answer may contain $S$, $\ell$, $B_0$, $h$, $\sigma_{\mathrm c}$ and $f$.
+
+Now let the core be assembled from plates with the parameters given above in the problem. The load $R$ is still connected to the secondary winding. Express the power $P'_\mathrm{eddy}$ that would be dissipated in the core due to eddy currents in terms of the parameters given in the problem. Calculate this power.}{1.4}
+
+\parthead{Part E. Hysteresis (1.2 points)}
+\noindent Finally, let us consider the influence of hysteresis. We assume that under the action of the magnetic field strength created by the current in the windings, the magnetic induction inside the core follows the magnetization curve shown in the figure below. The width of this curve in $H$ is constant; the magnetic field varies in the range from $-B_\mathrm s$ to $+B_\mathrm s$ (the so-called \textbf{saturation induction}) and vanishes at $\pm H_\mathrm c$ (the so-called \textbf{coercive force}).
+
+\fig{figs/fig8.pdf}{12pt}{7pt}
+
+\qbox{E1}{For simplicity, consider a transformer without load. Write the energy that the source transfers to the core when a current $I$ flows through the primary winding and the flux through the core changes by $\mathrm d\Phi$. Then express this energy in terms of $H$, $\mathrm dB$ and the parameters of the core.}{0.4}
+\qbox{E2}{Assume that the last expression is valid in the general case. Write the expression for the average power $P_{\mathrm{hyst}}$ of hysteresis losses. Express the answer in terms of $H_\mathrm c$, $B_\mathrm s$ and the quantities given at the beginning of part \textbf{C}. Also obtain the numerical value.}{0.3}
+\qbox{E3}{Treating all the contributions calculated in parts \textbf{C}, \textbf{D} and \textbf{E} as small and independent, calculate the overall efficiency of the transformer $\eta$.}{0.5}
+
+\end{document}

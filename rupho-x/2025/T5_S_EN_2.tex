@@ -1,5 +1,4 @@
 \documentclass[11pt,a4paper]{article}
-% Shared preamble for RuPhO English problem statements (match T1 2026 style).
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -8,12 +7,9 @@
 \usepackage{microtype}
 \usepackage{caption}
 \usepackage{hyperref}
-
 \captionsetup{font=small,labelfont=bf,skip=6pt}
-
 \setlist[itemize]{leftmargin=1.2cm}
 \setlist[enumerate]{leftmargin=1.2cm}
-
 \newcommand{\problembox}[3]{%
   \par\addvspace{0.42em}%
   \noindent
@@ -21,19 +17,97 @@
   \setlength{\fboxrule}{0.95pt}%
   \fbox{%
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-      \textbf{#1}\hfill\textbf{#3}\par\smallskip
+      \noindent\textbf{#1}\hfill\textbf{#3}\par\smallskip
       #2
     \end{minipage}%
   }%
   \par\addvspace{0.32em}%
 }
-
 \title{\textbf{Dynamics of membrane potential --- Solution}}
-\author{\normalsize X25 (2025) — English translation}
+\author{\normalsize X25 (2025) --- English translation}
 \date{}
 \begin{document}
 \maketitle
-X25 (2025) — English translation
+
+\section*{Part A. Debye screening}
+
+\problembox{A1}{Show that the electric field strength can be written as $\vec{E}(x)=E_0\hat{x}e^{-x/\lambda}$. Express $\lambda$ in terms of $n_{i0}$, $q_i$, $\varepsilon$, $\varepsilon_0$ and $k_BT$.\\[4pt]
+\textit{Solution:} Taking the potential at infinity as zero, the potential at point $x$ is
+\[\varphi(x) = -\int_x^\infty E_\xi\,d\xi = \lambda E_0 e^{-x/\lambda}.\]
+The charge density from Gauss's theorem: $\rho = \varepsilon\varepsilon_0\frac{dE_x}{dx} = -\varepsilon\varepsilon_0\lambda E_0 e^{-x/\lambda}$.
+From the Boltzmann distribution:
+\[\rho = \sum_i n_{i0}q_i\exp\!\left[-\frac{q_i\varphi}{k_BT}\right] \approx -\sum_i n_{i0}q_i^2\frac{\lambda E_0 e^{-x/\lambda}}{k_BT}.\]
+Equating the two expressions for $\rho$:\\[2pt]
+\textbf{Answer:}
+\[\lambda = \sqrt{\frac{\varepsilon\varepsilon_0 k_BT}{\displaystyle\sum_i n_{i0}q_i^2}}\]}{1.20}
+
+\problembox{A2}{Assume the extracellular solution is NaCl at $440~\text{mmol/l}$, $\varepsilon=81$, $T=310~\text{K}$. Calculate $\lambda$ in nm and compare with the membrane thickness $d\approx5~\text{nm}$.\\[4pt]
+\textit{Solution:} Since $1~\text{mmol/l}=1~\text{mol/m}^3$, multiply by Avogadro's number $N_A$. For NaCl both ion types have $q_i=e$ and equal concentrations $c$:
+\[\lambda = \sqrt{\frac{\varepsilon\varepsilon_0 k_BT}{2N_Ace^2}}\approx 0.47~\text{nm}.\]
+This is much smaller than the membrane thickness.\\[2pt]
+\textbf{Answer:} $\lambda \approx 0.47~\text{nm} \ll d$}{0.30}
+
+\problembox{A3}{Find the charge of solution ions per unit area of the cell membrane.\\[4pt]
+\textit{Solution:} Applying Gauss's theorem to the half-space outside the membrane immediately gives:\\[2pt]
+\textbf{Answer:} $\sigma = -\varepsilon\varepsilon_0 E_0$}{0.20}
+
+\section*{Part B. Resting membrane potential}
+
+\problembox{B1}{Let the equilibrium concentration of Na$^+$ inside the cell be $c_{\mathrm{Na}^+}$ and outside $c^0_{\mathrm{Na}^+}$. Find the Nernst potential $V^\mathrm{Nernst}_{\mathrm{Na}^+}$.\\[4pt]
+\textit{Solution:} From the Boltzmann distribution:
+\[c_{\mathrm{Na}^+} = c^0_{\mathrm{Na}^+}\exp\!\left[-\frac{eV^\mathrm{Nernst}_{\mathrm{Na}^+}}{k_BT}\right].\]
+\textbf{Answer:}
+\[V^\mathrm{Nernst}_{\mathrm{Na}^+} = \frac{k_BT}{e}\ln\frac{c^0_{\mathrm{Na}^+}}{c_{\mathrm{Na}^+}}\]}{0.40}
+
+\problembox{B2}{Calculate the resting membrane potential $V$ in mV and the intracellular concentrations $c_{\mathrm{K}^+}$, $c_{\mathrm{Na}^+}$, $c_{\mathrm{Cl}^-}$.\\[4pt]
+\textit{Solution:} Equilibrium concentrations satisfy the Boltzmann distribution. Setting $\xi\equiv e^{-eV/k_BT}$ and applying electroneutrality:
+\[460\xi - 560\xi^{-1} - 20\xi - 28 = 0 \implies 23\xi^2 - 400 = 0 \implies \xi \approx 1.62.\]
+\[V = -\frac{k_BT}{e}\ln 1.62 \approx -12.9~\text{mV}.\]
+\textbf{Answer:} $V=-12.9~\text{mV}$, $c_{\mathrm{K}^+}=32~\text{mmol/l}$, $c_{\mathrm{Na}^+}=713~\text{mmol/l}$, $c_{\mathrm{Cl}^-}=346~\text{mmol/l}$}{0.80}
+
+\problembox{B3}{Calculate the resting membrane potential $V$ and ion concentrations taking into account sodium-potassium pumps.\\[4pt]
+\textit{Solution:} With pump currents $J_{\mathrm{pump,Na}^+}=3J_\mathrm{pump}$ and $J_{\mathrm{pump,K}^+}=-2J_\mathrm{pump}$, the steady-state conditions give modified Boltzmann-like expressions for $c_{\mathrm{Na}^+}$ and $c_{\mathrm{K}^+}$. Applying electroneutrality and solving the resulting quadratic:\\[2pt]
+\textbf{Answer:} $V=-70.0~\text{mV}$, $c_{\mathrm{K}^+}=568~\text{mmol/l}$, $c_{\mathrm{Na}^+}=36~\text{mmol/l}$, $c_{\mathrm{Cl}^-}=204~\text{mmol/l}$}{1.00}
+
+\problembox{B4}{How many ATP molecules are needed to complete one pump cycle (Fig.~2)? One ATP hydrolysis provides about $19k_BT$.\\[4pt]
+\textit{Solution:} The largest energy cost is transporting three Na$^+$ ions:
+\[3eV \approx \frac{3eV}{k_BT}\cdot k_BT \approx 7.3\,k_BT < 19\,k_BT.\]
+One ATP molecule suffices!\\[2pt]
+\textbf{Answer:} $N_\mathrm{ATP}=1$}{0.40}
+
+\section*{Part C. Signal propagation}
+
+\problembox{C1}{A current $I_0$ is supplied to the cell at $x=0$. Find the equilibrium distribution $v(x)$.\\[4pt]
+\textit{Solution:} Current conservation gives $-a\sigma\frac{d^2v}{dx^2}+2g_\mathrm{tot}v=0$. With boundary condition at $x=0$ from Ohm's law:\\[2pt]
+\textbf{Answer:}
+\[v(x) = \frac{I_0}{2\pi a\sqrt{2a\sigma g_\mathrm{tot}}}\exp\!\left[-|x|\sqrt{\frac{2g_\mathrm{tot}}{a\sigma}}\right]\]}{1.00}
+
+\problembox{C2}{In the nonequilibrium case $v(x,t)$ satisfies $\dfrac{\partial v}{\partial t}=\alpha\dfrac{\partial^2 v}{\partial x^2}-\beta v$. Write expressions for $\alpha$ and $\beta$.\\[4pt]
+\textit{Solution:} From charge conservation on a membrane element of length $dx$:
+\[\frac{\partial v}{\partial t} = \frac{\pi a^2\sigma}{C}\frac{\partial^2 v}{\partial x^2} - \frac{2\pi a g_\mathrm{tot}}{C}v.\]
+\textbf{Answer:}
+\[\alpha = \frac{\pi a^2\sigma}{C},\qquad \beta = \frac{2\pi a g_\mathrm{tot}}{C}\]}{0.40}
+
+\problembox{C3}{Find $v(x,t)$ for $t>0$ given $v(x,0)=v_0\exp[-x^2/b^2]$.\\[4pt]
+\textit{Solution:} Substituting the trial form $v=\frac{v_0 b}{\sqrt{f(t)}}\exp[-x^2/f(t)]\exp[-t/\tau]$ with $f(t)=b^2+\gamma t$ and comparing coefficients: $\tau=1/\beta$, $\gamma=4\alpha$.\\[2pt]
+\textbf{Answer:}
+\[v(x,t) = \frac{v_0 b}{\sqrt{b^2+4\pi a^2\sigma t/C}}\exp\!\left[-\frac{x^2}{b^2+4\pi a^2\sigma t/C} - \frac{2\pi a g_\mathrm{tot}}{C}t\right]\]}{1.00}
+
+\problembox{C4}{For $a=20~\mu\text{m}$, $g_\mathrm{tot}=5~\Omega^{-1}\text{m}^{-2}$, $d=5~\text{nm}$, $\varepsilon=7$, $\sigma=3~\Omega^{-1}\text{m}^{-1}$, estimate the time and distance scales of signal propagation.\\[4pt]
+\textit{Solution:} The capacitance per unit length $C=2\pi\varepsilon\varepsilon_0 a/d$. Characteristic time: $\tau\sim C/(2\pi a g_\mathrm{tot})=\varepsilon\varepsilon_0/(dg_\mathrm{tot})\approx 2.5~\text{ms}$. Characteristic distance: $x\sim\sqrt{4\pi a^2\sigma\tau/C}=\sqrt{2a\sigma/g_\mathrm{tot}}\approx 5~\text{mm}$.\\[2pt]
+\textbf{Answer:} $\tau\sim 2.5~\text{ms}$, $x\sim 5~\text{mm}$}{0.40}
+
+\problembox{C5}{The current density $J(v)$ crosses the $v$-axis at three points: $0$, $v_1$, $v_2$. Find $v_1$ and $v_2$.\\[4pt]
+\textit{Solution:} With a nonlinear term $Bv^2$ added to conductance, the total current density is $J(v)=g_\mathrm{tot}v+Bv^2(v-H)$. Setting $J(v)=0$ and dividing by $v$:
+\[Bv^2-BHv+g_\mathrm{tot}=0.\]
+\textbf{Answer:}
+\[v_{1,2}=\frac{H}{2}\left[1\mp\sqrt{1-\frac{4g_\mathrm{tot}}{BH^2}}\right]\]}{0.60}
+
+\problembox{C6}{If the dynamic potential is raised to a threshold value $v_c$, the membrane will not return to rest. Find $v_c$.\\[4pt]
+\textit{Solution:} The membrane returns to equilibrium when current flows in the direction of the potential. The threshold is where $J(v)$ changes sign from negative to positive (below equilibrium), which is $v_1$.\\[2pt]
+\textbf{Answer:} $v_c = v_1$}{0.30}
+
 \vspace{1em}
-\noindent\textit{Source:} \url{https://pho.rs/}
+\noindent\textit{Source:} \url{https://pho.rs/p/4191/s}
+
 \end{document}

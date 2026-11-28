@@ -1,0 +1,212 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {Problem: page \thepage\ of 4};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\prevdepth-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Dumbbell with Viscosity}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Dumbbell with a fixed point (2.2 points)}
+\noindent A dumbbell consists of a light rigid rod of length $l$ and two point masses at its ends: $m_1$ and
+$m_2$ ($m_1>m_2$). There is no gravity in this part. The dumbbell is fixed at some point of it on a
+cylindrical hinge, so that it can rotate in the plane containing it. The system is in a viscous medium, so
+that the point ends of the dumbbell (and only they) experience a viscous friction force equal to
+\[
+\vec f_i=-\gamma\vec v_i,
+\]
+where $i$ is the index of the end, $\vec v_i$ is its velocity in the laboratory frame, and $\gamma>0$.
+
+It is known that the moment of inertia $J$ of the dumbbell about the rotation axis is the minimum of all
+those that can be obtained by fixing the dumbbell in the described way.
+
+\qbox{A1}{Find the distance $x_1$ from the end $m_1$ of the dumbbell to the attachment point.}{0.6}
+\qbox{A2}{Find the moment of inertia $J$.}{0.2}
+
+At time $t=0$ the dumbbell was at rest, and a force of constant magnitude $F$ was applied to the heavy
+end $m_1$, its direction always perpendicular to the arm of the dumbbell.
+
+\qbox{A3}{Calculate the angular acceleration $\varepsilon$ of the dumbbell at time $t=0$.}{0.3}
+\qbox{A4}{Calculate the steady-state angular velocity $\omega_{\mathrm{lim}}$ of the dumbbell's rotation after a long time.}{0.6}
+\qbox{A5}{Find the moment of time $\tau$ at which the angular velocity equals $\omega_{\mathrm{lim}}/2$.}{0.5}
+
+\parthead{Part B. Free dumbbell (1.4 points)}
+\noindent In this part there is neither gravity nor friction. Now the dumbbell is not fixed.
+
+Introduce a rectangular Cartesian coordinate system $Oxy$. At time $t=0$ the dumbbell was at rest
+along the $Ox$ axis, and a force of constant magnitude $F$ was applied to its heavy end $m_1$, its direction
+always perpendicular to the arm of the dumbbell. At the initial moment the force is directed along the $Oy$ axis.
+
+\fig{figs/fig1.pdf}{18pt}{0pt}
+
+\newpage
+
+\vspace*{-18.7pt}
+\qbox{B1}{Calculate the angular acceleration $\varepsilon$ of the dumbbell at time $t=0$.}{0.2}
+\qbox{B2}{How long $T_n$ does the $n$-th revolution of the dumbbell take?}{0.2}
+\qbox{B3}{After a long time the velocity of the centre of mass of the dumbbell becomes practically constant. Find the vector $\vec u$ of the steady-state velocity of the centre of mass. In your answer, write the $x$- and $y$-components of the velocity $\vec u$.}{1.0}
+
+You may need the following Fresnel integrals:
+\[
+\int\limits_0^\infty \sin(x^2)\,\mathrm{d}x=\int\limits_0^\infty \cos(x^2)\,\mathrm{d}x=\sqrt{\frac{\pi}{8}}.
+\]
+
+\parthead{Part C. Relaxation in a viscous medium (1.8 points)}
+\noindent Now the dumbbell is not fixed; it is in a viscous medium in a gravitational field, and a constant
+buoyant (Archimedes) force also acts on it, applied at the midpoint of the dumbbell. Its magnitude equals
+the force of gravity. Initially the dumbbell is at rest in a vertical position.
+
+\fig{figs/fig2.pdf}{6pt}{6pt}
+
+In this part and below, for convenience in solving and expressing the answers, you may use the
+following notation: let $\vec\Delta$ be the vector that starts at the centre of mass of the dumbbell and ends at
+its midpoint; $\Delta=|\vec\Delta|$.
+
+The dumbbell is slightly displaced from its equilibrium position.
+
+\qbox{C1}{Determine the resulting displacement vector $\vec s$ of the centre of mass of the dumbbell after it stops. The answer should be given as components in the coordinate system shown in this figure.}{1.5}
+\qbox{C2}{Determine the amount of heat released during the entire motion of the dumbbell.}{0.3}
+
+\parthead{Part D. Oscillations in a viscous medium (1.9 points)}
+\noindent Now the dumbbell, under the conditions of the previous part, is in the stable vertical equilibrium
+position: the heavy end $m_1$ is directly below the light one, $m_2$.
+
+\newpage
+
+\fig{figs/fig3.pdf}{-16.6pt}{6pt}
+
+The dumbbell is deflected from the vertical by an angle $\varphi_0\ll1$ and then released without initial
+velocity. Consider the energy losses due to viscous friction to be small.
+
+\qbox{D1}{At an arbitrary moment of time, write the total torque $\vec M_{\mathrm{out}}$ of the external forces about the centre of mass of the dumbbell. Express it in terms of the velocity of the centre of mass $\vec v$, the angular velocity $\vec\omega$, $\vec\Delta$, $\vec g$ and the parameters of the system.}{0.6}
+\qbox{D2}{Show that, under the conditions of small damping and $\varphi_0\ll1$, the torque caused by the translational motion of the centre of mass can be neglected in the equation of rotational motion.}{0.2}
+
+Even if you have not completed the previous question, you may use the approximation introduced
+in it from here on.
+
+\qbox{D3}{Write the equation of rotational motion. Taking into account the small damping and the condition $\varphi_0\ll1$, obtain the equation of damped oscillations of the angle between the dumbbell and the vertical:
+\[
+\ddot\varphi+A\dot\varphi+B\varphi=0.
+\]
+Determine the coefficients $A$ and $B$.}{0.5}
+\qbox{D4}{Determine the period $T$ of the oscillations of the dumbbell.}{0.2}
+\qbox{D5}{Estimate the characteristic damping time $\tau$ of the oscillations of the dumbbell.}{0.2}
+\qbox{D6}{Determine the quality factor Q of this oscillating system.}{0.2}
+
+\parthead{Part E. Regular precession of the dumbbell (0.8 points)}
+\noindent Now let the rod of the dumbbell be a uniform cylinder of radius $R$, length $l$ and mass $m$. In this
+part we consider the precession of such a ``top'' under the action of its own gravity. From now until the end
+of the problem, assume $m_1=m_2=0$.
+
+\qbox{E1}{Calculate the moment of inertia $I$ of the dumbbell rod about its axis.}{0.1}
+
+When solving and expressing the answers, you may always use the notation $I$.
+
+One end of the dumbbell is fixed to the surface of a table by a frictionless spherical hinge. The
+dumbbell rotates about its own axis with a very large angular velocity $\omega$, so that from now on the total
+angular momentum $\vec L$ of the dumbbell may be considered to be directed along the vector $\vec\omega$. Besides
+the support reaction force, the dumbbell is also acted on by gravity, whose torque causes the motion called
+gyroscopic (or regular precession): the centre of mass of the dumbbell rotates about the vertical passing
+through the spherical hinge with some steady angular velocity $\Omega$.
+
+\newpage
+
+\fig{figs/fig4.pdf}{-28.9pt}{6pt}
+
+Let the dumbbell perform the described rotation in a uniform gravitational field $\vec g$, with the angle
+between the arm of the dumbbell and the vertical constant and equal to $\theta_0$.
+
+\qbox{E2}{Write the law of change of the angular momentum of the dumbbell about its attachment point.}{0.2}
+\qbox{E3}{Calculate the angular velocity $\vec\Omega$ of the regular precession of the dumbbell.}{0.5}
+
+\parthead{Part F. Precession in the presence of viscous friction (1.9 points)}
+\noindent Now let the dumbbell perform gyroscopic motion in the presence of viscous friction. On the one hand,
+the unsupported end $m_2$ of the dumbbell experiences a viscous friction force associated with its precessional
+motion about the vertical. On the other hand, there is a torque of viscous friction forces caused by the
+rotation of the dumbbell about its own axis of symmetry. It equals $\vec M_{\mathrm{fric}}=-\alpha\vec\omega$, $\alpha>0$. In what
+follows, always consider the following approximations valid: $\omega\gg\Omega$ and $\dot\theta\ll\frac{mg}{\gamma l}$.
+
+\qbox{F1}{Calculate the dependence of the magnitude of the angular momentum of the dumbbell on time.}{0.3}
+\qbox{F2}{Obtain the differential equation describing how the angle between the dumbbell and the vertical changes with time.}{0.6}
+\qbox{F3}{Let the initial angle be $\theta_0$. What is the rate of change of the angle at the initial moment?}{0.2}
+\qbox{F4}{With the initial condition from the previous question, obtain the explicit dependence $\theta(t)$.}{0.8}
+
+\end{document}

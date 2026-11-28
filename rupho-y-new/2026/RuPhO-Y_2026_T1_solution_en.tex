@@ -1,0 +1,272 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newfontfamily\lmr{Latin Modern Roman}
+\newcommand{\figA}{\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}[x=0.26385pt,y=-0.26385pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=300pt]{sfigs/img1.png}};
+\fill[white] (541,920) rectangle (666,966);
+\node[anchor=center,rotate=0,inner sep=0pt,font=\lmr\fontsize{10.6}{12.7}\selectfont] at (603.5,943.0) {$\theta$, rad};
+\end{tikzpicture}}\par\vspace{4pt}}
+
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Physics of Cutting}
+\end{center}
+\vspace{13.4pt}
+
+%================ PART A
+\parthead{Part A}
+
+\qbox{A1}{By writing the law of conservation of energy for the system, obtain an equation relating $\theta$, $R$, $\mu$, $w$, $F_C$ and $N$.}{0.8}
+
+Consider a displacement of the knife by $\mathrm dr$ in the cutting direction. The cut-off piece does not stretch, so its relative displacement along the wedge is also $\mathrm dr$.
+
+We write the law of conservation of energy for the knife--cut-off piece system:
+\[F_C\mathrm dr=Rw\mathrm dr+\mu N\mathrm dr\]
+From this we obtain:
+\ans{\[F_C=\mu N+Rw\]}
+
+\qbox{A2}{Determine $F_C$. Express the answer in terms of $R$, $\mu$, $\theta$, $w$.}{0.8}
+
+We write Newton's second law for the wedge projected onto the horizontal axis:
+\[F_C=\mu N\cos\theta+N\sin\theta\]
+Combining this expression with the result of the previous question, we obtain:
+\ans{\[F_C=\dfrac{Rw}{1-\dfrac{\mu}{\mu\cos\theta+\sin\theta}}\]}
+
+\Needspace{22\baselineskip}
+\qbox{A3}{Sketch a qualitative graph of $F_C(\theta)$ for $\mu=0.3$ in the range $\theta\in[0;\pi/2]$. Indicate the special points and their coordinates. Express $F_C$ in units of $wR$.}{1.0}
+
+We plot the graph:
+\ans{\figA}
+
+This dependence has an extremum:
+\[\cos\theta-\mu\sin\theta=0,\quad \theta=\arctan\dfrac{1}{\mu}\approx73^{\circ}\]
+The minimum value of the force $F_C$ is expressed as:
+\[F_C=\dfrac{Rw}{1-\dfrac{\mu}{\sqrt{\mu^2+1}}}\approx 1.40Rw\]
+
+\qbox{A4}{Determine $F_C$ and $F_T$, neglecting friction. Express the answers in terms of $R$, $\theta$, $w$.}{0.2}
+
+Simplifying the answer from \textbf{A2}, we obtain:
+\ans{\[F_C=Rw\]}
+
+In the absence of friction, the total force acting on the wedge is directed at an angle $\theta$ to the vertical, therefore:
+\ans{\[F_T=Rw\cot\theta\]}
+
+%================ PART B
+\parthead{Part B}
+
+\qbox{B1}{Determine the total horizontal force $F$ acting on the knife, neglecting friction. Express the answer in terms of $R$, $\theta$, $w$, $\psi$.}{0.2}
+
+No force needs to be applied for displacement parallel to the cutting line, therefore:
+\ans{\[F=Rw\]}
+
+\qbox{B2}{Determine the total horizontal force $F$ acting on the knife from the chip. Express the answer in terms of $R$, $w$, $\psi$, $\theta$, $\mu$.}{1.5}
+
+We introduce the projections $F_{\parallel}$ and $F_{\perp}$. By the Coulomb--Amontons law, the friction force acting on the chip has magnitude $\mu N$ and is directed against the velocity of the chip relative to the wedge.
+
+We write Newton's second law:
+\[F_{\perp}=N(\sin\theta+\mu\cos\theta\cos\psi)\]
+Projected onto the perpendicular horizontal axis, the equilibrium condition is:
+\[F_{\parallel}=\mu N\sin\psi\]
+We write the energy conservation law; to do this, we equate the power of the force $F$ to the power of the energy losses in the system due to friction:
+\[\mu N v+Rwv\cos\psi=F_{\perp} v\cos\psi+F_{\parallel} v\sin\psi\]
+We express $N$ by combining the results:
+\[N=\dfrac{Rw}{(\sin\theta+\mu\cos\theta\cos\psi)-\mu\cos\psi}\]
+We express $F$ as $F=\sqrt{F_{\parallel}^2+F_{\perp}^2}$:
+\ans{\[F=\dfrac{Rw}{(\sin\theta+\mu\cos\theta\cos\psi)-\mu\cos\psi}\sqrt{\mu^2\sin^2\psi+(\sin\theta+\mu\cos\theta\cos\psi)^2}\]}
+
+%================ PART C
+\parthead{Part C}
+
+\qbox{C1}{From geometry, determine $t_c$. Express the answer in terms of $t$ and the angles $\varphi$ and $\alpha$.}{0.3}
+
+The length of the chip remains constant, hence:
+\[\dfrac{t}{\sin\varphi}=\dfrac{t_c}{\cos(\varphi-\alpha)}\]
+We express $t_c$:
+\ans{\[t_c=t\dfrac{\cos(\varphi-\alpha)}{\sin\varphi}\]}
+
+\qbox{C2}{Find the angle $\varphi$ at which the chip thickness $t_c$ equals $t$.}{0.3}
+
+We equate the sines of the angles:
+\[\sin\varphi=\cos(\varphi-\alpha)=\sin(\pi/2-\varphi+\alpha)\]
+Hence:
+\ans{\[\varphi=\pi/4+\alpha/2\]}
+
+\qbox{C3}{Determine $\gamma$. Express the answer in terms of $\varphi$, $\alpha$.}{1.0}
+
+\textit{First solution}
+
+Consider the velocity triangle:
+
+\phimg[230pt]{sfigs/img2.png}
+
+Hence, by the law of sines: \[\dfrac{|\vec v_2-\vec v_1|}{|\vec v_1|}=\dfrac{\cos\alpha}{\cos(\varphi-\alpha)}\]
+We express the answer:
+\ans{\[\gamma=\dfrac{|\vec v_2-\vec v_1|}{|\vec v_1|}=\dfrac{\cos\alpha}{\cos(\varphi-\alpha)\sin\varphi}\]}
+
+\textit{Second solution}
+
+From the incompressibility equation of the metal:
+\[v_1 t=v_2 t_c\]
+We express the answer:
+\[\begin{aligned}\gamma&=\dfrac{\sqrt{1+\left(\dfrac{\sin\varphi}{\cos(\varphi-\alpha)}\right)^2-2\dfrac{\sin\varphi}{\cos(\varphi-\alpha)}\sin\alpha}}{\sin\varphi}=\\&=\dfrac{\sqrt{\cos^2\varphi\cos^2\alpha+\sin^2\varphi\sin^2\alpha+2\sin\varphi\sin\alpha\cos\varphi\cos\alpha+\sin^2\varphi-2\sin\varphi\sin\alpha\cos\varphi\cos\alpha-2\sin^2\varphi\sin^2\alpha}}{\sin\varphi\cos(\varphi-\alpha)}\end{aligned}\]
+After simple transformations the answer simplifies to:
+\[\gamma=\dfrac{\cos\alpha}{\cos(\varphi-\alpha)\sin\varphi}\]
+\ans{\[\gamma=\dfrac{\cos\alpha}{\cos(\varphi-\alpha)\sin\varphi}\]}
+
+\qbox{C4}{Determine $F_C$. Express the answer in terms of $w$, $k$, $t$, $\varphi$, $\alpha$, $\beta$, $R$, $\gamma$.}{1.2}
+
+We relate the friction force acting on the cut-off piece to $F_C$; to do this, we write the equality of the horizontal forces acting on the wedge:
+\[F_C=N(\mu\sin\alpha+\cos\alpha)\]
+We express the friction force $F_t$:
+\[F_t=\mu N=\dfrac{\mu F_C}{\mu\sin\alpha+\cos\alpha}=\dfrac{F_C\sin\beta}{\cos(\beta-\alpha)}\]
+We write the law of conservation of energy:
+\[F_C\mathrm dr=Rw\mathrm dr+F_t\mathrm dr\dfrac{|v_2|}{|v_1|}+k\gamma wt\mathrm dr\]
+From the law of sines:
+\[\dfrac{v_2}{v_1}=\dfrac{\sin\varphi}{\cos(\varphi-\alpha)}\]
+Combining the results, we obtain:
+\ans{\[F_C=\dfrac{w(k\gamma t+R)}{1-\dfrac{\sin\beta\sin\varphi}{\cos(\varphi-\alpha)\cos(\beta-\alpha)}}\]}
+
+\qbox{C5}{Write the expression for $F_C$ for metals. Express the answer in terms of $w$, $k$, $t$, $\varphi$, $\alpha$ and $\beta$.}{0.1}
+
+We substitute the value of $\gamma$ and neglect $R$:
+\ans{\[F_C=\dfrac{wkt\cos\alpha\cos(\beta-\alpha)}{\sin\varphi(\cos(\varphi-\alpha)\cos(\beta-\alpha)-\sin\beta\sin\varphi)}\]}
+
+\qbox{C6}{Calculate the value of the angle $\varphi$ at which the force $F_C$ is minimal. Express the answer in terms of $\beta$ and $\alpha$. Also determine the force $F_C$ according to Merchant's theory. Express the answer in terms of $w$, $k$, $t$, $\beta$ and $\alpha$.}{1.0}
+
+We find the maximum of the denominator. To do this, we set the derivative of the denominator equal to zero:
+\[\cos\varphi\cos(\varphi-\alpha)-\sin\varphi\sin(\varphi-\alpha)-\dfrac{2\sin\beta\sin\varphi\cos\varphi}{\cos(\beta-\alpha)}=0\]
+Hence:
+\[\cos(2\varphi-\alpha)\cos(\beta-\alpha)=\sin 2\varphi\sin\beta\]
+We transform the expressions obtained using the product-to-sum formulas for cosines:
+\[\dfrac{\cos(2\varphi+\beta-2\alpha)+\cos(2\varphi-\beta)}{2}=\dfrac{\cos(2\varphi-\beta)-\cos(2\varphi+\beta)}{2}\]
+From this we obtain the equation:
+\[\pi-2\varphi-\beta=2\varphi+\beta-2\alpha\]
+The optimal angle:
+\ans{\[\varphi=\dfrac{\pi}{4}+\dfrac{\alpha-\beta}{2}\]}
+
+We substitute the value of $\varphi$ and determine the minimum possible force:
+\ans{\[F_C=\dfrac{wkt\cos\alpha\cos(\beta-\alpha)}{\sin\left(\dfrac{\pi}{4}+\dfrac{\alpha-\beta}{2}\right)\left(\cos\left(\dfrac{\pi}{4}-\dfrac{\alpha+\beta}{2}\right)\cos(\beta-\alpha)-\sin\beta\sin\left(\dfrac{\pi}{4}+\dfrac{\alpha-\beta}{2}\right)\right)}\]}
+
+%================ PART D
+\parthead{Part D}
+
+\qbox{D1}{Determine the force $F$ acting on the blade during slow cutting. Express the answer in terms of $R$, $t$, $w$, $d\Lambda/da$.}{0.8}
+
+We write the law of conservation of energy:
+\[F\mathrm da=Rw\mathrm da-\mathrm d\Lambda\]
+Hence:
+\ans{\[F\mathrm =Rw\mathrm -\mathrm d\Lambda/\mathrm da\]}
+
+\qbox{D2}{At what minimum initial strain $\varepsilon$ can the cut propagate spontaneously, without external work being done? Express the answer in terms of $R$, $E$ and $t$.}{0.8}
+
+Spontaneous propagation of the cut is possible when $F\le 0$.
+
+Then: \[Rw\mathrm -\mathrm d\Lambda/\mathrm da\le 0\]
+The surface energy density of the material:
+\[\mathrm d\Lambda/\mathrm dS=\dfrac{1}{2}E\varepsilon^2w\]
+We express the area of the free triangular region:
+\[S=ta\]
+Hence:
+\[\mathrm d\Lambda/\mathrm da=\dfrac{1}{2}E\varepsilon^2wt\]
+Then:
+\ans{\[\varepsilon_{\min}=\sqrt{\dfrac{2R}{E t}}\]}
+
+\end{document}

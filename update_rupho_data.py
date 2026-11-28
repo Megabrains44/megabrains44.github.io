@@ -63,11 +63,12 @@ def gather_section_files(root_path: Path, section: str):
             )
             relative_path = f'{section}/{year}/{entry.name}'
             if is_solution:
+                new_is_2 = relative_path.lower().endswith('_s_en_2.pdf')
                 if item['solution'] is None:
                     item['solution'] = relative_path
-                elif section == 'rupho-x' and year == '2025':
-                    existing_solution = item['solution']
-                    if existing_solution.lower().endswith('_s_en_2.pdf') and not relative_path.lower().endswith('_s_en_2.pdf'):
+                else:
+                    existing_is_2 = item['solution'].lower().endswith('_s_en_2.pdf')
+                    if new_is_2 and not existing_is_2:
                         item['solution'] = relative_path
             else:
                 if item['problem'] is None:

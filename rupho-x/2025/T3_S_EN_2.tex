@@ -1,5 +1,4 @@
 \documentclass[11pt,a4paper]{article}
-% Shared preamble for RuPhO English problem statements (match T1 2026 style).
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -8,12 +7,9 @@
 \usepackage{microtype}
 \usepackage{caption}
 \usepackage{hyperref}
-
 \captionsetup{font=small,labelfont=bf,skip=6pt}
-
 \setlist[itemize]{leftmargin=1.2cm}
 \setlist[enumerate]{leftmargin=1.2cm}
-
 \newcommand{\problembox}[3]{%
   \par\addvspace{0.42em}%
   \noindent
@@ -21,19 +17,188 @@
   \setlength{\fboxrule}{0.95pt}%
   \fbox{%
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-      \textbf{#1}\hfill\textbf{#3}\par\smallskip
+      \noindent\textbf{#1}\hfill\textbf{#3}\par\smallskip
       #2
     \end{minipage}%
   }%
   \par\addvspace{0.32em}%
 }
 
-\title{\textbf{Josephson effect --- Solution}}
-\author{\normalsize X25 (2025) — English translation}
+\title{\textbf{Josephson effect --- Solutions}}
+\author{\normalsize X25 (2025) --- English translation}
 \date{}
 \begin{document}
 \maketitle
-X25 (2025) — English translation
+
+A superconductor is a substance through which current can flow at zero voltage without loss of energy.
+If two superconductors are separated by a thin non-superconducting layer, current can still flow through
+it without resistance, provided it does not exceed the critical value $I_c$.
+The superconducting current is $I_s = I_c\sin\varphi$, where $\varphi=\theta_2-\theta_1$ is the phase
+difference. The voltage--phase relation is $V = \frac{\Phi_0}{2\pi}\dot{\varphi}$, $\Phi_0=\pi\hbar/e$.
+
+\section*{Part A. Contact without capacitance (5.3 points)}
+
+\problembox{A1}{%
+  Let at $t=0$ the current through the contact be zero. At this moment voltage $V$ was applied.
+  Determine $I(t)$. Express in terms of $\Phi_0$, $V$, $I_c$, $R$.\\[4pt]
+  \textit{Solution:}
+  The voltage fixes the phase derivative: $\dot{\varphi} = \frac{2\pi}{\Phi_0}V$.
+  Since the current is zero before switch-on, $\varphi(0)=0$
+  (the phase cannot jump instantaneously).
+  Therefore $\varphi = \frac{2\pi}{\Phi_0}Vt$.
+  The total current is normal current plus superconducting current.\\[2pt]
+  \textbf{Answer:}
+  \[I = \frac{V}{R} + I_c\sin\!\Bigl(\frac{2\pi}{\Phi_0}Vt\Bigr)\]
+}{0.50}
+
+\problembox{A2}{%
+  Let a constant current $I>I_c$ pass through the contact. Write the differential equation for $\varphi(t)$.\\[4pt]
+  \textit{Solution:} Total current = normal current + superconducting current, with voltage expressed
+  through $\dot\varphi$.\\[2pt]
+  \textbf{Answer:}
+  \[I = I_c\sin\varphi + \frac{\Phi_0}{2\pi R}\,\dot{\varphi}\]
+}{0.50}
+
+\problembox{A3}{%
+  Differentiate the equation with respect to time. Eliminate phases and obtain $\dot{V}^2$ in terms of
+  $V$, $I$, and system parameters.\\[4pt]
+  \textit{Solution:} Differentiating A2:
+  $(I_c\cos\varphi)\dot\varphi + \frac{\Phi_0}{2\pi R}\ddot\varphi = 0$.
+  Express $\dot\varphi$ through $V$ and eliminate $\cos^2\varphi$ using
+  $I_c\sin\varphi = I - V/R$ from A2.\\[2pt]
+  \textbf{Answer:}
+  \[\dot{V}^2 = \Bigl(\frac{2\pi R}{\Phi_0}\Bigr)^{\!2} V^2
+    \Bigl[I_c^2 - \Bigl(I-\frac{V}{R}\Bigr)^{\!2}\Bigr]\]
+}{0.70}
+
+\problembox{A4}{%
+  In the previous equation go to $u=1/V$; express $\dot{u}^2$ in terms of $u$, $I$, system parameters.\\[4pt]
+  \textit{Solution:} $\dot{V}=-\dot{u}/u^2$; substitute and multiply by $u^4$.\\[2pt]
+  \textbf{Answer:}
+  \[\dot{u}^2 = \Bigl(\frac{2\pi R}{\Phi_0}\Bigr)^{\!2}
+    \Bigl[I_c^2 u^2 - \Bigl(Iu-\frac{1}{R}\Bigr)^{\!2}\Bigr]\]
+}{0.30}
+
+\problembox{A5}{%
+  Determine the oscillation frequency $\omega$, equilibrium value $u_0$, and amplitude $A$.\\[4pt]
+  \textit{Solution:} Differentiating A4:
+  $\ddot{u} = -\bigl(\frac{2\pi R}{\Phi_0}\bigr)^2\bigl[(I^2-I_c^2)u - I/R\bigr]$.
+  Setting $\dot{u}=0$ in A4 gives roots
+  $u_1=\tfrac{1}{R(I+I_c)}$, $u_2=\tfrac{1}{R(I-I_c)}$,
+  corresponding to $V_{\max}=R(I+I_c)$ and $V_{\min}=R(I-I_c)$.\\[2pt]
+  \textbf{Answer:}
+  \[\omega = \frac{2\pi R}{\Phi_0}\sqrt{I^2-I_c^2},\quad
+    u_0 = \frac{I}{R(I^2-I_c^2)},\quad
+    A = \frac{I_c}{R(I^2-I_c^2)}\]
+}{0.80}
+
+\problembox{A6}{%
+  Write $V(t)$, given that $V$ has a minimum at $t=0$.\\[4pt]
+  \textit{Solution:} $u=u_0+A\cos\omega t$ (maximum $u$ = minimum $V$ at $t=0$).\\[2pt]
+  \textbf{Answer:}
+  \[V(t) = \frac{R(I^2-I_c^2)}{I + I_c\cos\!\bigl(\frac{2\pi R}{\Phi_0}\sqrt{I^2-I_c^2}\,t\bigr)}\]
+}{0.20}
+
+\problembox{A7}{%
+  Construct qualitative graphs of $V(t)$ for $I=1.1I_c$ and $I=3I_c$;
+  indicate characteristic point coordinates.\\[4pt]
+  \textit{Solution:} In both cases $V(t)$ oscillates between $V_{\min}=R(I-I_c)$ and
+  $V_{\max}=R(I+I_c)$ with $\omega=\frac{2\pi R}{\Phi_0}\sqrt{I^2-I_c^2}$.
+
+  \noindent\textbf{$I=1.1I_c$:} $V_{\min}=0.1RI_c$, $V_{\max}=2.1RI_c$,
+  $\omega\approx 0.458\tfrac{2\pi RI_c}{\Phi_0}$.
+  Oscillations are strongly asymmetric: the curve spends most of the period near $V_{\min}$.
+
+  \noindent\textbf{$I=3I_c$:} $V_{\min}=2RI_c$, $V_{\max}=4RI_c$,
+  $\omega=2\sqrt{2}\,\tfrac{2\pi RI_c}{\Phi_0}$.
+  Oscillations are nearly symmetric about $\langle V\rangle\approx 2.83\,RI_c$.
+}{0.60}
+
+\problembox{A8}{%
+  Find the time-averaged voltage $\langle V\rangle$. Express in terms of $R$, $I$, $I_c$.\\[4pt]
+  \textit{Solution:} Integrating $V=\frac{\Phi_0}{2\pi}\dot\varphi$ over one period $T$
+  (during which $\varphi$ advances by $2\pi$):
+  $\langle V\rangle = \frac{\Phi_0}{T} = \frac{\Phi_0\omega}{2\pi}$.
+  The same result follows from direct integration via the Weierstrass substitution $\xi=\tan(\theta/2)$.\\[2pt]
+  \textbf{Answer:}
+  \[\langle V\rangle = R\sqrt{I^2-I_c^2}\]
+}{0.80}
+
+\problembox{A9}{%
+  Determine $E(\varphi)$, the energy of the Josephson junction. The answer may include $\Phi_0$, $I_c$.
+  Let $E(0)=0$.\\[4pt]
+  \textit{Solution:} The source power (at quasi-static switching, Ohmic losses $\to 0$) is
+  $P = I_c\sin\varphi\cdot\frac{\Phi_0}{2\pi}\dot\varphi$.
+  Integrating:
+  $E = \frac{\Phi_0 I_c}{2\pi}\int_0^\varphi\sin\varphi'\,d\varphi'$.\\[2pt]
+  \textbf{Answer:}
+  \[E(\varphi) = \frac{\Phi_0 I_c}{2\pi}(1-\cos\varphi)\]
+}{0.70}
+
+\problembox{A10}{%
+  For $I_c=0.5$~mA, $R=0.7~\Omega$, $e=1.602\times10^{-19}$~C,
+  $\hbar=1.055\times10^{-34}$~J$\cdot$s:
+  find $E(\pi)$ numerically and the oscillation frequency at $I=2I_c$.\\[4pt]
+  \textit{Solution:}
+  $E(\pi)=\frac{\hbar I_c}{e}
+    =\frac{1.055\times10^{-34}\times5\times10^{-4}}{1.602\times10^{-19}}
+    \approx 3.3\times10^{-19}$~J.
+
+  At $I=2I_c$: $\omega=2\sqrt{3}\,\frac{eRI_c}{\hbar}
+    \approx 1.84\times10^{12}$~s$^{-1}$.
+}{0.20}
+
+\section*{Part B. Contact with capacitance (1.5 points)}
+
+\problembox{B1}{%
+  Let constant current $I$ flow into the contact. Write the differential equation for $\varphi$.
+  Answer may include $\Phi_0$, $R$, $C$, $I_c$.\\[4pt]
+  \textit{Solution:} Add capacitor current $I_C=C\dot{V}=\frac{\Phi_0 C}{2\pi}\ddot\varphi$
+  to the A2 equation.\\[2pt]
+  \textbf{Answer:}
+  \[I = I_c\sin\varphi + \frac{\Phi_0}{2\pi R}\,\dot{\varphi} + \frac{\Phi_0 C}{2\pi}\,\ddot{\varphi}\]
+}{0.30}
+
+\problembox{B2}{%
+  Let external current be zero and $\varphi\ll1$. Determine the oscillation frequency $\omega_p$.\\[4pt]
+  \textit{Solution:} For $\sin\varphi\approx\varphi$, dividing B1 by the coefficient of $\ddot\varphi$:
+  \[\ddot\varphi + \frac{1}{RC}\,\dot\varphi + \frac{2\pi I_c}{\Phi_0 C}\,\varphi = 0.\]
+  Standard damped oscillator with $\omega_0^2=\frac{2\pi I_c}{\Phi_0 C}$, $\gamma=\frac{1}{2RC}$.\\[2pt]
+  \textbf{Answer:}
+  \[\omega_p = \sqrt{\frac{2\pi I_c}{\Phi_0 C} - \frac{1}{4R^2C^2}}\]
+}{0.60}
+
+\problembox{B3}{%
+  Determine the quality factor $Q$. At what capacitance values are oscillations (not overdamped motion)
+  possible?\\[4pt]
+  \textit{Solution:} $Q=\omega_0/(2\gamma)$; oscillations require $\omega_0^2\ge\gamma^2$.\\[2pt]
+  \textbf{Answer:}
+  \[Q = R\sqrt{\frac{2eI_c C}{\hbar}},\qquad C \ge \frac{\Phi_0}{8\pi R^2 I_c}\]
+}{0.60}
+
+\section*{Part C. Superconducting quantum interferometer (1.2 points)}
+
+\problembox{C1}{%
+  Let critical currents be $I_{ac}$ and $I_{bc}$. Determine the maximum superconducting current $I_0$
+  and the cosines of phase differences $\varphi_a$, $\varphi_b$ at the maximum.
+  Express in terms of $I_{ac}$, $I_{bc}$, $\Phi$, $\Phi_0$. No inverse trig functions.\\[4pt]
+  \textit{Solution:}
+  $I = I_{ac}\sin\varphi_a + I_{bc}\sin\varphi_b$.
+  With $\varphi_b=\varphi_a-\Delta\varphi$, $\Delta\varphi=2\pi\Phi/\Phi_0$:
+  \[I = I_0\sin(\varphi_a-\psi),\]
+  where $I_0^2=I_{ac}^2+I_{bc}^2+2I_{ac}I_{bc}\cos\Delta\varphi$,
+  $I_0\cos\psi=I_{ac}+I_{bc}\cos\Delta\varphi$, $I_0\sin\psi=I_{bc}\sin\Delta\varphi$.
+  Maximum at $\varphi_a=\psi+\pi/2$, so $\cos\varphi_a=-\sin\psi$.
+  For contact $b$: $\cos\varphi_b=\cos(\varphi_a-\Delta\varphi)$, substituting:
+  $\cos\varphi_b=\frac{I_{ac}\sin\Delta\varphi}{I_0}$.\\[2pt]
+  \textbf{Answer:}
+  \[I_0 = \sqrt{I_{ac}^2+I_{bc}^2+2I_{ac}I_{bc}\cos\!\Bigl(2\pi\tfrac{\Phi}{\Phi_0}\Bigr)}\]
+  \[\cos\varphi_a = -\frac{I_{bc}\sin\!\bigl(2\pi\tfrac{\Phi}{\Phi_0}\bigr)}{I_0},
+  \qquad
+  \cos\varphi_b = \frac{I_{ac}\sin\!\bigl(2\pi\tfrac{\Phi}{\Phi_0}\bigr)}{I_0}\]
+}{1.20}
+
 \vspace{1em}
-\noindent\textit{Source:} \url{https://pho.rs/}
+\noindent\textit{Source:} \url{https://pho.rs/p/3448/s}
+
 \end{document}

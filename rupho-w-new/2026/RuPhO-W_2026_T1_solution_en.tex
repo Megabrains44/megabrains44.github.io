@@ -1,0 +1,261 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Gas with Variable Heat Capacity (9 points)}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A}
+
+\qbox{A1}{Determine the dependence of the internal energy of such a gas on temperature. Assume that at $T = 0$ the internal energy is zero.}{0.5}
+
+We write the small increment of the internal energy of the gas:
+\[\mathrm dU=C_V\mathrm dT=(C_0+aT)\mathrm dT\]
+Integrating, we obtain:
+\ans{\[U=C_0T+\dfrac{aT^2}{2}\]}
+
+\qbox{A2}{What is the heat capacity of the gas $C_P$ at constant pressure at a given temperature $T$?}{0.3}
+
+According to Mayer's relation:
+\[C_P =C_V+R\cdot 1~\mathrm{mol}\]
+here and below we omit the factor $1~\mathrm{mol}$ in all expressions.
+
+From this we obtain:
+\ans{\[C_P=C_0+aT+R\]}
+
+\qbox{A3}{Let the gas undergo an isochoric process in which the pressure increases from $p_1$ to $p_2$, the volume being $V$. Find the amount of heat supplied, $Q_V$.}{0.4}
+
+We write the first law of thermodynamics:
+\[ \mathrm dQ=\mathrm dU+\mathrm dA\]
+The process is isochoric, so the gas does no work, and
+\[Q_V=\Delta U=C_0\Delta T+\dfrac{a(T_2^2-T_1^2)}{2}\]
+The ideal gas equation of state:
+\[pV=RT,\]
+from which the temperatures at the beginning and at the end of the process can be found:
+\[T_1=\dfrac{p_1V}{R}\]\[T_2=\dfrac{p_2V}{R}\]
+We express the answer in terms of the quantities given in the statement:
+\ans{\[Q_V=\dfrac{C_0(p_2-p_1)V}{R}+\dfrac{a(p_2^2-p_1^2)V^2}{2R^2}\]}
+
+\qbox{A4}{Let the gas undergo an isobaric process with initial volume $V_1$, final volume $V_2$ and pressure $p$. Find the amount of heat supplied, $Q_P$.}{0.4}
+
+We express the small increment of heat:
+\[\mathrm dQ=C_P\mathrm dT=(C_0+aT+R)\mathrm dT\]
+Integrating, we obtain an answer similar to the previous question:
+\[Q_P=(C_0+R)\Delta T+\dfrac{a(T_2^2-T_1^2)}{2}\]
+Using the equation of state, we obtain the temperatures at the beginning and at the end of the process:
+\[T_1=\dfrac{pV_1}{R}\]\[T_2=\dfrac{pV_2}{R}\]
+We express the answer in terms of the quantities given in the statement:
+\ans{\[Q_P=\dfrac{(C_0+R)(V_2-V_1)p}{R}+\dfrac{a(V_2^2-V_1^2)p^2}{2R^2}\]}
+
+\qbox{A5}{Consider the cycle $123$, consisting of the process $1-2$, in which the pressure is directly proportional to the volume, the isochore $2-3$ and the isobar $3-1$. It is known that $V_2 = 2 V_1$, and the heat capacities at constant volume at points 1 and 2 are related by $C_{V2} = 1.5 C_{V1}$. Determine the efficiency of this cycle. Find the numerical value. The value $C_0 = 3R/2$.}{1.5}
+
+The equation of state:
+\[pV=RT\]
+In the process $1-2$ we have $p=\alpha V$, so $T \propto V^2$; therefore $T_2=4T_1$, $~p_2=2p_1$, $~\alpha V_1^2=RT_1$.
+
+We write the relation from the statement:
+\[C_0+aT_2=C_0+4aT_1=1.5(C_0+aT_1),\]
+from which it follows that:
+\[C_0=5aT_1\]
+Heat is supplied only in section $1-2$ (the temperature increases monotonically), and is removed only in section $3-1$ (the temperature decreases monotonically).
+
+We find the heat supplied:
+\[\mathrm dQ=C_V\mathrm dT+p\mathrm dV=(C_0+aT)\mathrm dT+\alpha V\mathrm dV\]
+After integration we obtain:
+\[Q_+=C_0\cdot (4T_1-T_1)+a\cdot \dfrac{16T_1^2-T_1^2}{2}+\alpha\cdot\dfrac{4V_1^2-V_1^2}{2}=\dfrac{9}{2}C_0T_1+\dfrac{3}{2}RT_1=\dfrac{33}{4}RT_1\]
+Now we find the work of the gas: in section $1-2$ $A_{12}=\dfrac{3}{2}RT_1$; section $2-3$ is an isochore, so $A_{23}=0$; in the last section, at pressure $p_1$, the volume changes from $2V_1$ to $V_1$, so $A_{31}=-p_1V_1=-RT_1$.
+
+The total work of the gas is $A=\dfrac{RT_1}{2}$; we find the efficiency as
+\[\eta=\dfrac{A}{Q_+}=\dfrac{2}{33}\]
+\ans{\[\eta=\dfrac{2}{33}\]}
+
+\qbox{A6}{Consider an adiabatic process performed with the gas. Obtain the relation between the infinitesimal increments of volume $\mathrm dV$ and temperature $\mathrm dT$. Express the answer in terms of $C_0$, $a$, $T$, $V$, $R$.}{0.5}
+
+We set the small increment of heat equal to zero:
+\[\mathrm dQ=C_V\mathrm dT+p\mathrm dV=0\]
+From the equation of state:
+\[p=\dfrac{RT}{V}\]
+Hence:
+\[(C_0+aT)\mathrm dT+\dfrac{RT}{V}\mathrm dV=0\]
+\ans{\[(C_0+aT)\mathrm dT+\dfrac{RT}{V}\mathrm dV=0\]}
+
+\qbox{A7}{From the relation in the previous question, obtain the adiabat equation relating $T$ and $V$ in the form
+\[f(T, V) = \mathrm{const},\]
+the function $f$ may also contain $C_0$, $a$, $R$.}{0.9}
+
+Dividing the expression from the previous question by $T$, we obtain:
+\[(\dfrac{C_0}{T}+a)\mathrm dT+\dfrac{R}{V}\mathrm dV=0\]
+Integrating, we obtain:
+\[f(T, V)=C_0\operatorname{ln}\dfrac{T}{T_0}+R\operatorname{ln}\dfrac{V}{V_0}+aT=\operatorname{const}\]
+Here $T_0$, $V_0$ are arbitrary constants that make the quantity under the logarithm dimensionless. Omitting this formality, we present the answer in terms of the quantities given in the statement:
+\ans{\[f(T, V)=C_0\operatorname{ln}T+R\operatorname{ln}V+aT=\operatorname{const}\]}
+
+\qbox{A8}{Consider the Carnot cycle $1234$, consisting of the isotherms $12$ and $34$ and the adiabats $23$ and $41$. Express the volumes $V_3$, $V_4$ in terms of $V_1$, $V_2$, the temperatures on the isotherms $T_+ = T_1 = T_2$, $T_- = T_3 = T_4$ and the gas parameters $C_0$, $a$, $R$.}{0.4}
+
+We write the expression from the previous question for the adiabat $2-3$:
+\[C_0\operatorname{ln}T_++R\operatorname{ln}V_2+aT_+=C_0\operatorname{ln}T_-+R\operatorname{ln}V_3+aT_-,\]
+which transforms into:
+\[R\operatorname{ln}\dfrac{V_3}{V_2}=C_0\operatorname{ln}\dfrac{T_+}{T_-}+a(T_+-T_-),\]
+from which it follows that:
+\[V_3=V_2\left(\dfrac{T_+}{T_-}\right)^\frac{C_0}{R}\exp\left[\dfrac{a(T_+-T_-)}{R}\right]\]
+Similarly, for the adiabat $4-1$:
+\[C_0\operatorname{ln}T_-+R\operatorname{ln}V_4+aT_-=C_0\operatorname{ln}T_++R\operatorname{ln}V_1+aT_+,\]
+which transforms into:
+\[V_4=V_1\left(\dfrac{T_+}{T_-}\right)^\frac{C_0}{R}\exp\left[\dfrac{a(T_+-T_-)}{R}\right]\]
+\ans{\[V_3=V_2\left(\dfrac{T_+}{T_-}\right)^\frac{C_0}{R}\exp\left[\dfrac{a(T_+-T_-)}{R}\right]\]\[V_4=V_1\left(\dfrac{T_+}{T_-}\right)^\frac{C_0}{R}\exp\left[\dfrac{a(T_+-T_-)}{R}\right]\]}
+
+\qbox{A9}{By direct calculation (without using the general formula), show that the efficiency of the Carnot cycle is the same as for an ideal gas with constant heat capacity.}{0.8}
+
+Heat can be supplied and removed only on the isotherms (it is supplied on $1-2$ and removed on $3-4$).
+\[\mathrm dQ=\mathrm dU+\mathrm dA=\mathrm dA=p\mathrm dV\]
+($\mathrm dU=C_V\mathrm dT=0$ since the process is isothermal)
+\[pV=RT,\]
+then
+\[\mathrm dQ_+=RT_+\dfrac{\mathrm dV}{V},\]\[Q_+=RT_+\operatorname {ln}\dfrac{V_2}{V_1},\]
+similarly:
+\[Q_-=RT_-\operatorname {ln}\dfrac{V_4}{V_3}\]
+From the previous question:
+\[\dfrac{V_3}{V_4}=\dfrac{V_2}{V_1}\]
+We express the efficiency:
+\[\eta_1=1+\dfrac{Q_-}{Q_+}=1-\dfrac{T_-}{T_+}\]
+The efficiency of the Carnot cycle:
+\[\eta_c=1-\dfrac{T_-}{T_+},\]
+from which it follows that the expressions for the efficiency coincide.
+\ans{The efficiency of the cycle coincides with the efficiency of the Carnot cycle.}
+
+\parthead{Part B}
+
+\qbox{B1}{Find the amount of heat $Q_V$ that must be supplied to the gas during isochoric heating. Express the answer in terms of $T_1$, $R$.}{1.0}
+
+In the linear section $C_V=C_0+aT$. We obtain a system of linear equations:
+\[\begin{cases}C_0+aT_1=3R/2\\ C_0+2aT_1=5R/2\end{cases}\]
+From this system it follows that:
+\[aT_1=R\]\[C_0=R/2\]
+We find $Q_V$:
+\[Q_V=\int\limits_{T_1/2}^{3T_1}{C_V\mathrm dT}=\dfrac{3R}{2}\left(T_1-\dfrac{T_1}{2}\right)+\dfrac{5R}{2}\left(3T_1-2T_1\right)+\int\limits_{T_1}^{2T_1}{(\frac{R}{2}+\frac{RT}{T_1})\mathrm dT}\]\[Q_V=\frac{3RT_1}{4}+\frac{5RT_1}{2}+2RT_1=\dfrac{21}{4}RT_1\]
+\ans{\[Q_V=\dfrac{21}{4}RT_1\]}
+
+\qbox{B2}{Find the amount of heat $Q_P$ that must be supplied to the gas during isobaric heating. Express the answer in terms of $T_1$, $R$.}{0.5}
+
+\[C_P=C_V+R,\]
+therefore:
+\[Q_P=Q_V+R\Delta T=\frac{21}{4}RT_1+\frac{5}{2}RT_1=\frac{31}{4}RT_1\]
+\ans{\[Q_P=\dfrac{31}{4}RT_1\]}
+
+\qbox{B3}{Let the initial volume of the gas be $V_0$. What will the final volume be if the temperature was raised adiabatically? Find the work done in this process. Express the answers in terms of $T_1$, $R$, $V_0$.}{1.8}
+
+If, in an adiabatic process with a heat capacity depending linearly on temperature, $C_V=C_0+aT$, the temperature changes from $T_{1x}$ to $T_{2x}$ and the volume from $V_1$ to $V_2$, respectively, then the initial and final volumes are related as follows:
+\[V_2=V_1\left(\dfrac{T_{1x}}{T_{2x}}\right)^\frac{C_0}{R}\exp\left[\dfrac{a(T_{1x}-T_{2x})}{R}\right]\]
+The process can be divided into three linear processes with the parameters:
+\[C_0=3R/2, ~a=0, ~T_{1x}=T_1/2, ~T_{2x}=T_1\]\[C_0=R/2, ~aT_1=R, ~T_{1x}=T_1, ~T_{2x}=2T_1\]\[C_0=5R/2, ~a=0, ~T_{1x}=2T_1, ~T_{2x}=3T_1\]
+Then at the end of process 1:
+\[V_1=\dfrac{V_0}{2\sqrt{2}}\]
+At the end of process 2:
+\[V_2=\dfrac{V_1}{e\sqrt{2}}=\dfrac{V_0}{4e}\]
+At the end of process 3:
+\[V_3=V=\dfrac{4\sqrt{2}V_2}{9\sqrt{3}}=\dfrac{V_0\sqrt{2}}{9e\sqrt{3}}\]
+We find the work of the gas in the adiabatic process:
+\[A=-\Delta U=-Q_V=-\frac{21}{4}RT_1\]
+\ans{\[V=\dfrac{V_0\sqrt{2}}{9e\sqrt{3}}\]\[A=-\frac{21}{4}RT_1\]}
+
+\end{document}

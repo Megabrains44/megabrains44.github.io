@@ -1,5 +1,4 @@
 \documentclass[11pt,a4paper]{article}
-% Shared preamble for RuPhO English problem statements (match T1 2026 style).
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -8,9 +7,9 @@
 \usepackage{microtype}
 \usepackage{caption}
 \usepackage{hyperref}
+\usepackage{booktabs}
 
 \captionsetup{font=small,labelfont=bf,skip=6pt}
-
 \setlist[itemize]{leftmargin=1.2cm}
 \setlist[enumerate]{leftmargin=1.2cm}
 
@@ -21,7 +20,7 @@
   \setlength{\fboxrule}{0.95pt}%
   \fbox{%
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-      \textbf{#1}\hfill\textbf{#3}\par\smallskip
+      \noindent\textbf{#1}\hfill\textbf{#3}\par\smallskip
       #2
     \end{minipage}%
   }%
@@ -29,11 +28,154 @@
 }
 
 \title{\textbf{Casein titration --- Solution}}
-\author{\normalsize X25 (2025) — English translation}
+\author{\normalsize X25 (2025) --- English translation}
 \date{}
 \begin{document}
 \maketitle
-X25 (2025) — English translation
+
+\section*{Part A. Bouguer--Lambert--Beer law}
+
+\problembox{A1}{Using the photo, indicate on the diagram on your answer sheet which photodiode contacts each wire A, C corresponds to.\\[4pt]
+\textit{Solution:} The contacts can be identified from the photograph of the photodiode.\\[2pt]
+\textbf{Answer:} See answer sheet diagram.}{0.10}
+
+\problembox{A2}{Position 5 cuvettes with $2.8~\mathrm{ml}$ water so that the laser beam passes through them and falls normally on their walls. By sequentially adding $0.1~\mathrm{ml}$ milk solution to each of the cuvettes, remove the dependence of the transmittance $\alpha$ on the number of cuvettes $N$ in which milk solution is added. Sketch the optical design used for $N=3$.\\[4pt]
+\textit{Solution:} Background current $I_\mathrm{back}=1.6~\mu\mathrm{A}$. The transmittance is $\alpha = \dfrac{I - I_\mathrm{back}}{I_0 - I_\mathrm{back}}$. For each measurement, use $N$ cuvettes with milk solution and $5-N$ cuvettes with pure water. Sample data:
+\begin{center}
+\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$N$ & $I$ ($\mu$A) & $\alpha$\\
+\midrule
+0 & 118.10 & 1.000\\
+1 &  58.10 & 0.483\\
+2 &  32.30 & 0.260\\
+3 &  16.10 & 0.121\\
+4 &   9.60 & 0.065\\
+5 &   6.30 & 0.036\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Answer:} See table above. Optical scheme: laser $\to$ 3 cuvettes with milk $\to$ 2 cuvettes with water $\to$ photodiode.}{0.50}
+
+\problembox{A3}{Position one cuvette with $2.8~\mathrm{ml}$ water so that the laser beam passes through its walls normally. Remove the dependence of the transmittance coefficient $\alpha$ on the volume $\Delta V$ of the added milk solution in the range $\Delta V \leq 1~\mathrm{ml}$.\\[4pt]
+\textit{Solution:} Sample data:
+\begin{center}
+\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$\Delta V$ (ml) & $I$ ($\mu$A) & $\alpha$\\
+\midrule
+0.0 & 262.0 & 1.000\\
+0.1 & 139.7 & 0.530\\
+0.2 &  81.6 & 0.307\\
+0.3 &  48.9 & 0.182\\
+0.4 &  29.4 & 0.107\\
+0.5 &  18.6 & 0.065\\
+0.6 &  13.6 & 0.046\\
+0.7 &   9.8 & 0.031\\
+0.8 &   7.0 & 0.021\\
+0.9 &   5.6 & 0.015\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Answer:} See table above.}{0.50}
+
+\problembox{A4}{Let a parallel beam of light fall on a layer of milk solution with a thickness $L$ and a micelle concentration $n$. Express the transmittance $\alpha$ in terms of $L$, $n$ and the effective scattering area $\delta S$ of the micelles.\\[4pt]
+\textit{Solution:} Consider a thin layer of thickness $dL$, area $S$, containing $dN = S\,dL\cdot n$ micelles. The intensity lost is proportional to the total cross-section of micelles in the layer:
+\[dI = -I\,\frac{dN\,\delta S}{S} = -I\,n\,\delta S\,dL\]
+Integrating from $0$ to $L$:
+\[I = I_0\,e^{-nL\delta S}\]
+\textbf{Answer:} $\alpha = e^{-nL\delta S}$}{0.30}
+
+\problembox{A5}{Linearize the dependence of $\alpha$ on $N$ from step A2 and plot it. Determine the parameters of the line.\\[4pt]
+\textit{Solution:} In this experiment each added cuvette increases the path length by $L_0$, so $L = L_0 N$. From A4:
+\[\ln\alpha = -N\cdot L_0\,n\,\delta S\]
+The plot of $\ln\alpha$ vs.\ $N$ is a straight line through the origin with slope $k_\mathrm{A5} = -L_0\,n\,\delta S$.\\[2pt]
+\textbf{Answer:} Straight line through the origin; slope $k_\mathrm{A5} = 0.668$.}{0.70}
+
+\problembox{A6}{Linearize the dependence of $\alpha$ on $\Delta V$ from step A2 and plot it. Find the parameters of the line.\\[4pt]
+\textit{Solution:} In this experiment the path length is fixed at $L_0$, but the micelle concentration varies as $n = n_0\dfrac{\Delta V}{V+\Delta V}$ where $V=2.8~\mathrm{ml}$. From A4:
+\[\ln\alpha = -L_0\,n_0\,\delta S\cdot\frac{\Delta V}{2.8~\mathrm{ml}+\Delta V}\]
+The linearized plot is $\ln\alpha$ vs.\ $\dfrac{\Delta V}{2.8~\mathrm{ml}+\Delta V}$, which is a straight line through the origin.\\[2pt]
+\textbf{Answer:} Straight line through the origin; slope $k_\mathrm{A6} = 17.2$.}{0.80}
+
+\problembox{A7}{Assuming that the radius of the micelles is $r_0=60~\mathrm{nm}$, find the number of molecules $P$ of casein in each of them. The molar mass of a casein molecule is $23~\mathrm{g/mol}$.\\[4pt]
+\textit{Solution:} From the Rayleigh formula with $\lambda=650~\mathrm{nm}$, $n_b=1.57$, $n_0=1.33$:
+\[\delta S = \frac{8\pi}{3}\!\left(\frac{2\pi}{\lambda}\right)^4\!\left(\frac{n_b^2-n_0^2}{n_b^2+2n_0^2}\right)^2 r_0^6 = 4.59\times10^{-17}~\mathrm{m^2}\]
+From the slope of either graph, the micelle concentration in the original milk solution is:
+\[n_0 = \frac{k_\mathrm{A5}}{L_0\,\delta S} = 4.0\times10^{19}~\mathrm{m^{-3}}\quad\text{or}\quad n_0=\frac{k_\mathrm{A6}}{L_0\,\delta S}=3.56\times10^{19}~\mathrm{m^{-3}}\]
+The casein molecule concentration (with casein content $2.5~\mathrm{g/l}$ and $\mu=23~\mathrm{g/mol}$):
+\[n_\mathrm{Cas} = \frac{2.5~\mathrm{g/l}}{23~\mathrm{g/mol}}\cdot N_A = 6.5\times10^{22}~\mathrm{m^{-3}}\]
+Therefore:
+\[P = \frac{n_\mathrm{Cas}}{n_0}\]
+\textbf{Answer:} $P = 1.8\times10^{3}$}{0.30}
+
+\section*{Part B. Isoelectric point}
+
+\problembox{B1}{Remove the dependence of the steady-state transmittance $\alpha$ on the acid concentration in the solution $c$. Measure the concentration $c$ in $\mathrm{g}$ acid per $1~\mathrm{l}$ solution. At concentration $c_\mathrm{crit}$, measure the value of $\alpha$ through $1~\mathrm{min}$ after adding a portion of acid and through $20~\mathrm{min}$.\\[4pt]
+\textit{Solution:} Background intensity $I_\mathrm{back}$; reference intensity through pure water $I_0=337~\mu\mathrm{A}$. Sample data (first phase, adding acid up to 4.0 ml; second phase, continued addition):
+\begin{center}
+\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$\Delta V$ (ml) & $I$ ($\mu$A) & $\alpha$\\
+\midrule
+0.0 & 100.2 & 0.297\\
+0.1 & 106.2 & 0.315\\
+0.2 & 113.1 & 0.336\\
+0.3 & 120.2 & 0.357\\
+0.4 & 126.6 & 0.376\\
+0.5 & 133.0 & 0.395\\
+0.6 & 137.1 & 0.407\\
+0.7 & 145.8 & 0.433\\
+0.8 & 150.5 & 0.447\\
+0.9 & 151.1 & 0.448\\
+1.0 & 151.0 & 0.448\\
+\midrule
+0.1 (2nd) & 140.0 & 0.415\\
+0.2 (2nd) & 105.8 & 0.314\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the critical concentration, the intensity 20 min after adding the acid is $I_{2,\,0.2+19}=56.3~\mu\mathrm{A}$ (the solution continues to change, indicating aggregation).\\[2pt]
+\textbf{Answer:} See table above.}{0.90}
+
+\problembox{B2}{Recalculate the previously obtained dependence $\alpha(c)$ into $\alpha(\mathrm{pH})$ and plot it.\\[4pt]
+\textit{Solution:} The acid concentration $c$ (in g/l, molar mass $\mu=210~\mathrm{g/mol}$) gives $[\mathrm{H}^+]$ via the quadratic equation (with $k_1=7.4\times10^{-4}~\mathrm{mol/l}$):
+\[[\mathrm{H}^+]^2 + k_1[\mathrm{H}^+] - \frac{ck_1}{\mu} = 0 \implies [\mathrm{H}^+] = \frac{-k_1+\sqrt{k_1^2+4ck_1/\mu}}{2}\]
+For the first phase ($\Delta V \leq 4.0~\mathrm{ml}$): $c = c_0\dfrac{\Delta V}{3.0~\mathrm{ml}+\Delta V}$.\\[4pt]
+For the second phase: $c = \dfrac{c_0\cdot 4 \cdot 3.0~\mathrm{ml} + c_0\Delta V}{3.0~\mathrm{ml}+\Delta V}$ (with appropriate dilution).\\[4pt]
+Then $\mathrm{pH} = -\log_{10}[\mathrm{H}^+]$.\\[2pt]
+\textbf{Answer:} $\alpha(\mathrm{pH})$ plot constructed from recalculated values.}{1.40}
+
+\problembox{B3}{Determine the value of $\mathrm{pI}$.\\[4pt]
+\textit{Solution:} The isoelectric point corresponds to the critical concentration $c_\mathrm{crit}$ at which micelle aggregation begins. Reading the pH at this concentration:
+\textbf{Answer:} $\mathrm{pI} = 3.0$}{0.20}
+
+\problembox{B4}{Estimate the rate of adhesion of micelles $dP/dt$ immediately after bringing the $\mathrm{pH}$ solution to $\mathrm{pI}$.\\[4pt]
+\textit{Solution:} If $P$ micelles have stuck together into one cluster, the effective micelle concentration decreases by a factor of $P$ and the radius increases by $P^{1/3}$. Since $-\ln\alpha \propto n\,r^6$, when $P$ micelles merge $-\ln\alpha$ increases by a factor of $P^{1/3} \cdot P^{-1} \cdot P = P^{1/3}$ relative to a single micelle. Actually, $-\ln\alpha \propto n r^6 \propto P^{-1}\cdot r_0^6 P^2 = P r_0^6 n_0$. The rate is estimated from the change of $\ln\alpha$ between 1 min and 20 min after reaching $c_\mathrm{crit}$:
+\[\frac{dP}{dt} = \frac{1}{19~\mathrm{min}}\left(\frac{\ln\!\left(\frac{I_{2,0.2+19}-I_\mathrm{back}}{I_0-I_\mathrm{back}}\right)}{\ln\!\left(\frac{I_{2,0.2+1}-I_\mathrm{back}}{I_0-I_\mathrm{back}}\right)}\right)^{1/\ldots}\approx 8.1\times10^{-2}~\mathrm{min^{-1}}\]
+\textbf{Answer:} $\dfrac{dP}{dt} \approx 8.1\times10^{-2}~\mathrm{min^{-1}}$}{0.40}
+
+\problembox{B5}{Indicate the sign of the charge of casein micelles in pure water.\\[4pt]
+\textit{Solution:} In pure water $\mathrm{pH}=7$. Since $\mathrm{pI}=3.0 < 7$, the micelles are negatively charged at $\mathrm{pH}>\mathrm{pI}$.\\[2pt]
+\textbf{Answer:} Negative ($q < 0$).}{0.20}
+
+\problembox{B6}{Plot a linearized graph of $r$ against $\mathrm{pH}$ and from the graph estimate the value of $k$.\\[4pt]
+\textit{Solution:} Each $\kappa$-casein molecule at the surface of the micelle carries charge $q = -9.5\times10^{-4}(10^\mathrm{pH}-10^\mathrm{pI})\,e$. The electrostatic force on each molecule is:
+\[F = \frac{N q^2}{8\pi\varepsilon_0 r^2}\cdot\frac{1}{N} = \frac{Nq^2}{8\pi\varepsilon_0 r^2}\cdot\frac{1}{N}\]
+Wait --- the force on each molecule due to the field of the remaining $(N-1)$ molecules on the sphere is:
+\[F = \frac{Nq^2}{8\pi\varepsilon_0 r_0^2}\]
+At equilibrium this balances the elastic restoring force $k(r-r_0)=F$, giving:
+\[r = r_0 + \frac{N\,e^2}{8\pi\varepsilon_0\,k\,r_0^2}\cdot\bigl(9.5\times10^{-4}\bigr)^2\!\left(10^\mathrm{pH}-10^\mathrm{pI}\right)^2\]
+Setting $X = \left(10^\mathrm{pH}-10^\mathrm{pI}\right)^2$, a plot of $r$ vs.\ $X$ is linear with slope:
+\[m = \frac{N\,e^2\,(9.5\times10^{-4})^2}{8\pi\varepsilon_0\,k\,(60~\mathrm{nm})^2}\]
+The micelle radius is obtained from the measured transmittance via $r = 60~\mathrm{nm}\cdot\!\left(\dfrac{\ln\alpha}{-n L_0\,\delta S}\right)^{1/6}$. Points with $\mathrm{pH}<3.1$ are excluded (aggregation). From the slope $m$ of the linearized graph:
+\[k = \frac{N\,e^2\,(9.5\times10^{-4})^2}{8\pi\varepsilon_0\,m\,(60~\mathrm{nm})^2}\]
+Note: due to the small step in acid concentration the graph provides only an order-of-magnitude estimate.\\[2pt]
+\textbf{Answer:} $k \approx 0.9~\mathrm{N/m}$}{1.70}
+
 \vspace{1em}
-\noindent\textit{Source:} \url{https://pho.rs/}
+\noindent\textit{Source:} \url{https://pho.rs/p/4182/s}
 \end{document}

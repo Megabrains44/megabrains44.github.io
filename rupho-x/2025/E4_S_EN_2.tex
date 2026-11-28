@@ -1,5 +1,4 @@
 \documentclass[11pt,a4paper]{article}
-% Shared preamble for RuPhO English problem statements (match T1 2026 style).
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -8,12 +7,9 @@
 \usepackage{microtype}
 \usepackage{caption}
 \usepackage{hyperref}
-
 \captionsetup{font=small,labelfont=bf,skip=6pt}
-
 \setlist[itemize]{leftmargin=1.2cm}
 \setlist[enumerate]{leftmargin=1.2cm}
-
 \newcommand{\problembox}[3]{%
   \par\addvspace{0.42em}%
   \noindent
@@ -21,7 +17,7 @@
   \setlength{\fboxrule}{0.95pt}%
   \fbox{%
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-      \textbf{#1}\hfill\textbf{#3}\par\smallskip
+      \noindent\textbf{#1}\hfill\textbf{#3}\par\smallskip
       #2
     \end{minipage}%
   }%
@@ -29,11 +25,409 @@
 }
 
 \title{\textbf{Gauss gun --- Solution}}
-\author{\normalsize X25 (2025) — English translation}
+\author{\normalsize X25 (2025) --- English translation}
 \date{}
 \begin{document}
 \maketitle
-X25 (2025) — English translation
+
+A Gauss gun converts electromagnetic energy into the kinetic energy of a ferromagnetic projectile.
+In this problem we study the interaction of a chain consisting of a permanent magnet (NdFeB) and steel balls
+with an incoming steel ball. Hall sensor sensitivity $dU/dB = 31.25~\text{V/T}$.
+Steel ball mass $M=4.17~\text{g}$, diameter $10~\text{mm}$.
+
+\section*{Part A. Installation calibration (2.3 points)}
+
+\problembox{A1}{Specify the value $h$. Determine the installation angle $\alpha$.\\[4pt]
+\textit{Solution:}
+We measure the height of the lower horizontal section $h=24.9~\text{cm}$ and the height of the upper end of the inclined section $h+\Delta h = 50.7~\text{cm}$.
+With the length of the inclined section $L_0=80.0~\text{cm}$, the angle satisfies $\sin\alpha=\Delta h/L_0$.
+
+\textbf{Answer:} $h = 24.9~\text{cm}$, \quad $\alpha = 18.8^\circ$.
+}{0.10}
+\problembox{A2}{Measure the dependence of the flight range $l$ on the length of the inclined section $L$ in the range from 0 to 70 cm for 5 values of $L$. Repeat each measurement at least 3 times.\\[4pt]
+\textit{Solution (sample data):}
+\begin{center}
+\begin{tabular}{r r r r r}
+\hline
+$L$, cm & $l_1$, cm & $l_2$, cm & $l_3$, cm & $\langle l\rangle$, cm \\
+\hline
+10.0 & 7.1 & 7.1 & 7.7 & 7.8 \\
+20.0 & 12.7 & 12.9 & 12.9 & 13.3 \\
+30.0 & 16.1 & 16.4 & 16.7 & 16.9 \\
+40.0 & 20.0 & 20.0 & 20.5 & 20.7 \\
+60.0 & 24.7 & 25.2 & 25.4 & 25.6 \\
+\hline
+\end{tabular}
+\end{center}
+}{1.00}
+\problembox{A3}{Obtain a theoretical expression relating $l$ and $L$. The ball rolls without slipping; the angle between the generatrices of the groove is a right angle. Express your answer in terms of $h,\alpha,\gamma,l,L$.\\[4pt]
+\textit{Solution:}
+The kinetic energy of a rolling ball (with $I=\tfrac{2}{5}MR^2$) is $K=\tfrac{1}{2}Mv^2+\tfrac{1}{2}I\omega^2$.
+The rolling constraint for a ball in a groove with perpendicular generatrices is $\omega R/\sqrt{2}=v$, giving $K=\tfrac{9}{10}Mv^2/2 \cdot (10/9)$; more carefully,
+\[
+K = \frac{9Mv^2}{10}.
+\]
+Energy conservation on the inclined section:
+\[
+\frac{9Mv^2}{10} = MgL\sin\alpha.
+\]
+After passing the corner, a fraction $\gamma$ of kinetic energy is lost, so the ejected speed $u$ satisfies:
+\[
+\frac{u^2}{2} = (1-\gamma)\frac{v^2}{2}\cdot\frac{10}{9} \cdot \frac{9}{10} = \frac{(1-\gamma)gL\sin\alpha\cdot 10}{9}.
+\]
+Wait, let us be careful. At the corner the ball's kinetic energy is $(9/10)Mv^2/1$ but only translational energy $\tfrac{1}{2}Mu^2$ remains after:
+\[
+\frac{1}{2}Mu^2 = (1-\gamma)\cdot \frac{9Mv^2}{10} \cdot\frac{1}{9}\cdot 10 = \frac{10}{9}(1-\gamma)\frac{Mv^2}{2}.
+\]
+So $u^2 = \tfrac{10}{9}(1-\gamma)v^2 = \tfrac{10}{9}(1-\gamma)\cdot\tfrac{10}{9}gL\sin\alpha = \tfrac{10}{9}(1-\gamma)gL\sin\alpha$.
+The ball then falls height $h$ in time $t=\sqrt{2h/g}$, so $l=ut$:
+\[
+l^2 = u^2 t^2 = \frac{10}{9}(1-\gamma)gL\sin\alpha\cdot\frac{2h}{g} = \frac{20(1-\gamma)Lh\sin\alpha}{9}.
+\]
+
+\textbf{Answer:}
+\[
+l^2 = \frac{20(1-\gamma)}{9}\,h\sin\alpha\cdot L.
+\]
+}{0.40}
+\problembox{A4}{Using the result of the previous paragraph, construct a graph of $l$ versus $L$ in coordinates in which it will be linear.\\[4pt]
+\textit{Solution:}
+From the formula $l^2 = \tfrac{20(1-\gamma)}{9}h\sin\alpha\cdot L$, the graph $l^2$ vs.\ $L$ is linear.
+
+\textbf{Answer:} Plot $l^2$ vs.\ $L$; the graph is a straight line through the origin.
+}{0.60}
+\problembox{A5}{Find the slope coefficient of the graph constructed in the previous paragraph. Determine the loss factor $\gamma$.\\[4pt]
+\textit{Solution:}
+The slope is $k_{A4}=\tfrac{20}{9}(1-\gamma)h\sin\alpha$.
+From the experimental data the slope (in units of $\text{cm}^2/\text{cm} = \text{cm}$) is $k_{A4}=11.9~\text{cm}$.
+Solving for $\gamma$:
+\[
+\gamma = 1 - \frac{9\,k_{A4}}{20\,h\sin\alpha}.
+\]
+
+\textbf{Answer:} $\gamma = 1 - \dfrac{9k_{A4}}{20h\sin\alpha} \approx 0.36$.
+
+\section*{Part B. ``Shot'' energy (3.3 points)}
+}{0.20}
+\problembox{B1}{Measure the dependence of the flight range $l'$ of the emitted ball on the length $L$ of the inclined section. Take measurements for the same values of $L$ as in Part A. For each value of $L$ take at least 5 measurements of $l'$.\\[4pt]
+\textit{Solution (sample data):}
+\begin{center}
+\begin{tabular}{r r}
+\hline
+$L$, cm & $\langle l'\rangle$, cm \\
+\hline
+10.0 & 25.4 \\
+20.0 & 26.8 \\
+30.0 & 30.3 \\
+40.0 & 30.5 \\
+60.0 & 34.0 \\
+\hline
+\end{tabular}
+\end{center}
+}{2.00}
+\problembox{B2}{Obtain an expression for the dependence $E_\mathrm{kin}(l)$.\\[4pt]
+\textit{Solution:}
+Removing the rotational part (after passing the corner only translational motion remains):
+\[
+E_\mathrm{kin} = \frac{Mu^2}{2} = \frac{Mgl^2}{4h}.
+\]
+
+\textbf{Answer:} $\displaystyle E_\mathrm{kin} = \frac{Mgl^2}{4h}$.
+}{0.30}
+\problembox{B3}{Using the results of steps A2 and B1, calculate the addition $\Delta E_\mathrm{kin}$ to the kinetic energy for each experimental value. Discard constant factors in front of the function of $l$.\\[4pt]
+\textit{Solution:}
+Dropping the constant factor $Mg/(4h)$:
+\[
+\Delta E_\mathrm{kin} = l'^2 - l^2.
+\]
+\begin{center}
+\begin{tabular}{r r r}
+\hline
+$L$, cm & $\Delta E_\mathrm{kin}$, cm$^2$ & $\Delta E_\mathrm{kin}$, mJ \\
+\hline
+10.0 & 584 & 2.36 \\
+20.0 & 534 & 2.16 \\
+30.0 & 627 & 2.53 \\
+40.0 & 497 & 2.00 \\
+60.0 & 492 & 1.99 \\
+\hline
+\end{tabular}
+\end{center}
+}{0.40}
+\problembox{B4}{Plot a graph of $\Delta E_\mathrm{kin}$ versus $l$ in coordinates in which it is linear.\\[4pt]
+\textit{Solution:}
+The energy relation is $E'_\mathrm{kin}=(E_\mathrm{kin}+W_1)(1-\beta)+W_2$, so
+\[
+\Delta E_\mathrm{kin} = E'_\mathrm{kin} - E_\mathrm{kin} = -\beta\,E_\mathrm{kin} + W_1(1-\beta)+W_2 = -\beta l^2 + \Delta E_\mathrm{max}.
+\]
+(using $E_\mathrm{kin}\propto l^2$, dropping the proportionality constant).
+Therefore the graph of $\Delta E_\mathrm{kin}$ vs.\ $l^2$ is linear.
+
+\textbf{Answer:} Plot $\Delta E_\mathrm{kin}$ vs.\ $l^2$; the graph is a straight line with negative slope $-\beta$ and intercept $\Delta E_\mathrm{max}$.
+}{0.40}
+\problembox{B5}{Using the graph from point B4, determine the value of $\beta$, as well as the maximum possible experimentally observed addition to the kinetic energy $\Delta E_\mathrm{max}$.\\[4pt]
+\textit{Solution:}
+The slope of the graph $\Delta E_\mathrm{kin}$ vs.\ $l^2$ equals $\beta$ (in magnitude), and the intercept gives $\Delta E_\mathrm{max}$.
+
+\textbf{Answer:} $\beta = 0.15$, \quad $\Delta E_\mathrm{max} \approx 2.3~\text{mJ}$ (at $l^2=580~\text{cm}^2$).
+
+\section*{Part C. Induced field (5.0 points)}
+}{0.20}
+\problembox{C1}{Using a Hall sensor, measure the magnetic field for 5 values of $s$.\\[4pt]
+\textit{Solution (sample data):}
+\begin{center}
+\begin{tabular}{r r}
+\hline
+$s$, cm & $V+2.6$, mV \\
+\hline
+2.5 & 138.8 \\
+3.5 & 62.7 \\
+4.5 & 26.8 \\
+5.5 & 11.5 \\
+6.5 & 6.2 \\
+7.5 & 3.4 \\
+\hline
+\end{tabular}
+\end{center}
+}{0.30}
+\problembox{C2}{Give the dimensions of $m$ and $M$ in SI units.\\[4pt]
+\textit{Solution:}
+$\vec{m}=\int\vec{M}\,dV$, so $[m]=[M]\cdot\text{m}^3$.
+Magnetization $M$ is magnetic moment per unit volume.
+
+\textbf{Answer:} $[m]=\mathrm{A\cdot m^2}$, \quad $[M]=\mathrm{A/m}$.
+}{0.10}
+\problembox{C3}{Obtain the theoretical form of the dependence $B(s)$. Express the answer in terms of $\mu_0, m, s$. Specify the direction of the magnetic field at the sensor.\\[4pt]
+\textit{Solution:}
+The field of a magnetic dipole $\vec{m}$ along its axis at distance $s$:
+\[
+\vec{B} = \frac{\mu_0}{4\pi}\left(\frac{3(\vec{m}\cdot\hat{r})\hat{r}-\vec{m}}{r^3}\right).
+\]
+On axis, $\vec{m}\cdot\hat{r}=m$, so the field magnitude is
+\[
+B(s) = \frac{\mu_0}{4\pi}\cdot\frac{2m}{s^3}.
+\]
+The direction is along $\vec{m}$ (the dipole moment direction).
+
+\textbf{Answer:}
+\[
+B(s) = \frac{\mu_0}{4\pi}\cdot\frac{2m}{s^3};\quad\text{direction: along }\vec{m}.
+\]
+}{0.30}
+\problembox{C4}{Using the results of the previous two paragraphs, construct a graph of $B(s)$ in coordinates in which it will be linear. Determine the magnetization $M$ of the magnet.\\[4pt]
+\textit{Solution:}
+From $B\propto 1/s^3$, the graph $B^{-1/3}$ vs.\ $s$ is linear.
+The field is computed from the Hall voltage: $B=V/(31.25~\text{V/T})$.
+The slope of $B^{-1/3}$ vs.\ $s$:
+\[
+k_{C4} = \left(\frac{2\pi m}{\mu_0}\right)^{1/3} \approx 2.33~\text{T}^{-1/3}\text{cm}^{-1}.
+\]
+From $k_{C4}$ one extracts $m=\tfrac{2\pi}{\mu_0}k_{C4}^3 \approx 0.36~\mathrm{A{\cdot}m^2}$.
+The magnetization is $M=3m/(4\pi R^3)$, where $R=5~\text{mm}$.
+
+\textbf{Answer:} $M \approx 6.8\times10^5~\text{A/m}$.
+}{0.60}
+\problembox{C5}{For each tube, measure the value $x$ with a caliper. Obtain the dependence $B_\mathrm{ind}(s)$ by taking at least 5 experimental points.\\[4pt]
+\textit{Solution (sample data for tubes with $x=1.43$ and $x=1.65~\text{cm}$):}
+
+\begin{center}
+\begin{tabular}{r r r r r r}
+\hline
+\multicolumn{3}{c}{$x=1.43~\text{cm}$} & \multicolumn{3}{c}{$x=1.65~\text{cm}$}\\
+$s{-}0.5$ & $V_\text{sum}+2.6$ & $V_\text{mag}+2.6$ & $s{-}0.5$ & $V_\text{sum}+2.6$ & $V_\text{mag}+2.6$ \\
+cm & mV & mV & cm & mV & mV \\
+\hline
+3.5 & 10.9 & 8.5 & 3.5 & 8.6 & 6.9 \\
+3.0 & 17.6 & 13.7 & 3.0 & 13.3 & 11.0 \\
+2.5 & 26.3 & 20.4 & 2.5 & 20.5 & 16.7 \\
+2.0 & 39.9 & 30.2 & 2.0 & 31.0 & 24.9 \\
+1.5 & 65.8 & 48.5 & 1.5 & 46.2 & 36.2 \\
+0.0 & 768 & 275 & 0.0 & 487 & 172.0 \\
+\hline
+\end{tabular}
+\end{center}
+}{1.50}
+\problembox{C6}{For each tube, using the least squares method, determine the induced dipole moment $m'$ in the steel ball. Choose a linearization such that a constant shift in $s$ does not affect linearity.\\[4pt]
+\textit{Solution:}
+The induced field on axis:
+\[
+B_\mathrm{ind}(s) = \frac{\mu_0}{4\pi}\cdot\frac{2m'}{(s+x)^3}.
+\]
+Linearization: $B_\mathrm{ind}^{-1/3}$ vs.\ $s$ gives a straight line regardless of offset $x$.
+Results:
+\begin{center}
+\begin{tabular}{r r}
+\hline
+$x$, cm & $m'$, A$\cdot$m$^2$ \\
+\hline
+1.43 & 0.030 \\
+1.65 & 0.021 \\
+2.19 & 0.0077 \\
+2.59 & 0.0057 \\
+2.92 & 0.0031 \\
+\hline
+\end{tabular}
+\end{center}
+}{0.50}
+\problembox{C7}{Write down the boundary conditions for $\vec{B}$ and $\vec{H}$ at the steel-air interface. Obtain the relationship between angles the field $\vec{B}$ makes with the normal in both media. Obtain the angle in air for $\mu_\mathrm{steel}\gg 1$.\\[4pt]
+\textit{Solution:}
+From Gauss's law for magnetism, the normal component of $\vec{B}$ is continuous:
+\[B_{n1} = B_{n2}.\]
+In the absence of surface currents, the tangential component of $\vec{H}$ is continuous:
+\[H_{\tau 1} = H_{\tau 2}.\]
+Using $\vec{B}=\mu\mu_0\vec{H}$:
+\[B_{\tau 1}/\mu = B_{\tau 2},\]
+so $\tan\theta_1/\mu = \tan\theta_2$, i.e.\ $\tan\theta_\mathrm{steel}=\mu\,\tan\theta_\mathrm{air}$.
+For $\mu\gg 1$: $\theta_2\to 0$ (the field in air is perpendicular to the surface).
+
+\textbf{Answer:}
+\[
+\begin{cases}
+B_{n1}=B_{n2},\\
+H_{\tau 1}=H_{\tau 2},
+\end{cases}
+\quad\tan\theta_\mathrm{steel}=\mu_\mathrm{steel}\tan\theta_\mathrm{air};\quad \theta_\mathrm{air}=0\text{ for }\mu\gg 1.
+\]
+}{0.40}
+\problembox{C8}{What type of substance does $\varepsilon\gg 1$ correspond to in electrostatics?\\[4pt]
+\textit{Solution:}
+The boundary conditions in electrostatics with $\varepsilon\to\infty$ are the same as for a conductor: tangential $E\to 0$ on the surface.
+The limit $\varepsilon\gg 1$ in electrostatics corresponds to a conductor.
+
+\textbf{Answer:} Conductor.
+}{0.10}
+\problembox{C9}{At distance $y>R$ from a ferromagnetic sphere of radius $R$ there is a magnetic charge $q_m$. Describe the equivalent system of magnetic charges (magnitudes and positions).\\[4pt]
+\textit{Solution:}
+By analogy with the method of images in electrostatics:
+an image charge $q_1=-q_m R/y$ is induced at distance $R^2/y$ from the centre.
+But since the total magnetic charge enclosed must be zero (Gauss's law), a compensating charge $+q_m R/y$ appears at the centre.
+
+\textbf{Answer:} Image charge $-q_m R/y$ at distance $R^2/y$ from the centre; charge $+q_m R/y$ at the centre.
+}{0.20}
+\problembox{C10}{Obtain an expression for the magnetic moment $m'$ induced in a steel ball of radius $R$ when it is at distance $x$ from the magnetic dipole $m$.\\[4pt]
+\textit{Solution:}
+Let $x$ be the distance from the ball centre to the positive charge $+q_m$ of the dipole, and $x+l$ to the negative charge $-q_m$ (with $l$ the dipole arm, $m=q_m l$).
+From C9, each charge induces a dipole in the ball. The total induced dipole moment to leading order in $l/x$:
+\[
+m' = q_m R^2\left(\frac{1}{x^2}-\frac{1}{(x+l)^2}\right) \approx q_m R^2\cdot\frac{2l}{x^3} = \frac{2mR^3}{x^3}.
+\]
+
+\textbf{Answer:}
+\[
+m' = \frac{2mR^3}{x^3}.
+\]
+}{0.20}
+\problembox{C11}{Using the relationship from C10, linearize the measurement results from C6 and plot the graph. Find the line parameters and compare with theoretical values.\\[4pt]
+\textit{Solution:}
+From $m'=2mR^3/x^3$, the graph of $m'$ vs.\ $1/x^3$ (or $m'/m$ vs.\ $2R^3/x^3$) should be linear through the origin with slope 1.
+The experimental data show good agreement with theory.
+
+\textbf{Answer:} Plotting $m'$ vs.\ $1/x^3$ gives a straight line; the slope is $2mR^3$, consistent with the theoretical value.
+
+\section*{Part D. Analysis of gun efficiency (2.4 points)}
+
+A ferromagnetic ball in an external uniform field $\vec{B}_0$ acquires dipole moment $\vec{m}=4\pi R^3\vec{B}_0/\mu_0$.
+}{0.80}
+\problembox{D1}{A steel ball at distance $s_1=2R$ from dipole $m$ acquires moment $t_1 m$, and at $s_2=4R$ moment $t_2 m$. Determine $t_1$ and $t_2$. Steel balls do not affect dipole $m$.\\[4pt]
+\textit{Solution:}
+$B(s)=\tfrac{\mu_0}{2\pi}\tfrac{m}{s^3}$ on axis.
+At $s=2R$: $B(2R)=\tfrac{\mu_0 m}{16\pi R^3}$, so
+\[t_1 m = \frac{4\pi R^3}{\mu_0}\cdot B(2R) = \frac{4\pi R^3}{\mu_0}\cdot\frac{\mu_0 m}{16\pi R^3} = \frac{m}{4},\quad t_1=\frac{1}{4}.\]
+At $s=4R$: $B(4R)=\tfrac{\mu_0 m}{128\pi R^3}$, so $t_2=1/32$.
+
+\textbf{Answer:} $t_1=1/4$, \quad $t_2=1/32$.
+}{0.20}
+\problembox{D2}{Obtain expressions for the induced dipole moments $m_1$, $m_2$ in the ball-magnet-ball system, and $m_3$, $m_4$ in the ball-ball-magnet system. Express your answer in terms of $m$.\\[4pt]
+\textit{Solution:}
+For the ball-magnet-ball system (balls symmetrically at $\pm 2R$ from the magnet), using self-consistency and mutual induction ($t_1=1/4$, $t_2=1/32$):
+\[
+\begin{cases}
+m_1 = m\,t_1 + m_2\,t_2,\\
+m_2 = m\,t_1 + m_1\,t_2.
+\end{cases}
+\]
+By symmetry $m_1=m_2$, so $m_1=m/4+m_1/32$, giving $m_1\,(1-1/32)=m/4$, i.e.\ $m_1=m_2=\tfrac{8}{31}m$.
+
+For the ball-ball-magnet system (magnet at origin, ball 1 at $2R$, ball 2 at $4R$):
+\[
+\begin{cases}
+m_3 = m\,t_2 + m_4\,t_1,\\
+m_4 = m\,t_1 + m_3\,t_1.
+\end{cases}
+\]
+Substituting: $m_4=m/4+m_3/4$ and $m_3=m/32+m_4/4$. Solving: $m_3=1/10\,m$, $m_4=11/40\,m$.
+
+\textbf{Answer:} Ball-magnet-ball: $m_1=m_2=\tfrac{8}{31}m$. \quad Ball-ball-magnet: $m_3=\tfrac{1}{10}m$, $m_4=\tfrac{11}{40}m$.
+}{0.60}
+\problembox{D3}{Obtain an expression for the magnetic field induction $B(x)$ of the ball-ball-magnet system at distance $x$ from the center of the magnet. Express in terms of $m,\mu_0,x,R$.\\[4pt]
+\textit{Solution:}
+The total field is the sum of the dipole fields from the magnet ($m$ at origin), ball 4 ($m_4$ at $-2R$), and ball 3 ($m_3$ at $-4R$) --- choosing $x>0$ forward:
+\[
+B(x) = \frac{\mu_0}{2\pi}\left(\frac{m}{x^3}+\frac{m_4}{(x+2R)^3}+\frac{m_3}{(x+4R)^3}\right).
+\]
+
+\textbf{Answer:}
+\[
+B(x) = \frac{\mu_0}{2\pi}\left(\frac{m}{x^3}+\frac{m_4}{(x+2R)^3}+\frac{m_3}{(x+4R)^3}\right).
+\]
+}{0.30}
+\problembox{D4}{Obtain an expression for the magnetic field induction $B(x)$ of the ball-magnet-ball system at distance $x$ from the center of the magnet. Express in terms of $m,\mu_0,x,R$.\\[4pt]
+\textit{Solution:}
+The magnet is flanked by balls at $\pm 2R$; for $x>2R$:
+\[
+B(x) = \frac{\mu_0}{2\pi}\left(\frac{m}{x^3}+\frac{m_2}{(x-2R)^3}+\frac{m_1}{(x+2R)^3}\right).
+\]
+
+\textbf{Answer:}
+\[
+B(x) = \frac{\mu_0}{2\pi}\left(\frac{m}{x^3}+\frac{m_2}{(x-2R)^3}+\frac{m_1}{(x+2R)^3}\right).
+\]
+}{0.30}
+\problembox{D5}{Obtain an expression for the work $W_1$ performed by the gun's magnetic field on the incident ball. Give the numerical coefficient. Express in terms of $\mu_0, R, m$.\\[4pt]
+\textit{Solution:}
+The force on the incoming ball is $F=m'(x)\,dB/dx$ where $m'(x)=4\pi R^3 B(x)/\mu_0$.
+So $F=\tfrac{4\pi R^3}{\mu_0}B\,dB/dx$, and
+\[
+W_1 = \int_\infty^{2R} F\,dx = \frac{4\pi R^3}{\mu_0}\int_\infty^{2R} B\,dB/dx\,dx = \frac{2\pi R^3}{\mu_0}\,B^2(2R).
+\]
+Numerically, with $B(2R)=\tfrac{\mu_0}{2\pi}\big(\tfrac{m}{(2R)^3}+\ldots\big)$ evaluated using $m_1,m_2,m_3,m_4$, we get:
+
+\textbf{Answer:}
+\[
+W_1 = 2.68\times10^{-3}\,\frac{\mu_0 m^2}{R^3}.
+\]
+}{0.30}
+\problembox{D6}{Obtain an expression for the work $W_2$ performed by the gun's magnetic field on the flying ball. Give the numerical coefficient. Express in terms of $\mu_0, R, m$.\\[4pt]
+\textit{Solution:}
+The outgoing ball leaves the ball-magnet-ball configuration (it was at $-2R$ before, now flies away to $+\infty$):
+\[
+W_2 = -\frac{2\pi R^3}{\mu_0}\,B^2(4R).
+\]
+Numerically:
+
+\textbf{Answer:}
+\[
+W_2 = -3.83\times10^{-4}\,\frac{\mu_0 m^2}{R^3}.
+\]
+}{0.30}
+\problembox{D7}{Using the expressions for $W_1$, $W_2$ and the values $\beta$, $m$, $R$, determine the theoretical value of $\Delta E_\mathrm{max}$.\\[4pt]
+\textit{Solution:}
+Substituting $m \approx 0.36~\mathrm{A{\cdot}m^2}$ and $R=5\times10^{-3}~\text{m}$:
+\[
+W_1 = 2.68\times10^{-3}\,\frac{4\pi\times10^{-7}\times 0.36^2}{(0.005)^3} \approx 3.38~\text{mJ},
+\]
+\[
+W_2 \approx -0.48~\text{mJ}.
+\]
+\[
+\Delta E_\mathrm{max} = W_1(1-\beta)+W_2 = 3.38\times(1-0.15)-0.48 \approx 2.38~\text{mJ}.
+\]
+This agrees well with the measured value $\approx2.3~\text{mJ}$, despite two uncontrolled approximations:
+(1) the incoming ball does not alter the magnetic moments of the gun's balls;
+(2) all balls are treated as point dipoles at their centres.
+
+\textbf{Answer:} $\Delta E_\mathrm{max} \approx 2.38~\text{mJ}$.
+}{0.40}
 \vspace{1em}
-\noindent\textit{Source:} \url{https://pho.rs/}
+\noindent\textit{Source:} \url{https://pho.rs/p/4026/s}
 \end{document}

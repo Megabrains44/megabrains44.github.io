@@ -1,0 +1,193 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\renewcommand{\qptsize}{10}
+\begin{document}
+
+\vspace*{-23.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Quartz Resonator}
+\end{center}
+\vspace{9.5pt}
+
+\centerline{\bfseries\fontsize{12}{14.4}\selectfont No uncertainty estimates are required in this problem.}
+
+\vspace{-2pt}
+\parthead{Equipment}
+\fig{figs/f1.pdf}{-2pt}{6pt}
+
+\begin{enumerate}[leftmargin=25pt, labelsep=6pt, topsep=4pt, itemsep=1.5pt, parsep=0pt]
+\item AC signal generator
+\item Oscilloscope
+\item Breadboard
+\item Set of jumpers
+\item 3 BNC--BNC cables
+\item ``BNC--breadboard'' adapter
+\item A bag of electronic components, which contains:
+\begin{itemize}[leftmargin=15pt, labelsep=6pt, topsep=4pt, itemsep=1.5pt, parsep=0pt]
+\item 9 capacitors;
+\item a quartz resonator with a resonant frequency of about 2~MHz;
+\item a resistor $R_0=5.1$~k$\Omega$
+\end{itemize}
+\end{enumerate}
+
+\vspace{8pt}
+\centerline{\renewcommand{\arraystretch}{1.55}\begin{tabular}{|p{142pt}|p{142pt}|}\hline
+Capacitor marking & Capacitance, pF \\ \hline
+\underline{6} & 6.0 \\ \hline
+\underline{10} & 10 \\ \hline
+\underline{15} & 15 \\ \hline
+\underline{27} & 27 \\ \hline
+\underline{33} & 33 \\ \hline
+\underline{47} & 47 \\ \hline
+\underline{56\emph{J}} & 56 \\ \hline
+\underline{68} & 68 \\ \hline
+\underline{82} & 82 \\ \hline
+\end{tabular}}
+
+\newpage
+
+\vspace*{-18.7pt}
+\qbox{A0}{Write the code of the bag of electronic components on the answer sheets. Check that it is complete.}{}
+
+A quartz resonator is an electronic component that uses the piezoelectric properties of quartz to generate electrical oscillations with high precision and stability. In terms of its behaviour in electric circuits, a quartz resonator can, to a first approximation, be represented by the equivalent electric circuit shown in the figure.
+
+In this problem we will study the quartz resonator as an oscillatory circuit and find its parameters. It is known that the resonant frequency of the quartz resonator is about 2~MHz.
+
+\textbf{Instruction.} Do not set the double voltage amplitude on the generator to $2U_0>500$~mV. Otherwise, the quartz resonator is not guaranteed to operate in the same mode as at lower amplitudes.
+
+\fig{figs/f2.pdf}{2pt}{4pt}
+
+For the measurements use the following circuit:
+
+\fig{figs/f3.pdf}{2pt}{8pt}
+
+\qbox{A1}{Find the signal frequency $f_\text{max}$ at which the voltage amplitude across the quartz resonator is maximal. $f_\text{max}$ differs from 2~MHz by no more than 1~kHz.}{0.20}
+\qbox{A2}{Write down the ratio of the voltage amplitudes on the two oscilloscope channels $\dfrac{U_\text{CH2}}{U_\text{CH1}}$ at the signal frequency $f_\text{max}$.}{0.05}
+\qbox{A3}{Measure the dependence of $2U_\text{CH2}$ and $\varphi$ on the frequency $f$ in the range $[f_\text{max}-250~\text{Hz};\ f_\text{max}+250~\text{Hz}]$, where $\varphi$ is the phase difference between the signals of channels 2 and 1. Measure at least 30 points in the given frequency range.}{2.80}
+\qbox{A4}{Plot the graph of the magnitude of the impedance of the quartz resonator $|Z|$ versus frequency $f$ in the measured range.}{2.50}
+\qbox{A5}{From the graph $|Z|(f)$, find the frequencies $f_\text{res}$ and $f_\text{anti}$ at which $|Z|$ is maximal and minimal, respectively.}{0.10}
+
+\newpage
+
+\noindent The impedance of the quartz resonator can be written as:
+\[Z(\omega)=\frac{\omega_s^2-\omega^2+i\omega\alpha}{i\omega C_0(\omega_p^2-\omega^2+i\omega\alpha)},\]
+where $\omega$ is the angular frequency of the signal; $\omega_s$, $\omega_p$, $\alpha$ do not depend on $\omega$.
+
+\vspace{8pt}
+\qbox{A6}{Express $\omega_s$, $\omega_p$, $\alpha$ in terms of $R$, $L$, $C$, $C_0$.}{0.30}
+
+From here on in this problem we assume that near resonance the following approximations hold:
+\[Z(\omega)\approx\frac{\omega_s^2-\omega^2+i\omega_p\alpha}{i\omega_pC_0(\omega_p^2-\omega^2+i\omega_p\alpha)};\quad\alpha\ll\omega_p-\omega_s.\]
+
+\qbox{A7}{Taking into account the approximations described above, express $|Z|^2(\omega)$ in terms of $\alpha$, $\omega$, $\omega_s$, $\omega_p$, $C_0$.}{0.10}
+\qbox{A8}{Taking into account the approximations described above, express $f_\text{res}$ and $f_\text{anti}$ in terms of $\omega_s$, $\omega_p$.}{0.20}
+
+From here on you may take as known that, within the approximations described, the following equalities hold:
+\[\varphi(f_\text{anti})=\varphi(f_\text{res})=0,\]
+where $\varphi(f)$ is the dependence of the phase difference between the signals of channels 2 and 1 on frequency.
+
+\vspace{18pt}
+When a capacitor $C_\text{ext}$ is connected in parallel with the resonator, the resonance frequency $f_\text{res}$ will change.
+
+\qbox{A9}{Measure the dependence of the resonance frequency $f_\text{res}$ and the antiresonance frequency $f_\text{anti}$ of the quartz resonator on the external capacitance $C_\text{ext}$. As the external capacitance $C_\text{ext}$ it is sufficient to use each of the capacitors provided separately, without combining them.}{0.45}
+\qbox{A10}{Plot a linearized graph of the dependence of $C_\text{ext}$ on $f_\text{res}$ and $f_\text{anti}$.}{0.80}
+\qbox{A11}{From the results of questions \textbf{A6}, \textbf{A10}, obtain the values of $L$, $C$, $C_0$.}{1.30}
+\qbox{A12}{From the results of questions \textbf{A4}, \textbf{A6}, \textbf{A10}, obtain the value of $R$.}{1.20}
+
+\end{document}

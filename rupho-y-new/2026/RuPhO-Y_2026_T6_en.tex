@@ -1,0 +1,247 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newfontfamily\lmr{Latin Modern Roman}
+\begin{document}
+
+\vspace*{-20.8pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Fibre-Optic Accelerometer}
+\end{center}
+\vspace{6pt}
+
+Optical schemes based on optical fibre make it possible to build inexpensive yet sensitive sensors. As an example, let us consider a fibre-optic accelerometer, a device that measures acceleration.
+
+The Boltzmann constant is $k_B = 1.38 \cdot 10^{-23}~\mathrm{J/K}$.
+
+\vspace{19.3pt}
+\parthead{Part A. Seismic sensor (3.3 points)}
+\noindent A stiff wire of diameter $d=80~\mu\mathrm{m}$ and Young's modulus $E=74.0~\mathrm{GPa}$ is tightly wound around a rubber support. The number of turns of the wire is $N=80$, the height of the winding region is $h=2.00~\mathrm{cm}$, and the diameter of the winding region is $D=3.50~\mathrm{cm}$.
+
+Silicone rubber is a material whose shape can change extremely easily, but whose bulk elasticity is very high. Therefore the volume of the rubber inside the winding region \textbf{does not change}.
+
+Suppose that the height of the winding region has changed and become $h + \delta h$, $\delta h \ll h$, and the diameter $D + \delta D$.
+
+\vspace{0.1pt}
+\noindent\hspace*{66.94pt}\includegraphics{figs/f1.pdf}
+
+\qbox{A1}{Express the change in the diameter of the winding region $\delta D$ in terms of $D$, $h$ and $\delta h$.}{0.2}
+
+Because of the deformation of the rubber, the length of the wire has become $L + \delta L$.
+
+\qbox{A2}{The change in the total length of the wire $\delta L$ is proportional to $\delta h$:
+\[\delta L = \Lambda \delta h.\]
+Express $\Lambda$ in terms of $N$, $D$, $h$. The number of turns $N$ is rigidly fixed.}{0.1}
+
+\vspace{9.2pt}
+\qbox{A3}{Find the deformation energy of the wire $W$. Express the answer in terms of $N$, $D$, $h$, $d$, $E$ and $\delta h$.}{0.6}
+
+Consider a load of mass $M=540~\mathrm{g}$ clamped between two identical vertical supports of the kind considered above. The supports are rigidly attached to the undeformable housing of the sensor.
+
+Let the position of the load of mass $M$ in the laboratory reference frame (LRF) be denoted by $x$, and the position of the sensor housing in the LRF by $y$. Equilibrium corresponds to $x=y=0$.
+
+\newpage
+
+\vspace*{-19.4pt}
+\noindent\hspace*{81.94pt}\includegraphics{figs/f2.pdf}
+
+\qbox{A4}{Suppose that at some moment the housing is displaced ($y \neq 0$) and the load is not in equilibrium $(x \neq y)$. Obtain the equation of motion of the load in the form
+\[\ddot{x} + \omega_0^2 x = A y.\]
+Express $\omega_0$ and $A$ in terms of $M$, $h$, $N$, $D$, $d$ and $E$.}{0.5}
+
+In any mechanical system there is dissipation, so the equation of motion of the load actually has the form
+\[\ddot{x} + 2 \zeta \omega_0 \dot{x} + \omega_0^2 x = Ay,\]
+\noindent where $\zeta \ll 1$ is the dissipation coefficient. Suppose that the sensor housing performs harmonic oscillations $y = y_0 e^{i \omega t}$. Then the load also oscillates, $x = x_0 e^{i \omega t}$, and together with it, for the left support, $\delta h = h_0 e^{i \omega t}$ and $\delta L = L_0 e^{i \omega t}$.
+
+\vspace{14.9pt}
+\qbox{A5}{Express $L_0$ in terms of $y_0$, $\omega/\omega_0$, $\Lambda$ and $\zeta$.}{0.5}
+
+For frequencies $\omega$ far from the resonant frequency $\omega_0$, the sensor works either in the seismograph mode, $y(t) = K_s \cdot \delta L(t)$, or in the accelerometer mode, $\ddot{y}(t) = K_a \cdot \delta L(t)$, where $y(t)$ is a superposition of several low-frequency or high-frequency oscillations.
+
+An example of low-frequency oscillations:
+\[ y(t) = B_1 \sin (\omega_1 t) + B_2 \cos (\omega_2 t),\]
+\noindent where $\omega_{1,2} \ll \omega_0$. The low-frequency region is characterized by $\zeta \ll \omega_{1,2} / \omega_0$.
+
+\vspace{9.4pt}
+\qbox{A6}{Indicate the correspondence between the frequency regions and the operating modes of the sensor. Express $K_s$ and $K_a$ in terms of $M$, $h$, $N$, $D$, $d$ and $E$.}{1.0}
+
+\qbox{A7}{Calculate the values of $K_a$ and $\omega_0$.}{0.4}
+
+\newpage
+
+\vspace*{-27.7pt}
+\parthead{Part B. Fibre interferometer (6.7 points)}
+\noindent If two pieces of optical fibre are used as the stiff wire of the sensor described in \textbf{part A}, then the interferometric scheme shown below can be used to measure $\delta L$. The refractive index of the fibre core is $n=1.47$.
+
+In this part the notation and values of quantities from \textbf{part A} continue to be used.
+
+\vspace{13.6pt}
+\noindent\hspace*{3.94pt}\begin{tikzpicture}[x=1pt,y=-1pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics{figs/f3.pdf}};
+\node[anchor=base,inner sep=0pt,font=\fontsize{9}{10}\selectfont] at (391.75,15.3) {Photodiode};
+\node[anchor=base,inner sep=0pt,font=\fontsize{9.96}{12}\selectfont] at (456.35,96.4) {Laser};
+\end{tikzpicture}
+
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=4pt, parsep=0pt]
+\item A laser of intensity $I_0$ with wavelength $\lambda=1.15~\mu\mathrm{m}$ is used as the light source. Through an isolator (which transmits light in one direction only), the light goes into a $2 \times 2$ 50/50 splitter.
+\item Having been split, the light enters a pair of pieces of optical fibre wound on the left and right supports of the sensor.
+\item At the end of the pieces, the light is reflected from their ends with amplitude reflection coefficient $r$.
+\item After reflection from the ends of the fibres, the light passes through the splitter again and reaches the photodiode, which records the useful signal.
+\end{itemize}
+
+\noindent The splitter works as follows: if a wave with complex amplitude $E_0$ is incident from the laser side, it leaves both outputs on the other side with complex amplitudes $E_0/\sqrt{2}$ and $iE_0/\sqrt{2}$.
+
+If waves with complex amplitudes $E_1$ and $E_2$ are incident from the side of the measuring system, then a wave with complex amplitude $E_1/\sqrt{2}-iE_2/\sqrt{2}$ leaves on the photodiode side.
+
+Suppose that the sensor is in a state in which the right support is compressed and the length of the fibre wound on it is increased by $\delta L$.
+
+\vspace{8.5pt}
+\noindent\hspace*{3.94pt}\includegraphics{figs/f4.pdf}
+
+\qbox{B1}{Express the intensity of light $I$ reaching the photodiode in terms of $\delta L$, $I_0$, $\lambda$, $n$, $r$ and $\varphi_0$.\\
+Here $\varphi_0$ is the accumulated phase difference between the light passing through the fibre wound on the right and on the left support, respectively, at $\delta L=0$.\\
+\emph{Note.} You need not keep track of the sign of $\varphi_0$. In other words, solutions that differ by the replacement $\varphi_0 \to -\varphi_0$ are considered equivalent.}{1.0}
+
+\newpage
+
+\vspace*{-15.6pt}
+The sensor is tested for $y(t) = Y \sin (2 \pi f t)$. The dependence of the photodiode current readings on time is shown in the figure. \textbf{The sensor works in the accelerometer mode.}
+
+\vspace{-2.5pt}
+\noindent\hspace*{6.94pt}\begin{tikzpicture}[x=1pt,y=-1pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics{figs/f5.pdf}};
+\node[anchor=base west,inner sep=0pt,rotate=90,font=\lmr\fontsize{11.96}{14}\selectfont] at (14.8,104.6) {$\mu$A};
+\node[anchor=base west,inner sep=0pt,font=\lmr\fontsize{11.96}{14}\selectfont] at (254.6,222.1) {ms};
+\end{tikzpicture}
+
+\vspace{4.2pt}
+\qbox{B2}{Determine the numerical values of $Y$ and $f$.}{1.5}
+
+Let us find the \textbf{strict theoretical limit} on the minimum acceleration that can be studied with the accelerometer operating at room temperature $T$.
+
+\qbox{B3}{Using the equipartition theorem, write down an expression for $\langle \delta L^2 \rangle$, the fluctuations of $\delta L$ at room temperature. Express the answer in terms of the Boltzmann constant $k_B$, $T$, $E$, $D$, $N$ and $d$.}{0.3}
+
+The quartz from which the fibre core is made has a temperature dispersion $\beta = \mathrm{d}n/\mathrm{d}T = 7.6 \cdot 10^{-6}~\mathrm{K}^{-1}$ and a thermal expansion coefficient $\alpha = \mathrm{d}L/(L \, \mathrm{d}T) = 0.54 \cdot 10^{-6}~\mathrm{K}^{-1}$.
+
+Let us divide the optical fibre of length $L$ into $P$ small sections of length $\Delta L$. When light passes through the $i$-th section, it accumulates a phase $\varphi_{i,0}$. Over the whole fibre the accumulated phase is $\Phi_0 = \sum\limits_i^P \varphi_{i,0}$.
+
+\vspace{12.6pt}
+\qbox{B4}{If the temperature of this section of optical fibre differs from room temperature by a small amount $\Delta T_i$, then the light passing through it accumulates a phase $\varphi_i \neq \varphi_{i,0}$.\\
+Express $\Delta \varphi_i = \varphi_i - \varphi_{i,0}$ in terms of $\Delta T_i$, $\Delta L_i$, $\alpha$, $\beta$, $n$ and $\lambda$.}{0.6}
+
+We will assume that the deviation of the temperature from room temperature $\Delta T_i$ is random and independent (for $i \neq j$, $\langle \Delta T_i \Delta T_j \rangle=0$). It is zero on average, $\langle \Delta T_i \rangle = 0$, and has the same variance $\langle \Delta T_i^2 \rangle = \langle \Delta T^2 \rangle$.
+
+The total change in the accumulated phase caused by thermal fluctuations when light passes (\textbf{in one direction}) through a fibre of length $L$ equals $\Delta \Phi = \sum\limits_{i=1}^P \Delta \varphi_i$.
+
+\vspace{13.8pt}
+\qbox{B5}{Express $\langle \Delta \Phi^2 \rangle$ in terms of $\langle \Delta T^2 \rangle$, $\Delta L$, $L$, $n$, $\alpha$, $\beta$ and $\lambda$.}{0.7}
+
+The total change in the accumulated phase caused by thermal fluctuations when light passes through the fibre \textbf{there and back} (with reflection from the second end face) is denoted by $\Delta \Psi$.
+
+\qbox{B6}{Express $\langle \Delta \Psi^2 \rangle$ in terms of $\langle \Delta \Phi ^2 \rangle$.}{1.0}
+
+\newpage
+
+\vspace*{-16.6pt}
+\qbox{B7}{Find the mean square difference of the changes in the accumulated phase in the two arms of the interferometer, $\langle (\Delta \Psi_1 - \Delta \Psi_2)^2 \rangle$. Express the answer in terms of $\langle \Delta \Psi^2 \rangle$.}{0.6}
+
+The quantity $\Delta L$, the length of a section along which the temperature is considered constant, will be taken equal to $30.0~\mu\mathrm{m}$.
+
+\qbox{B8}{Assume that the sensor works at $T=305~\mathrm{K}$, and the magnitude of the temperature fluctuations $\langle \Delta T^2 \rangle$ is $1.0 \cdot 10^{-6}~\mathrm{K}^2$. What is the minimum acceleration $a_\mathrm{min}$ that can be measured with the proposed sensor?}{1.0}
+
+\end{document}

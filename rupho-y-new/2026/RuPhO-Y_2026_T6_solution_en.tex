@@ -1,0 +1,258 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newfontfamily\lmr{Latin Modern Roman}
+\newcommand{\figA}{\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}[x=0.34483pt,y=-0.34483pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=380pt]{sfigs/img1.png}};
+\fill[white] (32,180) rectangle (52,245);
+\node[anchor=base west,rotate=90,inner sep=0pt,font=\lmr\fontsize{10.3}{12.4}\selectfont] at (49.0,243.0) {$\mu$A};
+\fill[white] (595,486) rectangle (633,510);
+\node[anchor=base west,rotate=0,inner sep=0pt,font=\lmr\fontsize{10.3}{12.4}\selectfont] at (598.0,504.0) {ms};
+\end{tikzpicture}}\par\vspace{4pt}}
+
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Fibre-Optic Accelerometer}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A}
+
+\qbox{A1}{Express the change in the diameter of the winding region $\delta D$ in terms of $D$, $h$ and $\delta h$.}{0.2}
+
+We express the volume of the rubber:
+\[V=\pi D^2 h\]
+We differentiate the expression:
+\[2D \, \delta D \,h+D^2 \, \delta h=0\]
+Hence:
+\ans{\[\delta D=-\dfrac{D}{2h}\delta h\]}
+
+\qbox{A2}{The change in the total length of the wire $\delta L$ is proportional to $\delta h$:
+\[\delta L = \Lambda \delta h.\]
+Express $\Lambda$ in terms of $N$, $D$, $h$. The number of turns $N$ is rigidly fixed.}{0.1}
+
+\[\delta L=\pi N\delta D=-\dfrac{\pi N D}{2h}\delta h\]
+\ans{\[\Lambda=-\dfrac{\pi N D}{2h}\]}
+
+\qbox{A3}{Find the deformation energy of the wire $W$. Express the answer in terms of $N$, $D$, $h$, $d$, $E$ and $\delta h$.}{0.6}
+
+The volume density of the deformation energy is expressed as:
+\[w=\dfrac{E\delta L^2}{2 L^2}\]
+The volume of the wire:
+\[V=\dfrac{\pi^2 d^2 ND}{4}\]
+We express the answer in terms of the quantities given in the statement:
+\ans{\[W=\dfrac{E\pi^2 ND d^2\delta h^2}{32h^2}\]}
+
+\qbox{A4}{Suppose that at some moment the housing is displaced ($y \neq 0$) and the load is not in equilibrium $(x \neq y)$. Obtain the equation of motion of the load in the form
+\[\ddot{x} + \omega_0^2 x = A y.\]
+Express $\omega_0$ and $A$ in terms of $M$, $h$, $N$, $D$, $d$ and $E$.}{0.5}
+
+The total energy is:
+\[2W=\dfrac{E\pi^2 ND d^2(x-y)^2}{16h^2}\]
+We express the force acting on the load:
+\[F=\dfrac{\partial (2W)}{\partial(\delta h)}=M\ddot x\]
+The final equation:
+\[\ddot x+\dfrac{E\pi^2 ND d^2 x}{8Mh^2}=\dfrac{E\pi^2 ND d^2 y}{8Mh^2}\]
+Hence:
+\ans{\[\omega_0=\sqrt{\dfrac{E\pi^2 ND d^2 }{8Mh^2}}\]\[A={\dfrac{E\pi^2 ND d^2 }{8Mh^2}}\]}
+
+\qbox{A5}{Express $L_0$ in terms of $y_0$, $\omega/\omega_0$, $\Lambda$ and $\zeta$.}{0.5}
+
+We use the method of complex amplitudes:
+\[x_0(-\omega^2+2\zeta i\omega\omega_0 + \omega_0^2)=\omega_0^2 y_0\]
+We express $h_0=x_0-y_0$:
+\[h_0=y_0\left(-1+\dfrac{\omega_0^2}{\omega_0^2-\omega^2+2\zeta i\omega\omega_0}\right)\]
+Taking into account that $L_0=\Lambda h_0$, we write the answer:
+\ans{\[L_0=\Lambda y_0\left(-1+\dfrac{1}{1-\frac{\omega^2}{\omega_0^2}+2i\zeta i\frac{\omega}{\omega_0}}\right) = \Lambda y_0 \frac{-\frac{\omega^2}{\omega_0^2} + 2 i \zeta \frac{\omega}{\omega_0}}{1-\frac{\omega^2}{\omega_0^2}+2i\zeta \frac{\omega}{\omega_0}}\]}
+
+\qbox{A6}{Indicate the correspondence between the frequency regions and the operating modes of the sensor. Express $K_s$ and $K_a$ in terms of $M$, $h$, $N$, $D$, $d$ and $E$.}{1.0}
+
+Consider the behaviour of the load in the low-frequency limit. Consider one harmonic of the oscillations of $y$. We simplify the expression for $L_0$ in the limit $\zeta\omega_0\ll\omega\ll\omega_0$:
+\[L_0\approx \dfrac{\Lambda\omega^2 y_0}{\omega_0^2},\]
+which corresponds to $L=-\dfrac{\Lambda\ddot y}{\omega_0^2}$. When several low-frequency harmonics are added, this relation still holds. We express $K_a$:
+\[K_a=-\dfrac{\omega_0^2}{\Lambda}={\dfrac{E\pi d^2 }{4Mh}}\]
+Now consider the behaviour of the load in the high-frequency limit. Similarly, consider one harmonic of the oscillations of $y$. We simplify the expression for $L_0$ in the limit $\omega\gg\omega_0$:
+\[L_0\approx-\Lambda y_0\]
+When several high-frequency harmonics are added, this relation still holds. In this case $K_s=-\dfrac{1}{\Lambda}=\dfrac{2h}{N\pi D}$.
+\ans{For $\zeta\omega_0\ll\omega\ll\omega_0$ the sensor works as an accelerometer, and for $\omega\gg\omega_0$ as a seismograph.
+
+\[K_s=\dfrac{2h}{N\pi D}\]\[K_a={\dfrac{E\pi d^2 }{4Mh}}\]}
+
+\qbox{A7}{Calculate the values of $K_a$ and $\omega_0$.}{0.4}
+
+\ans{\[K_a=3.44\cdot 10^4~\mathrm{s}^{-2}\]\[\omega_0=2750~\mathrm{rad/s}\]}
+
+\parthead{Part B}
+
+\qbox{B1}{Express the intensity of light $I$ reaching the photodiode in terms of $\delta L$, $I_0$, $\lambda$, $n$, $r$ and $\varphi_0$.\\
+Here $\varphi_0$ is the accumulated phase difference between the light passing through the fibre wound on the right and on the left support, respectively, at $\delta L=0$.\\
+\emph{Note.} You need not keep track of the sign of $\varphi_0$. In other words, solutions that differ by the replacement $\varphi_0 \to -\varphi_0$ are considered equivalent.}{1.0}
+
+After passing through the interferometer, waves with complex amplitudes
+\[\frac{ri}{\sqrt{2}} E_0 e^{2ikn \, \delta L + i \varphi_0}\quad\text{and} \quad \frac{r}{\sqrt{2}} E_0 e^{-2ikn \, \delta L}\]
+arrive at the splitter, so in total
+\begin{multline*}
+E = \frac{ri}{2} E_0e^{2ikn \, \delta L + i \varphi_0} - \frac{ri}{2}E_0 e^{-2ikn \, \delta L} = -\frac{riE_0}{2}\left( e^{2 i k n \, \delta L+ i \varphi_0 + i \pi} + e^{-2ikn \, \delta L}\right) = \\ =  -\frac{riE_0}{2}\left( e^{2 i k n \, \delta L+ i \varphi_0/2 + i \pi/2} + e^{-2ikn \, \delta L - i \varphi_0/2 - i \pi/2}\right) e^{i \varphi_0/2 + i \pi/2} = -ri E_0 \cos\left(  \frac{4 \pi}{\lambda}n \delta L + \frac{\varphi_0}{2} + \frac{\pi}{2} \right)
+\end{multline*}
+\[I = EE^* = r^2 I_0 \sin^2 \left( \frac{4 \pi}{\lambda} n \delta L + \frac{\varphi_0}{2} \right)\]
+\ans{\[I = r^2 I_0 \sin^2 \left( \frac{4 \pi}{\lambda} n \delta L + \frac{\varphi_0}{2} \right)\]}
+
+\qbox{B2}{Determine the numerical values of $Y$ and $f$.}{1.5}
+
+The period of oscillation of the pattern is $T=63~\mathrm{ms}-13~\mathrm{ms}=50~\mathrm{ms}$, hence:
+\ans{\[f=20~\mathrm{Hz}\]}
+
+Half the period of oscillation corresponds to a change of $\ddot{y}$ from $-(2\pi f)^2 Y$ to $(2\pi f)^2 Y$.
+
+\figA
+
+Suppose that the argument $x$ of the function $\sin^2 (x)$ describing the light intensity at point $A$ lies in the interval $(0, \pi/2)$. Then at the point with practically zero current to the left of $B$ it equals $7 \pi$. The amplitude of the current oscillations is $I_o = 14.2~\mu\mathrm{A}$. The values of the current at points $A$ and $B$: $I_A=9.7~\mu\mathrm{A}$, $I_B=3.2~\mu\mathrm{A}$.
+
+Hence $x_B - x_A = 7 \pi +  \arcsin(\sqrt{I_B/I_o})  - \arcsin(\sqrt{I_A/I_o})=21.5$. Finally,
+\[ x_B - x_A  =\frac{4\pi}{\lambda}(\delta L_B - \delta L_A) = \frac{4 \pi n}{\lambda} \cdot 2 \frac{(2\pi f)^2 Y}{K_a}  \quad \Rightarrow \quad Y = (x_B - x_A) \frac{\lambda K_a }{32 \pi^3 n f^2}=1.46~\mu\mathrm{m}\]
+\ans{\[ Y = 1.46~\mu\mathrm{m}\]}
+
+\qbox{B3}{Using the equipartition theorem, write down an expression for $\langle \delta L^2 \rangle$, the fluctuations of $\delta L$ at room temperature. Express the answer in terms of the Boltzmann constant $k_B$, $T$, $E$, $D$, $N$ and $d$.}{0.3}
+
+The system described has one degree of freedom, but the deformation energies of the two supports add up, so
+\[2 \langle W \rangle = \frac{1}{2} k_B T \quad \Rightarrow \quad \langle \delta h^2 \rangle = k_B T \frac{8h^2}{E \pi^2 N Dd^2} \]
+Taking into account that $\langle \delta L^2 \rangle = \Lambda^2 \langle \delta h^2 \rangle$, we obtain
+\[\langle \delta L^2 \rangle = 2k_B T \frac{ND}{E  d^2}  \]
+\ans{\[\langle \delta L^2 \rangle = 2k_B T \frac{ND}{E  d^2}  \]}
+
+\qbox{B4}{If the temperature of this section of optical fibre differs from room temperature by a small amount $\Delta T_i$, then the light passing through it accumulates a phase $\varphi_i \neq \varphi_{i,0}$.\\
+Express $\Delta \varphi_i = \varphi_i - \varphi_{i,0}$ in terms of $\Delta T_i$, $\Delta L_i$, $\alpha$, $\beta$, $n$ and $\lambda$.}{0.6}
+
+\[ \Delta \varphi_i = \frac{2\pi}{\lambda} (n+\beta \Delta T_i) \Delta L_i (1 + \alpha \Delta T_i) - \frac{2\pi}{\lambda}n \Delta L = \frac{2\pi}{\lambda}(n \alpha + \beta) \Delta L_i \Delta T_i\]
+\ans{\[ \Delta \varphi_i = \frac{2\pi}{\lambda}(n \alpha + \beta) \Delta L_i \Delta T_i\]}
+
+\qbox{B5}{Express $\langle \Delta \Phi^2 \rangle$ in terms of $\langle \Delta T^2 \rangle$, $\Delta L$, $L$, $n$, $\alpha$, $\beta$ and $\lambda$.}{0.7}
+
+We calculate $\langle \Delta \Phi^2 \rangle$ directly:
+\[ \langle \Delta \Phi^2 \rangle = \left\langle \left( \sum\Delta \varphi_i \right)^2 \right\rangle = \left(\frac{2 \pi}{\lambda} (n \alpha + \beta) \Delta L \right)^2 \left\langle \left(\sum \Delta T_i\right)^2 \right\rangle \]
+Using the properties of $\Delta T_i$,
+\[ \left\langle \left(\sum \Delta T_i\right)^2 \right\rangle = \left\langle \sum \Delta T_i^2 \right\rangle + \left\langle \sum \Delta T_i \Delta T_j \right\rangle = p \langle \Delta T^2 \rangle = \frac{L}{\Delta L} \langle \Delta T^2 \rangle.\]
+\ans{\[ \langle \Delta \Phi^2 \rangle = \left( \frac{2\pi}{\lambda}(n \alpha + \beta) \right)^2 L \Delta L \langle \Delta T^2 \rangle\]}
+
+\qbox{B6}{Express $\langle \Delta \Psi^2 \rangle$ in terms of $\langle \Delta \Phi ^2 \rangle$.}{1.0}
+
+The temperature fluctuations described above are a much slower process than the propagation of light, so for any $\Delta \Phi$
+\[ \Delta \Psi = 2 \Delta \Phi \quad \Rightarrow \quad \langle \Delta \Psi^2 \rangle = 4 \langle \Delta \Phi^2 \rangle\]
+Note that the answer differs by a factor of 2 from propagation along a fibre of length $2L$!
+\ans{\[ \langle \Delta \Psi^2 \rangle = 4 \langle \Delta \Phi^2 \rangle\]}
+
+\qbox{B7}{Find the mean square difference of the changes in the accumulated phase in the two arms of the interferometer, $\langle (\Delta \Psi_1 - \Delta \Psi_2)^2 \rangle$. Express the answer in terms of $\langle \Delta \Psi^2 \rangle$.}{0.6}
+
+The accumulated phases in both interferometers are independent, so
+\[\langle (\Delta \Psi_1 - \Delta \Psi_2)^2 \rangle = \langle \Delta \Psi_1^2 \rangle + \langle \Delta \Psi_2^2 \rangle = 2 \langle \Delta \Psi^2 \rangle \]
+\ans{\[\langle (\Delta \Psi_1 - \Delta \Psi_2)^2 \rangle = 2\langle \Delta \Psi^2 \rangle \]}
+
+\qbox{B8}{Assume that the sensor works at $T=305~\mathrm{K}$, and the magnitude of the temperature fluctuations $\langle \Delta T^2 \rangle$ is $1.0 \cdot 10^{-6}~\mathrm{K}^2$. What is the minimum acceleration $a_\mathrm{min}$ that can be measured with the proposed sensor?}{1.0}
+
+Because of thermal fluctuations in the mechanical system, the length of the interferometer arms has noise
+\[ \sqrt{\langle \delta L ^2 \rangle} = \sqrt{2k_B T  \frac{ND}{Ed^2}}=7.1 \cdot 10^{-12}~\mathrm{m}\]
+Because of thermal fluctuations in the fibre, the phase difference has noise
+\[\sqrt{\langle (\Delta \Psi_1 - \Delta \Psi_2)^2 \rangle} = \frac{4 \pi \sqrt{2} }{\lambda}  (n \alpha + \beta) \sqrt{ \pi D N \Delta L} \cdot \sqrt{\langle \Delta T^2 \rangle}=2 \cdot 10^{-3},\]
+which leads to noise in the calculated $\delta L$ equal to $\frac{\lambda}{8 \pi n} \cdot 2 \cdot 10^{-3} = 0.6 \cdot 10^{-10}~\mathrm{m}$.
+
+Thus, the contribution of the second effect is an order of magnitude larger, and the minimum possible acceleration is:
+\ans{\[a_\mathrm{min} \approx K_a \cdot 0.6 \cdot 10^{-10}~\mathrm{m} = 2 \cdot 10^{-6}~\mathrm{m/s^2}\]}
+
+\end{document}

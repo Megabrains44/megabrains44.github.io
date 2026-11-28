@@ -1,0 +1,244 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Physics of Rubber (12 points)}
+\end{center}
+\vspace{13.4pt}
+
+Rubber is a polymer material with a unique ability to stretch elastically without destroying its structure. During stretching, the material deforms not by increasing the interatomic distances, as in most solids, but by reorienting the long molecular chains of which it consists. It is precisely this molecular structure and deformation mechanism that give rubber its characteristic elastic properties.
+
+The polymer molecules in rubber are long chains of atoms coiled into ``tangles''. In part \textbf{A} of this problem you are invited to become acquainted with a one-dimensional model of such a chain. Part \textbf{B} is devoted to the description of a three-dimensional chain, and part \textbf{C} to the description of a whole rubber sample consisting of many polymer molecules. In part \textbf{D} you will obtain an expression for the internal energy of elastic bodies, and in part \textbf{E} you will analyse an unusual thermal effect that arises when rubber is stretched adiabatically. All parts of the problem are independent.
+
+In the problem you may need the following constants:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=2pt, itemsep=1pt, parsep=0pt]
+\item $k=1.38\cdot10^{-23}$~J/K -- the Boltzmann constant;
+\item $N_A=6.02\cdot10^{23}$~mol$^{-1}$ -- the Avogadro number.
+\end{itemize}
+
+\vspace{19pt}
+\parthead{Part A. One-dimensional model of a polymer (1.8 points)}
+\fig{figs/f1.pdf}{10pt}{18pt}
+
+In this part we consider a model of a molecule of $n\gg1$ identical links of length $a$, arranged along some axis $x$. Each link can be oriented either along the axis or against it; both directions are equally probable. One end of the molecule is fixed at the origin; the coordinate of the second end is $h_x$. In all questions of this part, $h_x$ is assumed to take one of the allowed values that are multiples of $a$. A state of the molecule with a given $h_x$ can be realized in a large number of ways by turning different links. The number of links oriented in the positive direction is denoted $n_1$, and in the negative direction $n_2=n-n_1$.
+
+The entropy is defined as $S=k\ln\Gamma$, where $\Gamma$ is the number of microscopic states corresponding to a given macroscopic one.
+
+Mathematical facts:
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=2pt, itemsep=1pt, parsep=0pt]
+\item If $n_1$ objects are to be chosen from $n$ objects, this can be done in
+\[C_n^{n_1}=\frac{n!}{n_1!(n-n_1)!}\]
+ways.
+\item For $x\ll n$, to an accuracy of terms of order $x^2$ in the exponent,
+\[\frac{n!}{(n/2-x)!(n/2+x)!}\approx2^n\sqrt{\frac{2}{\pi n}}\exp\left(-\frac{2x^2}{n}\right).\]
+\end{enumerate}
+
+\vspace{22pt}
+\qbox{A1}{Find the number of microscopic states $\Gamma$ that realize the macroscopic state in which the difference between the numbers of links oriented along and against the $x$ axis equals $m=n_1-n_2$. Also obtain an approximate answer for $m\ll n$. Express the answers in terms of $m$ and $n$.}{0.4}
+
+\newpage
+
+\vspace*{-18.7pt}
+\qbox{A2}{Show that for $h_x\ll na$ the entropy of the molecule has the form
+\[S=S_0-\gamma h_x^2.\]
+Express the coefficient $\gamma$ in terms of $n$, $a$ and $k$.}{0.8}
+\qbox{A3}{The probability that the end of the molecule lies in the interval $[h_x,h_x+dh_x]$ of width $dh_x\gg a$ equals $f(h_x)dh_x$. Show that for $|h_x|\ll na$ the probability density $f(h_x)$ has the form
+\[f(h_x)=A\exp\left(-\alpha h_x^2\right)\]
+and express the constants $A$ and $\alpha$ in terms of $n$ and $a$. Assume that the directions of the links of the chain are independent of each other and equally probable. Note: when one link is turned over, $h_x$ changes by $2a$.}{0.6}
+
+\vspace{17pt}
+\parthead{Part B. Model of a three-dimensional polymer (3.5 points)}
+\noindent Now let us turn to the three-dimensional case. The chain consists of $n\gg1$ segments of length $l$, oriented independently of each other and equally probably in all directions. Let $\vec h=(h_x,h_y,h_z)$ be the vector drawn from the beginning of the molecule to its end.
+
+Let $\vec l_i$ be the vector directed from the beginning of the $i$-th link to its end. Then it follows from the independence of the directions of different links that for $i\ne j$ the average scalar product of these vectors is zero: $\langle\vec l_i\vec l_j\rangle=0$.
+
+\fig{figs/f2.pdf}{-4pt}{0pt}
+
+\qbox{B1}{What are $\langle h^2\rangle$ and $\langle h_x^2\rangle$ for a three-dimensional chain? Express the answers in terms of $n$ and $l$. Note: if you were unable to do this question, you may assume $\langle h_x^2\rangle=nl^2$ throughout the rest of the problem.}{0.5}
+
+It can be shown that the probability density of the distribution of the coordinates of the end of the molecule is also Gaussian, $f(\vec h)=A\exp\left(-\beta\vec h^2\right)$, where the coefficient $\beta$ can be determined from the condition that $f(\vec h)$ reproduces the correct value of $\langle h^2\rangle$.
+
+\newpage
+
+Recall that the probability that the projections of the vector $\vec h$ lie in the intervals $[h_x,h_x+dh_x]$, $[h_y,h_y+dh_y]$, $[h_z,h_z+dh_z]$ equals $f(\vec h)\,dh_x\,dh_y\,dh_z$.
+
+\qbox{B2}{What is the average distance between the ends of the chain $\langle h\rangle$? Express the answer in terms of $n$ and $l$.}{1.0}
+
+Let a force $F$ act on one end of the molecule, as shown in the figure on the left. Then the potential energy of each link will depend on its direction, and this end of the molecule will acquire an average displacement in the direction of the force. For each link, the distribution over directions can be found by assuming that one of its ends is fixed and a force $F$ constant in magnitude and direction acts on the other (see the figure on the right). Then the behaviour of the link is described by the Boltzmann distribution with the potential energy corresponding to this force. The distributions of different links are still independent.
+
+\fig{figs/f3.pdf}{-3.5pt}{0pt}
+
+\qbox{B3}{Find the magnitude of the average displacement $h$ of the second end of the molecule. Express the answer in terms of $F$, $T$, $n$, $l$ and $k$. Obtain the exact expression and an approximate one for small $F$.}{1.5}
+\qbox{B4}{Plot the graph of the length of the molecule $h$ versus the applied force. Indicate the characteristic values.}{0.5}
+
+\vspace{-4pt}
+\parthead{Part C. Equation of state of a polymer network (2.7 points)}
+\noindent The intertwined chains in rubber are connected to each other by randomly formed chemical bonds -- ``cross-links'', usually formed by sulphur atoms. Thus, rubber is practically a homogeneous polymer network.
+
+In this part of the problem we use the following assumptions:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=2pt, itemsep=1pt, parsep=0pt]
+\item the entropy of the network $S$ equals the sum of the entropies of the individual chains;
+\item the network is incompressible, i.e.\ its volume is constant;
+\item the chains of the network deform in the same way as the whole sample;
+\item individual molecules are described by the model of part \textbf{B}.
+\end{itemize}
+
+Consider stretching the sample along three axes with stretch ratios $\lambda_x$, $\lambda_y$ and $\lambda_z$. It follows from the third assumption that if before deformation the relative position of the end of the molecule was described by the vector $\vec h=(h_x,h_y,h_z)$, then after deformation the position of the end is given by the vector $\vec h'=(\lambda_xh_x,\lambda_yh_y,\lambda_zh_z)$. It can be shown that in the three-dimensional case the entropy of one molecule from part \textbf{B} is described by a formula analogous to \textbf{A1}:
+\[S_1(\vec h)=S_0-\frac{3k}{2nl^2}(h_x^2+h_y^2+h_z^2).\]
+It turns out that the entropy of one chain in the stretched state $S_1'$ can be calculated by this formula if the distance between the ends of the molecule in the stretched state is substituted into it: $S_1'=S_1(\vec h')$. To
+
+\newpage
+
+\noindent calculate the entropy of the whole network, one can multiply the total number of chains in the network $N$ by the average value of the entropy of one chain.
+
+\fig{figs/f4.pdf}{-8pt}{0pt}
+
+\qbox{C1}{What is the change in entropy $\Delta S$ of the whole network as a result of stretching? Express the answer in terms of $k$, $\lambda_x$, $\lambda_y$, $\lambda_z$ and $N$. Note: if you were unable to do \textbf{B1}, use $\langle h_x^2\rangle=nl^2$.}{0.7}
+\qbox{C2}{Consider stretching in the case when forces are applied along one of the axes and stretch the sample along this axis by a factor of $\lambda$, while there are no stresses along the other axes. What is the change in the entropy of the sample? Express the answer in terms of $k$, $\lambda$ and $N$.}{0.6}
+
+It turns out that for rubber the internal energy depends only on temperature and does not depend on the deformation of the sample.
+
+\qbox{C3}{Using the first law of thermodynamics for an isothermal process and the result of question \textbf{C2}, show that the equation of state of rubber (the dependence of the elastic force on the stretch and temperature) has the form:
+\[F(\lambda,T)=\beta(T)\left(\lambda-\frac{1}{\lambda^2}\right).\]
+Find $\beta$. Express the answer in terms of $k$, $N$, $T$ and the length of the sample in the unstretched state $l_0$.}{0.6}
+\qbox{C4}{Show that Hooke's law holds for small deformations. Find the Young's modulus $E$ of rubber. Express the answer in terms of $k$, $T$ and the concentration $\nu$ of polymer chains in the sample. Calculate the numerical value of the Young's modulus if the density of rubber is $\rho=1200$~kg/m$^3$, the molar mass is $\mu=10^5$~g/mol and the temperature is $T=300$~K.}{0.8}
+
+\vspace{-5pt}
+\parthead{Part D. Thermodynamics of rubber (1.8 points)}
+\noindent First, let us find a general expression for the internal energy of solids. Unlike an ideal gas, the internal energy of solids can depend not only on temperature but also on their deformation. Consider a rod of volume $V$ with Young's modulus $E(T)$, stretched along its axis to a relative elongation $\varepsilon$ at temperature $T$. Then the internal energy of the rod can be represented as the sum of two terms:
+\[U=U_\text{mech}+U_\text{therm}.\]
+Here $U_\text{mech}=U_\text{mech}(\varepsilon,T)$ is the elastic deformation energy, such that $U_\text{mech}=0$ at $\varepsilon=0$, and $U_\text{therm}=U_\text{therm}(T)$ is the component of the internal energy not related to deformation, depending only on temperature.
+
+\newpage
+
+\vspace*{-18.7pt}
+\qbox{D1}{Write the expression for $U_\text{therm}$. Express the answer in terms of the heat capacity at constant length $C_l$ and $T$. Assume that $C_l$ does not depend on temperature.}{0.2}
+
+To find $U_\text{mech}$ one can use the method of cycles. Consider the following Carnot cycle whose working body is the rod under consideration.
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=2pt, itemsep=1pt, parsep=0pt]
+\item Isothermal expansion at temperature $T$ from zero deformation to deformation $\varepsilon\ll1$.
+\item Adiabatic increase of temperature to $T+dT$, where $dT\ll T$. The change in deformation in this process can be neglected.
+\item Isothermal compression to a small deformation such that one can assume $\varepsilon\approx0$.
+\item Adiabatic decrease of temperature to $T$.
+\end{enumerate}
+In the approximation under consideration, the work in the cycle equals the difference of the works on the isotherms.
+
+\qbox{D2}{Find the expression for $U_\text{mech}$. Express the answer in terms of $V$, $\varepsilon$, $T$, $E(T)$ and $dE(T)/dT$.}{1.2}
+
+For rubber the internal energy is practically independent of stretching:
+\[U\approx U_\text{therm}=U(T).\]
+This is called the ``ideal rubber'' model.
+
+\qbox{D3}{Let the Young's modulus of rubber be $E_0$ at temperature $T_0$. Find the Young's modulus $E$ at temperature $T$ in the ``ideal rubber'' model. Express the answer in terms of $E_0$, $T_0$ and $T$.}{0.4}
+
+\vspace{32pt}
+\parthead{Part E. Thermal effects during deformation (2.2 points)}
+\noindent In general, to describe the behaviour of rubber its thermal expansion must be taken into account. The relation between the force $F$, the temperature $T$ and the elongation of the sample $\lambda=l/l_0$ in one of the models can be described by the empirical formula:
+\[F=\frac{E_0S_0T}{3T_0}\left(\lambda-\frac{1+3\alpha(T-T_0)}{\lambda^2}\right).\]
+Here $\alpha=2.3\cdot10^{-4}$~K$^{-1}$ is the linear coefficient of thermal expansion of rubber, $S_0=1$~cm$^2$ is the cross-sectional area of the undeformed sample, and $E_0=1$~MPa is the Young's modulus at temperature $T_0=300$~K. This dependence makes it possible to explain interesting thermal effects. Let a rubber sample be stretched quickly so that heat exchange can be neglected, but the process can still be considered reversible. It can be shown that in this case the change in the temperature of the sample can be expressed through the partial derivative of the force with respect to temperature at constant length:
+\[\Delta T\approx\frac{T_0}{C_l}\int\limits_{l_0}^{l}\left(\frac{\partial F}{\partial T}\right)_l dl.\]
+
+\qbox{E1}{Obtain an expression for $\Delta T$. Express the answer in terms of $E_0$, $S_0$, $l_0$, $C_l$, $\alpha$, $T_0$ and $\lambda$. Assume that $\Delta T=T-T_0\ll T_0$.}{0.8}
+\qbox{E2}{Sketch a qualitative graph of $\Delta T(\lambda)$.}{0.5}
+\qbox{E3}{At what stretch $\lambda_0$ does $\Delta T$ change sign? Give a numerical value as the answer.}{0.5}
+\qbox{E4}{What is the change in temperature $\Delta T_{1,2}$ of the sample when it is stretched to $\lambda_1=1.1$ and $\lambda_2=1.4$? For the calculations use $l_0=1$~m and $C_l=150$~J/K.}{0.4}
+
+\end{document}

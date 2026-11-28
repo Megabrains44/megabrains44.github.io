@@ -1,5 +1,4 @@
 \documentclass[11pt,a4paper]{article}
-% Shared preamble for RuPhO English problem statements (match T1 2026 style).
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -8,12 +7,9 @@
 \usepackage{microtype}
 \usepackage{caption}
 \usepackage{hyperref}
-
 \captionsetup{font=small,labelfont=bf,skip=6pt}
-
 \setlist[itemize]{leftmargin=1.2cm}
 \setlist[enumerate]{leftmargin=1.2cm}
-
 \newcommand{\problembox}[3]{%
   \par\addvspace{0.42em}%
   \noindent
@@ -21,19 +17,262 @@
   \setlength{\fboxrule}{0.95pt}%
   \fbox{%
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-      \textbf{#1}\hfill\textbf{#3}\par\smallskip
+      \noindent\textbf{#1}\hfill\textbf{#3}\par\smallskip
       #2
     \end{minipage}%
   }%
   \par\addvspace{0.32em}%
 }
 
-\title{\textbf{Spinning top research --- Solution}}
-\author{\normalsize X25 (2025) — English translation}
+\title{\textbf{Spinning top research --- Solutions}}
+\author{\normalsize X25 (2025) --- English translation}
 \date{}
 \begin{document}
 \maketitle
-X25 (2025) — English translation
+
+This problem is devoted to the study of the motion of symmetrical tops -- rigid bodies with an axis of symmetry. The fixed point $O$ lies on the symmetry axis; the top rotates freely around $O$. Mass $m$, distance from $O$ to center of mass $l$. Fixed coordinate system $OXYZ$; body-fixed system $Oxyz$ with $Oz$ along the symmetry axis. By symmetry $I_x=I_y\equiv A$, $I_z\equiv C$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{T2_EN_assets/fig1.jpg}
+  \caption{Fig.~1.}
+\end{figure}
+
+\section*{Part A. Euler's equations (2.2 points)}
+
+\problembox{A1}{%
+  Write down in vector form the expression for the instantaneous speed $\vec{v}$ of the fragment $dm$ at the moment under consideration. Express your answer in terms of $\vec{\Omega}$, $\vec{r}$.\\[4pt]
+  \textit{Solution:} Using Euler's formula for a rigid body.\\[2pt]
+  \textbf{Answer:} $\vec{v} = \vec{\Omega}\times\vec{r}$
+}{0.20}
+
+\problembox{A2}{%
+  Write down in vector form the expression for the angular momentum $d\vec{L}$ of the fragment $dm$. Express in terms of $\vec{\Omega}$, $\vec{r}$, $dm$.\\[4pt]
+  \textit{Solution:} By definition, $d\vec{L}=dm\,\vec{r}\times\vec{v}$.\\[2pt]
+  \textbf{Answer:} $d\vec{L} = dm\,[\vec{r}\times[\vec{\Omega}\times\vec{r}]]$
+}{0.20}
+
+\problembox{A3}{%
+  Obtain expressions for the components of $d\vec{L}=(dL_x,dL_y,dL_z)$ in $OXYZ$. Express in terms of $X$, $Y$, $Z$, $\Omega_x$, $\Omega_y$, $\Omega_z$, $dm$.\\[4pt]
+  \textit{Solution:} Expanding the double cross product $\vec{r}\times(\vec{\Omega}\times\vec{r})=\vec{\Omega}r^2-\vec{r}(\vec{\Omega}\cdot\vec{r})$ and writing componentwise:
+  \begin{align*}
+    dL_x &= dm\,(\Omega_x(Y^2+Z^2)-\Omega_y XY-\Omega_z XZ),\\
+    dL_y &= dm\,(-\Omega_x YX+\Omega_y(X^2+Z^2)-\Omega_z YZ),\\
+    dL_z &= dm\,(-\Omega_x ZX-\Omega_y ZY+\Omega_z(X^2+Y^2)).
+  \end{align*}
+  \textbf{Answer:}
+  \begin{align*}
+    dL_x &= dm\,(\Omega_x(Y^2+Z^2)-\Omega_y XY-\Omega_z XZ)\\
+    dL_y &= dm\,(-\Omega_x YX+\Omega_y(X^2+Z^2)-\Omega_z YZ)\\
+    dL_z &= dm\,(-\Omega_x ZX-\Omega_y ZY+\Omega_z(X^2+Y^2))
+  \end{align*}
+}{0.30}
+
+\problembox{A4}{%
+  Obtain expressions for the inertia tensor components $I_{xx}$, $I_{xy}$, etc., as integrals over $dm$.\\[4pt]
+  \textit{Solution:} Integrating the results of A3 over $dm$:
+  \[I_{xx}=\int dm(Y^2+Z^2),\quad I_{yy}=\int dm(X^2+Z^2),\quad I_{zz}=\int dm(X^2+Y^2),\]
+  \[I_{xy}=I_{yx}=-\int dm\,XY,\quad I_{yz}=I_{zy}=-\int dm\,YZ,\quad I_{zx}=I_{xz}=-\int dm\,XZ.\]
+  \textbf{Answer:}
+  \[I_{xx}=\int dm(Y^2+Z^2),\quad I_{yy}=\int dm(X^2+Z^2),\quad I_{zz}=\int dm(X^2+Y^2)\]
+  \[I_{xy}=I_{yx}=-\int dm\,XY,\quad I_{yz}=I_{zy}=-\int dm\,YZ,\quad I_{zx}=I_{xz}=-\int dm\,XZ\]
+}{0.50}
+
+\problembox{A5}{%
+  Derive expressions for $\vec{L}$ and $T$ in the principal axes. Express in terms of $I_x$, $I_y$, $I_z$, $\omega_x$, $\omega_y$, $\omega_z$, $\vec{e}_x$, $\vec{e}_y$, $\vec{e}_z$.\\[4pt]
+  \textit{Solution:} In principal axes, $L_x=I_x\omega_x$, $L_y=I_y\omega_y$, $L_z=I_z\omega_z$, and $T=\tfrac{1}{2}\vec{\omega}\cdot\vec{L}$.\\[2pt]
+  \textbf{Answer:}
+  \[\vec{L} = I_x\omega_x\vec{e}_x+I_y\omega_y\vec{e}_y+I_z\omega_z\vec{e}_z, \qquad T=\tfrac{1}{2}(I_x\omega_x^2+I_y\omega_y^2+I_z\omega_z^2)\]
+}{0.50}
+
+\problembox{A6}{%
+  Obtain expressions for the components of $\dot{\vec{L}}$ in the moving system $(\dot{\vec{L}})_x$, $(\dot{\vec{L}})_y$, $(\dot{\vec{L}})_z$. Express in terms of $I_x$, $I_y$, $I_z$, $\omega_x$, $\omega_y$, $\omega_z$, $\dot\omega_x$, $\dot\omega_y$, $\dot\omega_z$.\\[4pt]
+  \textit{Solution:} Differentiating $\vec{L}$ and using $\dot{\vec{e}}_i=\vec{\omega}\times\vec{e}_i$:
+  \[\dot{\vec{L}}=I_x\dot\omega_x\vec{e}_x+I_y\dot\omega_y\vec{e}_y+I_z\dot\omega_z\vec{e}_z+\vec{\omega}\times\vec{L}.\]
+  Expanding the cross product componentwise:
+  \[[\vec{\omega}\times\vec{L}]_x=\omega_y L_z-\omega_z L_y=\omega_y I_z\omega_z-\omega_z I_y\omega_y=(I_z-I_y)\omega_y\omega_z.\]
+  \textbf{Answer:}
+  \begin{align*}
+    (\dot{\vec{L}})_x &= I_x\dot\omega_x+(I_z-I_y)\omega_y\omega_z\\
+    (\dot{\vec{L}})_y &= I_y\dot\omega_y+(I_x-I_z)\omega_z\omega_x\\
+    (\dot{\vec{L}})_z &= I_z\dot\omega_z+(I_y-I_x)\omega_x\omega_y
+  \end{align*}
+}{0.50}
+
+\section*{Part B. Equations of dynamics of a symmetrical top (2.1 points)}
+
+\problembox{B1}{%
+  Find the projections of angular velocity $\omega_x$, $\omega_y$, $\omega_z$. Express in terms of $\omega_s$, $\dot\theta$, $\dot\varphi$, $\theta$.\\[4pt]
+  \textit{Solution:} Projecting $\vec\omega_s$, $\vec\omega_\theta=-\dot\theta\,\vec{e}_y$, and $\vec\omega_\varphi=\dot\varphi\,\vec{e}_Z$ onto the axes $x$, $y$, $z$ (with $Ox$ in the plane $OZz$):
+  \[\vec\omega_\varphi = \dot\varphi\sin\theta\,\vec{e}_x + \dot\varphi\cos\theta\,\vec{e}_z.\]
+  \textbf{Answer:}
+  \[\omega_x=\dot\varphi\sin\theta, \qquad \omega_y=-\dot\theta, \qquad \omega_z=\omega_s+\dot\varphi\cos\theta\]
+}{0.40}
+
+\problembox{B2}{%
+  Show that the projection $L_1$ of $\vec{L}$ onto the fixed axis $OZ$ is constant. Show that the projection $L_2$ of $\vec{L}$ onto the moving axis $Oz$ is constant.\\[4pt]
+  \textit{Solution:} The gravitational torque is $\vec{M}=\vec{l}\times m\vec{g}$, which lies perpendicular to the plane $OZz$, so $M_Z=0$. From $\dot{L}_Z=M_Z=0$, we get $L_1=L_Z=\mathrm{const}$.
+
+  For the $Oz$ component, the Euler equation gives $I_z\dot\omega_z+(I_y-I_x)\omega_x\omega_y=0$. By symmetry $I_x=I_y=A$, so $I_z\dot\omega_z=0$, hence $\dot{L}_2=C\dot\omega_z=0$ and $L_2=\mathrm{const}$.
+}{0.40}
+
+\problembox{B3}{%
+  Using the results of A5, express $L_1$ and $L_2$ in terms of $\omega_s$, $\dot\theta$, $\dot\varphi$, $\theta$, $A$, $C$.\\[4pt]
+  \textit{Solution:} Projecting $\vec{L}$ onto $OZ$: $L_1=L_z\cos\theta+L_x\sin\theta=A\omega_x\sin\theta+C\omega_z\cos\theta$. Substituting $\omega_x$ and $\omega_z$ from B1:
+  \[L_1=C(\omega_s+\dot\varphi\cos\theta)\cos\theta+A\dot\varphi\sin^2\theta.\]
+  For $L_2=L_z=C\omega_z$:
+  \[L_2=C(\omega_s+\dot\varphi\cos\theta).\]
+  \textbf{Answer:}
+  \[L_1 = C(\omega_s+\dot\varphi\cos\theta)\cos\theta+A\dot\varphi\sin^2\theta, \qquad L_2=C(\omega_s+\dot\varphi\cos\theta)\]
+}{0.60}
+
+\problembox{B4}{%
+  For $l=0$ (no gravity torque), let the angular momentum be $L_0$ along $OZ$, with $\theta(0)=\theta_0$, $\varphi(0)=\varphi_0$. Find $\theta(t)$ and $\varphi(t)$. This motion is called regular precession.\\[4pt]
+  \textit{Solution:} With $L_1=L_0$ and $L_2=L_0\cos\theta$, and since $L_0$, $L_1$, $L_2$ are all constant, $\theta$ must also remain constant. Solving the system from B3 for $\dot\varphi$:
+  \[\dot\varphi = \frac{L_0}{A}.\]
+  Integrating gives the time dependences.\\[2pt]
+  \textbf{Answer:}
+  \[\theta(t)=\theta_0, \qquad \varphi(t)=\varphi_0+\frac{L_0}{A}\,t\]
+}{0.70}
+
+\section*{Part C. Effective Lagrange top potential (1.5 points)}
+
+\problembox{C1}{%
+  For an arbitrary position, express the total energy $E$ (kinetic plus potential) in terms of $\omega_s$, $\dot\theta$, $\dot\varphi$, $A$, $C$, $m$, $g$, $l$, $\theta$.\\[4pt]
+  \textit{Solution:} Kinetic energy $T=\tfrac{1}{2}(C\omega_z^2+A(\omega_x^2+\omega_y^2))$ and potential energy $\Pi=mgl\cos\theta$:
+  \[\textbf{Answer:}\quad E=\frac{1}{2}\!\left[C(\omega_s+\dot\varphi\cos\theta)^2+A(\dot\theta^2+\dot\varphi^2\sin^2\theta)\right]+mgl\cos\theta\]
+}{0.60}
+
+\problembox{C2}{%
+  Express $\omega_s$ and $\dot\varphi$ in terms of $L_1$, $L_2$, $A$, $C$, $\theta$ using the results of B3.\\[4pt]
+  \textit{Solution:} Solving the system $\{L_1=\ldots,\,L_2=\ldots\}$ from B3 for $\omega_s$ and $\dot\varphi$:
+  \[\dot\varphi = \frac{L_1-L_2\cos\theta}{A\sin^2\theta}, \qquad \omega_s = \frac{L_2}{C}-\frac{(L_1-L_2\cos\theta)\cos\theta}{A\sin^2\theta}.\]
+  \textbf{Answer:}
+  \[\dot\varphi = \frac{L_1-L_2\cos\theta}{A\sin^2\theta}, \qquad \omega_s = \frac{L_2}{C}-\frac{(L_1-L_2\cos\theta)\cos\theta}{A\sin^2\theta}\]
+}{0.30}
+
+\problembox{C3}{%
+  Using the constancy of $L_1$, $L_2$, reduce the expression for $E$ to the form $E=\tfrac{\mu}{2}\dot\theta^2+U(\theta)$. Obtain $\mu$ and $U(\theta)$ in terms of $A$, $C$, $L_1$, $L_2$, $m$, $g$, $l$.\\[4pt]
+  \textit{Solution:} Substituting $\omega_s$ and $\dot\varphi$ from C2 into the energy expression and dropping the constant $L_2^2/(2C)$:
+  \[E=\frac{A}{2}\dot\theta^2+\frac{(L_1-L_2\cos\theta)^2}{2A\sin^2\theta}+mgl\cos\theta.\]
+  \textbf{Answer:}
+  \[\mu=A, \qquad U(\theta)=\frac{(L_1-L_2\cos\theta)^2}{2A\sin^2\theta}+mgl\cos\theta\]
+}{0.60}
+
+\section*{Part D. Various movements of the Lagrange top (6.2 points)}
+
+\subsubsection*{Physical pendulum}
+
+\problembox{D1}{%
+  Find the period of oscillation of the top released from rest at $\theta=\theta_0>0$. Express as a definite integral containing $A$, $C$, $l$, $\theta_0$, $g$. Also obtain a simplified expression for $\pi-\theta_0\ll1$.\\[4pt]
+  \textit{Solution:} For this initial condition $L_1=L_2=0$. Energy conservation:
+  \[\frac{A\dot\theta^2}{2}+mgl\cos\theta=mgl\cos\theta_0 \implies \dot\theta=\pm\sqrt{\frac{2mgl}{A}(\cos\theta_0-\cos\theta)}.\]
+  Movement from $\theta_0$ to $\pi$ takes a quarter period:
+  \[\frac{T}{4}=\sqrt{\frac{A}{2mgl}}\int_{\theta_0}^{\pi}\frac{d\theta}{\sqrt{\cos\theta_0-\cos\theta}}.\]
+  For $\pi-\theta_0\ll1$, substituting $\beta=\pi-\theta$ and expanding to leading order gives harmonic oscillations.\\[2pt]
+  \textbf{Answer:}
+  \[T=4\sqrt{\frac{A}{2mgl}}\int_{\theta_0}^{\pi}\frac{d\theta}{\sqrt{\cos\theta_0-\cos\theta}}\]
+  For $\pi-\theta_0\ll1$: $T=2\pi\sqrt{A/(mgl)}$.
+}{0.80}
+
+\subsubsection*{``Sleeping'' top}
+
+\problembox{D2}{%
+  Express $L_1$ and $L_2$ in terms of $A$, $C$, $\omega_0$.\\[4pt]
+  \textit{Solution:} For $\theta=0$, the expressions from B3 give $L_1=L_2=C\omega_0$.\\[2pt]
+  \textbf{Answer:} $L_1=L_2=C\omega_0$
+}{0.20}
+
+\problembox{D3}{%
+  Find a condition relating $A$, $C$, $m$, $g$, $l$, $\omega_0$ such that $\theta=0$ is stable (Maievsky's condition).\\[4pt]
+  \textit{Solution:} With $L_1=L_2=C\omega_0$, expanding the effective potential energy for small $\theta$:
+  \[E=\frac{A\dot\theta^2}{2}+\left(\frac{C^2\omega_0^2}{4A}-mgl\right)\frac{\theta^2}{2}+\cdots.\]
+  Stability requires the coefficient of $\theta^2$ to be positive.\\[2pt]
+  \textbf{Answer:} $\dfrac{C^2\omega_0^2}{4A}>mgl$
+}{0.50}
+
+\subsubsection*{Regular precession}
+
+\problembox{D4}{%
+  Obtain an equation for $\theta_1$ (equilibrium of the effective 1D system). The equation may contain $A$, $C$, $L_1$, $L_2$, $m$, $g$, $l$.\\[4pt]
+  \textit{Solution:} Setting $dU/d\theta=0$ (equivalently $dU/ds=0$ with $s=\cos\theta$):
+  \[\frac{d}{ds}\!\left(mgls+\frac{(L_1-L_2 s)^2}{2A(1-s^2)}\right)=0.\]
+  Simplifying:
+  \[\frac{(L_2\cos\theta_1-L_1)(L_2-L_1\cos\theta_1)}{\sin^4\theta_1}+Amgl=0.\]
+  \textbf{Answer:}
+  \[\frac{(L_2\cos\theta_1-L_1)(L_2-L_1\cos\theta_1)}{\sin^4\theta_1}+Amgl=0\]
+}{0.70}
+
+\problembox{D5}{%
+  Find the possible precession rates $\omega_p$ at $\theta=\theta_1$. Express in terms of $A$, $C$, $m$, $g$, $l$, $\omega_s$, $\theta_1$.\\[4pt]
+  \textit{Solution:} Substituting $L_1=C(\omega_s+\omega_p\cos\theta_1)\cos\theta_1+A\omega_p\sin^2\theta_1$ and $L_2=C(\omega_s+\omega_p\cos\theta_1)$ into the equation from D4 yields a quadratic in $\omega_p$:
+  \[\omega_p^2(A-C)\cos\theta_1-\omega_p C\omega_s+mgl=0.\]
+  \textbf{Answer:}
+  \[\omega_p = \frac{C\omega_s}{2(A-C)\cos\theta_1}\!\left(1\pm\sqrt{1-\frac{4mgl(A-C)\cos\theta_1}{C^2\omega_s^2}}\right)\]
+}{0.80}
+
+\problembox{D6}{%
+  Obtain approximate expressions for the precession frequencies for $mgl\ll C\omega_s^2$, assuming $A$ and $C$ are of the same order.\\[4pt]
+  \textit{Solution:} Expanding $\sqrt{1+x}\approx1+x/2$ for $x\ll1$:
+  \begin{align*}
+    \omega_p^{\mathrm{fast}} &= \frac{C\omega_s}{(A-C)\cos\theta_1},\\
+    \omega_p^{\mathrm{slow}} &= \frac{mgl}{C\omega_s}.
+  \end{align*}
+  Note: $\omega_p^{\mathrm{slow}}$ coincides with the precession frequency of a ``fast'' top in the simplified model (neglecting the precession contribution to angular momentum).\\[2pt]
+  \textbf{Answer:}
+  \[\omega_p^{\mathrm{fast}} = \frac{C\omega_s}{(A-C)\cos\theta_1}, \qquad \omega_p^{\mathrm{slow}} = \frac{mgl}{C\omega_s}\]
+}{0.30}
+
+\subsubsection*{Nutation and irregular precession}
+
+\problembox{D7}{%
+  Determine the maximum angle $\alpha_{\max}$ of deviation of the top's axis from the horizontal during subsequent motion. Express in terms of $A$, $C$, $m$, $g$, $l$, $\omega_0$.\\[4pt]
+  \textit{Solution:} Initial conditions: $L_1=0$, $L_2=C\omega_0$. Setting $\theta=\pi/2+\alpha$ and using energy conservation with $\dot\alpha=0$ at maximum deviation, we obtain a quadratic in $\sin\alpha_{\max}$:
+  \[\sin^2\!\alpha_{\max}+\frac{C^2\omega_0^2}{2Amgl}\sin\alpha_{\max}-1=0.\]
+  Taking the positive root:
+  \[\sin\alpha_{\max}=\sqrt{1+\left(\frac{C^2\omega_0^2}{4Amgl}\right)^2}-\frac{C^2\omega_0^2}{4Amgl}.\]
+  \textbf{Answer:}
+  \[\alpha_{\max}=\arcsin\!\left(\sqrt{1+\left(\frac{C^2\omega_0^2}{4Amgl}\right)^2}-\frac{C^2\omega_0^2}{4Amgl}\right)\]
+}{0.70}
+
+\problembox{D8}{%
+  Find the time dependence $\alpha(t)$ for $C\omega_0^2\gg mgl$. Express in terms of $A$, $C$, $m$, $g$, $l$, $\omega_0$.\\[4pt]
+  \textit{Solution:} For large spin, $\alpha_{\max}\approx 2Amgl/(C^2\omega_0^2)\ll1$. The energy equation for small $\alpha$ is
+  \[\frac{A\dot\alpha^2}{2}+\frac{C^2\omega_0^2\alpha^2}{4A}-mgl\alpha=0,\]
+  which describes oscillations with frequency $\Omega=C\omega_0/A$, amplitude $\alpha_0=Amgl/(C^2\omega_0^2)$, and center $\alpha_1=\alpha_0$. With initial condition $\alpha(0)=0$:
+  \[\alpha(t)=\frac{Amgl}{C^2\omega_0^2}\!\left(1-\cos\!\left(\frac{C\omega_0}{A}t\right)\right).\]
+  \textbf{Answer:}
+  \[\alpha(t)=\frac{Amgl}{C^2\omega_0^2}\!\left(1-\cos\!\left(\frac{C\omega_0}{A}\,t\right)\right)\]
+}{0.70}
+
+\problembox{D9}{%
+  Find the precession angle $\varphi(t)$ with $\varphi(0)=\varphi_0$. Express in terms of $A$, $C$, $m$, $g$, $l$, $\omega_0$, $\varphi_0$.\\[4pt]
+  \textit{Solution:} Using $\dot\varphi=(L_1-L_2\cos\theta)/(A\sin^2\theta)$ with $L_1=0$, $L_2=C\omega_0$, $\theta=\pi/2+\alpha$, and small $\alpha$:
+  \[\dot\varphi\approx\frac{C\omega_0\sin\alpha}{A\cos^2\!\alpha}\approx\frac{mgl}{C\omega_0}\!\left(1-\cos\!\left(\frac{C\omega_0}{A}t\right)\right).\]
+  Integrating:
+  \[\varphi(t)=\varphi_0+\frac{mgl}{C\omega_0}\!\left(t-\frac{A}{C\omega_0}\sin\!\left(\frac{C\omega_0}{A}t\right)\right).\]
+  \textbf{Answer:}
+  \[\varphi(t)=\varphi_0+\frac{mgl}{C\omega_0}\!\left(t-\frac{A}{C\omega_0}\sin\!\left(\frac{C\omega_0}{A}\,t\right)\right)\]
+}{0.50}
+
+\problembox{D10}{%
+  Draw a characteristic graph of $\alpha(\varphi)$. Determine the angle $\Delta\varphi$ by which the top's axis rotates between two successive returns to the horizontal position. Express in terms of $A$, $C$, $m$, $g$, $l$, $\omega_0$.\\[4pt]
+  \textit{Solution:} The parametric equations $\varphi(t)$, $\alpha(t)$ define a cycloid. The time between successive $\alpha=0$ events is $t_0=2\pi A/(C\omega_0)$. Substituting into the expression for $\varphi$:
+  \[\Delta\varphi=\frac{mgl}{C\omega_0}\cdot\frac{2\pi A}{C\omega_0}=\frac{2\pi Amgl}{C^2\omega_0^2}.\]
+  \textbf{Answer:}
+  \[\Delta\varphi = \frac{2\pi Amgl}{C^2\omega_0^2}\]
+}{0.50}
+
+\problembox{D11}{%
+  Calculate $\Delta\varphi$ for the described system: a thin rod of mass $m$, length $R$, with a thin disk of mass $2m$ and radius $R$ at its end. $\omega_0=\sqrt{100\,g/R}$.\\[4pt]
+  \textit{Solution:} Finding the moments of inertia and center of mass position:
+  \[C=\frac{(2m)R^2}{2}=mR^2, \qquad A=\frac{mR^2}{3}+\frac{(2m)R^2}{4}+2mR^2=\frac{17mR^2}{6},\]
+  \[l=\frac{2mR+m\cdot R/2}{3m}=\frac{5R}{6}.\]
+  Substituting into the formula for $\Delta\varphi$ (with total mass $3m$) and $\omega_0^2=100g/R$:
+  \[\Delta\varphi=\frac{2\pi\cdot\frac{17mR^2}{6}\cdot 3mg\cdot\frac{5R}{6}}{(mR^2)^2\cdot\frac{100g}{R}}=\frac{17\pi}{120}.\]
+  \textbf{Answer:} $\Delta\varphi = \dfrac{17\pi}{120}$
+}{0.50}
+
 \vspace{1em}
-\noindent\textit{Source:} \url{https://pho.rs/}
+\noindent\textit{Source:} \url{https://pho.rs/p/4199/s}
 \end{document}

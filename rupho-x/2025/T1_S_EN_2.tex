@@ -1,5 +1,4 @@
 \documentclass[11pt,a4paper]{article}
-% Shared preamble for RuPhO English problem statements (match T1 2026 style).
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -8,12 +7,9 @@
 \usepackage{microtype}
 \usepackage{caption}
 \usepackage{hyperref}
-
 \captionsetup{font=small,labelfont=bf,skip=6pt}
-
 \setlist[itemize]{leftmargin=1.2cm}
 \setlist[enumerate]{leftmargin=1.2cm}
-
 \newcommand{\problembox}[3]{%
   \par\addvspace{0.42em}%
   \noindent
@@ -21,19 +17,250 @@
   \setlength{\fboxrule}{0.95pt}%
   \fbox{%
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-      \textbf{#1}\hfill\textbf{#3}\par\smallskip
+      \noindent\textbf{#1}\hfill\textbf{#3}\par\smallskip
       #2
     \end{minipage}%
   }%
   \par\addvspace{0.32em}%
 }
 
-\title{\textbf{Spaceship in the atmosphere --- Solution}}
-\author{\normalsize X25 (2025) — English translation}
+\title{\textbf{Spaceship in the atmosphere --- Solutions}}
+\author{\normalsize X25 (2025) --- English translation}
 \date{}
 \begin{document}
 \maketitle
-X25 (2025) — English translation
+
+Usually, when studying the dynamics of a body in a gravitational field, it is assumed that there are no frictional forces and the law of conservation of energy can be used. From this assumption one can obtain Kepler's laws. However, at the initial and final stages of the spacecraft's movement, it interacts with the planet's atmosphere, so air resistance forces significantly affect its trajectory.
+
+A spacecraft moving in the atmosphere is subject to a gravitational force, an air resistance force $D$ directed against the velocity, and a lift force $L$ perpendicular to the velocity:
+\[
+D = \tfrac{1}{2}\rho v^2 S C_D,\qquad L = \tfrac{1}{2}\rho v^2 S C_L, \qquad \rho = \rho_0 e^{-\beta h}.
+\]
+Throughout: $\rho_0=1.225~\mathrm{kg/m^3}$, $\beta=0.1378~\mathrm{km^{-1}}$, $r_0=6354~\mathrm{km}$, $g_0=9.81~\mathrm{m/s^2}$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{T1_EN_assets/fig1.jpg}
+  \caption{Fig.~1.}
+\end{figure}
+
+\section*{Part A. Equations of motion (1.2 points)}
+
+\problembox{A1}{%
+  First, we obtain the exact equations that describe the dynamics of the spacecraft. Express the time derivatives of altitude $h$ and range $s$ in terms of $v$, $\gamma$, $r_0$, $r$.\\[4pt]
+  \textit{Solution:} The rate of decrease of altitude equals the vertical projection of velocity, $v\sin\gamma$. The horizontal displacement rate is the horizontal projection $v\cos\gamma$, which when projected onto the Earth's surface is reduced by the factor $r_0/r$.\\[2pt]
+  \textbf{Answer:}
+  \[\dot{h} = -v\sin\gamma, \qquad \dot{s} = v\cos\gamma\cdot\frac{r_0}{r}\]
+}{0.20}
+
+\problembox{A2}{%
+  Find the derivatives of the velocity magnitude $v$ and the angle $\gamma$. The answer may also include the lift force $L$, air resistance force $D$, gravitational acceleration $g$, mass $m$, $v$, $\gamma$, $r$.\\[4pt]
+  \textit{Solution:} Newton's second law along and perpendicular to the velocity:
+  \[ma_\tau = -D + mg\sin\gamma, \qquad ma_n = -L + mg\cos\gamma.\]
+  The tangential acceleration gives $\dot{v} = -D/m + g\sin\gamma$. For the normal acceleration, the angular velocity of the velocity vector is $\omega = \dot\gamma + v\cos\gamma/r$ (accounting for the changing horizontal direction), so
+  \[mv\!\left(\dot\gamma + \frac{v\cos\gamma}{r}\right) = -L + mg\cos\gamma,\]
+  from which we find $\dot\gamma$.\\[2pt]
+  \textbf{Answer:}
+  \[\dot{v} = -\frac{D}{m} + g\sin\gamma, \qquad \dot\gamma = -\frac{L}{mv} + \frac{g}{v}\cos\gamma - \frac{v\cos\gamma}{r}\]
+}{1.00}
+
+\section*{Part B. Ballistic entry (2.8 points)}
+
+\noindent Assume $L=0$, $\gamma=\mathrm{const}$, and neglect gravity compared to drag.
+
+\problembox{B1}{%
+  Obtain an expression for the derivative $dv/dh$. Present the answer as $\tfrac{dv}{dh}=Af(v,h)$, where $A$ is a constant that may depend on $m$, $S$, $C_D$, $\rho_0$, $\beta$, $\gamma$, and $f$ is some function of altitude and speed. Use constant $A$ in later answers.\\[4pt]
+  \textit{Solution:} Substituting the drag force into the equation of motion (neglecting gravity):
+  \[\dot{v} = -\frac{\rho_0 S C_D}{2m}v^2 e^{-\beta h}.\]
+  Using $\dot{h}=-v\sin\gamma$:
+  \[\frac{dv}{dh} = \frac{\dot v}{\dot h} = \frac{\rho_0 C_D S}{2m\sin\gamma}\,v\,e^{-\beta h}.\]
+  \textbf{Answer:}
+  \[\frac{dv}{dh} = A\,v\,e^{-\beta h}, \qquad A = \frac{\rho_0 C_D S}{2m\sin\gamma}\]
+}{0.40}
+
+\problembox{B2}{%
+  Find the dependence of the spacecraft speed on altitude. At the initial altitude $h_0$ the speed was $v_0$. Express the answer in terms of $A$, $\beta$, $h$, $v_0$, $h_0$. Also obtain an approximate answer, assuming the atmospheric density at $h_0$ is negligible (so the answer should not include $h_0$). Use the approximate expression throughout.\\[4pt]
+  \textit{Solution:} Separating variables: $dv/v = Ae^{-\beta h}\,dh$. Integrating:
+  \[\ln\frac{v}{v_0} = -\frac{A}{\beta}\!\left(e^{-\beta h}-e^{-\beta h_0}\right).\]
+  For sufficiently large $h_0$, the term $e^{-\beta h_0}\ll e^{-\beta h}$ can be neglected.\\[2pt]
+  \textbf{Answer:}
+  \[v = v_0\exp\!\left(-\frac{A}{\beta}\!\left(e^{-\beta h}-e^{-\beta h_0}\right)\right), \qquad v\approx v_0\exp\!\left(-\frac{A}{\beta}\,e^{-\beta h}\right)\]
+}{0.80}
+
+\problembox{B3}{%
+  Find the dependence of the acceleration $a$ (derivative of the velocity magnitude) of the spacecraft on altitude. Express the answer in terms of $v_0$, $A$, $\beta$, $h$, $\gamma$.\\[4pt]
+  \textit{Solution:} Substituting the velocity formula into the tangential acceleration expression:
+  \[a = \dot v = -Av^2\sin\gamma\cdot e^{-\beta h} = -Av_0^2\sin\gamma\exp\!\left(-\frac{2A}{\beta}e^{-\beta h}-\beta h\right).\]
+  \textbf{Answer:}
+  \[a = -Av_0^2\sin\gamma\exp\!\left(-\frac{2A}{\beta}e^{-\beta h}-\beta h\right)\]
+}{0.30}
+
+\problembox{B4}{%
+  Find the height $h_c$ at which the acceleration magnitude is maximum. Obtain formulas for $a_{\max}$ and the velocity $v_c$ at $h_c$. Express answers in terms of $A$, $\beta$, $\gamma$, $v_0$.\\[4pt]
+  \textit{Solution:} The acceleration magnitude is maximized when the exponent $-\tfrac{2A}{\beta}e^{-\beta h}-\beta h$ is maximized. Setting its derivative to zero:
+  \[2Ae^{-\beta h}-\beta=0 \implies h_c = \frac{1}{\beta}\ln\frac{2A}{\beta}.\]
+  At this height $e^{-\beta h_c}=\beta/(2A)$, so
+  \[v_c = v_0\exp\!\left(-\frac{A}{\beta}\cdot\frac{\beta}{2A}\right) = v_0 e^{-1/2},\]
+  \[a_{\max} = Av_0^2\sin\gamma\exp(-1) = \frac{\beta v_0^2\sin\gamma}{2e}.\]
+  \textbf{Answer:}
+  \[h_c = \frac{1}{\beta}\ln\frac{2A}{\beta}, \qquad v_c = v_0 e^{-1/2}, \qquad a_{\max} = \frac{\beta v_0^2\sin\gamma}{2e}\]
+}{0.50}
+
+\problembox{B5}{%
+  For the given numerical data ($m=2460~\mathrm{kg}$, $d=2.3~\mathrm{m}$, $C_D=2.0$, $\gamma=3.2^\circ$, $v_0=7.74~\mathrm{km/s}$, $h_0=122~\mathrm{km}$), find the speed (in km/s) and acceleration (in units of $g_0$) at heights $h_1=80~\mathrm{km}$, $h_2=60~\mathrm{km}$, $h_3=40~\mathrm{km}$.\\[4pt]
+  \textit{Solution:} Substituting the given values into the formulas for speed and acceleration at each altitude.\\[2pt]
+  \textbf{Answer:}
+  \[\begin{array}{c|c|c}
+    h~(\mathrm{km}) & v~(\mathrm{km/s}) & a/g_0 \\\hline
+    80 & 7.7 & -0.20 \\
+    60 & 7.2 & -2.8 \\
+    40 & 2.7 & -5.9
+  \end{array}\]
+}{0.60}
+
+\problembox{B6}{%
+  Find the maximum acceleration (in units of $g_0$) and the critical height $h_c$ at which it is achieved.\\[4pt]
+  \textit{Solution:} Using the formulas from B4 with the numerical data.\\[2pt]
+  \textbf{Answer:}
+  \[a_{\max} = 8.6\,g_0, \qquad h_c = 45.5~\mathrm{km}\]
+}{0.20}
+
+\section*{Part C. Sliding entry (2.2 points)}
+
+\noindent Approximations: $\sin\gamma\approx\gamma$, $\cos\gamma\approx1$, $\dot\gamma$ neglected, $g\approx g_0$, $r\approx r_0$.
+
+\problembox{C1}{%
+  Find the first cosmic velocity $v_s$ -- the speed for a circular orbit of radius equal to Earth's radius. Express in terms of $r_0$, $g_0$.\\[4pt]
+  \textit{Solution:} For circular orbit: $v^2/r_0 = g_0$.\\[2pt]
+  \textbf{Answer:} $v_s = \sqrt{g_0 r_0}$
+}{0.10}
+
+\problembox{C2}{%
+  Determine the speed at which the spacecraft must move at altitude $h$ for the motion described in the introduction to this part. Express the answer in terms of $v_s$, $\rho_0$, $\beta$, $C_L$, $S$, $m$, $r_0$, $h$.\\[4pt]
+  \textit{Solution:} Writing the normal equation of motion with $\dot\gamma\approx0$ and $\cos\gamma\approx1$:
+  \[-\frac{L}{m}+g_0-\frac{v^2}{r_0}=0.\]
+  Substituting the lift force and the atmospheric density:
+  \[\frac{v^2}{r_0}+\frac{C_L S\rho_0}{2m}e^{-\beta h}v^2=g_0 \implies v^2=\frac{g_0 r_0}{1+\dfrac{C_L\rho_0 r_0 S}{2m}e^{-\beta h}}.\]
+  \textbf{Answer:}
+  \[v = \frac{v_s}{\sqrt{1+\dfrac{C_L\rho_0 r_0 S}{2m}\,e^{-\beta h}}}\]
+}{0.40}
+
+\problembox{C3}{%
+  Determine the acceleration $a$ (derivative of the velocity magnitude) due to air resistance during such motion. Express in terms of $v$, $C_L$, $C_D$, $r_0$, $g_0$.\\[4pt]
+  \textit{Solution:} The drag and lift are related by $D/L = C_D/C_L$. From the normal equation, $L/m = g_0 - v^2/r_0$, so:
+  \[\dot v = -\frac{D}{m} = -\frac{C_D}{C_L}\cdot\frac{L}{m} = -\frac{C_D}{C_L}\!\left(g_0-\frac{v^2}{r_0}\right).\]
+  \textbf{Answer:}
+  \[a = -\frac{C_D}{C_L}\!\left(g_0-\frac{v^2}{r_0}\right)\]
+}{0.40}
+
+\problembox{C4}{%
+  Let the initial speed be $v_1<v_s$ and final speed $v_2<v_1$. Find the horizontal displacement $s$. Consider that all change in speed is due to air resistance. Express in terms of $r_0$, $C_L$, $C_D$, $v_s$, $v_1$, $v_2$.\\[4pt]
+  \textit{Solution:} Using $a=dv/dt$ and $v=ds/dt$ (with $\cos\gamma\approx1$):
+  \[\frac{ds}{dv}=\frac{v}{a}=-\frac{C_L}{C_D}\cdot\frac{v\,r_0}{v_s^2-v^2}.\]
+  Integrating from $v_1$ to $v_2$:
+  \[s=\frac{C_L}{2C_D}\,r_0\ln\frac{v_s^2-v_2^2}{v_s^2-v_1^2}.\]
+  \textbf{Answer:}
+  \[s = \frac{C_L}{2C_D}\,r_0\ln\frac{v_s^2-v_2^2}{v_s^2-v_1^2}\]
+}{0.50}
+
+\problembox{C5}{%
+  For $m=84\times10^3~\mathrm{kg}$, $S=250~\mathrm{m^2}$, $C_D=0.8$, $C_L=0.9$: find the speed (km/s) and acceleration (units of $g_0$) at $h_1=80~\mathrm{km}$, $h_2=60~\mathrm{km}$, $h_3=40~\mathrm{km}$.\\[4pt]
+  \textit{Solution:} Using the formulas for velocity and acceleration expressed through velocity.\\[2pt]
+  \textbf{Answer:}
+  \[\begin{array}{c|c|c}
+    h~(\mathrm{km}) & v~(\mathrm{km/s}) & a/g_0 \\\hline
+    80 & 7.3 & -0.13 \\
+    60 & 4.1 & -0.65 \\
+    40 & 1.2 & -0.87
+  \end{array}\]
+}{0.60}
+
+\problembox{C6}{%
+  Under the conditions of the previous paragraph, calculate the range of horizontal movement when descending from $h_0=90~\mathrm{km}$ to $h_f=30~\mathrm{km}$.\\[4pt]
+  \textit{Solution:} Computing the initial and final speeds:
+  $v_1=v(h_0)=7.7~\mathrm{km/s}$, $v_2=v(h_f)=0.61~\mathrm{km/s}$, then using the formula from C4.\\[2pt]
+  \textbf{Answer:} $s = 11.4\times10^3~\mathrm{km}$
+}{0.20}
+
+\section*{Part D. Braking in the upper atmosphere (3.8 points)}
+
+\noindent The ship experiences drag $\vec{F}=-\alpha\vec{v}$ with $\alpha\approx\mathrm{const}$. At time $t$ it moves on an ellipse with semimajor axis $a$ and eccentricity $e$; Earth mass $M$.
+
+\problembox{D1}{%
+  Write down expressions for energy $E$ and angular momentum $L$. Express in terms of $G$, $m$, $a$, $e$, $M$.\\[4pt]
+  \textit{Solution:} Let $r_1=a(1-e)$ and $r_2=a(1+e)$ be the periapsis and apoapsis distances. Writing conservation of energy at each point (speeds $L/(mr_1)$ and $L/(mr_2)$), and solving:
+  \[E = -\frac{GMm}{r_1+r_2}=-\frac{GMm}{2a}, \qquad L^2 = 2GMm^2\frac{r_1 r_2}{r_1+r_2} = GMm^2 a(1-e^2).\]
+  \textbf{Answer:}
+  \[E = -\frac{GMm}{2a}, \qquad L = m\sqrt{GMa(1-e^2)}\]
+}{0.40}
+
+\problembox{D2}{%
+  Write down the torque equation and expression for the power of the friction force $P$. Express in terms of $\vec{r}$, $\vec{v}$, $\alpha$.\\[4pt]
+  \textit{Solution:} Torque of $\vec{F}=-\alpha\vec{v}$ is $\vec{r}\times\vec{F}=-\alpha[\vec{r},\vec{v}]$; power is $P=\vec{F}\cdot\vec{v}=-\alpha v^2$.\\[2pt]
+  \textbf{Answer:} $\dfrac{d\vec{L}}{dt}=-\alpha[\vec{r},\vec{v}]$, \quad $P=-\alpha v^2$
+}{0.20}
+
+\problembox{D3}{%
+  Obtain the dependence of $\vec{L}$ on $t$ if at $t=0$, $\vec{L}=\vec{L}_0$. Express in terms of $\alpha$, $m$, $\vec{L}_0$.\\[4pt]
+  \textit{Solution:} Using $\vec{L}=m\vec{r}\times\vec{v}$, the torque equation becomes $\dot{\vec{L}}=-(\alpha/m)\vec{L}$, giving exponential decay.\\[2pt]
+  \textbf{Answer:} $\vec{L} = \vec{L}_0\exp(-\alpha t/m)$
+}{0.20}
+
+\problembox{D4}{%
+  Show that $[\vec{a},\vec{L}]=\beta\,\dfrac{d}{dt}\vec{e}_i$. Here $\vec{a}$ is spacecraft acceleration and $\vec{e}_i$ is a unit vector in polar coordinates centered at Earth. Find $\vec{e}_i$ and $\beta$. Note: the expression $\vec{L}=mr^2\vec{\omega}$ may be useful.\\[4pt]
+  \textit{Solution:} Newton's second law: $m\vec{a}=-\tfrac{GmM}{r^2}\vec{e}_r$. Substituting and using $\vec{L}=mr^2\vec{\omega}$:
+  \[[\vec{a},\vec{L}]=-\frac{GM}{r^2}[\vec{e}_r,mr^2\vec{\omega}]=GmM[\vec{\omega},\vec{e}_r]=GmM\frac{d}{dt}\vec{e}_r.\]
+  \textbf{Answer:} $\beta=GMm$, \quad $\vec{e}_i=\vec{e}_r$
+}{0.30}
+
+\problembox{D5}{%
+  Multiplying expression (1) $[\vec{v},\vec{L}]=\beta\vec{e}_r+\vec{A}$ by $\vec{r}$ scalarly, obtain $r$ as a function of $\varphi$ (angle between $\vec{A}$ and $\vec{e}_r$). Express in terms of $L$, $m$, $G$, $e$, $\varphi$, $M$.\\[4pt]
+  \textit{Solution:} Scalar product with $\vec{r}$:
+  \[(\vec{r},[\vec{v},\vec{L}])=GmMr+\vec{A}\cdot\vec{r}.\]
+  Using the cyclic property: $(\vec{r},[\vec{v},\vec{L}])=(\vec{L},[\vec{r},\vec{v}])=L^2/m$. With $|\vec{A}|=GmMe$ and $\vec{A}\cdot\vec{r}=GmMe\,r\cos\varphi$:
+  \[\frac{L^2}{m}=GmMr(1+e\cos\varphi).\]
+  \textbf{Answer:}
+  \[r = \frac{L^2/(Gm^2M)}{1+e\cos\varphi}\]
+}{0.30}
+
+\problembox{D6}{%
+  Using expression (1) and the results of D4, obtain $v^2$ as a function of $\varphi$. Express in terms of $L$, $G$, $m$, $e$, $\varphi$, $M$.\\[4pt]
+  \textit{Solution:} Squaring expression (1):
+  \[[\vec{v},\vec{L}]^2=v^2L^2=(GmM)^2(1+2e\cos\varphi+e^2).\]
+  \textbf{Answer:}
+  \[v^2 = \frac{(GmM)^2}{L^2}(1+e^2+2e\cos\varphi)\]
+}{0.50}
+
+\problembox{D7}{%
+  Obtain an expression for the time-average squared velocity $\langle v^2\rangle$ as an integral over $\varphi$. Express in terms of $L$, $m$, $e$, $M$, $G$, $a$, $\varphi$, $\tau$ (orbital period).\\[4pt]
+  \textit{Solution:} Using $L=mr^2\,d\varphi/dt$ to change variables:
+  \[\langle v^2\rangle=\frac{m}{\tau L}\int_0^{2\pi}v^2r^2\,d\varphi=\frac{L^2}{m\tau}\int_0^{2\pi}\frac{1+e^2+2e\cos\varphi}{(1+e\cos\varphi)^2}\,d\varphi.\]
+  Evaluating the integral via the Weierstrass substitution gives $\langle v^2\rangle=GM/a$.\\[2pt]
+  \textbf{Answer:}
+  \[\langle v^2\rangle=\frac{L^2}{m\tau}\int_0^{2\pi}\frac{1+e^2+2e\cos\varphi}{(1+e\cos\varphi)^2}\,d\varphi = \frac{GM}{a}\]
+}{0.40}
+
+\problembox{D8}{%
+  Derive an expression for $\langle\dot{E}\rangle$. Express in terms of $G$, $m$, $a$, $e$, $M$.\\[4pt]
+  \textit{Solution:} $\langle\dot{E}\rangle=\langle P\rangle=-\alpha\langle v^2\rangle=-\alpha GM/a$.\\[2pt]
+  \textbf{Answer:} $\langle\dot{E}\rangle = -\dfrac{\alpha GM}{a}$
+}{1.00}
+
+\problembox{D9}{%
+  Using D1, D3, D8, obtain $a(t)$ and $e(t)$, given $a(0)=a_0$, $e(0)=e_0$.\\[4pt]
+  \textit{Solution:} From $\dot{E}=-\alpha GM/a$ and $E=-GMm/(2a)$: $\tfrac{d}{dt}(1/a)=2\alpha/(ma)$, integrating gives $a=a_0 e^{-2\alpha t/m}$.
+  From D3: $L=L_0 e^{-\alpha t/m}$. Using $L^2=GMm^2 a(1-e^2)$, substituting $a$ shows $\sqrt{1-e^2}=\sqrt{1-e_0^2}$, so $e=e_0$.\\[2pt]
+  \textbf{Answer:}
+  \[a = a_0\,e^{-2\alpha t/m}, \qquad e = e_0\]
+}{0.40}
+
+\problembox{D10}{%
+  Find the time $T$ for orbital descent from $h_0=408~\mathrm{km}$ to $h=400~\mathrm{km}$, given $\alpha=7.17\cdot10^{-5}~\mathrm{kg/s}$, $m=420~\mathrm{t}$, $r_0=6378~\mathrm{km}$. Express in days.\\[4pt]
+  \textit{Solution:} For a circular orbit $a=r_0+h$, so from $a=a_0 e^{-2\alpha t/m}$:
+  \[T=\frac{m}{2\alpha}\ln\frac{r_0+h_0}{r_0+h}\approx 40~\mathrm{days}.\]
+  \textbf{Answer:} $T \approx 40~\mathrm{days}$
+}{0.10}
+
 \vspace{1em}
-\noindent\textit{Source:} \url{https://pho.rs/}
+\noindent\textit{Source:} \url{https://pho.rs/p/4192/s}
 \end{document}

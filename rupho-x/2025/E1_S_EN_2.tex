@@ -1,5 +1,4 @@
 \documentclass[11pt,a4paper]{article}
-% Shared preamble for RuPhO English problem statements (match T1 2026 style).
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -8,9 +7,9 @@
 \usepackage{microtype}
 \usepackage{caption}
 \usepackage{hyperref}
+\usepackage{booktabs}
 
 \captionsetup{font=small,labelfont=bf,skip=6pt}
-
 \setlist[itemize]{leftmargin=1.2cm}
 \setlist[enumerate]{leftmargin=1.2cm}
 
@@ -21,7 +20,7 @@
   \setlength{\fboxrule}{0.95pt}%
   \fbox{%
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-      \textbf{#1}\hfill\textbf{#3}\par\smallskip
+      \noindent\textbf{#1}\hfill\textbf{#3}\par\smallskip
       #2
     \end{minipage}%
   }%
@@ -29,11 +28,163 @@
 }
 
 \title{\textbf{Thermal degradation of wire --- Solution}}
-\author{\normalsize X25 (2025) — English translation}
+\author{\normalsize X25 (2025) --- English translation}
 \date{}
 \begin{document}
 \maketitle
-X25 (2025) — English translation
+
+\section*{Part A. Cooling in air}
+
+\problembox{A1}{Set the current through source $1.4~\mathrm{A}$. Blow on the wire and choose the correct option from the answer sheets. Explain why this happened.\\[4pt]
+\textit{Solution:} When you blow on the wire, the voltage across it decreases. Blowing cools the wire, which lowers its temperature. Since the resistivity of copper $\rho(T)=\alpha T$ decreases with temperature, the resistance of the wire decreases, and therefore the voltage across it (at constant current) also decreases.\\[2pt]
+\textbf{Answer:} The voltage decreases. The resistivity drops when the temperature decreases.}{0.20}
+
+\problembox{A2}{Read the dependence of the voltage on the wire on time in the range $0$--$5~\mathrm{s}$ after connecting to the source at a current $I=1.0~\mathrm{A}$. Indicate the characteristic time during which the voltage on the wire is established.\\[4pt]
+\textit{Solution:} The voltage rises from $U_0$ to $U_m$ exponentially. Sample measurement data:
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$t$ (s) & $U_\mathrm{avg}$ (mV) & $U_m-U$ (mV) & $\ln\!\left(\frac{U_m-U}{U_m-U_0}\right)$\\
+\midrule
+0.00 & 134 & 9.0 & 0.00\\
+0.10 & 136 & 7.0 & ---\\
+0.20 & 137 & 6.0 & ---\\
+0.39 & 139 & 4.0 & ---\\
+0.61 & 140 & 3.0 & ---\\
+0.97 & 142 & 1.0 & ---\\
+1.64 & 143 & 0.0 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+The characteristic time is estimated from the slope of the linearized plot $\ln\!\left(\frac{U_m-U}{U_m-U_0}\right)$ vs.\ $t$.\\[2pt]
+\textbf{Answer:} $\tau \approx 3~\mathrm{s}$}{1.00}
+
+\problembox{A3}{Remove the dependence of the steady-state voltage $U_m$ through the wire on the current $I < 1.5~\mathrm{A}$ through the wire. Take at least 15 measurements.\\[4pt]
+\textit{Solution:} Sample data ($I$ in A, $U_m$ in mV, power $U_m I$ in mW, $U_m/I$ in m$\Omega$):
+\begin{center}
+\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$I$ (A) & $U_m$ (mV) & $U_m I$ (mW) & $U_m/I$ (m$\Omega$)\\
+\midrule
+0.25 & 32.1  & 8.0   & 128.4\\
+0.29 & 37.5  & 10.9  & 129.3\\
+0.37 & 47.2  & 17.5  & 127.6\\
+0.40 & 51.7  & 20.7  & 129.3\\
+0.48 & 62.4  & 30.0  & 130.0\\
+0.56 & 73.3  & 41.0  & 130.9\\
+0.64 & 84.7  & 54.2  & 132.3\\
+0.70 & 92.6  & 64.8  & 132.3\\
+0.77 & 102.7 & 79.1  & 133.4\\
+0.90 & 123.3 & 111.0 & 137.0\\
+0.99 & 137.7 & 136.3 & 139.1\\
+1.06 & 150.3 & 159.3 & 141.8\\
+1.15 & 166.8 & 191.8 & 145.0\\
+1.29 & 193.1 & 249.1 & 149.7\\
+1.46 & 228   & 332.9 & 156.2\\
+1.47 & 233   & 342.5 & 158.5\\
+1.49 & 236   & 351.6 & 158.4\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Answer:} See table above.}{0.60}
+
+\problembox{A4}{Theoretically obtain the dependence $T(U)$. Express your answer in terms of $\alpha, I, L, r_0, T_0, U$.\\[4pt]
+\textit{Solution:} The resistance of the wire at temperature $T$ is:
+\[R(T) = \frac{\alpha T\,L}{\pi r_0^2}\]
+Since $U = I\,R(T) = \dfrac{\alpha T\,I\,L}{\pi r_0^2}$, solving for $T$:\\[2pt]
+\textbf{Answer:} $\displaystyle T(U) = \frac{\pi r_0^2\,U}{\alpha\,I\,L}$}{0.20}
+
+\problembox{A5}{Write down the heat balance equation for the wire. Express your answer in terms of $U, I, c_{m}, L, r_0, \rho_{m}, \beta, T, T_0, \dfrac{\mathrm{d}T}{\mathrm{d}t}$.\\[4pt]
+\textit{Solution:} The electrical power $UI$ heats the wire and is dissipated via convection from the surface $S=2\pi r_0 L$:\\[2pt]
+\textbf{Answer:}
+\[U I = \rho_m \pi r_0^2 L\,c_m\,\frac{dT}{dt} + \beta \cdot 2\pi r_0 L\,(T-T_0)\]}{0.30}
+
+\problembox{A6}{Theoretically relate the steady-state voltage $U_m$ and current $I$ through the wire. Write your answer using $\alpha, T_0, r_0, L, \beta, U_m, I$.\\[4pt]
+\textit{Solution:} At steady state $dT/dt=0$. Substituting $T(U_m)$ from A4 into the heat balance from A5:\\[2pt]
+\textbf{Answer:}
+\[U_m I = \beta \cdot 2\pi r_0 L \left(\frac{\pi r_0^2\,U_m}{\alpha\,I\,L} - T_0\right)\]}{0.30}
+
+\problembox{A7}{Plot a graph of $U_m$ and $I$ in such axes in which it is linear. From the graph, obtain the value of the heat transfer coefficient $\beta$.\\[4pt]
+\textit{Solution:} Rearranging the A6 relation gives a linear dependence in axes $(U_m/I,\;U_m I)$:
+\[U_m I = \frac{2\beta\pi^2 r_0^3}{\alpha}\cdot\frac{U_m}{I} - 2\beta\pi r_0 L T_0\]
+The slope is $k = \dfrac{2\beta\pi^2 r_0^3}{\alpha}$, so $\beta = \dfrac{\alpha\,k}{2\pi^2 r_0^3}$.\\[2pt]
+\textbf{Answer:} $\beta = 263.3~\mathrm{W\,m^{-2}\,K^{-1}}$}{1.20}
+
+\problembox{A8}{Using the results of points A4 and A5, obtain the theoretical dependence of the voltage on the wire $U$ on time $t$. Express your answer in terms of $U_0, \alpha, \beta, I, r_0, L, T_0, \rho_m, c_m, U, t$.\\[4pt]
+\textit{Solution:} Substituting $T = \dfrac{\pi r_0^2 U}{\alpha I L}$ into the heat balance and integrating:
+\[U(t) = U_0 + \!\left(\frac{2\alpha I \beta \pi r_0 L T_0}{2\beta\pi r_0^3 - \alpha I^2} - U_0\right)\!\left(1 - e^{-\frac{2\beta\pi r_0^3-\alpha I^2}{\rho_m c_m \pi^2 r_0^4 / (\alpha I)}\,t}\right)\]
+Writing $U_m = \dfrac{2\alpha I \beta \pi r_0 L T_0}{2\beta\pi r_0^3 - \alpha I^2}$ (consistent with A6), the solution takes the compact form:
+\[U(t) = U_0 + (U_m - U_0)\!\left(1 - e^{-t/\tau}\right), \quad \tau = \frac{\rho_m c_m \pi^2 r_0^4}{\alpha I (2\beta\pi r_0^3-\alpha I^2)/(\pi r_0^2)}\]
+\textbf{Answer:} $\displaystyle U(t) = U_0 + (U_m-U_0)\!\left(1 - \exp\!\left(-\frac{2\beta\pi r_0^3-\alpha I^2}{\rho_m c_m \pi r_0^2 \cdot \alpha I^{-1} \cdot \pi r_0^2}\,t\right)\right)$}{0.60}
+
+\problembox{A9}{Plot a linearized graph of $U$ versus $t$ measured at A2. From the graph, determine the specific heat capacity of copper $c_{m}$.\\[4pt]
+\textit{Solution:} From A8:
+\[\ln\frac{U_m - U(t)}{U_m - U_0} = -\frac{2\beta\pi r_0^3 - \alpha I^2}{\rho_m c_m \pi r_0^4 \alpha^{-1} I^{-1}}\,t\]
+Plotting $\ln\!\left(\dfrac{U_m-U}{U_m-U_0}\right)$ vs.\ $t$ gives slope $k_s$. Then:
+\[c_m = -\frac{(2\beta\pi r_0^3 - \alpha I^2)\,\alpha\,I}{\rho_m\,k_s\,\pi^2\,r_0^4}\]
+\textbf{Answer:} $c_m = 600.7~\mathrm{J\,kg^{-1}\,K^{-1}}$}{0.50}
+
+\problembox{A10}{The modern theory of heat capacity of solids states that the molar heat capacity of solids is approximately equal to $3R$. Estimate the specific heat capacity $c_m^{\mathrm{th}}$ from this theory.\\[4pt]
+\textit{Solution:} Dulong--Petit law with molar mass of copper $\mu=63.5~\mathrm{g/mol}$:
+\[c_m^{\mathrm{th}} = \frac{3R}{\mu} = \frac{3\times 8.31~\mathrm{J\,mol^{-1}\,K^{-1}}}{0.0635~\mathrm{kg\,mol^{-1}}}\]
+\textbf{Answer:} $c_m^{\mathrm{th}} = 392.6~\mathrm{J\,kg^{-1}\,K^{-1}}$}{0.10}
+
+\section*{Part B. Thermal oxidation}
+
+\problembox{B1}{Carry out measurements according to the algorithm above for 5 different values of $I$ from the specified range.\\[4pt]
+\textit{Solution:} Sample measurement results for 5 wire samples:
+\begin{center}
+\small
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$n$ & $I$ (A) & $R_n$ ($\Omega$) & $U_0$ (V) & $\gamma$ (mV/s) & $L_n$ (m) & $\delta$ (m/s) & $T_m$ (K) & $1/(RT_m)$ (mol/J)\\
+\midrule
+1 & 2.00 & 0.105 & 0.416 & 0.037 & 0.0482 & $1.12\!\times\!10^{-9}$ & 458.9 & $2.62\!\times\!10^{-4}$\\
+2 & 2.15 & 0.105 & 0.428 & 0.086 & 0.0482 & $2.63\!\times\!10^{-9}$ & 502.3 & $2.40\!\times\!10^{-4}$\\
+3 & 2.30 & 0.110 & 0.640 & 0.081 & 0.0505 & $1.25\!\times\!10^{-9}$ & 559.0 & $2.15\!\times\!10^{-4}$\\
+4 & 2.45 & 0.265 & 0.766 & 0.356 & 0.0405 & $9.85\!\times\!10^{-9}$ & 635.6 & $1.89\!\times\!10^{-4}$\\
+5 & 2.60 & 0.136 & 0.919 & 0.999 & 0.0624 & $1.05\!\times\!10^{-9}$ & 744.0 & $1.62\!\times\!10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{Answer:} See table above.}{4.00}
+
+\problembox{B2}{Express the length $L_n$ of wire sample number $n$ in terms of $\alpha, T_0, r_0, R_n$. Using the previously obtained data, recalculate $L_n$.\\[4pt]
+\textit{Solution:} At room temperature $R_n = \dfrac{\alpha T_0 L_n}{\pi r_0^2}$, therefore:\\[2pt]
+\textbf{Answer:} $\displaystyle L_n = \frac{\pi r_0^2\,R_n}{\alpha\,T_0}$}{0.10}
+
+\problembox{B3}{Express the temperature of the wire $T$ in terms of $I, \beta, L, U, r_0, T_0$.\\[4pt]
+\textit{Solution:} In quasi-static equilibrium, $UI = 2\beta\pi r_0 L(T-T_0)$, so:\\[2pt]
+\textbf{Answer:} $\displaystyle T = T_0 + \frac{U\,I}{2\beta\pi r_0 L}$}{0.10}
+
+\problembox{B4}{Express the voltage on the wire $U$ in terms of $I, \alpha, L, T(U)$ and the radius of the conductive part of the wire $r(t)$.\\[4pt]
+\textit{Solution:} The resistance of the copper core of radius $r(t)$ is $R=\dfrac{\alpha T(U)\,L}{\pi r(t)^2}$, giving $U=IR$:\\[2pt]
+\textbf{Answer:} $\displaystyle U = \frac{\alpha\,T(U)\,I\,L}{\pi\,r(t)^2}$}{0.10}
+
+\problembox{B5}{Using the results of steps B3 and B4, obtain the theoretical relationship $r(t)$. Express your answer in terms of $I, L, \alpha, \beta, T_0, r_0, t, \gamma(I), U_0$.\\[4pt]
+\textit{Solution:} With $U(t)=U_0+\gamma(I)t$ and combining B3 and B4:
+\[\frac{\alpha I L}{\pi r(t)^2}\left(T_0 + \frac{(U_0+\gamma(I)t)\,I}{2\beta\pi r_0 L}\right) = U_0+\gamma(I)t\]
+Solving for $r(t)$:\\[2pt]
+\textbf{Answer:}
+\[r(t) = \sqrt{\frac{\alpha I L}{\pi\!\left(U_0+\gamma(I)t\right)}\left(T_0 + \frac{\!\left(U_0+\gamma(I)t\right)I}{2\beta\pi r_0 L}\right)}\]}{0.70}
+
+\problembox{B6}{Expand the resulting $r(t)$ in a Taylor series in powers of $t$ to a linear term: $r(t) = r_0 - \delta t$. Express $\delta$ in terms of $r_0, \gamma(I), \alpha, T_0, L, I, U_0$.\\[4pt]
+\textit{Solution:} Writing $r(t)^2 = r_0^2\!\left(1 - \frac{\gamma(I)T_0}{\beta \pi r_0 U_0^2 / (\alpha I L) \cdot U_0 + \ldots}t\right)$ and expanding to first order in $t$, one finds:\\[2pt]
+\textbf{Answer:}
+\[\delta = \frac{\alpha I L\,\gamma(I)\,T_0}{2\,\pi\,r_0\,U_0^2\,\beta\,L}\]}{0.50}
+
+\problembox{B8}{Specify the dimension of $E_A$.\\[4pt]
+\textit{Solution:} The exponent $E_A/(RT)$ must be dimensionless. Since $[R]=\mathrm{J\,mol^{-1}\,K^{-1}}$ and $[T]=\mathrm{K}$:\\[2pt]
+\textbf{Answer:} $[E_A] = \mathrm{J/mol}$}{0.20}
+
+\problembox{B9}{Find $E_A$.\\[4pt]
+\textit{Solution:} According to the Deal--Grove model $\delta = B\,e^{-E_A/(RT_m)}$, so $\ln\delta = \ln B - E_A \cdot \dfrac{1}{RT_m}$. The steady-state temperature is obtained from B3 using $U_m$:
+\[T_m = T_0 + \frac{U_m\,I}{2\beta\pi r_0 L} = \frac{\pi r_0^2 U_m}{\alpha I L}\]
+Plotting $\ln\delta$ vs.\ $1/(RT_m)$ and reading the slope gives $-E_A$. From the data in B1:\\[2pt]
+\textbf{Answer:} $E_A = 22.9~\mathrm{kJ/mol}$}{1.30}
+
 \vspace{1em}
-\noindent\textit{Source:} \url{https://pho.rs/}
+\noindent\textit{Source:} \url{https://pho.rs/p/4765/s}
 \end{document}

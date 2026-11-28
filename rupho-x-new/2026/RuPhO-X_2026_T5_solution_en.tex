@@ -1,0 +1,340 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Enjoy the Steam!}
+\end{center}
+\vspace{13.4pt}
+
+%================ PART A
+\parthead{Part A}
+
+\qbox{A1}{Using the law of conservation of mass, express $j(r)$ in terms of $j(r_0)$, $r_0$, $r$.}{0.2}
+
+By the law of conservation of mass, the flux $\vec j$ through a sphere of radius $r$ around the droplet does not depend on $r$ and is determined only by the evaporation rate of the droplet.
+\[j(r_0)\cdot4\pi r_0^2 = j(r)\cdot4\pi r^2.\]
+\ans{\[j(r) = \frac{j(r_0) r_0^2}{r^2}\]}
+
+\qbox{A2}{Find the dependence $n(r)$ of the vapour concentration on the distance to the centre of the droplet. Express the answer in terms of $n_0$, $\eta$, $r_0$, $r$.}{0.3}
+
+We write the vapour flux in terms of the concentration:
+\[j(r) = - D\frac{\mathrm{d}n}{\mathrm{d}r} = \frac{j(r_0)r_0^2}{r^2}.\]
+Integrating over the distance from $r$ to $\infty$, we obtain:
+\[D\left(n(r) - \eta n_0\right) = \frac{j(r_0)r_0^2}{r}.\]\[n(r) = \eta n_0 + \frac{A}{r},\]
+where $A$ is a constant determined from the boundary condition at the surface of the droplet:
+\[n(r_0) = n_0 = \eta n_0 + \frac{A}{r_0} \Rightarrow A = (1-\eta)n_0r_0.\]
+\ans{\[n(r) = n_0\left(\eta + (1-\eta)\frac{r_0}{r}\right)\]}
+
+\qbox{A3}{Find the initial rate of change of the droplet mass $I_1$. Express the answer in terms of $D$, $n_0$, $\eta$, $r_0$, $m_\mathrm{w}$.
+
+\textbf{Here and below, the rate of change of the droplet mass means $I = -\cfrac{dm}{dt}$, where $m$ is the mass of the droplet.}}{0.3}
+
+We use the expression for $A$:
+\[A = \frac{j(r_0)r_0^2}{D} = (1-\eta) n_0 r_0.\]\[I_1 = m_\mathrm{w}j(r_0)\cdot4\pi r_0^2 = 4\pi m_\mathrm{w} DA= 4\pi m_\mathrm{w} D(1-\eta)n_0r_0.\]
+\ans{\[I_1 = 4\pi m_\mathrm{w} D (1-\eta) n_0r_0\]}
+
+\qbox{A4}{Find the time of complete evaporation of the droplet. Assume that the droplet evaporates slowly enough that at each moment the flux can be considered steady. Express the answer in terms of $D$, $n_0$, $\eta$, $r_0$, $\rho_\mathrm{w}$, $m_\mathrm{w}$.}{0.3}
+
+We use the result of the previous question ($r_\mathrm{d}$ is the radius of the droplet at some moment of time):
+\[I_1 = -\rho_\mathrm{w}\cdot 4\pi {r_\mathrm{d}}^2 \frac{\mathrm d r_\mathrm{d}}{\mathrm d t} = 4\pi m_\mathrm{w} D(1-\eta)n_0r_\mathrm{d}.\]\[-\rho_\mathrm{w}\cdot r_\mathrm{d}\frac{\mathrm d r_\mathrm{d}}{\mathrm d t} = m_\mathrm{w} D(1-\eta)n_0.\]
+We integrate over time from 0 to the required $t_0$:
+\[\rho_\mathrm{w}\frac{r_0^2}{2} = m_\mathrm{w} D(1-\eta)n_0t_0.\]
+\ans{\[t_0 = \frac{\rho_\mathrm{w}r_0^2}{2 m_\mathrm{w} D(1-\eta)n_0}\]}
+
+\qbox{A5}{Calculate the evaporation time of a droplet of radius $r_0 = 0.5~\mathrm{mm}$.
+
+The temperature is $T_0 = 293~\mathrm{K}$, the diffusion coefficient is $D = 0.25~\mathrm{cm^2/s}$, the saturated vapour pressure at this temperature is $p_0 = 2.34~\mathrm{kPa}$, and the humidity of the air far from the droplet is $\eta = 0.5$.}{0.3}
+
+To use the formula obtained above, we express $n_0$:
+\[n_0 = \frac{p_0}{k_\mathrm{B}T_0}.\]\[t_0 = \frac{\rho_\mathrm{w}r_0^2k_\mathrm{B}T_0}{2 m_\mathrm{w} D(1-\eta)p_0}.\]
+\ans{\[t_0 = 576~\mathrm{s}\]}
+
+\qbox{A6}{Express the derivative $N'(r)$ in terms of $n'(r)$.
+
+Here and below $n'(r) = \cfrac{dn(r)}{dr}$, $N'(r) = \cfrac{dN(r)}{dr}$.}{0.2}
+
+The total pressure is determined by the total concentration of the gas:
+\[P = \mathrm{const} = \left(N(r)+n(r)\right) k_\mathrm{B}T_0.\]
+Differentiating, we obtain the relation:
+\[N'(r)+n'(r) = 0.\]
+\ans{\[N'(r) = - n'(r)\]}
+
+\qbox{A7}{Express $v(r)$ in terms of $D$, $N(r)$, $N'(r)$, $r$.}{0.5}
+
+The total flux of air must be zero:
+\[N(r) v(r) - DN'(r) = 0.\]
+\ans{\[v(r) = \frac{DN'(r)}{N(r)}\]}
+
+\qbox{A8}{Express the total (including diffusion and hydrodynamic flow) vapour flux from the droplet, $j_{\mathrm{sum}}(r)$, in terms of $D$, $n(r)$, $n'(r)$, $n_s$, $r$.}{0.5}
+
+Note that from the constancy of pressure we have:
+\[N(r) + n(r) = n_s.\]
+We express $v(r)$ in terms of $n(r)$:
+\[v(r) = - \frac{D n'(r)}{n_s - n(r)}.\]
+Then the required quantity is
+\[j_\mathrm{sum}(r) = -Dn'(r)+v(r)n(r) = -Dn'(r)\left(1+\frac{n(r)}{n_s-n(r)}\right).\]
+\ans{\[j_\mathrm{sum}(r) = -\frac{Dn_sn'(r)}{n_s - n(r)}\]}
+
+\qbox{A9}{Find the dependence $n(r)$ of the vapour concentration on the distance to the centre of the droplet. Express the answer in terms of $n_0$, $n_s$, $\eta$, $r_0$, $r$.}{0.5}
+
+We again use the law of conservation of mass:
+\[j_\mathrm{sum}(r)r^2 = \mathrm{const} = B = -\frac{Dn_sn'(r)r^2}{n_s - n(r)}.\]\[\frac{B\mathrm{d}r}{Dn_sr^2} = -\frac{\mathrm{d} n}{n_s - n}\]\[\frac{B}{Dn_sr} = -\ln\left(\frac{n_s - n(r)}{n_s-\eta n_0}\right)\]
+From the boundary condition at the surface of the droplet:
+\[\frac{B}{Dn_sr_0} = -\ln\left(\frac{n_s - n_0}{n_s-\eta n_0}\right) \Rightarrow B = -Dn_sr_0\ln\left(\frac{n_s - n_0}{n_s-\eta n_0}\right).\]\[\frac{r_0}{r}\ln\left(\frac{n_s - n_0}{n_s-\eta n_0}\right)=\ln\left(\frac{n_s - n(r)}{n_s-\eta n_0}\right)\]
+We express $n(r)$:
+\[\frac{n_s - n(r)}{n_s-\eta n_0} = \left(\frac{n_s - n_0}{n_s-\eta n_0}\right)^\frac{r_0}{r}.\]
+\ans{\[n(r) = n_s - \left(n_s-\eta n_0\right)\left(\frac{n_s - n_0}{n_s-\eta n_0}\right)^\frac{r_0}{r}\]}
+
+\qbox{A10}{Find the initial rate of change of the droplet mass $I_2$. Express the answer in terms of $D$, $n_0$, $n_s$, $\eta$, $r_0$, $m_\mathrm{w}$.}{0.3}
+
+We express $I_2$ in terms of $j_\mathrm{sum}(r)$:
+\[I_2 = m_\mathrm{w}j_\mathrm{sum}(r) \cdot 4\pi r^2 = 4\pi m_\mathrm{w}B.\]
+\ans{\[I_2 = 4\pi m_\mathrm{w}Dn_sr_0\ln\left(\frac{n_s - \eta n_0}{n_s-n_0}\right)\]}
+
+\qbox{A11}{Calculate the value of $\cfrac{I_2 - I_1}{I_1}$, where $I_1$, $I_2$ are the quantities from questions \textbf{A3}, \textbf{A10}. The temperature of the medium is $T_0 = 293~\mathrm{K}$, the total pressure of air and water vapour is $P = 101.3~\mathrm{kPa}$; take the other necessary numerical values from question \textbf{A5}.}{0.3}
+
+We substitute the expressions obtained earlier:
+\[\frac{I_2}{I_1} = \frac{4\pi m_\mathrm{w}Dn_sr_0\ln\left(\frac{n_s - \eta n_0}{n_s-n_0}\right)}{4\pi m_\mathrm{w} D(1-\eta)n_0r_0}=\frac{n_s\ln\left(\frac{n_s - \eta n_0}{n_s-n_0}\right)}{(1-\eta)n_0}.\]
+Expressing the concentrations through the pressures, we obtain:
+\[\frac{I_2-I_1}{I_1} = \frac{P\ln\left(\frac{P - \eta p_0}{P-p_0}\right)}{(1-\eta)p_0} -1.\]
+\ans{\[\frac{I_2-I_1}{I_1} \approx 0.0176\]}
+
+%================ PART B
+\parthead{Part B}
+
+\qbox{B1}{Find the steady-state temperature distribution in space $T(r)$ as a function of the distance $r$ to the centre of the droplet. Express the answer in terms of $T_0$, $T_\infty$, $r_0$, $r$.}{0.3}
+
+The regime is steady, so the same heat flux per unit time passes through a sphere of any radius $r$:
+\[q(r) \cdot 4\pi r^2 = q_0 \cdot 4 \pi r_0^2.\]
+By definition:
+\[q = -\varkappa \dfrac{\mathrm{d}T}{\mathrm{d}r}.\]
+We substitute $q$ into the expression for the equality of the heat fluxes, separate the variables and integrate:
+\[\dfrac{\mathrm{d}r}{r^2} = - \varkappa \cdot \dfrac{1}{q_0 r_0^2}\mathrm{d}T.\]\[\dfrac{1}{r_0}-\dfrac{1}{r} = -\dfrac{\varkappa}{q_0 r_0^2}(T-T_0).\]
+We use the boundary condition for $T_{\infty}$:
+\[q_0 = \dfrac{\varkappa}{r_0}(T_0-T_{\infty}).\]
+Substituting $q_0$ into the expression for $T(r)$ and simplifying, we obtain the final answer:
+\[T = T_{\infty} +(T_0-T_{\infty})\cdot \dfrac{r_0}{r}.\]
+\ans{\[T = T_{\infty} +(T_0-T_{\infty})\cdot \dfrac{r_0}{r}\]}
+
+\qbox{B2}{Determine the power $J$ supplied to the droplet at the initial moment by the thermal conduction of the air. Express the answer in terms of $\varkappa$, $T_0$, $T_\infty$, $r_0$.}{0.2}
+
+We substitute $q_0$ from the previous question into the heat flux $J$:
+\[J = q_0 \cdot 4\pi r_0^2 = 4 \pi r_0 \varkappa (T_{\infty}-T_0).\]
+\ans{\[J = 4 \pi r_0 \varkappa(T_{\infty} - T_0)\]}
+
+\qbox{B3}{Determine the initial rate of change of the droplet mass. Express the answer in terms of $T_0$, $T_\infty$, $D_\infty$, $m_\mathrm{w}$, $k_\mathrm{B}$, $p(T_0)$, $p(T_\infty)$, $r_0$, $\eta$, $\alpha$.
+
+\emph{\textbf{Note.}} In integrals of the form
+\[\int f\left(\frac{1}{x}\right) \frac{dx}{x^2}\]
+the change of variable $y = 1/x$ may be useful.}{1.5}
+
+By the problem statement $D(T) = D_{\infty} \left( \dfrac{T}{T_{\infty}}\right)^{\alpha}.$ We write the diffusion flux of vapour:
+\[\Phi = j(r_0) \cdot 4 \pi r_0^2 = -4 \pi \cdot r^2 \cdot D_{\infty}\left( \dfrac{T}{T_{\infty}}\right)^{\alpha} \cdot \dfrac{\mathrm{d}n}{\mathrm{d}r}.\]
+We separate the variables:
+\[\dfrac{\mathrm{d}r}{r^2 \left(1-\left( 1-\dfrac{T_0}{T_{\infty}} \right) \cdot \dfrac{r_0}{r} \right)^{\alpha}} = -\dfrac{ 4 \pi D_{\infty} \mathrm{d}n}{\Phi}.\]
+Note that in this problem, as in solving problems on gravitation, the Binet substitution helps us, since
+\[\mathrm{d}\left( \dfrac{1}{r} \right) = -\dfrac{1}{r^2}\mathrm{d}r.\]
+We transform the expression and then integrate:
+\[\dfrac{\mathrm{d} \left( 1-\left( 1-\dfrac{T_0}{T_{\infty}} \right) \cdot \dfrac{r_0}{r} \right)}{\left( 1-\left( 1-\dfrac{T_0}{T_{\infty}} \right) \cdot \dfrac{r_0}{r} \right)^{\alpha} \cdot r_0 \left( 1-\dfrac{T_0}{T_{\infty}} \right)} = -\dfrac{ 4\pi D_{\infty}\mathrm{d}n}{\Phi}.\]
+\[\begin{aligned}&\dfrac{1}{ \left( 1-\left( 1-\dfrac{T_0}{T_{\infty}} \right) \right)^{\alpha - 1} } - \dfrac{1}{ \left( 1-\left( 1-\dfrac{T_0}{T_{\infty}} \right)\cdot \dfrac{r_0}{r} \right)^{\alpha - 1} } =\\ &\qquad= - \dfrac{ 4\pi D_{\infty} \left(1-\left( 1-\dfrac{T_0}{T_{\infty}} \right) \right) r_0 (\alpha -1) (n-n_0)}{\Phi}.\end{aligned}\]
+Note that at a large distance $r$:
+\[n(\infty) = \dfrac{\eta \cdot p(T_{\infty})}{k_\mathrm{B} T_{\infty}},\]
+and near the droplet:
+\[n(r_0) = \dfrac{p(T_0)}{k_\mathrm{B} T_0}.\]
+Now, substituting into the integral the boundary condition at large distance $r$, we obtain the expression for the diffusion flux $\Phi$:
+\[\Phi = \dfrac{4 \pi D_{\infty} r_0 \left( 1-\dfrac{T_0}{T_{\infty}} \right) \left( \dfrac{p(T_0)}{k_\mathrm{B} T_0} - \eta \cdot \dfrac{p(T_{\infty})}{k_\mathrm{B} T_{\infty}}\right) (\alpha -1)}{\left( \dfrac{T_{\infty}}{T_0}\right)^{\alpha -1} -1}.\]
+We relate the flux $\Phi$ to the rate of change of mass $I$:
+\[I = \Phi \cdot m_\mathrm{w}.\]
+Substituting $\Phi$ here, we obtain the final answer:
+\[I = \dfrac{4 \pi D_{\infty} r_0 m_\mathrm{w}\left( 1-\dfrac{T_0}{T_{\infty}} \right) \left( \dfrac{p(T_0)}{k_\mathrm{B} T_0} - \eta \cdot \dfrac{p(T_{\infty})}{k_\mathrm{B} T_{\infty}}\right) (\alpha -1)}{\left( \dfrac{T_{\infty}}{T_0}\right)^{\alpha -1} -1}.\]
+\ans{\[I = \dfrac{4 \pi D_{\infty} r_0 m_\mathrm{w}\left( 1-\dfrac{T_0}{T_{\infty}} \right) \left( \dfrac{p(T_0)}{k_\mathrm{B} T_0} - \eta \cdot \dfrac{p(T_{\infty})}{k_\mathrm{B} T_{\infty}}\right) (\alpha -1)}{\left( \dfrac{T_{\infty}}{T_0}\right)^{\alpha -1} -1}\]}
+
+\qbox{B4}{From the heat balance condition for the droplet, obtain an equation relating $T_0$, $T_\infty$, $\varkappa$, $D_\infty$, $L$, $m_\mathrm{w}$, $k_\mathrm{B}$, $p(T_0)$, $p(T_\infty)$, $r_0$, $\eta$, $\alpha$.}{0.3}
+
+We write the heat balance equation:
+\[-L \mathrm{d}m = \mathrm{d}Q = 4 \pi r_0 \varkappa(T_{\infty} - T_0) \mathrm{d}t.\]
+Substituting the expression for $\Phi$ here, we obtain the final answer:
+\[\dfrac{\varkappa T_{\infty} k_\mathrm{B}}{L D_{\infty} m_\mathrm{w} (\alpha -1)} = \dfrac{\dfrac{p(T_0)}{T_0}-\dfrac{\eta \cdot p(T_{\infty})}{T_{\infty}}}{ \left( \dfrac{T_{\infty}}{T_0}\right)^{\alpha -1} -1}.\]
+\ans{\[\dfrac{\varkappa T_{\infty} k_\mathrm{B}}{L D_{\infty} m_\mathrm{w} (\alpha -1)} = \dfrac{\dfrac{p(T_0)}{T_0}-\dfrac{\eta \cdot p(T_{\infty})}{T_{\infty}}}{ \left( \dfrac{T_{\infty}}{T_0}\right)^{\alpha -1} -1}\]}
+
+\qbox{B5}{Calculate the temperature of the droplet $T_0$ to an accuracy of a tenth of a kelvin. Use the following numerical values:
+\begin{itemize}[leftmargin=17pt, labelsep=6pt, topsep=2pt, itemsep=0pt, parsep=0pt]
+\item $T_\infty = 293.0~\mathrm{K}$
+\item $p(T_\infty) = 2.34~\mathrm{kPa}$
+\item $\varkappa = 26.0~\mathrm{mW/(m \cdot K)}$
+\item $D_\infty = 0.25~\mathrm{cm^2/s}$
+\item $r_0 = 0.5~\mathrm{mm}$
+\item $\eta = 0.5$
+\item $\alpha = 1.8$ (a good approximation for water vapour)
+\end{itemize}}{1.2}
+
+This equation cannot be solved analytically, so we turn to numerical methods (simple iteration, tables in a calculator, or any other working method):
+
+We substitute $p(T_0)$ in terms of $p(T_{\infty})$ from the Clausius--Clapeyron law into the last equation and substitute all the known numerical values; we obtain the following equation for $T_{0}$:
+\[77.5283 = \dfrac{\dfrac{2340~\mathrm{K}}{T_0} \cdot \exp \left({4895.31~\mathrm{K} \cdot \left(\dfrac{1}{293~\mathrm{K}}-\dfrac{1}{T_0} \right) } \right)-3.99317}{ \left( \dfrac{293~\mathrm{K}}{T_0}\right)^{0.8} -1}.\]
+The numerical answer is easily obtained with a calculator:
+\[T_0 = 286.1~\mathrm{K}.\]
+\ans{\[T_0 = 286.1~\mathrm{K}\]}
+
+%================ PART C
+\parthead{Part C}
+
+\qbox{C1}{Find the time of complete evaporation of the droplet. Express the answer in terms of $r_0$, $\rho_w$, $D$, $n_0$, $r_\sigma$.}{0.5}
+
+Taking into account that the temperature is the same everywhere and equal to $T_0$, we get:
+\[n_r = n_0 \left(1+\dfrac{r_{\sigma}}{r} \right).\]
+The expression for the diffusion flux is still
+\[j = -D \dfrac{\mathrm{d}n}{\mathrm{d}r}.\]
+The particle flux is $\Phi = const = j(r) \cdot 4 \pi r^2 = j(r_0) \cdot 4 \pi r_0^2.$ We separate the variables:
+\[\dfrac{\Phi}{4 \pi D} \cdot \dfrac{\mathrm{d}r}{r^2} = \mathrm{d}n.\]
+We integrate from $r_0$ to infinity:
+\[\dfrac{\Phi}{4 \pi D \cdot r_0} = n_0 \cdot \dfrac{r_{\sigma}}{r_0}.\]
+Thus,
+\[\Phi = 4 \pi D r_{\sigma} n_0\]\[\dfrac{\mathrm{d}m}{\mathrm{d}t} = -m_\mathrm{w} \cdot \Phi = -4 \pi D r_{\sigma} n_0 m_\mathrm{w},\]
+that is, the time derivative of the droplet mass does not depend on the droplet radius $r$, therefore:
+\[\tau = \dfrac{\rho_\mathrm{w} r_0^3}{3D r_{\sigma} n_0 m_\mathrm{w}}.\]
+\ans{\[\tau = \dfrac{\rho_\mathrm{w} r_0^3}{3D r_{\sigma} n_0 m_\mathrm{w}}\]}
+
+\qbox{C2}{Calculate the evaporation time of a fog droplet of radius $r_0 = 10^{-5}~\mathrm{m}$. The temperature is $T_0 = 293~\mathrm{K}$, the saturated vapour pressure at this temperature is $p_0 = 2.34~\mathrm{kPa}$, the diffusion coefficient is $D = 0.25~\mathrm{cm^2/s}$, and $r_\sigma = 1.08 \cdot 10^{-9}~\mathrm{m}$.}{0.3}
+
+From the ideal gas equation of state:
+\[n_0 = \dfrac{p_0}{k_\mathrm{B} T},\]
+hence:
+\[\tau = \dfrac{\rho_\mathrm{w} r_0^3 k_B T}{3D r_{\sigma} p_0 m_\mathrm{w}} = 711~\mathrm{s}.\]
+\ans{\[\tau = \dfrac{\rho_\mathrm{w} r_0^3 k_\mathrm{B} T}{3D r_{\sigma} p_0 m_\mathrm{w}} = 711~\mathrm{s}\]}
+
+%================ PART D
+\parthead{Part D}
+
+\qbox{D1}{Show that the rate of change of the droplet mass $I$ in this case is proportional to the charge of the conductor $q$ in the equivalent electric system. Determine the ratio $I/q$. Express the answer in terms of $\varepsilon_0$, $\gamma$, $D$, $m_\mathrm{w}$.}{0.4}
+
+We use the analogy between diffusion and electrostatics together with Gauss's theorem:
+\[I = -\dfrac{\mathrm{d}m}{\mathrm{d}t}=m_\mathrm{w} \cdot \int \left( \vec{j}(r) \cdot \mathrm{d}\vec{S} \ \right) = m_\mathrm{w} \cdot \gamma \cdot D \cdot \int \left( \vec{E} \cdot \mathrm{d}\vec{S}\right) = \dfrac{m_\mathrm{w} \cdot \gamma \cdot D}{\varepsilon_0 } \cdot q,\]
+hence:
+\[q = I \cdot \dfrac{\varepsilon_0}{m_\mathrm{w} \gamma D}\]
+and the proportionality coefficient $\dfrac{I}{q}$ is
+\[\dfrac{I}{q} = \dfrac{m_\mathrm{w} \gamma D}{\varepsilon_0}.\]
+\ans{\[\dfrac{I}{q}= \dfrac{m_\mathrm{w}\gamma D}{\varepsilon_0}\]}
+
+\qbox{D2}{Find the rate of change of the mass of a droplet of arbitrary shape if a conductor of the same shape has electric capacitance $C$. The droplet has temperature $T_0$, the concentration of saturated vapour at this temperature is $n_0$, and the relative humidity of the air far from the droplet is $\eta$. Also use $m_\mathrm{w}$, $D$, $\varepsilon_0$ in the answer.}{0.6}
+
+By the definition of the capacitance $C$ of an isolated conductor:
+\[C = \dfrac{q}{\varphi_\text{cond}-\varphi_{\infty}}.\]
+In electrostatics one usually chooses $\varphi_{\infty} = 0,$ but in our analogy $n_{\infty} \neq 0 \Rightarrow$ also $\varphi_{\infty} \neq 0.$
+
+We substitute into this relation $q$ in terms of $I$, obtained in question $D1$:
+\[I \cdot \dfrac{\varepsilon_0}{m_\mathrm{w} \gamma D} = C \cdot \dfrac{n-n_\infty}{\gamma} = C \cdot \dfrac{(1-\eta) \cdot n_0}{\gamma},\]
+from which we obtain the final answer:
+\[I = \dfrac{C m_\mathrm{w} D n_0 (1-\eta)}{\varepsilon_0}.\]
+\ans{\[I = \dfrac{C m_\mathrm{w} D n_0 (1-\eta)}{\varepsilon_0}\]}
+
+\qbox{D3}{Find $\cfrac{I' - I}{I}$. Express the answer in terms of $r_1$, $r_2$, $l$.}{1.0}
+
+We again solve using the analogy with electrostatics. Denote the charges of the balls $r_1$ and $r_2$ by $q_1$ and $q_2$, respectively. Now we use the relation $\varphi(\vec{r}) = \gamma \cdot n(\vec{r})$ for both balls, taking into account the potentials the balls create at each other:
+\[\varphi_1 - \varphi_{\infty} = \dfrac{q_1}{4 \pi \varepsilon_0 \cdot r_1} + \dfrac{q_2}{4 \pi \varepsilon_0 \cdot l} = \dfrac{n_0 \cdot (1-\eta)}{\gamma}\]\[\varphi_2 - \varphi_{\infty} = \dfrac{q_2}{4 \pi \varepsilon_0 \cdot r_2} + \dfrac{q_1}{4 \pi \varepsilon_0 \cdot l} = \dfrac{n_0 \cdot (1-\eta)}{\gamma}.\]
+From the second equation we express $q_2$ and substitute it into the first equation:
+\[q_2 = \dfrac{n_0 \cdot (1-\eta)}{\gamma} \cdot 4 \pi \varepsilon_0 r_2 - q_1 \cdot \dfrac{r_2}{l},\]\[\dfrac{q_1}{4 \pi \varepsilon_0 \cdot r_1} + \dfrac{n_0 \cdot \dfrac{1-\eta}{\gamma} \cdot 4 \pi \varepsilon_0 \cdot r_2 - \dfrac{q_1 \cdot r_2}{l}}{4 \pi \varepsilon_0 \cdot l} = \dfrac{n_0 \cdot (1-\eta)}{\gamma}.\]
+From this we express $q_1$, and then substitute it into the relation between $q_1$ and $I_1$ obtained in question $D1.$
+\[q_1 = \dfrac{\dfrac{n_0 \cdot (1-\eta)}{\gamma} \cdot \left(1-\dfrac{r_2}{l} \right)}{1-\dfrac{r_1 r_2}{l^2}} \cdot 4\pi \varepsilon_0r_1,\]\[I'= 4 \pi m_\mathrm{w} \cdot n_0 \cdot D \cdot r_1 \cdot \dfrac{(1-\eta) \left(1-\dfrac{r_2}{l} \right)}{1- \dfrac{r_1 \cdot r_2}{l^2}} \approx 4 \pi m_\mathrm{w} \cdot n_0 \cdot D \cdot r_1 \cdot (1-\eta) \cdot \left(1-\dfrac{r_2}{l} \right).\]
+To obtain the expression for $I$, let $l \rightarrow \infty$ in the last expression. We obtain the final answer:
+\[\dfrac{I'-I}{I} = -\dfrac{r_2}{l}.\]
+\ans{\[\dfrac{I'-I}{I} = -\dfrac{r_2}{l}\]}
+
+\end{document}

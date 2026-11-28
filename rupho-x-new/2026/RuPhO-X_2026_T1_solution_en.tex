@@ -1,0 +1,423 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {Solution: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{7\baselineskip}
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\prevdepth-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{0pt}Answer:\vspace{-6pt}\[#1\]\vspace{-2pt}}}}\par\prevdepth=0pt}
+
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Dumbbell with Viscosity}
+\end{center}
+\vspace{13.4pt}
+
+%================ PART A
+\parthead{Part A}
+
+\qbox{A1}{Find the distance $x_1$ from the end $m_1$ of the dumbbell to the attachment point.}{0.6}
+
+For a fixed orientation of the rotation axis relative to the dumbbell, the moment of inertia can be minimized using the Huygens--Steiner theorem: for a rotation axis passing through an arbitrary point $\mathrm{P}$, the moment of inertia $J_\mathrm{P}$ is related to the moment of inertia $J_\mathrm{O}$, where $\mathrm{O}$ is the centre of mass of the system, as
+\[
+J_\mathrm{P}=J_\mathrm{O}+M\cdot\mathrm{OP}^2.
+\]
+Thus, for the minimal $J_\mathrm{P}$ we have $\mathrm{P}=\mathrm{O}$.
+
+To calculate the distance from the end $m_2$, we use the definition of the centre of mass:
+\ans{x_2=\frac{m_1}{m_1+m_2}l.}
+
+\qbox{A2}{Find the moment of inertia $J$.}{0.2}
+
+Let us find the distance $x_1$ from the heavy end of the dumbbell to its centre of mass:
+\[
+x_1=\frac{m_2}{m_1+m_2}l.
+\]
+We use the definition of the moment of inertia:
+\ans{J_\mathrm{O}=m_1x_1^2+m_2x_2^2=\frac{m_1m_2}{m_1+m_2}l^2.}
+From here on, for convenience, we introduce the reduced mass $\mu=\frac{m_1m_2}{m_1+m_2}$. Then
+\[
+J_\mathrm{O}=\mu l^2.
+\]
+
+\qbox{A3}{Calculate the angular acceleration $\varepsilon$ of the dumbbell at time $t=0$.}{0.3}
+
+For a fixed rotation axis, the equation of rotational motion can be written as
+\[
+J\vec\varepsilon=\sum_i\vec M_i.
+\]
+For planar motion the directions of the torque and of the angular acceleration are obvious, so from here on we rewrite the equation in scalar form.
+
+According to the problem statement, the external driving torque is constant and equals $M_\mathrm{outer}=F\cdot x_1$, and at zero angular velocity there is no friction force. Substituting the expression for $x_1$, we get
+\ans{\varepsilon=\frac{m_2}{m_1+m_2}\frac{Fl}{\mu l^2}=\frac{F}{m_1l}.}
+
+\qbox{A4}{Calculate the steady-state angular velocity $\omega_{\mathrm{lim}}$ of the dumbbell's rotation after a long time.}{0.6}
+
+The torque of the friction forces $M_\mathrm{fric}$ arises from the linear velocities $v_1$,~$v_2$ of the two point ends of the rod:
+\[
+v_1=\omega x_1;\ \ v_2=\omega x_2\ \Rightarrow\ f_1=-\gamma\omega x_1;\ \ f_2=-\gamma\omega x_2.
+\]
+Clearly, this torque is directed opposite to the constant driving torque. Let us write it:
+\[
+M_\mathrm{fric}=f_1x_1+f_2x_2=-\gamma(x_1^2+x_2^2)\omega.
+\]
+Now we can write the equation of rotational motion at an arbitrary moment of time:
+\[
+\mu l^2\varepsilon=\mu l^2\frac{\mathrm{d}\omega}{\mathrm{d}t}=Fx_1-\gamma(x_1^2+x_2^2)\omega\ \Leftrightarrow\ \mu l^2\frac{\mathrm{d}\omega}{\mathrm{d}t}+\gamma(x_1^2+x_2^2)\omega=Fx_1.
+\]
+The solution of this equation is given by the following formula:
+\[
+\omega(t)=\frac{Fx_1}{\gamma(x_1^2+x_2^2)}\left(1-e^{-\frac{\gamma(x_1^2+x_2^2)}{\mu l^2}t}\right)=\frac{F}{\gamma}\frac{m_2(m_1+m_2)}{(m_1^2+m_2^2)l}\left(1-e^{-\frac{\gamma(m_1^2+m_2^2)}{(m_1+m_2)m_1m_2}t}\right).
+\]
+Next, we find $\omega_\mathrm{lim}$ as the limit of $\omega(t)$ as $t\to\infty$, or from the differential equation with the condition $\dot\omega=0$.
+\ans{\omega_\mathrm{lim}=\lim_{t\to\infty}\omega(t)=\frac{m_2(m_1+m_2)}{m_1^2+m_2^2}\frac{F}{\gamma l}.}
+
+\qbox{A5}{Find the moment of time $\tau$ at which the angular velocity equals $\omega_{\mathrm{lim}}/2$.}{0.5}
+
+From the explicit formula for $\omega(t)$ obtained in the previous question, we have the answer for the characteristic time $\tau$ (the time over which the exponential changes its value significantly).
+\ans{\tau=\frac{(m_1+m_2)\cdot m_1m_2}{\gamma(m_1^2+m_2^2)}\ln(2).}
+
+%================ PART B
+\parthead{Part B}
+
+\qbox{B1}{Calculate the angular acceleration $\varepsilon$ of the dumbbell at time $t=0$.}{0.2}
+
+The equation of rotational motion of a system of mass $m$ about a translationally moving axis has the form
+\[
+J\vec\varepsilon=\vec M_\mathrm{outer}+m\left[\vec v_c,\vec v_\mathrm{P}\right],
+\]
+where $\vec v_\mathrm{P}$ is the (translational) velocity of the axis, and $\vec v_c$ is the velocity of the centre of mass. Thus, for a moving axis that coincides with the centre of mass, the equation of motion also takes the form
+\[
+J\vec\varepsilon=\vec M_\mathrm{outer},
+\]
+and the answer for the angular acceleration from the previous part remains valid.
+\ans{\varepsilon=\frac{F}{m_1l}.}
+
+\qbox{B2}{How long $T_n$ does the $n$-th revolution of the dumbbell take?}{0.2}
+
+In this part of the problem there is no friction, so the external torque always equals the driving torque, and therefore it is constant. The dumbbell rotates with uniform angular acceleration starting from zero initial angular velocity. The dependence $\omega(t)$ is given by
+\[
+\omega(t)=\varepsilon t,
+\]
+and the angle of rotation from the initial position is, naturally,
+\[
+\varphi=\frac{\varepsilon t^2}{2}.
+\]
+The dumbbell completes $n$ full revolutions in a time $t_n$ such that
+\[
+2\pi n=\frac{\varepsilon t_n^2}{2}\ \Rightarrow\ t_n=2\sqrt{\frac{\pi n}{\varepsilon}}.
+\]
+It is then clear that the time of the $n$-th revolution can be obtained from
+\[
+T_n=t_n-t_{n-1}.
+\]
+\ans{T_n=2\sqrt{\frac{\pi m_1l}{F}}\left(\sqrt{n}-\sqrt{n-1}\right)=2\sqrt{\frac{\pi m_1l}{F}}\frac{1}{\sqrt{n}+\sqrt{n-1}}\approx\sqrt{\frac{\pi}{n}\frac{m_1l}{F}}.}
+
+\qbox{B3}{After a long time the velocity of the centre of mass of the dumbbell becomes practically constant. Find the vector $\vec u$ of the steady-state velocity of the centre of mass. In your answer, write the $x$- and $y$-components of the velocity $\vec u$.}{1.0}
+
+Clearly,
+\[
+u_x=\int\limits_0^\infty\dot v_x\mathrm{d}t=\frac{F}{m}\int\limits_0^\infty-\sin\left(\frac{\varepsilon t^2}{2}\right)\mathrm{d}t=-\frac{F}{m}\sqrt{\frac{2}{\varepsilon}}\int\limits_0^\infty\sin(\xi^2)\mathrm{d}\xi=-\frac{F}{m}\sqrt{\frac{2}{\varepsilon}}\sqrt{\frac{\pi}{8}}.
+\]
+That is,
+\[
+u_x=-\frac{F}{2m}\sqrt{\frac{\pi}{\varepsilon}}.
+\]
+Similarly,
+\[
+u_y=\frac{F}{2m}\sqrt{\frac{\pi}{\varepsilon}}.
+\]
+\ans{\vec u=\frac{\sqrt{\pi m_1Fl}}{2(m_1+m_2)}\begin{pmatrix}-1\\1\end{pmatrix}.}
+
+%================ PART C
+\parthead{Part C}
+
+\qbox{C1}{Determine the resulting displacement vector $\vec s$ of the centre of mass of the dumbbell after it stops. The answer should be given as components in the coordinate system shown in this figure.}{1.5}
+
+Let us measure the deflection angle $\varphi$ from the vertical in the direction of the minimal perturbation of the dumbbell.
+
+Let us write the theorem on the motion of the centre of mass in coordinate form:
+\[
+\left\{\begin{array}{l}
+m\dot v_x=-2\gamma\dot x+2\gamma\Delta\cos(\varphi)\omega;\\
+m\dot v_y=-2\gamma\dot y-2\gamma\Delta\sin(\varphi)\omega.
+\end{array}\right.
+\]
+Now note that in this system we can eliminate the time derivative and relate the changes of the velocities, the coordinates and the angle of rotation:
+\[
+\left\{\begin{array}{l}
+\frac{m}{\gamma}\mathrm{d}v_x=-2\mathrm{d}x+2\Delta\cos(\varphi)\mathrm{d}\varphi;\\
+\frac{m}{\gamma}\mathrm{d}v_y=-2\mathrm{d}y-2\Delta\sin(\varphi)\mathrm{d}\varphi.
+\end{array}\right.
+\quad\Rightarrow\quad
+\left\{\begin{array}{l}
+\frac{m}{\gamma}\left(v_x-v_{x_0}\right)=-2\left(x-x_0\right)+2\Delta\left(\sin(\varphi)-\sin(\varphi_0)\right);\\
+\frac{m}{\gamma}\left(v_y-v_{y_0}\right)=-2(y-y_0)+2\Delta\left(\cos(\varphi)-\cos(\varphi_0)\right).
+\end{array}\right.
+\]
+Let us take into account the initial conditions for our motion:
+\[
+\left\{\begin{array}{l}
+v_{x_0}=0;\\ v_{y_0}=0;\\ x_0=0;\\ y_0=0;\\ \varphi_0=0;
+\end{array}\right.
+\]
+and the ``final conditions'':
+\[
+\left\{\begin{array}{l}
+\varphi=\pi;\\ v_x=0;\\ v_y=0.
+\end{array}\right.
+\]
+Substituting them into the system, we get
+\[
+\left\{\begin{array}{l}
+0=-2x+0;\\
+0=-2y+2\Delta\left(-1-1\right).
+\end{array}\right.
+\]
+Hence
+\ans{\vec s=\begin{pmatrix}0\\-2\Delta\end{pmatrix}}
+
+\qbox{C2}{Determine the amount of heat released during the entire motion of the dumbbell.}{0.3}
+
+We use the law of conservation of energy and relate the work of the potential forces (gravity and the buoyant force) to the dissipated energy $Q$:
+\[
+(m_1+m_2)g\cdot2\Delta+F_a\cdot0=Q.
+\]
+\ans{Q=(m_1-m_2)gl.}
+
+%================ PART D
+\parthead{Part D}
+
+\qbox{D1}{At an arbitrary moment of time, write the total torque $\vec M_{\mathrm{out}}$ of the external forces about the centre of mass of the dumbbell. Express it in terms of the velocity of the centre of mass $\vec v$, the angular velocity $\vec\omega$, $\vec\Delta$, $\vec g$ and the parameters of the system.}{0.6}
+
+Let us write the total torque $\vec M_{out}$ acting on the dumbbell about its centre of mass:
+\[
+\vec M_{out}=-\gamma\cdot[(\vec r_1+\vec r_2)\times\vec v]+[\vec\Delta\times\vec F_a]-\gamma\cdot[\vec r_1\times[\vec\omega\times\vec r_1]]-\gamma\cdot[\vec r_2\times[\vec\omega\times\vec r_2]]
+\]
+We obtain the answer by transforming the vector products, taking into account that $\vec r_1+\vec r_2=2\vec\Delta$:
+\[
+\vec M_\mathrm{out}=-2\gamma\cdot[\vec\Delta\times\vec v]+[\vec\Delta\times\vec F_a]-\gamma\cdot\vec\omega\cdot\left(r_1^2+r_2^2\right).
+\]
+\ans{\vec M_\mathrm{out}=-2\gamma\cdot[\vec\Delta\times\vec v]+[\vec\Delta\times\vec F_a]-\gamma\cdot\vec\omega\cdot\left(r_1^2+r_2^2\right).}
+
+\qbox{D2}{Show that, under the conditions of small damping and $\varphi_0\ll1$, the torque caused by the translational motion of the centre of mass can be neglected in the equation of rotational motion.}{0.2}
+
+Let us write the theorem on the motion of the centre of mass for the dumbbell:
+\[
+(m_1+m_2)\cdot\dot{\vec v}=-2\gamma\vec v-2\gamma\cdot[\vec\omega\times\vec\Delta].
+\]
+Integrate it over time:
+\[
+(m_1+m_2)\vec v=-2\gamma\vec S-2\gamma\cdot\int\limits_0^t[\vec\omega\times\vec\Delta]dt
+\]
+The first term in the theorem on the motion of the centre of mass is always directed against $\vec v$, so we estimate $v$ from above:
+\[
+v<\frac{2\gamma}{m_1+m_2}\cdot\Delta\varphi,
+\]
+Hence, owing to the small damping, the first term in the total torque written above turns out to be of order $\gamma^2$, while the third is of order $\gamma$ $\Rightarrow$ the torque caused by the translational motion of the centre of mass can be neglected.
+
+\qbox{D3}{Write the equation of rotational motion. Taking into account the small damping and the condition $\varphi_0\ll1$, obtain the equation of damped oscillations of the angle between the dumbbell and the vertical:
+\[
+\ddot\varphi+A\dot\varphi+B\varphi=0.
+\]
+Determine the coefficients $A$ and $B$.}{0.5}
+
+From the results of questions $D1$ and $D2$, we write the equation of rotational motion of the dumbbell about its centre of mass:
+\[
+I\vec\varepsilon=[\vec\Delta\times\vec F_a]-\gamma\cdot\vec\omega\cdot(r_1^2+r_2^2)
+\]
+Substitute into this equation the geometric parameters from part $A$, $\varepsilon=\ddot\varphi$, $\omega=\dot\varphi$, and project it onto the axis perpendicular to the plane of the figure:
+\[
+\ddot\varphi+\frac{\gamma(m_1^2+m_2^2)}{(m_1+m_2)\cdot m_1m_2}\dot\varphi+\frac{\Delta(m_1+m_2)^2g}{m_1m_2l^2}\varphi=0
+\]
+.\\
+We obtain the final answer:
+\[
+A=\frac{\gamma\left(m_1^2+m_2^2\right)}{(m_1+m_2)\cdot m_1m_2}
+\]
+\[
+B=\frac{\Delta(m_1+m_2)^2g}{m_1m_2l^2}.
+\]
+\ans{\begin{gathered}A=\frac{\gamma(m_1^2+m_2^2)}{(m_1+m_2)\cdot m_1m_2}\\[4pt] B=\frac{\Delta(m_1+m_2)^2g}{m_1m_2l^2}.\end{gathered}}
+
+\qbox{D4}{Determine the period $T$ of the oscillations of the dumbbell.}{0.2}
+
+In the previous question we obtained the equation of damped oscillations; for it the period is calculated by the formula:
+\[
+T=\frac{2\pi}{\sqrt{B-A^2/4}}=\frac{2\pi}{\sqrt{\dfrac{\Delta(m_1+m_2)^2g}{m_1m_2l^2}-\dfrac{1}{4}\cdot\left(\dfrac{\gamma(m_1^2+m_2^2)}{(m_1+m_2)\cdot m_1m_2}\right)^2}}.
+\]
+\ans{T=\frac{2\pi}{\sqrt{\dfrac{\Delta(m_1+m_2)^2g}{m_1m_2l^2}-\dfrac{1}{4}\cdot\left(\dfrac{\gamma(m_1^2+m_2^2)}{(m_1+m_2)\cdot m_1m_2}\right)^2}}}
+
+\qbox{D5}{Estimate the characteristic damping time $\tau$ of the oscillations of the dumbbell.}{0.2}
+
+The characteristic damping time of the oscillations is of order $\tau=\dfrac{1}{A}$:
+\[
+\tau=\frac{(m_1+m_2)\cdot m_1m_2}{\gamma\left(m_1^2+m_2^2\right)}.
+\]
+\ans{\tau=\frac{(m_1+m_2)\cdot m_1m_2}{\gamma(m_1^2+m_2^2)}.}
+
+\qbox{D6}{Determine the quality factor Q of this oscillating system.}{0.2}
+
+We find the quality factor $Q$ of this system from the well-known relation:
+\[
+Q=\frac{\sqrt{B}}{A}=\sqrt{\frac{\Delta g}{m_1m_2l^2}}\frac{(m_1+m_2)^2m_1m_2}{\gamma\cdot\left(m_1^2+m_2^2\right)}
+\]
+\ans{Q=\sqrt{\frac{\Delta g}{m_1m_2l^2}}\frac{(m_1+m_2)^2m_1m_2}{\gamma\cdot\left(m_1^2+m_2^2\right)}}
+
+%================ PART E
+\parthead{Part E}
+
+\qbox{E1}{Calculate the moment of inertia $I$ of the dumbbell rod about its axis.}{0.1}
+
+As is well known, the moment of inertia of a uniform solid cylinder about its axis of symmetry equals
+\[
+I=mR^2/2.
+\]
+
+\qbox{E2}{Write the law of change of the angular momentum of the dumbbell about its attachment point.}{0.2}
+
+The time derivative of the angular momentum of a rigid body is expressed through the total torque of the external forces:
+\[
+\dot{\vec L}=\vec M_\mathrm{out}.
+\]
+
+\qbox{E3}{Calculate the angular velocity $\vec\Omega$ of the regular precession of the dumbbell.}{0.5}
+
+\[
+\vec L=I\vec\omega;
+\]
+and in this case
+\[
+\dot{\vec L}=I\dot{\vec\omega}.
+\]
+Note that the torque of gravity equals $\vec M_\mathrm{out}=\frac{m}{2}\left[\vec l,\vec g\right]$ and is always directed perpendicular to $\vec\omega$ in the horizontal plane. Thus it causes the vector $\vec\omega$ to rotate about the vertical.
+
+The change of the angular momentum over a time interval $\Delta t$:
+\[
+|\Delta\vec L|=L\sin(\theta)\Delta\varphi=M_\mathrm{out}\Delta t.
+\]
+From this we obtain
+\[
+\Omega=\frac{M_\mathrm{out}}{L\sin(\theta)}=\frac{mgl}{2L}.
+\]
+\ans{\Omega=\frac{gl}{\omega R^2}=\frac{mgl}{2I\omega}.}
+
+%================ PART F
+\parthead{Part F}
+
+\qbox{F1}{Calculate the dependence of the magnitude of the angular momentum of the dumbbell on time.}{0.3}
+
+Note that the magnitude of the angular momentum of the dumbbell is changed only by the torque $\vec M_\mathrm{fric}$, since all the other torques of the external forces are always directed perpendicular to $\vec L$.
+\[
+\dot L=-\alpha\omega=-\frac{\alpha}{I}L\ \Rightarrow\ L=L_0e^{-\frac{\alpha}{I}t}.
+\]
+\ans{L=L_0e^{-\frac{\alpha}{I}t}.}
+
+\qbox{F2}{Obtain the differential equation describing how the angle between the dumbbell and the vertical changes with time.}{0.6}
+
+Note that the torque caused by the viscous friction force on the end $m_2$ is directed perpendicular to the dumbbell, downwards, and causes its axis to lower. That is, it makes the angle $\theta$ increase.
+
+Let us calculate this torque:
+\[
+M_2=l\cdot\gamma\Omega l\sin(\theta).
+\]
+Let us relate the rotation of the angular momentum of the dumbbell to the torque $M_2$:
+\[
+L\Delta\theta=M_2\Delta t=\gamma\Omega l^2\sin(\theta)\Delta t.
+\]
+It remains to substitute the expression for $\Omega$ here:
+\[
+\dot\theta=\frac{\gamma l^2}{L}\frac{mgl}{2L}=\frac{\gamma mgl^3}{2L^2}.
+\]
+\ans{\frac{\dot\theta}{\sin(\theta)}=\frac{\gamma mgl^3}{2L_0^2}e^{\frac{2\alpha}{I}t}.}
+
+\qbox{F3}{Let the initial angle be $\theta_0$. What is the rate of change of the angle at the initial moment?}{0.2}
+
+\ans{\dot\theta=\frac{\gamma mgl^2\sin(\theta_0)}{2L_0^2}}
+
+\qbox{F4}{With the initial condition from the previous question, obtain the explicit dependence $\theta(t)$.}{0.8}
+
+The indefinite integral on the left equals $\ln\left|\tan\left(\theta/2\right)\right|+C$, and on the right $\frac{\gamma mgl^2I}{2\alpha L_0^2}\left(e^{\frac{2\alpha}{I}t-1}\right)+C$.
+
+Limits of integration: $\theta_0\to\theta,\ 0\to t$.
+\ans{\theta=2\arctan\left(\tan\left(\frac{\theta_0}{2}\right)e^{\frac{\gamma mgl^3I}{4\alpha L_0^2}\left(e^{\frac{2\alpha}{I}t}-1\right)}\right)}
+
+\end{document}

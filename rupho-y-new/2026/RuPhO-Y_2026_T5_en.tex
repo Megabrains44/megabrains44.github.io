@@ -1,0 +1,231 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newfontfamily\lmr{Latin Modern Roman}
+\begin{document}
+
+\vspace*{-20.8pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Faraday Effect in an Electron Gas}
+\end{center}
+\vspace{6pt}
+
+The rotation of the plane of polarization of radiation passing through a substance placed in a magnetic field is called the Faraday effect. This effect can be used to measure magnetic fields, and also in various optical devices that work with polarized light.
+
+A noticeable angle of rotation of the polarization can be achieved even in a very thin sample. To do this, one needs to provide a sufficient surface density of electrons with a long mean free path. This can be realized, for example, in the electron gas that arises at the interface between different semiconductors. Another system in which the Faraday effect is observed is graphene, a two-dimensional structure of carbon atoms whose thickness is just one atom.
+
+In this you may use the following values of the fundamental constants:
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=4.1pt, parsep=0pt]
+\item $q = 1.602 \cdot 10^{-16}~\mathrm{C}$ -- magnitude of the electron charge;
+\item $\varepsilon_0 = 8.854 \cdot 10^{-12} ~\mathrm{F}/\mathrm{m}$ -- electric constant;
+\item $\hbar =1.055 \cdot 10^{-34} ~\mathrm{J}$ -- Planck constant;
+\item $c =2.998 \cdot 10^{8} ~\mathrm{m}/\mathrm{s}$ -- speed of light in vacuum.
+\end{enumerate}
+
+\noindent A right-handed coordinate system $xyz$ is used throughout the problem.
+
+\vspace{11.2pt}
+\parthead{Part A. Conductivity of an electron gas (2.5 points)}
+\noindent In this part we will study the conductivity of an electron gas with volume concentration of electrons $n$. To describe the electrons we will use the Drude model, in which the electrons are free non-relativistic particles of mass $m$ with charge $-q$. When moving inside the substance, they are occasionally scattered by defects of the crystal lattice and by each other. The effect of collisions can be described by introducing an effective viscous force $\vec{F} = - m \vec{v}/\tau$, where $\tau$ is the characteristic time between collisions.
+
+Let a uniform electric field varying with angular frequency $\omega$ act on the system. In complex notation it has the form
+\[\vec{E} = \vec{E}_0 e^{-i\omega t}.\]
+Then the average velocity of the electrons can be written as $\vec{v} = \vec{v}_0 e^{-i \omega t}$, and the current density as $\vec{j} = \vec{j}_0 e^{-i \omega t}$. The current density is related to the electric field by the complex frequency-dependent conductivity
+\[\vec{j} = \sigma(\omega) \vec{E}.\]
+
+\vspace{8.8pt}
+\qbox{A1}{Show that the frequency dependence of the conductivity in the model under consideration has the form
+\[\sigma = \frac{D}{-i \omega + \frac{1}{\tau}}.\]
+Express the coefficient $D$ in terms of $n$, $q$, $m$.}{0.3}
+
+The parameter $D$ introduced above is called the Drude weight.
+
+\vspace{6.2pt}
+\qbox{A2}{Now let the system be placed in a magnetic field $B$ directed along the $z$ axis. The complex amplitude of the electric field $\vec{E}_0$ lies in the $xy$ plane; its components are $E_{0x}$, $E_{0y}$. Write down the equations determining the components of the steady-state velocity of the electrons $v_{0x}$, $v_{0y}$.}{0.5}
+
+\newpage
+
+\vspace*{-15.6pt}
+In the more general case, the component of the current along some axis may depend on both components of the field; such a dependence can be represented as
+\begin{align*}
+j_x &= \sigma_{xx}E_{x} + \sigma_{xy}E_{y};\\
+j_y &= \sigma_{yx} E_{x} + \sigma_{yy} E_{y}. \tag{1}
+\end{align*}
+
+\vspace{9.4pt}
+\qbox{A3}{Show that the conductivities in a magnetic field satisfy the relations $\sigma_{xx} = \sigma_{yy}$, $\sigma_{xy} = - \sigma_{yx}$. Express $\sigma_{xx}$ and $\sigma_{xy}$ in terms of $D$, $\tau$ and the frequency of motion of the electrons in the magnetic field $\omega_B = qB/m$.}{1.2}
+
+\vspace{1.1pt}
+\parthead{Part B. Faraday effect (4.5 points)}
+\noindent\makebox[0pt][l]{\hspace{321pt}\raisebox{-133.7pt}[0pt][0pt]{\includegraphics{figs/f1.pdf}}}%
+\begin{minipage}[t]{316pt}\setlength{\parindent}{15pt}\setlength{\parskip}{5.65pt}%
+\noindent It follows from the relations of part \textbf{A3} that in a magnetic field the current density vector is, in general, not codirectional with the electric field. In this part we will study a medium whose conductivity is described by formulas (1), with the relations $\sigma_{xx} = \sigma_{yy}$, $\sigma_{xy} = - \sigma_{yx}$ satisfied.
+
+It turns out that if the electric field is created by a circularly polarized wave, that is, the electric field rotates in the $xy$ plane, then the relations $\vec{j} = \sigma_{\pm} \vec{E}$ hold. Here the $+$ sign refers to right circular polarization (the field rotates counterclockwise when viewed from the positive direction of the $z$ axis), and the $-$ sign to the negative one (rotation in the opposite direction).
+\end{minipage}
+
+\vspace{24.8pt}
+\qbox{B1}{Find the ratio of the complex field amplitudes $E_{0y}/E_{0x}$ for right and left circular polarization.}{0.3}
+
+\vspace{2.2pt}
+\qbox{B2}{Show that for circular polarizations the relations $\vec{j} = \sigma_{\pm} \vec{E}$ hold and find the corresponding values of the conductivity $\sigma_{\pm}$. Express the answer in terms of the conductivities $\sigma_{xx}$ and $\sigma_{xy}$.}{0.5}
+
+In conducting media in an alternating field, the current leads to a displacement of charges and the appearance of polarization, and the polarization vector is related to the current density by $\vec{j} = \partial \vec{P}/\partial{t}$.
+
+\vspace{2.6pt}
+\qbox{B3}{For a medium with the relation $\vec{j} = \sigma(\omega) \vec{E}$, determine the permittivity $\varepsilon(\omega)$ and the corresponding refractive index $n$; express the answer in terms of $\sigma$, $\omega$ and fundamental constants.}{0.4}
+
+If the conductivity $\sigma_{xy} \neq 0$, the same relation also holds for circularly polarized waves; however, the values of the permittivities and refractive indices for waves with different circular polarizations differ.
+
+\vspace{12.7pt}
+\qbox{B4}{Assuming that the refractive indices are close to $1$, find the difference between the refractive indices for waves with right and left polarization, $\Delta n = n_{+} - n_{-}$. Express the answer in terms of $\sigma_{xx}$, $\sigma_{xy}$ and fundamental constants.}{0.5}
+
+\vspace{10.5pt}
+\qbox{B5}{Let a plane monochromatic linearly polarized wave be incident on a layer of the medium of thickness $h$. The boundaries of the medium are perpendicular to the $z$ axis, and the wave propagates along the $z$ axis. Show that after passing through the medium the direction of polarization is rotated by an angle $\theta_F$. Express this angle in terms of $h$, $\sigma_{xy}$ and fundamental constants.}{0.8}
+
+\newpage
+
+\vspace*{-15.6pt}
+The phenomenon of rotation of the plane of polarization in a magnetic field is called the Faraday effect. In general, the answer obtained for $\theta_F$ contains an imaginary part corresponding to the different attenuation of waves with different polarizations. Everywhere below, except in \textbf{B7}, we will neglect this effect, and to describe the effect we will use the real part of the expression found earlier.
+
+\qbox{B6}{Using the result of question \textbf{A3}, obtain a real expression for the angle of rotation of the plane of polarization $\theta_F$. Keep the real part of the expression obtained above. Express the answer in terms of $D$, $h$, $\tau$, $\omega_B$, $\omega$ and fundamental constants.}{0.5}
+
+\qbox{B7}{In general, the refractive indices for both circular polarizations will contain different imaginary parts, which in general leads to elliptical polarization. Let the parameters of the system be such that $kn_+h = 0.73 +0.18i$, $k n_- h = 1.17 + 0.35i$, where unimportant terms that are multiples of $2\pi$ have been dropped. Here $k$ is the wave number in vacuum. The polarization of the incident wave is directed along the $x$ axis. Find the ratio of the semi-axes $a/b$ and the angle $\psi$ between the major semi-axis and the $x$ axis for the ellipse of the final polarization.}{1.5}
+
+\vspace{1.8pt}
+\parthead{Part C. Faraday effect in graphene (2.5 points)}
+\noindent Graphene is a two-dimensional material consisting of a single layer of carbon atoms. Consideration of a quantum-mechanical model of the interaction of electrons with the crystal lattice of graphene shows that they can be described as particles moving with a constant speed $v_F$. This speed $v_F \ll c$ is called the Fermi velocity. The energy of an electron in graphene is related to its momentum by $\varepsilon = v_F p$, analogous to the relation for an ultrarelativistic particle. The standard relation holds for the Lorentz force. The electrical properties of graphene are determined by electrons with energies close to a certain value $\varepsilon_F$ (the so-called Fermi energy).
+
+Theoretical studies of the behaviour of electrons in a carbon crystal (graphite) have been carried out since the middle of the 20th century, for example in the paper by P.~Wallace. However, graphene became a popular object of study thanks to the experiments of \textbf{Konstantin Novoselov} and \textbf{Andre Geim}, who received the Nobel Prize for them.
+
+\qbox{C1}{Find the frequency $\omega_B$ of motion of an electron with energy $\varepsilon_F$ in a magnetic field. Express the answer in terms of $v_F$, $q$, $B$, $\varepsilon_F$.}{0.5}
+
+\vspace{6pt}
+\noindent\hspace*{-1.06pt}\makebox[0pt][l]{\begin{tikzpicture}[x=1pt,y=-1pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics{figs/f2.pdf}};
+\node[anchor=base west,inner sep=0pt,font=\lmr\fontsize{9.96}{12}\selectfont] at (16.2,11.6) {rad};
+\node[anchor=base west,inner sep=0pt,font=\lmr\fontsize{9.96}{12}\selectfont] at (474.7,169.5) {THz};
+\end{tikzpicture}}
+
+\vspace{4pt}
+\noindent Graph of the rotation angle in graphene versus the radiation frequency. Data from the paper Crassee, I., Levallois, J., Walter, A. et al. Nature Phys 7, 48--51 (2011). $1~\mathrm{THz} = 10^{12} ~\mathrm{Hz}$
+
+\newpage
+
+\vspace*{-15.6pt}
+It is difficult to describe the conductivity of graphene by elementary methods. However, it turns out that the formula for the Faraday effect from \textbf{B6} is still applicable if the correct values of the parameters $D$ and $\omega_B$ are chosen. Instead of $\omega_B$, the expression found in \textbf{C1} must be used. The product $Dh$ must be replaced by the constant $D_2$ (the two-dimensional analogue of the Drude weight), which can be estimated by the formula
+\[D_2 = \frac{q^2}{2 \hbar^2} \varepsilon_F.\]
+
+\vspace{10pt}
+\qbox{C2}{Having analysed the graph given, determine the parameters $D_2$, $\tau$ and $\omega_B$ for the graphene sample studied. The magnetic field is $B = 7~\mathrm{T}$. When analysing the graph, you may assume that $\omega_B \tau \gg 1$.}{1.5}
+
+\qbox{C3}{Using the results of the previous question, determine the values of $\varepsilon_F$ (in electronvolts) and $v_F$.}{0.5}
+
+\vspace{0.8pt}
+\parthead{Part D. Optical isolator (1.0 points)}
+\noindent The design of the optical isolator is based on the Faraday effect. This is an optical device for which the intensity of the transmitted light depends on the direction of propagation. This makes it possible to reduce the intensity of reflected light transmitted back.
+
+Consider the simplest model of an optical isolator. It consists of two polaroids whose allowed directions are rotated by an angle $\theta$ relative to each other. Between them is a substance for which the angle of rotation of the plane of polarization of a wave propagating along the $z$ axis has the form $\varphi = VhB_z$, where $V$ is the Verdet constant, $h$ is the thickness of the layer of the substance, and $B_z$ is the projection of the applied magnetic field.
+
+\vspace{8pt}
+\noindent\hspace*{108.94pt}\includegraphics{figs/f3.pdf}
+\vspace{5.4pt}
+
+\qbox{D1}{Let natural light of intensity $I_0$ be incident on the system from the left. Find the intensity $I_1$ of the radiation at the exit from the system. Also find the intensity $I_2$ at the exit if the same natural light is incident on the system from the right. For what values of $B_z$ will the ratio of intensities $I_2/I_1$ be minimal?}{1.0}
+
+\end{document}

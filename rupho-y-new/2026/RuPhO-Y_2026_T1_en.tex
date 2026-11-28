@@ -1,0 +1,198 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Physics of Cutting}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Introduction}
+\noindent This problem considers a model of the forces acting during cutting, in a simplified two-dimensional process in which a tool with a straight blade moves perpendicular to its edge, removing a layer of material of constant thickness. Throughout the problem, consider the tool to be perfectly sharp. The problem uses the following physical quantities:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=2pt, itemsep=1pt, parsep=0pt]
+\item the specific work of separation $R$ (in J/m$^2$) -- the work needed to separate a unit area of the cut-off piece from the material; for example, when a sheet with cross-sectional area $S$ is cut, an energy $\Delta E=RS$ is released (see Fig.~1).
+\item the coefficient of friction $\mu$ between the tool and the material,
+\end{itemize}
+These characteristics of the materials can be considered constant during cutting.
+
+\figc{figs/f1.pdf}{Fig.\,1. Cutting a sheet}{8pt}
+
+\parthead{Part A. Cutting soft materials (2.8 points)}
+\noindent The sample being cut has a flat face of width $w$. An inclined wedge with angle $\theta$ is a sharp cutting tool. In Fig.~2 the lower face of the wedge is parallel to the cutting plane and does not touch the cut surface. Thus, the cut-off piece touches and slides only along the upper face.
+
+We introduce the following notation for the forces (see Fig.~2):
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=2pt, itemsep=1pt, parsep=0pt]
+\item $F_C$ -- the component of the force acting on the knife that balances the force of interaction with the chip, parallel to the plane of motion of the knife and acting in the direction of motion of the cutting edge,
+\item $F_T$ -- the component of the force acting on the knife that balances the force of interaction with the chip, perpendicular to the cut surface and directed away from it,
+\item $N$ -- the normal reaction force acting on the knife from the cut-off piece. This force is perpendicular to the upper plane of the knife
+\end{itemize}
+
+Let us consider cutting a very flexible, soft material. In this part, assume that the cut-off piece does not stretch and the work spent on bending the cut-off piece is negligible, that is, \textbf{the work done by the cutting tool is spent only on creating new surfaces and overcoming friction.} The knife interacts with the material only with its upper inclined face.
+
+\figc{figs/f2.pdf}{Fig.\,2}{4pt}
+
+\newpage
+
+\vspace*{-16.6pt}
+\qbox{A1}{By writing the law of conservation of energy for the system, obtain an equation relating $\theta$, $R$, $\mu$, $w$, $F_C$ and $N$.}{0.8}
+\qbox{A2}{Determine $F_C$. Express the answer in terms of $R$, $\mu$, $\theta$, $w$.}{0.8}
+\qbox{A3}{Sketch a qualitative graph of $F_C(\theta)$ for $\mu=0.3$ in the range $\theta\in[0;\pi/2]$. Indicate the special points and their coordinates. Express $F_C$ in units of $wR$.}{1.0}
+\qbox{A4}{Determine $F_C$ and $F_T$, neglecting friction. Express the answers in terms of $R$, $\theta$, $w$.}{0.2}
+
+\vspace{3pt}
+\parthead{Part B. Oblique cutting of soft materials (1.7 points)}
+\noindent If the knife is simultaneously pulled towards oneself (combining ``pushing'' and ``slicing''), cutting can become much easier. This effect is described by the angle $\psi$ between the normal to the blade and the direction of motion. The knife moves with velocity $v_\perp$ along the cutting direction and with velocity $v_\parallel$ along the cutting line. Otherwise, continue to work within the model of part \textbf{A}.
+
+\qbox{B1}{Determine the total horizontal force $F$ acting on the knife, neglecting friction. Express the answer in terms of $R$, $\theta$, $w$, $\psi$.}{0.2}
+
+\figc{figs/f3.pdf}{Fig.\,3}{-2pt}
+
+\qbox{B2}{Determine the total horizontal force $F$ acting on the knife from the chip. Express the answer in terms of $R$, $w$, $\psi$, $\theta$, $\mu$.}{1.5}
+
+\newpage
+
+\vspace*{-27.6pt}
+\parthead{Part C. Chip formation (3.9 points)}
+\noindent When metals are cut, irreversible plastic shear deformations occur in the cut. In an idealized model, the deformation occurs in a thin shear plane inclined at an angle $\varphi$ to the horizontal (see Fig.~5). The volume element of metal shown in the figure crosses this plane, is irreversibly deformed and accumulates energy. Its faces are displaced parallel to the shear plane. In Fig.~5 on the right, the dashed line shows the shape of the element before deformation, and the blue rectangle shows the same element after deformation. In the frame of reference of the wedge, the layer of deformed metal moves along its surface with constant velocity.
+
+The upper plane of the wedge makes an angle $\alpha$ with the normal to the surface of the metal. The wedge interacts with the metal only on the upper surface of the wedge. Let $t$ be the thickness of the layer that is deformed during cutting, and $t_c$ the thickness of the layer of deformed metal that forms on the upper surface of the wedge.
+
+\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}
+  \node[anchor=north west, inner sep=0pt] at (0,0) {\includegraphics{figs/f5.pdf}};
+  \node[rotate=-30, inner sep=0pt, font=\fontsize{7}{8}\selectfont] at (285.3pt,-65.6pt) {deformation};
+\end{tikzpicture}}\par\vspace{4pt}
+\centerline{\fontsize{10}{12}\selectfont Fig.\,5}
+
+\qbox{C1}{From geometry, determine $t_c$. Express the answer in terms of $t$ and the angles $\varphi$ and $\alpha$.}{0.3}
+\qbox{C2}{Find the angle $\varphi$ at which the chip thickness $t_c$ equals $t$.}{0.3}
+
+The shear energy must be taken into account. To do this, we calculate the relative displacement of the layers. We introduce the parameter $\gamma=\dfrac{|\vec v_2-\vec v_1|}{|\vec v_1|\sin\varphi}$, where $\vec v_2$ is the velocity of the layer after the knife has passed, in the frame of reference of the knife, and $\vec v_1$ is the velocity of the layer before the knife has passed, in the frame of reference of the knife.
+
+\qbox{C3}{Determine $\gamma$. Express the answer in terms of $\varphi$, $\alpha$.}{1.0}
+
+The energy needed for the shear deformation is expressed as $d\Gamma=k\gamma wt\,dr$, where $dr$ is the horizontal displacement of the knife, and $k$ is a constant. For convenience, in the next question you may introduce the notation $\mu=\tan\beta$. As in part \textbf{A}, the forces $F_C$ and $F_T$ act on the knife.
+
+\qbox{C4}{Determine $F_C$. Express the answer in terms of $w$, $k$, $t$, $\varphi$, $\alpha$, $\beta$, $R$, $\gamma$.}{1.2}
+
+Traditionally, in theories of metal cutting, the specific work of separation $R$ is neglected.
+
+\qbox{C5}{Write the expression for $F_C$ for metals. Express the answer in terms of $w$, $k$, $t$, $\varphi$, $\alpha$ and $\beta$.}{0.1}
+
+This relation was given by Ernst and Merchant in 1944. To predict cutting forces with this equation, one needs to know $\mu$ and also $\varphi$. Merchant argued that for a given $\beta$ the angle $\varphi$ would adjust itself so as to minimize $F_C$.
+
+\qbox{C6}{Calculate the value of the angle $\varphi$ at which the force $F_C$ is minimal. Express the answer in terms of $\beta$ and $\alpha$. Also determine the force $F_C$ according to Merchant's theory. Express the answer in terms of $w$, $k$, $t$, $\beta$ and $\alpha$.}{1.0}
+
+Experimental data for metals do not fully agree with Merchant's theory and differ for different metals, although the form of the dependence of $\varphi$ on $\beta-\alpha$ is the same. This theory was later applied to other materials, in particular polymers and wood.
+
+\newpage
+
+\vspace*{-25.5pt}
+\parthead{Part D. Cutting a stressed material (1.6 points)}
+\noindent Consider a sample stretched perpendicular to the direction of the cut. During cutting, the deformation energy is released and feeds the crack, so less external work by the blade is required. The greater the pre-stress, the smaller the cutting forces. This fact is used, for example, when cutting rubber. A sheet of length $L$, thickness $w$ and width $2t$, which already contains a cut of length $a$, will have triangular undeformed regions along the cut (Fig.~6). When the cut is extended by $da$, the undeformed regions grow and release elastic deformation energy $d\Lambda$.
+
+\figc{figs/f6.pdf}{Fig.\,6}{10pt}
+
+\qbox{D1}{Determine the force $F$ acting on the blade during slow cutting. Express the answer in terms of $R$, $t$, $w$, $d\Lambda/da$.}{0.8}
+
+Consider a stretched sample whose elastic behaviour under deformation obeys the linear relation $\sigma=E\varepsilon$, where $E$ is the Young's modulus of the material. The cutting has become steady and proceeds quasi-statically. Assume that the stress is zero inside the triangular regions indicated and equals $\sigma$ in the whole rest of the sheet. The vertices of the triangular regions are always at the corners of the sheet and at the point of contact of the knife with the sheet.
+
+\qbox{D2}{At what minimum initial strain $\varepsilon$ can the cut propagate spontaneously, without external work being done? Express the answer in terms of $R$, $E$ and $t$.}{0.8}
+
+\end{document}

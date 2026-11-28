@@ -1,0 +1,421 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newfontfamily\lmr{Latin Modern Roman}
+\newcommand{\figB}{\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}[x=0.26149pt,y=-0.26149pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=330pt]{sfigs/img2.png}};
+\fill[white] (638,3) rectangle (761,45);
+\node[rotate=0,inner sep=0pt,font=\lmr\fontsize{10.3}{12.4}\selectfont] at (699.5,24.0) {$B$ (T)};
+\fill[white] (1035,367) rectangle (1257,419);
+\node[rotate=0,inner sep=0pt,font=\lmr\fontsize{10.3}{12.4}\selectfont] at (1146.0,393.0) {$H$ ($10^3$ A/m)};
+\end{tikzpicture}}\par\vspace{4pt}}
+\newcommand{\figC}{\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}[x=0.26274pt,y=-0.26274pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=330pt]{sfigs/img3.png}};
+\fill[white] (638,13) rectangle (761,58);
+\node[rotate=0,inner sep=0pt,font=\lmr\fontsize{10.3}{12.4}\selectfont] at (699.5,35.5) {$B$ (T)};
+\fill[white] (1025,377) rectangle (1243,429);
+\node[rotate=0,inner sep=0pt,font=\lmr\fontsize{10.3}{12.4}\selectfont] at (1134.0,403.0) {$H$ ($10^3$ A/m)};
+\end{tikzpicture}}\par\vspace{4pt}}
+\newcommand{\figD}{\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}[x=0.30562pt,y=-0.30562pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=250pt]{sfigs/img4.png}};
+\fill[white] (-5,210) rectangle (47,357);
+\node[rotate=90,inner sep=0pt,font=\lmr\fontsize{12.0}{14.4}\selectfont] at (21.0,283.5) {$\xi$, A$^2$/m$^2$};
+\fill[white] (405,607) rectangle (502,647);
+\node[rotate=0,inner sep=0pt,font=\lmr\fontsize{12.0}{14.4}\selectfont] at (453.5,627.0) {$x$, cm};
+\end{tikzpicture}}\par\vspace{4pt}}
+\newcommand{\figE}{\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}[x=0.25274pt,y=-0.25274pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=300pt]{sfigs/img5.png}};
+\fill[white] (20,275) rectangle (67,457);
+\node[rotate=90,inner sep=0pt,font=\lmr\fontsize{9.9}{11.8}\selectfont] at (43.5,366.0) {$I_\mathrm{high}$, mA};
+\fill[white] (591,679) rectangle (719,723);
+\node[rotate=0,inner sep=0pt,font=\lmr\fontsize{9.9}{11.8}\selectfont] at (655.0,701.0) {$x_0$, cm};
+\end{tikzpicture}}\par\vspace{4pt}}
+\newcommand{\figF}{\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}[x=0.25489pt,y=-0.25489pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=300pt]{sfigs/img6.png}};
+\fill[white] (20,285) rectangle (67,459);
+\node[rotate=90,inner sep=0pt,font=\lmr\fontsize{10.0}{12.0}\selectfont] at (43.5,372.0) {$I_\mathrm{low}$, mA};
+\fill[white] (588,677) rectangle (717,723);
+\node[rotate=0,inner sep=0pt,font=\lmr\fontsize{10.0}{12.0}\selectfont] at (652.5,700.0) {$x_0$, cm};
+\end{tikzpicture}}\par\vspace{4pt}}
+
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Coulomb's Law 2.0}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{00}{\textbf{Warning!} The solenoids provided contain low-melting acrylic glass (melting point $140~{}^\circ\mathrm C$). During the experiment the resistance of the thermistor \textbf{MUST NOT exceed $145~\Omega$.}
+
+\textbf{Breaking the equipment by acting contrary to the instructions of the problem will lead to your disqualification from the round!}}{-20}
+
+%================ PART A
+\parthead{Part A}
+
+\qbox{A0}{Write down the distance $x_{0}$ between the axes of the solenoids when no current flows through them.
+
+\textbf{After assembling the setup, ask the room supervisor to photograph your setup.}
+
+The photograph must show:
+\begin{enumerate}[leftmargin=25pt, labelsep=6pt, topsep=1pt, itemsep=1pt, parsep=0pt]
+\item The solenoids, fixed on threads of the greatest possible length. \textbf{The solenoids must be parallel and horizontal!}
+\item The wires, led out through the top \textbf{near the suspension points of the solenoids (otherwise the wires will create an additional deflecting torque).}
+\end{enumerate}
+\textbf{The whole setup must be fixed and cannot be supported by hand!}
+
+\textbf{Warning!} If the assembly procedure is violated and the setup is deemed unsuitable for measurements, or if there is no photograph, \textbf{all questions involving measurements and data processing WILL BE GRADED 0 POINTS!}}{1.0}
+
+We record the equilibrium distance between the axes of the solenoids in the absence of current:
+\ans{\[x_{0}=5.1~\mathrm{cm}\]}
+
+\qbox{A1}{Obtain a formula relating the repulsive force $F$ between the solenoids to the distance $x$ between them. Express this force in terms of the magnetic charges $q_m$ at the ends of the solenoids, the length of the solenoids $l$, $x$ and $\mu_0$.}{0.3}
+
+Consider a solenoid deflected by a small angle $\alpha$ from the equilibrium position (see figure 2). We write Newton's second law for this solenoid projected onto the $y$ axis:
+\[2F_{k} \cos \alpha=m g \sin \alpha.\]
+The factor $2$ appears because the solenoid has two poles (magnetic charges), each of which interacts with the neighbouring pole of the other solenoid. Taking into account that for a small angle $\alpha$ the formulas $\sin \alpha \approx \alpha \approx \dfrac{x-x_{0}}{2L}$ and $\cos \alpha \approx 1$ hold, we transform Newton's second law:
+\[F_{k}=\frac{m g}{2} \frac{x-x_{0}}{2L}=\dfrac{\mu_0q_m^2}{4\pi}\left(\frac{1}{x^2}-\dfrac{x}{(x^2+l^2)^{\frac{3}{2}}}\right)\]
+In all questions of the problem, the suspension height $h=1.37~\mathrm{m}$ and the winding density $n=\dfrac{N}{l}=\dfrac{300}{20.9~\mathrm{cm}}=1435~\mathrm{m}^{-1}$ were used.
+
+\phimg[170pt]{sfigs/img1.png}
+
+\ans{\[F = 2F_k=2\frac{m g}{2} \frac{x-x_{0}}{2L}=\dfrac{\mu_0q_m^2}{2\pi}\left(\frac{1}{x^2}-\dfrac{x}{(x^2+l^2)^{\frac{3}{2}}}\right)\]}
+
+\qbox{A2}{Express the magnetic induction $B$ at the centre of the cores of the solenoids in terms of the distance $x$ between them, the mass of the solenoids $m$, the suspension length $L$, and other necessary quantities.}{0.2}
+
+In \textbf{A4} of the introduction it was stated that the magnetic charge of a solenoid equals the flux of the magnetic induction vector $B$ through the end of the solenoid. This flux equals
+\[\Phi_{B}=B \cdot S\]
+where $B$ is the value of the magnetic induction at the end of the solenoid, and $S$ is the cross-sectional area of the solenoid.
+
+Hence:
+\[\mu_0q_{m}=B \cdot S\]
+Substituting the formula for the magnetic charge $q_{m}$ into the formula for the Coulomb force, we obtain:
+\[F_{k}=\frac{m g}{2} \frac{x-x_{0}}{2L}=\frac{B^2S^2}{4 \pi \mu_0}\left(\frac{1}{x^2}-\dfrac{x}{(x^2+l^2)^{\frac{3}{2}}}\right)\]
+From this we express the magnetic induction inside the solenoid $B$ in terms of the distance $x$ between the solenoids:
+\ans{\[B=\dfrac{ 1}{S} \sqrt{\dfrac{\pi \mu_{0} m g (x-x_{0})}{\left(\dfrac{1}{x^2}-\dfrac{x}{(x^2+l^2)^{\frac{3}{2}}}\right)L}}\]}
+
+\qbox{A3}{Measure the dependence of the distance $x$ between the axes of the solenoids on the current $I$ flowing through each of the solenoids, varying the current in the range from $-5$~A to $+5$~A in steps of $0.2$~A, and for currents less than $0.6$~A in magnitude in steps of $0.15$~A.
+
+Since the magnetic permeability of the solenoid core depends on temperature, try to keep the temperature of the solenoids within $10~{}^\circ$C of room temperature during your measurements.}{5.0}
+
+We measure the dependence of the distance between the solenoids $x$ on the current $I$ flowing through them, for currents from $-5$~A to $+5$~A.
+\ans{\begin{center}\small\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+$I$, A & $x$, cm & $I$, A & $x$, cm & $I$, A & $x$, cm & $I$, A & $x$, cm \\ \hline
+-5 & 9 & -2.2 & 8.1 & 0.3 & 5.3 & 3 & 8.5 \\ \hline
+-4.8 & 9 & -2 & 7.9 & 0.45 & 5.6 & 3.2 & 8.6 \\ \hline
+-4.6 & 9 & -1.8 & 7.6 & 0.6 & 5.9 & 3.4 & 8.7 \\ \hline
+-4.4 & 8.9 & -1.6 & 7.5 & 0.8 & 6.2 & 3.6 & 8.7 \\ \hline
+-4.2 & 8.9 & -1.4 & 7.2 & 1 & 6.6 & 3.8 & 8.7 \\ \hline
+-4 & 8.8 & -1.2 & 7 & 1.2 & 6.8 & 4 & 8.8 \\ \hline
+-3.8 & 8.7 & -1 & 6.6 & 1.4 & 7.2 & 4.2 & 8.9 \\ \hline
+-3.6 & 8.7 & -0.8 & 6.4 & 1.6 & 7.5 & 4.4 & 8.9 \\ \hline
+-3.4 & 8.6 & -0.6 & 6 & 1.8 & 7.6 & 4.6 & 8.9 \\ \hline
+-3.2 & 8.6 & -0.45 & 5.8 & 2 & 7.8 & 4.8 & 8.9 \\ \hline
+-3 & 8.5 & -0.3 & 5.6 & 2.2 & 8 & 5 & 8.9 \\ \hline
+-2.8 & 8.4 & -0.15 & 5.3 & 2.4 & 8.2 & ~ & ~ \\ \hline
+-2.6 & 8.3 & 0 & 5.1 & 2.6 & 8.2 & ~ & ~ \\ \hline
+-2.4 & 8.2 & 0.15 & 5.1 & 2.8 & 8.4 & ~ & ~ \\ \hline
+\end{tabular}\end{center}}
+
+\qbox{A4}{From the dependence obtained in \textbf{A3}, calculate the values of the magnetic induction $B$ inside the solenoid and of the magnetic field strength $H=nI$ inside the solenoid, where $n$ is the number of turns per unit length of the solenoid and $I$ is the current through the solenoid. Plot the graph of $B(H)$ for currents $I$ from $-5$~A to $+5$~A, neglecting hysteresis.}{1.2}
+
+We calculate the values of $H$ and $B$, and plot the hysteresis loop for these values of $H$ and $B$ (the red loop in figure 3).
+
+\begin{center}\small\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+$H$, A/m & $B$, T & $H$, A/m & $B$, T & $H$, A/m & $B$, T & $H$, A/m & $B$, T \\ \hline
+-7175 & -0.37563 & -3157 & -0.29406 & 430.5 & 0.050919 & 4305 & 0.329651 \\ \hline
+-6888 & -0.37563 & -2870 & -0.27663 & 645.75 & 0.082839 & 4592 & 0.338711 \\ \hline
+-6601 & -0.37563 & -2583 & -0.25091 & 861 & 0.109779 & 4879 & 0.347838 \\ \hline
+-6314 & -0.3663 & -2296 & -0.24244 & 1148 & 0.135063 & 5166 & 0.347838 \\ \hline
+-6027 & -0.3663 & -2009 & -0.21731 & 1435 & 0.167933 & 5453 & 0.347838 \\ \hline
+-5740 & -0.35703 & -1722 & -0.20076 & 1722 & 0.184312 & 5740 & 0.357033 \\ \hline
+-5453 & -0.34784 & -1435 & -0.16793 & 2009 & 0.217314 & 6027 & 0.366298 \\ \hline
+-5166 & -0.34784 & -1148 & -0.15155 & 2296 & 0.242443 & 6314 & 0.366298 \\ \hline
+-4879 & -0.33871 & -861 & -0.11832 & 2583 & 0.250912 & 6601 & 0.366298 \\ \hline
+-4592 & -0.33871 & -645.75 & -0.10107 & 2870 & 0.268003 & 6888 & 0.366298 \\ \hline
+-4305 & -0.32965 & -430.5 & -0.08284 & 3157 & 0.285315 & 7175 & 0.366298 \\ \hline
+-4018 & -0.32066 & -215.25 & -0.05092 & 3444 & 0.302862 & ~ & ~ \\ \hline
+-3731 & -0.31173 & 0 & -0.01476 & 3731 & 0.302862 & ~ & ~ \\ \hline
+-3444 & -0.30286 & 215.25 & 0.01476 & 4018 & 0.320657 & ~ & ~ \\ \hline
+\end{tabular}\end{center}
+
+\ans{\figB}
+
+\qbox{A5}{Estimate from the experimental data the residual magnetization $B_r$ for the hysteresis loop from \textbf{A4}.}{0.3}
+
+\figC
+
+from the graph of question $A4$ we find:
+\ans{\[B_{r}=(15\pm5)~\mathrm{mT}\]}
+
+\qbox{A6}{Estimate from the experimental data the coercive force $H_c$ for the hysteresis loop from \textbf{A4}.}{0.3}
+
+The solenoids return to the initial equilibrium position at a current through them of $I\approx 150~\mathrm{mA}$. We express the coercive force:
+\ans{\[H_{c}=(85\pm20))~\mathrm{A/m}\]}
+
+\qbox{A7}{Up to what maximum current magnitude through the solenoids is the dependence $B(H)$, neglecting hysteresis, still described by direct proportionality?}{0.2}
+
+The dependence $B(H)$ becomes nonlinear at $H>1000~\mathrm{A/m}$, which corresponds to:
+\ans{$I_{cr}=0.8$~A}
+
+\qbox{A8}{Calculate the magnetic permeability $\mu=\dfrac{1}{\mu_0}\dfrac{dB}{dH}$ of the solenoid core in the linear region.
+
+To improve the accuracy of the measurements, use a linearization that does not require knowledge of $x_0$.}{1.5}
+
+The magnetic susceptibility of the iron core can be calculated by the formula
+\[\mu=\frac{1}{\mu_{0}} \frac{\text{d} B}{\text{d} H}\]
+The iron core has its maximum magnetic susceptibility $\mu_{\max }$ when the ratio $\dfrac{\text{d} B}{\text{d} H}$ is maximal, that is, near zero. The maximum current must not exceed the value $I_{cr}$ found in question \textbf{A7}.
+
+The equilibrium condition:
+\[B=\dfrac{ 1}{S} \sqrt{\dfrac{ \pi \mu_{0} m g (x-x_{0})}{\left(\dfrac{1}{x^2}-\dfrac{x}{(x^2+l^2)^{\frac{3}{2}}}\right)L}}=\mu\mu_0 nI\]
+Hence the dependence
+\[\xi(x)=I^2\cdot\left(\dfrac{1}{x^2}-\dfrac{x}{(x^2+l^2)^{\frac{3}{2}}}\right)\]
+is linear. We recalculate the points and plot the resulting dependence:
+
+\begin{center}\small\begin{tabular}{|c|c|c|}\hline
+$I,~\mathrm{A}$ & $x,~\mathrm{cm}$ & $\xi,~\mathrm{A^2/m^2}$ \\ \hline
+0 & 5.1 & 0 \\ \hline
+0.15 & 5.1 & 8.51 \\ \hline
+0.3 & 5.3 & 31.47 \\ \hline
+0.45 & 5.6 & 63.23 \\ \hline
+0.6 & 5.9 & 100.94 \\ \hline
+0.8 & 6.2 & 161.93 \\ \hline
+\end{tabular}\end{center}
+
+\figD
+
+We calculate the slope of the resulting graph:
+\[k=\dfrac{\partial \xi}{\partial x}=\dfrac{\pi m g}{\mu_0 LS^2n^2\mu^2} = (14300\pm600) ~\frac{\text{A}^2}{\text{m}^3},\]
+hence:
+\[\mu=\sqrt{\dfrac{\pi m g}{\mu_0 LS^2n^2 k}}=94\pm4\]
+\ans{\[\mu = 94\pm4\]}
+
+%================ PART B
+\parthead{Part B}
+
+\qbox{B1}{Obtain a theoretical expression relating the distance $x$ between the solenoids and the current $I$ through each solenoid. The answer may contain the function $B(H)$ and any necessary quantities.}{0.3}
+
+As in part \textbf{A}:
+\[B(nI)=\dfrac{ 1}{S} \sqrt{\dfrac{ \pi \mu_{0} m g (x_0-x)}{\left(\dfrac{1}{x^2}-\dfrac{x}{(x^2+l^2)^{\frac{3}{2}}}\right)L}}\approx \dfrac{ x}{S} \sqrt{\dfrac{ \pi \mu_{0} m g (x_0-x)}{L}}\]
+\ans{\[B(nI)=\dfrac{ x}{S} \sqrt{\dfrac{ \pi \mu_{0} m g (x_0-x)}{L}}\]}
+
+\qbox{B2}{At what minimum current $I_\text{high}$ do the solenoids abruptly ``stick together'' when the current is increased smoothly? The answer may contain the function $H(B)$ and any necessary quantities.}{1.0}
+
+The solenoids abruptly stick together at the moment when their equilibrium becomes unstable. The equilibrium condition:
+\[\dfrac{B^2(nI)S^2L}{x^2}= \pi \mu_{0} m g (x_0-x)\]
+We differentiate with respect to $x$:
+\[-2\dfrac{B^2(nI)S^2L}{x^3}=- \pi \mu_{0} m g \]
+Solving these together, we obtain:
+\[x=2x_0/3\]\[B^2(nI)S^2L=\dfrac{4\pi}{27}\mu_{0} m g x_0^3\]
+\[F_{k}=\frac{m g}{2} \frac{x-x_{0}}{2L}=\dfrac{\mu_0 q_m^2}{4\pi}\left(\frac{1}{x^2}-\dfrac{x}{(x^2+l^2)^{\frac{3}{2}}}\right)\]
+\ans{\[B(nI_{\operatorname{high}})=\sqrt{\dfrac{4\pi}{27S^2L}\mu_{0} m g x_0^3}\]}
+
+\qbox{B3}{At what current $I_\text{low}$ do the solenoids come apart again? The answer may contain the function $H(B)$ and any necessary quantities.}{0.3}
+
+After sticking together, the solenoids are in equilibrium due to the normal force arising from their pressing against each other. They come apart at the moment when $N=0$:
+\[B(nI_{\operatorname{low}})=\dfrac{ x_1}{S} \sqrt{\dfrac{ \pi \mu_{0} m g (x_0-x_1)}{L}},\]
+where $x_1=2.5~\mathrm{cm}$ is the distance between the axes of the solenoids when they are pressed tightly against each other.
+\ans{\[B(nI_{\operatorname{low}})=\dfrac{ x_1}{S} \sqrt{\dfrac{\pi \mu_{0} m g (x_0-x_1)}{L}}\]}
+
+\qbox{B4}{Measure the dependence $I_\text{low,high}(x_0)$ for three different values of $x_0$. Plot these dependences on one graph together with the theoretical dependences calculated from the curve obtained in the previous part. Do any of these dependences differ from the theoretical ones? If so, explain why.}{1.9}
+
+We measure the dependences $I_{\operatorname{low},\operatorname{high}}(x_0)$, calculate the corresponding theoretical values and plot the corresponding graphs:
+
+\begin{center}\small\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+$x_0$, cm & $I_{high_{exp}}$ & $I_{low_{exp}}$ & $B_{high}$ & $B_{low}$ & $I_{high_{th}}$ & $I_{low_{th}}$ \\ \hline
+4.40 & 254 & 239 & 0.0720 & 0.0699 & 421 & 411 \\ \hline
+5.1 & 378 & 311 & 0.0898 & 0.0818 & 511 & 470 \\ \hline
+5.5 & 396 & 321 & 0.1006 & 0.0878 & 565 & 501 \\ \hline
+\end{tabular}\end{center}
+
+\figE
+\figF
+
+\ans{Both dependences differ from the theoretical ones because the wires create an additional torque.}
+
+%================ PART C
+\parthead{Part C}
+
+\qbox{C1}{Obtain at least four different values of $\mu(T)$. For the measurements use repulsion, as in part \textbf{A}. If you reassemble the setup, you \textbf{cannot} use the value obtained in part \textbf{A} at room temperature. This is because differences in the values of $\mu$ arising from imperfections in the assembly of the setup may be comparable to the effect being measured. When processing the experimental data, use the linearization from \textbf{A8}.
+
+\textbf{Warning!} The cores provided have low thermal conductivity. You may consider the temperature of the core equal to the temperature of the thermocouple if the corresponding constant thermocouple temperature is maintained for \textbf{at least 10 minutes}.}{4.5}
+
+The cores provided heat up fairly slowly. We set a constant current through the coils. After 10 minutes, we turn the current down to zero and measure the dependence of the distance between the axes of the solenoids on the current through them. Hysteresis can be ignored, since it is small and in the linearization it only contributes a constant shift. The maximum current must not exceed the value $I_{cr}$ found in question \textbf{A8}. The dependences should not contain many points, since the cores will cool down.
+
+The equilibrium condition is the same as in part \textbf{A}:
+\[B=\dfrac{ 1}{S} \sqrt{\dfrac{ \pi \mu_{0} m g (x-x_{0})}{\left(\dfrac{1}{x^2}-\dfrac{x}{(x^2+l^2)^{\frac{3}{2}}}\right)L}}=\mu\mu_0 nI\]
+Hence the dependence
+\[\xi(x)=I^2\cdot\left(\dfrac{1}{x^2}-\dfrac{x}{(x^2+l^2)^{\frac{3}{2}}}\right)\]
+is linear.
+
+We measure the dependences $I(x)$ at four different temperatures. The core cools fairly slowly, so as the temperature of the experiment we record the temperature corresponding to the ohmmeter reading at the moment the measurements begin.
+
+\Needspace{13\baselineskip}$R=111~\Omega$, $T=299~\mathrm{K}$
+\begin{center}\small\begin{tabular}{|c|c|c|}\hline
+$I,~\mathrm{A}$ & $x,~\mathrm{cm}$ & $\xi,~\mathrm{A^2/m^2}$ \\ \hline
+0 & 6.1 & 0 \\ \hline
+0.15 & 6.2 & 5.69 \\ \hline
+0.3 & 6.4 & 21.3 \\ \hline
+0.45 & 6.5 & 46.4 \\ \hline
+0.6 & 6.7 & 77.5 \\ \hline
+0.75 & 6.9 & 113.8 \\ \hline
+0.9 & 7.3 & 145.5 \\ \hline
+\end{tabular}\end{center}
+
+\Needspace{13\baselineskip}$R=122~\Omega$, $T=328~\mathrm{K}$
+\begin{center}\small\begin{tabular}{|c|c|c|}\hline
+$I,~\mathrm{A}$ & $x,~\mathrm{cm}$ & $\xi,~\mathrm{A^2/m^2}$ \\ \hline
+0 & 6.2 & 0.0 \\ \hline
+0.15 & 6.3 & 5.5 \\ \hline
+0.3 & 6.4 & 21.3 \\ \hline
+0.45 & 6.5 & 46.4 \\ \hline
+0.6 & 6.7 & 77.5 \\ \hline
+0.75 & 7 & 110.4 \\ \hline
+0.9 & 7.2 & 149.8 \\ \hline
+\end{tabular}\end{center}
+
+\Needspace{13\baselineskip}$R=131~\Omega$, $T=352~\mathrm{K}$
+\begin{center}\small\begin{tabular}{|c|c|c|}\hline
+$I,~\mathrm{A}$ & $x,~\mathrm{cm}$ & $\xi,~\mathrm{A^2/m^2}$ \\ \hline
+0 & 6.2 & 0.0 \\ \hline
+0.15 & 6.4 & 5.3 \\ \hline
+0.3 & 6.5 & 20.6 \\ \hline
+0.45 & 6.6 & 45.0 \\ \hline
+0.6 & 6.7 & 77.5 \\ \hline
+0.75 & 7 & 110.4 \\ \hline
+0.9 & 7.2 & 149.8 \\ \hline
+\end{tabular}\end{center}
+
+\Needspace{13\baselineskip}$R=143~\Omega$, $T=383~\mathrm{K}$
+\begin{center}\small\begin{tabular}{|c|c|c|}\hline
+$I,~\mathrm{A}$ & $x,~\mathrm{cm}$ & $\xi,~\mathrm{A^2/m^2}$ \\ \hline
+0 & 6.2 & 0.0 \\ \hline
+0.15 & 6.3 & 5.5 \\ \hline
+0.3 & 6.4 & 21.3 \\ \hline
+0.45 & 6.5 & 46.4 \\ \hline
+0.6 & 6.7 & 77.5 \\ \hline
+0.75 & 6.9 & 113.8 \\ \hline
+0.9 & 7.1 & 154.3 \\ \hline
+\end{tabular}\end{center}
+
+We obtain the slopes by the least-squares method. The values obtained are related to the parameters of the cores as follows:
+\[k=\dfrac{\partial \xi}{\partial x}=\dfrac{\pi m g}{\mu_0 LS^2n^2\mu^2},\]
+hence:
+\[\mu=\sqrt{\dfrac{\pi m g}{\mu_0 LS^2n^2 k}}\]
+We calculate the values of $\mu(T)$ and plot the linearized graph:
+
+\begin{center}\small\begin{tabular}{|c|c|c|c|}\hline
+$T,~\mathrm{K}$ & $k, ~\mathrm{A^2/m^3}$ & $\mu$ & $T^{\frac{3}{2}},~\mathrm{K}^{\frac{3}{2}}$ \\ \hline
+299 & 13200 & 97.92 & 5177 \\ \hline
+328 & 15130 & 91.46 & 5944 \\ \hline
+352 & 16080 & 88.72 & 6598 \\ \hline
+383 & 17650 & 84.68 & 7504 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[280pt]{sfigs/img7.png}
+
+\qbox{C2}{Determine $\mu(0)$ and $T_c$ for the cores provided.}{2.0}
+
+The slope of the graph is
+\[k=-\mu(0)T_c^{-\frac{3}{2}}=-5.54\cdot 10^{-3}~\mathrm{K}^{-\frac{3}{2}},\]
+The intercept is
+\[\mu(0)=126\]
+Hence:
+\[T_c=800~\mathrm{K}\]
+\ans{\[\mu(0)=126\]\[T_c=800~\mathrm{K}\]}
+
+\end{document}

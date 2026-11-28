@@ -1,0 +1,344 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newfontfamily\lmr{Latin Modern Roman}
+\newcommand{\figB}{\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}[x=0.20804pt,y=-0.20804pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=300pt]{sfigs/img2.png}};
+\fill[white] (38,396) rectangle (77,544);
+\node[anchor=center,rotate=90,inner sep=0pt,font=\lmr\fontsize{8.3}{10.0}\selectfont] at (57.5,470.0) {$m'$, mm};
+\fill[white] (679,939) rectangle (850,990);
+\node[anchor=center,rotate=0,inner sep=0pt,font=\lmr\fontsize{8.3}{10.0}\selectfont] at (764.5,964.5) {$1/d$, m$^{-1}$};
+\end{tikzpicture}}\par\vspace{4pt}}
+\newcommand{\figC}{\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}[x=0.21590pt,y=-0.21590pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=440pt]{sfigs/img3.png}};
+\fill[white] (922,216) rectangle (976,237);
+\node[anchor=base west,rotate=0,inner sep=0pt,font=\lmr\fontsize{8.6}{10.4}\selectfont] at (924.0,235.0) {mm};
+\fill[white] (1945,216) rectangle (1999,237);
+\node[anchor=base west,rotate=0,inner sep=0pt,font=\lmr\fontsize{8.6}{10.4}\selectfont] at (1947.0,235.0) {mm};
+\fill[white] (922,557) rectangle (976,578);
+\node[anchor=base west,rotate=0,inner sep=0pt,font=\lmr\fontsize{8.6}{10.4}\selectfont] at (924.0,576.0) {mm};
+\fill[white] (1945,557) rectangle (1999,578);
+\node[anchor=base west,rotate=0,inner sep=0pt,font=\lmr\fontsize{8.6}{10.4}\selectfont] at (1947.0,576.0) {mm};
+\fill[white] (922,898) rectangle (976,919);
+\node[anchor=base west,rotate=0,inner sep=0pt,font=\lmr\fontsize{8.6}{10.4}\selectfont] at (924.0,917.0) {mm};
+\fill[white] (1945,898) rectangle (1999,919);
+\node[anchor=base west,rotate=0,inner sep=0pt,font=\lmr\fontsize{8.6}{10.4}\selectfont] at (1947.0,917.0) {mm};
+\end{tikzpicture}}\par\vspace{4pt}}
+\newcommand{\figF}{\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}[x=0.18951pt,y=-0.18951pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=300pt]{sfigs/img6.png}};
+\fill[white] (38,444) rectangle (84,584);
+\node[anchor=center,rotate=90,inner sep=0pt,font=\lmr\fontsize{7.6}{9.1}\selectfont] at (61.0,514.0) {$v_2$, mm};
+\fill[white] (741,1045) rectangle (930,1101);
+\node[anchor=center,rotate=0,inner sep=0pt,font=\lmr\fontsize{7.6}{9.1}\selectfont] at (835.5,1073.0) {$1/d_2$, m$^{-1}$};
+\end{tikzpicture}}\par\vspace{4pt}}
+\newcommand{\figG}{\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}[x=0.19243pt,y=-0.19243pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=300pt]{sfigs/img7.png}};
+\fill[white] (9,468) rectangle (58,601);
+\node[anchor=center,rotate=90,inner sep=0pt,font=\lmr\fontsize{7.7}{9.2}\selectfont] at (33.5,534.5) {$v_1$, mm};
+\fill[white] (722,1091) rectangle (910,1158);
+\node[anchor=center,rotate=0,inner sep=0pt,font=\lmr\fontsize{7.7}{9.2}\selectfont] at (816.0,1124.5) {$1/d_1$, m$^{-1}$};
+\end{tikzpicture}}\par\vspace{4pt}}
+
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Optics Got Sharper}
+\end{center}
+\vspace{13.4pt}
+
+%================ PART A
+\parthead{Part A}
+
+\qbox{A1}{For 5 different values of $a$, obtain the 5 corresponding values of $h$ at which the image $S'$ of the LED is focused on the screen. For each measurement calculate the value of the focal length $f$. Average the values of $f$ obtained and write the average value $f_\text{avg}$ on the answer sheet.}{0.6}
+
+\begin{center}\small\begin{tabular}{|c|c|c|}\hline
+$a,~\mathrm{mm}$ & $b,~\mathrm{mm}$ & $f,~\mathrm{mm}$ \\ \hline
+210 & 828 & 167.5 \\ \hline
+225 & 694 & 169.9 \\ \hline
+235 & 620 & 170.4 \\ \hline
+252 & 528 & 170.5 \\ \hline
+280 & 429 & 169.4 \\ \hline
+\end{tabular}\end{center}
+
+\ans{\[f_\text{avg} = (170\pm2)~\mathrm{mm}\]}
+
+%================ PART B
+\parthead{Part B}
+
+\qbox{B0}{Measure the distance $a_0$ and write it on the answer sheets.}{0.1}
+
+\ans{\[a_0 = (207\pm2)~\mathrm{mm}\]}
+
+\qbox{B1}{Changing the position $d$ of the diaphragm, observe the changes in the image on the screen. Tick ($\checkmark$) all the correct statements on the answer sheets.}{0.4}
+
+\ans{The size and shape of the image remain unchanged.
+
+As the diaphragm approaches the source, the brightness of the image increases; as the diaphragm moves away from the source, its brightness decreases.}
+
+\qbox{B2}{For 8 different distances $d$ between the source and diaphragm $D_2$, measure the sizes $m'_1$, $m'_2$ of both diagonals of the image of the cross on the screen. Vary $d$ over the widest possible range. For each $d$ calculate the average size of the image $m'$.}{0.6}
+
+\begin{center}\small\begin{tabular}{|c|c|c|c|c|}\hline
+$d,~\mathrm{mm}$ & $m1',~\mathrm{mm}$ & $m2',~\mathrm{mm}$ & $1/d,~\mathrm{m}^{-1}$ & $m',~\mathrm{mm}$ \\ \hline
+50 & 88 & 88 & 20.0$\pm$0.80 & 88 \\ \hline
+75 & 88 & 88 & 13.3$\pm$0.36 & 88 \\ \hline
+100 & 88 & 88 & 10.0$\pm$0.20 & 88 \\ \hline
+125 & 88 & 88 & 8.00$\pm$0.13 & 88 \\ \hline
+143 & 85 & 85 & 6.99$\pm$0.10 & 85 \\ \hline
+160 & 64 & 64 & 6.25$\pm$0.08 & 64 \\ \hline
+182 & 55 & 55 & 5.49$\pm$0.06 & 55 \\ \hline
+204 & 49 & 49 & 4.90$\pm$0.05 & 49 \\ \hline
+226 & 43 & 43 & 4.42$\pm$0.04 & 43 \\ \hline
+244 & 40 & 40 & 4.10$\pm$0.03 & 40 \\ \hline
+262 & 35 & 35 & 3.82$\pm$0.03 & 35 \\ \hline
+287 & 32 & 32 & 3.48$\pm$0.02 & 32 \\ \hline
+321 & 28 & 28 & 3.12$\pm$0.02 & 28 \\ \hline
+350 & 27 & 27 & 2.86$\pm$0.02 & 27 \\ \hline
+$\pm$2 & $\pm$1 & $\pm$1 & ~ & $\pm$1 \\ \hline
+\end{tabular}\end{center}
+
+\qbox{B3}{Obtain the theoretical dependence $m'(d)$ in terms of $m$, $d$, $f$, $a_0$. Plot a linearized graph and obtain the size $m$ of the cross.}{1.5}
+
+\phimg[380pt]{sfigs/img1.png}
+
+Let us mark with a dashed line the plane at a distance $b$ from the source that is focused by the lens onto the screen. Clearly, from this plane only the rays bounded by the dashed lines reach the screen. Then we can regard the image of size $m'$ on the screen as the image of a segment of length $l$ in this plane.
+\[l = \frac{m}{d}\cdot b\]
+Then the size of the image on the screen is
+\[m' = l \cdot \frac{h-a_0-f}{a_0+f-b}\]
+The thin lens formula:
+\[\frac{1}{f} = \frac{1}{a_0+f-b} + \frac{1}{h-a_0-f}\]
+Hence:
+\[a_0+f-b = f\cdot \frac{h-a_0-f}{h-a_0-2f}\]
+Eliminating $b$, we obtain:
+\[m'=-\frac{m}{fd}(h-a_0-2f)\cdot( f\cdot \frac{h-a_0-f}{h-a_0-2f}-a_0-f)\]\[m'=\frac{m}{fd}\cdot(a_0(h-a_0-2f)- f^2)\]
+We substitute $h-a_0$ from the thin lens formula:
+\[h-a_0 = \dfrac{a_0f}{a_0-f}\]\[m' = \frac{m}{d}\cdot\left(\frac{a_0}{a_0-f}(2f - a_0) - f\right) = \frac{m}{d}\cdot\left(\frac{a_0f}{a_0-f}-(a_0+f)\right)\]
+Linearization:
+\[m'(1/d)\]
+The points lying on the plateau correspond to the lens acting as the aperture stop; we will not plot them, since they are not needed to calculate the slope.
+
+\figB
+
+From the resulting graph we obtain the slope of the line:
+\[k_1 = (1.21\pm0.06) \cdot 10^{-2}~\text{m}^2\]
+We express $m$:
+\[m=\frac{k_1}{\frac{a_0f}{a_0-f}-(a_0+f)}\]
+In total:
+\[m = 21~\mathrm{mm}\]
+\[\Delta m = 3~\mathrm{mm}\]
+\ans{\[m = (21\pm3)~\mathrm{mm}\]}
+
+%================ PART C
+\parthead{Part C}
+
+\qbox{C1}{As the lens is moved, the appearance of the image on the screen will change. Change the position of the lens (that is, the value of $a$), and for each $a$ sketch the appearance of the image on the answer sheets. Your sketch must clearly mark (by hatching or otherwise) light, shadow and penumbra (if any).}{1.8}
+
+\figC
+
+\emph{Comments on the pictures.}
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=2pt, itemsep=1pt, parsep=0pt]
+\item $a=210~\mathrm{mm}$ -- the LED in focus;
+\item $a=250~\mathrm{mm}$ -- a blurred circle (almost a square);
+\item $a=300~\mathrm{mm}$ -- the square in focus (the stripes at the edges are reflections from the rims);
+\item $a=365~\mathrm{mm}$ -- the cross, almost in focus, cut off by the square;
+\item $a=470~\mathrm{mm}$ -- the cross, cut off by the square, blurred;
+\item $a=720~\mathrm{mm}$ -- the cross, cut off by a circle (the lens), strongly blurred.
+\end{enumerate}
+
+\qbox{C2}{Measure and write down $a_1$. Changing only the position of diaphragm $D_2$ (cross), take 8 points of the dependence of the minimum horizontal width $v_2$ of the image (the width at the narrowest place) on the distance $d_2$ between the source and diaphragm $D_2$. Vary $d_2$ over the widest possible range.}{0.9}
+
+\[a_1 = 295~\mathrm{mm}\]
+
+\begin{center}\small\begin{tabular}{|c|c|c|}\hline
+$d_2,~\mathrm{mm}$ & $v_2,~\mathrm{mm}$ & $1/d_2~\mathrm{m}^{-1}$ \\ \hline
+132 & 20 & 7.58$\pm$0.11 \\ \hline
+155 & 20 & 6.45$\pm$0.08 \\ \hline
+175 & 18.5 & 5.71$\pm$0.07 \\ \hline
+192 & 16.5 & 5.21$\pm$0.05 \\ \hline
+203 & 16 & 4.93$\pm$0.05 \\ \hline
+215 & 15 & 4.65$\pm$0.04 \\ \hline
+227 & 14 & 4.41$\pm$0.04 \\ \hline
+245 & 13.5 & 4.08$\pm$0.03 \\ \hline
+265 & 13 & 3.77$\pm$0.03 \\ \hline
+$\pm$2 & $\pm$0.5 & ~ \\ \hline
+\end{tabular}\end{center}
+
+\qbox{C3}{Measure and write down $a_2$. Changing only the position of diaphragm $D_1$ (square), take 8 points of the dependence of the maximum diagonal width $v_1$ of the image (along the line $AB$ shown in the figure for question \textbf{B2}) on the distance $d_1$ between the source and diaphragm $D_1$. Vary $d_1$ over the widest possible range.}{0.9}
+
+\[a_2 = 382~\mathrm{mm}\]
+
+\begin{center}\small\begin{tabular}{|c|c|c|}\hline
+$d_1,~\mathrm{mm}$ & $v_1,~\mathrm{mm}$ & $1/d_1,~\mathrm{m}^{-1}$ \\ \hline
+22 & 63 & 45.4$\pm$4.13 \\ \hline
+41 & 63 & 24.3$\pm$1.19 \\ \hline
+53 & 63 & 18.8$\pm$0.71 \\ \hline
+68 & 63 & 14.7$\pm$0.43 \\ \hline
+73 & 59 & 13.7$\pm$0.38 \\ \hline
+88 & 49 & 11.3$\pm$0.26 \\ \hline
+97 & 43 & 10.3$\pm$0.21 \\ \hline
+106 & 39 & 9.43$\pm$0.18 \\ \hline
+114 & 34 & 8.77$\pm$0.15 \\ \hline
+128 & 28 & 7.81$\pm$0.12 \\ \hline
+$\pm$2 & $\pm$2 & ~ \\ \hline
+\end{tabular}\end{center}
+
+\qbox{C4}{Let the distance $a$ between the lens and the source be such that a focused image of diaphragm $D_1'$ is obtained on the screen. Find the dependence of the size of the image $l_2$ on the screen on the distance $d_2$ between the source and the second diaphragm $D_2'$. Find $d_2'$ at which the character of the dependence changes. Express the answers in terms of $h$, $a$, $d_1$, $d_2$, $p_1$, $p_2$.}{0.8}
+
+\phimg[380pt]{sfigs/img4.png}
+
+The figure shows that for small $d_2$ the image looks like the distribution of light intensity in the cross-section of $D_1$, and does not change as $d_2$ changes, up to a certain value ($d_2 = d_2'$).
+
+\phimg[330pt]{sfigs/img5.png}
+
+Starting from $d_2'$, some of the rays passing through diaphragm $D_1$ will not pass through diaphragm $D_2$. This happens when the angular sizes of the diaphragms are equal. Then:
+\[d_2' = \frac{p_2}{p_1} \cdot d_1.\]
+Now we find $l_2$. As in question \textbf{B3}, we can consider the segment $l$ in the plane of $D_1$ bounded by the extreme rays passing through diaphragm $D_2$ (or $D_1$ if $d_2<d_2'$).
+\[l_2 = \frac{h-a}{a-d_1} \cdot l,\]
+where:
+\[l = \begin{cases} p_1,& \text{for } d_2 < d_2'\\ \frac{d_1}{d_2} \cdot p_2,& \text{for } d_2 > d_2'\\ \end{cases}\]
+\ans{\[d_2' = \frac{p_2}{p_1} \cdot d_1,\]
+\[l_2 = \begin{cases} \frac{h-a}{a-d_1} \cdot p_1, & \text{for }\ d_2 < d_2' \\ \frac{h-a}{a-d_1} \cdot \frac{d_1}{d_2} \cdot p_2, & \text{for }\ d_2 > d_2'. \end{cases}\]}
+
+\qbox{C5}{Now let the distance $a$ between the lens and the source be such that a focused image of diaphragm $D_2'$ is obtained on the screen. Find the dependence of the size of the image $l_1$ on the screen on the distance $d_1$ between the source and the second diaphragm $D_1'$. Find $d_1'$ at which the character of the dependence changes. Express the answers in terms of $h$, $a$, $d_1$, $d_2$, $p_1$, $p_2$.}{0.4}
+
+Writing equations analogous to \textbf{C4}, we obtain the answer:
+\ans{\[d_1' = \frac{p_1}{p_2} \cdot d_2\]\[l_1 = \begin{cases} \frac{h-a}{a-d_2} \cdot p_2, & \text{for }\ d_1 < d_1' \\ \frac{h-a}{a-d_2} \cdot \frac{d_2}{d_1} \cdot p_1, & \text{for }\ d_1 > d_1'. \end{cases}\]}
+
+\qbox{C6}{Obtain expressions for $v_1(d_1)$ and $v_2(d_2)$. Express the answers in terms of $h$, $a$, $d_1$, $d_2$, $m$, $n$, $c$.}{0.6}
+
+Using the result of the previous question, for question $C2$ we can make the correspondence
+\[\begin{cases} p_1 = c\\ p_2 = n\sqrt{2}\\ l_2 = v_2\\ a = a_1 \end{cases}\]
+then we obtain:
+\ans{\[d_2' = \frac{n\sqrt{2}}{c} \cdot d_1,\]
+\[v_2 = \begin{cases} \frac{h-a_1}{a_1-d_1} \cdot c, & \text{for }\ d_2 < d_2' \\ \frac{h-a_1}{a_1-d_1} \cdot \frac{d_1}{d_2} \cdot n\sqrt{2}, & \text{for }\ d_2 > d_2'. \end{cases}\]}
+
+For \textbf{C3}:
+\[\begin{cases} p_1 = c\sqrt{2}\\ p_2 = m\\ l_1 = v_1\\ a = a_2 \end{cases}\]
+In total we obtain:
+\ans{\[\begin{gathered}d_1' = \frac{c\sqrt{2}}{m} \cdot d_2\\ v_1 = \begin{cases} \frac{h-a_2}{a_2-d_2} \cdot m, & \text{for }\ d_1 < d_1' \\ \frac{h-a_2}{a_2-d_2} \cdot \frac{d_2}{d_1} \cdot c\sqrt{2}, & \text{for }\ d_1 > d_1'. \end{cases}\end{gathered}\]}
+
+\qbox{C7}{Plot a linearized graph of the dependence measured in question \textbf{C2}, and obtain the sizes $c$ and $n$ of the diaphragms. No uncertainty estimate of the final answer $c$ and $n$ is required.}{0.7}
+
+Linearization: $v_2(1/d_2)$.
+
+\figF
+
+From the graph we find the slope, the size of the image on the plateau, and the kink point:
+\[\begin{gathered}k_2 = 2.78 \cdot 10^{-3}~\mathrm{m}^2\\v_{2}' = 20~\mathrm{mm}\\d_{2}' = 156~\mathrm{mm}\end{gathered}\]
+\ans{From the slope of the line:
+\[n = \frac{k_2(a_1-d_1)}{\sqrt2~ d_1 (h-a_1)} = 5.7~\mathrm{mm}\]From the plateau value:
+\[c = \frac{v_2'(a_1 - d_1)}{h-a_1} = 4.9~\mathrm{mm}\]From the kink point and the plateau value:
+\[n = \frac{c~d_2'}{\sqrt{2}~d_1} = 6.4~\mathrm{mm}\]
+
+Direct measurements: $n = 6.3~\mathrm{mm}$, $c=5.3~\mathrm{mm}$.}
+
+\qbox{C8}{Plot a linearized graph of the dependence measured in question \textbf{C3}, and obtain the sizes $c$ and $m$ of the diaphragms. No uncertainty estimate of the final answer $c$ and $m$ is required.}{0.7}
+
+Linearization: $v_1(1/d_1)$
+
+\figG
+
+From the graph we find the slope, the size of the image on the plateau, and the kink point:
+\[\begin{gathered}k_3 = 4.99 \cdot 10^{-3}~\mathrm{m}^2\\v_{1}' = 63~\mathrm{mm}\\d_{1}' =69~\mathrm{mm}\end{gathered}\]
+\ans{From the slope of the line:
+\[c = \frac{k_3(a_2-d_2)}{\sqrt2~ d_2 (h-a_2)} = 5.7~\mathrm{mm}\]From the plateau value:
+\[m = \frac{v_1'(a_2 - d_2)}{h-a_2} = 17.4~\mathrm{mm}\]From the kink point and the plateau value:
+\[m = \frac{\sqrt2~c~d_2}{d_1'} = 19.9~\mathrm{mm}\]
+
+Direct measurements: $m = 17.3~\mathrm{mm}$, $c=5.3~\mathrm{mm}$.}
+
+\end{document}

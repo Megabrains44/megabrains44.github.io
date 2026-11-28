@@ -1,0 +1,328 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{7\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[max width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Hertz--Quincke Effect (12 points)}
+\end{center}
+\vspace{13.4pt}
+
+%================ PART A
+\parthead{Part A}
+
+\qbox{A1}{An infinite uniformly charged thin thread is in vacuum. The thread lies along the $z$ axis, and its linear charge density is $\kappa$. Determine the dependence of the electrostatic potential $\varphi(r)$ of this thread in all space up to a constant. Express the answer in terms of $\varepsilon_0$, $\kappa$, $r$.}{0.4}
+
+By symmetry, the electric field is directed radially. Its magnitude can then be found from Gauss's theorem:
+\[E(r)=\dfrac{\kappa}{2\pi\varepsilon_0 r}.\]
+Integrating, we obtain the expression for the potential:
+\[\varphi(r)=-\int\limits_{a}^{r} E(r) dr =-\dfrac{\kappa}{2\pi\varepsilon_0 }\ln{\frac{r}{a}}.\]
+Here $a$ is the distance from which the potential is measured.
+\ans{\[\varphi(r)=-\dfrac{\kappa}{2\pi\varepsilon_0 }\ln{\frac{r}{a}}\]}
+
+\qbox{A2}{Now add a second thread with the opposite linear charge density $-\kappa$, parallel to the original one, at a very small distance from it. The dipole moment per unit length of this construction is constant and equal to $\vec p$. Determine the dependence of the electrostatic potential $\varphi(\vec r)$ of this dipole line in all space. The potential tends to zero far from the dipole line. Express the answer in terms of $\varepsilon_0$, $\vec p$, $\vec r$.}{0.4}
+
+Let $\vec a$ be the vector perpendicular to the threads, drawn from a point of the negatively charged thread to a point of the positively charged one. For definiteness, let the positively charged thread lie on the line $\vec r=0$. If $r_+$ and $r_-$ are the distances to the positively and negatively charged threads, respectively, their total potential is
+\[\varphi(\vec{r})= \dfrac{\kappa}{2\pi\varepsilon_0 }\ln{\dfrac{r_-}{r_+}}+C= \dfrac{\kappa}{2\pi\varepsilon_0 }\ln\frac{|\vec{r} + \vec{a}|}{r}+ C.\]
+To first order in $\vec{a}$, the distance is
+\[r_- = |\vec{r} + \vec{a}| \simeq r + \frac{\vec{a}\vec{r}}{r},\]
+so the potential is
+\[\varphi(\vec{r}) = \frac{\kappa}{2 \pi \varepsilon_0} \ln \left(1 + \frac{\vec{a}\vec{r}}{r^2} \right) \simeq \frac{\kappa (\vec{a}\vec{r}) }{2 \pi \varepsilon_0 r^2}=\frac{\vec{p} \vec{r} }{2 \pi \varepsilon_0 r^2}\]
+Here we used $\vec p=\kappa\vec a$, and the constant equals 0 because this expression tends to 0 at infinity.
+\ans{\[\varphi(\vec{r})=\dfrac{ \vec r \vec p}{2\pi\varepsilon_0 r^2}\]}
+
+\qbox{A3}{By differentiating the expression obtained in the previous question, find the electric field $\vec E(\vec r)$ in all space. Express the answer in terms of $\varepsilon_0$, $\vec p$, $\vec r$.}{0.6}
+
+In the expression for the potential, make the substitution $\vec{r} \to \vec{r} + \vec{\delta}$ and find the change of the potential to first order in $\vec{\delta}$. We use the relations for the distance
+\[\Delta \varphi = (\vec{r} + \vec{\delta})^2 \simeq r^2 + 2 (\vec{r} \vec{\delta}), \quad \frac{1}{(\vec{r} + \vec{\delta})^2}\simeq \frac{1}{r^2} - \frac{2 \vec{r} \vec{\delta}}{r^4}.\]
+Then for the potential difference we obtain
+\[\begin{aligned}\varphi(\vec{r} + \vec{\delta}) - \varphi(\vec{r}) &\simeq \frac{\vec{p} (\vec{r} + \vec{\delta})}{2 \pi \varepsilon_0 (\vec{r} + \vec{\delta})^2} - \dfrac{ \vec r \vec p}{2\pi\varepsilon_0 r^2}= \frac{\vec{p}}{2\pi \varepsilon_0} \cdot\left( (\vec{r} + \vec{\delta} )\left(\frac{1}{r^2} - \frac{2 \vec{r} \vec{\delta}}{r^4}\right) - \vec{r}{r^2} \right)=\\
+&= \frac{\vec{p}}{2 \pi \varepsilon_0}\left(\frac{\vec{\delta}}{r^2} - \frac{2(\vec{r} \vec{\delta})\vec{r}}{r^4} \right) = - \frac{2(\vec{p} \vec{r})(\vec{r} \vec{\delta}) - (\vec{p}{\vec{\delta}})}{2 \pi \varepsilon r^4}.\end{aligned}\]
+Taking into account the definition of the gradient,
+\[\Delta \varphi = \vec{\nabla} \varphi \cdot \vec{\delta}, \quad \vec{\nabla} \varphi = - \frac{2(\vec{p} \vec{r})\vec{r} -\vec{p} }{2 \pi \varepsilon_0 r^4}.\]
+Then the electric field is
+\[\vec{E}(\vec{r}) = - \vec{\nabla} \varphi (\vec{r}) = \frac{2(\vec{p} \vec{r})\vec{r} -\vec{p} }{2 \pi \varepsilon_0 r^4}.\]
+
+The derivative can also be found directly. Introduce unit vectors: $\vec e_r$, codirectional with the radius vector $\vec r$, and $\vec e_{\theta}$, perpendicular to it and to the dipole threads and codirectional with the positive direction of $\theta$. We write the expression for the electric field:
+\[\vec E=-\operatorname{grad}{\varphi}=-\dfrac{\partial \varphi}{\partial r}\vec e_r-\dfrac{1}{r}\dfrac{\partial \varphi}{\partial \theta}\vec e_{\theta}=\dfrac{ (\vec p,\vec r)}{2\pi\varepsilon_0 r^3}\vec e_r+\dfrac{ p\sin\theta}{2\pi\varepsilon_0 r^2}\vec e_{\theta}\]
+We express $\vec e_{\theta}$:
+\[\dfrac{\vec p}{p}=\vec e_r\dfrac{(\vec p,\vec r)}{pr}-\vec e_{\theta}\sin\theta\]
+We write the answer:
+\ans{\[\vec E(r)=\cfrac{1}{2\pi\varepsilon_0r^2}\left( 2\cfrac{\vec{r}(\vec{r}\vec{p})}{r^2} - \vec{p}\right)\]}
+
+This answer can also be obtained by considering the fields of the two charged threads. To do this, we find the field of one thread in vector form:
+\[\vec{E} = \cfrac{\kappa}{2\pi \varepsilon_0}\cfrac{\vec{r}}{r^2}\]
+and represent the dipole field as the superposition of the fields of the two threads:
+\[\begin{aligned}\vec{E}(\vec{r}) &= \cfrac{\kappa}{2\pi\varepsilon_0}\left(\cfrac{\vec{r}_+}{r_+^2} - \cfrac{\vec{r}_-}{r_-^2}\right) = \cfrac{\kappa}{2\pi\varepsilon_0}\left(\cfrac{\vec{r}}{r^2} - \cfrac{\vec{r} + \vec{a}}{(\vec{r} + \vec{a})^2}\right)=\cfrac{\kappa}{2\pi\varepsilon_0}\left(\cfrac{\vec{r}}{r^2} - \cfrac{\vec{r} + \vec{a}}{r^2 + a^2+2(\vec{r}, \vec{a})}\right)\approx\\ &\approx\cfrac{\kappa}{2\pi\varepsilon_0r^2}\left(\vec{r} - (\vec{r} + \vec{a})\left(1 - 2\cfrac{(\vec{r},\vec{a})}{r^2}\right)\right) \approx \cfrac{\kappa}{2\pi\varepsilon_0r^2}\left( 2\cfrac{\vec{r}(\vec{r},\vec{a})}{r^2} - \vec{a}\right) = \\ &= \cfrac{1}{2\pi\varepsilon_0r^2}\left( 2\cfrac{\vec{r}(\vec{r},\vec{p})}{r^2} - \vec{p}\right)\end{aligned}\]
+
+\qbox{A4}{Show that the field distribution in the space outside the cylinder is the superposition of the uniform external field $\vec E_0$ and the field of a dipole line with linear dipole moment density $\vec p$. Use the expression for the field of a dipole line in vacuum. Determine $\vec p$. Express the answer in terms of $\varepsilon_1$, $\varepsilon_2$, $\vec E_0$, $\varepsilon_0$, $R$. The value of $\vec p$ you find includes both the dipole moment of the cylinder and the dipole moment of the polarization charges of the medium.}{0.6}
+
+We write the conditions for the components of the electric field at the medium--cylinder boundary:
+\[\begin{cases}E_{\tau2}=E_{\tau2}\\
+\varepsilon_1E_{n1}=\varepsilon_2E_{n2}\end{cases}\]
+Assuming that the field outside is the superposition of the external uniform field and the dipole field, and that the field inside is uniform and codirectional with $\vec E_0$, we rewrite the previous system of equations:
+\[\begin{cases}E_{in}\sin\theta=E_0\sin\theta-\dfrac{p\sin\theta}{2\pi \varepsilon_0R^2}\\\varepsilon _1E_{in}\cos\theta=\varepsilon _2\left(E_0\cos\theta+\dfrac{p\cos\theta}{2\pi \varepsilon_0R^2}\right),\end{cases}\]
+For $\vec p=2\pi\varepsilon_0\vec E_0R^2\cfrac{\varepsilon_1-\varepsilon_2}{\varepsilon_1+\varepsilon_2}$ the conditions written above are satisfied at every point of the cylinder, so, by the uniqueness theorem, this solution is correct.
+\ans{\[\vec p=2\pi\varepsilon_0\vec E_0R^2\cfrac{\varepsilon_1-\varepsilon_2}{\varepsilon_1+\varepsilon_2}\]}
+
+\qbox{A5}{Determine the dependence of the electric field $\vec E(\vec r)$ in all space. Express the answer in terms of $\varepsilon_1$, $\varepsilon_2$, $\vec E_0$, $\vec r$.}{0.3}
+
+Substituting the value of $\vec p$ found above, we obtain the field distribution in all space.
+\ans{inside the cylinder ($r \leq R$): \[\vec{E}_1 = \frac{2\varepsilon_2}{\varepsilon_1 + \varepsilon_2} \vec{E}_0;\]outside the cylinder ($r > R$): \[\vec{E} = \vec{E}_0 + \frac{\varepsilon_1 - \varepsilon_2}{\varepsilon_1 + \varepsilon_2} R^2\left(\frac{2(\vec{r}\vec{E}_0) \vec{r}}{r^4}-\dfrac{ \vec{E}_0}{r^2}\right).\]}
+
+\qbox{A6}{Let the conductivity and the permittivity of the cylinder be $\lambda_1$, $\varepsilon_1$, and those of the surrounding medium $\lambda_2$, $\varepsilon_2$. The electric field far from the cylinder is $\vec E_0$. The current distribution has fully settled. It is known that the field outside the cylinder is still the superposition of the external field and the dipole field, and the field inside the cylinder is uniform. However, now a distribution of free (not related to polarization) charges with density $\sigma_f(\theta)$ appears on the surface of the cylinder. Determine the volume current density $\vec{j_1}$ inside the cylinder and the surface charge density $\sigma_f(\theta)$ as a function of the angle $\theta$. The direction of $\vec E_0$ corresponds to $\theta=0$.
+
+\textbf{Note}: in a conducting medium the volume current density is related to the electric field by $\vec j=\lambda\vec E$, where $\lambda$ is the conductivity of the medium.
+
+\textbf{Note}: the boundary conditions for the normal components of the electric field can be obtained by considering the normal components of the current density at the boundary between the cylinder and the medium. No surface currents flow along the cylinder.}{1.0}
+
+We write the new boundary conditions taking into account the currents and charges.
+
+Condition on the currents:
+\[\lambda_1 E_{n1} = j_{n1} = j_{n2} = \lambda_2 E_{n2}\]
+Condition on the tangential components of the field:
+\[E_{\tau1} = E_{\tau2}\]
+On close inspection, a portion of the boundary can be considered flat and the charge on it constant; then, writing Gauss's theorem for the electric displacement vector, we obtain:
+\[-\varepsilon_0\varepsilon_1E_{n1} + \varepsilon_0\varepsilon_2E_{n2} = \sigma_f\]
+Substituting the form of the field into the first two conditions, we obtain the system
+\[\begin{cases}E_{in}\sin\theta=E_0\sin\theta-\dfrac{p\sin\theta}{2\pi \varepsilon_0R^2}\\\varepsilon _1E_{in}\cos\theta=\varepsilon _2\left(E_0\cos\theta+\dfrac{p\cos\theta}{2\pi \varepsilon_0R^2}\right),\end{cases}\]
+which is analogous to A4:
+\[\vec p=2\pi\varepsilon_0\vec E_0R^2\cfrac{\lambda_1-\lambda_2}{\lambda_1+\lambda_2}\]\[\vec{E}_{\text{in}} = \frac{2\lambda_2}{\lambda_1 + \lambda_2} \vec{E}_0\]
+We substitute these expressions into the boundary condition for $\sigma_f$:
+\[\sigma_f = -\varepsilon_0\varepsilon _1\frac{2\lambda_2}{\lambda_1 + \lambda_2} E_0\cos\theta+\varepsilon_0\varepsilon _2\left(E_0+E_0\cfrac{\lambda_1-\lambda_2}{\lambda_1+\lambda_2}\right)\cos\theta\]
+We obtain the answer:
+\ans{\[\sigma_f = 2\varepsilon_0E_0\cfrac{\varepsilon_2\lambda_1 - \varepsilon_1\lambda_2}{\lambda_1 + \lambda_2}\cos\theta\]\[\vec{j_1} = \frac{2\lambda_1\lambda_2}{\lambda_1 + \lambda_2} \vec{E}_0\]}
+
+\qbox{A7}{Now let the cylinder be perfectly conducting, and let the conductivity of the surrounding medium be $\lambda_2$ and its permittivity $\varepsilon_2$. There is no external electric field. The initial charge of the cylinder is $q_0$. Find the dependence of the charge of the cylinder $q(t)$ on time. Obtain an expression for the time $\tau_2$ in which the charge of the cylinder decreases by a factor of 2. Express the answers in terms of $\lambda_2$, $\varepsilon_0$, $\varepsilon_2$.}{0.7}
+
+Since $\vec{j} = \lambda_2\vec{E}$, the total current flowing off the cylinder is $I = \lambda_2\Phi$. We obtain:
+\[-\dot{q} = \lambda_2\cfrac{q}{\varepsilon_0\varepsilon_2} \Rightarrow q = q_0e^{-\frac{\lambda_2t}{\varepsilon_0\varepsilon_2}}\]
+We obtain the answer:
+\ans{\[\tau_2 = \cfrac{\varepsilon_0\varepsilon_2}{\lambda_2}\ln(2)\]}
+
+%================ PART B
+\parthead{Part B}
+
+\qbox{B1}{Write the relation between the tangential components of the electric fields at the boundary between the medium and the cylinder.}{0.1}
+
+From the condition that the electric field is a potential field:
+\ans{\[E_{\tau1} = E_{\tau2}\]}
+
+\qbox{B2}{As the cylinder moves, the free charges on its surface rotate together with it. Therefore a surface current density $i(\theta)$ appears on the surface of the cylinder. Express it in terms of $\omega$, $R$ and the free charge density. The quantity $i(\theta)$ is considered positive if the current is directed towards increasing $\theta$.}{0.5}
+
+\ans{\[i(\theta) = R\omega\sigma_f(\theta)\]}
+
+\qbox{B3}{Consider a small area of the cylinder surface corresponding to the interval of angles $(\theta_0,\theta_0+\mathrm{d}\theta)$, with area $\mathrm{d}S=RL\,\mathrm{d}\theta$. Through the boundary $\theta=\theta_0$ charge flows into it due to $i(\theta_0)$, and through the boundary $\theta=\theta_0+\mathrm{d}\theta$ current flows out due to $i(\theta_0+\mathrm{d}\theta)$. Also, a normal current with density $j_{1n}$ flows into it, and a normal current with density $j_{2n}$ flows out. In the steady state the total charge of the region under consideration does not change. Write the relation between the currents $i(\theta_0)$, $i(\theta_0+\mathrm{d}\theta)$, $j_{1n}$, $j_{2n}$ that follows from the law of charge conservation. The answer may also contain $R$ and $\mathrm{d}\theta$.}{0.7}
+
+From the law of charge conservation we obtain the relation:
+\[Li(\theta_0) - Li(\theta_0 + d\theta) + dSj_{1n} -dSj_{2n} = 0\]
+Expanding $dS$, we obtain:
+\ans{\[i(\theta_0) - i(\theta_0 + d\theta) + R(j_{1n} -j_{2n})d\theta = 0\]}
+
+\qbox{B4}{Into the relation from the previous question, substitute the expressions for the normal currents in terms of the normal components of the electric field, and for the surface currents in terms of the charge density. Obtain the relation between $E_{1n}$, $E_{2n}$, $\omega$, $\lambda_1$, $\lambda_2$, $\partial\sigma_f/\partial\theta$.}{0.5}
+
+Letting $d\theta$ tend to zero, we obtain:
+\[-L\dfrac{\partial i}{\partial \theta}(\theta_0) + RL(j_{1n} -j_{2n}) = 0\]
+We derive the answer by expanding $i$ and taking into account that $\vec j=\lambda \vec E$; we get:
+\ans{\[-\omega\dfrac{\partial \sigma_f}{\partial \theta}+ \lambda_1E_{1n} - \lambda_2E_{2n} = 0\]}
+
+\qbox{B5}{Express the free charge density $\sigma_f$ in terms of the components of the electric field near the boundary. Using the results of question \textbf{B4}, obtain from this a relation only between the electric field components $E_{1n}$, $E_{2n}$ and their derivatives with respect to $\theta$. The answer may also contain $\varepsilon_1$, $\lambda_1$, $\varepsilon_2$, $\lambda_2$, $\omega$.}{0.4}
+
+From the previous question:
+\[-\omega\dfrac{\partial \sigma_f}{\partial \theta}+ \lambda_1E_{1n} - \lambda_2E_{2n} = 0\]
+We write the boundary condition for the electric displacement vector:
+\[-\varepsilon_0\varepsilon_1E_{n1} + \varepsilon_0\varepsilon_2E_{n2} = \sigma_f\]
+differentiate it and substitute $\dfrac{\partial \sigma_f}{\partial \theta}$:
+\ans{\[\left(\lambda_1+\omega\varepsilon_1\varepsilon_0\dfrac{\partial}{\partial \theta}\right)E_{1n}=\left(\lambda_2+\omega\varepsilon_2\varepsilon_0\dfrac{\partial}{\partial \theta}\right)E_{2n}\]}
+
+\qbox{B6}{Show that the expressions for the complex permittivities can be written as
+\[
+\varepsilon_1^*=\varepsilon_1+\frac{i\lambda_1}{\varepsilon_0\omega},\qquad\varepsilon_2^*=\varepsilon_2+\frac{i\lambda_2}{\varepsilon_0\omega}.
+\]
+\textbf{From here on these formulas may be used without proof.}
+
+\textbf{Note:} Since the cylinder rotates with angular velocity $\omega$, $\mathrm{d}\theta/\mathrm{d}t=+\omega$, and the derivative with respect to the angle $\theta$ can be expressed through the time derivative in the rotating frame of reference.}{0.5}
+
+In the frame of reference of the cylinder, the field rotates with angular velocity $-\omega$. Therefore $\dfrac{\partial}{\partial \theta}=\dfrac{1}{\omega}\dfrac{\partial}{\partial t}=\dfrac{-i\omega}{\omega}=-i$.
+
+The boundary condition:
+\[\left(\lambda_1-i\omega\varepsilon_1\varepsilon_0\right)E_{1n}=\left(\lambda_2-i\omega\varepsilon_2\varepsilon_0\right)E_{2n}\]
+Hence:
+\ans{\[\varepsilon_1^*=\varepsilon_1+\dfrac{i\lambda_1}{\omega\varepsilon_0}\]\[\varepsilon_2^*=\varepsilon_2+\dfrac{i\lambda_2}{\omega\varepsilon_0}\]}
+
+\qbox{B7}{Determine the complex amplitude of the linear dipole moment density of the cylinder $\vec p^{\,*}$. Express the answer in terms of $\varepsilon_1$, $\lambda_1$, $\varepsilon_2$, $\lambda_2$, $\omega$, $\varepsilon_0$, $R$, $\vec E_0^*$.}{0.5}
+
+As in the electrostatic case of part \textbf{A}, we can write the answer by substituting the complex permittivities. Hence we have:
+\[\vec p^*=2\pi\varepsilon_0\vec{E}_0^*R^2\dfrac{\varepsilon_1^*-\varepsilon_2^*}{\varepsilon_1^*+\varepsilon_2^*}=2\pi\varepsilon_0\vec{E}_0^*R^2\dfrac{\varepsilon_1-\varepsilon_2+\dfrac{i(\lambda_1-\lambda_2)}{\omega\varepsilon_0}}{\varepsilon_1+\varepsilon_2+\dfrac{i(\lambda_1+\lambda_2)}{\omega\varepsilon_0}}\]
+\ans{\[\vec p^*=2\pi\varepsilon_0\vec{E}_0^*R^2\dfrac{\varepsilon_1-\varepsilon_2+\dfrac{i(\lambda_1-\lambda_2)}{\omega\varepsilon_0}}{\varepsilon_1+\varepsilon_2+\dfrac{i(\lambda_1+\lambda_2)}{\omega\varepsilon_0}}\]}
+
+\qbox{B8}{Determine the projections of the vector $\vec p$ onto the $x$ and $y$ axes in the laboratory frame of reference.}{0.8}
+
+We express $p_x$:
+\[p_x=\operatorname{Re}{(\vec p^*,\vec e_x)}\]
+The expression for $p_y$ is analogous:
+\[p_y=\operatorname{Re}{(\vec p^*,\vec e_y)}\]
+We use the fact that $\vec{E}_0^* =E_0(\vec e_x-i\vec e_y)$. We transform the expression from the previous question:
+\[\begin{aligned}\vec p^*&=2\pi\varepsilon_0\vec{E}_0^*R^2\dfrac{\left(\varepsilon_1-\varepsilon_2+\dfrac{i(\lambda_1-\lambda_2)}{\omega\varepsilon_0}\right)\left(\varepsilon_1+\varepsilon_2-\dfrac{i(\lambda_1+\lambda_2)}{\omega\varepsilon_0}\right)}{(\varepsilon_1+\varepsilon_2)^2+\dfrac{(\lambda_1+\lambda_2)^2 }{\omega^2\varepsilon_0^2}} =\\&= 2\pi\varepsilon_0\vec{E}_0^*R^2\dfrac{\varepsilon_1^2 - \varepsilon_2^2 + \dfrac{(\lambda_1^2-\lambda_2^2)}{\omega^2\varepsilon_0^2} + 2i\dfrac{\lambda_1\varepsilon_2 -\lambda_2\varepsilon_1}{\omega\varepsilon_0}}{(\varepsilon_1+\varepsilon_2)^2+\dfrac{(\lambda_1+\lambda_2)^2}{\omega^2\varepsilon_0^2}}\end{aligned}\]
+and we obtain the answers:
+\ans{\[p_x=2\pi R^2\varepsilon_0E_0\dfrac{\omega^2\varepsilon_0^2(\varepsilon_1^2-\varepsilon_2^2)+\lambda_1^2-\lambda_2^2 }{(\sigma_1 + \sigma_2)^2 + (\omega \varepsilon_0)^2 (\varepsilon_1 + \varepsilon_2)^2},\]\[p_y=-4\pi\omega R^2\varepsilon_0^2E_0\dfrac{(\varepsilon_1\lambda_2-\varepsilon_2\lambda_1) }{(\lambda_1 + \lambda_2)^2 + (\omega \varepsilon_0)^2 (\varepsilon_1 + \varepsilon_2)^2}\]}
+
+\qbox{B9}{Determine the projection onto the $z$ axis of the torque $M_E$ acting on the cylinder (together with the polarization charges of the medium surrounding it) from the external electric field. Express the answer in terms of $E_0$, $\varepsilon_0$, $\omega$, $\varepsilon_1$, $\lambda_1$, $\varepsilon_2$, $\lambda_2$, $R$, $L$.}{0.6}
+
+The total effective dipole moment of the cylinder equals $\vec pL$, so:
+\[\vec M=[\vec p,\vec E_0]L\]
+We express $M_z$:
+\[M_z=-p_yE_0L=4\pi\omega LR^2\varepsilon_0^2E_0^2\dfrac{(\varepsilon_1\lambda_2-\varepsilon_2\lambda_1) }{(\lambda_1 + \lambda_2)^2 + (\omega \varepsilon_0)^2 (\varepsilon_1 + \varepsilon_2)^2}\]
+\ans{\[M_z=4\pi\omega LR^2\varepsilon_0^2E_0^2\dfrac{(\varepsilon_1\lambda_2-\varepsilon_2\lambda_1) }{(\lambda_1 + \lambda_2)^2 + (\omega \varepsilon_0)^2 (\varepsilon_1 + \varepsilon_2)^2}\]}
+
+\qbox{B10}{For a certain relation between the parameters of the system, the torque obtained above causes a further increase in the angular velocity of the cylinder. State the relation between the parameters for which this is possible.}{0.4}
+
+Rotation is possible when $M_z>0$, which corresponds to the relation:
+\[\varepsilon_2/\lambda_2<\varepsilon_1/\lambda_1\]
+Note that this expression is not accidental. Its physical meaning is that the characteristic discharge time of the medium is shorter than the characteristic discharge time of the cylinder, so a delay in re-polarization can occur, and this is what causes the rotation.
+\ans{\[\varepsilon_2/\lambda_2<\varepsilon_1/\lambda_1\]}
+
+%================ PART C
+\parthead{Part C}
+
+\qbox{C1}{The torque can be written as $M_\eta=-\alpha\eta^a\omega^bR^cL^d$, where $\alpha$ is a dimensionless constant. Using dimensional analysis and physical considerations, determine the exponents $a$, $b$, $c$, $d$.}{0.7}
+
+There is no motion of the liquid along the $z$ axis, so by symmetry the motion of the liquid elements does not depend on $z$ at all. The lateral surface area of the cylinder is proportional to $L$, and the distance from the point of application of the force to the axis does not depend on $L$; therefore:
+\ans{\[d=1\]}
+
+To find the remaining exponents we use dimensional analysis:
+\[\mathrm{N}\cdot \mathrm{m}=(\mathrm{N}\cdot \mathrm{m}^{-2}\cdot \mathrm{s})^a\cdot \mathrm{s}^{-b}\cdot \mathrm{m}^{c}\cdot \mathrm{m}\]
+Equating the exponents of newtons, we obtain:
+\ans{\[a=1\]}
+
+Equating the exponents of seconds, we obtain:
+\ans{\[b=1\]}
+
+Equating the exponents of metres, we obtain:
+\ans{\[c=2\]}
+
+\qbox{C2}{Find the torque of the viscous friction forces $M$ acting on the outer side of a cylindrical layer of liquid of radius $r$, where $r>R$. Express the answer in terms of $\eta$, $r$, $L$, $\frac{\partial\omega}{\partial r}$.}{0.3}
+
+The torque acting on a thin cylindrical layer of liquid:
+\[M =\tau_{\theta z}\cdot S\cdot r= 2\pi \eta r^3L \frac{\partial \omega}{\partial r}\]
+\ans{\[M =\tau_{\theta z}\cdot S\cdot r= 2\pi \eta r^3L \frac{\partial \omega}{\partial r}\]}
+
+\qbox{C3}{Determine the coefficient $\alpha$ in the formula for the torque $M_\eta$.}{1.2}
+
+Since each element of the liquid rotates uniformly, the torque acting on the outer side of a layer of liquid equals the torque with which this layer acts on the layer below it, i.e.\ $M = M_\eta = \operatorname{const}$.
+
+We separate the variables and integrate this equation:
+\[\cfrac{M_\eta}{2\pi \eta L} \cfrac{dr}{r^3}= d\omega\]
+Since $\omega(r\to\infty)=0$ and $\omega(R) = \omega_0$,
+\[\cfrac{M_\eta}{2\pi \eta L} \int^{R}_{\infty}\cfrac{dr}{r^3}= \omega_0\]
+We write the final expression:
+\ans{\[M_{\eta}=-4\pi\omega_0\eta LR^2\]}
+
+\qbox{C4}{Give the cylinder a small angular velocity $\delta\omega$. If the external electric field exceeds some critical value, $E_0>E_{cr}$, the angular velocity will increase. Express the critical field $E_{cr}$ in terms of $\varepsilon_1$, $\varepsilon_2$, $\varepsilon_0$, $\eta$, $\lambda_1$, $\lambda_2$, $\alpha$.}{0.3}
+
+The condition for the minimum is $\omega_0=0$. Neglecting the term with $\omega^2$ in the denominator, we obtain:
+\ans{\[E_{cr}=\sqrt{\dfrac{\alpha\eta}{4\pi\varepsilon_0^2}\dfrac{(\lambda_1+\lambda_2)^2}{(\varepsilon_1\lambda_2-\varepsilon_2\lambda_1)}}\]}
+
+\qbox{C5}{Let $E_0>E_{cr}$. Determine the steady-state angular velocity of the cylinder $\omega_0$.
+
+Express the answer in terms of $E_0$, $E_{cr}$, $\varepsilon_0$, $\varepsilon_1$, $\lambda_1$, $\varepsilon_2$, $\lambda_2$.}{0.5}
+
+The condition for the velocity to become steady:
+\[M_z+M_{\eta}=0\]
+Hence we obtain:
+\ans{\[\omega_0=\dfrac{\sqrt{\dfrac{(\varepsilon_1\lambda_2-\varepsilon_2\lambda_1)\varepsilon_0^2E_0^2}{\eta}-(\lambda_1+\lambda_2)^2}}{\varepsilon_0(\varepsilon_1+\varepsilon_2)}\]}
+
+\end{document}

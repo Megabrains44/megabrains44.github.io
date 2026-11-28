@@ -1,5 +1,4 @@
 \documentclass[11pt,a4paper]{article}
-% Shared preamble for RuPhO English problem statements (match T1 2026 style).
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -8,12 +7,9 @@
 \usepackage{microtype}
 \usepackage{caption}
 \usepackage{hyperref}
-
 \captionsetup{font=small,labelfont=bf,skip=6pt}
-
 \setlist[itemize]{leftmargin=1.2cm}
 \setlist[enumerate]{leftmargin=1.2cm}
-
 \newcommand{\problembox}[3]{%
   \par\addvspace{0.42em}%
   \noindent
@@ -21,19 +17,286 @@
   \setlength{\fboxrule}{0.95pt}%
   \fbox{%
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-      \textbf{#1}\hfill\textbf{#3}\par\smallskip
+      \noindent\textbf{#1}\hfill\textbf{#3}\par\smallskip
       #2
     \end{minipage}%
   }%
   \par\addvspace{0.32em}%
 }
 
-\title{\textbf{Pop-up bubbles --- Solution}}
-\author{\normalsize X25 (2025) — English translation}
+\title{\textbf{Pop-up bubbles --- Solutions}}
+\author{\normalsize X25 (2025) --- English translation}
 \date{}
 \begin{document}
 \maketitle
-X25 (2025) — English translation
+
+Air bubbles floating in a liquid take on shapes that depend strongly on their volume --- from nearly
+spherical to disk-like. We model them as slightly deformed spheres, ignore compressibility and
+viscosity of the liquid, and neglect gravity in Parts A and B.
+
+\section*{Part A. Well forgotten old (5.0 points)}
+
+A ball of radius $R$ moves at speed $\vec{v}_0$ in an incompressible, inviscid fluid of density $\rho$.
+In points A1--A9 we work in the frame attached to the ball; fluid velocity there is $\vec{v}_{\mathrm{rel}}$.
+
+\problembox{A1}{%
+  What is the flux of $\vec{v}_{\mathrm{rel}}$ through an arbitrary closed surface not intersecting the ball?
+  Justify your answer.\\[4pt]
+  \textit{Solution:} By incompressibility the mass inside any closed surface is constant:
+  $0 = \frac{dm}{dt} = \oint\rho\,\vec{v}_{\mathrm{rel}}\cdot d\vec{S} = \rho\,\Phi$.\\[2pt]
+  \textbf{Answer:} $\Phi = 0$
+}{0.30}
+
+\problembox{A2}{%
+  What is the normal component $v_{\mathrm{rel},n}$ on the ball surface?\\[4pt]
+  \textit{Solution:} The ball is rigid and stationary in its own frame, so fluid cannot penetrate it.\\[2pt]
+  \textbf{Answer:} $v_{\mathrm{rel},n} = 0$
+}{0.10}
+
+\problembox{A3}{%
+  What is $\vec{v}_\infty$, the relative fluid velocity at infinite distance?\\[4pt]
+  \textit{Solution:} Thomson's theorem gives $\nabla\times\vec{v}_{\mathrm{rel}}=0$; A1 gives
+  $\nabla\cdot\vec{v}_{\mathrm{rel}}=0$. In the lab frame the fluid is at rest at infinity,
+  so in the ball frame
+  $\vec{v}_{\mathrm{rel}}(\infty) = -\vec{v}_0$.
+}{0.10}
+
+\problembox{A4}{%
+  Consider a superconducting body in uniform field $\vec{B}_0$. Write the circulation of $\vec{B}$
+  along a contour not intersecting the superconductor, the flux through a closed surface not
+  intersecting it, and the boundary conditions.\\[4pt]
+  \textit{Solution:} From Maxwell's equations (no free currents outside):
+  $\nabla\times\vec{B}=0$, $\nabla\cdot\vec{B}=0$.
+  Boundary conditions: $B_n=0$ on the superconductor surface (Meissner effect);
+  $\vec{B}(\infty)=\vec{B}_0$.
+}{0.40}
+
+\problembox{A5}{%
+  Place a superconducting ball of radius $R$ in uniform field $\vec{B}_0$. Find $\vec{B}(\vec{r})$
+  outside the ball. Express in terms of $\vec{B}_0$, $\vec{r}$, $R$.\\[4pt]
+  \textit{Solution:} The solution is a uniform field plus a dipole. From $B_n=0$ on the surface
+  one finds the magnetic moment $\vec{m}=-\frac{2\pi R^3}{\mu_0}\vec{B}_0$, giving
+  (with $\hat{r}=\vec{r}/r$):\\[2pt]
+  \textbf{Answer:}
+  \[\vec{B} = \vec{B}_0 + \frac{R^3}{2r^3}\Bigl(3(\vec{B}_0\cdot\hat{r})\hat{r} - \vec{B}_0\Bigr)\]
+}{0.80}
+
+\problembox{A6}{%
+  Using the previous results, find $\vec{v}_{\mathrm{rel}}(\vec{r})$.\\[4pt]
+  \textit{Solution:} The equations for $\vec{v}_{\mathrm{rel}}$ are identical to those for $\vec{B}$
+  with $\vec{B}_0\to -\vec{v}_0$.\\[2pt]
+  \textbf{Answer:}
+  \[\vec{v}_{\mathrm{rel}}(\vec{r}) = -\vec{v}_0 + \frac{R^3}{2r^3}
+    \Bigl(3(\vec{v}_0\cdot\hat{r})\hat{r} - \vec{v}_0\Bigr)\cdot(-1)
+    = -\vec{v}_0 + \frac{R^3}{2r^3}\vec{v}_0 - \frac{3R^3(\vec{v}_0\cdot\hat{r})\hat{r}}{2r^3}\]
+  or equivalently $\vec{v}_{\mathrm{rel}}(\vec{r}) = -\vec{v}_0\Bigl(1-\frac{R^3}{2r^3}\Bigr)
+    + \frac{3R^3(\vec{v}_0\cdot\hat{r})}{2r^3}\hat{r}$\,.
+}{0.20}
+
+\problembox{A7}{%
+  For stationary, incompressible, inviscid flow through a thin tube with pressure $p$, potential
+  energy per unit mass $\varphi$, and speed $v$, show using energy and mass conservation that
+  $\varphi + p/\rho + v_{\mathrm{rel}}^2/2 = \mathrm{const}$ (Bernoulli equation).\\[4pt]
+  \textit{Solution:} In the ball frame the flow is stationary so streamlines are fixed.
+  Consider a streamtube between points 1 and 2. In time $dt$, mass $dm$ flows in at 1 and out at 2.
+  Work done by pressure forces: $(p_1-p_2)\,dm/\rho$.
+  This equals the change in kinetic plus potential energy of $dm$:
+  $(v_2^2-v_1^2)/2 + (\varphi_2-\varphi_1)$.
+  Rearranging gives Bernoulli.
+}{0.40}
+
+\problembox{A8}{%
+  With pressure $p_0$ at infinity, find $p(\theta)$ on the ball surface. Express in terms of
+  $p_0$, $\rho$, $v_0$, $\theta$ (angle between $\vec{r}$ and $\vec{v}_0$).\\[4pt]
+  \textit{Solution:} At $r=R$ with $\vec{v}_0\cdot\hat{r}=v_0\cos\theta$, the A6 formula gives
+  only a tangential component; its squared magnitude is
+  $v_{\mathrm{surf}}^2 = \tfrac{9}{4}v_0^2\sin^2\theta$.
+  Bernoulli between infinity and the surface (gravity neglected):\\[2pt]
+  \textbf{Answer:}
+  \[p(\theta) = p_0 + \frac{\rho v_0^2}{2}\!\Bigl(1 - \frac{9}{4}\sin^2\theta\Bigr)\]
+}{0.60}
+
+\problembox{A9}{%
+  Calculate the resultant of the pressure forces on the ball. Express in terms of $\vec{v}_0$, $R$, $\rho$.\\[4pt]
+  \textit{Solution:} $p(\theta)$ is symmetric front-to-back (even in $\theta$),
+  so the force component along $\vec{v}_0$ vanishes. All other components vanish by azimuthal symmetry.\\[2pt]
+  \textbf{Answer:} $\vec{F} = 0$ (d'Alembert's paradox).
+}{0.40}
+
+\problembox{A10}{%
+  Find the fluid velocity distribution $\vec{v}(\vec{r})$ in the lab frame.\\[4pt]
+  \textit{Solution:} Add $\vec{v}_0$ to A6.\\[2pt]
+  \textbf{Answer:}
+  \[\vec{v}(\vec{r}) = \frac{3R^3(\vec{v}_0\cdot\hat{r})\hat{r}}{2r^3}
+    - \frac{R^3\vec{v}_0}{2r^3}\]
+}{0.10}
+
+\problembox{A11}{%
+  What is the kinetic energy $E_k$ of the fluid in the lab frame? Express in terms of $\rho$, $R$, $v_0$.\\[4pt]
+  \textit{Solution:} Compute $\int\frac{\rho}{2}v^2\,dV$ in spherical coordinates.
+  Using $v^2 = \frac{v_0^2 R^6}{4r^6}(1+3\cos^2\theta)$ and
+  $\int_R^\infty r^{-4}dr = \frac{1}{3R^3}$,
+  $\int_0^\pi\sin\theta(1+3\cos^2\theta)d\theta = 4$:\\[2pt]
+  \textbf{Answer:}
+  \[E_k = \frac{\pi\rho R^3 v_0^2}{3}\]
+}{0.80}
+
+\problembox{A12}{%
+  Find the added mass $\mu$. Express in terms of $\rho$, $R$.\\[4pt]
+  \textit{Solution:} From $E_k = \mu v_0^2/2$:\\[2pt]
+  \textbf{Answer:}
+  \[\mu = \frac{2\pi\rho R^3}{3}\]
+}{0.20}
+
+\problembox{A13}{%
+  A ball moves with velocity $\vec{v}_0$ and acceleration $\vec{a}_0$. Using the fluid momentum,
+  obtain the force $\vec{F}$ on the ball from the fluid. Express in terms of $\rho$, $R$, $\vec{a}_0$.\\[4pt]
+  \textit{Solution:} By Newton's third law the force on the fluid from the ball is $-\vec{F}$.
+  Newton's second law for the fluid: $-\vec{F}=d\vec{p}/dt=\mu\vec{a}_0$.\\[2pt]
+  \textbf{Answer:}
+  \[\vec{F} = -\mu\vec{a}_0 = -\frac{2\pi\rho R^3}{3}\,\vec{a}_0\]
+}{0.30}
+
+\problembox{A14}{%
+  Obtain the curvature $K(\theta)$ of the bubble surface. Use $p_{in}$, $p_0$, $\rho$, $\theta$, $v_0$.
+  Note: $K=1/R_1+1/R_2$, $\Delta p=\sigma K$.\\[4pt]
+  \textit{Solution:} The Laplace pressure equals the pressure difference across the interface.
+  With inside pressure $p_{in}$ and outside pressure $p(\theta)$ from A8:
+  $\sigma K = p_{in} - p(\theta)$.\\[2pt]
+  \textbf{Answer:}
+  \[K = \frac{1}{\sigma}\!\Bigl(p_{in} - p_0 - \frac{\rho v_0^2}{2}
+    + \frac{9\rho v_0^2}{8}\sin^2\theta\Bigr)\]
+}{0.30}
+
+\section*{Part B. Effect of speed on bubble deformation (2.5 points)}
+
+We consider an ellipsoid from compressing a sphere of radius $a$ along the $y$-axis by factor
+$k=b/a=1-\varepsilon$, $\varepsilon\ll 1$. The exact radii of curvature are
+$R_1(\theta)=\frac{a}{k}(\cos^2\theta+k^2\sin^2\theta)^{3/2}$ and
+$R_2(\theta)=\frac{a}{k}\sqrt{\cos^2\theta+k^2\sin^2\theta}$.
+
+\problembox{B1}{%
+  Find $B_1$ and $B_2$ in $R_1\approx R(1+A_1\varepsilon-B_1\varepsilon\sin^2\theta)$,
+  $R_2\approx R(1+A_2\varepsilon-B_2\varepsilon\sin^2\theta)$.\\[4pt]
+  \textit{Solution:} With $k=1-\varepsilon$, $a\approx R$, expand
+  $\cos^2\theta+k^2\sin^2\theta\approx 1-2\varepsilon\sin^2\theta$.
+  Then $R_1\approx R(1+\varepsilon)(1-3\varepsilon\sin^2\theta)\approx R(1+\varepsilon-3\varepsilon\sin^2\theta)$
+  giving $B_1=3$.
+  Similarly $R_2\approx R(1+\varepsilon)(1-\varepsilon\sin^2\theta)\approx R(1+\varepsilon-\varepsilon\sin^2\theta)$
+  giving $B_2=1$.\\[2pt]
+  \textbf{Answer:} $B_1 = 3$,\quad $B_2 = 1$
+}{0.60}
+
+\problembox{B2}{%
+  Find $K(\theta)$ to first order in $\varepsilon$. Express in terms of $R$, $\theta$.\\[4pt]
+  \textit{Solution:}
+  $K=\frac{1}{R_1}+\frac{1}{R_2}\approx\frac{1}{R}(1+B_1\varepsilon\sin^2\theta)
+  +\frac{1}{R}(1+B_2\varepsilon\sin^2\theta)$.\\[2pt]
+  \textbf{Answer:}
+  \[K(\theta) = \frac{1}{R}(2 + 4\varepsilon\sin^2\theta)\]
+}{0.20}
+
+\problembox{B3}{%
+  What is $\varepsilon$ for the bubble in A14? Express in terms of $v_0$, $R$, $\sigma$, $\rho$.\\[4pt]
+  \textit{Solution:} Equating $\Delta P=\sigma K$ and matching coefficients of $\sin^2\theta$:
+  $\frac{9\rho v_0^2}{8}=\frac{4\varepsilon\sigma}{R}$.\\[2pt]
+  \textbf{Answer:}
+  \[\varepsilon = \frac{9R\rho v_0^2}{32\sigma}\]
+}{0.60}
+
+\problembox{B4}{%
+  What is the eccentricity $e$ of the bubble? Express in terms of $v_0$, $R$, $\sigma$, $\rho$.\\[4pt]
+  \textit{Solution:}
+  $e=\sqrt{1-(b/a)^2}=\sqrt{1-(1-\varepsilon)^2}\approx\sqrt{2\varepsilon}$.\\[2pt]
+  \textbf{Answer:}
+  \[e \approx \sqrt{2\varepsilon} = \sqrt{\frac{9R\rho v_0^2}{16\sigma}}\]
+}{0.30}
+
+\problembox{B5}{%
+  A spherical bubble ($d=2$~mm) rises in water ($\rho=10^3$~kg/m$^3$, $\sigma=72\cdot10^{-3}$~N/m).
+  From the photographs, calculate the speed in the last three frames and the acceleration $a$.\\[4pt]
+  \textit{Solution:} Measuring centre-to-centre distances between consecutive frames using the
+  horizontal bubble diameter ($\approx d=2$~mm) as a scale bar gives $l_{23}\approx2.8$~mm.
+  From kinematics and eccentricity measurements:\\[2pt]
+  \textbf{Answer:}
+  \[v_1 = 17~\text{cm/s},\quad v_2 = 26~\text{cm/s},\quad v_3 = 32~\text{cm/s},
+    \quad a = 6~\text{m/s}^2\]
+}{0.80}
+
+\section*{Part C. Dynamics of Bubble Motion (1.5 points)}
+
+Newton's law for the bubble (air mass neglected):
+$0 = \frac{4}{3}\pi R^3\rho g - \mu a - \pi R^2\rho v^2$,
+with added mass $\mu=\frac{2}{3}\pi R^3\rho$ and turbulent drag $F_{\mathrm{tr}}=-\pi R^2\rho v^2$.
+
+\problembox{C1}{%
+  What is the acceleration $a$ at the initial moment? Express in terms of $g$.\\[4pt]
+  \textit{Solution:} At $t=0$, $v=0$ so drag vanishes:
+  $0=\frac{4}{3}\pi R^3\rho g - \frac{2}{3}\pi R^3\rho\cdot a$, giving $a=2g$.\\[2pt]
+  \textbf{Answer:} $a = 2g$
+}{0.60}
+
+\problembox{C2}{%
+  Find the steady speed $v_{\max}$ and the value of $\varepsilon$ at steady speed.
+  Express in terms of $R$, $g$, $\rho$, $\sigma$.\\[4pt]
+  \textit{Solution:} At steady state $a=0$:
+  $\frac{4}{3}\pi R^3\rho g = \pi R^2\rho v_{\max}^2$,
+  so $v_{\max}=\sqrt{4Rg/3}$.
+  Then $\varepsilon=\frac{9R\rho v_{\max}^2}{32\sigma}=\frac{9R\rho}{32\sigma}\cdot\frac{4Rg}{3}
+  =\frac{3R^2\rho g}{8\sigma}$.\\[2pt]
+  \textbf{Answer:}
+  \[v_{\max} = \sqrt{\frac{4Rg}{3}},\qquad \varepsilon = \frac{3R^2\rho g}{8\sigma}\]
+}{0.30}
+
+\problembox{C3}{%
+  Calculate $v_{\max}$ and $\varepsilon$ for $\rho=10^3$~kg/m$^3$, $\sigma=72\cdot10^{-3}$~N/m,
+  $g=10$~m/s$^2$, $R=1$~mm. Is the model applicable?\\[4pt]
+  \textit{Solution:}
+  $v_{\max}=\sqrt{4\times10^{-3}\times10/3}\approx0.115$~m/s$=12$~cm/s.
+  $\varepsilon=\frac{3\times(10^{-3})^2\times10^3\times10}{8\times0.072}\approx5.2\times10^{-2}\ll1$.
+  Since $\varepsilon\ll1$, the small-deformation approximation is valid.\\[2pt]
+  \textbf{Answer:}
+  $v_{\max}=12$~cm/s;\quad $\varepsilon=5.2\times10^{-2}\ll1$ $\Rightarrow$ model is applicable.
+}{0.60}
+
+\section*{Part D. Cool Jellyfish Bubble (2.0 points)}
+
+For large bubbles the surface tension is weak; the bubble is modeled as a spherical cap of constant
+radius of curvature $R$ ($r\ll R$), with constant curvature $K=2/R$ and uniform air pressure $p_{in}$.
+
+\problembox{D1}{%
+  Prove that the water pressure at points on the bubble surface is constant.\\[4pt]
+  \textit{Solution:} The water pressure just outside is $p_{\mathrm{water}} = p_{in}-\sigma K$.
+  Both $p_{in}$ (uniform inside) and $K=2/R$ (constant curvature) are constant,
+  so $p_{\mathrm{water}}$ is constant over the surface.
+}{0.20}
+
+\problembox{D2}{%
+  Find $p(\theta)$ above the bubble surface using $\rho$, $v_0$, $g$, $R$, $\theta$, $h$
+  (depth of point $A$ below the free surface, $h\gg R$).\\[4pt]
+  \textit{Solution:} In the bubble's frame, apply Bernoulli along a streamline from the free surface
+  (pressure $p_0$, speed $v_0$ relative to bubble, height $h$ above $A$)
+  to a surface point at angle $\theta$ (speed $v_{\mathrm{surf}}=\tfrac{3}{2}v_0\sin\theta$,
+  height $R(1-\cos\theta)$ above $A$):
+  \[p_0+\rho g h+\tfrac{1}{2}\rho v_0^2
+    = p(\theta)+\tfrac{1}{2}\rho v_{\mathrm{surf}}^2+\rho g R(1-\cos\theta).\]
+  \textbf{Answer:}
+  \[p(\theta) = p_0 + \rho g h + \frac{\rho v_0^2}{2}
+    - \frac{9\rho v_0^2}{8}\sin^2\theta - \rho g R(1-\cos\theta)\]
+}{1.00}
+
+\problembox{D3}{%
+  Derive the steady-state bubble speed $v_0$. Calculate for $R=30$~cm, $g=10$~m/s$^2$.\\[4pt]
+  \textit{Solution:} From D1, $p(\theta)$ must be constant. Expanding D2 to second order in $\theta$:
+  the $\theta^2$ coefficient must vanish:
+  $\frac{9\rho v_0^2}{8} = \frac{\rho g R}{2}$,
+  giving $v_0=\sqrt{4gR/9}$.
+  For $R=0.30$~m: $v_0=\sqrt{4\times10\times0.30/9}=\sqrt{4/3}\approx1.15$~m/s.\\[2pt]
+  \textbf{Answer:}
+  \[v_0 = \sqrt{\frac{4gR}{9}} \approx 1.2~\text{m/s}\]
+}{0.80}
+
 \vspace{1em}
-\noindent\textit{Source:} \url{https://pho.rs/}
+\noindent\textit{Source:} \url{https://pho.rs/p/4196/s}
+
 \end{document}

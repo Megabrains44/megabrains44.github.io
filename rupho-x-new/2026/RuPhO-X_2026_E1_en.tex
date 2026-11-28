@@ -1,0 +1,292 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Coulomb's Law 2.0}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Equipment}
+\figc{figs/fig1.pdf}{Fig.\,1. Photograph of the equipment}{-2pt}
+
+\begin{enumerate}[leftmargin=17pt, labelsep=6pt, topsep=8pt, itemsep=1pt, parsep=0pt]
+\item Two long identical solenoids, each of mass $m=(170\pm2)$~g, with a single-layer winding and a ferromagnetic core of length $l=(19.6\pm0.1)$~cm and cross-sectional area $S=(1.08\pm0.02)$~cm$^2$. One of the solenoids contains a thermistor for measuring the temperature of the core.
+\item A stand with two rods and two crossbars. The stand must be fixed with a clamp; the points of contact of the clamp with the table must be padded with the pieces of cardboard provided, to avoid damaging the table.
+\item Thread (additional thread can be requested from the room supervisor without limit) and scissors.
+\item Wire for the thermistor (with green tips). It may be connected only to the multimeter in ohmmeter mode. \textbf{Accidentally connecting it to the power supply may destroy the thermistor.}
+\item Power supply with current and voltage indicators.
+\item Connecting wires.
+\item Tape measure and a 50~cm ruler.
+\item Multimeter in ohmmeter mode.
+\item Masking tape.
+\end{enumerate}
+
+\newpage
+
+\vspace*{-25.5pt}
+\parthead{Notes}
+\figc{figs/fig2.pdf}{Fig.\,2. End of the solenoid}{-4pt}
+
+\begin{enumerate}[leftmargin=17pt, labelsep=6pt, topsep=8pt, itemsep=2pt, parsep=0pt]
+\item Fig.~2 shows:
+\\ -- The hole for attaching the solenoid to the thread
+\\ -- The thermistor leads. \textbf{Do not press on the leads when connecting the wire!}
+\item The resistance of the thermistor depends linearly on temperature:
+\[R=R_0(1+\alpha t),\]
+where $R_0=101~\Omega$, $\alpha=0.00377~{}^\circ\mathrm{C}^{-1}$, and $t$ is the temperature of the thermistor in degrees Celsius ${}^\circ$C.
+\item Be careful when handling the solenoid: do not shake it, turn it over, drop it or press hard on its parts! \textbf{The casing and core of the solenoid are very fragile; if broken, the solenoid will not be replaced, and further measurements will be IMPOSSIBLE!}
+\item Do not touch the winding of the solenoid if it is heated to a high temperature! Touch only its ends.
+\item At the end of the experiment, to hand in your work you must wind the wires back into their ties! Wires may be pulled out of the sockets only by holding the plug, not the wire itself; otherwise the plug may be torn off.
+\end{enumerate}
+
+\vspace{6pt}
+The magnetic constant is $\mu_0=4\pi\cdot10^{-7}$~H/m.
+
+\newpage
+
+\vspace*{-25.5pt}
+\parthead{Theoretical introduction}
+\vspace{-10pt}
+\parthead{Magnetic materials}
+\noindent\begin{minipage}[t]{340pt}
+\setlength{\parindent}{15pt}\setlength{\parskip}{5.65pt}
+\noindent Some substances become magnetized in a magnetic field, i.e.\ they themselves become sources of a magnetic field. Such substances are called \textbf{magnetic materials} (magnets).
+
+When a magnetic material is magnetized, the arrangement of molecular currents becomes partially or completely ordered. Therefore a magnetized material can be represented as a system of tiny oriented currents (see Fig.~3). These currents form a certain surface current, which gives the material its magnetic properties.
+\end{minipage}\hfill
+\begin{minipage}[t]{140pt}\vspace{-26pt}\centering\includegraphics{figs/fig3.pdf}\\[6pt]{\fontsize{10}{12}\selectfont Fig.\,3. Molecular currents\\ in a magnetic material}\end{minipage}
+
+Recall that the \textbf{magnetic permeability} $\mu$ is the coefficient characterizing the relation between the magnetic induction $\vec B$ and the magnetic field strength $\vec H$ in a substance:
+\[\vec B=\mu\mu_0\vec H.\]
+Substances capable of strong magnetization are called \textbf{ferromagnets}. The magnetic permeability of ferromagnets is $\mu\gg1$.
+
+\parthead{Hysteresis}
+\figc{figs/fig4.pdf}{Fig.\,4. Ferromagnetic hysteresis loop}{-4pt}
+
+\medskip
+A demagnetized ferromagnet in a field changes its induction $B$ along the curve $OCA$. At $H=H_s$ saturation $B_s$ is reached, after which an increase in $H$ has almost no effect on $B$.
+
+As $H$ decreases from point $A$, the induction follows the curve $ACD$, and at $H=0$ a \textbf{residual induction} $B_r$ remains. It arises because, on demagnetization, the molecular currents do not fully return to their initial state in which they mutually compensate each other. As a result, some magnetization remains in the sample, directed in the same way as at saturation. To eliminate it, an external magnetic field of the opposite direction with strength $H_c$ must be applied, which is called the \textbf{coercive force}.
+
+\newpage
+
+At $H=-H_s$, saturation $-B_s$ is reached at point $C'$. The quantity $H_s$ is called the \textbf{saturation field strength}.
+
+When the field strength $H$ changes along the section $CDEC'FGC$, the magnetization curve describes a loop called the magnetic hysteresis loop. The hysteresis loop we have considered is the limiting one, that is, the saturation induction $B_s$ is reached during remagnetization of the sample. Any loop arising when the field changes within the range from $-H_0$ to $H_0$, where $H_0<H_s$, is not a limiting one (all the inner loops in Fig.~4).
+
+\vspace{26pt}
+\parthead{Magnetic charges}
+\figc{figs/fig5.pdf}{Fig.\,5. The simplest example of a magnetic dipole}{-4pt}
+
+\medskip
+By analogy with the electric case, a magnetic dipole can be represented as two magnetic charges $+q_m$ and $-q_m$ located at some distance from each other. Magnetic charges have not been detected experimentally and are used only as a convenient model for calculations. An example of a magnetic dipole is a solenoid, where the ``magnetic charges'' are concentrated at the ends (see Fig.~5). If the solenoid is long enough, the field outside it is practically equivalent to the field of two point magnetic charges at its ends. \textbf{The flux through the core of the solenoid equals the flux created by each of the magnetic charges:}
+\[\mu_0q_m=\oint\limits_{\Pi_\text{core}}(\vec B\cdot d\vec S).\]
+A single magnetic charge $q_m$ creates at a distance $r$ a field equal to
+\[B(r)=\frac{\mu_0q_m}{4\pi r^2}.\]
+The force of interaction between two magnetic charges $q_{m1}$, $q_{m2}$ located at a distance $r$ from each other is
+\[F=\frac{\mu_0q_{m1}q_{m2}}{4\pi r^2}.\]
+
+\vspace{-8pt}
+\parthead{Experiment}
+\noindent Assemble the setup shown in Fig.~6. Use the maximum suspension length (the solenoids should hang a small distance above the floor). The distance between the axes of the solenoids should be $(5.0\pm0.1)$~cm. Explicitly check that:
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=2pt, itemsep=1pt, parsep=0pt]
+\item The crossbars are parallel to each other and at the same height.
+\item The solenoids are parallel to each other, at the same height and not displaced relative to each other, and the distance between them equals the distance between the crossbars.
+\item The distance between the suspension points on the crossbar equals the distance between the suspension points at the ends of the solenoid.
+\end{enumerate}
+Show in the figure on the answer sheet for \textbf{A0} how you do this.
+
+\newpage
+
+\vspace*{-25.5pt}
+\parthead{Tips}
+\begin{enumerate}[leftmargin=17pt, labelsep=6pt, topsep=0pt, itemsep=1pt, parsep=0pt]
+\item Do the final adjustment only after connecting the wires, since they can affect the position of the solenoids.
+\item Connect the wires only after hanging the solenoids, to avoid twisting the wires and threads.
+\item The distance between the crossbars can be changed by rotating them simultaneously relative to the stand (see Fig.~7a).
+\item \textbf{IMPORTANT!} The wires have bending elasticity, because of which they exert an additional torque on the solenoids. It is normal that after adjusting the suspension to the crossbars the solenoids will not be parallel to each other. To adjust them:
+\\ -- Lead the wires along the crossbars near the suspension points, fixing them horizontally with several layers of masking tape (see Fig.~7b).
+\\ -- Check that the wires do not twist around the thread, do not twist with each other, and do not touch other objects (for example, the table).
+\\ -- You can carefully rotate the wire tips inserted into the solenoid about their axis to change the parasitic torque from the wires (see Fig.~7c).
+\end{enumerate}
+
+\figc{figs/fig6a.pdf}{Fig.\,6a}{12pt}
+
+\newpage
+
+\figc{figs/fig6b.pdf}{Fig.\,6b}{-16pt}
+\figc{figs/fig7a.pdf}{Fig.\,7a}{14pt}
+
+\newpage
+
+\noindent\hspace*{19pt}\begin{minipage}[t]{232pt}\centering\vspace{-17pt}\includegraphics{figs/fig7b.pdf}\\[6pt]{\fontsize{9}{11}\selectfont Fig.\,7b}\end{minipage}\hspace{25pt}%
+\begin{minipage}[t]{174pt}\centering\vspace{-17pt}\includegraphics{figs/fig7c.pdf}\\[6pt]{\fontsize{9}{11}\selectfont Fig.\,7c}\end{minipage}
+
+\vspace{10pt}
+\textbf{Uncertainties need to be estimated only in part A of this problem. Note that the measurements in part C take a lot of time!}
+
+\qbox{00}{\textbf{Warning!} The solenoids provided contain low-melting acrylic glass (melting point $140~{}^\circ\mathrm C$). During the experiment the resistance of the thermistor \textbf{MUST NOT exceed $145~\Omega$.}
+
+\textbf{Breaking the equipment by acting contrary to the instructions of the problem will lead to your disqualification from the round!}}{-20}
+
+\vspace{14pt}
+\parthead{Part A. Repulsion (10 points)}
+
+\qbox{A0}{Write down the distance $x_{0}$ between the axes of the solenoids when no current flows through them.
+
+\textbf{After assembling the setup, ask the room supervisor to photograph your setup.}
+
+The photograph must show:
+\begin{enumerate}[leftmargin=25pt, labelsep=6pt, topsep=1pt, itemsep=1pt, parsep=0pt]
+\item The solenoids, fixed on threads of the greatest possible length. \textbf{The solenoids must be parallel and horizontal!}
+\item The wires, led out through the top \textbf{near the suspension points of the solenoids (otherwise the wires will create an additional deflecting torque).}
+\end{enumerate}
+\textbf{The whole setup must be fixed and cannot be supported by hand!} \textbf{Warning!} If the assembly procedure is violated and the setup is deemed unsuitable for measurements, or if there is no photograph, \textbf{all questions involving measurements and data processing WILL BE GRADED 0 POINTS!}}{1.0}
+\qbox{A1}{Obtain a formula relating the repulsive force $F$ between the solenoids to the distance $x$ between them. Express this force in terms of the magnetic charges $q_m$ at the ends of the solenoids, the length of the solenoids $l$, $x$ and $\mu_0$.}{0.3}
+\qbox{A2}{Express the magnetic induction $B$ at the centre of the cores of the solenoids in terms of the distance $x$ between them, the mass of the solenoids $m$, the suspension length $L$, and other necessary quantities.}{0.2}
+
+\newpage
+
+\vspace*{-16.2pt}
+\qbox{A3}{Measure the dependence of the distance $x$ between the axes of the solenoids on the current $I$ flowing through each of the solenoids, varying the current in the range from $-5$~A to $+5$~A in steps of $0.2$~A, and for currents less than $0.6$~A in magnitude in steps of $0.15$~A.
+
+Since the magnetic permeability of the solenoid core depends on temperature, try to keep the temperature of the solenoids within $10~{}^\circ$C of room temperature during your measurements.}{5.0}
+\qbox{A4}{From the dependence obtained in \textbf{A3}, calculate the values of the magnetic induction $B$ inside the solenoid and of the magnetic field strength $H=nI$ inside the solenoid, where $n$ is the number of turns per unit length of the solenoid and $I$ is the current through the solenoid. Plot the graph of $B(H)$ for currents $I$ from $-5$~A to $+5$~A, neglecting hysteresis.}{1.2}
+
+The hysteresis is quite small, but its contribution can be estimated.
+
+\qbox{A5}{Estimate from the experimental data the residual magnetization $B_r$ for the hysteresis loop from \textbf{A4}.}{0.3}
+\qbox{A6}{Estimate from the experimental data the coercive force $H_c$ for the hysteresis loop from \textbf{A4}.}{0.3}
+\qbox{A7}{Up to what maximum current magnitude through the solenoids is the dependence $B(H)$, neglecting hysteresis, still described by direct proportionality?}{0.2}
+\qbox{A8}{Calculate the magnetic permeability $\mu=\dfrac{1}{\mu_0}\dfrac{dB}{dH}$ of the solenoid core in the linear region.
+
+To improve the accuracy of the measurements, use a linearization that does not require knowledge of $x_0$.}{1.5}
+
+\vspace{14pt}
+\parthead{Part B. Attraction (3.5 points)}
+\noindent\textbf{Warning! In this part the setup is much more sensitive to the parallelism and horizontality of the suspended solenoids. Please be careful when adjusting.}
+
+If the direction of the current in one of the solenoids is reversed, they will begin to attract each other. The distance between the axes of the solenoids should be from $4$~cm to $6$~cm.
+
+\textbf{In this part of the problem you may neglect the interaction of like magnetic charges and take into account only the attraction of the two pairs of charges.}
+
+Let us solve the theoretical problem:
+
+\qbox{B1}{Obtain a theoretical expression relating the distance $x$ between the solenoids and the current $I$ through each solenoid. The answer may contain the function $B(H)$ and any necessary quantities.}{0.3}
+\qbox{B2}{At what minimum current $I_\text{high}$ do the solenoids abruptly ``stick together'' when the current is increased smoothly? The answer may contain the function $H(B)$ and any necessary quantities.}{1.0}
+\qbox{B3}{At what current $I_\text{low}$ do the solenoids come apart again? The answer may contain the function $H(B)$ and any necessary quantities.}{0.3}
+\qbox{B4}{Measure the dependence $I_\text{low,high}(x_0)$ for three different values of $x_0$. Plot these dependences on one graph together with the theoretical dependences calculated from the curve obtained in the previous part. Do any of these dependences differ from the theoretical ones? If so, explain why.}{1.9}
+
+\newpage
+
+\vspace*{-27.6pt}
+\parthead{Part C. Heating and demagnetization (6.5 points)}
+\noindent In this part of the problem the dependence of the magnetic permeability of the cores provided on temperature is investigated.
+
+If a magnetic material is heated to a sufficiently high temperature, called the \textbf{Curie temperature}, its magnetic permeability drops and it loses its magnetic properties. The temperature dependence of the magnetization of ferromagnets below the Curie temperature is described by \textbf{Bloch's law}:
+\[\mu(T)=\mu(0)\left(1-(T/T_c)^{3/2}\right),\]
+where $\mu(0)$ is the maximum value of the magnetic permeability of the ferromagnet at $T=0$~K, and $T_c$ is the Curie temperature of this ferromagnet.
+
+\qbox{C1}{Obtain at least four different values of $\mu(T)$. For the measurements use repulsion, as in part \textbf{A}. If you reassemble the setup, you \textbf{cannot} use the value obtained in part \textbf{A} at room temperature. This is because differences in the values of $\mu$ arising from imperfections in the assembly of the setup may be comparable to the effect being measured. When processing the experimental data, use the linearization from \textbf{A8}.
+
+\textbf{Warning!} The cores provided have low thermal conductivity. You may consider the temperature of the core equal to the temperature of the thermocouple if the corresponding constant thermocouple temperature is maintained for \textbf{at least 10 minutes}.}{4.5}
+\qbox{C2}{Determine $\mu(0)$ and $T_c$ for the cores provided.}{2.0}
+
+\end{document}

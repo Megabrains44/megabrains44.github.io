@@ -1,6 +1,4 @@
 \documentclass[11pt,a4paper]{article}
-% Shared preamble for RuPhO English problem statements (match T1 2026 style).
-% Use: \input{latex/rupho_en_preamble.tex} after \documentclass.
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -12,11 +10,9 @@
 \usepackage{hyperref}
 
 \captionsetup{font=small,labelfont=bf,skip=6pt}
-
 \setlist[itemize]{leftmargin=1.2cm}
 \setlist[enumerate]{leftmargin=1.2cm}
 
-% One outer box per subproblem: [id | statement | points] (no inner rules)
 \newcommand{\problembox}[3]{%
   \par\addvspace{0.42em}%
   \noindent
@@ -32,89 +28,126 @@
   \par\addvspace{0.32em}%
 }
 
-
-\title{\textbf{Physics of raindrops}}
-\author{\normalsize X24 (2024) --- English translation}
+\title{\textbf{Cryogenic temperatures}}
+\author{\normalsize X20 (2020) --- English translation}
 \date{}
 \begin{document}
 \maketitle
 
-The mechanism of cloud formation can be summarized as follows. Moist air rises and cools with altitude, causing water vapor to become supersaturated, that is, its partial pressure becomes greater than the saturated vapor pressure at the corresponding temperature. In this case, water vapor begins to condense and form water droplets. As long as these droplets are small enough, they fall slowly enough and remain in the cloud. If the size of the drops is large enough that they can reach the Earth without evaporating, it begins to rain. This problem examines the mechanism of droplet formation in supersaturated water vapor and their further growth due to diffusion.
+The main results of this work are of an evaluative nature; error estimation is not required.
 
-The following notation and numerical values are used in the problem: 
+In this experimental work you will investigate some properties of liquid nitrogen and the behaviour of substances at low temperatures (down to the boiling point of liquid nitrogen). The following equipment is provided (see Figure~1):
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{E1_EN_assets/fig1.jpg}
+    \caption{Photo of equipment.}
+\end{figure}
+
+\noindent\textbf{Equipment:}
+\begin{enumerate}
+    \item Two polystyrene foam cups with heat-insulating lids (for water and nitrogen).
+    \item Thick-walled foam cup with lid (thermostat) for liquid nitrogen.
+    \item Water and ice (on request).
+    \item Liquid nitrogen (on request).
+    \item Steel nuts of different masses.
+    \item Electronic scales.
+    \item Digital stopwatch.
+    \item Multimeter with leads.
+    \item Halogen incandescent lamp with tungsten filament.
+    \item Tripod with foot.
+    \item Plastic cup for draining used water.
+    \item Plastic spoon.
+    \item Paper towels or napkins (on request).
+    \item Thread; ruler; calipers; scissors (on request).
+\end{enumerate}
+
+Liquid nitrogen is a cryogenic liquid: at atmospheric pressure its boiling point is about $-196~^\circ\mathrm{C}$. Nitrogen poured into the foam thermostat evaporates through the walls, and its mass decreases at a steady rate. If a sample (nut or lamp) whose initial temperature is far above liquid-nitrogen temperature is immersed in the nitrogen, vigorous boiling will begin and continue until the sample cools to the boiling point. A brief burst of nitrogen gas from the thermostat signals completion of cooling (the gaseous film between sample and liquid vanishes). Remember that nitrogen also evaporates through the thermostat walls during and after cooling.
+
+\textbf{Safety:} Be especially careful when working with liquid nitrogen. Avoid contact with exposed skin and clothing. Liquid nitrogen will be dispensed at most twice, in volumes of at most 100~ml per request; it is dispensed within 5~minutes of a request into your thick-walled foam cup.
+
+\noindent\textbf{Reference data and constants:}
 \begin{itemize}
-    \item $\sigma = 7.5 \cdot 10^{-2} ~\text{N}/\text{m}$ -- coefficient of surface tension of water;
-    \item $T = 283~\text{K}$ -- atmospheric temperature;
-    \item $p_s = 1.23~\text{kPa}$ -- pressure of saturated water vapor at the considered atmospheric temperature;
-    \item $\rho_s$ -- density of saturated water vapor at a given temperature;
-    \item $p_v$, $\rho_v$ -- pressure and density of water vapor in the atmosphere;
-    \item $\varphi = \rho_v/\rho_s = p_v/p_s$ -- water vapor supersaturation coefficient;
-    \item $\rho_L = 1.0 \cdot 10^3 ~\text{kg}/\text{m}^3$ -- density of water;
-    \item $\mu = 0.018 ~\text{kg}/\text{mol}$ -- molar mass of water;
-    \item $m$ -- mass of water molecules;
-    \item $k = 1.38 \cdot 10^{-23}~\text{J}/\text{K}$ -- Boltzmann constant;
-    \item $L = 2.48 ~\text{MJ}/\text{K}$ -- specific heat of water vaporization;
-    \item $R = 8.31~\text{J}/(\text{mol} \cdot \text{K})$ -- universal gas constant;
-    \item $N_A = 6.02 \cdot 10^{23}~\text{mol}^{-1}$ -- Avogadro's constant
-\end{itemize}
-. Water vapor can be considered an ideal gas in all parts of the problem.
-
-\section*{Part A. Drops in a homogeneous atmosphere (4 points)}
-
-Let the atmosphere consist only of air and water vapor without impurities. When a drop forms, additional energy must be expended to create the surface of the water. Therefore, even in the case of supersaturated water vapor, the formation of droplets is complicated by the fact that at a small size the relative value of the surface energy is large.
-
-It is known from thermodynamics that for a process at constant energy its possibility is determined by the value of the Gibbs free energy $G$. The greater the free energy required, the less likely the process. Let us investigate how the free energy required for the formation of a drop depends on its radius $r$. To do this you will need the following facts: The free energy of a liquid surface of area $A$ is equal to $\Delta G_{surf} = \sigma A$, $\sigma$ is the coefficient of surface tension. The free energy of one mole of saturated water vapor is equal to the free energy of a mole of water (ignoring surface energy) at the same temperature and pressure. The difference between the free energy of one mole of supersaturated water vapor and saturated water vapor at the same temperature is $\Delta G_v= R T \ln \varphi$ ($\varphi = \rho_v/\rho_s > 1$ is the steam supersaturation coefficient). The free energy of water vapor is proportional to its amount of matter.
-
-\problembox{A1}{Find the change in the free energy of water vapor if a drop of radius $r$ is formed from it. Express your answer in terms of $r$, $\sigma$, $\varphi$, $R$, $T$, $\rho_L$, $\mu$.}{1.00}
-
-\problembox{A2}{Find the critical value of the droplet radius $r_c$ at which $\Delta G$ is maximum, as well as the corresponding value $\Delta G_c$. Express your answer using $\sigma$, $\varphi$, $R$, $T$, $\rho_L$, $\mu$. Find the numerical value of $r_c$ at $\varphi = 1.01$.}{0.80}
-
-Until the drop has reached the radius $r_c$, its growth is accompanied by an increase in free energy and is therefore unlikely. As soon as the radius exceeds the critical one, further growth will occur without difficulty with a decrease in free energy. Therefore, when studying the number of droplets generated, one can focus on droplets of the critical radius. A drop can form around any of the water molecules, but the probability of such a process is small and is determined by the required free energy. From statistical mechanics it follows that the concentration of centers around which condensation can actually occur is equal to $$ n_c = n e^{- \Delta G_c/ kT}, $$ where $n$ is the concentration of water molecules in the vapor, $\Delta G_c$ was found in the previous paragraph.
-
-\problembox{A3}{Consider a drop of critical radius $r_c$. Determine the time $\tau$ during which the number of molecules in it will increase by $g$. Express your answer using $r_c$, $g$, $p_s$, $m$, $k$, $T$, $\varphi$. Assume that during the growth process the radius of the drop does not change; the evaporation of molecules from the drop can be neglected. It is known that $$ dN = dt\, dS \frac{p_v}{\sqrt{2\pi m k T}} $$ molecules. Here $p_v$ is the vapor pressure, $m$ is the mass of the molecules, $T$ is the gas temperature, falling on the surface area $dS$ in time $dt$.}{0.70}
-
-We will consider time $\tau$ to be the characteristic time of growth of droplets from the embryo. During time $\tau$, all nuclei present in the system turn into drops of critical radius, and in their place new nuclei appear in the same quantity.
-
-\problembox{A4}{Find the number of drops $J$ that are formed per unit time in a unit volume of supersaturated water vapor. Express your answer in terms of $\sigma$, $\varphi$, $p_s$, $r_c$, $T$, $g$.}{0.60}
-
-\problembox{A5}{From the results of the previous paragraph it follows that the rate of droplet formation very much depends on the steam supersaturation coefficient. Determine numerically the value of the vapor supersaturation coefficient $\varphi$, at which one drop per second is born at a temperature $T = 283~\text{K}$ in $1~\text{cm}^3$ air. Consider that $g = 100$. The remaining numerical data are given at the beginning of the problem.}{0.90}
-
-\section*{Part B. Diffusion growth of droplets (4 points)}
-
-In this part we will use the following notations (in addition to those given at the beginning of the problem): 
-\begin{itemize}
-    \item $\rho_v$ -- density of water vapor at a large distance from the drop;
-    \item $\rho_r$ -- density of water vapor near the surface of the drop;
-    \item $\rho_s$ -- density of saturated water vapor at atmospheric temperature at a large distance to a drop;
-    \item $T = 283~\text{K}$ -- atmospheric temperature at a large distance to the drop;
-    \item $T_r$ -- drop temperature;
-    \item $K =2.40 \cdot 10^{-2} ~\text{J}/ (\text{m} \cdot \text{s} \cdot \text{K})$ -- air thermal conductivity coefficient;
-    \item $D = 2.36 \cdot 10^{-5}~\text{m}^2/\text{s}$ -- diffusion coefficient of water vapor in air;
-    \item $r$ -- drop radius;
-    \item $M$ -- drop mass.
+    \item Water density: $\rho_0 = 1~\mathrm{g/cm}^3$
+    \item Specific heat of melting of ice: $\lambda_0 = 334~\mathrm{J/g}$
+    \item Universal gas constant: $R = 8.31~\mathrm{J/(mol\cdot K)}$
+    \item Avogadro's number: $N_A = 6.02\cdot10^{23}~\mathrm{mol}^{-1}$
+    \item Molar mass of $\mathrm{N_2}$: $\mu_N = 28~\mathrm{g/mol}$
+    \item Molar mass of air: $\mu_\mathrm{air} = 29~\mathrm{g/mol}$
+    \item Molar mass of iron: $\mu_{Fe} = 56~\mathrm{g/mol}$
+    \item Gas-kinetic diameter of air molecules: $d \sim 3\cdot10^{-8}~\mathrm{cm}$
+    \item Boiling point of liquid nitrogen at normal pressure: $T_N = 77.4~\mathrm{K}$
+    \item Normal atmospheric pressure: $P_0 = 0.1013~\mathrm{MPa}$
+    \item Nitrogen triple point: $T_\mathrm{tr} = 63.15~\mathrm{K}$,\ $P_\mathrm{tr} = 12.53~\mathrm{kPa}$
 \end{itemize}
 
-The drop grows due to diffusion. The rate of change in the mass of the drop and the rate of heat removal are given by the relations $$ \frac{dM}{dt} = 4 \pi r D (\rho_v - \rho_r); \quad \frac{dQ}{dt} = 4\pi Kr (T_r - T). $$ We assume that the temperature of the drop during its growth remains constant, and all the heat is released only due to the condensation of water.
+The complete $(T,P)$ phase diagram of nitrogen is shown below:
 
-\problembox{B1}{For saturated vapor in equilibrium with a liquid, express the derivative of pressure with respect to temperature $dp_s/dT$ in terms of $p_s$, $L$, $R$, $T$, $\mu$. Using the result obtained, find the relative change in the density of saturated water vapor $\Delta \rho_s/\rho_s$ with a small change in temperature $\Delta T$. Express your answer using $\Delta T$, $T$, $L$, $\mu$, $R$. You can use the relationship between small changes in pressure, density and temperature of an ideal gas $$ \frac{\Delta p_s}{p_s} = \frac{\Delta \rho_s}{\rho_s} +\frac {\Delta T}{T}. $$}{0.80}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{E1_EN_assets/fig2.jpg}
+    \caption{Phase diagram of nitrogen.}
+\end{figure}
 
-\problembox{B2}{Express $dQ/dt$ in terms of $dM/dt$ and $L$.}{0.20}
+You may also need today's values: barometric pressure $P_\mathrm{atm} = 760~\mathrm{mmHg}$ ($1~\mathrm{mmHg} \approx 133~\mathrm{Pa}$); room temperature $t_\mathrm{room} = 24~^\circ\mathrm{C}$.
 
-\problembox{B3}{Using the result of the previous paragraph and the heat equation, express the temperature difference between the drop and the atmosphere, $T_r- T$, in terms of $dM/dt$, as well as $r$, $L$, $K$.}{0.30}
+\section*{Part A. Density of liquid nitrogen}
 
-\problembox{B4}{We assume that near the surface of the drop the density of water vapor is equal to the density of saturated vapor at the temperature of the drop. Assuming the temperature and density differences are small and using the results B1, B3, express the ratio $(\rho_r - \rho_s)/\rho_s$ ($\rho_r$ is the vapor pressure near the surface of the drop) in terms of $L$, $r$, $K$, $\mu$, $R$, $T$ and $dM/dt$.}{0.30}
+\problembox{A1}{Determine the density $\rho_N$ of liquid nitrogen. Describe the method; enter measurement results and calculations on the answer sheet.}{1.00}
 
-\problembox{B5}{Using the diffusion equation, express the ratio $(\rho_r - \rho_v)/\rho_s$ in terms of $dM/dt$, $r$, $D$, $\rho_s$.}{0.30}
+\section*{Part B. Evaporation rate of liquid nitrogen}
 
-\problembox{B6}{By excluding the vapor density near the surface of the drop $\rho_r$ from the answers in the two previous paragraphs, you obtain an expression for $dM/dt$. Express your answer in terms of $\varphi$, $\mu$, $R$, $T$, $D$, $p_s$, $L$, $K$, $r$.}{0.60}
+Pour liquid nitrogen into the thermostat, cover with the lid, and place on the scales (use enough nitrogen that the reading is well within scale).
 
-\problembox{B7}{The rate of increase in the radius of the drop has the form $$ \frac{dr}{dt} = \frac{\xi}{r^k}. $$ Determine $k$ and $\xi$, express the answer in terms of $\varphi $, $\rho_L$, $\mu$, $R$, $T$, $D$, $p_s$, $L$, $K$.}{0.50}
+\problembox{B1}{Record the dependence $m(t)$ of the thermostat-plus-nitrogen mass on time and, from the graph, determine the mean evaporation rate $\varphi = \Delta m_N/\Delta t$ over a measurement interval of $t \sim 7$--$10~\mathrm{min}$.}{3.00}
 
-\problembox{B8}{Find the dependence of the radius of the drop on time. The initial radius of the drop is $r_0$. Express your answer in terms of $r_0$, $\xi$, $t$.}{0.50}
+\section*{Part C. Heat of vaporization of liquid nitrogen}
 
-\problembox{B9}{Let the initial radius of the drop be $r_0 = 0.7~\mu\text{m}$. Find the numerical value of the time during which it will grow to size $r_1 = 10~\mu\text{m}$ with a supersaturation coefficient $\varphi = 1.1$. The remaining numerical values are given at the beginning of this part.}{0.50}
+\problembox{C1}{Propose a method for determining the specific heat of vaporization of liquid nitrogen. Explain your approach with drawings, diagrams, and formulas.}{1.00}
+
+\problembox{C2}{Carry out the measurements and calculate the specific heat of vaporization of liquid nitrogen $r_N$.}{2.00}
+
+The temperature $T$ of a first-order phase transition (melting, boiling) depends on external pressure $P$. This dependence is given by the Clausius--Clapeyron equation, which specifies the slope of the phase-equilibrium curve on the $(T,P)$ diagram: $$\frac{dP}{dT} = \frac{q_{12}}{T(v_2 - v_1)},$$ where $q_{12}$ is the specific latent heat of the phase transition $1\to2$, and $v_1$, $v_2$ are the specific volumes of phases 1 and 2.
+
+\problembox{C3}{Using the Clausius--Clapeyron equation together with the reference data and the nitrogen phase diagram, obtain a theoretical estimate $r_\mathrm{theor}$ of the specific heat of vaporization of liquid nitrogen, treating it as constant from the triple point to $\sim 100~\mathrm{K}$. Write the working formula and its numerical value on the answer sheet.}{1.00}
+
+\problembox{C4}{Compare the theoretical and experimental heats of vaporization. Enter the ratio $r_N/r_\mathrm{theor}$ on the answer sheet and draw a conclusion.}{0.20}
+
+\section*{Part D. Einstein temperature of steel (iron)}
+
+At room temperature and above, the heat capacity of a solid is nearly constant; at low temperatures it depends strongly on temperature, vanishing at absolute zero. According to Einstein's model, the molar heat capacity is $$C(T)=3R\left(\frac{\Theta_E}{T}\right)^2\frac{e^{\Theta_E/T}}{\left(e^{\Theta_E/T}-1\right)^2},$$ where $\Theta_E$ is Einstein's characteristic temperature (different for each substance, typically several hundred kelvins).
+
+\problembox{D1}{Determine experimentally the heat $Q_\mathrm{exp}$ absorbed by a steel nut when heated from nitrogen temperature $T_N$ to the melting point of ice $T_0$.}{1.50}
+
+\problembox{D2}{Using Einstein's heat-capacity formula, obtain the theoretical value $Q_\mathrm{theor}$. In the calculation assume $e^{\Theta_E/T_N} \gg e^{\Theta_E/T_0} > 1$.}{1.50}
+
+\problembox{D3}{Find the value of the Einstein temperature $\Theta_E$ that best satisfies $Q_\mathrm{exp} = Q_\mathrm{theor}$.}{2.00}
+
+\section*{Part E. Thermal conductivity of polystyrene foam}
+
+The heat flux through a flat wall of thickness $\delta$ in the steady state is given by Fourier's law: $$j = -\kappa\,\frac{\Delta T}{\delta},$$ where $j$ is the heat flux density (heat per unit time through unit area perpendicular to the flow), $\Delta T$ is the temperature difference across the wall, and $\kappa$ is the thermal conductivity of the material.
+
+\problembox{E1}{Using drawings, diagrams, and formulas, describe a method for estimating the thermal conductivity coefficient $\kappa$ of polystyrene foam at a temperature difference spanning from room temperature $T_\mathrm{room}$ to the boiling point of liquid nitrogen $T_N$.}{1.00}
+
+\problembox{E2}{Carry out the measurements and estimate the thermal conductivity $\kappa$ of the foam.}{1.50}
+
+\problembox{E3}{Determine the thermal conductivity of air at room conditions from the gas-kinetic formula $\kappa_\mathrm{air}=\tfrac{1}{3}\rho\, c_V\,\lambda\, v_T$, where $\rho$ is the air density, $c_V$ is the specific heat at constant volume, $\lambda$ is the mean free path, and $v_T$ is the thermal speed of molecules.}{0.50}
+
+\problembox{E4}{Compare the thermal conductivity of polystyrene foam with that of air at room conditions.}{0.30}
+
+\section*{Part F. Electrical resistance of tungsten at high and low temperatures}
+
+Characteristics of the halogen incandescent lamp (G4 base) in your equipment: operating voltage $U = 220~\mathrm{V}$; rated power $W = 35~\mathrm{W}$; filament temperature in operating mode $T_\mathrm{op} \approx 3000~^\circ\mathrm{C}$.
+
+The resistance of metals varies approximately linearly over a wide temperature range: $R(t) = R_0(1 + \alpha t)$, where $R_0$ is the resistance at $0~^\circ\mathrm{C}$, $\alpha$ is the temperature coefficient of resistance, and $t$ is temperature in $^\circ\mathrm{C}$.
+
+\problembox{F1}{Estimate the temperature coefficient of resistance $\alpha$ of tungsten by measuring the filament resistance at room temperature and at the ice-melting point $R_0$. Explain the procedure with drawings, diagrams, and formulas.}{1.00}
+
+\problembox{F2}{By extrapolating the linear dependence $R(t)$ with the obtained $\alpha$ to high temperatures, check whether linearity holds up to the operating temperature $\sim T_\mathrm{op}$. Explain your verification with drawings, diagrams, and formulas.}{1.00}
+
+\problembox{F3}{By extrapolating the linear dependence to low temperatures, check whether linearity holds down to nitrogen temperature $\sim T_N$. Explain your verification with drawings, diagrams, and formulas.}{1.50}
 
 \vspace{1em}
-\noindent\textit{Source:} \url{https://pho.rs/p/3732}
+\noindent\textit{Source:} \url{https://pho.rs/p/18}
 
 \end{document}

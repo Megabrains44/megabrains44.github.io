@@ -1,0 +1,165 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.8pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Rotating Medium (11 points)}
+\end{center}
+\vspace{13.3pt}
+
+Most physical systems are not conservative because of the presence of dissipative forces. Friction is an example of such forces. In this problem we will consider examples of such systems with the simplest case of viscous friction.
+
+\vspace{0.1pt}
+\parthead{Part A. Stationary medium (4 points)}
+\vspace{-1.2pt}
+\noindent Let a particle of mass $m$ move in a stationary medium in which it is acted on by the viscous friction force $\vec{F}_\text{fr} = -\varepsilon m \vec{v}$, where $\vec v$ is the velocity of the particle. The free-fall acceleration is $\vec g$; initially the particle was at the origin and had velocity $\vec v_0$.
+
+\qbox{A1}{Find the trajectory $\vec r (t)$ of this particle. Express the answer in vector form in terms of $\vec{v}_0$, $\vec{g}$, $\varepsilon$, or express the dependences of the components of the vector $\vec{r}(t)$ in a Cartesian coordinate system in terms of the components of the vectors $\vec{v}_0$, $\vec{g}$.}{1.3}
+
+\qbox{A2}{How does the power of energy losses $P(t)$ that goes into heat depend on time? Express the answer in terms of $\vec{v}_0$, $\vec{g}$, $\varepsilon$, $t$, $m$.}{0.7}
+
+Now consider the motion of the particle in the absence of gravity, but now it is acted on by a rotating force of constant magnitude $F_x = F_0 \cos(\omega t)$, $F_y = F_0 \sin(\omega t)$.
+
+\qbox{A3}{Find the power of losses $P$ that goes into heat a long time after the force is switched on, $t\gg1/\varepsilon$. Express the answer in terms of $F_0$, $\varepsilon$, $m$, $\omega$.}{2.0}
+
+\vspace{1.1pt}
+\parthead{Part B. Rotating medium (7 points)}
+\vspace{-0.3pt}
+\noindent\makebox[0pt][l]{\hspace{354pt}\raisebox{-72.2pt}[0pt][0pt]{\includegraphics{figs/f1.pdf}}}%
+\begin{minipage}[t]{316pt}
+A particle of mass $m$ is in a medium rotating with angular velocity $\omega$ about the vertical axis $z$; the free-fall acceleration is $\vec g=-g\vec e_z$, and the friction force is $\vec F=-\varepsilon m\vec v_\text{rel}$, where $\vec v_\text{rel}$ is the velocity of the particle relative to the medium. At the initial moment the particle is at rest at the point with coordinates $(x_0, y_0, z_0) = (r_0, 0, 0)$.
+\end{minipage}
+
+\vspace{46.3pt}
+\qbox{B1}{Find the dependence $z(t)$. Express the answer in terms of $r_0$, $\varepsilon$, $g$.}{0.5}
+
+\qbox{B2}{Express $\ddot{x}$ and $\ddot{y}$ in terms of $x$, $y$, $\dot x$, $\dot y$, $\varepsilon$ and $\omega$.}{1.0}
+
+It is known that the equations you have obtained have a solution of the form
+\[\left(x(t),y(t)\right)=\left(A e^{at} \cos(\Omega t + \varphi_0), A e^{at} \sin(\Omega t+ \varphi_0)\right).\]
+\noindent These functions are solutions for arbitrary values of $\varphi_0$; in particular, for $\varphi_0 = 0$ and $\varphi_0 = \pi/2$ we obtain
+\[\left(x_1(t),y_1(t)\right)=\left(A e^{at} \cos(\Omega t), A e^{at} \sin(\Omega t)\right),\] \[\left(x_2(t),y_2(t)\right)=\left(-A e^{at} \sin(\Omega t), A e^{at} \cos(\Omega t)\right).\]
+\noindent There are two possible pairs of values of the parameters $(a, \Omega)$.
+
+\vspace{15.2pt}
+\qbox{B3}{Using the solution $(x_1, y_1)$, obtain a system of equations from which the possible values of the constants $a$ and $\Omega$ can be determined. The answer may also contain $\varepsilon$, $\omega$.}{1.0}
+
+\newpage
+
+\vspace*{-16.6pt}
+\qbox{B4}{Solve the system of equations obtained and find the appropriate pairs of values $(a_1, \Omega_1)$ and $(a_2, \Omega_2)$, given that $a_2>a_1$. Express the answer in terms of $\varepsilon$, $\omega$.}{1.0}
+
+\qbox{B5}{Find approximate values of these quantities in the cases $\varepsilon \ll \omega$ and $\varepsilon \gg \omega$.}{0.5}
+
+In what follows we will use the notation
+\[A\vec{r}_{1i}=\left(Ae^{a_it} \cos(\Omega_i t), A e^{a_it} \sin(\Omega_i t)\right), \;A\vec{r}_{2i}=\left(-Ae^{a_it} \sin(\Omega_i t), A e^{a_it} \cos(\Omega_i t)\right).\]
+\noindent Here the index $i$ can take two values $1, 2$, corresponding to the two possible values of $(a, \Omega)$.
+
+\vspace{9.6pt}
+\qbox{B6}{An arbitrary solution of the system of equations has the form
+\[\left(x(t), y(t)\right) = A\vec r_{11}+B\vec r_{12}+C\vec r_{21}+D\vec r_{22}.\]
+Using the initial conditions given in the introduction to this part, express $A$, $B$, $C$ and $D$ in terms of $r_0$, $a_1$, $a_2$, $\Omega_1$ and $\Omega_2$.}{1.5}
+
+\vspace{8.1pt}
+\qbox{B7}{Sketch qualitatively the trajectory of the particle in the $xy$ plane for the cases $\varepsilon \ll \omega$ and $\varepsilon \gg \omega$.}{0.5}
+
+\qbox{B8}{Find the power of energy losses $P$ that goes into heat at the moment when the particle is at the point with coordinates $\vec r = (x,y,z)$ and moves with velocity $\vec v = (v_x,v_y,v_z)$.}{1.0}
+
+\end{document}

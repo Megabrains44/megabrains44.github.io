@@ -1,0 +1,251 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.8pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Flight to the Moon}
+\end{center}
+\vspace{6pt}
+
+In this problem we will consider orbits along which one can fly to the Moon and come back.
+
+In the simplest problems, as a rule, a flight to the Moon along an elliptical orbit with major axis equal to $r_m$ is considered, where $r_m$ is the distance from the Earth to the Moon.
+
+Unfortunately, for a number of reasons such an orbit is neither the most optimal nor the safest. The main drawback of the elliptical orbit is the capture of the spacecraft by the gravitational field of the Moon. During this capture the spacecraft has to enter an elliptical orbit around the Moon using its manoeuvring engines, and an engine failure in such a situation may lead to a crash onto the surface of the Moon.
+
+This safety problem is solved by the free-return trajectory (orbit). The Moon acts as a gravitational slingshot, and the trajectory is a kind of figure eight. Such an orbit was used, for example, when the Soviet probe Luna-3 was sent to the Moon, and it is also rumoured that it was along this orbit that the notorious Apollo 13 mission (which allegedly flew to the satellite of our beautiful planet) returned after the accident on its approach to the Moon.
+
+\vspace{25.2pt}
+\noindent\hspace*{-1.06pt}\makebox[0pt][l]{\includegraphics{figs/f1.pdf}}
+
+\vspace{6pt}
+\centerline{\fontsize{10}{12}\selectfont ``Timeline'' of the Apollo 13 mission}
+
+\vspace{6pt}
+In the course of the whole problem the following physical constants may be needed:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=4pt, itemsep=4.1pt, parsep=0pt]
+\item gravitational constant $G = 6.67 \cdot 10^{-11}~\frac{\mathrm{m}^3}{\mathrm{kg}\cdot \mathrm{s}^2}$
+\item mass of the Earth $M_e = 6\cdot 10^{24}~\mathrm{kg}$
+\item mass of the Moon $M_m = \dfrac{M_e}{81}$
+\item radius of the Earth $R_e = 6400~\mathrm{km}$
+\item radius of the Moon $R_m = 1700~\mathrm{km}$
+\item distance between the Earth and the Moon $r_m = 3.85 \cdot 10^8~\mathrm{m}$
+\item period of revolution of the Moon around the Earth $T_m = 27.4~\mathrm{days}$
+\item orbital speed of the Moon $v_m = \dfrac{2\pi r_m}{T_m}$
+\end{itemize}
+
+\newpage
+
+\vspace*{-23.3pt}
+\parthead{Part A. Launch from the Earth (3.0 points)}
+\noindent First let us consider the process of launching from the Earth. It is a fairly well-known fact that most of the mass of a rocket is the fuel of the first stage, needed to reach the first cosmic velocity and to overcome the Earth's atmosphere. Exact calculations of such launches are \textbf{extremely} complex. It is precisely the complexity and the need to take into account an infinite number of factors that explains the considerable percentage of failed rocket launches. Nevertheless, some estimates can be obtained from fairly simple considerations.
+
+Consider the vertical launch of a rocket from the Earth along the $y$ axis (the $y$ axis is directed vertically upwards; the initial coordinate and velocity of the rocket are $0$). The initial mass of the rocket is $m_0$. The rocket is acted on by gravity and by the drag force $\vec{F} = -kv \vec{v}$. The rocket ejects combustion products from its engine at a constant mass flow rate $\mu$ and with speed $u$ relative to the rocket. Assume that $g$ changes little with height.
+
+Numerical values:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=4.1pt, parsep=0pt]
+\item $g = 9.8~\frac{\mathrm{m}}{\mathrm{s}^2}$
+\item $\mu = 2700~\frac{\mathrm{kg}}{\mathrm{s}}$
+\item $u = 4.5~\frac{\mathrm{km}}{\mathrm{s}}$
+\item $k = 0.25~\frac{\mathrm{kg}}{\mathrm{m}}$ -- the value of the drag force coefficient near the surface of the Earth
+\item $a = 6600 ~\mathrm{km}$
+\item $m_0 = 500 ~\mathrm{t}$
+\end{itemize}
+
+\vspace{21.3pt}
+\qbox{A1}{Write down expressions for $\ddot y$ in terms of $\dot{y}$, $k$, $m_0$, $\mu$, $u$, $g$ and $t$.}{0.5}
+
+At the initial stage of the launch the speed of the rocket is small, so friction can be neglected. Let us find within what limits this model works for a vertical launch.
+
+\qbox{A2}{Neglecting the drag force, find the speed of the rocket $v(m)$ and its coordinate $y(m)$ at the moment when its mass equals $m$. Express the answer in terms of $m$, $g$, $u$, $\mu$ and $m_0$.}{1.0}
+
+\qbox{A3}{Using the result of the previous question and assuming that $k$ depends weakly on height, find numerically at what height $H_c$ the rocket will be at the moment when the drag force becomes equal to the force of gravity.}{0.8}
+
+The height of the dense layers of the atmosphere is of the order of $10$ km, so at greater heights the drag force becomes negligibly small. For this reason we will not take it into account in the next question either.
+
+\qbox{A4}{Considering a vertical launch, estimate numerically the ratio $\beta_1$ of the initial to the final mass of the rocket at which the rocket reaches the speed $v_a$ (the speed of motion along a circular orbit of radius $a$).}{0.7}
+
+In reality the rocket is put into orbit along a complex trajectory, so the value obtained does not coincide exactly with the actual value. In what follows, assume that the actual value is $\beta_1 = 15$.
+
+\newpage
+
+\vspace*{-25.5pt}
+\parthead{Part B. Free-return trajectory (6.0 points)}
+\noindent Let us now turn directly to the problem of the free-return orbit.
+
+First let us find the region in which the gravitational attraction of the Moon has a greater influence than the attraction of the Earth.
+
+\qbox{B1}{Consider a point on the Earth--Moon line between the Earth and the Moon at which the gravitational forces of the Earth and the Moon are equal in magnitude. Find the distance $r_c$ from the Moon to this point. Express the answer in terms of $r_m$, $M_e$ and $M_m$.}{0.3}
+
+\vspace{-1.4pt}
+\noindent\hspace*{18.94pt}\includegraphics{figs/f2.pdf}
+
+\vspace{10pt}
+\textbf{From now on, IN ALL QUESTIONS OF THE PROBLEM we will call the sphere of radius $r_c$ around the Moon the Moon's zone of attraction, and assume that inside it the change in the potential energy of a body is $\Delta U = \Delta U_m$ (i.e.\ the interaction with the Earth can be neglected), while in the whole remaining space $\Delta U = \Delta U_e$ (i.e.\ the interaction with the Moon can be neglected).}
+
+\textbf{Also assume in all questions that the reference frame of the Moon moves translationally.}
+
+Let the spacecraft initially be on a circular near-Earth orbit of radius $a$. At the required moment it switches on its engines and accelerates to a speed $v_0$ ($\vec v_0$ is directed along the tangent to the initial circular orbit) such that it can reach the Moon's zone of attraction. The minimum distance between the centre of the Moon and the spacecraft during the motion is $b$. Just before entering the Moon's zone of attraction, the speed of the spacecraft in the Earth's reference frame is $v_1$.
+
+We introduce the notation for the second cosmic velocities for the corresponding orbits:
+\[v_\text{II}^e = \sqrt{\dfrac{2GM_e}{a}}\]
+\[v_\text{II}^m = \sqrt{\dfrac{2GM_m}{b}}\]
+
+Let $\theta_1$ and $\theta_2$ be the angles shown in the figure. In general, a free-return orbit does not have to be symmetric, and the return trajectory may differ from the trajectory of the flight to the Moon. For simplicity of calculation we will consider an orbit that is symmetric with respect to the Earth--Moon line. Then $\theta_1 = \theta_2 = \theta$. Denote by $\alpha$ the angle between the velocity $v_1$ and the Earth--Moon line.
+
+\newpage
+
+\vspace*{-21.4pt}
+\noindent\hspace*{78.94pt}\includegraphics{figs/f3.pdf}
+
+\vspace{-0.4pt}
+Next, to determine the required speed $v_1$, we will consider the orbit of the spacecraft in the Moon's reference frame within its zone of attraction. For convenience we introduce the notation $s = \sin(\alpha + \theta)$, $s' = \sin \alpha$, $c = \cos \theta$.
+
+\qbox{B2}{Considering the spacecraft in the Moon's reference frame, write down the expression for the specific angular momentum $L_0^m$ about the centre of the Moon and for the speed $v_2$ at the moment when the distance to the Moon equals $r_c$. Express the answer in terms of $s$, $s'$, $c$, $v_1$, $v_m$ and $r_c$.}{0.5}
+
+\qbox{B3}{Writing the energy conservation law in the Moon's reference frame for the position of the spacecraft closest to the Moon and the position just after entering the zone of attraction, obtain and solve a quadratic equation and obtain an exact expression for $v_1/v_m$. Express the answer in terms of $s$, $s'$, $c$, $b/r_c$ and $v_\text{II}^m/v_m$.\\
+\emph{Note.} You do not need to choose the sign of the root in this question. Do not forget that, within the model used, the interaction with the Earth in this region need not be taken into account.}{1.2}
+
+Let us proceed to the analysis of the expression obtained for $v_1$. In what follows, the following relations between the quantities are used:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=4.1pt, parsep=0pt]
+\item $b/r_c \ll 1$
+\item $a/r_m \ll 1$
+\item $r_c/r_m \ll 1$
+\end{itemize}
+
+\qbox{B4}{Show that the expression for $v_1$ obtained in question \textbf{B4}, when expanded to first order in powers of $b/r_c$, reduces to the form:
+\[v_1 \approx \dfrac{v_m c}{s} + B_0\cdot \dfrac{b}{r_c}\]
+Express $B_0$ in terms of $v_m$, $v_\text{II}^m$, $s$, $c$ and $s'$. By choosing the sign of the root, show that $B_0 > 0$.}{1.0}
+
+\newpage
+
+\vspace*{-15.2pt}
+From now on, in all questions of the problem, assume that in addition $\alpha \ll 1$.
+
+\qbox{B5}{Show that the expression for $v_1$ to \textbf{first} order has the form:
+\[v_1 \approx \dfrac{v_m}{\tan\theta} + A \alpha + B \frac{b}{r_c}\]
+Express $A$ and $B$ in terms of $v_m$, $v_\text{II}^m$, $\theta$.}{0.6}
+
+\vspace{6.5pt}
+\qbox{B6}{\textbf{Let us return to the Earth's reference frame} to find an expression for the angle $\alpha$ between the velocity $v_1$ and the Earth--Moon line.\\
+Find an expression for $\alpha$ between the velocity $v_1$ and the Earth--Moon line to first order in powers of $r_c/r_m$ and $a/r_m$. Express the answer in terms of $a$, $r_c$, $r_m$, $v_1$, $v_0$ and $\theta$.\\
+\emph{Note.} Do not forget that, within the model used, the interaction with the Moon in this region need not be taken into account.}{0.6}
+
+\qbox{B7}{Writing the energy conservation law in the Earth's reference frame and neglecting terms of order $a/r_m$ and $r_c/r_m$, express the speed $v_0$ in terms of $v_1$ and $v_\text{II}^e$.\\
+\emph{Note.} Do not forget that, within the model used, the interaction with the Moon in this region need not be taken into account.}{0.4}
+
+\textbf{Let us return once again to the Moon's reference frame.} So far we have nowhere used the condition that the orbit is symmetric. Let us use this condition and construct a hyperbola that is symmetric with respect to the Earth--Moon line and passes through the given points: the points of entry into and exit from the Moon's zone of attraction and the pericentre of the orbit.
+
+\qbox{B8}{Writing the equation of a conic section, obtain an equation from which $\theta$ can be found, in terms of $v_1$, $\alpha$, $v_m$, $G$, $M_m$, $b$ and $r_c$.}{1.0}
+
+The resulting system of equations for $v_1$, $\alpha$ and $\theta$ can be solved approximately numerically, but we will not do this in this problem. The resulting speed $v_1$ will be an order of magnitude smaller than $v_\text{II}^e$. Then $v_0 = v_\text{II}^e$.
+
+\qbox{B9}{Find $\beta_2$, the ratio of the initial mass of the rocket to the final one during acceleration from the speed $v_a$ (the orbital speed for motion along a circular orbit of radius $a$) to the speed $v_0$. Express the answer in terms of $u$, $v_\text{II}^e$ and $v_a$.\\
+Calculate the numerical value of $\beta_2$; take the quantities needed for the calculation from part \textbf{A}.}{0.4}
+
+\vspace{1.5pt}
+\parthead{Part C. Landing on the Moon (1.0 points)}
+\noindent In this part we consider landing on the Moon. We will consider the case of a close approach to the Moon; for numerical calculations assume $b = 1800$ km. Taking into account that $h = b - R_m \ll R_m$, one can assume to good accuracy that fuel is spent only on braking to zero speed at the point closest to the Moon.
+
+\qbox{C1}{Taking $v_2 = 1.5~\mathrm{km/s}$ (take the other necessary quantities from the previous parts of the problem), calculate numerically by what factor $\beta_3$ the mass of the rocket decreases during the landing on the Moon.}{0.5}
+
+\qbox{C2}{Calculate numerically what initial mass $m$ the rocket must have to deliver a payload of mass $40~\mathrm{t}$ to the Moon.}{0.5}
+
+\end{document}

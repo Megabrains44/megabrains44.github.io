@@ -1,0 +1,214 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{7\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[max width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Hertz--Quincke Effect (12 points)}
+\end{center}
+\vspace{13.4pt}
+
+Spontaneous rotation of small spherical and cylindrical objects immersed in liquid dielectrics and subjected to strong electrostatic fields was first observed by Georg Quincke in 1896. In his experiments Quincke used glass balls and cylinders suspended on silk threads. Nowadays this effect has been reproduced for liquid droplets and for dielectric balls floating in a conducting liquid.
+
+\noindent\begin{minipage}[t]{372pt}
+\setlength{\parindent}{15pt}\setlength{\parskip}{5.65pt}
+\hspace*{15pt}Throughout the problem we use the cylindrical coordinate system $r$, $\theta$, $z$, whose $z$ axis is directed along the symmetry axis of the cylinder, $r$ is the distance from a point to the axis of the cylinder, and $\theta$ is the angle in the plane perpendicular to the axis. The vector $\vec r$ is perpendicular to the $z$ axis and is directed from the axis to the point under consideration. Cartesian coordinates $x$ and $y$ are also used; in this case the $x$ axis corresponds to $\theta=0$, and the $y$ axis to $\theta=\pi/2$.
+
+The electric constant $\varepsilon_0$ may be used throughout the problem.
+\end{minipage}\hfill
+\begin{minipage}[t]{110pt}\vspace{0pt}\centering\includegraphics{figs/fig1.pdf}\end{minipage}
+
+\parthead{Part A. Electrostatics (4.0 points)}
+
+\qbox{A1}{An infinite uniformly charged thin thread is in vacuum. The thread lies along the $z$ axis, and its linear charge density is $\kappa$. Determine the dependence of the electrostatic potential $\varphi(r)$ of this thread in all space up to a constant. Express the answer in terms of $\varepsilon_0$, $\kappa$, $r$.}{0.4}
+\qbox{A2}{Now add a second thread with the opposite linear charge density $-\kappa$, parallel to the original one, at a very small distance from it. The dipole moment per unit length of this construction is constant and equal to $\vec p$. Determine the dependence of the electrostatic potential $\varphi(\vec r)$ of this dipole line in all space. The potential tends to zero far from the dipole line. Express the answer in terms of $\varepsilon_0$, $\vec p$, $\vec r$.}{0.4}
+\qbox{A3}{By differentiating the expression obtained in the previous question, find the electric field $\vec E(\vec r)$ in all space. Express the answer in terms of $\varepsilon_0$, $\vec p$, $\vec r$.}{0.6}
+
+Consider a long uniform non-conducting cylinder made of a material with permittivity $\varepsilon_1$, placed in an infinite medium with permittivity $\varepsilon_2$. The symmetry axis of the cylinder coincides with the $z$ axis, the radius of the cylinder is $R$, and its length is $L\gg R$. The external uniform electric field $\vec E_0$ is directed perpendicular to the symmetry axis of the cylinder. Neglect all edge effects associated with the finite length of the cylinder.
+
+\qbox{A4}{Show that the field distribution in the space outside the cylinder is the superposition of the uniform external field $\vec E_0$ and the field of a dipole line with linear dipole moment density $\vec p$. Use the expression for the field of a dipole line in vacuum. Determine $\vec p$. Express the answer in terms of $\varepsilon_1$, $\varepsilon_2$, $\vec E_0$, $\varepsilon_0$, $R$. The value of $\vec p$ you find includes both the dipole moment of the cylinder and the dipole moment of the polarization charges of the medium.}{0.6}
+\qbox{A5}{Determine the dependence of the electric field $\vec E(\vec r)$ in all space. Express the answer in terms of $\varepsilon_1$, $\varepsilon_2$, $\vec E_0$, $\vec r$.}{0.3}
+
+\newpage
+
+\vspace*{-18.7pt}
+\qbox{A6}{Let the conductivity and the permittivity of the cylinder be $\lambda_1$, $\varepsilon_1$, and those of the surrounding medium $\lambda_2$, $\varepsilon_2$. The electric field far from the cylinder is $\vec E_0$. The current distribution has fully settled. It is known that the field outside the cylinder is still the superposition of the external field and the dipole field, and the field inside the cylinder is uniform. However, now a distribution of free (not related to polarization) charges with density $\sigma_f(\theta)$ appears on the surface of the cylinder. Determine the volume current density $\vec{j_1}$ inside the cylinder and the surface charge density $\sigma_f(\theta)$ as a function of the angle $\theta$. The direction of $\vec E_0$ corresponds to $\theta=0$.
+
+\textbf{Note}: in a conducting medium the volume current density is related to the electric field by $\vec j=\lambda\vec E$, where $\lambda$ is the conductivity of the medium.
+
+\textbf{Note}: the boundary conditions for the normal components of the electric field can be obtained by considering the normal components of the current density at the boundary between the cylinder and the medium. No surface currents flow along the cylinder.}{1.0}
+\qbox{A7}{Now let the cylinder be perfectly conducting, and let the conductivity of the surrounding medium be $\lambda_2$ and its permittivity $\varepsilon_2$. There is no external electric field. The initial charge of the cylinder is $q_0$. Find the dependence of the charge of the cylinder $q(t)$ on time. Obtain an expression for the time $\tau_2$ in which the charge of the cylinder decreases by a factor of 2. Express the answers in terms of $\lambda_2$, $\varepsilon_0$, $\varepsilon_2$.}{0.7}
+
+\parthead{Part B. Rotating cylinder (5.0 points)}
+\noindent Let the cylinder from the previous part rotate with angular velocity $\omega$ about its axis. We take $\omega>0$ if the angular velocity is directed along the $z$ axis. The positive direction of the angle $\theta$ coincides with the direction of rotation of the cylinder. The conductivity of the cylinder is $\lambda_1$ and the conductivity of the medium is $\lambda_2$; the permittivity of the cylinder is $\varepsilon_1$ and that of the medium is $\varepsilon_2$. Far from the cylinder, a uniform external electric field $\vec E_0$ is created in the medium, its direction corresponding to $\theta=0$.
+
+In all the following questions of the problem, make the following assumptions:
+\begin{itemize}[leftmargin=17pt, labelsep=6pt, topsep=2pt, itemsep=2pt, parsep=0pt]
+\item In the steady state the charge is distributed in space stationarily \textbf{relative to the laboratory frame of reference.}
+\item The currents considered in the problem are small enough, so the magnetic field is completely neglected.
+\end{itemize}
+
+Consider the boundary between the cylinder and the liquid. Quantities referring to the interior of the cylinder are denoted by the index 1, and quantities outside the cylinder by the index 2. The normal ($n$) and tangential ($\tau$) components of the electric field are denoted $E_{1n}$, $E_{2n}$, $E_{1\tau}$, $E_{2\tau}$, respectively. The positive direction of the normal points outwards. Owing to the external current, free charges with surface density $\sigma_f(\theta)$ accumulate on the surface of the cylinder. The answers to all questions of this part may contain the conductivities and permittivities of these media.
+
+\qbox{B1}{Write the relation between the tangential components of the electric fields at the boundary between the medium and the cylinder.}{0.1}
+\qbox{B2}{As the cylinder moves, the free charges on its surface rotate together with it. Therefore a surface current density $i(\theta)$ appears on the surface of the cylinder. Express it in terms of $\omega$, $R$ and the free charge density. The quantity $i(\theta)$ is considered positive if the current is directed towards increasing $\theta$.}{0.5}
+\qbox{B3}{Consider a small area of the cylinder surface corresponding to the interval of angles $(\theta_0,\theta_0+\mathrm{d}\theta)$, with area $\mathrm{d}S=RL\,\mathrm{d}\theta$. Through the boundary $\theta=\theta_0$ charge flows into it due to $i(\theta_0)$, and through the boundary $\theta=\theta_0+\mathrm{d}\theta$ current flows out due to $i(\theta_0+\mathrm{d}\theta)$. Also, a normal current with density $j_{1n}$ flows into it, and a normal current with density $j_{2n}$ flows out. In the steady state the total charge of the region under consideration does not change. Write the relation between the currents $i(\theta_0)$, $i(\theta_0+\mathrm{d}\theta)$, $j_{1n}$, $j_{2n}$ that follows from the law of charge conservation. The answer may also contain $R$ and $\mathrm{d}\theta$.}{0.7}
+
+\newpage
+
+\vspace*{-18.7pt}
+\qbox{B4}{Into the relation from the previous question, substitute the expressions for the normal currents in terms of the normal components of the electric field, and for the surface currents in terms of the charge density. Obtain the relation between $E_{1n}$, $E_{2n}$, $\omega$, $\lambda_1$, $\lambda_2$, $\partial\sigma_f/\partial\theta$.}{0.5}
+\qbox{B5}{Express the free charge density $\sigma_f$ in terms of the components of the electric field near the boundary. Using the results of question \textbf{B4}, obtain from this a relation only between the electric field components $E_{1n}$, $E_{2n}$ and their derivatives with respect to $\theta$. The answer may also contain $\varepsilon_1$, $\lambda_1$, $\varepsilon_2$, $\lambda_2$, $\omega$.}{0.4}
+
+Let us go to the rotating frame of reference of the cylinder. In this frame the electric field acting on the cylinder rotates clockwise:
+\[
+\vec E=E_0(\vec e_x\cos\omega t-\vec e_y\sin\omega t).
+\]
+It is then convenient to use the complex notation
+\[
+\vec E=\operatorname{Re}[\vec E_0^*e^{-i\omega t}],
+\]
+where $\vec E_0^*$ is the complex amplitude of the electric field. For the field under consideration it has the form $\vec E_0^*=E_0(\vec e_x-i\vec e_y)$. The directions of the $x$, $y$ axes are shown at the beginning of the problem. Similarly, one can write the uniform electric field inside the cylinder $\vec E_1$ and its linear dipole moment density:
+\[
+\vec{E_1}=\operatorname{Re}[\vec E_1^*e^{-i\omega t}],\qquad\vec p=\operatorname{Re}[\vec p^{\,*}e^{-i\omega t}].
+\]
+Equations for any field component at any point can be written in the same way. It then turns out that the boundary conditions from question B3 can be rewritten as
+\[
+\varepsilon_1^*(\omega)E_{1n}^*=\varepsilon_2^*(\omega)E_{2n}^*,
+\]
+where $\varepsilon_1^*(\omega)$, $\varepsilon_2^*(\omega)$ are the complex permittivities.
+
+\qbox{B6}{Show that the expressions for the complex permittivities can be written as
+\[
+\varepsilon_1^*=\varepsilon_1+\frac{i\lambda_1}{\varepsilon_0\omega},\qquad\varepsilon_2^*=\varepsilon_2+\frac{i\lambda_2}{\varepsilon_0\omega}.
+\]
+\textbf{From here on these formulas may be used without proof.}
+
+\textbf{Note:} Since the cylinder rotates with angular velocity $\omega$, $\mathrm{d}\theta/\mathrm{d}t=+\omega$, and the derivative with respect to the angle $\theta$ can be expressed through the time derivative in the rotating frame of reference.}{0.5}
+
+Thus the form of the boundary conditions formally coincides with the boundary conditions for a stationary cylinder. Therefore the expressions for $\vec E_1^*$ and $\vec p^{\,*}$ can be obtained from the expression for the dipole moment of the cylinder from \textbf{A4}, by formally replacing the permittivities with their complex values.
+
+\qbox{B7}{Determine the complex amplitude of the linear dipole moment density of the cylinder $\vec p^{\,*}$. Express the answer in terms of $\varepsilon_1$, $\lambda_1$, $\varepsilon_2$, $\lambda_2$, $\omega$, $\varepsilon_0$, $R$, $\vec E_0^*$.}{0.5}
+
+Since the complex amplitude $\vec p^{\,*}$ differs from $\vec E_0^*$ only by a common complex factor, the dipole moment of the cylinder is rotated by a constant angle relative to the electric field. Hence, in the laboratory frame the dipole moment of the cylinder is constant. It is convenient to calculate it at time $t=0$, when the rotation angle is 0.
+
+\qbox{B8}{Determine the projections of the vector $\vec p$ onto the $x$ and $y$ axes in the laboratory frame of reference.}{0.8}
+
+\newpage
+
+The dipole moment found above coincides with the actual dipole moment of the cylinder and the polarization charges of the liquid around it, so it can be used to calculate the torque.
+
+\qbox{B9}{Determine the projection onto the $z$ axis of the torque $M_E$ acting on the cylinder (together with the polarization charges of the medium surrounding it) from the external electric field. Express the answer in terms of $E_0$, $\varepsilon_0$, $\omega$, $\varepsilon_1$, $\lambda_1$, $\varepsilon_2$, $\lambda_2$, $R$, $L$.}{0.6}
+\qbox{B10}{For a certain relation between the parameters of the system, the torque obtained above causes a further increase in the angular velocity of the cylinder. State the relation between the parameters for which this is possible.}{0.4}
+
+\parthead{Part C. Cylinder in a liquid (3.0 points)}
+\noindent The maximum angular velocity to which the cylinder can accelerate is limited by viscous friction forces. Let the viscosity of the liquid surrounding the cylinder be $\eta$. Let us determine the projection of the torque of the viscous friction forces onto the $z$ axis, $M_\eta$. The cylinder can still be considered very long, $L\gg R$. The angular velocity of the cylinder is $\omega$. Consider the velocity distribution of the liquid to be steady at every moment of time.
+
+\qbox{C1}{The torque can be written as $M_\eta=-\alpha\eta^a\omega^bR^cL^d$, where $\alpha$ is a dimensionless constant. Using dimensional analysis and physical considerations, determine the exponents $a$, $b$, $c$, $d$.}{0.7}
+
+In steady motion, the velocity of the liquid $v(r)$ at each point is directed along the tangent to the circle centred on the axis of the cylinder and passing through the point under consideration. The magnitude of the velocity depends only on the distance to the axis of the cylinder. For convenience in calculating the viscous force, we introduce the angular velocity of the liquid $\omega(r)$ through the relation $v(r)=r\omega(r)$. Then the tangential stress (i.e.\ the ratio of the tangential force to the area) created by the viscous forces equals
+\[
+\tau_{\theta z}=\eta r\frac{\partial\omega(r)}{\partial r}.
+\]
+
+\qbox{C2}{Find the torque of the viscous friction forces $M$ acting on the outer side of a cylindrical layer of liquid of radius $r$, where $r>R$. Express the answer in terms of $\eta$, $r$, $L$, $\frac{\partial\omega}{\partial r}$.}{0.3}
+\qbox{C3}{Determine the coefficient $\alpha$ in the formula for the torque $M_\eta$.}{1.2}
+\qbox{C4}{Give the cylinder a small angular velocity $\delta\omega$. If the external electric field exceeds some critical value, $E_0>E_{cr}$, the angular velocity will increase. Express the critical field $E_{cr}$ in terms of $\varepsilon_1$, $\varepsilon_2$, $\varepsilon_0$, $\eta$, $\lambda_1$, $\lambda_2$, $\alpha$.}{0.3}
+\qbox{C5}{Let $E_0>E_{cr}$. Determine the steady-state angular velocity of the cylinder $\omega_0$.
+
+Express the answer in terms of $E_0$, $E_{cr}$, $\varepsilon_0$, $\varepsilon_1$, $\lambda_1$, $\varepsilon_2$, $\lambda_2$.}{0.5}
+
+\end{document}

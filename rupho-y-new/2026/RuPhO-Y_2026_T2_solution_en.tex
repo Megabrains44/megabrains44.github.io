@@ -1,0 +1,342 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Physics of Rubber (12 points)}
+\end{center}
+\vspace{13.4pt}
+
+%================ PART A
+\parthead{Part A}
+
+\qbox{A1}{Find the number of microscopic states $\Gamma$ that realize the macroscopic state in which the difference between the numbers of links oriented along and against the $x$ axis equals $m=n_1-n_2$. Also obtain an approximate answer for $m\ll n$. Express the answers in terms of $m$ and $n$.}{0.4}
+
+For a given $m$, the number of links oriented in the positive direction is $n_1 = \dfrac{n+m}{2}$, and in the negative direction $n_2 = \dfrac{n-m}{2}$. Then the required number of ways is
+\ans{\[\Gamma = \frac{n!}{\left(\frac{n+m}{2}\right)! \left(\frac{n-m}{2}\right)!} \approx 2^n \sqrt{\frac{2}{\pi n}} \exp\left( - \frac{m^2}{2n}\right)\]}
+
+\qbox{A2}{Show that for $h_x\ll na$ the entropy of the molecule has the form
+\[S=S_0-\gamma h_x^2.\]
+Express the coefficient $\gamma$ in terms of $n$, $a$ and $k$.}{0.8}
+
+The displacement of the end of the molecule is $h_x = (n_1 - n_2) a = ma$. Then by the formula from the previous question we obtain
+\[\Gamma = 2^n \sqrt{\frac{2}{\pi n}} \exp\left( - \frac{h_x^2}{2n a^2}\right).\]
+Then from the definition of entropy we obtain
+\[S = k \ln \Gamma = k \ln\left( 2^n \sqrt{\frac{2}{\pi n}} \right) - \frac{k h_x^2}{2 n a^2}.\]
+\ans{\[\gamma = \frac{k}{2 na^2}\]}
+
+\qbox{A3}{The probability that the end of the molecule lies in the interval $[h_x,h_x+dh_x]$ of width $dh_x\gg a$ equals $f(h_x)dh_x$. Show that for $|h_x|\ll na$ the probability density $f(h_x)$ has the form
+\[f(h_x)=A\exp\left(-\alpha h_x^2\right)\]
+and express the constants $A$ and $\alpha$ in terms of $n$ and $a$. Assume that the directions of the links of the chain are independent of each other and equally probable.
+
+\emph{Note:} when one link is turned over, $h_x$ changes by $2a$.}{0.6}
+
+The total number of states of the chain is $2^n$. Since the directions of the links of the chain are equally probable, the probability of a given state of the molecule is proportional to the number of microscopic states by which it can be realized. Then the probability that the displacement of the end of the molecule takes a given value $h_x$ is
+\[p(h_x) = \frac{1}{2^n} \Gamma(h_x) = \sqrt{\frac{2}{\pi n}}\exp\left( - \frac{h_x^2}{2n a^2}\right).\]
+When one link is turned over, the value of $m$ changes by $2$, so the displacement $h_x$ changes by $2 a$. Hence an interval of width $dh_x \gg a$ contains $dN = dh_x/2a$ possible states. For sufficiently small $dh_x$ the probabilities of these states are practically the same, so the probability of falling into this interval is
+\[dN \cdot p(h_x) = \frac{dh_x}{2 a} \sqrt{\frac{2}{\pi n}}\exp\left( - \frac{h_x^2}{2n a^2}\right).\]
+Hence the probability density is
+\[f(h_x) = \frac{1}{a \sqrt{2 \pi n }}\exp\left( - \frac{h_x^2}{2n a^2}\right).\]
+Taking into account the expression for the Gaussian integral
+\[\int\limits_{-\infty}^{+\infty} dx\, e^{- \beta x^2} = \sqrt{\frac{\pi}{\beta}}\]
+we obtain
+\[\int\limits_{-\infty}^{+\infty} dh_x\, f(h_x) = \frac{1}{a \sqrt{2 \pi n }} \sqrt{2\pi n a^2} = 1,\]
+that is, the distribution is correctly normalized.
+\ans{\[A = \frac{1}{a \sqrt{2 \pi n}}, \quad \alpha = \frac{1}{2 n a^2}\]}
+
+%================ PART B
+\parthead{Part B}
+
+\qbox{B1}{What are $\langle h^2\rangle$ and $\langle h_x^2\rangle$ for a three-dimensional chain? Express the answers in terms of $n$ and $l$.
+
+\emph{Note:} if you were unable to do this question, you may assume $\langle h_x^2\rangle=nl^2$ throughout the rest of the problem.}{0.5}
+
+The displacement vector of the end relative to the beginning equals the sum of the vectors $\vec{l}_i$,
+\[\vec{h} = \sum_i \vec{l}_i,\]
+so its square is
+\[\vec{h}{}^2 = \left( \sum_i \vec{l}_i \right)^2 = \sum_i (\vec{l}_i)^2 +2 \sum_{i < j} \vec{l}_i {\vec{l}_j}.\]
+Here in the first sum the summation is over all links of the molecule, and in the second over all pairs of links. Each term of the first sum equals the length of one link squared, $l^2$, so the whole first sum equals $n l^2$. Let us average the second sum over different states of the molecule. Owing to the independence of the directions of different links, each of the products gives 0 on averaging, $\langle \vec{l}_i \vec{l}_j \rangle = 0$, so the whole sum also vanishes on averaging. Then for the mean square we obtain
+\[\langle h^2 \rangle = n l^2.\]
+Since all directions are equally probable,
+\[\langle h_x^2 \rangle = \langle h_y^2 \rangle =\langle h_z^2 \rangle.\]
+Since
+\[\langle h^2 \rangle = \langle h_x^2 \rangle + \langle h_y^2 \rangle+ \langle h_z^2 \rangle,\]
+the mean square of one of the projections is
+\[\langle h_x^2 \rangle = \frac{1}{3} \langle h^2 \rangle = \frac{1}{3} n l^2.\]
+\ans{\[\langle h^2 \rangle = n l^2 ,\quad \langle h_x^2 \rangle = \frac{1}{3} nl^2\]}
+
+\qbox{B2}{What is the average distance between the ends of the chain $\langle h\rangle$? Express the answer in terms of $n$ and $l$.}{1.0}
+
+Differentiating the value of the Gaussian integral
+\[\int\limits_{-\infty}^{+\infty}dx\, e^{-\beta x^2} = \sqrt{\frac{\pi}{\beta}}\]
+with respect to the parameter $\beta$, we obtain
+\[\int\limits_{-\infty}^{+\infty}dx\, x^2 e^{-\beta x^2} = \frac{1}{2}\sqrt{\frac{\pi}{\beta^3}}, \quad \int\limits_{-\infty}^{+\infty}dx\, x^4 e^{-\beta x^2} =\frac{3}{4} \sqrt{\frac{\pi}{\beta^5}}.\]
+From the normalization condition of the probability density
+\[\int d^3 h f(\vec{h}) = 1 = A \int d^3 h e^{- \beta h^2} = 4 \pi A \int\limits_0^{\infty}h^2 dh\, e^{- \beta h^2} = \pi A \frac{\sqrt{\pi}}{\beta^{3/2}}\]
+we find the coefficient
+\[A = \left(\frac{\beta}{\pi}\right)^{3/2}.\]
+Note that in calculating the integral an additional factor $1/2$ appeared, since the lower limit is $0$ rather than $-\infty$.
+
+Then for the mean square we obtain
+\[\langle h^2 \rangle = \int d^3 h \, h^2 f(\vec{h}) = 4\pi A \int\limits_0^{\infty}h^4 dh\, e^{-\beta h^2} = \pi A \frac{3}{2} \frac{\sqrt{\pi}}{\beta^{5/2}} = \frac{3}{2 \beta}.\]
+Using the expression from the previous question, we find
+\[\frac{3}{2 \beta} = nl^2,\]
+whence
+\[\beta = \frac{3}{2 n l^2}.\]
+We calculate the average magnitude of the displacement
+\[\langle h \rangle = \int d^3 h\, h f(\vec{h}) = 4\pi A \int\limits_0^{\infty} h^3 dh\, e^{-\beta h^2}.\]
+We change to the variable $\xi = h^2$:
+\[\langle h \rangle = 2\pi A \int\limits_0^{\infty}\xi d \xi\, e^{- \beta \xi} = 2 \pi A\left(\left. - \frac{1}{\beta} \xi e^{-\beta \xi}\right|_0^{\infty} + \frac{1}{\beta}\int\limits_0^{\infty} d \xi\, e^{- \beta \xi}\right) = \frac{2\pi A}{\beta^2} = \frac{2}{\sqrt{\pi \beta}}.\]
+Substituting the value of $\beta$, we finally find
+\ans{\[\langle h \rangle = \sqrt{\frac{8 n}{3\pi}} l\]}
+
+The same result can be obtained using the analogy with the Maxwell distribution. Indeed, the distribution of the displacement vector of the second end of the molecule relative to the first differs from the distribution of the velocity vector only in the value of the parameter $\beta$. For the Maxwell distribution, the mean square velocity is known,
+\[\langle v^2 \rangle = \frac{3 k T}{m},\]
+as well as the mean magnitude of the velocity
+\[\langle v \rangle = \sqrt{\frac{8 k T}{\pi m}}.\]
+From this we obtain the dimensionless ratio
+\[\frac{\langle v \rangle ^2}{\langle v^2 \rangle} = \frac{8}{3\pi}.\]
+It contains no parameters of the distribution, so the same relation must hold for $\vec{h}$:
+\[\frac{\langle h \rangle ^2}{\langle h^2 \rangle} = \frac{8}{3\pi},\]
+from which we immediately obtain the answer given above.
+
+\qbox{B3}{Find the magnitude of the average displacement $h$ of the second end of the molecule. Express the answer in terms of $F$, $T$, $n$, $l$ and $k$. Obtain the exact expression and an approximate one for small $F$.}{1.5}
+
+By symmetry, the average displacement vector of the end of the molecule is directed along the external force, so we only need to find the projection of this vector onto the direction of the force. Consider some link, and let it make an angle $\theta$ with the direction of the force. Then its potential energy is $U = - F l \cos \theta$, so the probability that it is directed into some solid angle $d \Omega = 2\pi \sin \theta d \theta$ depends only on $\theta$ and has the form
+\[B \exp\left(-\frac{U}{kT}\right)d\Omega = B \exp\left(\frac{F l}{kT} \cos \theta \right)d\Omega,\]
+where the coefficient $B$ can be found from normalization. For convenience of calculation we introduce the dimensionless variable $\xi = \dfrac{Fl}{kT}$. Then
+\[B \int \limits_0^{\pi} e^{\xi \cos \theta} 2\pi \sin \theta d \theta = 1.\]
+We change to the integration variable $u = \cos \theta$, which varies from $-1$ to $1$, and obtain
+\[2\pi B \int\limits_{-1}^{1} e^{\xi u} du = \frac{2 \pi B}{\xi} (e^{\xi} - e^{i\xi}) = \frac{4 \pi B}{\xi} \sinh \xi = 1,\]
+whence
+\[B = \frac{1}{4\pi} \frac{\xi}{\sinh \xi}.\]
+Then the average projection of a link onto the direction of the force is
+\[\langle l \cos \theta \rangle = B \int \limits_0^{\pi} l \cos \theta e^{\xi \cos \theta} 2\pi \sin \theta d \theta = 2\pi B l\int\limits_{-1}^1 udu\, e^{\xi u}.\]
+The integral in this expression equals
+\[\int\limits_{-1}^1 udu\, e^{\xi u} = \frac{1}{\xi}\left. ue^{\xi u}\right|_{-1}^1 -\frac{1}{\xi} \int\limits_{-1}^1du\, e^{\xi u} = \frac{1}{\xi} (e^{\xi u} + e^{-\xi u}) - \frac{1}{\xi^2} (e^{\xi u} - e^{- \xi u}).\]\[\langle l \cos \theta \rangle = \frac{l}{2} \frac{\xi}{\sinh \xi} 2\left(\frac{\cosh \xi}{\xi} - \frac{\sinh \xi}{\xi^2} \right) = l \left( \coth \xi - \frac{1}{\xi}\right).\]
+The total displacement of the end of the molecule is the sum of the projections of the individual links:
+\[h = n \langle l \cos \theta \rangle = n l \left(\coth \frac{Fl}{kT} - \frac{kT}{Fl}\right).\]
+In the limit of a small force we obtain the expansion
+\[\coth \xi - \frac{1}{\xi} = \frac{e^{\xi} + e^{-\xi}}{e^{\xi}-e^{-\xi}} - \frac{1}{\xi} \approx \frac{2 + \xi^2}{2 \xi + \xi^3/3}- \frac{1}{\xi} = \frac{1}{\xi}\left( \frac{1+ \xi^2/2}{1 + \xi^2/6}-1\right) = \frac{1}{\xi} \frac{\xi^2}{3} = \frac{\xi}{3}.\]
+Then for the displacement we obtain
+\[h \approx \frac{nl}{3} \frac{Fl}{kT} = \frac{nl^2}{3 kT}F.\]
+Note also that in the limit of a large force, i.e.\ $\xi \to \infty$, we get $\coth \xi \to 1$ and
+\[h \approx nl \left(1 - \frac{kT}{Fl} \right) \approx nl,\]
+that is, the molecule straightens out almost completely. The characteristic value of the force at which the transition from the region of small forces to the region of large forces occurs corresponds to $\xi \sim 1$, i.e.\ $F \sim kT/l$.
+\ans{\[h = n l \left(\coth \frac{Fl}{kT} - \frac{kT}{Fl}\right) \approx \frac{n l^2}{3k T} F\]}
+
+\Needspace{20\baselineskip}
+\qbox{B4}{Plot the graph of the length of the molecule $h$ versus the applied force. Indicate the characteristic values.}{0.5}
+
+\ans{\phimg[260pt]{sfigs/img1.png}}
+
+%================ PART C
+\parthead{Part C}
+
+\qbox{C1}{What is the change in entropy $\Delta S$ of the whole network as a result of stretching? Express the answer in terms of $k$, $\lambda_x$, $\lambda_y$, $\lambda_z$ and $N$.
+
+\emph{Note:} if you were unable to do \textbf{B1}, use $\langle h_x^2\rangle=nl^2$.}{0.7}
+
+The entropy of one chain in the stretched state equals
+\[ S_1(\vec{h'}) = S_0 - \dfrac{3k}{2nl^2}(\lambda_x^2h_x^2 + \lambda_y^2h_y^2 + \lambda_z^2h_z^2).\]
+The change in entropy of one chain as a result of stretching is
+\[\Delta S_1 = S_1(\vec{h'}) - S_1(\vec{h}) = - \dfrac{3k}{2nl^2}((\lambda_x^2-1)h_x^2 + (\lambda_y^2-1)h_y^2 + (\lambda_z^2-1)h_z^2).\]
+The change in entropy of the polymer network is expressed through the averaged change in entropy of one chain:
+\[ \Delta S = N\langle\Delta S_1\rangle = - \dfrac{3kN}{2nl^2}((\lambda_x^2-1)\langle h_x^2 \rangle+ (\lambda_y^2-1)\langle h_y^2 \rangle + (\lambda_z^2-1)\langle h_z^2\rangle).\]
+Using the result of part \textbf{B}, we find
+\ans{\[\Delta S = -\dfrac{kN}{2}(\lambda_x^2 + \lambda_y^2 +\lambda_z^2 -3)\]}
+
+\qbox{C2}{Consider stretching in the case when forces are applied along one of the axes and stretch the sample along this axis by a factor of $\lambda$, while there are no stresses along the other axes. What is the change in the entropy of the sample? Express the answer in terms of $k$, $\lambda$ and $N$.}{0.6}
+
+If the forces are applied only along the $x$ axis, then $\lambda_x = \lambda$, and for the other axes $\lambda_y = \lambda_z$. Since the volume of the rod does not change, $\lambda_x\lambda_y\lambda_z = 1$. Then $\lambda_y = \lambda_z = 1/\sqrt{\lambda}$. Substituting the stretch ratios into the formula from \textbf{C2}, we find
+\ans{\[\Delta S = -\dfrac{kN}{2}\left(\lambda^2 + \dfrac{2}{\lambda}-3\right)\]}
+
+\qbox{C3}{Using the first law of thermodynamics for an isothermal process and the result of question \textbf{C2}, show that the equation of state of rubber (the dependence of the elastic force on the stretch and temperature) has the form:
+\[F(\lambda,T)=\beta(T)\left(\lambda-\frac{1}{\lambda^2}\right).\]
+Find $\beta$. Express the answer in terms of $k$, $N$, $T$ and the length of the sample in the unstretched state $l_0$.}{0.6}
+
+The first law in general form is written as
+\[dU = \delta Q + \delta A.\]
+Here the heat supplied can be expressed through the change in entropy: $\delta Q = T dS$. With this choice of signs, the work $\delta A$ means the work done on the sample. In general it consists of the work of the pressure forces and the work of the external forces stretching the rubber
+\[\delta A = Fdl - pdV.\]
+Then finally we obtain
+\[T\,dS + F\,dl - P\,dV = dU, \]
+where $P$ is the external pressure and $dV$ is the change in volume of the rod. Since the volume of the rod does not change, the external pressure does no work. Since the internal energy depends only on temperature, $dU = 0$ in an isothermal process. Then
+\[ F = -T\left(\dfrac{\partial S}{\partial l}\right)_T = -\dfrac{T}{l_0}\left(\dfrac{\partial \Delta S}{\partial \lambda}\right)_T =\dfrac{kNT}{l_0}\left(\lambda - \dfrac{1}{\lambda^2}\right).\]
+\ans{\[\beta = \dfrac{kNT}{l_0}\]}
+
+\qbox{C4}{Show that Hooke's law holds for small deformations. Find the Young's modulus $E$ of rubber. Express the answer in terms of $k$, $T$ and the concentration $\nu$ of polymer chains in the sample. Calculate the numerical value of the Young's modulus if the density of rubber is $\rho=1200$~kg/m$^3$, the molar mass is $\mu=10^5$~g/mol and the temperature is $T=300$~K.}{0.8}
+
+We substitute $\lambda = 1 + \varepsilon$ with $\varepsilon \ll 1$ into the expression for the force:
+\[F=\dfrac{kNT}{l_0}\left(1+\varepsilon - \dfrac{1}{(1+\varepsilon)^2}\right) \approx \dfrac{3kNT\varepsilon}{l_0}.\]
+Thus, for small deformations the force is directly proportional to the relative elongation, i.e.\ Hooke's law holds. The Young's modulus is ($S_0$ is the initial cross-sectional area)
+\[ E = \dfrac{F}{S_0\varepsilon} = \dfrac{3kNT}{l_0 S_0} = \dfrac{3kNT}{V} = 3k\nu T.\]
+The concentration of polymer chains can be determined from the density of rubber and the molar mass:
+\[\nu = \frac{\rho}{\mu} N_A,\]
+since $\rho/\mu$ is the number of moles per unit volume. With the numerical values,
+\[\nu = \dfrac{\Delta N}{\Delta V} = \dfrac{N_A\Delta m /\mu}{\Delta V} = \dfrac{\rho N_A}{\mu} = 7.2\cdot10^{24}~\text{m}^{-3}, ~E \approx 9\cdot 10^4~\text{Pa}.\]
+\ans{\[E = 3k\nu T \approx 9\cdot 10^4~\text{Pa}\]}
+
+%================ PART D
+\parthead{Part D}
+
+\qbox{D1}{Write the expression for $U_\text{therm}$. Express the answer in terms of the heat capacity at constant length $C_l$ and $T$. Assume that $C_l$ does not depend on temperature.}{0.2}
+
+\ans{\[U_\text{therm} = C_lT\]}
+
+\qbox{D2}{Find the expression for $U_\text{mech}$. Express the answer in terms of $V$, $\varepsilon$, $T$, $E(T)$ and $dE(T)/dT$.}{1.2}
+
+As follows from the expression for the entropy, the entropy of the rod decreases during isothermal stretching. Hence heat is supplied on the isotherm with the higher temperature, and the Carnot cycle runs in the forward direction. On the isotherm with the higher temperature, the rod is compressed from $\varepsilon$ to zero deformation with a constant Young's modulus $E=E(T +dT)$ and does positive work
+\[ A_+ = \int\limits_0^\varepsilon E\varepsilon S_0l_0\,d\varepsilon = \dfrac{E\varepsilon^2V}{2}. \]
+The change in internal energy on the isotherm equals the change in the elastic deformation energy, since $U_\text{therm}$ depends only on temperature:
+\[ \Delta U_+ =U_\text{mech}(0,T+dT) - U_\text{mech}(\varepsilon,T+dT) = 0 - U_\text{mech}(\varepsilon,T+dT) = - U_\text{mech}.\]
+The heat received from the heater equals
+\[ Q_+ = A_+ + \Delta U_+ = \dfrac{E\varepsilon^2V}{2} - U_\text{mech}.\]
+By the problem statement, the work on the adiabats can be neglected. Then the work of the rod per cycle equals
+\[ dA = \dfrac{E(T+dT)\varepsilon^2V}{2} - \dfrac{E(T)\varepsilon^2V}{2} = \dfrac{ \varepsilon^2 V\,dE}{2}.\]
+The efficiency of the Carnot cycle is
+\[ \eta = \dfrac{dT}{T} = \dfrac{dA}{Q_+}. \]
+From this we find
+\ans{\[ U_\text{mech} = \dfrac{\varepsilon^2 V}{2}\left(E - T\dfrac{dE}{dT}\right)\].}
+
+\qbox{D3}{Let the Young's modulus of rubber be $E_0$ at temperature $T_0$. Find the Young's modulus $E$ at temperature $T$ in the ``ideal rubber'' model. Express the answer in terms of $E_0$, $T_0$ and $T$.}{0.4}
+
+In the ``ideal rubber'' model, $U_\text{mech} =0$. Taking \textbf{D2} into account, we have
+\[E - T\dfrac{dE}{dT} = 0,\]
+whence
+\[\ln\dfrac{E}{E_0} = \ln\dfrac{T}{T_0}.\]
+\ans{\[ E= E_0\dfrac{T}{T_0}\]}
+
+%================ PART E
+\parthead{Part E}
+
+\qbox{E1}{Obtain an expression for $\Delta T$. Express the answer in terms of $E_0$, $S_0$, $l_0$, $C_l$, $\alpha$, $T_0$ and $\lambda$. Assume that $\Delta T=T-T_0\ll T_0$.}{0.8}
+
+We differentiate the equation of state with respect to temperature at constant length:
+\begin{multline*}
+\left(\dfrac{\partial F}{\partial T}\right)_l= \dfrac{E_0S_0}{3T_0}\left( \lambda - \dfrac{1+3\alpha (T-T_0)}{\lambda^2}\right) - \dfrac{E_0S_0T}{3T_0}\cdot\dfrac{3\alpha}{\lambda^2} =\\= \dfrac{E_0S_0}{3T_0}\left( \lambda - \dfrac{1+3\alpha (T-T_0)+3\alpha T}{\lambda^2}\right) \approx \dfrac{E_0S_0}{3T_0}\left( \lambda - \dfrac{1+3\alpha T_0}{\lambda^2}\right).
+\end{multline*}
+In the last step we used the condition $\Delta T \ll T_0$. Substituting the expression obtained into the relation for the change in temperature, we find
+\begin{multline*}
+\Delta T = \dfrac{E_0S_0}{3C_l}\int\limits_1^\lambda\left(\lambda - \dfrac{1+3\alpha T_0}{\lambda^2}\right) l_0\,d\lambda =\\= \dfrac{E_0S_0l_0}{3C_l}\left(\dfrac{\lambda^2 -1}{2} +(1+3\alpha T_0)\left(\dfrac{1}{\lambda} -1\right)\right)= \dfrac{E_0S_0l_0}{3C_l}(\lambda - 1)\left(\dfrac{\lambda +1}{2} - \dfrac{1+3\alpha T_0}{\lambda}\right).
+\end{multline*}
+\ans{\[ \Delta T = \dfrac{E_0S_0l_0}{3C_l}(\lambda - 1)\left(\dfrac{\lambda +1}{2} - \dfrac{1+3\alpha T_0}{\lambda}\right). \]}
+
+\Needspace{20\baselineskip}
+\qbox{E2}{Sketch a qualitative graph of $\Delta T(\lambda)$.}{0.5}
+
+Using the formula obtained, we plot a qualitative graph of $\Delta T(\lambda)$.
+\ans{\phimg[200pt]{sfigs/img2.png}}
+
+\qbox{E3}{At what stretch $\lambda_0$ does $\Delta T$ change sign? Give a numerical value as the answer.}{0.5}
+
+At $\lambda = \lambda_0$ the expression in the right-hand brackets vanishes:
+\[ \dfrac{\lambda +1}{2} - \dfrac{1+3\alpha T_0}{\lambda} = 0\Rightarrow \lambda^2 +\lambda -2(1+3\alpha T_0) = 0. \]
+The positive root of this equation is
+\[ \lambda_0 = \dfrac{-1+\sqrt{1+8(1+3\alpha T_0)}}{2}\approx 1 + 2\alpha T_0 = 1.132.\]
+\ans{\[\lambda_0 \approx1.132\]}
+
+\qbox{E4}{What is the change in temperature $\Delta T_{1,2}$ of the sample when it is stretched to $\lambda_1=1.1$ and $\lambda_2=1.4$? For the calculations use $l_0=1$~m and $C_l=150$~J/K.}{0.4}
+
+Using the formula from \textbf{E1}, we find the changes in temperature:
+\ans{\[\Delta T_1 = -1.05\cdot10^{-3}~\text{K}\]\[\Delta T_2 = 3.00\cdot10^{-2}~\text{K}\]}
+
+\end{document}

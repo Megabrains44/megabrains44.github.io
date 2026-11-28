@@ -1,0 +1,247 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Enjoy the Steam!}
+\end{center}
+\vspace{13.4pt}
+
+This problem is devoted to the evaporation of droplets due to diffusion and the effects associated with it.
+
+\emph{Diffusion} is the process of spatial redistribution of the components of a mixture (in particular, a gaseous one) relative to each other, caused by the random (thermal) motion of molecules. At each point, the flux of substance $\vec{j}_i$ (the number of particles of type $i$ passing through unit area per unit time) is described by \emph{Fick's law} (obtained by Adolf Fick in 1855):
+\[\vec{j}_i = -D \operatorname{grad} n_i = -D \, \left(\frac{\partial n_i}{\partial x} \vec{e}_x + \frac{\partial n_i}{\partial y} \vec{e}_y + \frac{\partial n_i}{\partial z} \vec{e}_z \right),\]
+where $D$ is the diffusion coefficient, \textbf{the same} for all types of particles in the mixture, and $n_i(\vec{r})$ is the concentration of particles of type $i$. However, the diffusion coefficient may depend on various parameters: pressure, temperature, etc.
+
+In what follows, the problem considers only a two-component mixture of air and water vapour. Air means the collection of molecules of various gases (nitrogen, oxygen, etc.), not including water molecules.
+
+Throughout the problem you may use the following quantities:
+\begin{itemize}[leftmargin=17pt, labelsep=6pt, topsep=2pt, itemsep=1pt, parsep=0pt]
+\item Mass of a water molecule $m_{\mathrm{w}} = 3.0 \cdot 10^{-26}~\mathrm{kg}$
+\item Average mass of an air molecule $m_{\mathrm{a}} = 4.8 \cdot 10^{-26}~\mathrm{kg}$
+\item Molar mass of water $\mu_\mathrm{w} = 18~\mathrm{g/mol}$
+\item Density of water $\rho_{\mathrm{w}} = 1000~\mathrm{kg/m^3}$
+\item Specific (per unit mass) heat of vaporization of water $L = 2.26~\mathrm{MJ/kg}$
+\item Boltzmann constant $k_\mathrm{B} = 1.38 \cdot 10^{-23}~\mathrm{J/K}$
+\item Universal gas constant $R = 8.31~\mathrm{J/(mol \cdot K)}$
+\item Electric constant $\varepsilon_0 = 8.85 \cdot 10^{-12}~\mathrm{F/m}$
+\end{itemize}
+
+\noindent\emph{\textbf{Notes}}
+\begin{enumerate}[leftmargin=17pt, labelsep=6pt, topsep=2pt, itemsep=1pt, parsep=0pt]
+\item The relative humidity of air $\eta$ is the ratio of the concentration of water vapour in the air to the concentration of saturated water vapour above a flat surface at the same temperature.
+\item Do not take into account the change in the saturated vapour pressure due to the curvature of the droplet surface until this is explicitly required.
+\item Assume that the vapour near the surface of the droplet is always saturated.
+\end{enumerate}
+
+\parthead{Part A. Stefan flow (3.7 points)}
+\noindent Consider a stationary spherical water droplet in air. The initial radius of the droplet is $r_0$. The relative humidity of the air far from the droplet is $\eta$; the temperature of the air and of the droplet is the same at all points and equal to $T_0$; the concentration of saturated vapour at this temperature is $n_0$.
+
+Let $\vec{r}$ be the radius vector from the centre of the droplet to some point in space, $|\vec{r}| = r$. Consider the steady state, so that, owing to spherical symmetry, the diffusion flux of vapour is $\vec{j}(\vec{r}) = j(r) \vec{e}_r$, where $\vec{e}_r = \vec{r}/r$. In this part the diffusion coefficient is considered constant and equal to $D$. To begin with, we assume that the concentration of air is the same throughout space, so that there is no diffusion of air.
+
+\qbox{A1}{Using the law of conservation of mass, express $j(r)$ in terms of $j(r_0)$, $r_0$, $r$.}{0.2}
+\qbox{A2}{Find the dependence $n(r)$ of the vapour concentration on the distance to the centre of the droplet. Express the answer in terms of $n_0$, $\eta$, $r_0$, $r$.}{0.3}
+\qbox{A3}{Find the initial rate of change of the droplet mass $I_1$. Express the answer in terms of $D$, $n_0$, $\eta$, $r_0$, $m_\mathrm{w}$.}{0.3}
+
+\textbf{Here and below, the rate of change of the droplet mass means $I = -\cfrac{dm}{dt}$, where $m$ is the mass of the droplet.}
+
+\qbox{A4}{Find the time of complete evaporation of the droplet. Assume that the droplet evaporates slowly enough that at each moment the flux can be considered steady. Express the answer in terms of $D$, $n_0$, $\eta$, $r_0$, $\rho_\mathrm{w}$, $m_\mathrm{w}$.}{0.3}
+\qbox{A5}{Calculate the evaporation time of a droplet of radius $r_0 = 0.5~\mathrm{mm}$.
+
+The temperature is $T_0 = 293~\mathrm{K}$, the diffusion coefficient is $D = 0.25~\mathrm{cm^2/s}$, the saturated vapour pressure at this temperature is $p_0 = 2.34~\mathrm{kPa}$, and the humidity of the air far from the droplet is $\eta = 0.5$.}{0.3}
+
+Owing to the low rate of the processes under the conditions of the problem, the viscosity and inertia of the gas can be neglected. Then the condition of mechanical equilibrium of the medium is equality of pressure throughout space, which is impossible with a constant concentration of air in the medium. Let us denote the concentration of air at a distance $r$ from the centre of the droplet by $N(r)$.
+
+\qbox{A6}{Express the derivative $N'(r)$ in terms of $n'(r)$.}{0.2}
+
+Here and below $n'(r) = \cfrac{dn(r)}{dr}$, $N'(r) = \cfrac{dN(r)}{dr}$.
+
+The presence of a gradient of $N(r)$ leads to a diffusion flux of air. However, the droplet does not absorb air, so in addition to diffusion the system described must have a hydrodynamic flow (a flow of the mixture of air and vapour as a whole) that compensates the flux of air towards the droplet. The existence of such a flow was first pointed out in the 19th century by the Austrian-Slovenian physicist and mathematician Josef Stefan, so this flow is called Stefan flow.
+
+Let the flow velocity at a distance $r$ from the centre of the droplet be $v(r) \vec{e}_r$. The humidity of the air far from the droplet is $\eta$. Let us denote the total concentration of the mixture of air and vapour far from the droplet by $n_s$.
+
+\qbox{A7}{Express $v(r)$ in terms of $D$, $N(r)$, $N'(r)$, $r$.}{0.5}
+\qbox{A8}{Express the total (including diffusion and hydrodynamic flow) vapour flux from the droplet, $j_{\mathrm{sum}}(r)$, in terms of $D$, $n(r)$, $n'(r)$, $n_s$, $r$.}{0.5}
+\qbox{A9}{Find the dependence $n(r)$ of the vapour concentration on the distance to the centre of the droplet. Express the answer in terms of $n_0$, $n_s$, $\eta$, $r_0$, $r$.}{0.5}
+\qbox{A10}{Find the initial rate of change of the droplet mass $I_2$. Express the answer in terms of $D$, $n_0$, $n_s$, $\eta$, $r_0$, $m_\mathrm{w}$.}{0.3}
+\qbox{A11}{Calculate the value of $\cfrac{I_2 - I_1}{I_1}$, where $I_1$, $I_2$ are the quantities from questions \textbf{A3}, \textbf{A10}. The temperature of the medium is $T_0 = 293~\mathrm{K}$, the total pressure of air and water vapour is $P = 101.3~\mathrm{kPa}$; take the other necessary numerical values from question \textbf{A5}.}{0.3}
+
+It is interesting to note that Stefan flow can be observed directly, since because of it small aerosol particles are repelled by evaporating droplets and attracted by growing ones.
+
+\emph{\textbf{From here on, do not take Stefan flow into account!}}
+
+\parthead{Part B. Cooling of droplets during evaporation (3.5 points)}
+\noindent As is well known, liquids cool when they evaporate. In this part we consider the decrease in the temperature of a droplet during evaporation.
+
+Again consider a droplet of initial radius $r_0$ in air whose humidity far from the droplet is $\eta$. If the temperature of the medium is non-uniform in space, a heat flux caused by thermal conduction arises. The relation between the heat flux $\vec{q}$ (the amount of heat passing through unit area per unit time) and the temperature distribution is determined by \emph{Fourier's law} (obtained and published by Joseph Fourier at the beginning of the 19th century):
+\[\vec{q} = -\varkappa  \operatorname{grad}  T,\]
+where $\varkappa$ is the thermal conductivity and $T(\vec{r})$ is the temperature distribution in space. Within this problem, the thermal conductivity of the mixture of air and vapour can be considered independent of temperature.
+
+Let the steady-state temperature of the droplet be $T_0$, and the temperature of the air far from the droplet $T_\infty$. The dependence of the saturated water vapour pressure on temperature is given approximately by the formula (obtained by Rudolf Clausius and Beno\^{\i}t Clapeyron in the 19th century):
+\[p(T) = p(T_\infty) \exp \left(\frac{\mu_\mathrm{w} L}{R} \left(\frac{1}{T_\infty} - \frac{1}{T}\right)\right).\]
+
+\qbox{B1}{Find the steady-state temperature distribution in space $T(r)$ as a function of the distance $r$ to the centre of the droplet. Express the answer in terms of $T_0$, $T_\infty$, $r_0$, $r$.}{0.3}
+\qbox{B2}{Determine the power $J$ supplied to the droplet at the initial moment by the thermal conduction of the air. Express the answer in terms of $\varkappa$, $T_0$, $T_\infty$, $r_0$.}{0.2}
+
+If the temperature of the droplet $T_0$ differs significantly from $T_\infty$, the dependence of the diffusion coefficient $D$ on temperature cannot be neglected. Let the diffusion coefficient depend on temperature according to the formula
+\[D(T) = D_\infty \left(\frac{T}{T_\infty}\right)^\alpha,\]
+where $D_\infty$ is a constant and $\alpha > 1$.
+
+\qbox{B3}{Determine the initial rate of change of the droplet mass. Express the answer in terms of $T_0$, $T_\infty$, $D_\infty$, $m_\mathrm{w}$, $k_\mathrm{B}$, $p(T_0)$, $p(T_\infty)$, $r_0$, $\eta$, $\alpha$.}{1.5}
+
+\noindent\emph{\textbf{Note.}} In integrals of the form
+\[\int f\left(\frac{1}{x}\right) \frac{dx}{x^2}\]
+the change of variable $y = 1/x$ may be useful.
+
+\qbox{B4}{From the heat balance condition for the droplet, obtain an equation relating $T_0$, $T_\infty$, $\varkappa$, $D_\infty$, $L$, $m_\mathrm{w}$, $k_\mathrm{B}$, $p(T_0)$, $p(T_\infty)$, $r_0$, $\eta$, $\alpha$.}{0.3}
+\qbox{B5}{Calculate the temperature of the droplet $T_0$ to an accuracy of a tenth of a kelvin. Use the following numerical values:
+\begin{itemize}[leftmargin=17pt, labelsep=6pt, topsep=2pt, itemsep=0pt, parsep=0pt]
+\item $T_\infty = 293.0~\mathrm{K}$
+\item $p(T_\infty) = 2.34~\mathrm{kPa}$
+\item $\varkappa = 26.0~\mathrm{mW/(m \cdot K)}$
+\item $D_\infty = 0.25~\mathrm{cm^2/s}$
+\item $r_0 = 0.5~\mathrm{mm}$
+\item $\eta = 0.5$
+\item $\alpha = 1.8$ (a good approximation for water vapour)
+\end{itemize}}{1.2}
+
+\emph{\textbf{From here on, do not take temperature effects into account! Assume that the temperature is the same at all points in space.}}
+
+\parthead{Part C. Taking surface curvature into account (0.8 points)}
+\noindent As is well known, the saturated vapour pressure above a curved surface differs from the pressure above a flat surface. Approximately, the dependence of the pressure on the radius of curvature $r$ is described by the formula (obtained by Lord Kelvin in 1871):
+\[p_r \approx p_\infty\left(1 + \frac{r_\sigma}{r}\right),\]
+where $p_\infty$ is the saturated vapour pressure above a flat surface ($r \rightarrow \infty$), and $r_\sigma$ is a constant.
+
+This effect leads to the evaporation of droplets even in air with humidity $\eta = 1$. The effect turns out to be significant, for example, in describing the physics of fog.
+
+Consider a droplet of radius $r_0$ in saturated air (the humidity of the air far from the droplet is $\eta = 1$). The temperature of the whole system is $T_0$, and the concentration of saturated vapour \textbf{above a flat surface} at this temperature is $n_0$. The diffusion coefficient is $D$.
+
+\qbox{C1}{Find the time of complete evaporation of the droplet. Express the answer in terms of $r_0$, $\rho_w$, $D$, $n_0$, $r_\sigma$.}{0.5}
+\qbox{C2}{Calculate the evaporation time of a fog droplet of radius $r_0 = 10^{-5}~\mathrm{m}$. The temperature is $T_0 = 293~\mathrm{K}$, the saturated vapour pressure at this temperature is $p_0 = 2.34~\mathrm{kPa}$, the diffusion coefficient is $D = 0.25~\mathrm{cm^2/s}$, and $r_\sigma = 1.08 \cdot 10^{-9}~\mathrm{m}$.}{0.3}
+
+\emph{\textbf{From here on, do not take into account the dependence of the saturated vapour pressure on the curvature of the surface!}}
+
+\parthead{Part D. Electrostatic analogy (2.0 points)}
+\noindent It turns out that methods of electrostatics are applicable to problems of steady-state diffusion. To do this, it is enough to draw an analogy between the potential and the vapour concentration.
+
+Outside the droplet the following equation holds:
+\[\vec{j} = -D \operatorname{grad} n.\]
+At the same time, for the electric field:
+\[\vec{E} = -\operatorname{grad} \varphi.\]
+Thus, one can formally associate the flux $\vec{j}$ with the field strength $\vec{E}$, and the concentration $n(\vec{r})$ with the potential $\varphi(\vec{r})$. Then the surface of the liquid is equivalent to the surface of a conductor with a given potential, determined by the concentration of saturated vapour near the droplet. The potential $\varphi(\vec{r})$ is directly proportional to the concentration $n(\vec{r})$.
+
+Consider two systems:
+\begin{enumerate}[leftmargin=17pt, labelsep=6pt, topsep=2pt, itemsep=1pt, parsep=0pt]
+\item an isolated conductor with charge $q$ and potential distribution in space $\varphi\left(\vec r\right)$;
+\item an evaporating droplet of the same shape as the conductor, with vapour concentration distribution $n \left(\vec r\right) = \gamma\varphi\left(\vec r\right)$, where $\gamma$ is some coefficient.
+\end{enumerate}
+Then, according to the equations, if the field distribution in the electric system is $\vec{E}(\vec{r})$, the flux distribution in the diffusion system is $\vec{j}(\vec{r}) = \gamma D \vec{E}(\vec{r})$.
+
+\qbox{D1}{Show that the rate of change of the droplet mass $I$ in this case is proportional to the charge of the conductor $q$ in the equivalent electric system. Determine the ratio $I/q$. Express the answer in terms of $\varepsilon_0$, $\gamma$, $D$, $m_\mathrm{w}$.}{0.4}
+\qbox{D2}{Find the rate of change of the mass of a droplet of arbitrary shape if a conductor of the same shape has electric capacitance $C$. The droplet has temperature $T_0$, the concentration of saturated vapour at this temperature is $n_0$, and the relative humidity of the air far from the droplet is $\eta$. Also use $m_\mathrm{w}$, $D$, $\varepsilon_0$ in the answer.}{0.6}
+
+Using the electrostatic analogy, one can estimate the effect of the evaporation of different droplets on each other.
+
+Consider a stationary spherical droplet of radius $r_1$. The humidity of the air far from the droplet is $\eta$, the temperature of the whole system is $T_0$, and the concentration of saturated vapour at this temperature is $n_0$. Let us denote the initial rate of change of the droplet mass in this case by $I$.
+
+Now a second droplet of radius $r_2$ is introduced into the system. It is placed, stationary, at a distance $l \gg r_1, r_2$ from the first droplet. In this case the initial rate of change of the mass of the first droplet is $I'$.
+
+\qbox{D3}{Find $\cfrac{I' - I}{I}$. Express the answer in terms of $r_1$, $r_2$, $l$.}{1.0}
+
+\end{document}

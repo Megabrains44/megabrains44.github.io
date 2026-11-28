@@ -1,5 +1,4 @@
 \documentclass[11pt,a4paper]{article}
-% Shared preamble for RuPhO English problem statements (match T1 2026 style).
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
@@ -8,12 +7,9 @@
 \usepackage{microtype}
 \usepackage{caption}
 \usepackage{hyperref}
-
 \captionsetup{font=small,labelfont=bf,skip=6pt}
-
 \setlist[itemize]{leftmargin=1.2cm}
 \setlist[enumerate]{leftmargin=1.2cm}
-
 \newcommand{\problembox}[3]{%
   \par\addvspace{0.42em}%
   \noindent
@@ -21,7 +17,7 @@
   \setlength{\fboxrule}{0.95pt}%
   \fbox{%
     \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
-      \textbf{#1}\hfill\textbf{#3}\par\smallskip
+      \noindent\textbf{#1}\hfill\textbf{#3}\par\smallskip
       #2
     \end{minipage}%
   }%
@@ -29,11 +25,242 @@
 }
 
 \title{\textbf{Friction in elastic contact --- Solution}}
-\author{\normalsize X25 (2025) — English translation}
+\author{\normalsize X25 (2025) --- English translation}
 \date{}
 \begin{document}
 \maketitle
-X25 (2025) — English translation
+
+This problem is devoted to the physics of dry friction at the contact point between an elastic ball and a surface.
+Gravity acceleration $g=9.81~\text{m/s}^2$.
+The elastic properties of the ball are characterised by Young's modulus $E$ and Poisson's ratio $\nu$.
+The Hertz equation:
+\[F = \frac{4}{3}\,\frac{E}{1-\nu^2}\,\frac{a^3}{R},\]
+and the contact pressure distribution $p(r)=p_0\sqrt{1-r^2/a^2}$.
+
+\section*{Part A. Contact interaction (1.5 points)}
+
+\problembox{A1}{Give the dimensions of Young's modulus $E$ and Poisson's ratio $\nu$.}{0.10}
+
+\textit{Solution:} Young's modulus has units of pressure (force per area); Poisson's ratio is dimensionless.
+
+\textbf{Answer:} $[E]=\mathrm{N/m^2}=\mathrm{Pa}$, \quad $[\nu]=1$.
+
+\problembox{A2}{Express the value of $p_0$ in terms of $F$ and $a$.}{0.50}
+
+\textit{Solution:}
+The total force is obtained by integrating the pressure over the contact disc:
+\[
+F = \int_0^a p_0\sqrt{1-\frac{r^2}{a^2}}\,2\pi r\,dr.
+\]
+Substituting $u=r/a$:
+\[
+F = 2\pi a^2 p_0\int_0^1 u\sqrt{1-u^2}\,du = 2\pi a^2 p_0\cdot\frac{1}{3} = \frac{2\pi a^2 p_0}{3}.
+\]
+
+\textbf{Answer:}
+\[
+p_0 = \frac{3F}{2\pi a^2}.
+\]
+
+\problembox{A3}{Find the moment of dry friction force $M$ about the axis of rotation. Express the answer in terms of $F$, $R$, $\mu$, $E$, $\nu$ and the numerical constant $J$ given by $J=\int_0^1 u^2\sqrt{1-u^2}\,du$.}{0.40}
+
+\textit{Solution:}
+The friction force element at radius $r$ is $dF_\text{fr}=\mu\,p(r)\,2\pi r\,dr$, and its torque about the axis is $r\,dF_\text{fr}$:
+\[
+dM = \mu\cdot 2\pi r^2\cdot p(r)\,dr.
+\]
+Integrating over the contact disc with the substitution $u=r/a$:
+\[
+M = 2\pi a^3 p_0\mu\int_0^1 u^2\sqrt{1-u^2}\,du = 2\pi a^3 p_0\mu J.
+\]
+Substituting $p_0=3F/(2\pi a^2)$ gives $M=3F a\mu J$.
+From the Hertz formula, $a=\!\sqrt[3]{3FR(1-\nu^2)/(4E)}$, so
+
+\textbf{Answer:}
+\[
+M = 3\sqrt[3]{\frac{3R(1-\nu^2)}{4E}}\;\mu J\;F^{4/3}.
+\]
+
+\problembox{A4}{Obtain an explicit form of the function $J(x)$ given by $J(x)=\int_0^x u^2\sqrt{1-u^2}\,du$. Note: if you cannot find the explicit form, you may use $J(1)=\pi/16$.}{0.50}
+
+\textit{Solution:}
+Substitute $u=\sin v$, $du=\cos v\,dv$:
+\[
+J(x) = \int_0^{\arcsin x}\sin^2 v\cos^2 v\,dv = \frac{1}{4}\int_0^{\arcsin x}\sin^2 2v\,dv
+     = \frac{1}{8}\int_0^{\arcsin x}(1-\cos 4v)\,dv
+\]
+\[
+= \frac{\arcsin x}{8} - \frac{\sin(4\arcsin x)}{32}.
+\]
+Using $\sin 4\theta=4\sin\theta\cos\theta(1-2\sin^2\theta)$ with $\theta=\arcsin x$:
+\[
+\sin(4\arcsin x)=4x\sqrt{1-x^2}(1-2x^2).
+\]
+
+\textbf{Answer:}
+\[
+J(x) = \frac{\arcsin x}{8} - \frac{x\sqrt{1-x^2}(1-2x^2)}{8}.
+\]
+In particular, $J(1)=\tfrac{\pi/2}{8}=\tfrac{\pi}{16}$.
+
+\section*{Part B. Optical measurements (5.5 points)}
+
+\problembox{B1}{Using an oscilloscope, measure the sequence of times $t_i$ passing the black stripe over the photodiode. There must be at least 15 times in the sequence!}{0.50}
+
+\textit{Solution (sample experimental data):}
+\begin{center}
+\begin{tabular}{r r r}
+\hline
+$i$ & $t_i$, s & $i/t_i$, s$^{-1}$ \\
+\hline
+1 & 0.10 & 9.62 \\
+2 & 0.22 & 9.26 \\
+3 & 0.34 & 8.93 \\
+4 & 0.45 & 8.93 \\
+5 & 0.56 & 8.93 \\
+6 & 0.68 & 8.82 \\
+7 & 0.78 & 8.93 \\
+8 & 0.91 & 8.77 \\
+9 & 1.03 & 8.74 \\
+10 & 1.15 & 8.70 \\
+11 & 1.28 & 8.59 \\
+12 & 1.41 & 8.51 \\
+13 & 1.53 & 8.50 \\
+14 & 1.66 & 8.43 \\
+15 & 1.79 & 8.38 \\
+\hline
+\end{tabular}
+\end{center}
+
+\problembox{B2}{Construct a graph of $t_i$ versus $i$ in such coordinates that it is linear. Find the parameters of the line.}{0.50}
+
+\textit{Solution:}
+The angular velocity is $\omega_i\propto 1/t_i$ (since the four stripes are equally spaced, $\omega_i=\text{const}/t_i$).
+From $M=I\dot\omega=\text{const}$ (the friction torque is constant in the regime considered), $\omega$ decreases linearly in time, i.e.\ $1/t_i$ is a linear function of $i$.
+Therefore, plotting $i/t_i$ vs.\ $i$ gives a straight line; the parameters (slope and intercept) are found by least squares.
+
+\textbf{Answer:} The linear graph coordinates are $i/t_i$ vs.\ $i$; the slope gives the angular deceleration rate.
+
+\problembox{B3}{On the answer sheet, indicate by ticking which of the indicated combinations will cause the rotation of the top to be stable.}{0.30}
+
+\textit{Solution:}
+Stable spinning requires the principal axis of maximum moment of inertia to coincide with the spin axis, i.e.\ the bolts and nuts must be placed symmetrically about the rotation axis.
+
+\textbf{Answer:} Combinations with weights arranged symmetrically about the rotation axis give stable rotation.
+
+\problembox{B4}{For 6 different stable combinations of nuts and bolts bolted to the attachment, take measurements similar to step B1.}{3.00}
+
+\textit{Solution (sample data, combinations 1--3):}
+
+\textbf{Combination 1}
+\begin{center}
+\begin{tabular}{r r r}
+\hline
+$i$ & $t_i$, s & $i/t_i$, s$^{-1}$\\
+\hline
+1 & 0.084 & 11.905 \\
+2 & 0.168 & 11.905 \\
+3 & 0.256 & 11.719 \\
+4 & 0.344 & 11.236 \\
+5 & 0.432 & 11.261 \\
+6 & 0.524 & 11.194 \\
+7 & 0.612 & 11.218 \\
+8 & 0.708 & 11.111 \\
+9 & 0.800 & 11.084 \\
+10 & 0.896 & 11.013 \\
+11 & 0.992 & 10.956 \\
+12 & 1.096 & 10.830 \\
+13 & 1.188 & 10.833 \\
+14 & 1.296 & 10.703 \\
+15 & 1.396 & 10.653 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Combination 2}
+\begin{center}
+\begin{tabular}{r r r}
+\hline
+$i$ & $t_i$, s & $i/t_i$, s$^{-1}$\\
+\hline
+1 & 0.086 & 11.628 \\
+2 & 0.168 & 11.905 \\
+3 & 0.256 & 11.719 \\
+4 & 0.344 & 11.628 \\
+5 & 0.434 & 11.521 \\
+6 & 0.522 & 11.494 \\
+7 & 0.612 & 11.438 \\
+8 & 0.710 & 11.268 \\
+9 & 0.798 & 11.278 \\
+10 & 0.890 & 11.236 \\
+11 & 0.984 & 11.179 \\
+12 & 1.082 & 11.091 \\
+13 & 1.178 & 11.036 \\
+14 & 1.276 & 10.972 \\
+15 & 1.382 & 10.854 \\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Combination 3}
+\begin{center}
+\begin{tabular}{r r r}
+\hline
+$i$ & $t_i$, s & $i/t_i$, s$^{-1}$\\
+\hline
+1 & 0.108 & 9.259 \\
+2 & 0.208 & 9.615 \\
+3 & 0.320 & 9.375 \\
+4 & 0.428 & 9.346 \\
+5 & 0.540 & 9.259 \\
+6 & 0.652 & 9.202 \\
+7 & 0.772 & 9.067 \\
+8 & 0.888 & 9.009 \\
+9 & 1.008 & 8.929 \\
+10 & 1.140 & 8.772 \\
+11 & 1.264 & 8.703 \\
+12 & 1.392 & 8.621 \\
+13 & 1.536 & 8.464 \\
+14 & 1.676 & 8.353 \\
+15 & 1.828 & 8.206 \\
+\hline
+\end{tabular}
+\end{center}
+
+(Combinations 4--6 recorded similarly on answer sheets.)
+
+\problembox{B5}{Using the least squares method, conduct an analysis of the dependencies obtained in the previous paragraph, similar to your solution to paragraph B2.}{0.30}
+
+\textit{Solution:}
+For each combination, fit $i/t_i$ vs.\ $i$ by least squares to obtain slope $\alpha$ and intercept $\beta_0$.
+The angular deceleration $\dot\omega$ for that combination follows from the slope.
+
+\textbf{Answer:} A least-squares fit of $i/t_i$ vs.\ $i$ for each combination yields the deceleration for the corresponding total mass $m$.
+
+\problembox{B6}{Based on the results from B2 and B5, construct a linearized graph to find the Young's modulus $E$ of polybutadiene rubber.}{0.40}
+
+\textit{Solution:}
+The equation of rotational dynamics is $I\dot\omega = M$, where $M=3\sqrt[3]{\tfrac{3R(1-\nu^2)}{4E}}\,\mu J\,F^{4/3}$ and $F=mg$.
+This gives
+\[
+I\dot\omega = k\,m^{4/3}, \quad
+k = 3\sqrt[3]{\frac{3R(1-\nu^2)}{4E}}\,\mu J\,g^{4/3}.
+\]
+Thus plotting $I\dot\omega$ vs.\ $m^{4/3}$ gives a straight line through the origin with slope $k$.
+
+\textbf{Answer:} Plot $I\dot\omega$ vs.\ $m^{4/3}$; the slope $k$ is used to extract $E$.
+
+\problembox{B7}{Find the Young's modulus $E$ of polybutadiene rubber.}{0.50}
+
+\textit{Solution:}
+From $k = 3\!\left(\tfrac{3R(1-\nu^2)}{4E}\right)^{1/3}\!\mu J\,g^{4/3}$:
+\[
+E = \frac{3R(1-\nu^2)}{4}\left(\frac{3\mu J\,g^{4/3}}{k}\right)^3.
+\]
+With $\nu=0.50$, $\mu=0.90$, $J(1)=\pi/16$, $g=9.81~\text{m/s}^2$ and the measured slope $k$ from the graph.
+
+\textbf{Answer:} $E \approx 108.6~\text{MPa}$.
+
 \vspace{1em}
-\noindent\textit{Source:} \url{https://pho.rs/}
+\noindent\textit{Source:} \url{https://pho.rs/p/4190/s}
 \end{document}

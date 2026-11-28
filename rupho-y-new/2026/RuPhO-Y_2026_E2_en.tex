@@ -1,0 +1,227 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-19.9pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Waves on Water}
+\end{center}
+\vspace{11.2pt}
+
+\qbox{A0}{\textbf{Attention! For damaging the equipment, your score for this problem may be cancelled!}}{-10}
+
+\vspace{-0.7pt}
+\parthead{Equipment}
+\vspace{6.8pt}
+\noindent\includegraphics[width=496.1pt]{figs/f1.jpg}
+
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=10pt, itemsep=4.1pt, parsep=0pt]
+\item Container with water (water depth approximately $3.5~\mathrm{cm}$)
+\item Wave source connected to a power supply (plastic plate with a small motor)
+\item Laboratory power supply
+\item Lamp for visual observation of the waves
+\item Laser module with power unit (2 pcs.)
+\item Photodiode with a magnet
+\item Oscilloscope
+\item BNC--crocodile connecting wire
+\item Wooden ruler, 50 cm
+\item Metal ruler, 30 cm
+\item Aluminium screen with a magnetic layer
+\item 2 stands connected by a crossbar, with a clamp fixed in the middle of the crossbar
+\item Stand (1 pc.)
+\item Boss head for attaching a stand clamp (4 pcs.)
+\item Stand clamp (3 pcs.)
+\end{enumerate}
+
+\vspace{6pt}
+\noindent\textbf{ATTENTION! Do not apply a voltage greater than 3 V to the motor! This will burn it out!}
+
+\newpage
+
+\vspace*{-13.6pt}
+In this problem the wave properties of oscillations of the water surface $z(x,y,t)$ are studied. Plastic strips oscillating at a distance $l$ from each other are used as in-phase monochromatic sources. In all parts of the problem assume that:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=8pt, itemsep=4.1pt, parsep=0pt]
+\item each of the strips creates cylindrical waves around itself:
+\[ z(r,t)\approx \operatorname{Re} \left[\dfrac{A_0}{\sqrt r}e^{i(\omega t - kr)}\right],\]
+where $r$ is the distance to the strip
+\item the frequency of oscillation of the strips and of the water surface coincides with the rotation frequency of the motor and remains constant at a fixed voltage.
+\end{itemize}
+
+\noindent The $x$ axis is located at a distance $d$ from the sources. Denote the coordinates of the nodes by $x^{\text{min}}_n$, and the coordinates of the antinodes by $x^{\text{max}}_n$.
+
+\vspace{10.8pt}
+\noindent\hspace*{35.44pt}\includegraphics[width=425.2pt]{figs/f2.png}
+
+\vspace{5.3pt}
+Assemble the following setup:
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=8pt, itemsep=4.1pt, parsep=0pt]
+\item Place the wave source so that the strips are immersed in the water to a depth of about $2.5~\mathrm{cm}$, and the line connecting their ends is parallel to the short wall of the container.
+\item Switch on the voltage source and set $U=2.0~\mathrm{V}$.
+\item Look at the reflection of the lamp in the water and determine the region where the waves from the two sources interfere.
+\end{enumerate}
+
+\newpage
+
+\vspace*{-17.6pt}
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=0pt, itemsep=4.1pt, parsep=0pt, start=4]
+\item Switch off the lamp and direct the beam of the first laser into this region. The beam must be reflected from the water surface at a distance $d \approx 12.5~\mathrm{cm}$ from the wave sources. \textbf{Fix $d$ and do not change it until the end of the experiment!}
+\item Place the ruler in the stand clamp so that the beam reflected from the water surface falls on it.
+\item Direct the beam of the second laser so that it hits the eccentric of the motor and is periodically blocked as it rotates.
+\item Place the photodiode on the screen so that the beam of the second laser falls on it.
+\item To shift laser 1 parallel to itself, you can carefully press its stand against the edge of the container.
+\end{enumerate}
+
+\noindent To change the distance between the strips, loosen the wing nuts, move the strips (\textbf{do not take the whole construction out of the clamp}) and tighten the nuts again to avoid loosening during the work.
+
+\vspace{41.1pt}
+\noindent\hspace*{48.94pt}\begin{tikzpicture}[x=1pt,y=-1pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics{figs/f3.pdf}};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{9.96}{12}\selectfont] at (105,14.1) {Photodiode};
+\node[anchor=base east,inner sep=0pt,font=\fontsize{9.96}{12}\selectfont] at (42.7,87.0) {Laser 1};
+\node[anchor=base west,inner sep=0pt,font=\fontsize{9.96}{12}\selectfont] at (265.1,156.1) {Laser 2};
+\end{tikzpicture}
+
+\vspace{4.5pt}
+\parthead{Part A. Young's interference scheme (4.5 points)}
+
+\qbox{A1}{Write down a formula for the coordinate difference $\Delta x = x^\text{min}_{n+1} - x^\text{min}_{n} = x^\text{max}_{n+1} - x^\text{max}_{n}$ between nodes/antinodes located on the line $OX$, in the approximation $x_n \ll l, d$. Express the answer in terms of $l$, $d$ and $\lambda$.}{1.0}
+
+From now on, throughout the problem, the formula obtained may be used in the range $x\in[-l/2, l/2]$.
+
+\vspace{2.5pt}
+\qbox{A2}{Measure as accurately as possible and write down the value of $d$ used.}{0.1}
+
+\qbox{A3}{Write down the voltage $U_0$ on the motor corresponding to the frequency $f_0 = (17.5 \pm 0.5) ~\mathrm{Hz}$.}{0.1}
+
+\vspace{0.8pt}
+\qbox{A4}{Draw how the oscillation amplitude of the laser 1 beam on the ruler changes as the coordinate $x$ changes.\\
+Describe, using schemes, drawings and formulas, a method that allows $\Delta x$ to be determined experimentally with good accuracy.\\
+Circle on the answer sheet between what you will measure the distance (nodes/antinodes).}{1.0}
+
+\vspace{0.8pt}
+\qbox{A5}{Measure the dependence of $\Delta x$ on $l$ at a fixed motor frequency $f_0$ (at least 5 points).}{1.0}
+
+\qbox{A6}{Plot the linearized graph of the dependence $\Delta x(l)$.}{0.8}
+
+\vspace{1.1pt}
+\qbox{A7}{Determine the wavelength of the water waves $\lambda(f_0)$ and estimate its uncertainty.}{0.5}
+
+\newpage
+
+\vspace*{-27.7pt}
+\parthead{Part B. Dispersion relation for water waves (5.5 points)}
+\noindent For waves on the water surface, the following dispersion relation holds:
+\[f=\sqrt{\alpha/\lambda+\beta/\lambda^3} \tag{1}\]
+\noindent where $\alpha>0$ and $\beta > 0$.
+
+\vspace{7.7pt}
+\qbox{B1}{Sketch a qualitative graph of the dependence of $f$ on $\lambda$ described by formula (1).}{0.3}
+
+By changing the voltage on the motor, one can determine the wavelength $\lambda$ for different frequencies $f$. In this part also use $d \approx 12.5~\mathrm{cm}$. Set the distance $l$ between the sources to the maximum possible.
+
+\vspace{10.2pt}
+\qbox{B2}{Measure and write down the value of $l$.}{0.1}
+
+\qbox{B3}{Measure the dependence of $\Delta x$ on $f$ in the range $f\in[6.0, 24.0]~\mathrm{Hz}$ (at least 13 points).}{3.0}
+
+\qbox{B4}{Plot the linearized graph of the dependence of $\Delta x$ on $f$.}{1.3}
+
+\qbox{B5}{Determine the coefficients $\alpha$, $\beta$ and estimate their uncertainties.}{0.8}
+
+\end{document}
