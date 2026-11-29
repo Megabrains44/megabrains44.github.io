@@ -1,0 +1,258 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\parskip}{0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}\let\oldvec\vec\renewcommand{\vec}[1]{{\vphantom{#1}\smash{\oldvec{#1}}}}\emergencystretch=12pt
+
+\vspace*{-20.9pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont The Vacuum Tube}
+\end{center}
+\vspace{1.9pt}
+
+\noindent This problem is devoted to a device called a vacuum tube (electron tube). Vacuum tubes vary in shape and design, but the operating principle is the same for all of them: two electrodes, a cathode and an anode, are placed in an evacuated bulb. The cathode is heated by an electric current flowing through it (or through a heater located nearby), which leads to thermionic emission, i.e. the emission of electrons from its surface. There is a potential difference between the cathode and the anode, which leads to further motion of the electrons in vacuum.
+
+\vspace{5.6pt}
+\noindent Besides the cathode and the anode, the volume of the tube may contain other elements (for example, so-called grids) that affect the motion of electrons in the tube.
+
+\vspace{5.6pt}
+\noindent In all answers of this problem, in addition to the quantities specified in each question, you may use:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=3.6pt, parsep=0pt]
+\item the magnetic constant $\mu_0=4\pi\cdot10^{-7}~\mathrm{N/A^2}$;
+\item the electric constant $\varepsilon_0=8.85\cdot10^{-12}~\mathrm{F/m}$;
+\item the Boltzmann constant $k=1.38\cdot10^{-23}~\mathrm{J/K}$;
+\item the electron mass $m=9.1\cdot10^{-31}~\mathrm{kg}$;
+\item the magnitude of the electron charge $e=1.6\cdot10^{-19}~\mathrm{C}$.
+\end{itemize}
+
+\vspace{6pt}
+\noindent\emph{\textbf{Note.}} In the problem you will need to solve an equation of the form
+\[\psi''(z)=f(\psi(z)),\]
+which, after multiplying both sides by $\psi'(z)$ and integrating, is transformed into the form
+\[\int\psi'(z)\psi''(z)dz=\int f(\psi(z))\psi'(z)dz.\]
+Integration gives
+\[\frac{\psi'(z)^2}{2}=\int f(\psi(z))d\psi(z)+C,\]
+where $C$ is a constant determined from the initial conditions. After calculating the integral on the right-hand side of the equation for the given function $f$, the variables separate.
+
+\par\vspace{26.50pt}\parthead{Part A. Motion of an electron in an electromagnetic field (3.8 points)}
+\vspace{-5.6pt}\noindent Consider a vacuum diode, i.e. a tube in whose volume a cathode and an anode are placed.
+
+\vspace{5.6pt}
+\noindent Let the cathode and the anode be thin parallel plates of area $S$. The distance between the plates is $h$, with $h\ll\sqrt{S}$. The cathode is heated by a straight long wire of radius $r_0$ pressed tightly against it. A current $I$ uniformly distributed over the cross-section flows through the wire.
+
+\vspace{5.6pt}
+\noindent Let the $x$ axis in the figure point to the right, parallel to the plates, and the $y$ axis upward, perpendicular to the plates. We choose the origin at the point $C$ located above the wire. The $z$ axis points perpendicular to the figure, towards us.\absfig{150pt}{605pt}{\includegraphics{figs/f1.pdf}}
+
+\newpage
+
+\vspace*{-10.1pt}
+\noindent First consider the motion of the first electron emitted after the current is switched on, i.e. while there is no space charge between the electrodes. In this case the electron moves in the electric field of the cathode and anode and also in the magnetic field created by the heater current. The potential difference between the anode and the cathode is constant and equal to $U=\varphi_A-\varphi_K>0$.
+
+\par\vspace{0.00pt}\qbox{A1}{Let the electron start moving with zero initial velocity from the point $C$. Show that in this case $x(t)=0$.}{0.3}
+
+\par\vspace{14.80pt}\qbox{A2}{For the case described, write Newton's second law in projections onto the $y$, $z$ axes, and obtain from them expressions for $\ddot{y}$, $\ddot{z}$. The expressions may contain $\dot{y}$, $\dot{z}$, $y$, $z$, $U$, $I$, and also the geometric characteristics of the system.}{0.5}
+
+\par\vspace{-0.10pt}\qbox{A3}{Obtain a differential equation for $y$ of the form
+\[\ddot{y}=\alpha-\beta\frac{\ln\left(1+\frac{y}{r_0}\right)}{1+\frac{y}{r_0}},\]
+where $\alpha$, $\beta$ are constants. Find $\alpha$, $\beta$. The answer may contain all quantities and constants introduced earlier.}{1.0}
+
+\par\vspace{17.40pt}\qbox{A4}{Find the maximum value of the heater current $I_{cr}$ at which the electron under consideration reaches the anode.}{0.8}
+
+Consider another, also frequently used, configuration of the anode and cathode. Let the cathode be a metal wire of radius $r_0$ and length $L$ carrying a uniformly distributed current $I$; the flow of current heats the wire, which leads to emission of electrons. The anode is the surface of a cylinder of radius $R_0$ and length $L$ ($L\gg R_0$). As before, the potential difference between the anode and the cathode is $U=\varphi_A-\varphi_K>0$.\absfig{205pt}{398pt}{\includegraphics{figs/f2.pdf}}
+
+\par\vspace{206.00pt}\qbox{A5}{Let the electron start moving with zero initial velocity from the point $C$ in the cylindrical configuration of the tube. Find in this case the maximum value of the heater current $I_{cr}$ at which the electron reaches the anode.}{1.2}
+
+\par\vspace{13.40pt}\parthead{Part B. Current--voltage characteristic of a vacuum diode (4.1 points)}
+\vspace{-5.6pt}\noindent In the steady state, electrons move from the cathode to the anode, creating a current that depends on the voltage $U$ applied to the tube. The presence of electrons in the interelectrode space leads to a certain steady distribution of charge density and potential in it.
+
+\vspace{5.6pt}
+\noindent This part is devoted to finding the current--voltage (I--V) characteristic of the diode and the spatial distributions of potential and charge.
+
+\vspace{5.6pt}
+\noindent In reality, $I\ll I_{cr}$ always holds in tubes, so from now on \textbf{we consider motion only in the electric field}. Also, from now on \textbf{we neglect the initial velocity of the electrons}. This assumption works well for $kT\ll eU$, where $T$ is the cathode temperature.
+
+\newpage
+
+\vspace*{-10.1pt}
+\noindent\textbf{Consider the planar configuration.}
+
+\vspace{5.6pt}
+\noindent Assume that each electron moves in the mean potential created by all the other electrons. Let $\rho(y)$, $\varphi(y)$ be the dependences of the charge density and potential on the coordinate $y$. For definiteness, we take the potential of the cathode to be zero ($\varphi(0)=0$).
+
+\par\vspace{2.50pt}\qbox{B1}{Obtain a differential equation relating $\varphi(y)$ and $\rho(y)$.}{0.3}
+
+\par\vspace{3.60pt}\qbox{B2}{Assume that $U>0$. Find the velocity $v(y)$ of an electron emitted from the cathode at a distance $y$ from the cathode. Express the answer in terms of $\varphi(y)$.}{0.2}
+
+\par\vspace{3.60pt}\qbox{B3}{Express the total current $I$ flowing through the cross-section $y=\mathrm{const}$. Express the answer in terms of $\rho(y)$, $v(y)$ and the geometric characteristics of the system.\\
+Take the direction of current from the anode to the cathode as positive.}{0.3}
+
+Assume that there is no electric field directly at the cathode, which gives one more initial condition: $\varphi'(0)=0$.
+
+\par\vspace{15.60pt}\qbox{B4}{Obtain a differential equation for $\varphi(y)$ containing the function $\varphi(y)$ and its derivatives, and also $I$ and the geometric characteristics of the system.}{0.4}
+
+\par\vspace{3.60pt}\qbox{B5}{Obtain the dependence $\varphi(y)$. Express the answer in terms of $I$ and the geometric characteristics of the system.}{0.8}
+
+\par\vspace{3.60pt}\qbox{B6}{The I--V characteristic of the tube for $U>0$ can be expressed by the function
+\[I(U)=GU^\gamma.\]
+Determine the coefficients $G$, $\gamma$. Express the answer in terms of the geometric characteristics of the system.\\
+The quantity $G$ is called the \emph{perveance} of the tube.}{0.8}
+
+\par\vspace{9.60pt}\qbox{B7}{Obtain the dependence $\rho(y)$. Express the answer in terms of $I$ and the geometric characteristics of the system.}{0.5}
+
+\par\vspace{3.50pt}\qbox{B8}{Obtain the I--V characteristic of the tube $I(U)$ for $U<0$.}{0.2}
+
+\vspace{4pt}
+\noindent\textbf{Consider the cylindrical configuration.}
+
+\vspace{5.6pt}
+\noindent Let $r$ denote the distance from the axis of the wire to the electron. The potential distribution in such a system is a function of $r$ only.
+
+\par\vspace{-0.20pt}\qbox{B9}{Obtain a differential equation for $\varphi(r)$ containing the function $\varphi(r)$ and its derivatives, and also the total current in the tube $I$ and the geometric characteristics of the system.}{0.6}
+
+The resulting equation cannot be solved analytically, but one can show that for the cylindrical configuration the I--V characteristic has the same form with the same exponent $\gamma$.\absfig{170pt}{618pt}{\includegraphics{figs/f3.pdf}}
+
+\vspace{135pt}
+The power-law form of the I--V characteristic predicts an unbounded increase of $I$ with increasing $U$. In reality this does not happen, since the current $I$ is limited by the rate of electron emission from the cathode. At high voltages the current equals the saturation current $I_{sat}$. A typical empirical dependence of the tube current on the voltage is shown in the graph.
+
+\newpage
+
+\vspace*{-27.7pt}
+\par\vspace{7.80pt}\parthead{Part C. Triode and the van der Pol oscillator (2.1 points)}
+\vspace{204.8pt}
+\noindent\absfig{165pt}{92pt}{\includegraphics{figs/f4.pdf}}Now let a conducting grid with potential $\varphi_C$ be placed in the space between the plates, parallel to them. The voltage $U_C=\varphi_C-\varphi_K$ is called the grid voltage, and $U_A=\varphi_A-\varphi_K$ the anode voltage. Such a system is called a triode. We assume the grid to be coarse enough that all electrons moving in the space of the tube pass through it, i.e. no current flows from the grid.
+
+\vspace{5.6pt}
+\noindent The presence of the grid changes the potential distribution in space and thus makes it possible to control the electron current. The current flowing between the anode and the cathode, $I_A$, depends both on $U_C$ and on $U_A$.
+
+\vspace{5.6pt}
+\noindent The dependences of $I_A$ on $U_C$ at $U_A=\mathrm{const}$ for different values of $U_A$ are shown in the figure below.\absfig{178pt}{402pt}{\includegraphics{figs/f5.pdf}}
+
+\vspace{158pt}
+\centerline{Dependences $I_A(U_C)$ for various fixed $U_A$}
+
+\vspace{21pt}
+\noindent Now consider an electric circuit with a triode called the \emph{van der Pol oscillator}. This oscillator makes it possible to excite periodic oscillations in the presence of only a DC source. Let us consider the mechanism of excitation of the oscillations in more detail.
+
+\vspace{5.6pt}
+\noindent\emph{The necessary notation for the elements, currents and voltages is shown in the figure.}
+
+\newpage
+
+\vspace*{-10.1pt}
+\vspace{266.2pt}
+\noindent\absfig{196pt}{53pt}{\includegraphics{figs/f6.pdf}}In the absence of voltage on the capacitor, which, as can be seen from the circuit, coincides with the grid voltage $U_C$, one can choose the anode voltage $U_A$ such that the dependence $I_A(U_C)$ at $U_A=\mathrm{const}$ near $U_C=0$ can be represented in the form
+\[I_A(U_C)\simeq I_0+\lambda U_C-\mu U_C^3,\tag{1}\]
+where $\lambda$, $\mu$ are positive constants. We make the following approximations:
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=4pt, parsep=0pt]
+\item For the values of $U_C$ considered below, formula $(1)$ holds exactly.
+\item We assume that the EMF induced by the coil $L$ in the coil $L_A$ is negligibly small compared with the anode voltage, so the anode voltage $U_A$ remains constant and equal to the battery voltage.
+\item The coil $L_A$ induces in the coil $L$ the EMF
+\[\mathcal{E}=M\frac{dI_A}{dt},\]
+where $M$ is the mutual inductance of the coils. The sign of $M$ depends on the mutual orientation of the coils and also on the chosen direction of traversal of the RLC circuit. Therefore \textbf{the signs of $\mathcal{E}$ and $M$ are unimportant below; you may choose them arbitrarily}.
+\end{enumerate}
+
+\par\vspace{27.30pt}\qbox{C1}{Kirchhoff's law for the RLC circuit leads to a differential equation of the form
+\[\ddot{U}_C+\zeta(1+\eta U_C^2)\dot{U}_C+\chi U_C=0.\]
+Express $\zeta$, $\eta$, $\chi$ in terms of $R$, $L$, $C$, $M$, $\lambda$, $\mu$.}{0.9}
+
+Let $U_C=0$ at the initial moment. It turns out that for a certain relation between the circuit parameters, a spontaneous build-up of oscillations (an increase of the amplitude with time) is possible, followed by a gradual approach to a periodic regime, for an arbitrarily small deviation of $U_C$ from zero.
+
+\par\vspace{12.10pt}\qbox{C2}{Let $U_C$ deviate from zero by a small amount. Obtain the condition on the parameters $\zeta$, $\eta$, $\chi$ under which the oscillations build up. Also express the condition obtained in terms of $R$, $L$, $C$, $M$, $\lambda$, $\mu$.}{1.2}
+
+\end{document}

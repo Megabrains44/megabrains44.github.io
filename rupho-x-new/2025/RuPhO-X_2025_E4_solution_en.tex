@@ -1,0 +1,437 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\emergencystretch=12pt
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Gauss Gun}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{*}{\emph{Attention! If your steel ball rolls under someone else's table, you are forbidden to retrieve it! Spare balls and magnets will not be issued!}\\
+For making ANY marks on the aluminium channel you will receive a penalty point. For losing ANY equipment, except for the balls or the magnet, you will receive a penalty point.\\
+For deliberately changing the angle of the aluminium channel you will be disqualified.}{-2.00}
+
+\parthead{Part A}
+
+\qbox{A1}{State the value of $h$. Determine the angle of inclination $\alpha$ of the setup.}{0.10}
+
+We measure the height of the lower horizontal part of the channel, $h=24.9~\mathrm{cm}$.
+
+We measure the height of the upper point, $h+\Delta h = 50.7~\mathrm{cm}$. The length of the long part of the channel is $L=80.0~\mathrm{cm}$. Using $\sin \alpha = \Delta h/L$, we find the angle $\alpha$
+
+\ans{\[h = 24.9~\mathrm{cm} \quad \alpha = 18.8^\circ\]}
+
+\qbox{A2}{Measure the dependence of the flight range $l$ on the length $L$ of the inclined section of the ball's path in the range from $0$ to $70~\mathrm{cm}$ for 5 values of $L$. Repeat each measurement at least 3 times.\\
+All measurements of $l$ must be taken from the marks left by the ball landing on the A3 sheets. The A3 sheets must be handed in at the end of the work.}{1.00}
+
+\ans{\begin{center}\begin{tabular}{|c|c|c|c|c|}\hline
+$L,~\mathrm{cm}$ & $l_1,~\mathrm{cm}$ & $l_2,~\mathrm{cm}$ & $l_3,~\mathrm{cm}$ & $\langle l \rangle,~\mathrm{cm}$ \\ \hline
+10.0 & 7.1 & 7.1 & 7.7 & 7.8 \\ \hline
+20.0 & 12.7 & 12.9 & 12.9 & 13.3 \\ \hline
+30.0 & 16.1 & 16.4 & 16.7 & 16.9 \\ \hline
+40.0 & 20.0 & 20.0 & 20.5 & 20.7 \\ \hline
+60.0 & 24.7 & 25.2 & 25.4 & 25.6 \\ \hline
+\end{tabular}\end{center}}
+
+\phimg[260pt]{figs/s1.png}
+
+\qbox{A3}{Obtain a theoretical expression relating the quantities $l$ and $L$. Assume that the ball always moves along the channel without slipping and that the angle between the generatrices of the channel is a right angle. Express the answer in terms of $h, \alpha, \gamma, l, L$}{0.40}
+
+The kinetic energy of the ball including the rotational energy:
+
+\[ K=\frac{Mv^2}{2} + \frac{I \omega^2}{2},\]
+where $I=\frac{2}{5}MR^2$. The velocity of the points of the ball touching the channel must be zero, so $\omega R/\sqrt{2}=v$. As a result, on the inclined section of the channel the energy conservation law takes the form
+
+\[ K = \Delta \Pi \quad \Rightarrow \quad \frac{9 M v^2}{10}  = MgL \sin \alpha\]
+After passing the corner of the channel, the energy $\gamma K$ is lost, so the ball leaves the channel with a horizontal velocity $u$ such that
+
+\[ u^2= \frac{10}{9} (1- \gamma) g L \sin \alpha \]
+Under the free-fall acceleration the ball falls the height $h$ in the time $t = \sqrt{2h/g}$, and therefore 
+
+\[ l^2 = u^2t^2 = \frac{20}{9} (1- \gamma) Lh \sin \alpha \]
+
+\qbox{A4}{Using the result of the previous question, plot the graph of the dependence of $l$ on $L$ in coordinates in which it will be linear.}{0.60}
+
+\ans{\phimg[260pt]{figs/s2.png}}
+
+\qbox{A5}{Find the slope of the graph plotted in the previous question. Determine the loss coefficient $\gamma$.}{0.20}
+
+The graph in the axes $l^2$ versus $L$ turns out to be linear with slope
+
+\[k_\textbf{A4}=\frac{20}{9}(1-\gamma) h \sin \alpha=11.9~\mathrm{cm}\]
+The coefficient $\gamma$ may differ quite strongly from one channel to another.
+
+\ans{\[ \gamma = 1 - \frac{9k_\textbf{A4}}{20 h \sin \alpha} = 0.36\]}
+
+\parthead{Part B}
+
+\qbox{B1}{Measure the dependence of the flight range $l'$ of the outgoing ball on the length $L$ of the inclined section of the path of the incoming ball. \textbf{Make the measurements for the same values of $L$ that you used in part A.} For each value of $L$ make \textbf{at least 5} measurements of $l'$.\\
+All measurements of $l$ must be taken from the marks left by the ball landing on the A3 sheets.}{2.00}
+
+\ans{\begin{center}\begin{tabular}{|c|c|}\hline
+$L,~\mathrm{cm}$ & $\langle l' \rangle,~\mathrm{cm}$ \\ \hline
+10.0 & 25.4 \\ \hline
+20.0 & 26.8 \\ \hline
+30.0 & 30.3 \\ \hline
+40.0 & 30.5 \\ \hline
+60.0 & 34.0 \\ \hline
+\end{tabular}\end{center}}
+
+\phimg[260pt]{figs/s3.png}
+
+\qbox{B2}{Obtain an expression for the dependence $E_{\text{kin}}(l)$.}{0.30}
+
+From the kinematics described above we remove the rotational motion
+
+\[ E_{\text{kin}} = \frac{Mu^2}{2}= \frac{Mgl^2}{4h} \]
+
+\ans{\[ E_{\text{kin}} = \frac{Mgl^2}{4h} \]}
+
+\qbox{B3}{Using the results of questions \textbf{A2} and \textbf{B1}, calculate the increase $\Delta E_{\text{kin}}$ in the kinetic energy of the translational motion of the projectile obtained in the interaction with the gun, for each experimental value. Calculate the energy using the formula obtained in the previous question, dropping the constant factors in front of the function of $l$.}{0.40}
+
+\[ \Delta E_{\text{kin}} = l'^2 - l^2 \]
+
+\ans{\begin{center}\begin{tabular}{|c|c|c|}\hline
+$L,~\mathrm{cm}$ & $\Delta E_{\text{kin}},~\mathrm{cm}^2$ & $\Delta E_{\text{kin}},~\mathrm{mJ}$ \\ \hline
+10.0 & 584 & 2.36 \\ \hline
+20.0 & 534 & 2.16 \\ \hline
+30.0 & 627 & 2.53 \\ \hline
+40.0 & 497 & 2.00 \\ \hline
+60.0 & 492 & 1.99 \\ \hline
+\end{tabular}\end{center}}
+
+\qbox{B4}{Plot the graph of the dependence of $\Delta E_{\text{kin}}$ on $l$ in coordinates in which it will be linear.}{0.40}
+
+Energy relation:
+
+\[E_{\text{kin}}' = (E_{\text{kin}} + W_1) (1- \beta) +W_2,\]
+therefore
+
+\[ \Delta E_{\text{kin}} = - \beta l^2 + W_1 (1 - \beta) + W_2\]
+and the graph must be plotted in the coordinates $\Delta E_{\text{kin}}$ versus $l^2$
+
+\ans{\phimg[260pt]{figs/s4.png}}
+
+\qbox{B5}{Using the graph from question \textbf{B4}, determine the value of $\beta$, as well as the maximum possible increase in kinetic energy $\Delta E_\mathrm{max}$ observable in the experiment.}{0.20}
+
+The slope of the graph is $k_\textbf{B4}=\beta$, and the intercept is $\Delta E_{\max}$.
+
+\ans{\[\beta = 0.15, \quad \Delta E_{\text{kin}}=580~\mathrm{cm}^2=2.3~\mathrm{mJ}\]}
+
+\parthead{Part C}
+
+\qbox{C1}{Using the Hall sensor, measure the field of the magnet for 5 values of $s$.}{0.30}
+
+\ans{\begin{center}\begin{tabular}{|c|c|}\hline
+$s,~\mathrm{cm}$ & $V+2.6~\mathrm{mV},~\mathrm{mV}$ \\ \hline
+2.5 & 138.8 \\ \hline
+3.5 & 62.7 \\ \hline
+4.5 & 26.8 \\ \hline
+5.5 & 11.5 \\ \hline
+6.5 & 6.2 \\ \hline
+7.5 & 3.4 \\ \hline
+\end{tabular}\end{center}}
+
+\phimg[260pt]{figs/s5.png}
+
+\qbox{C2}{State the dimensions of the quantities $m$ and $M$ in SI units.}{0.10}
+
+\ans{\[[m] = \mathrm{A} \cdot \mathrm{m}^2\]\[[M]  = \mathrm{A} \cdot \mathrm{m}^{-1}\]}
+
+\qbox{C3}{Obtain the theoretical form of the dependence $B(s)$. Express the answer in terms of the quantities $\mu_0, m, s$, where $m$ is the magnetic moment of the ball magnet provided. State the direction of the magnetic field at the point where the sensor is located.}{0.30}
+
+Field of a magnetic dipole: \[\vec{B} = \frac{\mu_0}{4\pi}\left(\cfrac{3(\vec{m}\vec{r})\vec{r}}{r^5} - \cfrac{\vec{m}}{r^3}\right)\]
+In projection onto the axis directed along the dipole moment $\vec{m}$:
+
+\[B(s) = \frac{\mu_0}{4\pi}\cdot \cfrac{2m}{s^3}\]
+
+\ans{\[B(s) = \frac{\mu_0}{4\pi}\cdot \cfrac{2m}{s^3}\]Direction: along the magnetic moment $\vec{m}$.}
+
+\qbox{C4}{Using the results of the two previous questions, plot the graph of the dependence $B(s)$ in coordinates in which it will be linear. Determine the magnetization $M$ of the magnet.}{0.60}
+
+We plot the graph in the coordinates $B^{-1/3}$ versus $s$, where $B$ is calculated by the formula:
+
+\[B = \frac{V}{31.25~\text{V}/\text{T}}\]
+The coordinate $s$ is taken without a power since the data are distributed more uniformly along it.
+
+\ans{\phimg[260pt]{figs/s6.png}}
+
+Slope of the graph 
+
+\[ k_\textbf{C4} =  \left( \frac{2\pi}{m \mu_0} \right)^{-1/3}= 2.33~\frac{\text{T}^{-1/3}}{\mathrm{cm}} \]
+The magnetization is the volume density of the magnetic moment, i.e.
+
+\[ M = \frac{3m}{4\pi R_0^3}, \quad m=\frac{2\pi}{k_\textbf{C4}^3 \mu_0} = 0.36~\text{A} \cdot \text{m}^2\]
+
+\ans{\[ M = 6.8 \cdot 10^5~\mathrm{A/m}\]}
+
+The value of the magnetization given in the statement is deliberately overestimated.
+
+The N38 grade magnets provided in the experiment have a magnetization $M \in [6.76.7.03] \cdot 10^5~\mathrm{A/m}$
+
+\qbox{C5}{For each tube, measure the value of $x$ with the vernier caliper. Also, for each tube obtain the dependence $B_{\text{ind}}(s)$, taking at least 5 experimental points.}{1.50}
+
+\ans{\begin{center}\resizebox{\linewidth}{!}{\begin{tabular}{|c|c|c|c|c|c|}\hline
+$x, ~\text{cm}$ & 1.43 & ~ & $x, ~\text{cm}$ & 1.65 & ~ \\ \hline
+$s-0.5~\text{cm},~\text{cm}$ & $V_{\text{tot}}+2.6~\mathrm{mV},~\mathrm{mV}$ & $V_{\text{mag}}+2.6~\mathrm{mV},~\mathrm{mV}$ & $s-0.5~\text{cm},~\text{cm}$ & $V_{\text{tot}}+2.6~\mathrm{mV},~\mathrm{mV}$ & $V_{\text{mag}}+2.6~\mathrm{mV},~\mathrm{mV}$ \\ \hline
+3.5 & 10.9 & 8.5 & 3.5 & 8.6 & 6.9 \\ \hline
+3.0 & 17.6 & 13.7 & 3.0 & 13.3 & 11.0 \\ \hline
+2.5 & 26.3 & 20.4 & 2.5 & 20.5 & 16.7 \\ \hline
+2.0 & 39.9 & 30.2 & 2.0 & 31.0 & 24.9 \\ \hline
+1.5 & 65.8 & 48.5 & 1.5 & 46.2 & 36.2 \\ \hline
+0.0 & 768 & 275 & 0.0 & 487 & 172.0 \\ \hline
+$x, ~\text{cm}$ & 2.2 & ~ & $x, ~\text{cm}$ & 2.59 & ~ \\ \hline
+$s-0.5~\text{cm},~\text{cm}$ & $V_{\text{tot}}+2.6~\mathrm{mV},~\mathrm{mV}$ & $V_{\text{mag}}+2.6~\mathrm{mV},~\mathrm{mV}$ & $s-0.5~\text{cm},~\text{cm}$ & $V_{\text{tot}}+2.6~\mathrm{mV},~\mathrm{mV}$ & $V_{\text{mag}}+2.6~\mathrm{mV},~\mathrm{mV}$ \\ \hline
+2.5 & 12.8 & 11.2 & 2.5 & 8.8 & 7.7 \\ \hline
+2.0 & 17.8 & 15.3 & 2.0 & 13.3 & 11.6 \\ \hline
+1.5 & 30.1 & 24.7 & 1.5 & 19.4 & 16.4 \\ \hline
+1.0 & 52.4 & 39.1 & 1.0 & 30.7 & 24.6 \\ \hline
+0.5 & 97.8 & 61.5 & 0.5 & 59.0 & 39.1 \\ \hline
+0.0 & 264 & 100.0 & 0.0 & 167.4 & 64.8 \\ \hline
+$x, ~\text{cm}$ & 2.92 & ~ & ~ & ~ & ~ \\ \hline
+$s-0.5~\text{cm},~\text{cm}$ & $V_{\text{tot}}+2.6~\mathrm{mV},~\mathrm{mV}$ & $V_{\text{mag}}+2.6~\mathrm{mV},~\mathrm{mV}$ & ~ & ~ & ~ \\ \hline
+2.5 & 6.8 & 6.2 & ~ & ~ & ~ \\ \hline
+2.0 & 9.9 & 8.7 & ~ & ~ & ~ \\ \hline
+1.5 & 15.8 & 13.3 & ~ & ~ & ~ \\ \hline
+1.0 & 23.0 & 18.2 & ~ & ~ & ~ \\ \hline
+0.5 & 45.8 & 29.8 & ~ & ~ & ~ \\ \hline
+0.0 & 113.0 & 44.4 & ~ & ~ & ~ \\ \hline
+\end{tabular}}\end{center}}
+
+\phimg[260pt]{figs/s7.png}
+
+\qbox{C6}{For each tube, using the results of the previous question, determine by the least squares method the dipole moment $m'$ induced in the steel ball.\\
+Graphs need \textbf{NOT} be plotted. Choose a linearization such that a shift of the position of the dipole induced in the steel ball (i.e. a constant shift of $s$) does not affect the linearity.}{0.50}
+
+\[B(s) = \frac{\mu_0}{4\pi}\cdot \left( \cfrac{2m'}{s^3} + \cfrac{2m}{(s+x)^3} \right)\]
+The induced field is 
+
+\[B_{\text{ind}}(s)=\frac{m \mu_0}{2\pi (s+x)^3},\]
+therefore the linearization is $V^{-1/3}$ versus $s$.
+
+\ans{\begin{center}\begin{tabular}{|c|c|}\hline
+$x,~\mathrm{cm}$ & $m',~\mathrm{A} \cdot \mathrm{m}^2$ \\ \hline
+1.43 & 0.030 \\ \hline
+1.65 & 0.021 \\ \hline
+2.19 & 0.0077 \\ \hline
+2.59 & 0.0057 \\ \hline
+2.92 & 0.0031 \\ \hline
+\end{tabular}\end{center}}
+
+\qbox{C7}{Write down the boundary conditions for the vectors $\vec{B}$ and $\vec{H}$ at the steel--air boundary. Using the boundary conditions, obtain the relation between the angles that the magnetic induction vectors $\vec{B}$ make with the normal to the surface in both media. The relation obtained may contain the specified angles and $\mu_{\text{steel}}$.\\
+Obtain an expression for the angle between the magnetic induction vector and the normal in air in the limit $\mu_{\text{steel}}\gg 1$.}{0.40}
+
+1 is the index of quantities in steel
+
+2 is the index of quantities in air 
+
+As a consequence of Gauss's theorem for the magnetic field, the normal component of the magnetic field $\vec{B}$ is continuous: \[B_{n1} = B_{n2}\]
+There are no surface currents in the system, so the tangential component of $\vec{H}$ is continuous: \[H_{\tau 1} = H_{\tau 2}\]
+Using the relation $\vec{B} = \mu \mu_0 \vec{H}$:
+
+\[B_{\tau 1} / \mu = B_{\tau 2}\]\[B_{n1} \tan{\theta_1} / \mu = B_{n2} \tan{\theta_2}\]\[\tan{\theta_1} / \mu = \tan{\theta_2}\]
+For $\mu \gg 1$ we obtain $\theta_2 = 0$.
+
+\ans{\[\begin{cases} B_{n1} = B_{n2} \\ H_{\tau 1} = H_{\tau 2} \end{cases} \]
+
+\[ \tan{\theta_{\text{steel}}} = \tan{\theta_{\text{air}}}\cdot \mu_{\text{steel}}\]
+
+\[ \quad\theta_2 = 0 \]}
+
+\qbox{C8}{What type of substance corresponds to $\varepsilon \gg 1$ in electrostatics?}{0.10}
+
+The boundary conditions for a conductor in electrostatics are analogous up to the substitution:
+
+\[\vec{H} \Leftrightarrow \vec{E}\]\[\vec{B} \Leftrightarrow  \vec{D}\]
+
+The limit $\varepsilon \to \infty$ in electrostatics is the transition to a conductor.
+
+\ans{A conductor}
+
+\qbox{C9}{At a distance $y>R$ from a ferromagnetic sphere of radius $R$ there is a magnetic charge $q_m$. The external field created by the ferromagnetic sphere is equivalent to a system of magnetic charges.\\
+Describe the equivalent system of magnetic charges for this situation (find their magnitudes and positions).\\
+\emph{Note.} A magnetic charge $q_m$ creates a magnetic field $\vec{B}$ at the point with radius vector $\vec{r}$ according to the law:\[\vec{B}=\dfrac{\mu_0q_m}{4\pi r^3}\vec{r}\]\vspace*{-10pt}}{0.20}
+
+By analogy with electrostatics, an image charge appears in the sphere at a distance $R/y$ from the centre with the value $q_1 = - q_m \cdot R/y $. However, Gauss's theorem for the magnetic field applied to a surface enclosing the sphere implies that the total magnetic charge is zero. Therefore the charge $-q_1$ is induced at the centre of the sphere.
+
+\ans{At the centre of the sphere, the magnetic charge $q_m \cdot R/y$.\\
+At the distance $R/y$ from the centre of the sphere, $-q_m \cdot R/y$.}
+
+\qbox{C10}{Obtain an expression for the magnetic moment $m'$ induced in a steel ball of radius $R$ when it is at a distance $x$ from the magnetic dipole $m$.}{0.20}
+
+Let $x$ be the distance from the centre of the sphere to the positive charge $+q_m$ of the dipole. According to the previous question, the dipole moment induced in the sphere is $m_1 = \frac{R^2}{x} \cdot q\frac{R}{x} = \cfrac{qR^3}{x^2}$. The second charge is at a distance $x+l$ from the centre of the sphere, where $l$ is the arm of the dipole $m$. The dipole moment induced by the second charge is $m_2 =-\cfrac{qR^3}{(x+l)^2}$
+
+Total dipole moment: $m' = m_1 + m_2 = q R^3 (\frac{1}{x^2} - \frac{1}{(x+l)^2})  \approx qR^3 \cfrac{2l}{x^3} = \cfrac{2mR^3}{x^3}$
+
+\ans{\[m' = \cfrac{2mR^3}{x^3}\]}
+
+\qbox{C11}{Using the dependence obtained in the previous question, linearize the results of the measurements in question \textbf{C6} and plot its graph. Find the parameters of the straight line and compare them with the theoretical values.}{0.80}
+
+The graph can be plotted in the coordinates $m'$ versus $1/x^3$. Below is a graph of the experimental value of $m'/m$ versus the theoretical value $2R^3/x^3$.
+
+\ans{\phimg[260pt]{figs/s8.png}}
+
+\parthead{Part D}
+
+\qbox{D1}{In a steel ball located at a distance $s_1=2R$ from a dipole with dipole moment $m$, a dipole moment $t_1m$ is induced, and at a distance $s_2=4R$ a moment $t_2m$. Determine $t_1$ and $t_2$. The steel balls do not affect the dipole $m$!}{0.20}
+
+Magnetic field at a distance $2R$ from the dipole:
+
+\[B(2R) = \cfrac{\mu_0 m}{2\pi} \cfrac{1}{8R^3}\]\[t_1 m = \cfrac{4\pi R^3}{\mu_0} \cdot B(2R)  = \cfrac{m}{4}\]\[t_1 = \cfrac{1}{4}\]
+
+Magnetic field at a distance $4R$ from the dipole:
+
+\[B(4R) = \cfrac{\mu_0 m}{2\pi} \cfrac{1}{4^3 R^3}\]\[t_2 m = \cfrac{4\pi R^3}{\mu_0} \cdot B(4R)  = \cfrac{m}{32}\]\[t_2 = \cfrac{1}{32}\]
+
+\ans{\[t_1 = 1/4\]\[t_2 = 1/32\]}
+
+\qbox{D2}{Obtain expressions for the induced dipole moments $m_1$, $m_2$ in the ball--magnet--ball system and $m_3$, $m_4$ in the ball--ball--magnet system. Express the answer in terms of $m$.\\
+\emph{Note.} Do not forget to take into account the influence of the balls on each other.}{0.60}
+
+We write the system of equations describing the self-consistency of the magnetic moments:
+
+\[ \begin{cases} m_1t_2 + mt_1 = m_2  \\ mt_1 + m_2 t_2  = m_1 \end{cases} \]
+
+\ans{\[m_1 = m_2 = 8/31 m\]}
+
+\[ \begin{cases} mt_2 + m_4t_1 = m_3  \\ mt_1 + m_3 t_1  = m_4 \end{cases} \]
+
+\ans{\[m_3 = 1/10 m, \quad m_4 = 11/40 m\]}
+
+\qbox{D3}{Obtain an expression for the magnetic induction $B(x)$ of the ball--ball--magnet system at a distance $x$ from the centre of the magnet. Express the answer in terms of $m,\mu_0, x, R$.}{0.30}
+
+\ans{\[B(x) = \cfrac{\mu_0}{2\pi}\left( \frac{m}{x^3} + \frac{m_4}{(x+2R)^3} + \frac{m_3}{(x + 4R)^3} \right)\]}
+
+\qbox{D4}{Obtain an expression for the magnetic induction $B(x)$ of the ball--magnet--ball system at a distance $x$ from the centre of the magnet. Express the answer in terms of $m,\mu_0, x, R$.}{0.30}
+
+\ans{\[B(x) = \cfrac{\mu_0}{2\pi}\left( \frac{m_2}{(x+2R)^3} + \frac{m}{x^3} + \frac{m_1}{(x - 2R)^3} \right)\]}
+
+\qbox{D5}{Obtain an expression for the work $W_1$ done by the magnetic field of the gun on the incoming ball in the form of an integral of the force acting on it. Obtain the coefficient in front of the functional part in numerical form. Express the answer in terms of $\mu_0, R, m$.}{0.30}
+
+The force acting on the ball is $F=m \frac{dB}{dx}$. Here $m \propto B$, therefore
+
+\[ W_1 = \int\limits_\infty^{2R} \frac{4\pi R^3}{\mu_0 } B \frac{dB}{dx} dx = \frac{2\pi R^3}{\mu_0} B^2(2R) \]
+
+\ans{\[ W_1 = 2.68 \cdot 10^{-3} \cfrac{\mu_0 m^2}{R^3}\]}
+
+\qbox{D6}{Obtain an expression for the work $W_2$ done by the magnetic field of the gun on the outgoing ball in the form of an integral of the force acting on it. Obtain the coefficient in front of the functional part in numerical form. Express the answer in terms of $\mu_0, R, m$.}{0.30}
+
+\[ W_2 = \int\limits^{-\infty}_{-4R} \frac{4\pi R^3}{\mu_0 } B \frac{dB}{dx} dx = -\frac{2\pi R^3}{\mu_0} B^2(4R) \]
+
+\ans{\[ W_2 =  - 3.83 \cdot 10^{-4}  \cdot \cfrac{\mu_0 m^2}{R^3}\]}
+
+\qbox{D7}{Using the expressions for $W_1$, $W_2$ and the values of $\beta$, $m$, $R$, determine the theoretical value of $\Delta E_\mathrm{max}$.}{0.40}
+
+We find the numerical values $W_1 = 3.38~\mathrm{mJ}$, $W_2 = -0.48~\mathrm{mJ}$ and calculate $E_{\max}$ by the formula
+
+\[ E_{\max} = W_1 (1-\beta) + W_2\]
+
+\ans{\[E_{\max}=2.38~\mathrm{mJ}\]}
+
+One can also note that our estimate of $E_{\max}$ practically coincides with the measured value, despite the fact that two uncontrolled approximations are used:
+
+\begin{enumerate}
+\item The incoming ball does not change the magnetic moments of the balls of the gun. The outgoing ball also does not change the magnetic moments of the gun.
+\item From the point of view of the external magnetic field, all balls are point dipoles located at the centres of the balls.
+\end{enumerate}
+
+
+\end{document}

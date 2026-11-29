@@ -1,0 +1,244 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\parskip}{0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+
+\vspace*{-23.2pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Spacecraft in the Atmosphere}
+\end{center}
+\vspace{-7.6pt}
+
+Usually, when studying the dynamics of a body in a gravitational field, it is assumed that there are no friction forces and the law of conservation of energy can be used. From this assumption one can obtain Kepler's laws, which describe with good accuracy both the behaviour of the planets and the motion of artificial satellites. However, at the initial and final stages of the motion of a spacecraft it interacts with the atmosphere of the planet (if there is one), so air drag forces significantly affect its trajectory. In this problem we will study several simple models that make it possible to estimate the results of such influence. From now on, for definiteness, we assume that the spacecraft moves near the Earth.
+
+A spacecraft moving in the atmosphere is acted on by the gravitational force directed towards the centre of the Earth, the air drag force $D$ directed against the velocity, and the lift force $L$ perpendicular to the velocity. These forces are given by the expressions
+\[D = \frac{1}{2} \rho v^2 S C_D, \qquad  L = \frac{1}{2} \rho v^2 S C_L,\]
+\noindent where $\rho$ is the density of the surrounding air, $S$ is the characteristic cross-sectional area of the spacecraft, $v$ is its velocity relative to the air, and $C_D$ $C_L$ are dimensionless coefficients. Generally speaking, these coefficients may themselves depend on the speed of the spacecraft, but within this problem we will consider them constant. Within the problem, assume that the spacecraft moves in one fixed plane passing through the centre of the Earth. All forces lie in this plane.
+
+We will use a model of the atmosphere in which the dependence of the density on height is given by the formula
+\[\rho = \rho_0 e^{-\beta~h},\]
+\noindent where $h$ is the height above the Earth's surface, $\rho_0$ is the air density at the Earth's surface, and $\beta$ is a constant. The air of the atmosphere can be considered stationary; the influence of wind need not be taken into account.
+
+Throughout the problem you may use the following numerical data
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=2pt, itemsep=3.5pt, parsep=0pt]
+\item $\rho_0 = 1.225 ~\mathrm{kg}/\mathrm{m}^3$
+\item $\beta = 0.1378~\mathrm{km}^{-1}$
+\item Radius of the Earth $r_0 = 6354~\mathrm{km}$
+\item Free-fall acceleration at the Earth's surface $g_0  = 9.81~\mathrm{m}/\mathrm{s}^2$
+\end{itemize}
+
+\vspace{23.1pt}
+\noindent\hspace*{58.94pt}\includegraphics{figs/f1.pdf}
+
+\vspace{4.5pt}
+At a given moment of time, the motion of the spacecraft is characterized by the magnitude of its velocity $v$, the angle $\gamma$ that the velocity makes with the horizontal direction at the point where the spacecraft is located (it is considered positive if the velocity is directed towards the Earth's surface), and the height $h$ above the Earth's surface. Let point $P$ be the projection of the position of the spacecraft onto the Earth's surface at some later moment of time. Then we define the horizontal displacement of the spacecraft $s$ as the distance between its initial and final projections, measured along the Earth's surface (along a circular arc). You may also use the distance $r$ from the spacecraft to the centre of the Earth.
+
+\newpage
+
+\vspace*{-27.7pt}
+\par\vspace{7.70pt}\parthead{Part A. Equations of motion (1.2 points)}
+
+\par\vspace{-1.50pt}\qbox{A1}{First let us obtain the exact equations that describe the dynamics of the spacecraft. Express the time derivatives of the height $h$ and of the range $s$ in terms of $v$, $\gamma$, $r_0$, $r$.}{0.2}
+
+\par\vspace{5.80pt}\qbox{A2}{Find the derivatives of the magnitude of the velocity $v$ and of the angle $\gamma$. The answer may also contain the lift force $L$, the air drag force $D$, the free-fall acceleration at the given height $g$, the mass of the spacecraft $m$, $v$, $\gamma$, $r$.}{1.0}
+
+\par\vspace{12.20pt}\parthead{Part B. Ballistic entry (2.8 points)}
+\noindent The equations obtained cannot be solved analytically in the general case. To get a qualitative idea of the flight parameters, in this part we consider the following simplified model. We assume that there is no lift force ($L = 0$) and the angle $\gamma$ remains constant. Then we only need to study the dependence of the magnitude of the velocity on height. In this case one can assume that the air drag force is much greater than the component of gravity along the velocity, so gravity can also be neglected.
+
+\par\vspace{6.70pt}\qbox{B1}{Obtain an expression for the derivative $dv/dh$. Present the answer in the form
+\[\frac{dv}{dh} = A f(v,\,h),\]
+where $A$ is a constant that may depend on all the constants characterizing the spacecraft and the atmosphere ($m$, $S$, $C_D$, $C_L$, $\rho_0$, $\beta$, $\gamma$), and $f$ is some function of height and velocity. \textbf{From now on, use the constant} $\mathbf{A}$ \textbf{to write the answers.}}{0.4}
+
+\par\vspace{12.80pt}\qbox{B2}{Find the dependence of the speed of the spacecraft on height. At the initial height $h_0$ the speed was $v_0$. Express the answer in terms of $A$, $\beta$, $h$, $v_0$, $h_0$. Also obtain an approximate answer assuming that the density of the atmosphere at the height $h_0$ is negligibly small (in this case the answer must not contain $h_0$). \textbf{From now on, use the approximate expression everywhere.}}{0.8}
+
+\par\vspace{6.00pt}\qbox{B3}{Find the dependence of the acceleration $a$ (that is, the derivative of the magnitude of the velocity) of the spacecraft on height. Express the answer in terms of $v_0$, $A$, $\beta$, $h$, $\gamma$.}{0.3}
+
+\par\vspace{6.30pt}\qbox{B4}{Find the height $h_c$ at which the magnitude of the acceleration is maximal. Obtain a formula for the maximum value of the magnitude of the acceleration $a_{\text{max}}$ and for the speed $v_c$ at the height $h_c$. Express the answers in terms of $A$, $\beta$, $\gamma$, $v_0$.}{0.5}
+
+The Vostok spacecraft was used for the first crewed flight into space. The parameters of the re-entry module of this spacecraft and of its orbit:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=2pt, itemsep=3.5pt, parsep=0pt]
+\item Mass $m = 2460 ~\mathrm{kg}$
+\item Effective diameter $d = 2.3~\mathrm{m}$
+\item $C_D = 2.0$
+\item $\gamma = 3.2^\circ$
+\item $v_0 = 7.74~\mathrm{km}/\mathrm{s}$
+\item $h_0 = 122~\mathrm{km}$
+\end{itemize}
+
+\par\vspace{2.50pt}\qbox{B5}{For the numerical data given, find the speed (in km/s) and the acceleration (in units of $g_0$) at the heights $h_1 = 80~\mathrm{km}$, $h_2 = 60~\mathrm{km}$, $h_3 = 40~\mathrm{km}$.}{0.6}
+
+\par\vspace{5.60pt}\qbox{B6}{Find the maximum acceleration (in units of $g_0$) and the critical height $h_c$ at which it is reached.}{0.2}
+
+\newpage
+
+\vspace*{-27.7pt}
+\par\vspace{5.70pt}\parthead{Part C. Gliding entry (2.2 points)}
+\noindent In the previous part we obtained rather large values of the maximum acceleration, which can lead to the destruction of the spacecraft. This acceleration can be reduced substantially by using a spacecraft with a substantial lift force. To describe the behaviour of such a spacecraft, the following approximations can be used:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=2pt, itemsep=3.5pt, parsep=0pt]
+\item The angle $\gamma$ is small, $\sin \gamma \approx \gamma$, $\cos \gamma \approx 1$
+\item The angle $\gamma$ changes very slowly during the motion, so the contribution of the terms with $\dot{\gamma}$ in the equations of motion can be neglected
+\item The free-fall acceleration is constant and equal to the acceleration at the Earth's surface $g_0$
+\item The distance to the centre of the Earth can be taken equal to the radius of the Earth, $r \approx r_0$
+\end{itemize}
+
+\par\vspace{20.30pt}\qbox{C1}{Find the first cosmic velocity $v_s$, the speed of the spacecraft on a circular orbit whose radius equals the radius of the Earth. Express the answer in terms of $r_0$, $g_0$.}{0.1}
+
+\par\vspace{5.90pt}\qbox{C2}{Determine the speed with which the spacecraft must move at the height $h$ in the motion described in the introduction to this part. Express the answer in terms of $v_s$, $\rho_0$, $\beta$, $C_L$, $S$, $m$, $r_0$, $h$.}{0.4}
+
+\par\vspace{5.80pt}\qbox{C3}{Determine the acceleration $a$ (the derivative of the magnitude of the velocity) produced by the air drag force in such motion. Express the answer in terms of $v$, $C_L$, $C_D$, $r_0$, $g_0$.}{0.4}
+
+\par\vspace{6.20pt}\qbox{C4}{Let the initial speed of the spacecraft be $v_1< v_s$ and the final speed $v_2 < v_1$. Find the horizontal displacement of the spacecraft $s$ during the motion. Assume that the whole change in the magnitude of the velocity is due to the air drag force. Express the answer in terms of $r_0$, $C_L$, $C_D$, $v_s$, $v_1$, $v_2$.}{0.5}
+
+\par\vspace{6.40pt}\qbox{C5}{Let the spacecraft have the following parameters:
+\begin{itemize}[leftmargin=17pt, labelsep=6pt, topsep=4pt, itemsep=3.5pt, parsep=0pt]
+\item $m  = 84 \cdot 10^3~\mathrm{kg}$
+\item $S = 250~\mathrm{m}^2$
+\item $C_D = 0.8$
+\item $C_L = 0.9$
+\end{itemize}
+Find the values of the speed (in km/s) and of the acceleration due to air drag (in units of $g_0$) at the heights $h_1 = 80~\mathrm{km}$, $h_1 = 60~\mathrm{km}$, $h_1 = 40~\mathrm{km}$.}{0.6}
+
+\par\vspace{15.00pt}\qbox{C6}{Under the conditions of the previous question, calculate the horizontal range of the spacecraft when it descends from the height $h_0 = 90~\mathrm{km}$ to the height $h_f = 30~\mathrm{km}$.}{0.2}
+
+\par\vspace{1.10pt}\parthead{Part D. Braking in the upper atmosphere (3.8 points)}
+\noindent Let us consider the process of lowering of the orbit of a spacecraft moving in the upper layers of the atmosphere.
+
+The spacecraft is acted on by the drag force from the rarefied gas $\vec F=-\alpha \vec v$. For the motion in the upper layers of the atmosphere under consideration, the parameter $\alpha$ can be considered approximately constant. The force is very small, so one can assume that the energy and angular momentum of the spacecraft change very little during one revolution.
+
+Let the spacecraft of mass $m$ move at time $t$ along an ellipse with semi-major axis $a$ and eccentricity $e$. The mass of the Earth is $M$.
+
+\par\vspace{-1.50pt}\qbox{D1}{Write down the expressions for the energy $E$ and the angular momentum $L$. Express the answer in terms of $G, m, a, e, M$.\\[3pt]
+\emph{Note:} It may be convenient to write the energy conservation law at the apocentre or pericentre.}{0.4}
+
+\newpage
+
+\vspace*{-10.1pt}
+Let us proceed to considering the effect of friction on the orbit of the spacecraft.
+
+\par\vspace{0.10pt}\qbox{D2}{Write down the equation of moments and the expression for the power of the friction force $P$. Express the answer in terms of $\vec r, \vec v, \alpha$.}{0.2}
+
+\par\vspace{-1.50pt}\qbox{D3}{Obtain an expression for the dependence of $\vec L$ on $t$, if at time $t=0$ $~\vec L=\vec L_0$. Express the answer in terms of $\alpha$, $m$, $\vec L_0$.}{0.2}
+
+To find the dependence of the energy of the spacecraft $E$ on time $t$, the power of the friction force $P$ must be averaged over the period of revolution of the spacecraft. Since the energy and angular momentum change very little during one revolution, we will average the square of the velocity for motion along the orbit without taking friction into account. For this we will use the Laplace--Runge--Lenz vector.
+
+\par\vspace{-1.50pt}\qbox{D4}{Show that:
+\[[\vec a, \vec L]=\beta \frac{d}{dt}\vec e_i\]
+where $\vec a$ is the acceleration of the rocket and $\vec e_i$ is some unit vector of polar coordinates with origin at the centre of the Earth. Find $\vec e_i$ and $\beta$.\\[3pt]
+\emph{Note:} It may be convenient to use the expression $\vec L=mr^2 \vec\omega$.}{0.3}
+
+Integrating this expression over time, one can obtain:
+\[[\vec v,  \vec L]=\beta \vec e_i+\vec A\]
+\noindent where $\vec A$ is the Laplace--Runge--Lenz vector, which remains constant for orbits in a gravitational field. The magnitude of $\vec A$ is related to the eccentricity of the orbit by $|\vec A|=\beta e$.
+
+\par\vspace{1.90pt}\qbox{D5}{Multiplying expression (1) by $\vec r$ (scalar product) and using the results of question \textbf{D4}, obtain the dependence of the magnitude of the radius vector $\vec r$ on $\varphi$, the angle between the vectors $\vec A$ and $\vec e_r$. Express the answer in terms of $L, m, G, e, \varphi, M$.}{0.3}
+
+\par\vspace{-1.50pt}\qbox{D6}{Using expression (1) and the results of question \textbf{D4}, obtain the dependence of the square of the velocity $v^2$ on $\varphi$. Express the answer in terms of $L, G, m, e, \varphi, M$.}{0.5}
+
+\par\vspace{5.80pt}\qbox{D7}{Obtain an expression for the time-averaged square of the velocity $\langle v^2\rangle$ in the form of an integral over the angle $\varphi$. Express the answer in terms of $L$, $m$, $e$, $M$, $G$, $a$, $\varphi$ and $\tau$, the period of revolution of the rocket.\\[3pt]
+\emph{Note:} It may be convenient to express the square of the mean velocity from the averaged energy conservation law ($\langle T+U\rangle=\langle E\rangle$, where $T$ is the kinetic energy and $U$ is the potential energy).}{0.4}
+
+\par\vspace{9.30pt}\qbox{D8}{Obtain an expression for $\langle\dot E\rangle$. Express the answer in terms of $G, m, a, e, M$.}{1.0}
+
+\par\vspace{6.40pt}\qbox{D9}{Using the results of questions \textbf{D1}, \textbf{D3}, \textbf{D8}, obtain the dependences of $a$ and $e$ on $t$, if at time $t=0$ $a=a_0$, $e=e_0$.}{0.4}
+
+Let us consider the motion of the ISS in the upper layers of the atmosphere, which began on a circular orbit at the height $h_0$.
+
+\par\vspace{11.30pt}\qbox{D10}{Find the time $T$ for the orbit to descend from the height $h_0=408~\mathrm{km}$ to the height $h=400~\mathrm{km}$, if the parameter $\alpha=7.17\cdot 10^{-5}~\mathrm{kg/s}$, the mass is $m=420~\mathrm{t}$, $r_0=6378~\mathrm{km}$. Express the answer in days.}{0.1}
+
+\end{document}

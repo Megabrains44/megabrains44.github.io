@@ -1,0 +1,243 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\newcommand{\abstext}[4][base west]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=#1,inner sep=0pt] at ([shift={(#2,-#3)}]current page.north west){#4};\end{tikzpicture}}
+\newcommand{\F}[3]{\absfig{#1pt}{#2pt}{\includegraphics{figs/#3.pdf}}}
+\newcommand{\Cu}{\text{Cu}}
+\begin{document}
+\setlength{\parskip}{0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\emergencystretch=12pt
+
+\vspace*{-20.9pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Thermal Degradation of a Wire}
+\end{center}
+\vspace{1.9pt}
+
+\par\vspace{0.10pt}\parthead{Introduction}
+\vspace{-5.6pt}\noindent Thermal oxidation is the process of formation of an oxide film on a metal at elevated temperatures in the presence of oxygen. In this problem the oxidation of the surface of copper will be studied.
+
+\noindent\textbf{Physical constants:}
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=4pt, itemsep=4pt, parsep=0pt]
+\item Universal gas constant $R=8.31~\dfrac{\mathrm{J}}{\mathrm{mol}\cdot \mathrm{K}}$.
+\item Temperature coefficient of resistance of copper $\alpha = 5.80\cdot 10^{-11}~\dfrac{\Omega\cdot \mathrm{m}}{\mathrm{K}}$.
+\item Molar mass of copper $\mu = 63.5~\dfrac{\mathrm{g}}{\mathrm{mol}}$.
+\end{itemize}
+\noindent\textbf{Notation used in the problem:}
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=4pt, itemsep=4pt, parsep=0pt]
+\item $T$ --- temperature of the wire in kelvins.
+\item $T_0=295~\mathrm{K}$ --- ambient temperature.
+\item Resistivity of copper: $\rho (T) = \alpha T$.
+\item Power of heat losses to the surroundings: $P_{out} = \beta S (T- T_0)$, where $S$ is the surface area of the wire, $T$ is its temperature, and $\beta$ is the heat transfer coefficient.
+\item $r_0=0.05~\mathrm{mm}$ --- radius of the wire provided.
+\item $L$ --- length of the wire.
+\item $I$ --- current through the source.
+\item $U_0$ --- voltage across the wire at $t=0$.
+\item $U_m$ --- steady-state voltage across the wire (in part \textbf{A}, when oxidation makes an insignificant contribution).
+\item $\rho_{\Cu} = 8920~\dfrac{\mathrm{kg}}{\mathrm{m}^3}$ --- density of copper.
+\item $c_{\Cu}$ --- specific heat capacity of copper.
+\item $r$ --- radius of the conducting part of the wire.
+\end{itemize}
+\vspace{2pt}
+\noindent\emph{Note.} All temperatures in this problem are expressed in kelvins.\\
+\emph{Note.} The wire samples you use for measurements will have different lengths $L$.\\
+\hspace*{15pt}\textbf{Equipment:}
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=2pt, itemsep=0pt, parsep=0pt]
+\item DC current source
+\item Multimeter in voltmeter mode
+\item Multimeter in ammeter mode*
+\item Measuring stand
+\item Piece of copper wire
+\item Oscilloscope with oscilloscope probe
+\item Container
+\item Four banana--crocodile clip leads
+\item Banana--banana lead
+\item Scissors
+\end{enumerate}
+\vspace{6pt}
+\noindent\textbf{*If a current greater than the range selected on the ammeter is passed through it, the ammeter may be damaged. NO NEW AMMETERS WILL BE ISSUED.}
+
+\emph{Note.} The readings on the display of the current source are not valid, that is, they cannot be used as experimental data. Use the ammeter to measure the current through the source.
+
+\newpage
+\vspace*{371.5pt}
+To measure the dependence of voltage on time, use the circuit shown in Figure 1a. It is suggested that the wire be fixed as shown in photo 1b.\F{86}{57}{f1}\F{45}{468}{f2}\abstext[base]{137.85pt}{586.4pt}{oscilloscope}\F{349}{499}{f3}\abstext[base]{299pt}{711.7pt}{Fig.~1}
+
+\vspace{269.6pt}
+You may obtain a noisy signal on the oscilloscope. In that case, throughout this problem, wherever you are asked to record the dependence of voltage on time from the oscilloscope, do the following: record the two extreme values $U_+$ and $U_-$ in the vicinity of some point, and take their average $U_{avg} = (U_+ + U_-)/2$ as $U$. For example, in Figure 2 the point $U = (952+939)/2 = 945.5~\mathrm{mV}$ at $t = 9.8~\mathrm{s}$ should be obtained.
+
+\newpage
+\vspace*{216.2pt}
+\emph{Hint.} Set the horizontal trigger (the arrow with the letter T outlined by the red frame in the photo below) to the leftmost position; this way the signal will appear on the screen faster.\F{86}{57}{f4}\abstext[base]{299pt}{256.1pt}{Fig.~2}\F{101}{316}{f5}
+
+\vspace{322.7pt}
+\textbf{IMPORTANT!} If a current $I>1.5~\mathrm{A}$ flows through the wire, the copper on its surface is replaced by a non-conducting oxide (as in part \textbf{B}). Therefore, if you passed a current $I>1.5~\mathrm{A}$ through the wire for a considerable time ($>10~\mathrm{s}$), its properties will \textbf{NO LONGER} be equivalent to those of a new one. From here on in this problem, wherever you are asked to measure anything with the wire, it is implied that the measurements must be made on a \textbf{new wire}. Plan the amount of wire used in your measurements sensibly; new pieces of copper wire will \textbf{NOT} be issued.
+
+\par\vspace{0.10pt}\parthead{Part A. Cooling in air (5 points)}
+\vspace{-5.6pt}\noindent In this part of the problem the heating of the wire at small currents (up to $1.5~\mathrm{A}$) is studied, at which, because of the low temperature of the wire, oxidation makes a small contribution. Therefore, \textbf{within this part}, assume that the geometric dimensions of the wire do not change, and the wire need not be replaced between measurements.
+
+\newpage
+\vspace*{-16.6pt}
+\par\vspace{0.00pt}\qbox{A1}{Set the current through the source to $1.4~\mathrm{A}$. Blow on the wire and choose the correct option on the answer sheets. Explain why this happened.}{0.2}
+
+From now on, in all measurements cover the wire with the container so that air flows do not affect your measurements. The wire should be placed in the middle of the container, to keep it as far as possible from the gaps under the container.
+
+\par\vspace{0.10pt}\qbox{A2}{Record the dependence of the voltage across the wire on time in the range $0$--$5~\mathrm{s}$ after connecting to the source, at a current through it of $I=1.0 ~\mathrm{A}$. State the characteristic time over which the voltage across the wire settles.}{1.0}
+
+\par\vspace{17.90pt}\qbox{A3}{Record the dependence of the steady-state voltage $U_m$ across the wire on the current $I< 1.5~\mathrm{A}$ through the wire. Make at least 15 measurements.}{0.6}
+
+\par\vspace{5.90pt}\qbox{A4}{Theoretically obtain the dependence $T(U)$. Express the answer in terms of $\alpha, I, L, r_0, T, U$.}{0.2}
+
+\par\vspace{12.20pt}\qbox{A5}{Write down the heat balance equation for the wire. Express the answer in terms of $U, I, c_{\Cu}, L, r_0, \rho_{\Cu}, \beta, T, T_0, \dfrac{\mathrm{d}T}{\mathrm{d}t}$.}{0.3}
+
+\par\vspace{7.40pt}\qbox{A6}{Theoretically relate the steady-state voltage $U_m$ and the current $I$ through the wire. Write the answer in terms of $\alpha, T_0, d_0, L, \beta, U_m, I$.}{0.3}
+
+\par\vspace{5.80pt}\qbox{A7}{Plot the dependence of $U_m$ and $I$ in axes in which it will be linear. From the graph, obtain the value of the heat transfer coefficient $\beta$.}{1.2}
+
+\par\vspace{5.90pt}\qbox{A8}{Using the results of questions \textbf{A4} and \textbf{A5}, obtain the theoretical dependence of the voltage across the wire $U$ on time $t$. Express the answer in terms of $U_0, \alpha, \beta, I, r_0, L, T_0, \rho_{\Cu}, c_{\Cu}, U, t$.}{0.6}
+
+\par\vspace{6.20pt}\qbox{A9}{Plot a linearized graph of the dependence of $U$ on $t$ measured in question \textbf{A2}. From the graph, determine the specific heat capacity of copper $c_{\Cu}$.}{0.5}
+
+\par\vspace{5.90pt}\qbox{A10}{The modern theory of the heat capacity of solids states that the molar heat capacity of solids is approximately $3R$. Estimate the specific heat capacity $c_{\Cu}^{th}$ on the basis of this theory.}{0.1}
+
+\emph{Note.} If you did not manage to do question \textbf{A7}, use the value $\beta= 350~\cfrac{\mathrm{W}}{\mathrm{m}^2\cdot \mathrm{K}}$ from now on and \textbf{state this explicitly in your solution}.
+
+\par\vspace{-1.50pt}\parthead{Part B. Thermal oxidation (7 points)}
+\vspace{-5.6pt}\noindent In this part of the problem the oxidation of copper will be studied. On heating, copper is replaced by a non-conducting oxide, as a result of which the resistance of the wire increases. However, the thermal properties of the oxide are exactly the same as those of copper, which means that the effective area from which heat is transferred to the air does not change.\F{245}{644}{f6}\abstext{315.3pt}{655.0pt}{oxide}\abstext[base]{297.65pt}{718.5pt}{copper}
+
+\newpage
+\vspace*{-7.9pt}
+Perform the measurements in part \textbf{B} according to the following algorithm:
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=8pt, itemsep=4pt, parsep=0pt]
+\item Insert a new wire into the measuring stand.
+\item Choose and state the current $I_n$ in the range $[2.0;2.6]~\mathrm{A}$ at which you will make the measurement. $n$ is the number of the wire sample being measured.
+\item Assemble the circuit as in Figure 1. Set the source to the current $I_n$ chosen in step 2 and set up the oscilloscope so that the signal you will measure in step 7 occupies a significant part of the display.
+\item Remove the wire and do not use it for measurements again.
+\item Insert a new wire into the measuring stand.
+\item Measure the resistance of the wire at room temperature $R_n$, using currents of less than $100~\mathrm{mA}$ (so that the wire does not heat up).
+\item Record the dependence of the voltage across the wire on time in the range 0--300 $\mathrm{s}$ or until the wire burns out, at a current through the wire $I_n\in[2.0;2.6]~\mathrm{A}$.
+\item \textbf{Plot a graph} of the measured dependence and draw the straight line $U(t) = U_0 +\gamma(I_n) t$ through the initial linear part of the graph. \textbf{Calculate} the numerical value of $\gamma(I_n)$.
+\item Remove the wire and do not use it for measurements again.
+\end{enumerate}
+
+\par\vspace{11.90pt}\qbox{B1}{Carry out the measurements according to the algorithm above for 5 different values of $I$ from the specified range.}{4.0}
+
+The characteristic time obtained in question \textbf{A2} is small, so assume that at every moment the wire is in thermodynamic equilibrium, that is, the process is quasi-static.
+
+\par\vspace{0.20pt}\qbox{B2}{Express the length $L_n$ of wire sample number $n$ in terms of $\alpha, T_0, r_0, R_n$. Using the data obtained earlier, calculate $L_n$.}{0.1}
+
+\par\vspace{5.80pt}\qbox{B3}{Express the temperature of the wire $T$ in terms of $I , \beta, L, U, r_0, T_0$.}{0.1}
+
+\par\vspace{5.90pt}\qbox{B4}{Express the voltage across the wire $U$ in terms of $I , \alpha , L, T(U)$ and the radius of the conducting part of the wire $r(t)$.}{0.1}
+
+\par\vspace{-1.50pt}\qbox{B5}{Using the results of questions \textbf{B3} and \textbf{B4}, obtain the theoretical dependence $r(t)$. Express the answer in terms of $I,L, \alpha, \beta, T_0, r_0, t, \gamma(I), U_0$.}{0.7}
+
+\par\vspace{6.70pt}\qbox{B6}{Expand the obtained $r(t)$ in a Taylor series in powers of $t$ up to the linear term: $r(t) = r_0 - \delta t$. Express $\delta$ in terms of $r_0, \gamma(I), \alpha, T_0, L, I, U_0$.}{0.5}
+
+The Deal--Grove model is a mathematical model describing the growth of oxide layers on the surface of a heated metal. According to this model:
+\[\dfrac{\mathrm{d}X_o}{\mathrm{d}t} = B e^{-E_A/R T}\]
+\noindent where $X_o(t) = r_0-r(t)$ is the thickness of the oxide layer at time $t$; $B$ is some constant; $E_A$ is the molar activation energy (the minimum amount of energy per 1 mole of substance that must be available to the reactants for a chemical reaction to occur); $T$ is the temperature of the wire.
+
+This equation holds as long as the oxide layer is very thin, with a thickness of the order of the thickness of the oxide film on copper wire stored at room temperature.
+
+\par\vspace{7.80pt}\qbox{B8}{State the dimension of $E_A$.}{0.2}
+
+\par\vspace{5.70pt}\qbox{B9}{Find $E_A$.}{1.3}
+
+\end{document}

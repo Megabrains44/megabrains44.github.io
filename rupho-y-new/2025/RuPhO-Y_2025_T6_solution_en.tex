@@ -1,0 +1,331 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont The Vacuum Tube}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Motion of an electron in an electromagnetic field (3.8 points)}
+\qbox{A1}{Let the electron start moving with zero initial velocity from the point $C$. Show that in this case $x(t)=0$.}{0.3}
+At the initial moment the electron acquires a velocity along the $Oy$ axis, along the electric field. This gives rise to a magnetic force along $Oz$ and the appearance of a velocity component $v_z$. The magnetic force associated with $v_z$ is parallel to the $Oy$ axis. Thus, during the subsequent motion, the forces acting on the electron lie in the $Oyz$ plane, from which $x(t)=0$ follows.
+
+\qbox{A2}{For the case described, write Newton's second law in projections onto the $y$, $z$ axes, and obtain from them expressions for $\ddot{y}$, $\ddot{z}$. The expressions may contain $\dot{y}$, $\dot{z}$, $y$, $z$, $U$, $I$, and also the geometric characteristics of the system.}{0.5}
+In the planar configuration the electric field is uniform and equal to
+\[E_y=\frac{\varphi_K-\varphi_A}{h}=-\frac{U}{h}.\]
+The magnetic field of the wire wire, for the electron moving in the $Oyz$ plane, is parallel to $Ox$ and equals (for example, from the circulation theorem)
+\[B_x=-\frac{\mu_0I}{2\pi(y+r_0)}.\]
+Taking into account the negative sign of the electron charge, we get the equations of motion:
+\[\begin{cases}m\ddot{y}=-eE_y-e\dot{z}B_x\\m\ddot{z}=e\dot{y}B_x\end{cases}\]
+Substituting the expressions for the fields, we obtain the answer.
+\ans{\[\begin{cases}\ddot{y}=\dfrac{eU}{mh}+\dfrac{\mu_0eI}{2\pi m(y+r_0)}\dot{z}\qquad(1)\\\ddot{z}=-\dfrac{\mu_0eI}{2\pi m(y+r_0)}\dot{y}\qquad\qquad\ \,(2)\end{cases}\]}
+
+\qbox{A3}{Obtain a differential equation for $y$ of the form
+\[\ddot{y}=\alpha-\beta\frac{\ln\left(1+\frac{y}{r_0}\right)}{1+\frac{y}{r_0}},\]
+where $\alpha$, $\beta$ are constants. Find $\alpha$, $\beta$. The answer may contain all quantities and constants introduced earlier.}{1.0}
+Multiplying the second equation by $dt$, we arrive at the relation
+\[d\dot{z}=-\dfrac{\mu_0eI}{2\pi m(y+r_0)}dy.\]
+We integrate:
+\[\dot{z}=-\dfrac{\mu_0eI}{2\pi m}\int\frac{dy'}{y'+r_0}=-\dfrac{\mu_0eI}{2\pi m}\,\ln\left(1+\frac{y}{r_0}\right)+C.\]
+Taking into account the initial conditions, $\dot{z}=0$ at $y=0$, so $C=0$, and
+\[\dot{z}=-\dfrac{\mu_0eI}{2\pi m}\,\ln\left(1+\frac{y}{r_0}\right).\]
+Substituting the expression obtained into $(1)$ gives
+\[\ddot{y}=\dfrac{eU}{mh}-\frac{1}{r_0}\left(\dfrac{\mu_0eI}{2\pi m}\right)^2\,\dfrac{\ln\left(1+\frac{y}{r_0}\right)}{1+\frac{y}{r_0}}.\tag{3}\]
+From this we obtain the answer.
+\ans{\begin{gather*}\alpha=\frac{eU}{mh}\\[4pt]\beta=\frac{1}{r_0}\left(\dfrac{\mu_0eI}{2\pi m}\right)^2\end{gather*}}
+
+\qbox{A4}{Find the maximum value of the heater current $I_{cr}$ at which the electron under consideration reaches the anode.}{0.8}
+After multiplying by $\dot{y}$, equation $(3)$ transforms into
+\[\frac{\dot{y}^2}{2}=\int\left(\dfrac{eU}{mh}-\frac{1}{r_0}\left(\dfrac{\mu_0eI}{2\pi m}\right)^2\,\dfrac{\ln\left(1+\frac{y}{r_0}\right)}{1+\frac{y}{r_0}}\right)dy.\]
+The integral in the second term:
+\[\int\dfrac{\ln\left(1+\frac{y}{r_0}\right)}{1+\frac{y}{r_0}}dy=r_0\int\ln\left(1+\frac{y}{r_0}\right)d\left(\ln\left(1+\frac{y}{r_0}\right)\right)=\frac{r_0}{2}\ln^2\left(1+\frac{y}{r_0}\right)+C.\]
+Taking into account the initial conditions, $\dot{y}=0$ at $y=0$, so $C=0$, and
+\[\frac{\dot{y}^2}{2}=\frac{eUy}{mh}-\frac{1}{2}\left(\dfrac{\mu_0eI}{2\pi m}\right)^2\ln^2\left(1+\frac{y}{r_0}\right).\]
+The condition for the electron to reach the anode:
+\begin{gather*}\dot{y}(h)=0,\\0=\frac{eU}{m}-\frac{1}{2}\left(\dfrac{\mu_0eI_{cr}}{2\pi m}\right)^2\ln^2\left(1+\frac{h}{r_0}\right).\end{gather*}
+From this we obtain the answer for $I_{cr}$.
+\ans{\[I_{cr}=\sqrt{\frac{8Um}{e}}\frac{\pi}{\mu_0}\frac{1}{\ln\left(1+\frac{h}{r_0}\right)}\]}
+
+\qbox{A5}{Let the electron start moving with zero initial velocity from the point $C$ in the cylindrical configuration of the tube. Find in this case the maximum value of the heater current $I_{cr}$ at which the electron reaches the anode.}{1.2}
+As in the previous situation, one shows that the motion occurs in the $Oyz$ plane if the axes are introduced in the same way as in the figure for the planar configuration.
+
+\textbf{Method 1}
+
+We consider the motion in the coordinates $(r,z)$, where $r$ is the distance from the axis of the system to the point. We calculate the electric field using Gauss's theorem. Since there are no volume charges,
+\begin{gather*}E_r\cdot r=\mathrm{const}.\quad\Rightarrow\quad E_r=\frac{A}{r},\\U=-\int\limits_{r_0}^{R_0}E_rdr=-A\ln\left(\frac{R_0}{r_0}\right),\\E_r=-\frac{U}{r\ln\left(\frac{R_0}{r_0}\right)}.\end{gather*}
+Magnetic field:
+\[B_x=-\frac{\mu_0I}{2\pi r}.\]
+Then the equations of motion are:
+\[\begin{cases}\ddot{r}=-\dfrac{eU}{mr\ln\left(\frac{R_0}{r_0}\right)}+\dfrac{\mu_0eI}{2\pi m(y+r_0)}\dot{z}\\\ddot{z}=-\dfrac{\mu_0eI}{2\pi m(y+r_0)}\dot{r}\end{cases}\]
+Similarly, after integrating the second equation, substituting into the first and integrating again, we obtain the equation for $I_{cr}$:
+\[\frac{eU}{m}-\frac{1}{2}\left(\frac{\mu_0eI_{cr}}{2\pi m}\right)^2\ln^2\left(\frac{R_0}{r_0}\right).\]
+From this we obtain the answer.
+\ans{\[I_{cr}=\sqrt{\frac{8Um}{e}}\frac{\pi}{\mu_0}\frac{1}{\ln\left(\frac{R_0}{r_0}\right)}\]}
+
+\textbf{Method 2}
+
+Consider the equations of motion from question A2 without substituting specific values of $E_y$ and $B_x$:
+\[\begin{cases}\ddot{y}=-\dfrac{e}{m}\left(E_y(y)+\dot{z}B_x(y)\right)\\\ddot{z}=\dfrac{e}{m}\dot{y}B_x(y)\end{cases}.\]
+Taking into account the initial conditions, from the second equation we get:
+\[\dot{z}=\frac{e}{m}\int\limits_0^yB_x(\xi)d\xi.\]
+Substitute into the first equation:
+\[\ddot{y}=-\frac{e}{m}\left(E_y(y)+\frac{e}{m}B_x(y)\int\limits_0^yB_x(\xi)d\xi\right).\]
+Multiply by $\dot{y}$ and integrate taking into account the initial conditions:
+\begin{multline*}\frac{\dot{y}^2}{2}=-\frac{e}{m}\int\limits_0^yE_y(\eta)d\eta-\frac{e^2}{m^2}\int\limits_0^yB_x(\eta)d\eta\int\limits_0^\eta B_x(\xi)d\xi=\\=\frac{e}{m}\left(\varphi(y)-\varphi(0)\right)-\frac{e^2}{m^2}\int\limits_0^yB_x(\eta)d\eta\int\limits_0^\eta B_x(\xi)d\xi.\end{multline*}
+The condition for reaching the anode:
+\[\frac{e}{m}\int\limits_0^hB_x(\eta)d\eta\int\limits_0^\eta B_x(\xi)d\xi=\varphi(y)-\varphi(0)=U.\]
+Thus the condition does not depend on the distribution of the field $E_y$, but only on the potential difference $U$. Since the distributions of the magnetic field in the cylindrical and planar systems coincide, the answer for $I_{cr}$ (up to the substitution $R_0=r_0+h$) remains the same.
+\ans{\[I_{cr}=\sqrt{\frac{8Um}{e}}\frac{\pi}{\mu_0}\frac{1}{\ln\left(\frac{R_0}{r_0}\right)}\]}
+
+\emph{Note.} One can show that
+\[\int\limits_0^hB_x(\eta)d\eta\int\limits_0^\eta B_x(\xi)d\xi=\frac{1}{2}\left(\int\limits_0^hB_x(\xi)d\xi)\right)^2.\]
+Thus the condition for the electron to reach the anode is:
+\[\int\limits_0^hB_x(\xi)d\xi=\sqrt{\frac{2mU}{e}}.\]
+An interesting fact is that the condition found depends only on the values of definite integrals of the electric and magnetic fields over $y$, but not on the specific field distribution.
+
+\parthead{Part B. Current--voltage characteristic of a vacuum diode (4.1 points)}
+\qbox{B1}{Obtain a differential equation relating $\varphi(y)$ and $\rho(y)$.}{0.3}
+\textbf{Method 1}
+
+We write Gauss's theorem for the two planes $y$ and $y+dy$:
+\begin{gather*}\left(E(y+dy)-E(y)\right)S=\frac{\rho(y)}{\varepsilon_0}S\,dy,\\E'(y)=\frac{\rho(y)}{\varepsilon_0}.\end{gather*}
+Taking into account the relation
+\[E(y)=-\varphi'(y)\]
+we obtain the answer.
+\ans{\[\varphi''(y)=-\frac{\rho(y)}{\varepsilon_0}\]}
+
+\textbf{Method 2}
+
+Gauss's theorem in differential form:
+\[\dfrac{\rho}{\varepsilon_0}=\mathrm{div}\,\vec{E}.\]
+Relation between $E$ and $\varphi$:
+\[E=-\mathrm{grad}\,\varphi.\]
+Then
+\[\dfrac{\rho}{\varepsilon_0}=-\mathrm{div}\,\mathrm{grad}\,\varphi=-\Delta\varphi,\]
+where $\Delta=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}$ is the Laplace operator (Laplacian), and the equation itself is called Laplace's equation.
+
+In the one-dimensional case this becomes
+\ans{\[\varphi''(y)=-\frac{\rho(y)}{\varepsilon_0}\]}
+
+\qbox{B2}{Assume that $U>0$. Find the velocity $v(y)$ of an electron emitted from the cathode at a distance $y$ from the cathode. Express the answer in terms of $\varphi(y)$.}{0.2}
+We write the law of conservation of energy for the electron:
+\[\frac{mv^2(y)}{2}-e\varphi(y)=0.\]
+The answer follows.
+\ans{\[v=\sqrt{\dfrac{2e\varphi(y)}{m}}\]}
+
+\qbox{B3}{Express the total current $I$ flowing through the cross-section $y=\mathrm{const}$. Express the answer in terms of $\rho(y)$, $v(y)$ and the geometric characteristics of the system.\\
+Take the direction of current from the anode to the cathode as positive.}{0.3}
+Taking into account the specified positive direction of current, from the anode to the cathode,
+\ans{\[I=-\rho(y)v(y)S\]}
+
+\qbox{B4}{Obtain a differential equation for $\varphi(y)$ containing the function $\varphi(y)$ and its derivatives, and also $I$ and the geometric characteristics of the system.}{0.4}
+Taking into account the previous questions:
+\[\rho(y)=-\frac{I}{Sv(y)}=-\frac{I}{S}\sqrt{\frac{m}{2e\varphi(y)}}.\]
+Substituting $\rho(y)$ into the equation of question B1 leads to the answer
+\ans{\[\varphi''(y)=\dfrac{I}{\varepsilon_0S}\sqrt{\dfrac{m}{2e\varphi(y)}}\]}
+
+\qbox{B5}{Obtain the dependence $\varphi(y)$. Express the answer in terms of $I$ and the geometric characteristics of the system.}{0.8}
+Multiplying both sides of the equation of question B4 by $\varphi'(y)$ and integrating taking into account $\varphi'(0)=0$, we arrive at the equation
+\[(\varphi')^2=\dfrac{I}{\varepsilon_0S}\sqrt{\dfrac{8m}{e}}\sqrt{\varphi}.\]
+The variables in it separate:
+\[\varphi^{-1/4}d\varphi=\left(\dfrac{I}{\varepsilon_0S}\right)^{1/2}\left(\dfrac{8m}{e}\right)^{1/4}dy.\]
+Applying the initial condition $\varphi(0)=0$, we get
+\[\dfrac{4}{3}\varphi^{3/4}=\left(\dfrac{I}{\varepsilon_0S}\right)^{1/2}\left(\dfrac{8m}{e}\right)^{1/4}y.\]
+Transforming the expression obtained, we arrive at the answer.
+\ans{\[\varphi(y)=\left(\dfrac{3y}{4}\right)^{4/3}\left(\dfrac{I}{\varepsilon_0S}\right)^{2/3}\left(\dfrac{8m}{e}\right)^{1/3}\]}
+
+\qbox{B6}{The I--V characteristic of the tube for $U>0$ can be expressed by the function
+\[I(U)=GU^\gamma.\]
+Determine the coefficients $G$, $\gamma$. Express the answer in terms of the geometric characteristics of the system.\\
+The quantity $G$ is called the \emph{perveance} of the tube.}{0.8}
+The voltage across the tube equals the potential at the point $y=h$:
+\[U=\varphi(h)=\left(\dfrac{3h}{4}\right)^{4/3}\left(\dfrac{I}{\varepsilon_0S}\right)^{2/3}\left(\dfrac{8m}{e}\right)^{1/3}.\]
+We express the current:
+\[I(U)=\varepsilon_0S\left(\dfrac{4}{3h}\right)^{2}\left(\dfrac{e}{8m}\right)^{1/2}U^{3/2}.\]
+Then
+\ans{\[G=\varepsilon_0S\left(\dfrac{4}{3h}\right)^{2}\left(\dfrac{e}{8m}\right)^{1/2}\]\[\gamma=\dfrac{3}{2}\]}
+
+\qbox{B7}{Obtain the dependence $\rho(y)$. Express the answer in terms of $I$ and the geometric characteristics of the system.}{0.5}
+Using the results of questions B1 or B4, we express $\rho(y)$ through $\varphi(y)$:
+\[\rho(y)=-\varepsilon_0\cdot\varphi''(y)=-\frac{I}{S}\sqrt{\frac{m}{2e\varphi(y)}}.\]
+Substituting the $\varphi(y)$ found, we arrive at the answer
+\ans{\[\rho(y)=-\left(\dfrac{I}{3S}\right)^{2/3}\left(\dfrac{2m\varepsilon_0}{e}\right)^{1/3}\cdot y^{-2/3}\]}
+
+\qbox{B8}{Obtain the I--V characteristic of the tube $I(U)$ for $U<0$.}{0.2}
+For $U<0$ the field is directed along the $y$ axis, and the electrons emitted from the cathode do not move towards the anode, which means $I=0$.
+\ans{\[I(U)=0\]}
+
+\qbox{B9}{Obtain a differential equation for $\varphi(r)$ containing the function $\varphi(r)$ and its derivatives, and also the total current in the tube $I$ and the geometric characteristics of the system.}{0.6}
+The current flowing in the cylindrical configuration is
+\[I=-2\pi rL\rho(r)v(r).\]
+Taking into account the expression for the velocity, we get
+\[\rho(r)=-\frac{I}{2\pi rL}\sqrt{\frac{m}{2e\varphi(r)}}\]
+
+\textbf{Method 1}
+
+Consider cylindrical surfaces of length $L$ and radii $r$ and $r+dr$. Gauss's theorem in this case is written as:
+\begin{gather*}2\pi L\left(E(r+dr)(r+dr)-E(r)r\right)=\frac{2\pi Lr\rho(r)dr}{\varepsilon_0},\\\frac{1}{r}\frac{d}{dr}\left(rE(r)\right)=\frac{\rho(r)}{\varepsilon_0}=-\frac{I}{2\pi rL\varepsilon_0}\sqrt{\frac{m}{2e\varphi(r)}}.\end{gather*}
+Using $E(r)=-\varphi(r)$, we arrive at the equation for the potential.
+\ans{\[r\varphi''(r)+\varphi'(r)=\frac{I}{2\pi L\varepsilon_0}\sqrt{\frac{m}{2e\varphi(r)}}\]}
+
+\textbf{Method 2}
+
+In Method 2 of question B1 we obtained
+\[\Delta\varphi=-\frac{\rho}{\varepsilon_0}.\]
+The Laplace operator in cylindrical coordinates:
+\[\Delta\varphi=\frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial\varphi}{\partial r}\right)+\frac{1}{r^2}\frac{\partial^2\varphi}{\partial\theta^2}+\frac{\partial^2\varphi}{\partial z^2}.\]
+Because of the axial symmetry of the system and $E_z=0$, the last two terms are zero. After substituting $\rho$ in terms of $I$, we obtain the answer.
+\ans{\[r\varphi''(r)+\varphi'(r)=\frac{I}{2\pi L\varepsilon_0}\sqrt{\frac{m}{2e\varphi(r)}}\]}
+
+\parthead{Part C. Triode and the van der Pol oscillator (2.1 points)}
+\qbox{C1}{Kirchhoff's law for the RLC circuit leads to a differential equation of the form
+\[\ddot{U}_C+\zeta(1+\eta U_C^2)\dot{U}_C+\chi U_C=0.\]
+Express $\zeta$, $\eta$, $\chi$ in terms of $R$, $L$, $C$, $M$, $\lambda$, $\mu$.}{0.9}
+The current in the RLC circuit is related to the capacitor voltage:
+\[I=C\dot{U}_C.\]
+Then Kirchhoff's law is written for the RLC circuit:
+\[M\frac{dI_A}{dt}=U_C+RC\dot{U}_C+LC\ddot{U}_C\tag{1}\]
+(up to the sign of $M$). Using the expression for $I_A(U_C)$, we get
+\[\frac{dI_A}{dt}=\left(\lambda-3\mu U_C^2\right)\dot{U}_C.\tag{2}\]
+After substituting $(2)$ into $(1)$ and dividing by $LC$, we arrive at the equation
+\[\ddot{U}_C+\left(\frac{R}{L}-\frac{\lambda M}{LC}+\frac{3\mu M}{LC}U_C^2\right)\dot{U}_C+\frac{U_C}{LC}=0.\]
+Comparing it with the one given in the problem, we obtain the answer.
+\ans{\begin{gather*}\zeta=\frac{R}{L}-\frac{\lambda M}{LC}\\[4pt]\eta=\frac{3\mu M}{RC-\lambda M}\\[4pt]\chi=\frac{1}{LC}\end{gather*}}
+
+\qbox{C2}{Let $U_C$ deviate from zero by a small amount. Obtain the condition on the parameters $\zeta$, $\eta$, $\chi$ under which the oscillations build up. Also express the condition obtained in terms of $R$, $L$, $C$, $M$, $\lambda$, $\mu$.}{1.2}
+For small $U_C$ the term $\sim U_C^2$ in the equation can be neglected, and it can be written as:
+\[\ddot{U}_C+\zeta\dot{U}_C+\chi U_C=0.\]
+
+\textbf{Method 1 (mathematical)}
+
+We introduce the notation:
+\[\zeta=2\gamma,\qquad\qquad\chi=\omega_0^2.\]
+As is well known, the solution of such a differential equation has a different form depending on the parameters $\gamma$, $\omega_0$.
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=2pt, itemsep=1pt, parsep=0pt]
+\item $\gamma^2<\omega_0^2$
+\[U_C(t)=e^{-\gamma t}\left(A\cos\left(\sqrt{\omega_0^2-\gamma^2}\cdot t\right)+B\sin\left(\sqrt{\omega_0^2-\gamma^2}\cdot t\right)\right).\]
+\item $\gamma^2=\omega_0^2$
+\[U_C(t)=e^{-\gamma t}(A+Bt).\]
+\item $\gamma^2>\omega_0^2$
+\[U_C(t)=e^{-\gamma t}\left(A\exp\left(\sqrt{\gamma^2-\omega_0^2}\cdot t\right)+B\exp\left(-\sqrt{\gamma^2-\omega_0^2}\cdot t\right)\right).\]
+\end{enumerate}
+The second case has no physical meaning, since it requires the condition $\gamma^2=\omega_0^2$ to hold exactly. In the remaining cases, as can be seen, a build-up is possible only under the condition $\gamma<0$, i.e. $\zeta<0$.
+\ans{\begin{gather*}\zeta<0\\[4pt]RC<\lambda M\end{gather*}}
+
+In the third case this does not lead to exponential growth of $U_C$, since the linear equation obtained is valid only for small $U_C$. A typical phase diagram of the exact solution is shown in the figure.
+
+\phimg[150pt]{sfigs/img1.png}
+
+\textbf{Method 2 (energy)}
+
+The energy in the RLC circuit:
+\[W=\frac{CU_C^2}{2}+\frac{LC^2\dot{U}^2_C}{2}.\]
+We differentiate with respect to time:
+\[\dot{W}=CU_C\dot{U}_C+LC^2\dot{U}_C\ddot{U}_C=C\dot{U}_C(U_C+LC\ddot{U}_C).\]
+We substitute $\ddot{U}_C$ from the original equation, expressing it in terms of $\dot{U}_C$, $U_C$. After transformations we arrive at the expression
+\[\dot{W}=C\dot{U}^2_C(M\lambda-RC-3\mu MU_C^2).\]
+For small $U_C$:
+\[\dot{W}\simeq C\dot{U}^2_C(M\lambda-RC).\]
+For the oscillations to build up, $\dot{W}>0$ is required, which is equivalent to
+\ans{\begin{gather*}\zeta<0\\[4pt]RC<\lambda M\end{gather*}}
+
+\end{document}

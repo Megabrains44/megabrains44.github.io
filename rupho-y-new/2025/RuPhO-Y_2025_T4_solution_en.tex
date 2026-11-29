@@ -1,0 +1,288 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Accelerated Observers in Special Relativity}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Pseudo-relativistic accelerated observers (3.2 points)}
+\qbox{A1}{Find the maximum possible time of motion $t_{\max}$. From now on we consider only motion at times not exceeding $t_{\max}$.}{0.10}
+The maximum time corresponds to reaching the speed of light, that is:
+\[c=t_{\max}(d)a(d)=t_{\max}(d)\frac{a_0}{1+2a_0d/c^2},\]
+whence for a given observer
+\[t_{\max}=\frac{c}{a_0}\left(1+\frac{2a_0d}{c^2}\right).\]
+Since $d\ge0$, the model is applicable for all particles at $t>t_{max}$ c
+\ans{\[t_{\max}(d)=\frac{c}{a_0}\]}
+
+\qbox{A2}{Show that if for two observers $d_1<d_2$ at the initial moment, then for $t<t_{\max}$ their coordinates still satisfy $x_1(t)<x_2(t)$.}{0.50}
+The coordinates of the observers depend on time as follows:
+\[x_1(t)=d_1+\frac{a_0t^2/2}{1+2a_0d_1/c^2},\quad x_2=d_2+\frac{a_0t^2/2}{1+2a_0d_2/c^2}.\]
+The acceleration of the second observer is larger, so it gradually catches up with the first, and the distance between the observers decreases monotonically. The difference of their coordinates is
+\[\Delta x(t)=x_2(t)-x_1(t)=(d_2-d_1)\left(1-\frac{{a_0^2t^2}/{c^2}}{\left(1+\dfrac{2a_0d_1}{c^2}\right)\left(1+\dfrac{2a_0d_2}{c^2}\right)}\right).\]
+The first observer reaches the speed of light sooner, so the maximum time of motion is $t_{\max}=c/a(d_1)$. Then we need to check that $\Delta x(t_{\max})>0$:
+\[\Delta x(t_{\max})=(d_2-d_1)\left(1-\frac{1+2a_0d_1/c^2}{1+2a_0d_2/c^2}\right)=\frac{2a_0(d_2-d_1)^2}{c^2+2a_0d_2}>0\]
+which was to be proved.
+
+Note that it was sufficient to check that $\Delta x(t)>0$ at $t_{\max}=c/a_0$ from the previous question. This can be done similarly, or by determining the time $t_1$ at which the first observer catches up with the second,
+\[t_1=\frac{c}{a_0}\sqrt{1+\frac{2a_0d_1}{c^2}}\sqrt{1+\frac{2a_0d_2}{c^2}}>\frac{c}{a_0}.\]
+
+\qbox{A3}{Let observer 1 emit a light signal at time $t_1$, and let observer 2 receive it at time $t_2$. The accelerations of the observers are $a_1$ and $a_2$, and their initial coordinates are $d_1$ and $d_2$, respectively. Show that these times satisfy the relation
+\[\left(t_1-\frac{c}{a_1}\right)^2=\varepsilon\left(t_2-\frac{c}{a_2}\right)^2,\]
+if $d_2>d_1$, and the relation
+\[\left(t_1+\frac{c}{a_1}\right)^2=\varepsilon\left(t_2+\frac{c}{a_2}\right)^2,\]
+if $d_2<d_1$. Express the constant $\varepsilon$ in terms of $a_1$ and $a_2$.}{1.00}
+First consider the case $d_2>d_1$. Before reaching the second observer, the light travels the distance
+\[x_2(t_2)-x_1(t_1)=d_2-d_1+\frac{a_2t_2^2}{2}-\frac{a_1t_1^2}{2}=c(t_2-t_1),\tag{1}\]
+whence:
+\[\left(\frac{a_2t_2^2}{2}-ct_2\right)-\left(\frac{a_1t_1^2}{2}-ct_1\right)=d_1-d_2.\]
+Completing the squares in $t_1$ and $t_2$ on the left-hand side, we get
+\[\left(t_2-\frac{c}{a_2}\right)^2\frac{a_2}{2}-\left(t_1-\frac{c}{a_1}\right)^2\frac{a_1}{2}-\frac{c^2}{2}\left(\frac{1}{a_2}-\frac{1}{a_1}\right)=d_1-d_2\]
+Substituting $d_1$ and $d_2$ expressed through $a_1$, $a_2$, $c$, we find that the term with $d_1-d_2$ cancels and only the complete squares remain:
+\[\left(t_1-\frac{c}{a_1}\right)^2=\left(t_2-\frac{c}{a_2}\right)^2\frac{a_2}{a_1},\]
+from which we find the required parameter:
+\[\varepsilon=\frac{a_2}{a_1}.\]
+
+The case $d_2<d_1$ differs from $d_2>d_1$ only in the direction of propagation of the light signal, i.e. in expression $(1)$ one must replace $c$ by $-c$.
+\ans{\[\varepsilon=\frac{a_2}{a_1}\]}
+
+\qbox{A4}{To measure the distance to another observer, observer 1 (with initial coordinate $d_1$) emits at time $t_A$ a beam that reaches observer 2 (with initial coordinate $d_2>d_1$) at some time $t_C$, is reflected, and returns to the first observer at time $t_B$ (by the clocks of the laboratory RF). Observer 1 then considers the distance to observer 2 to be $D_{rad}=c(t_B-t_A)/2$. Express this distance in terms of $d_1$, $d_2$, $a_0$, $c$ and show that it does not depend on $t_A$.}{1.30}
+Using the first relation of the previous question, we write the relation between the times $t_A$ and $t_C$:
+\[\left(t_A-\frac{c}{a_1}\right)=\left(t_C-\frac{c}{a_2}\right)\sqrt{\frac{a_2}{a_1}}.\]
+Similarly, the second relation of the previous question gives the relation between the times $t_C$ and $t_B$. Here it is important to understand that the signal is sent by the observer with acceleration $a_2$ and received by the observer with acceleration $a_1$, so $a_1$ and $a_2$ must be interchanged, including in the coefficient $\varepsilon$:
+\[\left(t_C+\frac{c}{a_2}\right)=\left(t_B+\frac{c}{a_1}\right)\sqrt{\frac{a_1}{a_2}}.\]
+The plus signs are taken in both expressions because the time of reception of a signal must increase as the time of its emission increases.
+
+Expressing $t_C$ from the first formula and substituting into the second, we get
+\[t_B=\sqrt{\frac{a_2}{a_1}}\left(t_C+\frac{c}{a_2}\right)-\frac{c}{a_1}=\sqrt{\frac{a_2}{a_1}}\left[\sqrt{\frac{a_1}{a_2}}\left(t_A-\frac{c}{a_1}\right)+2\frac{c}{a_2}\right]-\frac{c}{a_1}.\]
+Thus we find the time from emission of the signal to its reception
+\[t_B-t_A=\frac{2c}{\sqrt{a_1a_2}}-\frac{2c}{a_2}.\]
+This time indeed does not depend on the emission time $t_A$, so the measured distance $D_{rad}$ also does not depend on $t_A$. Finally, substituting the expressions for $a_{1,2}$ in terms of $d_{1,2}$, we obtain
+\ans{\[D_{rad}=\frac{c^2}{a_0}\left(\sqrt{1+\frac{2a_0d_1}{c^2}}\sqrt{1+\frac{2a_0d_2}{c^2}}-1-\frac{2a_0d_1}{c^2}\right)\]}
+
+\qbox{A5}{Let $d_1=d$ and $d_2=d_1+\Delta d$, where $\Delta d\ll d$ is the positive distance between the observers. Express $D_{rad}$ to first order in $\Delta d$ in terms of $d$, $a_0$, $c$ and $\Delta d$.}{0.30}
+For $d_1=d_2$ the distance is $D_{rad}=0$, so to first order
+\[D_{rad}=\frac{\partial D_{rad}}{\partial d_2}\Delta d,\]
+where $d_1=d_2=d$ must be substituted into the expression for the derivative. Differentiating, we obtain
+\ans{\[D_{rad}=\Delta d\]}
+
+Note that this expression depends neither on the accelerations nor on time, even though physically the observers approach each other.
+
+\parthead{Part B. Radar coordinates and Lorentz transformations (1.3 points)}
+\qbox{B1}{Let the observer move relative to the inertial reference frame with velocity $v$, and at time $t=0$ be at $x=0$. Express $x$, $t$ in terms of $\tau$.}{0.20}
+In the comoving RF the displacement of the observer is $x'=0$. Then it follows from the Lorentz transformations that:
+\begin{gather*}x=\gamma(x'+v\tau)=\frac{v\tau}{\sqrt{1-\dfrac{v^2}{c^2}}}\\t=\gamma\left(\tau+\frac{x'v}{c}\right)=\frac{\tau}{\sqrt{1-\dfrac{v^2}{c^2}}}\end{gather*}
+\ans{\[x(\tau)=\frac{v\tau}{\sqrt{1-\dfrac{v^2}{c^2}}},\qquad t(\tau)=\frac{\tau}{\sqrt{1-\dfrac{v^2}{c^2}}}\]}
+
+\qbox{B2}{Let some event occur at the point with time and coordinate $(t,x)$. Determine the values of the proper time $\tau_1$, $\tau_2$ for it. For simplicity, you may carry out the calculation only for the case when the event occurred to the right of the observer.}{0.70}
+The light signal travels from the observer to the event a distance
+\[x-x(\tau_1)=c(t-t(\tau_1)),\]
+and from the event to the observer a distance
+\[x-x(\tau_2)=c(t(\tau_2)-t).\]
+Substituting the expressions for $x(\tau)$ and $t(\tau)$ from the previous question, we get:
+\ans{\[\tau_1=\frac{(ct-x)\sqrt{1-\dfrac{v^2}{c^2}}}{c-v},\qquad\tau_2=\frac{(ct+x)\sqrt{1-\dfrac{v^2}{c^2}}}{c+v}\]}
+
+\qbox{B3}{Show that the time and coordinate $(T,X)$ defined in this way coincide with the time and coordinate in the inertial RF moving with velocity $v$ relative to the original RF.}{0.40}
+Using the definitions from the problem, we get
+\[X=\frac{\tau_2-\tau_1}{2}c=\frac{(ct+x)(c-v)-(ct-x)(c+v)}{2c\sqrt{1-\dfrac{v^2}{c^2}}}=\frac{x-vt}{\sqrt{1-\dfrac{v^2}{c^2}}};\]
+\[T=\frac{\tau_1+\tau_2}{2}=\frac{(ct-x)(c+v)+(ct+x)(c-v)}{2c^2\sqrt{1-\dfrac{v^2}{c^2}}}=\frac{t-\dfrac{xv}{c^2}}{\sqrt{1-\dfrac{v^2}{c^2}}}.\]
+That is, $X=\gamma(x-vt)$, $T=\gamma(t-xv/c^2)$, which corresponds to the coordinate and time in the RF moving with velocity $v$ relative to the original RF.
+\ans{\[X=\frac{x-vt}{\sqrt{1-\dfrac{v^2}{c^2}}},\qquad T=\frac{t-\dfrac{xv}{c^2}}{\sqrt{1-\dfrac{v^2}{c^2}}}\]}
+
+\parthead{Part C. Accelerated observers (5.5 points)}
+\qbox{C1}{Show that, with a suitable choice of initial conditions, the dependence of the coordinate and time of such an observer on the proper time has the form
+\[x=A\cosh\alpha\tau,\qquad t=B\sinh\alpha\tau.\]
+Determine the values of the constants $A$, $B$, $\alpha$. Express the answer in terms of $g$, $c$.}{0.80}
+At each moment of time we can pass to the comoving RF, in which the body is at rest at the moment of transition but has acceleration $g$. Then during a time $d\tau$ after passing to the comoving RF (by its clocks) the observer acquires the velocity
+\[dv'=g\,d\tau=c\,d\theta,\]
+whence the velocity of the observer in the laboratory RF (LRF) at time $\tau$ (by the observer's clock) is
+\[v(\tau)=c\tanh\theta(\tau)=c\tanh\frac{g\tau}{c}.\]
+The displacement of the observer relative to the LRF during a time $dt$ (by the LRF clocks) is
+\[dx=c\tanh\left(\frac{g\tau}{c}\right)dt\]
+The Lorentz transformation for time can be written as:
+\begin{gather*}d\tau=\cosh\frac{g\tau}{c}\cdot\left(dt-\tanh\left(\frac{g\tau}{c}\right)\frac{dx}{c}\right)=\cosh\frac{g\tau}{c}\cdot\left(1-\tanh^2\left(\frac{g\tau}{c}\right)\right)dt=\frac{dt}{\cosh\dfrac{g\tau}{c}},\\
+\Rightarrow\quad t=\frac{c}{g}\cdot\sinh\frac{g\tau}{c},\quad x=c\int\limits_0^\tau\tanh\frac{g\tau}{c}\cdot\cosh\frac{g\tau}{c}d\tau=\frac{c^2}{g}\cdot\cosh\frac{g\tau}{c}.\end{gather*}
+Whence:
+\ans{\[A=\frac{c^2}{g},\qquad B=\frac{c}{g},\qquad\alpha=\frac{g}{c}\]}
+
+\qbox{C2}{Let some event occur at time $t$ at the point with coordinate $x$.
+
+These coordinates $(t,x)$ can be expressed in terms of $X$ and $T$ (defined for the observer from $\mathbf{C1}$ in the way described in the introduction to Part $\mathbf{B}$) as follows:
+\[x=Af(X)\cosh\alpha T,\qquad t=Bf(X)\sinh\alpha T,\]
+where $A$, $B$, $\alpha$ are the constants determined in the previous question and $f(X)$ is some function of the coordinate $X$. Thus the pair of numbers can be regarded as the coordinates of the event in a non-inertial reference frame. However, it turns out that by varying $T$, $X$ one cannot obtain all coordinates $(t,x)$. This is because the signal from some events never reaches the observer.
+
+Express the function $f(X)$ in terms of $g$ and $c$. For simplicity, you may restrict yourself to the case when the event occurred to the right of the observer. If the event is to the left of the observer, the dependence of $(t,x)$ on $(T,X)$ has the same form. Sketch in the coordinates $(x,t)$ the region of spacetime covered by the coordinates $(X,T)$ when they vary from $-\infty$ to $+\infty$.}{1.50}
+For the paths of the light signal we can write expressions analogous to question B2:
+\[\left\{\begin{gathered}x-x(\tau_1)=c(t-t(\tau_1))\\x-x(\tau_2)=c(t(\tau_2)-t)\end{gathered}\right.\quad\Rightarrow\quad\left\{\begin{gathered}x=\frac12\left(x(\tau_1)+x(\tau_2)-ct(\tau_1)+ct(\tau_2)\right)\\t=\frac12\left(t(\tau_1)+t(\tau_2)-\frac{x(\tau_1)}{c}+\frac{x(\tau_2)}{c}\right)\end{gathered}\right.\]
+Then, substituting the expressions for $x(\tau_{1,2})$ and $t(\tau_{1,2})$ from the previous question, we get:
+\begin{gather*}x=\frac{c^2}{2g}\left[\cosh\left(\frac{g\tau_1}{c}\right)+\cosh\left(\frac{g\tau_2}{c}\right)-\sinh\left(\frac{g\tau_1}{c}\right)+\sinh\left(\frac{g\tau_2}{c}\right)\right]=\frac{c^2}{2g}\left[\exp\left(\frac{-g\tau_1}{c}\right)+\exp\left(\frac{g\tau_2}{c}\right)\right]\\
+t=\frac{c}{2g}\left[-\cosh\left(\frac{g\tau_1}{c}\right)+\cosh\left(\frac{g\tau_2}{c}\right)+\sinh\left(\frac{g\tau_1}{c}\right)+\sinh\left(\frac{g\tau_2}{c}\right)\right]=\frac{c}{2g}\left[-\exp\left(\frac{-g\tau_1}{c}\right)+\exp\left(\frac{g\tau_2}{c}\right)\right]\end{gather*}
+We express $\tau_{1,2}$ in terms of $T$ and $X$:
+\[\left\{\begin{gathered}T=\frac{\tau_1+\tau_2}{2}\\X=c\cdot\frac{\tau_2-\tau_1}{2}\end{gathered}\right.\quad\Rightarrow\quad\left\{\begin{gathered}\tau_1=T-\frac{X}{c}\\\tau_2=T+\frac{X}{c}\end{gathered}\right.\]
+Substituting into the expressions for $x$ and $t$, we get:
+\begin{gather*}x=\frac{c^2}{g}\cdot\exp\left(\frac{Xg}{c^2}\right)\cdot\cosh\left(\frac{gT}{c}\right)\\t=\frac{c}{g}\cdot\exp\left(\frac{Xg}{c^2}\right)\cdot\sinh\left(\frac{gT}{c}\right)\end{gather*}
+For a fixed value of $X$ these equations parametrically define hyperbolas with common asymptotes
+\[x^2-c^2t^2=\frac{c^4}{g^2}\exp\left(\frac{2gX}{c^2}\right),\]
+and the equations describe only the right branch of the hyperbola, with $x>0$. In the limit $X\to-\infty$ this hyperbola turns into the pair of rays $x=\pm ct$ with $x>0$. Thus the coordinates cover a quarter of spacetime, bounded by the inequality
+\[x\ge c|t|.\]
+Physically this restriction is due to the fact that signals from some regions of spacetime never reach the observer, since its velocity becomes arbitrarily close to the speed of light. Signals from the observer cannot reach other regions of spacetime, since as $t\to-\infty$ it is infinitely far away and approaches with a velocity very close to the speed of light. The intersection of these two regions gives the part of space covered by the coordinates.
+\ans{\[f(X)=\exp\left(\frac{Xg}{c^2}\right)\]}
+
+\ans{\phimg[170pt]{sfigs/img1.png}}
+
+\qbox{C3}{Recall that the interval between two infinitesimally close events is the quantity whose square is $ds^2=c^2dt^2-dx^2$. Show that the interval between two close events can be written in the form
+\[ds^2=F(X,T)(c^2dT^2-dX^2).\]
+Find the function $F(X,T)$. The answer may contain $g$, $c$.}{0.50}
+We write the expression for the differential of the interval
+\[ds^2=c^2dt^2-dx^2,\]
+and substitute into it the expressions for the differentials of the coordinate and time
+\begin{gather*}dx=\frac{c^2}{g}\cdot\exp\left(\frac{Xg}{c^2}\right)\cdot\left(\sinh\left(\frac{gT}{c}\right)\frac{g\,dT}{c}+\cosh\left(\frac{gT}{c}\right)\frac{g\,dX}{c^2}\right),\\dt=\frac{c}{g}\cdot\exp\left(\frac{Xg}{c^2}\right)\cdot\left(\cosh\left(\frac{gT}{c}\right)\frac{g\,dT}{c}+\sinh\left(\frac{gT}{c}\right)\frac{g\,dX}{c^2}\right),\end{gather*}
+then:
+\begin{multline*}ds^2=\exp\left(\frac{2gX}{c^2}\right)\cdot\left[\sinh^2\left(\frac{gT}{c}\right)dX^2+\cosh^2\left(\frac{gT}{c}\right)dT^2c^2+2\sinh\left(\frac{gT}{c}\right)\cosh\left(\frac{gT}{c}\right)dX\,dT\,c-\right.\\
+\left.-\cosh^2\left(\frac{gT}{c}\right)dX^2-\sinh^2\left(\frac{gT}{c}\right)dT^2c^2-2\sinh\left(\frac{gT}{c}\right)\cosh\left(\frac{gT}{c}\right)dX\,dT\,c\right]=\\
+=\exp\left(\frac{2gX}{c^2}\right)\cdot\left(dT^2c^2-dX^2\right).\end{multline*}
+Whence:
+\ans{\[F(X,T)=\exp\left(\frac{2gX}{c^2}\right)\]}
+
+\qbox{C4}{In the coordinate system constructed in this way, it is natural to regard as stationary the bodies for which $X=\mathrm{const}$. Show that such bodies move with constant acceleration in the comoving RF, and express this acceleration $a(X)$ in terms of $X$, $g$, $c$. Thus the reference frame can be regarded as formed by observers moving according to the laws determined by the condition $X=\mathrm{const}$.}{0.70}
+For fixed $X$ the dependence of the coordinate on the parameter $T$ has the form
+\[x=\frac{c^2}{g}\exp\left(\frac{gX}{c^2}\right)\cosh\frac{gT}{c},\quad t=\frac{c}{g}\exp\left(\frac{gX}{c^2}\right)\sinh\frac{gT}{c}.\]
+For such a particle the interval has the form (taking into account $dX=0$)
+\[ds^2=c^2d\tau^2=c^2dT^2\exp\left(\frac{2gX}{c^2}\right),\]
+where $\tau$ is the proper time of the particle. Thus the parameter $T$ is expressed through the proper time as
+\[T=\tau\exp\left(-\frac{gX}{c^2}\right),\]
+which means that the dependence of the coordinate and time on the proper time has the form
+\[x=\frac{c^2}{a}\cosh\frac{a\tau}{c},\quad t=\frac{c}{a}\sinh\frac{a\tau}{c},\]
+where
+\[a(X)=g\exp\left(-\frac{gX}{c^2}\right).\]
+These equations coincide with the equations obtained in C1 for uniformly accelerated motion with acceleration $a$.
+
+Note that the equations are a parametric representation of the trajectory of the particle in spacetime, with $T$ playing the role of the parameter. If we substitute for $T$ any function of some parameter $\xi$ that monotonically runs through all values from $-\infty$ to $\infty$, we obtain the same trajectory. In particular, one can note that if we substitute for $T$ the quantity $\tau$ found above, the equations formally turn into the equations of uniformly accelerated motion, which means that the motion under consideration is uniformly accelerated.
+\ans{\[a(X)=g\exp\left(-\frac{gX}{c^2}\right)\]}
+
+\qbox{C5}{Let the observer with coordinate $X_0$ emit a light beam in the positive direction of the $x$ axis at the moment $T_0$. How will $X$ depend on $T$ for this beam at subsequent moments?}{0.70}
+For a propagating light beam the interval between events is zero. We write this equality in the new coordinates
+\[ds^2=c^2dt^2-dx^2=F(X,T)\left(c^2dT^2-dX^2\right)=0.\]
+Hence, in the new coordinates the relation $dX=\pm c\,dT$ also holds, so the coordinate velocity of light (i.e. the derivative of $X$ with respect to $T$ also equals $c$). Taking into account the direction of propagation, we obtain the equation of the light beam in the form
+\[X(T)=X_0+c(T-T_0).\]
+The same equation can be obtained by a direct transformation of the equation of a light beam into the new coordinates.
+\ans{\[X(T)=X_0+c(T-T_0)\]}
+
+\qbox{C6}{Let the observer with coordinate $X_1$ emit light of wavelength $\lambda_1$ (in the comoving RF of the observer) at the moment $T_1$. Determine the wavelength $\lambda_2$ that the observer with coordinate $X_2$ measures in its comoving RF. Assume that $X_1,X_2=\mathrm{const}$ for the observers.}{1.30}
+If a source moving with velocity $\beta$ emits light of wavelength $\lambda_1$, then because of the Doppler effect its wavelength in the laboratory RF is
+\[\lambda_0=\lambda_1\sqrt{\frac{1-\beta_1}{1+\beta_1}},\]
+where $\beta=v/c$. For source 1 at time $T_1$ the gamma factor is
+\[\gamma_1=\cosh\frac{gT}{c},\]
+so the dimensionless velocity is
+\[\beta_1=\frac{v_1}{c}=\tanh\frac{gT_1}{c},\]
+and the Doppler coefficient is
+\[\sqrt{\frac{1-\beta_1}{1+\beta_2}}=e^{-gT_1/c}.\]
+The second observer receives the wavelength
+\[\lambda_2=\lambda_0\sqrt{\frac{1+\beta_2}{1-\beta_2}},\]
+where the coefficient can be expressed through the time in a similar way as $\exp\left(gT_2/c^2\right)$.
+
+For the second observer
+\[T_2=T_1+(X_2-X_1)/c,\]
+therefore
+\[\lambda_2=\lambda_1e^{g(T_2-T_1)/c}=\lambda_1e^{g(X_2-X_1)/c^2}.\]
+\ans{\[\lambda_2=\lambda_1e^{g(T_2-T_1)/c}=\lambda_1e^{g(X_2-X_1)/c^2}\]}
+
+\end{document}

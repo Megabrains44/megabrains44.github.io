@@ -1,0 +1,221 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+
+\newcommand{\mmol}{~\mathrm{mmol/L}}
+\begin{document}
+\emergencystretch=12pt
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Dynamics of the Membrane Potential (8 points)}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A}
+
+\qbox{A1}{Show that the electric field strength can be written as:\[\vec E(x)=E_0\hat xe^{-x/\lambda}.\]The quantity $\lambda$ is called the \textbf{Debye screening length}. Express $\lambda$ in terms of $n_i$, $q_i$, $\varepsilon$, $\varepsilon_0$ and $k_BT$.\\
+\textbf{Hint:} according to the Boltzmann distribution, in thermodynamic equilibrium the concentration $n_i$ of each type of ion depends on the potential energy $U_i$ of these ions according to the law:\[n_i =n_{i0}\exp\left[-\dfrac{Vq_i}{k_BT}\right].\]\vspace*{-10pt}}{1.20}
+
+We take the potential at infinity to be zero. Then the potential at the point $x$ is:\[\varphi(x)=-\int\limits_{\infty}^xE_x(\xi)\,\mathrm d\xi=E_0\int\limits_x^\infty \exp[-{\xi}/{\lambda}]\,\mathrm d\xi=\lambda E_0  e^{-x/\lambda}.\]
+The volume charge density from Gauss's theorem is:\[\rho(x)=\varepsilon\varepsilon_0\dfrac{\mathrm dE_x}{\mathrm dx}=-\varepsilon\varepsilon_0\lambda E_0e^{-x/\lambda}.\]
+Finally, according to the Boltzmann distribution:\[\begin{gathered}\rho(x)=\sum_in_i(x)q_i=\sum_in_{i0}q_i\exp\left[-\dfrac{q_i\varphi(x)}{k_BT}\right]\approx \sum_in_{i0}q_i\left[1-\dfrac{q_i\varphi(x)}{k_BT}\right]=\\=-\sum_in_{i0}q_i\dfrac{q_i\varphi(x)}{k_BT}=-\dfrac{\lambda E_0 e^{-x/\lambda}}{k_BT}\sum_in_{i0}q_i^2=-\varepsilon\varepsilon_0\lambda E_0e^{-x/\lambda}\implies\end{gathered}\]
+
+\ans{\[\lambda=\sqrt{\dfrac{\varepsilon \varepsilon_0 k_BT}{\displaystyle\sum\limits_in_{i0}q_i^2}}\]}
+
+\qbox{A2}{Suppose that the extracellular solution is $\mathrm{NaCl}$ with a concentration of $440\mmol$. The relative permittivity of water is $\varepsilon= 81$, $T = 310~\mathrm{K}$. Calculate $\lambda$ in nm and compare your answer with the thickness of the cell membrane $d\approx 5~\mathrm{nm}$.}{0.30}
+
+Since $\mathrm{mmol/L}=\mathrm{mol/m^3}$, to convert the molar concentration into the number concentration we must multiply by the Avogadro constant $N_A$. The ionized salt solution consists of two types of ions of equal concentration, for which $q_i^2=e^2$. Thus:\[\lambda=\sqrt{\dfrac{\varepsilon\varepsilon_0 k_BT}{2N_Ace^2}}\approx0.47~\mathrm{nm},\]
+which is much smaller than the thickness of the cell membrane.
+
+\ans{\[\lambda\approx0.47~\mathrm{nm}\ll d\]}
+
+\qbox{A3}{Find the charge of the solution ions per unit area of the cell membrane.}{0.20}
+
+From Gauss's theorem written for the half-space outside the membrane we immediately obtain:
+
+\ans{\[\sigma=-\varepsilon \varepsilon_0 E_0\]}
+
+\parthead{Part B}
+
+\qbox{B1}{Let the concentration of sodium ions in equilibrium be $c_{\mathrm{Na}^+}$ inside the cell and $c_{\mathrm{Na}^+}^0$ outside.\\
+Using the Boltzmann distribution, find the Nernst potential $V^\mathrm{Nernst}_{\mathrm{Na}^+}$. In this question consider $|eV|$ to be of the same order of magnitude as $k_BT$.}{0.40}
+
+From the Boltzmann distribution:\[c_{\mathrm {Na^+}}={c^0_{\mathrm{Na^+}}}\exp\left[-\dfrac{eV^\mathrm{Nernst}_{\mathrm{Na^+}}}{k_BT}\right]\implies\]
+
+\ans{\[V^\mathrm{Nernst}_{\mathrm{Na^+}}=\dfrac{k_\mathrm BT} {e}\ln\dfrac{c^0_{\mathrm{Na^+}}}{c_{\mathrm{Na^+}}}\]}
+
+\qbox{B2}{Calculate the resting membrane potential $V$ in mV and the ion concentrations inside the cell $c_\mathrm{K^+}$, $c_\mathrm{Na^+}$ and $c_\mathrm{Cl^-}$.}{0.80}
+
+In equilibrium the concentrations obey the Boltzmann distribution:\[c_{\mathrm{Na^+}}=c_{\mathrm{Na^+}}^0\exp\left[-\dfrac{eV}{k_BT}\right],\quad c_{\mathrm{K^+}}=c_{\mathrm{K^+}}^0\exp\left[-\dfrac{eV}{k_BT}\right],\quad c_{\mathrm{Cl^-}}=c_{\mathrm{Cl^-}}^0\exp\left[\dfrac{eV}{k_BT}\right].\]
+The equilibrium condition for the solution inside the cell is the electrical neutrality of the solution:\[c_{\mathrm{Na^+}}+c_{\mathrm{K^+}}-c_{\mathrm{Cl^-}}+\rho_\mathrm{macro}/N_Ae=0.\]
+For convenience of further notation we introduce the quantity $\xi\equiv \exp[-eV/k_BT]$. Then numerically:\[\begin{gathered}460\xi-560\xi^{-1}-400=0\\23\xi^2-20\xi-28=0\\\xi\approx1.62\implies\\[6pt] V=-\dfrac{k_BT}{e}\ln1.62\approx-12.9~\mathrm{mV}\\c_{\mathrm{Na^+}}=440\cdot1.62\mmol=713\mmol\\c_{\mathrm{K^+}}=20 0\cdot1.62\mmol=32\mmol  \\c_{\mathrm{Cl^-}}=560/1.62\mmol=346\mmol\end{gathered}\]
+
+\ans{\[\begin{gathered}V=-12.9~\mathrm{mV},\\c_{\mathrm{K^+}}=32\mmol, \quad c_{\mathrm{Na^+}}=713\mmol, \quad c_{\mathrm{Cl^-}}=346\mmol\end{gathered}\]}
+
+\qbox{B3}{Calculate the resting membrane potential $V$ in mV and the ion concentrations inside the cell $c_\mathrm{K^+}$, $c_\mathrm{Na^+}$ and $c_\mathrm{Cl^-}$, taking into account the operation of the sodium-potassium pumps.}{1.00}
+
+Because of the effect of the active transport channels, the concentrations of sodium and potassium ions no longer satisfy the Boltzmann distribution. For chlorine ions, however, we still have:\[c_{\mathrm{Cl^-}}=c_{\mathrm{Cl^-}}^0\exp\left[\dfrac{eV}{k_BT}\right].\]
+The active currents of sodium and potassium ions are expressed through $J_\mathrm{pump}$ as:\[J_\mathrm{pump,K^+}=-2J_\mathrm{pump},\quad J_\mathrm{pump,Na^+}=3J_\mathrm{pump}.\]
+The equilibrium condition for sodium and potassium ions:\[\begin{gathered}J_\mathrm{pump,Na^+}+g_{\mathrm{Na^+}}(V-V_{\mathrm{Na^+}}^\mathrm{Nernst})=0,\quad J_\mathrm{pump,K^+}+g_{\mathrm{K^+}}(V-V_{\mathrm{K^+}}^\mathrm{Nernst})=0\\3J_\mathrm{pump}+g_{\mathrm{Na^+}}\left(V-\dfrac{k_\mathrm BT} {e}\ln\dfrac{c^0_{\mathrm{Na^+}}}{c_{\mathrm{Na^+}}}\right)=0,\quad -J_\mathrm{pump}+g_{\mathrm{K^+}}\left(V-\dfrac{k_\mathrm BT} {e}\ln\dfrac{c^0_{\mathrm{K^+}}}{c_{\mathrm{K^+}}}\right)=0\\[6pt] c_{\mathrm{Na^+}}=c_{\mathrm{Na^+}}^0\exp\left[-\dfrac{3eJ_\mathrm{pump}}{k_BTg_{\mathrm{Na^+}}}\right]\exp\left[-\dfrac{eV}{k_BT}\right]\\c_{\mathrm{K^+}}=c_{\mathrm{K^+}}^0\exp\left[\dfrac{2eJ_\mathrm{pump}}{k_BTg_{\mathrm{K^+}}}\right]\exp\left[-\dfrac{eV}{k_BT}\right].\end{gathered}\]
+Again, for convenience we introduce $\xi$; then the condition of electrical neutrality of the solution inside the cell is written as:\[\left(c_{\mathrm{Na^+}}^0\exp\left[-\dfrac{3eJ_\mathrm{pump}}{k_BTg_{\mathrm{Na^+}}}\right]+c_{\mathrm{K^+}}^0\exp\left[\dfrac{2eJ_\mathrm{pump}}{k_BTg_{\mathrm{K^+}}}\right]\right)\xi-c_{\mathrm{Cl^-}}^0\xi^{-1}+\rho_\mathrm{macro}/N_Ae=0.\]
+Similarly, we solve the quadratic equation and after substitution obtain the answer:
+
+\ans{\[\begin{gathered}V=-70.0~\mathrm{mV},\\c_{\mathrm{K^+}}=568\mmol, \quad c_{\mathrm{Na^+}}=36\mmol, \quad c_{\mathrm{Cl^-}}=204\mmol\end{gathered}\]}
+
+\qbox{B4}{The operation of active transport channels requires the cell to spend energy. The standard mechanism of hydrolysis of an ATP (adenosine triphosphate) molecule makes it possible to obtain about $19k_BT$. How many ATP molecules are needed to complete the cycle in Fig.~2?}{0.40}
+
+The largest energy expenditure in the cycle is the transfer of three sodium ions, which requires the energy:\[3eV=3\dfrac{eV}{k_BT}k_BT\approx 7.3k_BT < 19k_BT\implies\]
+one ATP molecule is sufficient!
+
+\ans{\[N_{\mathrm{ATP}}=1\]}
+
+\parthead{Part C}
+
+\qbox{C1}{Let a current $I_0$ be injected into the cell at the point $x=0$. Find the equilibrium distribution of the dynamic membrane potential $v(x)$.}{1.00}
+
+The dynamic potential $v$ creates an additional current out of the axon, which per unit of its length is:\[J_\mathrm{out}=2\pi ag_\mathrm{tot}v.\]
+We write the law of conservation of charge for a small section of the axon:\[\pi a^2\dfrac{\mathrm d j}{\mathrm dx}+J_\mathrm{out}=0,\]
+where $j$ is the current density along the $x$ axis. Ohm's law in differential form:\[j=\sigma E=-\sigma\dfrac{\mathrm d v}{\mathrm dx}.\]
+We combine these into one equation:\[-a\sigma \dfrac{\mathrm d^2v}{\mathrm dx^2}+2g_\mathrm{tot}v=0.\]
+Since the current flows in at the point $x=0$, the derivative of the potential has a discontinuity at this point. The dependence $v(x)$ is symmetric and must vanish at infinity. Thus the solution must have the form:\[v(x)=v_0\exp\left[-|x|\left/\sqrt{\dfrac{a\sigma}{2g_\mathrm{tot}}}\right.\right].\]
+From Ohm's law it follows that the jump of the derivative of $v(x)$ at zero must be:\[2\cdot \pi a^2\sigma \cdot v_0\sqrt{\dfrac{2g_\mathrm{tot}}{a\sigma}}=I_0\implies v_0=\dfrac{I_0}{2\pi a\sqrt{2a\sigma g_\mathrm{tot}}}\implies\]
+
+\ans{\[v(x)=\dfrac{I_0}{2\pi a\sqrt{2a\sigma g_\mathrm{tot}}}\exp\left[-|x|\left.\sqrt{\dfrac{2g_\mathrm{tot}}{a\sigma}}\right.\right]\]}
+
+\qbox{C2}{In the non-equilibrium case the dependence $v(x,t)$ satisfies the equation:\[\dfrac{\partial v}{\partial t}=\alpha\dfrac{\partial^2v}{\partial x^2}-\beta v.\]Write down the expressions for the coefficients $\alpha$ and $\beta$.}{0.40}
+
+If an additional charge $\mathrm dq$ accumulates on a section of the axon of length $\mathrm dx$, this leads to an increase of the dynamic membrane potential by $\dfrac{\mathrm dq}{C\,\mathrm dx}$. The accumulating charge can be written in the form:\[\begin{gathered}\mathrm dq=\left(-\pi a^2\dfrac{\mathrm dj}{\mathrm dx}-2\pi ag_\mathrm{tot}v\right)\mathrm dx\,\mathrm dt=C\,\mathrm dx\,\mathrm dv\implies\\\dfrac{\partial v}{\partial t}=-\dfrac{\pi a^2}{C}\dfrac{\partial j}{\partial x}-\dfrac{2\pi ag_\mathrm{tot}}{C}v=\dfrac{\pi a^2\sigma}{C}\dfrac{\partial^2v}{\partial x^2}-\dfrac{2\pi ag_\mathrm{tot}}{C}v\end{gathered}\]
+
+\ans{\[\alpha=\dfrac{\pi a^2\sigma}{C},\quad\beta=\dfrac{2\pi ag_\mathrm{tot}}{C}\]}
+
+\qbox{C3}{Let the distribution of the dynamic membrane potential as a result of excitation of the neuron be\[v(x,0)=v_0\exp\left[-\dfrac{x^2}{b^2}\right].\]Find the expression for $v(x,t)$ for $t > 0$.\\
+\textbf{Note:} it is convenient to look for the solution in the form\[v(x,t)=\dfrac{v_0b}{\sqrt{f(t)}}\exp\left[-\dfrac{x^2}{f(t)}\right]\exp\left[-\dfrac{t}{\tau}\right],\]where $f(t)$ is a function linear in $t$ and $\tau$ is some constant.}{1.00}
+
+Taking into account the initial condition, $f(t=0)=b^2$, that is, $f(t)$ should be sought in the form:\[f(t)=b^2+\gamma t.\]
+We find the partial derivatives of $v(x,t)$:\[\begin{aligned}&\dfrac{\partial v}{\partial t}=\dfrac{v_0b}{\sqrt{b^2+\gamma t}}\exp\left[-\dfrac{x^2}{b^2+\gamma t}\right]\exp\left[-\dfrac{t}{\tau}\right]\left(-\dfrac{\gamma}{2\left(b^2+\gamma t\right)}+\dfrac{\gamma x^2}{\left(b^2+\gamma t\right)^2}-\dfrac{1}{\tau}\right)\\ &\dfrac{\partial v}{\partial x}=\dfrac{v_0b}{\sqrt{b^2+\gamma t}}\exp\left[-\dfrac{x^2}{b^2+\gamma t}\right]\exp\left[-\dfrac{t}{\tau}\right]\left(-\dfrac{2x}{b^2+\gamma t}\right)\\ &\dfrac{\partial^2v}{\partial x^2}=\dfrac{v_0b}{\sqrt{b^2+\gamma t}}\exp\left[-\dfrac{x^2}{b^2+\gamma t}\right]\exp\left[-\dfrac{t}{\tau}\right]\left(-\dfrac{2}{b^2+\gamma t}+\dfrac{4x^2}{\left(b^2+\gamma t\right)^2}\right)\end{aligned}\]
+We substitute into the equation and cancel the common factors:\[\begin{gathered}-\dfrac{\gamma}{2\left(b^2+\gamma t\right)}+\dfrac{\gamma x^2}{\left(b^2+\gamma t\right)^2}-\dfrac{1}{\tau}=\alpha\left(-\dfrac{2}{b^2+\gamma t}+\dfrac{4x^2}{\left(b^2+\gamma t\right)^2}\right)-\beta\\[6pt]\tau=\dfrac{1}{\beta},\quad \gamma=4\alpha\end{gathered}\]
+Finally, substituting $\alpha$ and $\beta$ from the previous question, we obtain the answer:
+
+\ans{\[v(x,t) = \dfrac{v_0b}{\sqrt{b^2+4\pi a^2\sigma t/C}}\exp\left[-\dfrac{x^2}{b^2+4\pi a^2\sigma t/C}-\dfrac{2\pi ag_{\mathrm{tot}}t}{C}\right]\]}
+
+\qbox{C4}{For the neuron under consideration $a=20~\mu\mathrm{m}$, $g_\mathrm{tot}=5~\Omega^{-1}\cdot \mathrm{m}^{-2}$, the thickness and permittivity of the cell membrane are $d=5~\mathrm{nm}$ and $\varepsilon=7$, and the conductivity is $\sigma=3~\Omega^{-1}\cdot \mathrm{m}^{-1}$. Estimate the scales of distance and time over which the neural signal propagates.}{0.40}
+
+The time scale over which the signal propagates is:\[\tau\sim\dfrac{C}{2\pi ag_\mathrm{tot}}.\]
+The capacitance per unit length:\[C\,\mathrm dx=\dfrac{\varepsilon\varepsilon_0 \,2\pi a\,\mathrm dx}{d}\implies C=\dfrac{2\pi\varepsilon\varepsilon_0a}{d}.\]
+Thus:\[\tau\sim\dfrac{\varepsilon\varepsilon_0}{dg_\mathrm{tot}}=2.5~\mathrm{ms}.\]
+The distance scale over which the signal propagates:\[\dfrac{x^2}{4\pi a^2\sigma \tau/C}\sim1\implies x\sim\sqrt{\dfrac{4\pi a^2\sigma\tau}{C}}=\sqrt{\dfrac{2a\sigma}{g_\mathrm{tot}}}=5~\mathrm{mm}\]
+
+\ans{\[\tau\sim 2.5 ~\mathrm{ms},\quad x\sim5~\mathrm{mm}\]}
+
+\qbox{C5}{The graph of the dependence of the current density through the cell membrane on the membrane potential, $J(v)$, is shown in Fig.~5b. This graph crosses the abscissa axis at three points: $0$, $v_1$ and $v_2$. Find $v_1$ and $v_2$.}{0.60}
+
+In the absence of the $Bv^2$ term, the additional current through the channels would be:\[J_\mathrm{plain}(v)=g_\mathrm{tot}v.\]
+Because of the additional term $Bv^2$ in the conductance, a current arises:\[J_\mathrm{nonlinear}(v)=Bv^2\left(V-V_{\mathrm{Na^+}}^\mathrm{Nernst}\right)=Bv^2\left(V-V_0-H\right)=Bv^2(v-H).\]
+Thus the total current is:\[J(v)=g_\mathrm{tot}v+Bv^2(v-H).\]
+The zero-crossing condition:\[\begin{gathered}J(v)=0\implies\\g_\mathrm{tot}+Bv(v-H)=0\\Bv^2-BHv+g_\mathrm{tot}=0\\v_{2,1}=\dfrac{BH\pm\sqrt{B^2H^2-4Bg_\mathrm{tot}}}{2B}\end{gathered}\]
+
+\ans{\[v_{1,2}=\dfrac{H}{2}\left[1\mp\sqrt{1-\dfrac{4g_\mathrm{tot}}{BH^2}}\right]\]}
+
+\qbox{C6}{If the dynamic membrane potential is increased to some threshold value $v_\mathrm c$, the cell membrane in this region will no longer return to the resting membrane potential. Find $v_\mathrm c$.}{0.30}
+
+The dynamic potential returns to its equilibrium value because current flows out through the wall of the axon. If the current has the sign opposite to that of the dynamic potential, this leads to an accumulation of charge and an increase of $v$. Thus,
+
+\ans{\[v_\mathrm c=v_1\]}
+
+\end{document}

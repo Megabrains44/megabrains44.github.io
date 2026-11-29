@@ -1,0 +1,290 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Irreversible Thermodynamic Cycles}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Engine with friction (1.5 points)}
+
+\qbox{A1}{Write down an expression for the useful power of the engine. Express the answer in terms of $Q_1$, $Q_2$, $\gamma$, $D$, $\tau$.}{0.70}
+
+The piston moves in one direction during a time $\tau/2$, so its velocity during the motion is $v=2D/\tau$, which means that the power of the friction force is
+\[P_{fr}=-\gamma v^2=-\frac{4\gamma D^2}{\tau^2}.\]
+The power supplied to the engine and spent on work is
+\[P_1=\frac{Q_1-Q_2}{\tau}.\]
+Then the useful power is
+\ans{\[P=\frac{Q_1-Q_2}{\tau}-\frac{4\gamma D^2}{\tau^2}\]}
+
+\qbox{A2}{Find the optimal duration of the cycle $\tau$ at which the power is maximal.}{0.30}
+
+Differentiating the power with respect to $\tau$, we obtain
+\[-\frac{Q_1-Q_2}{\tau^2}+\frac{8\gamma D}{\tau^3}=0,\]
+whence
+\ans{\[\tau=\frac{8\gamma D}{Q_1-Q_2}\]}
+
+\qbox{A3}{Find an expression for the efficiency (the ratio of the useful work to the supplied amount of heat) when the engine operates at the optimal cycle duration.}{0.30}
+
+The useful work done per cycle is
+\[A=Q_1-Q_2+P_{fr}\tau=Q_1-Q_2-\frac{4\gamma D}{\tau}=\frac{Q_1-Q_2}{2}.\]
+Dividing by the supplied amount of heat, we obtain the efficiency
+\ans{\[\eta=\frac{Q_1-Q_2}{2Q_1}\]}
+
+\qbox{A4}{Let $Q_1$, $Q_2$ be the same as if the engine operated on an ideal Carnot cycle. Express the efficiency of the cycle under consideration in terms of the efficiency $\eta_c$ of such a Carnot cycle.}{0.20}
+
+For the Carnot cycle
+\[\eta_c=\frac{Q_1-Q_2}{Q_1},\]
+therefore
+\ans{\[\eta=\frac{\eta_c}{2}\]}
+
+\parthead{Part B. Engine with finite thermal conductivity (5.5 points)}
+
+\qbox{B1}{Determine the amounts of heat $Q_1$ and $Q_2$; express the answer in terms of $\nu$, $R$, $T_1'$, $T_2'$, $V_1$, $V_2$.}{0.80}
+
+On an isotherm the internal energy of an ideal gas does not change, so the heat supplied equals the work done by the gas
+\[Q_1=A_1=\int\limits_{V_1}^{V_2}p\,dV=\nu RT_1'\int\limits_{V_1}^{V_2}\frac{dV}{V}=\nu RT_1'\ln\frac{V_2}{V_1}.\]
+Let the volume decrease from $V_3$ to $V_4$ on the second isotherm. Writing the equations of the two adiabats in the variables $(V,\,T)$, we get
+\[T_1'V_2^{\gamma-1}=T_2'V_3^{\gamma-1},\quad T_1'V_1^{\gamma-1}=T_2'V_4^{\gamma-1},\]
+from which we obtain the relation between the volumes
+\[\frac{V_2}{V_1}=\frac{V_3}{V_4}.\]
+Then on the second isotherm the heat removed is
+\[Q_2=-A=-\int\limits_{V_3}^{V_4}\nu RT_2'\frac{dV}{V}=\nu RT_2'\ln\frac{V_3}{V_4}=\nu RT_2'\ln\frac{V_2}{V_1}\]
+Alternatively, one can note that the cycle under consideration is a Carnot cycle between the temperatures $T_1'$ and $T_2'$, so the heats satisfy the relation
+\[\frac{Q_1}{T_1'}=\frac{Q_2}{T_2'},\]
+which allows $Q_2$ to be expressed through $Q_1$ immediately. This relation follows from the fact that the total change of entropy per cycle is zero (not counting heat exchange with external sources), or directly from the formula for the efficiency of the Carnot cycle.
+\ans{\[Q_1=\nu RT_1'\ln\frac{V_2}{V_1},\quad Q_2=\nu RT_2'\ln\frac{V_2}{V_1}\]}
+
+\qbox{B2}{Express the cycle time $t_c$ in terms of $Q_1$, $Q_2$, $\alpha_1$, $\alpha_2$, $\Delta T_1$, $\Delta T_2$. The time taken by the adiabatic processes can be neglected.}{0.40}
+
+The duration of each isotherm equals the amount of heat supplied or removed divided by the corresponding power. The total time is the sum of the times on the two isotherms
+\ans{\[t_c=\frac{Q_1}{\alpha_1\Delta T_1}+\frac{Q_2}{\alpha_2\Delta T_2}.\]}
+
+\qbox{B3}{Express the useful power of the cycle $P$ in terms of $T_1$, $T_2$, $\Delta T_1$, $\Delta T_2$, $\alpha_1$, $\alpha_2$.}{0.40}
+
+The useful power equals the ratio of the work per cycle to its duration found in the previous question
+\[P=\frac{Q_1-Q_2}{t_c}=\frac{Q_1-Q_2}{\dfrac{Q_1}{\alpha_1\Delta T_1}+\dfrac{Q_2}{\alpha_2\Delta T_2}}.\]
+Substitute the formulas for the amounts of heat into this expression. The factors $\nu R\ln(V_2/V_1)$ then cancel
+\[P=\frac{T_1'-T_2'}{\dfrac{T_1'}{\alpha_1\Delta T_1}+\dfrac{T_2'}{\alpha_2\Delta T_2}}\]
+We also use $T_1'=T_1-\Delta T_1$ and $T_2'=T_2+\Delta T_2$. Finally we obtain
+\ans{\[P=\frac{T_1-T_2-\Delta T_1-\Delta T_2}{\dfrac{T_1-\Delta T_1}{\alpha_1\Delta T_1}+\dfrac{T_2+\Delta T_2}{\alpha_2\Delta T_2}}=\alpha_1\alpha_2\frac{\Delta T_1\Delta T_2(T_1-T_2-\Delta T_1-\Delta T_2)}{\alpha_1T_2\Delta T_1+\alpha_2T_1\Delta T_2+(\alpha_1-\alpha_2)\Delta T_1\Delta T_2}\]}
+
+\qbox{B4}{We will consider only cycles lasting a fixed time $t_c$. Find the resulting relation between the increments $d\Delta T_1$ and $d\Delta T_2$. Express the answer in terms of $T_1$, $T_2$, $\alpha_1$, $\alpha_2$, $\Delta T_1$, $\Delta T_2$.}{0.40}
+
+Ignoring the constant factor $\nu R\ln\dfrac{V_2}{V_1}$, we write
+\[t_c\sim\frac{T_1-\Delta T_1}{\alpha_1\Delta T_1}+\frac{T_2+\Delta T_2}{\alpha_2\Delta T_2}=\frac{T_1}{\alpha_1\Delta T_1}+\frac{T_2}{\alpha_2\Delta T_2}-\frac{1}{\alpha_1}+\frac{1}{\alpha_2}.\]
+Differentiating, we get
+\ans{\[\frac{T_1}{\alpha_1\Delta T_1^2}d\Delta T_1+\frac{T_2}{\alpha_2\Delta T_2^2}d\Delta T_2=0\]}
+
+\qbox{B5}{Let the cycle duration $t_c$ be fixed. Find the ratio $\Delta T_1/\Delta T_2$ at which the power $P$ is maximal.}{0.50}
+
+For a fixed cycle duration the power is maximal when the work $Q_1-Q_2$ is maximal, i.e. up to a constant factor we need to maximize the expression $T_1-T_2-\Delta T_1-\Delta T_2$, which means
+\[d\Delta T_1-d\Delta T_2=0.\]
+Substituting into the result of the previous question, we get
+\[\left(\frac{T_1}{\alpha_1\Delta T_1^2}-\frac{T_2}{\alpha_2\Delta T_2^2}\right)=0,\]
+\ans{\[\frac{\Delta T_1}{\Delta T_2}=\left(\frac{\alpha_2T_1}{\alpha_1T_2}\right)^{1/2}\]}
+
+\qbox{B6}{Differentiate the power with respect to $\Delta T_1$. Show that the condition that this derivative is zero can be written in the form
+\[\frac{\Delta T_1}{\Delta T_2}=h\frac{P}{\Delta T_1\Delta T_2},\]
+where $h$ is some quantity independent of $\Delta T_1$ and $\Delta T_2$. Obtain an expression for $h$.}{0.80}
+
+Denote $\Delta T=T_1-T_2-\Delta T_1-\Delta T_2$, $y=\alpha_1T_2\Delta T_1+\alpha_2T_1\Delta T_2+(\alpha_1-\alpha_2)\Delta T_1\Delta T_2$. Then the expression for the power takes the form
+\[P=\alpha_1\alpha_2\frac{\Delta T_1\Delta T_2\Delta T}{y}.\]
+Taking into account the derivatives
+\[\frac{\partial\Delta T}{\partial\Delta T_1}=-1,\quad\frac{\partial y}{\partial\Delta T_1}=\alpha_1T_2+(\alpha_1-\alpha_2)\Delta T_2,\]
+we obtain
+\[\frac{\partial P}{\partial\Delta T_1}=\alpha_1\alpha_2\frac{\Delta T_2\Delta T y-\Delta T_1\Delta T_2y-\Delta T_1\Delta T_2\Delta T(\alpha_1T_2+(\alpha_1-\alpha_2)\Delta T_2)}{y^2}.\]
+Setting the numerator of the fraction to zero and cancelling $\Delta T_2$, we get
+\[\Delta T(y-\Delta T_1(\alpha_1T_2+(\alpha_1-\alpha_2)\Delta T_2))-\Delta T_1\Delta T_2y=0,\]
+whence, after simplifying the first bracket,
+\[\alpha_2T_1\Delta T_2\Delta T-\Delta T_1y=0,\quad\frac{\Delta T_1}{\Delta T_2}=\alpha_2T_1\frac{\Delta T}{y}.\]
+Expressing $\Delta T/y$ through the power, we obtain
+\[\frac{\Delta T_1}{\Delta T_2}=\frac{T_1}{\alpha_1}\frac{P}{\Delta T_1\Delta T_2}.\]
+\ans{\[h=\frac{T_1}{\alpha_1}\]}
+
+\qbox{B7}{Using the results of the previous two questions, determine the values of $\Delta T_1$, $\Delta T_2$ at which the power is maximal. You do not need to prove that the values found correspond to a maximum. Express the answer in terms of $T_1$, $T_2$, $\alpha_1$, $\alpha_2$. You can simplify the calculations considerably if you assume that the relation between $\Delta T_1$ and $\Delta T_2$ obtained in the previous question holds.}{1.20}
+
+Substitute into the formula of the previous question the value of $\Delta T_1/\Delta T_2$ found earlier and the explicit expression for $P$. We get an equation relating $\Delta T_1$ and $\Delta T_2$:
+\[\left(\frac{\alpha_2T_1}{\alpha_1T_2}\right)^{1/2}=\alpha_2T_1\frac{T_1-T_2-\Delta T_1-\Delta T_2}{\alpha_1T_2\Delta T_1+\alpha_2T_1\Delta T_2+(\alpha_1-\alpha_2)\Delta T_1\Delta T_2},\]
+whence
+\[\alpha_1T_2\Delta T_1+\alpha_2T_1\Delta T_2+(\alpha_1-\alpha_2)\Delta T_1\Delta T_2=(\alpha_1\alpha_2T_1T_2)^{1/2}(T_1-T_2-\Delta T_1-\Delta T_2).\]
+Expressing $\Delta T_2$ here through $\Delta T_1$, we obtain a quadratic equation for $\Delta T_1$. Note that a direct calculation of the derivative of the power with respect to $\Delta T_1$ would give many more terms, which would make it much harder to obtain the final answer.
+\[(\alpha_1-\alpha_2)\left(\frac{\alpha_1T_2}{\alpha_2T_1}\right)^{1/2}\Delta T_1^2+2(\alpha_1T_2+(\alpha_1\alpha_2T_1T_2)^{1/2})\Delta T_1-(\alpha_1\alpha_2T_1T_2)^{1/2}(T_1-T_2)=0.\]
+The discriminant of this equation is
+\begin{multline*}\frac{1}{4}D=\alpha_1T_2(\sqrt{\alpha_1T_2}+\sqrt{\alpha_2T_1})^2+\alpha_1T_2(\alpha_1-\alpha_2)(T_1-T_2)\\
+=\alpha_1T_2(\alpha_1T_1+\alpha_2T_2+2(\alpha_1\alpha_2T_1T_2)^{1/2})=\alpha_1T_2(\sqrt{\alpha_1T_1}+\sqrt{\alpha_2T_2})^{2}
+\end{multline*}
+Then one of the roots of the equation is
+\[\Delta T_1=\left(\frac{\alpha_2T_1}{\alpha_1T_2}\right)^{1/2}\frac{1}{\alpha_1-\alpha_2}(-\alpha_1T_2-(\alpha_1\alpha_2T_1T_2)^{1/2}+\alpha_1\sqrt{T_1T_2}+T_2\sqrt{\alpha_1\alpha_2}).\]
+Factorizing the expression in the numerator,
+\[\Delta T_1=\left(\frac{\alpha_2T_1}{\alpha_1T_2}\right)^{1/2}\frac{1}{\alpha_1-\alpha_2}(\alpha_1-\sqrt{\alpha_1\alpha_2})(\sqrt{T_1T_2}-T_2)=\frac{T_1-\sqrt{T_1T_2}}{1+\sqrt{\alpha_1/\alpha_2}}.\]
+The second root can be found similarly or using Vieta's theorem,
+\[\Delta T_1^{(2)}=\frac{T_1+\sqrt{T_1T_2}}{1-\sqrt{\alpha_1/\alpha_2}}.\]
+For $\alpha_1<\alpha_2$ this root is greater than $T_1$ (which makes $T_1'$ negative), and for $\alpha_1>\alpha_2$ it is negative. In both cases the second root has no physical meaning.
+
+Then
+\[\Delta T_2=\frac{\sqrt{T_1T_2}-T_2}{1+\sqrt{\alpha_2/\alpha_1}}.\]
+\ans{\[\Delta T_1=\frac{T_1-\sqrt{T_1T_2}}{1+\sqrt{\alpha_1/\alpha_2}},\quad\Delta T_2=\frac{\sqrt{T_1T_2}-T_2}{1+\sqrt{\alpha_2/\alpha_1}}\]}
+
+\qbox{B8}{Find the value of the maximum power $P$ and the efficiency $\eta$ of the cycle at the optimal values of $\Delta T_1$, $\Delta T_2$. Express the answer in terms of $T_1$, $T_2$, $\alpha_1$, $\alpha_2$.}{0.70}
+
+Using the values of the temperature differences and the formula from B6, we get
+\[P=\frac{\alpha_1}{T_1}\frac{\Delta T_1}{\Delta T_2}\Delta T_1\Delta T_2=\frac{\alpha_1}{T_1}\left(\frac{T_1-\sqrt{T_1T_2}}{1+\sqrt{\alpha_1/\alpha_2}}\right)^2=\alpha_1\alpha_2\frac{(\sqrt{T_1}-\sqrt{T_2})^2}{(\sqrt{\alpha_1}+\sqrt{\alpha_2})^2}.\]
+The efficiency is
+\begin{align*}\eta=1-\frac{Q_2}{Q_1}&=1-\frac{T_2'}{T_1'}=1-\frac{T_2+\Delta T_2}{T_1-\Delta T_1},\\
+\eta=1-\frac{T_2+\dfrac{\sqrt{T_1T_2}-T_2}{1+\sqrt{\alpha_2/\alpha_1}}}{T_1-\dfrac{T_1-\sqrt{T_1T_2}}{1+\sqrt{\alpha_1/\alpha_2}}}&=1-\frac{1+\sqrt{\alpha_1/\alpha_2}}{1+\sqrt{\alpha_2/\alpha_1}}\cdot\frac{T_2\sqrt{\alpha_2/\alpha_1}+\sqrt{T_1T_2}}{T_1\sqrt{\alpha_1/\alpha_2}+\sqrt{T_1T_2}}\\
+\eta=1-\frac{T_2\sqrt{\alpha_2}+\sqrt{T_1T_2\alpha_1}}{T_1\sqrt{\alpha_1}+\sqrt{T_1T_2\alpha_2}}&=1-\sqrt{\frac{T_2}{T_1}}.
+\end{align*}
+\ans{\[P=\alpha_1\alpha_2\frac{(\sqrt{T_1}-\sqrt{T_2})^2}{(\sqrt{\alpha_1}+\sqrt{\alpha_2})^2},\quad\eta=1-\sqrt{\frac{T_2}{T_1}}.\]}
+
+\qbox{B9}{A typical heater temperature of a thermal power plant is $560~^\circ\mathrm{C}$, and that of the cooler is $25~^\circ\mathrm{C}$. Calculate for these temperatures the efficiency of the Carnot cycle and the efficiency found in the previous question. Which of these values better describes the measured value $\eta=0.36$?}{0.30}
+
+\ans{\[\eta(\text{Carnot})=0.64,\quad\eta(\text{B8})=0.40\]The B8 model is closer to the observed value.}
+
+\parthead{Part C. A pair of engines with leakage (3 points)}
+
+\qbox{C1}{Express the efficiency $\eta$ of the heat engine in terms of the efficiencies of its parts $\eta_1$, $\eta_2$ (defined as the ratios of the useful work to the amount of heat supplied to the working substance of the corresponding engine), and also in terms of the coefficients $N_1$, $N_2$.}{0.80}
+
+The working substance of the first heat engine receives the amount of heat
+\[Q_{H1}=Q_H-Q_{B1}=(1-N_1)Q_H,\]
+so its work is
+\[W_1=\eta_1Q_{H1}=\eta_1(1-N_1)Q_H.\]
+Then the working substance of the second heat engine receives the amount of heat
+\[Q_{H2}=(1-\eta_1)Q_{H1}+Q_{B1}-Q_{B2}.\]
+Here the first term is the heat coming from the working substance of the first heat engine, $Q_{B1}$ is the heat from the first cooler due to leakage, and $Q_{B2}$ is the heat lost due to leakage.
+
+Then the useful work of the second engine is
+\[W_2=\eta_2(1-\eta_1)(1-N_1)Q_H+\eta_2N_1Q_H-\eta_2N_2Q_H.\]
+The efficiency of the cycle is
+\[\eta=\frac{W_1+W_2}{Q_H}=\eta_1(1-N_1)+\eta_2[(1-\eta_1)(1-N_1)+N_1-N_2].\]
+Simplifying, we obtain the answer
+\ans{\[\eta=\eta_1+\eta_2-\eta_1\eta_2-N_1\eta_1(1-\eta_2)-N_2\eta_2.\]}
+
+\qbox{C2}{Express $\eta$ in terms of the temperatures $T_H$, $T_L$, $T_{L1}$ and the coefficients $K_1$, $K_2$. Assume that the individual cycles of the heat engines are Carnot cycles.}{0.90}
+
+We use the formulas for the efficiencies of Carnot cycles
+\[\eta_1=1-\frac{T_{L1}}{T_H},\quad\eta_2=1-\frac{T_L}{T_{L1}}.\]
+Then the terms not containing leakage take the form
+\[\eta_1+\eta_2-\eta_1\eta_2=1-\frac{T_{L1}}{T_H}-\frac{T_L}{T_{L1}}-\left(1-\frac{T_{L1}}{T_H}\right)\left(1-\frac{T_L}{T_{L1}}\right)=1-\frac{T_L}{T_H},\]
+i.e. the efficiency of a Carnot cycle with temperatures $T_H$, $T_L$. Substituting the remaining terms and the expressions for $N_i$ in terms of the temperature differences, we find
+\[\eta=1-\frac{T_L}{T_H}-K_1(T_H-T_{L1})\frac{T_H-T_{L1}}{T_H}\frac{T_L}{T_{L1}}-K_2(T_{L1}-T_L)\frac{T_{L1}-T_L}{T_{L1}},\]
+\ans{\[\eta=1-\frac{T_L}{T_H}-K_1\frac{(T_H-T_{L1})^2T_L}{T_L1T_H}-K_2\frac{(T_{L1}-T_L)^2}{T_{L1}}\]}
+
+\Needspace{24\baselineskip}
+\qbox{C3}{For $T_L/T_H=0.5$, $K_1T_H=0.3$, $K_2T_H=0.2$, plot the efficiency as a function of the ratio $T_{L1}/T_H$.}{0.40}
+
+\ans{\phimg[300pt]{sfigs/img1.png}}
+
+\qbox{C4}{Find the temperature of the intermediate cooler $T_{L1}$ at which the efficiency found is maximal. For the case $K_1=K_2$, give an expression for the maximum efficiency.}{0.90}
+
+Differentiating the formula with respect to $T_{L1}$, we get
+\[\frac{\partial\eta}{\partial T_{L1}}=-K_1\left[2\frac{(T_{L1}-T_H)T_L}{T_{L1}T_H}-\frac{(T_{L1}-T_H)^2T_L}{T_{L1}^2T_H}\right]-K_2\left[\frac{2(T_{L1}-T_L)}{T_{L1}}-\frac{(T_{L1}-T_L)^2}{T_{L1}^2}\right],\]
+whence we find
+\[-K_1\frac{T_L}{T_{L1}^2T_H}(T_{L1}^2-T_H^2)-\frac{K_2}{T_{L1}^2}(T_{L1}^2-T_L^2)=0,\]
+whence
+\[T_{L1}^2=T_LT_H\frac{K_1T_H+K_2T_L}{K_1T_L+K_2T_H}.\]
+For $K_1=K_2$ we get $T_{L1}=\sqrt{T_HT_L}$.
+
+Substituting this value into the formula for the efficiency, we get
+\[\eta=1-\frac{T_L}{T_H}-2K\sqrt{\frac{T_L}{T_H}}(\sqrt{T_H}-\sqrt{T_L})^2.\]
+\ans{\[T_{L1}=\sqrt{T_LT_H\frac{K_1T_H+K_2T_L}{K_1T_L+K_2T_H}},\quad\eta=1-\frac{T_L}{T_H}-2K\sqrt{\frac{T_L}{T_H}}(\sqrt{T_H}-\sqrt{T_L})^2\]}
+
+\end{document}

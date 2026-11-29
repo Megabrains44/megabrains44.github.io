@@ -1,0 +1,255 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+
+\newcommand{\Cu}{\text{Cu}}
+\begin{document}
+\emergencystretch=12pt
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Thermal Degradation of a Wire}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A}
+
+\qbox{A1}{Set the current through the source to $1.4~\mathrm{A}$. Blow on the wire and choose the correct option on the answer sheets. Explain why this happened.}{0.20}
+
+\ans{If you blow on the wire, the voltage across it decreases. This is explained by the fact that the resistivity falls when the temperature decreases.}
+
+\qbox{A2}{Record the dependence of the voltage across the wire on time in the range $0$--$5~\mathrm{s}$ after connecting to the source, at a current through it of $I=1.0 ~\mathrm{A}$. State the characteristic time over which the voltage across the wire settles.}{1.00}
+
+\begin{center}\small\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}\hline
+$t, ~\mathrm{ms}$ & 0.00 & 0.10 & 0.20 & 0.39 & 0.46 & 0.61 & 0.78 & 0.97 & 1.25 & 1.64 \\ \hline
+$U_{avg}, ~\mathrm{mV}$ & 134 & 136 & 137 & 139 & 139 & 140 & 141 & 142 & 142 & 143 \\ \hline
+$\ln\dfrac{U_m- U}{1~\mathrm{mV}}$ & 2.30 & 02.08 & 1.95 & 1.61 & 1.61 & 1.39 & 1.10 & 0.69 & 0.69 & 0.00 \\ \hline
+\end{tabular}\end{center}
+
+\ans{\phimg[300pt]{figs/s1.png}}
+
+\ans{\[\tau \approx 3~\mathrm{s}\]}
+
+\qbox{A3}{Record the dependence of the steady-state voltage $U_m$ across the wire on the current $I< 1.5~\mathrm{A}$ through the wire. Make at least 15 measurements.}{0.60}
+
+\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}\hline
+$I, A$ & 0.25 & 0.29 & 0.37 & 0.40 & 0.48 & 0.56 & 0.64 & 0.70 & 0.77 & 0.90 & 0.99 & 1.06 & 1.15 & 1.29 & 1.46 & 1.47 & 1.49 & 1.31 & 1.36 \\ \hline
+$U_m, \mathrm{mV}$ & 32.1 & 37.5 & 47.2 & 51.7 & 62.4 & 73.3 & 84.7 & 92.6 & 102.7 & 123.3 & 137.7 & 150.3 & 166.8 & 193.1 & 228 & 233 & 236 & 196 & 207 \\ \hline
+$U_mI, \mathrm{mW}$ & 8.0 & 10.9 & 17.5 & 20.7 & 30.0 & 41.0 & 54.2 & 64.8 & 79.1 & 111.0 & 136.3 & 159.3 & 191.8 & 249.1 & 332.9 & 342.5 & 351.6 & 256.8 & 281.5 \\ \hline
+$U_m/I,  \mathrm{m}\Omega$ & 128.4 & 129.3 & 127.6 & 129.3 & 130.0 & 130.9 & 132.3 & 132.3 & 133.4 & 137.0 & 139.1 & 141.8 & 145.0 & 149.7 & 156.2 & 158.5 & 158.4 & 149.6 & 152.2 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{A4}{Theoretically obtain the dependence $T(U)$. Express the answer in terms of $\alpha, I, L, r_0, T, U$.}{0.20}
+
+The resistance of the wire at temperature $T$ is:
+\[R(T) = \dfrac{\alpha TL}{\pi r_0^2} = \dfrac{U}{I}\]
+
+\ans{\[T(U) = \dfrac{\pi r_0^2}{\alpha IL}\cdot U\]}
+
+\qbox{A5}{Write down the heat balance equation for the wire. Express the answer in terms of $U, I, c_{\Cu}, L, r_0, \rho_{\Cu}, \beta, T, T_0, \dfrac{\mathrm{d}T}{\mathrm{d}t}$.}{0.30}
+
+\[UI \mathrm{d}t= \rho_\Cu \pi r_0^2 L c_\Cu \mathrm{d}T + \beta \cdot 2\pi r_0L (T-T_0) \mathrm{d}t\]
+
+\ans{\[UI = \rho_\Cu \pi r_0^2 L c_\Cu \dfrac{\mathrm{d}T}{\mathrm{d}t} + \beta \cdot 2\pi r_0L (T-T_0) \]}
+
+\qbox{A6}{Theoretically relate the steady-state voltage $U_m$ and the current $I$ through the wire. Write the answer in terms of $\alpha, T_0, r_0, L, \beta, U_m, I$.}{0.30}
+
+When $U=U_m$: $~T=T(U_m)=\mathrm{const}$, therefore: \[U_mI = \beta \cdot 2\pi r_0L (T(U_m)-T_0) \] From question \textbf{A4} we express $T(U_m)$ and substitute:
+\[U_mI = \beta \cdot 2\pi r_0L \left(\dfrac{\pi r_0^2}{\alpha L}\cdot \dfrac{U_m}{I}-T_0\right) \]
+
+\ans{\[U_mI = \beta \cdot 2\pi r_0L \left(\dfrac{\pi r_0^2}{\alpha L}\cdot \dfrac{U_m}{I}-T_0\right) \]}
+
+\qbox{A7}{Plot the dependence of $U_m$ and $I$ in axes in which it will be linear. From the graph, obtain the value of the heat transfer coefficient $\beta$.}{1.20}
+
+We plot the graph in the axes $U_mI$ and $\dfrac{U_m}{I}$; $\beta = \dfrac{\alpha k_{slope}}{2\pi^2r_0^3}$
+
+\ans{\phimg[300pt]{figs/s2.png}}
+
+\ans{\[\beta = 263.3~\dfrac{\mathrm{W}}{\mathrm{m}^2\cdot\mathrm{K}}\]}
+
+\qbox{A8}{Using the results of questions \textbf{A4} and \textbf{A5}, obtain the theoretical dependence of the voltage across the wire $U$ on time $t$. Express the answer in terms of $U_0, \alpha, \beta, I, r_0, L, T_0, \rho_{\Cu}, c_{\Cu}, U, t$.}{0.60}
+
+\[UI = \rho_\Cu \pi r_0^2 L c_\Cu\cdot \dfrac{\pi r_0^2}{\alpha IL} \cdot \dfrac{\mathrm{d}U}{\mathrm{d}t} +\beta \cdot 2\pi r_0L \left(\dfrac{\pi r_0^2}{\alpha IL}\cdot U-T_0\right) \]\[U\left(I - \dfrac{2\beta \pi^2r_0^3}{\alpha I}\right) +2\beta \pi r_0 LT_0 =\rho_\Cu c_\Cu\cdot \dfrac{\pi^2 r_0^4}{\alpha I} \cdot \dfrac{\mathrm{d}U}{\mathrm{d}t} \]\[\int\limits_0^t\mathrm{d}t = \rho_\Cu c_\Cu\cdot \dfrac{\pi^2 r_0^4}{\alpha I} \cdot \int\limits_{U_0}^{U(t)}\dfrac{\mathrm{d}U}{U\left(I - \dfrac{2\beta \pi^2r_0^3}{\alpha I}\right) +2\beta \pi r_0 LT_0}\]\[t = \dfrac{\rho_\Cu c_\Cu\pi^2 r_0^4}{\alpha I^2 - 2\beta \pi^2r_0^3}\cdot\ln \dfrac{U\left(I - \dfrac{2\beta \pi^2r_0^3}{\alpha I}\right) +2\beta \pi r_0 LT_0}{U_0\left(I - \dfrac{2\beta \pi^2r_0^3}{\alpha I}\right) +2\beta \pi r_0 LT_0}\]\[U\left(I - \dfrac{2\beta \pi^2r_0^3}{\alpha I}\right) +2\beta \pi r_0 LT_0 =\left( U_0\left(I - \dfrac{2\beta \pi^2r_0^3}{\alpha I}\right) +2\beta \pi r_0 LT_0\right)\cdot \exp\left( \dfrac{\alpha I^2 - 2\beta \pi^2r_0^3}{\rho_\Cu c_\Cu\pi^2 r_0^4}\cdot t\right)\]\[U(t) =\left( U_0 +\dfrac{2\beta \pi r_0 LT_0}{I - \dfrac{2\beta \pi^2r_0^3}{\alpha I}}\right)\cdot \exp\left( \dfrac{\alpha I^2 - 2\beta \pi^2r_0^3}{\rho_\Cu c_\Cu\pi^2 r_0^4}\cdot t\right) - \dfrac{2\beta \pi r_0 LT_0}{I - \dfrac{2\beta \pi^2r_0^3}{\alpha I}}\]\[U(t) = U_0 - \left( U_0 +\dfrac{2\beta \pi r_0 LT_0}{I - \dfrac{2\beta \pi^2r_0^3}{\alpha I}}\right)\cdot \left(1-\exp\left( \dfrac{\alpha I^2 - 2\beta \pi^2r_0^3}{\rho_\Cu c_\Cu\pi^2 r_0^4}\cdot t\right) \right)\]
+
+\ans{\[U(t) = U_0 + \left(\dfrac{2\alpha I\beta \pi r_0 LT_0}{ 2\beta \pi^2r_0^3-\alpha I^2 }- U_0 \right)\cdot \left(1-\exp\left(-\dfrac{2\beta \pi^2r_0^3 -\alpha I^2}{\rho_\Cu c_\Cu\pi^2 r_0^4}\cdot t\right) \right)\]}
+
+\qbox{A9}{Plot a linearized graph of the dependence of $U$ on $t$ measured in question \textbf{A2}. From the graph, determine the specific heat capacity of copper $c_{\Cu}$.}{0.50}
+
+\[U(t) = U_0 + (U_m - U_0)\cdot \left(1-\exp\left(-\dfrac{2\beta \pi^2r_0^3 -\alpha I^2}{\rho_\Cu c_\Cu\pi^2 r_0^4}\cdot t\right) \right)\]
+\[1- \dfrac{U(t) - U_0}{U_m - U_0} = \exp\left(-\dfrac{2\beta \pi^2r_0^3 -\alpha I^2}{\rho_\Cu c_\Cu\pi^2 r_0^4}\cdot t\right) \]\[\ln\dfrac{U_m-U(t)}{U_m-U_0}=-\dfrac{2\beta \pi^2r_0^3 -\alpha I^2}{\rho_\Cu c_\Cu\pi^2 r_0^4}\cdot t\]
+
+\ans{\phimg[300pt]{figs/s3.png}}
+
+\ans{\[c_\Cu = -\dfrac{2\beta \pi^2r_0^3 -\alpha I^2}{\rho_\Cu k_{slope}\pi^2 r_0^4} = 600.7~\dfrac{\mathrm{J}}{\mathrm{kg}\cdot \mathrm{K}}\]}
+
+\qbox{A10}{The modern theory of the heat capacity of solids states that the molar heat capacity of solids is approximately $3R$. Estimate the specific heat capacity $c_{\Cu}^{th}$ on the basis of this theory.}{0.10}
+
+\[c_\Cu^{th} = \dfrac{3R}{\mu} = 392.6~\dfrac{\mathrm{J}}{\mathrm{kg}\cdot \mathrm{K}}\]
+
+\parthead{Part B}
+
+\qbox{B1}{Carry out the measurements according to the algorithm above for 5 different values of $I$ from the specified range.}{4.00}
+
+\phimg[280pt]{figs/s4.png}
+\centerline{$I = 2.00~\mathrm{A}$}
+
+\phimg[280pt]{figs/s5.png}
+\centerline{$I = 2.15~\mathrm{A}$}
+
+\phimg[280pt]{figs/s6.png}
+\centerline{$I = 2.30~\mathrm{A}$}
+
+\phimg[280pt]{figs/s7.png}
+\centerline{$I = 2.45~\mathrm{A}$}
+
+\phimg[280pt]{figs/s8.png}
+\centerline{$I = 2.60~\mathrm{A}$}
+
+\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}\hline
+$n$ & $I, \mathrm{A}$ & $R_n, \Omega$ & $U_0, \mathrm{V}$ & $\gamma(I), \mathrm{mV}/\mathrm{s}$ & $L, \mathrm{m}$ & $\delta, \mathrm{m}/\mathrm{s}$ & $T_m, \mathrm{K}$ & $\ln\delta$ & $1/RT_m, \dfrac{\mathrm{mol}}{\mathrm{J}}$ \\ \hline
+1 & 2.00 & 0.105 & 0.416 & 0.037 & 0.0482 & 1.12$\cdot$ 10$^\text{-09}$ & 458.9 & -20.61 & 2.62$\cdot$ 10$^\text{-04}$ \\ \hline
+2 & 2.15 & 0.105 & 0.428 & 0.086 & 0.0482 & 2.63$\cdot$ 10$^\text{-09}$ & 502.3 & -19.75 & 2.40$\cdot$ 10$^\text{-04}$ \\ \hline
+3 & 2.30 & 0.110 & 0.640 & 0.081 & 0.0505 & 1.25$\cdot$ 10$^\text{-09}$ & 559.0 & -20.50 & 2.15$\cdot$ 10$^\text{-04}$ \\ \hline
+4 & 2.45 & 0.265 & 0.766 & 0.356 & 0.0405 & 9.85$\cdot$ 10$^\text{-09}$ & 635.6 & -18.44 & 1.89$\cdot$ 10$^\text{-04}$ \\ \hline
+5 & 2.60 & 0.136 & 0.919 & 0.999 & 0.0624 & 1.05$\cdot$ 10$^\text{-09}$ & 744.0 & -18.38 & 1.62$\cdot$ 10$^\text{-04}$ \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{B2}{Express the length $L_n$ of wire sample number $n$ in terms of $\alpha, T_0, r_0, R_n$. Using the data obtained earlier, calculate $L_n$.}{0.10}
+
+\[R_n = \dfrac{\alpha T_0 L_n}{\pi r_0^2}\]
+
+\ans{\[L_n = \dfrac{\pi r_0^2 R_n}{\alpha T_0}\]}
+
+\qbox{B3}{Express the temperature of the wire $T$ in terms of $I , \beta, L, U, r_0, T_0$.}{0.10}
+
+\[UI = 2\beta\pi r_0 L(T-T_0) \]
+
+\ans{\[T = T_0 + \dfrac{UI}{2\beta \pi r_0 L}\]}
+
+\qbox{B4}{Express the voltage across the wire $U$ in terms of $I , \alpha , L, T(U)$ and the radius of the conducting part of the wire $r(t)$.}{0.10}
+
+\ans{\[U = \dfrac{\alpha T(U) \cdot IL}{\pi r(t)^2}\]}
+
+\qbox{B5}{Using the results of questions \textbf{B3} and \textbf{B4}, obtain the theoretical dependence $r(t)$. Express the answer in terms of $I,L, \alpha, \beta, T_0, r_0, t, \gamma(I), U_0$.}{0.70}
+
+\[U_0 + \gamma(I) t =\dfrac{\alpha IL}{\pi r(t)^2}\cdot \left(T_0 + \dfrac{(U_0 + \gamma(I)t)I}{2\beta \pi r_0 L}\right)\]
+
+\ans{\[r(t) = \sqrt{\dfrac{\alpha IL}{\pi (U_0 + \gamma(I) t)}\cdot \left(T_0 + \dfrac{(U_0 + \gamma(I)t)I}{2\beta \pi r_0 L}\right)}\]}
+
+\qbox{B6}{Expand the obtained $r(t)$ in a Taylor series in powers of $t$ up to the linear term: $r(t) = r_0 - \delta t$. Express $\delta$ in terms of $r_0, \gamma(I), \alpha, T_0, L, I, U_0$.}{0.50}
+
+\[r^2(t) \approx \dfrac{\alpha IL}{\pi} \left(\dfrac{I}{2\beta\pi r_0 L} + \dfrac{T_0}{U_0+\gamma t} \right) \approx \dfrac{\alpha IL}{\pi} \left(\dfrac{I}{2\beta\pi r_0 L} + \dfrac{T_0}{U_0} -\dfrac{\gamma T_0}{U_0^2}t \right)  \]\[r(t) = \sqrt{\dfrac{\alpha IL}{\pi}\left(\dfrac{I}{2\beta\pi r_0 L} + \dfrac{T_0}{U_0}\right) \cdot \left( 1- \dfrac{\gamma T_0 t}{\dfrac{IU_0^2}{2\beta \pi r_0 L}+U_0 T_0} \right)} \]\[r(t) = \sqrt{\dfrac{\alpha IL}{\pi}\left(\dfrac{I}{2\beta\pi r_0 L} + \dfrac{T_0}{U_0}\right) }\cdot \left( 1- \dfrac{\gamma T_0 t}{\dfrac{IU_0^2}{\beta \pi r_0 L}+2U_0 T_0} \right) \]
+\[r(t) = r_0\cdot \left( 1- \dfrac{\gamma T_0 t}{\dfrac{IU_0^2}{\beta \pi r_0 L}+2U_0 T_0} \right) \]
+\[\delta =  \dfrac{\alpha ILr_0 \gamma T_0}{2U_0^2 \pi r_0^2} \]
+
+\ans{\[\delta =\dfrac{\alpha IL \gamma T_0}{2U_0^2 \pi r_0}\]}
+
+\qbox{B8}{State the dimension of $E_A$.}{0.20}
+
+\ans{\[[E_A] = \dfrac{\mathrm{J}}{\mathrm{mol}}\]}
+
+\qbox{B9}{Find $E_A$.}{1.30}
+
+\[T_m = T(U_m) = \dfrac{\pi r_0^2}{\alpha IL} \cdot U_m =\dfrac{2\pi^2 r_0^3 \beta T_0}{-\alpha I^2 +2\beta \pi^2 r_0^3} \]
+\[\ln \delta = \ln \delta_0 - \dfrac{E_A}{RT_m}\]
+
+\phimg[300pt]{figs/s9.png}
+
+\ans{\[E_A = 22.9~\dfrac{\mathrm{kJ}}{\mathrm{mol}}\]}
+
+\end{document}

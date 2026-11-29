@@ -1,0 +1,265 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\newcommand{\abstext}[4][base west]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=#1,inner sep=0pt] at ([shift={(#2,-#3)}]current page.north west){#4};\end{tikzpicture}}
+\newcommand{\F}[3]{\absfig{#1pt}{#2pt}{\includegraphics{figs/#3.pdf}}}
+\newcommand{\ml}{~\mathrm{mL}}
+\newcommand{\crit}{c_{\text{crit}}}
+\begin{document}
+\setlength{\parskip}{0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\emergencystretch=12pt
+
+\vspace*{-20.9pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Titration of Casein (8 points)}
+\end{center}
+\vspace{1.9pt}
+
+This problem is devoted to the study of the behaviour of a protein in an acidic medium. The protein chosen is casein, the main protein in milk, and the acidic medium is created with citric acid $\rm H_3Cit$. Individual casein molecules in solution ``stick together'' into so-called \emph{micelles}, which we will consider as balls of radius $r$ (see figure). Elementary charge $e = 1.602 \cdot 10^{-19}~\mathrm{C}$. Electric constant $\varepsilon_0 = 8.85 \cdot 10^{-12}~\mathrm{F/m}$.\F{228}{153}{f1}\abstext[base]{299pt}{312.7pt}{A micelle consisting of a large number of casein molecules}\F{72}{340}{f2}
+
+\vspace{485.0pt}
+\hspace*{15pt}\textbf{Equipment}
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=4pt, parsep=0pt]
+\item Metal bracket for mounting the photodiode
+\item Photodiode
+\item Laser in a holder
+\item Optical cuvettes (5 pcs.)
+\item Multimeter
+\item Pair of banana--crocodile clip leads
+\item Crocodile--crocodile clip lead
+\item 9 V battery with connector
+\item Stopwatch
+\item Test tube with $10\ml$ of $\rm H_3Cit$ solution $1.1~\mathrm{g/L}$
+\end{enumerate}
+
+\newpage
+\vspace*{-10.1pt}
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=0pt, itemsep=4pt, parsep=0pt]\setcounter{enumi}{10}
+\item Microtube with $2\ml$ of milk solution. The casein concentration in the solution is $2.5~\mathrm{g/L}$
+\item Syringe ``M'' $1\ml$ for adding milk solution.
+\item Syringe ``C'' $1\ml$ for adding $\rm H_3Cit$
+\item Syringe ``W'' $3\ml$ for adding water
+\item Syringe $3\ml$ for mixing
+\item Beaker with water for preparing solutions
+\item Beaker with water for rinsing
+\item Beaker for discarding used solutions
+\item Masking tape
+\item Set of cotton swabs
+\item Paper napkins (not shown in the photo)
+\end{enumerate}
+
+\par\vspace{-1.40pt}\parthead{Part A. The Bouguer--Lambert--Beer law (3.2 points)}
+\vspace{-5.6pt}\noindent An optical cuvette is a hollow parallelepiped-shaped vessel. Two parallel sides of the cuvette are ribbed, and the cuvette should be held by these sides. Light should be passed through the cuvettes via the sides without ribbing.
+
+Within this problem the state of the protein in the cuvette will be studied optically: through the absorption of light as it passes through the protein solution. The intensity of the radiation falling on the photodiode is proportional to the current flowing through it in the reverse direction. In this problem we will measure the intensity $I$ in units of the current ($\mu\mathrm{A}$) flowing through the photodiode. For the measurements, use the electric circuit shown below.
+
+\textbf{Use ONLY the 9 V battery as the voltage source!}
+
+Mixing the contents of the cuvette is recommended with a syringe: draw some volume of the substance into it and then pour it back. This syringe should be rinsed in water, since drops of the last solution studied remain in it.\F{255}{410}{f3}\abstext{282.4pt}{425.1pt}{9\,V}
+
+\vspace{118.4pt}
+In this part of the problem you are asked to study how the intensity of the laser beam $I_0$ changes when passing through a substance in which light scattering occurs, that is, you will need to find the transmission coefficient $\alpha = I/I_0$, where $I$ is the intensity of the laser beam after passing through the substance.
+
+\noindent\begin{minipage}[t]{367pt}\setlength{\parindent}{15pt}
+\indent The quantities $I$ and $I_0$ cannot be measured directly because of reflections of light at the air--cuvette and cuvette--water boundaries, as well as other factors. However, to good accuracy their ratio $\alpha = I/I_0$ can be taken equal to the ratio of the intensity of light passing through the cuvette with the solution under study to the intensity of light passing through the cuvette with pure water. Note that in the absence of laser illumination a non-zero current, caused by background illumination, flows through the photodiode.
+
+To prevent light scattered by the solution from affecting the current in the photodiode, place the photodiode at a distance $> 20~\mathrm{cm}$ from the cuvettes under study.
+
+You can adjust the focusing of the laser by turning its head.
+
+The phrase ``record the dependence of $\alpha$'' means only obtaining the experimental values of the currents required to calculate $\alpha$.
+
+The figure on the right shows the front side of the photodiode. The arrow points to the photosensitive part (illumination of which produces the current).
+\end{minipage}\F{428}{554}{f4}
+
+\par\vspace{12.50pt}\qbox{A1}{Using the photograph, indicate on the circuit on the answer sheet which terminals of the photodiode each of the wires A, C corresponds to.}{0.1}
+
+\newpage
+\vspace*{-16.6pt}
+\par\vspace{6.10pt}\qbox{A2}{Place 5 cuvettes with $2.8\ml$ of water so that the laser beam passes through them and falls normally on their walls. Successively adding $0.1\ml$ of milk solution to each of the cuvettes, record the dependence of the transmission coefficient $\alpha$ on the number of cuvettes $N$ to which milk solution has been added. Sketch the optical arrangement used for $N = 3$.}{0.5}
+
+Rinse all cuvettes thoroughly and remove the remaining water with a cotton swab. The values obtained may depend on the cleanliness of the cuvettes.
+
+In further measurements, small displacements of the elements of the setup can lead to\textbf{ significant measurement errors}, so before starting the measurements fix the elements of the setup to the table with masking tape.
+
+\par\vspace{12.60pt}\qbox{A3}{Place one cuvette with $2.8\ml$ of water so that the laser beam passes through its walls normally. Record the dependence of the transmission coefficient $\alpha$ on the volume $\Delta V$ of added milk solution in the range $\Delta V \le 1\ml$.}{0.5}
+
+\vspace{4pt}\noindent\begin{minipage}[t]{316pt}\setlength{\parindent}{15pt}
+\indent The distance between the inner smooth walls of the cuvette is $L_0 = 1.05~\mathrm{cm}$.
+
+Let us consider the scattering of light by the substance from a theoretical point of view. Let the milk solution in the cuvette be illuminated by a parallel beam of light, and let the concentration of micelles be $n$ (dimension $1/\mathrm{m}^3$).
+
+Consider a circle of area $\delta S$ whose centre coincides with the centre of a micelle. The plane of the circle is perpendicular to the direction of propagation of the light beam. We will assume that all the light falling on the circle is completely scattered. Then $\delta S$ is called the effective scattering area.
+\end{minipage}\F{400}{240}{f5}
+
+\par\vspace{1.40pt}\qbox{A4}{Let a parallel beam of light fall on a layer of milk solution of thickness $L$ with micelle concentration $n$. Express the transmission coefficient $\alpha$ in terms of $L$, $n$ and the effective scattering area $\delta S$ of the micelles.}{0.3}
+
+\par\vspace{6.30pt}\qbox{A5}{Linearize the dependence of $\alpha$ on $N$ from question A1 and plot its graph. Determine the parameters of the straight line.}{0.7}
+
+\par\vspace{-4.00pt}\qbox{A6}{Linearize the dependence of $\alpha$ on $\Delta V$ from question A2 and plot its graph. Find the parameters of the straight line.}{0.8}
+
+The scattering area $\delta S$ is related to the wave nature of light and is described by Rayleigh's formula for the scattering of light of wavelength $\lambda$ by a ball of radius $r$:
+\[\delta S = \frac{8\pi}{3}\left(\frac{2\pi}{\lambda}\right)^4\left(\frac{n_b^2-n_0^2}{n_b^2+2n_0^2}\right)^2r^6,\]
+\noindent where $\lambda$ is the wavelength of light, $n_b$ is the refractive index of the ball, and $n_0$ is the refractive index of the medium in which the ball is located. The laser wavelength is $\lambda = 650~\mathrm{nm}$, the refractive index of the micelle is $n_b = 1.57$, and the refractive index of water is $n_0 = 1.33$.
+
+\par\vspace{0.70pt}\qbox{A7}{Assuming that the radius of the micelles is $r_0 = 60~\mathrm{nm}$, find the number $P$ of casein molecules in each of them. The molar mass of a casein molecule is $23~\mathrm{kg/mol}$ (a protein is a high-molecular organic substance and therefore has a molar mass that is gigantic by the standards of inorganic compounds).}{0.3}
+
+\par\vspace{0.30pt}\parthead{Part B. Isoelectric point (4.8 points)}
+\vspace{-5.6pt}\noindent In this part you are invited to study how the protein behaves in an acidic medium. To simplify the measurements, it is recommended to use the following measurement procedure.
+\begin{enumerate}[leftmargin=33pt, labelsep=6pt, topsep=4pt, itemsep=4pt, parsep=0pt]
+\item Fill the cuvette with $2.8\ml$ of water.
+\item Obtain the value $I_0$ of the intensity of the light passing through the water (a medium without scattering).
+\item Add $0.2\ml$ of milk solution to the cuvette.
+\item Add citric acid solution to the cuvette successively in portions of $0.1\ml$ until the volume of liquid in the cuvette becomes $4.0\ml$. After each addition of acid, measure the absorption coefficient.
+\end{enumerate}
+
+\newpage
+\vspace*{-10.1pt}
+\begin{enumerate}[leftmargin=33pt, labelsep=6pt, topsep=0pt, itemsep=4pt, parsep=0pt]\setcounter{enumi}{4}
+\item After the volume of liquid in the cuvette has reached $4.0\ml$, remove $1.0\ml$ of the contents of the cuvette with a syringe. Continue to increase the acid concentration by adding acid to the cuvette in portions of $0.1\ml$.
+\item Repeat the previous 2 steps until the concentration reaches the critical concentration $\crit$, which will be described below.
+\end{enumerate}
+\vspace{4pt}
+\noindent After any change in the composition of the solution in the cuvette, mix it!
+
+Start the stopwatch immediately after adding the acid. If the value of the current settles within $1~\mathrm{min}$ after adding the acid, the acid concentration is less than $\crit$. If the current continues to change monotonically after a minute has passed, the concentration has reached $\crit$.
+
+Light scattering occurs on chaotically moving particles, which leads to small fluctuations of the current even in the steady state.
+
+\par\vspace{-4.00pt}\qbox{B1}{Record the dependence of the steady-state transmission coefficient $\alpha$ on the acid concentration $c$ in the solution. Measure the concentration $c$ in $\mathrm{g}$ of acid per $1~\mathrm{L}$ of solution.\\
+At the concentration $\crit$, measure the value of $\alpha$ both $1~\mathrm{min}$ and $20~\mathrm{min}$ after adding the portion of acid.}{0.9}
+
+The pH value is a measure of the acidity of aqueous solutions.
+\[\rm pH = - \log_{10}([H^+]),\]
+\noindent where $\rm [H^+]$ is the concentration of $\rm H^+$ ions in moles per litre. For water the pH is 7 and it is considered a neutral medium; the pH of an acidic medium is less than 7, and of an alkaline one greater than 7.
+
+The concentration $\rm [H^+]$ can be found from the concentration of citric acid $c$ (dimension $\mathrm{g/L}$) as the solution of the equation
+\[c = \left([\mathrm{H^+}] + \frac{[\mathrm{H^+}]^2}{k_1}\right)\cdot 210~\mathrm{g/mol},\]
+\noindent where $k_1 = 7.4\cdot 10^{-4}~\mathrm{mol/L}$.
+
+\par\vspace{12.70pt}\qbox{B2}{Convert the previously obtained dependence $\alpha(c)$ into $\alpha(\rm pH)$ and plot its graph.}{1.4}
+
+Protein molecules are able to dissociate, that is, $\rm H^+$ or $\rm (OH)^-$ ions can split off from them. As a result, the protein molecule itself becomes an ion, that is, it acquires a non-zero charge. When acid is added, the chemical environment changes, so the charge of the protein ion depends on the pH. Thus, the micelles also have a charge that depends on the pH of the environment.
+
+For each protein there is a value of pH at which it is electrically neutral. This state of the protein is called the \emph{isoelectric state}, and the corresponding pH value of the solution is called the \emph{isoelectric point (IEP)}, denoted by pI.\F{86}{518}{f6}\abstext[base]{299pt}{667.6pt}{On the left, micelles at pH $>$ pI; in the middle, at pH $=$ pI; and on the right, at pH $<$ p}
+
+\vspace{180.5pt}
+At the IEP the Coulomb repulsion becomes zero, and therefore at pH $=$ pI the micelles begin to ``stick together'' on the same principle as individual proteins combine into micelles. The average number of micelles stuck together into one will be denoted by the letter $P$.
+
+\par\vspace{6.90pt}\qbox{B3}{Determine the value of pI.}{0.2}
+
+\par\vspace{5.70pt}\qbox{B4}{Estimate the rate of sticking together of micelles $dP/dt$ immediately after the pH of the solution is brought to pI.}{0.4}
+
+\newpage
+\vspace*{-10.1pt}
+The surface of a micelle is covered with long molecules of $\kappa$-casein, which carry the whole charge of the micelle, since it is they that are in the water and dissociate. For an estimate we will assume that the average charge of each $\kappa$-casein molecule is localized at its end and is related to the pH by the following relation:
+\[q = -9.5\cdot 10^{-4}\left(10^{\rm pH} - 10^{\rm pI}\right)\cdot e\]
+\noindent and in total each micelle carries $N = 7.5\cdot 10^3$ molecules of $\kappa$-casein before the sticking process begins.
+
+From the mechanical point of view, a micelle is a rigid ball of protein ($\alpha$-, $\beta$-caseins) with an elastic shell of long $\kappa$-casein molecules.\F{218}{174}{f7}
+
+\par\vspace{192.10pt}\qbox{B5}{State the sign of the charge of the casein micelles in pure water.}{0.2}
+
+For the $\kappa$-casein molecules one can introduce an effective spring constant $k$. That is, if a force $F$ acts on the end of each $\kappa$-casein molecule in the micelle, the radius of the micelle is given by the equation
+\[k(r-r_0) = F\]
+\noindent This formula may be inaccurate for $\rm pH - pI > 0.4$.
+
+\par\vspace{8.10pt}\qbox{B6}{Plot a linearized graph of $r$ versus pH and from the graph estimate the value of $k$.}{1.7}
+
+\end{document}

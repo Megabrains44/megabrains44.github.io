@@ -1,0 +1,226 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Gaussian Beams}
+\end{center}
+\vspace{13.4pt}
+
+\noindent As is well known, the propagation of electromagnetic waves is described by Maxwell's equations. Their simplest solutions in vacuum are plane waves. However, plane waves are unbounded in space and therefore cannot be realized physically. In this problem we consider beams symmetric about an axis, in which the intensity decreases with the distance $r$ from the beam axis according to the characteristic law $I\sim\exp(-2r^2/w^2)$, where $w$ is the characteristic width of the beam. Such beams are called \emph{Gaussian beams}. In such a beam the field decreases quite rapidly with distance from the axis, so its width can be considered finite. If the beam width is much larger than the wavelength, an analytical solution for the dependence of the wave field in the beam on the coordinates can be obtained. It turns out that if the intensity profile is Gaussian in one cross-section of the beam, then it is also Gaussian in all other cross-sections.
+
+It follows from Maxwell's equations that each component of the electric and magnetic fields satisfies the wave equation; for example, for $E_x$ it has the form
+\[\frac{\partial^2E_x}{\partial x^2}+\frac{\partial^2E_x}{\partial y^2}+\frac{\partial^2E_x}{\partial z^2}=\frac{1}{c^2}\frac{\partial^2E_x}{\partial t^2}.\tag{1}\]
+We will not consider the other components in this problem. Throughout the problem we consider only strictly monochromatic waves with angular frequency $\omega$, to which in vacuum correspond the wavelength $\lambda$ and the wave number $k=2\pi/\lambda$. It is convenient to consider complex solutions of the wave equation of the form
+\[\hat{E}_x(x,y,z,t)=v(x,y,z)\exp(i\omega t),\]
+where $v$ is the complex amplitude of the wave at the point under consideration.
+
+As always, the observed field is related to the complex solution as:
+\[E_x(x,y,z,t)=\mathrm{Re}\{\hat{E_x}(x,y,z,t)\}.\]
+If $\hat{E_x}$ satisfies the wave equation, then by linearity $E_x$ also satisfies the wave equation.
+
+\parthead{Part A. Diffraction of Gaussian beams (2.0 points)}
+\noindent In this part we obtain various estimates for a Gaussian beam using elementary methods of diffraction theory. Assume that the beam propagates along the $z$ axis, the field oscillations in the plane $z=0$ are in phase, and the dependence of the amplitude on the distance $r=\sqrt{x^2+y^2}$ from the symmetry axis of the system has the form
+\[v(x,y,0)=E_0\exp(-r^2/w_0^2),\]
+where $E_0$ is a real constant. We will look for the distribution of the wave amplitude over a screen located in the plane $z=L$.
+
+\qbox{A1}{At very large distances $L$, estimate the order of magnitude of the spot size $D$ on the screen. Express the answer in terms of $\lambda$, $w_0$, $L$.}{0.30}
+
+To calculate the diffraction pattern we will use the Kirchhoff integral, which expresses the complex amplitude of the wave at any point of the half-space $z>0$ as an integral over the surface $z=0$:
+\[v(x,y,z)=-\frac{1}{i\lambda}\int dx'dy'\,\frac{v(x',y',0)}{s}e^{-iks},\]
+where $s$ is the distance from a point of the plane to the observation point. Even this integral cannot be calculated exactly, so you will need to use the approximations corresponding to Fraunhofer and Fresnel diffraction. The position of a point on the screen is characterized by the distance $r=\sqrt{x^2+y^2}$ from the symmetry axis of the system, and we assume $r\ll L$.
+
+First consider the case of Fraunhofer diffraction. In this case the distance from the plane to the observation point is so large that all rays going to the observation point can be considered parallel.
+
+\qbox{A2}{Under what restriction on $L$ is the Fraunhofer diffraction theory applicable? Express the answer in terms of $L$, $w_0$, $\lambda$.}{0.20}
+\qbox{A3}{Write down for this case the expression for the electric field amplitude as an integral over $dx'dy'$. Find the expression for the field amplitude on the screen as a function of the distance $r$ from the symmetry axis. The answer may also contain $E_0$, $w_0$, $k$.
+
+You may need the integral
+\[\int\limits_{-\infty}^{+\infty}dx\,e^{-ax^2+ibx}=\sqrt{\frac{\pi}{a}}e^{-b^2/4a}.\]}{0.80}
+\qbox{A4}{Now consider the case of Fresnel diffraction. Here the distance $L$ is arbitrary, but the angles between the rays going to the observation point and the $z$ axis can be considered small. Find $A(z)=v(0,0,z)\exp\left(ikz\right)$, the complex amplitude on the $Oz$ axis without the phase of the plane wave. Express the answer in terms of $E_0$, $w_0$, $k$, $z$.}{0.70}
+
+\parthead{Part B. The Gaussian beam as a solution of the wave equation (2.4 points)}
+\noindent Since the Gaussian beam propagates along the $z$ axis, its amplitude contains the rapidly varying factor $e^{-ikz}$, so we will look for the field in the form
+\[\hat{E}_x(x,y,z,t)=u(x,y,z)\exp(-ikz)\exp(i\omega t),\tag{2}\]
+where $\omega=ck$, and in the plane $z=0$
+\[u(r,0)=E_0\exp(-r^2/w_0^2).\]
+
+\qbox{B1}{Substitute $(2)$ into $(1)$ and obtain the differential equation satisfied by $u(x,y,z)$.}{0.30}
+
+Assume that $u(x,y,z)$ is a function that changes little along $Oz$ over a distance $\sim\lambda$. This means that $(2)$ describes a plane wave modulated by a function that varies slowly over distances of the order of the wavelength. Mathematically this condition is written as:
+\[\left|\frac{\partial^2u}{\partial z^2}\right|\ll\left|k\frac{\partial u}{\partial z}\right|.\tag{\#}\]
+In this approximation the equation of question B1 takes the form:
+\[\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}-2ik\frac{\partial u}{\partial z}=0.\tag{3}\]
+As before, $r=\sqrt{x^2+y^2}$. The Gaussian beam corresponds to a solution of equation $(3)$ of the form:
+\[u(r,z)=A(z)\exp\left(-\frac{ikr^2}{2q(z)}\right),\tag{4}\]
+where $A(z)$, $q(z)$ are complex-valued functions, and the function $A(z)$ is the complex amplitude of the wave on the symmetry axis found in the previous part. Further in this part you are to determine the function $q(z)$.
+
+\qbox{B2}{Show that the sum of the second partial derivatives of $u$ with respect to the ``transverse'' coordinates $x$, $y$ can be represented in the form:
+\[\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=\left[-2i\chi(z)-\chi^2(z)\cdot r^2\right]\cdot u.\]
+Express $\chi(z)$ in terms of $q(z)$, $k$.}{0.50}
+\qbox{B3}{Show that the partial derivative of $u$ with respect to $z$ can be represented in the form:
+\[\frac{\partial u}{\partial z}=\left[\frac{A'(z)}{A(z)}+i\zeta(z)\cdot r^2\right]\cdot u.\]
+Express $\zeta(z)$ in terms of $q(z)$, $q'(z)$, $k$.}{0.30}
+
+Substituting the results of questions B1, B2 into $(3)$ and cancelling $u$ leads to the relation:
+\[-2ik\frac{A'(z)}{A(z)}-2i\chi(z)+\left[2k\zeta(z)-\chi^2(z)\right]\cdot r^2=0.\tag{5}\]
+A necessary condition for it to hold is that the left-hand side be independent of $r$, that is
+\[2k\zeta(z)-\chi^2(z)=0.\]
+
+\qbox{B4}{Obtain a differential equation for $q(z)$. Solve it with the initial condition
+\[q(0)=iz_0,\]
+where $z_0$ is a real quantity, $z_0>0$. Express $z_0$ in terms of $w_0$, $k$.}{0.40}
+
+Note that approximation $(\#)$ is valid under the condition $kz_0\gg1$, which we assume to hold everywhere below.
+
+Denote
+\[\frac{1}{q(z)}=\frac{1}{R(z)}-i\frac{2}{kw^2(z)},\]
+where $R(z)$, $w(z)$ are real-valued functions.
+
+\qbox{B5}{Express $R(z)$ and $w(z)$ in terms of $k$, $z$, $z_0$.}{0.20}
+\qbox{B6}{Check that the function $A(z)$ found in Part \textbf{A} does indeed satisfy equation $(5)$, i.e. when it is substituted, the terms not containing $r^2$ vanish.}{0.40}
+\qbox{B7}{Represent the function $A(z)$ in the form
+\[A(z)=A_0(z)e^{i\psi(z)}\]
+with real $A_0$ and $\psi$. Express $A_0$ and $\psi$ in terms of $z$, $z_0$, $E_0$.}{0.30}
+
+\parthead{Part C. Characteristics of a Gaussian beam (4.0 points)}
+\noindent In the approximation under consideration, the light intensity at an arbitrary point is
+\[I=\beta\langle E^2\rangle,\]
+where $\beta$ is a constant and $\langle E^2\rangle$ is the time-averaged square of the field strength at this point. Also, in the approximation under consideration, the field energy is carried by the wave along the $Oz$ axis; there is no energy transfer in the perpendicular direction.
+
+\qbox{C1}{Find the intensity distribution in the beam $I(r,z)$. Express the answer in terms of $\beta$, $A_0(z)$, $w(z)$. Sketch a typical graph of the intensity distribution in the radial direction at fixed $z$.}{0.50}
+\qbox{C2}{Find the total radiation power $P$ transmitted by the beam through the plane $z=\mathrm{const}$. Express the answer in terms of $\beta$, $E_0$, $k$, $z_0$, $z$.}{0.40}
+
+We call the \textbf{boundary} of the beam the points at which the intensity is $e^2$ times smaller than at the point with the same $z$ coordinate lying on the beam axis. More formally: if we consider a point with coordinate $z$ on the $Oz$ axis and a point at a distance $r$ from it, the latter lies on the boundary if:
+\[\frac{I(r,z)}{I(0,z)}=\frac{1}{e^2}.\]
+Because of the axial symmetry of the solution, any plane $z=\mathrm{const}$ intersects the boundary in a circle. The diameter $d(z)$ of this circle is called the \textbf{width} of the beam.
+
+\qbox{C3}{Express the beam width $d(z)$ in terms of $w(z)$. Sketch a qualitative graph of $d(z)$.}{0.40}
+\qbox{C4}{Find the minimum beam width $d_{\mathrm w}$. Express the answer in terms of $z_0$, $k$. The quantity $d_{\mathrm w}$ is called the \textbf{waist width}. The plane perpendicular to $Oz$ in which the beam width equals the waist width is called the \textbf{waist plane}.}{0.10}
+
+A wavefront is a surface of constant phase of the wave. Exactly one wavefront passes through any point of space.
+
+\qbox{C5}{Obtain the equation that determines the shape of the wavefront of a Gaussian beam passing through a given point $(0,z_1)$. The equation may contain $R(z)$, $\psi(z)$, $k$, $z$, $z_1$.}{0.40}
+
+As stated earlier, $kz_0\gg1$. Taking this into account, the functions $R(z)$ and $\psi(z)$ can be considered constant at small distances from the $Oz$ axis. In this approximation the shape of the wavefront of a Gaussian beam coincides with the shape of the front of a spherical wave observed at some distance $\rho(z)$ from the source. Naturally, $\rho(z_1)$ is the radius of curvature of the wavefront of the Gaussian beam at the point $(0,0,z_1)$.
+
+\qbox{C6}{Find the radius of curvature of the front $\rho(z_1)$. Express the answer in terms of $R(z)$. Plot the graph of $\rho(z_1)$, indicating its characteristic features and their coordinates.}{0.50}
+\qbox{C7}{Let the parameters of the Gaussian beam at some point $z=z_a$ be $R(z_a)=R_a$, $w(z_a)=w_a$. Find $z_a$ and the waist diameter of the beam $d_{\mathrm w}$. Express the answer in terms of $R_a$, $w_a$, $k$.}{0.70}
+\qbox{C8}{Let a Gaussian beam with wavelength $\lambda_0=10.6~\mu\mathrm{m}$ have widths $d_1=3.398~\mathrm{mm}$ and $d_2=6.760~\mathrm{mm}$ at two points separated by a distance $L=10~\mathrm{cm}$. Calculate \textbf{numerically} the waist width of the beam $d_{\mathrm w}$.}{1.00}
+
+\parthead{Part D. Gaussian beams in lenses (1.6 points)}
+\noindent First consider the transformation of a plane wave by a thin lens.
+
+Let the plane of a thin converging lens with focal length $f$ be perpendicular to the $Oz$ axis, with the centre of the lens at the point $(0,0,z_{\mathrm l})$. A plane wave is incident on the lens, one of whose field components is:
+\[\hat{E}_{\mathrm{p}x}(x,y,z,t)=\hat{E}_{0x}\exp(i(\omega t-kz)).\]
+It is known that after passing through the lens, immediately behind it the field strength becomes:
+\[\hat{E'}_{\mathrm{p}x}(x,y,z_{\mathrm l},t)=\hat{E}_{\mathrm{p}x}(x,y,z_{\mathrm l},t)\cdot\hat{\tau}(x,y),\]
+where $\hat{\tau}(x,y)$ is the transmission coefficient of the lens. It is known that for a lens it has the form
+\[\hat{\tau}(x,y)=\exp(i\eta(x^2+y^2)),\]
+$\eta=\mathrm{const}$.
+
+\qbox{D1}{It is known that a lens changes the phase of the incident wave in such a way that all rays arrive at the focus with the same phase. Using this fact, express the coefficient $\eta$ in terms of $k$, $f$.}{0.70}
+
+The same transformation law can be applied approximately to Gaussian beams.
+
+\qbox{D2}{Let a Gaussian beam propagating along $Oz$ be incident on a thin converging lens with focal length $f$. The plane of the lens is perpendicular to the $Oz$ axis. Immediately before the lens the beam parameters are $R(z_{\mathrm l})=R_1$, $w(z_{\mathrm l})=w_1$. It is known that after the lens it also remains Gaussian. Find the beam parameters $R_2$, $w_2$ immediately after passing through the lens. The diameter of the lens is much larger than $w_1$.}{0.50}
+\qbox{D3}{Find the condition relating $R_1$, $w_1$ and $f$ under which the Gaussian beam is focused behind the lens, i.e. its waist plane is located after the lens.}{0.40}
+
+\end{document}

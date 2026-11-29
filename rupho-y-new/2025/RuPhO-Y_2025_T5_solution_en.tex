@@ -1,0 +1,224 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Ferrofluid and Spontaneous Symmetry Breaking}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Preliminaries (3 points)}
+\qbox{A1}{What is $\langle\Theta\rangle$ in the crystalline phase?}{0.20}
+Because the liquid is incompressible, its volume does not [change], therefore $\langle\Theta\rangle=0$
+\ans{\[\left\langle\Theta\right\rangle=0\]}
+
+\qbox{A2}{Describe the symmetries of the system, i.e. the transformations that do not change the form of the dependence of the energy $\Pi$ of the system on $\Theta(X,Y)$.}{0.20}
+\ans{The whole system is symmetric under any $T$ and $R$, since it has no preferred directions or preferred shifts.}
+
+\qbox{A3}{Describe the symmetries of the equilibrium state of the liquid phase, i.e. the transformations that do not change the state of the system: $\Theta(X',Y')=\Theta(X,Y)$.}{0.20}
+\ans{The ground state of the liquid phase is symmetric under any $T$ and $R$.}
+
+\qbox{A4}{Describe the symmetries of the equilibrium states of the crystalline phase.}{0.40}
+\ans{The ground states of the crystalline phase are symmetric under translations $T$ along the crystallographic directions of the hexagonal lattice and rotations $R$ by $\pi/3$ about the points of the hexagonal lattice.}
+
+\qbox{A5}{Write $\Pi_g$ in terms of $\rho$, $g$ and $\langle\Theta^2\rangle$.}{0.60}
+\ans{\[\Pi_g=\frac{1}{2}\rho g\left\langle\Theta^2\right\rangle\]}
+
+\qbox{A6}{Write $\Pi_\sigma$ in terms of $\sigma$ and an average containing $(\nabla_0\Theta)^2$, where $\nabla_0=(\partial_X,\partial_Y)$ is the two-dimensional nabla vector.
+\[\nabla_0\Theta=\begin{pmatrix}\partial_X\Theta\\\partial_Y\Theta\end{pmatrix}\]}{0.20}
+\ans{\[\Pi_\sigma=\sigma\left\langle\sqrt{1+(\nabla_0\Theta)^2}\right\rangle\]}
+
+\qbox{A7}{Write $\Pi_B$ in terms of $\vec{B}(X,Y,Z)$, $\vec{B}_0$, $\mu$, $\mu_0$ and $\Theta$. The expression may contain the average of an integral along the $Z$ axis.
+
+Assume that the liquid layer is infinitely deep.}{0.60}
+\ans{\[\Pi_B=-\frac{\mu-1}{2\mu\mu_0}\left\langle\int\limits_{-\infty}^{\Theta}\vec{B}\cdot\vec{B}_0\,dZ\right\rangle\]}
+
+\qbox{A8}{Write an expression for the dimensionless energy $U$ per unit dimensionless area of the system. The answer may contain $\zeta$, $\mu$, $\mu_0$, $\sqrt{\sigma\rho g}$, $\vec{B}(x,y,z)$, $\vec{B}_0$, the dimensionless $\nabla=(\partial_x,\partial_y)$ and integration over the dimensionless $z$.}{0.60}
+\ans{\[U=\frac{1}{2}\left\langle\zeta^2\right\rangle+\left\langle\sqrt{1+(\nabla\zeta)^2}\right\rangle-\frac{\mu-1}{2\mu_0\mu\sqrt{\sigma\rho g}}\left\langle\int\limits_{-\infty}^{\zeta}\vec{B}\cdot\vec{B}_0\,dz\right\rangle\]}
+
+\parthead{Part B. Magnetic field at an uneven boundary (5 points)}
+\qbox{B1}{What is the jump $\Delta H$ of the magnetic field strength at the surface of the paramagnet in the case of a flat surface? The sign is chosen as follows: $\Delta H=H_{0\uparrow}(z=0)-H_{0\downarrow}(z=0)$. Express the answer in terms of $B_0$, $\mu$ and $\mu_0$.}{0.30}
+The magnetic induction is perpendicular to the surface of the paramagnet, so its magnitude is the same throughout space.
+\[H_0(+0)=\frac{B_0}{\mu_0},\quad H_0(-0)=\frac{B_0}{\mu\mu_0}\quad\Rightarrow\quad\Delta H=\frac{B_0}{\mu_0}\frac{\mu-1}{\mu}\]
+\ans{\[\Delta H=\frac{B_0}{\mu_0}\frac{\mu-1}{\mu}\]}
+
+\qbox{B2}{Write the equation $\mathrm{div}\,\vec{b}=0$ in vacuum and inside the substance in terms of the second-order partial derivatives $\partial^2_{x,y,z}\phi_{\uparrow,\downarrow}$.}{0.30}
+$\vec{b}=\mu\mu_0\vec{h}$. If we take the divergence of the right-hand side in a region that does not include the boundary, then $\mathrm{div}\,\vec{b}=\mu\mu_0\,\mathrm{div}\nabla\phi=\mu\mu_0\left(\partial_x^2+\partial_y^2+\partial_z^2\right)\phi=\mu\mu_0\Delta\phi=0$. We obtain the Poisson equation in both regions.
+\ans{\[\left(\partial_x^2+\partial_y^2+\partial_z^2\right)\phi_{\uparrow,\downarrow}=0\]}
+
+\qbox{B3}{Write the approximate equation corresponding to the boundary condition for the field $\vec{B}$. The answer may contain \textbf{only} components of the fields $\vec{b}_{\uparrow,\downarrow}$.}{0.30}
+The normal to the surface $\vec{n}$ has the components $(-\partial_x\zeta,-\partial_y\zeta,1)$. Therefore the boundary condition $\vec{B}_\uparrow\cdot\vec{n}=\vec{B}_\downarrow\cdot\vec{n}$ reduces to $b_{z\uparrow}=b_{z\downarrow}$.
+\ans{\[b_{z\uparrow}=b_{z\downarrow}\]}
+
+\qbox{B4}{Write the approximate equations corresponding to the boundary condition for the field $\vec{H}$. The answer may contain components of the field $\vec{h}_{\uparrow,\downarrow}$, $\Delta H$ and $\partial_{x,y}\zeta$.
+
+Because the perturbations are small, $|\vec{h}|\ll\Delta H$.}{0.60}
+The normal to the surface $\vec{n}$ has the components $(-\partial_x\zeta,-\partial_y\zeta,1)$. Therefore the boundary condition $\vec{H}_\uparrow\times\vec{n}=\vec{H}_\downarrow\times\vec{n}$ reduces to the system of equations
+\[\begin{cases}h_{x\uparrow}+H_{0\uparrow}\partial_x\zeta=h_{x\downarrow}+H_{0\downarrow}\partial_x\zeta\\h_{y\uparrow}+H_{0\uparrow}\partial_y\zeta=h_{y\downarrow}+H_{0\downarrow}\partial_y\zeta\end{cases}.\]
+\ans{\[\begin{cases}h_{x\uparrow}+\Delta H\partial_x\zeta=h_{x,\downarrow}\\h_{y\uparrow}+\Delta H\partial_y\zeta=h_{y,\downarrow}\end{cases}\]}
+
+\qbox{B5}{Using question \textbf{B2}, obtain the differential equation satisfied by the functions $u_{i\uparrow,\downarrow}$. Find the form of the solutions (i.e. the answer may contain unknown constants) $u_{i\uparrow,\downarrow}(z)$ in vacuum and in the paramagnet. Sketch qualitative graphs of $u_{i\uparrow}$ and $u_{i\downarrow}$ versus $z$.
+
+Recall that $\phi(x,y,z)$ creates \textbf{small} perturbations of the magnetic field \textbf{in all} of space, including at $z=\pm\infty$.}{0.70}
+The functional form of $u_i(z)$ follows from the Poisson equation for $\phi$. $\Delta(u_i(z)\cos(k_{ix}x+k_{iy}y))=(\partial_z^2-k_i^2)u_i(z)\cos(k_{ix}x+k_{iy}y))$, i.e. $u_{i\uparrow}(z)=u_{i\uparrow}e^{-kz}$ and $u_{i\downarrow}(z)=u_{i\downarrow}e^{kz}$ (in each case only one exponential remains, from the condition that the perturbation is small far away).
+\ans{\[u_{i\uparrow}(z)=u_{i\uparrow}e^{-kz},\quad u_{i\downarrow}(z)=u_{i\downarrow}e^{kz}\]}
+
+\qbox{B6}{Find the values of the constants from the previous question and write $\phi_{\uparrow,\downarrow}(\vec{r},z)$ in vacuum and in the paramagnet. The answer may contain $\Delta H$, $\mu$, $k_i$ and $a_i\cos\vec{k}_i\vec{r}$.
+
+Take into account that $k_i\cdot\zeta(x,y)\ll1$.}{0.80}
+We write the boundary conditions from \textbf{B3}:
+\[b_{z\uparrow}(\zeta)=\mu_0\partial_z\phi_\uparrow=-\mu_0\sum u_{i\uparrow}k_ie^{-k_i\zeta}\cos(k_{ix}x+k_{iy}y)\]
+\[b_{z\downarrow}(\zeta)=\mu\mu_0\partial_z\phi_\downarrow=\mu\mu_0\sum u_{i\downarrow}k_ie^{k_i\zeta}\cos(k_{ix}x+k_{iy}y)\]
+To leading order the exponentials are $e^{\pm k\zeta}\simeq1$, and then
+\[-u_{i\uparrow}=\mu u_{i\downarrow}.\]
+The boundary conditions from \textbf{B4} look exactly the same:
+\begin{multline*}\sum u_{i\uparrow}k_{ix}e^{-k\zeta}\sin(k_{ix}x+k_{iy}y)+\Delta H\sum a_ik_{ix}\sin(k_{ix}x+k_{iy}y)=\\=\sum u_{i\downarrow}k_{ix}e^{k\zeta}\sin(k_{ix}x+k_{iy}y).\end{multline*}
+Again, to leading order $e^{\pm k\zeta}\simeq1$ and
+\[u_{i\uparrow}+\Delta Ha_i=u_{i\downarrow}.\]
+Solving the system of equations for $u_{i\uparrow}$ and $u_{i\downarrow}$, we get
+\[u_{i\uparrow}=-a_i\frac{\mu\Delta H}{\mu+1},\quad u_{i\downarrow}=a_i\frac{\Delta H}{\mu+1}.\]
+\ans{\[\phi_{\uparrow}=-\sum\frac{\mu\Delta H}{\mu+1}a_ie^{-k_iz}\cos(k_{ix}x+k_{iy}y),\quad\phi_{\downarrow}=\sum\frac{\Delta H}{\mu+1}a_ie^{k_iz}\cos(k_{ix}x+k_{iy}y)\]}
+
+\qbox{B7}{Express the correction to the magnetic field energy $\Delta U_B$ in terms of an averaged integral containing $\vec{b}$.}{0.80}
+We write the energy difference:
+\[\Delta U_B=-\frac{\mu-1}{2\mu\mu_0\sqrt{\sigma\rho g}}\left(\left\langle\int\limits_{-\infty}^{\zeta}b_zB_0\,dz\right\rangle+\left\langle\int\limits_{-\infty}^{\zeta}B_0^2\,dz\right\rangle-\left\langle\int\limits_{-\infty}^{0}B_0^2\,dz\right\rangle\right).\]
+\[\Delta U_B=-\frac{\mu-1}{2\mu\mu_0\sqrt{\sigma\rho g}}\left(\left\langle\int\limits_{-\infty}^{\zeta}b_zB_0\,dz\right\rangle+\left\langle\int\limits_{0}^{\zeta}B_0^2\,dz\right\rangle\right)\]
+\[\Delta U_B=-\frac{\mu-1}{2\mu\mu_0\sqrt{\sigma\rho g}}\left(\left\langle\int\limits_{-\infty}^{\zeta}b_zB_0\,dz\right\rangle+\left\langle\zeta\right\rangle B_0^2\right)\]
+Taking into account $\left<\zeta\right>=0$, we obtain the final answer.
+\ans{\[\Delta U_B=-\frac{\mu-1}{2\mu\mu_0\sqrt{\sigma\rho g}}\left\langle\int\limits_{-\infty}^{\zeta}b_zB_0\,dz\right\rangle\]}
+
+\qbox{B8}{Find the correction to the magnetic field energy $\Delta U_B$ per unit area. Express the answer in terms of $\mu$, $\mu_0$, $B_0$, $\sqrt{\sigma\rho g}$, $k$, $a$ and $\langle\zeta^2\rangle$.}{1.20}
+\begin{multline*}\Delta U_B=-\frac{\mu-1}{2\mu\mu_0\sqrt{\sigma\rho g}}\left\langle\int\limits_{-\infty}^{\zeta}b_zB_0\,dz\right\rangle=-\frac{(\mu-1)B_0}{2\sqrt{\sigma\rho g}}\left\langle\int\limits_{-\infty}^{\zeta}\,d\phi_{\downarrow}\right\rangle=-\frac{(\mu-1)B_0}{2\sqrt{\sigma\rho g}}\left\langle\phi_\downarrow(\zeta)\right\rangle=\\=-\frac{(\mu-1)^2B_0^2}{2\sqrt{\sigma\rho g}\mu(\mu+1)\mu_0}\left\langle\zeta e^{k\zeta}\right\rangle\simeq-\frac{(\mu-1)^2B_0^2}{2\sqrt{\sigma\rho g}\mu(\mu+1)\mu_0}k\left\langle\zeta^2\right\rangle\end{multline*}
+\ans{\[\Delta U_B=-\frac{(\mu-1)^2B_0^2}{2\sqrt{\sigma\rho g}\mu(\mu+1)\mu_0}k\langle\zeta^2\rangle\]}
+
+\parthead{Part C. Linear analysis (2 points)}
+\qbox{C1}{How are the directions of the $\vec{k}_i$ related to each other? How are the $a_i$ related to each other and to $A$?}{0.30}
+\ans{The tips of the vectors $\vec k_i$ lie at the vertices of a hexagon. $a_i=A/3$ from the symmetry of the state: under rotations by multiples of $\pi/3$ the modes transform into each other.
+
+\phimg[150pt]{sfigs/img1.png}}
+
+\qbox{C2}{Find $U$ as a function of $A$, $k$ and the system parameters $\mu$, $\mu_0$, $\sqrt{\sigma\rho g}$ and $B_0$.}{1.20}
+Consider $\zeta$ as the sum:
+\[\zeta=\frac{A}{6}\left(e^{i\vec{k}_1\vec{r}}+e^{-i\vec{k}_1\vec{r}}+e^{i\vec{k}_2\vec{r}}+e^{-i\vec{k}_2\vec{r}}+e^{i\vec{k}_3\vec{r}}+e^{-i\vec{k}_3\vec{r}}\right),\]
+then $\zeta^2$ consists of 36 terms of the form $e^{i(\pm\vec{k}_i\pm\vec{k}_j)\vec{r}}$. On averaging over the area, all terms with $\pm\vec{k}_i\pm\vec{k}_j\neq0$ vanish, and the remaining six are equal to one. Therefore
+\[\langle\zeta^2\rangle=\frac{A^2}{6}.\]
+Now $\nabla\zeta$:
+\[\nabla\zeta=\frac{iA}{6}\left[\vec{k}_1\left(e^{i\vec{k}_1\vec{r}}-e^{-i\vec{k}_1\vec{r}}\right)+\vec{k}_2\left(e^{i\vec{k}_2\vec{r}}-e^{-i\vec{k}_2\vec{r}}\right)+\vec{k}_3\left(e^{i\vec{k}_3\vec{r}}-e^{-i\vec{k}_3\vec{r}}\right)\right].\]
+Then
+\begin{multline*}(\nabla\zeta)^2=-\frac{A^2k^2}{36}\left[\left(e^{i\vec{k}_1\vec{r}}-e^{-i\vec{k}_1\vec{r}}\right)^2+\left(e^{i\vec{k}_2\vec{r}}-e^{-i\vec{k}_2\vec{r}}\right)^2+\left(e^{i\vec{k}_3\vec{r}}-e^{-i\vec{k}_3\vec{r}}\right)^2\right]-\\-\frac{A^2}{36}\left[\vec{k}_1\cdot\vec{k}_2\left(e^{i\vec{k}_1\vec{r}}-e^{-i\vec{k}_1\vec{r}}\right)\left(e^{i\vec{k}_2\vec{r}}-e^{-i\vec{k}_2\vec{r}}\right)+\dots\right].\end{multline*}
+It is easy to see that after averaging over the area all terms with the scalar products $\vec{k}_i\cdot\vec{k}_j$, $i\neq j$, vanish. Among the remaining ones, six are equal to $-1$, therefore
+\[\langle(\nabla\zeta)^2\rangle=\frac{k^2A^2}{6}.\]
+\ans{\[U=1+\frac{A^2}{12}\left(1+k^2-\frac{(\mu-1)^2B_0^2}{\sqrt{\sigma\rho g}\mu(\mu+1)\mu_0}k\right)\]}
+
+\qbox{C3}{At what $B_c$ does the state $\zeta(x,y)=0$ lose stability?}{0.20}
+We denote
+\[\frac{(\mu-1)^2B_0^2}{\sqrt{\sigma\rho g}\mu(\mu+1)\mu_0}=2k_0.\]
+Among all $k$ we choose the one for which the expression in brackets is minimal: $k_\mathrm{min}=k_0$, and then
+\[U=1+\frac{a^2}{12}\left(1-k_0^2\right),\]
+i.e. for $k_0>1$ the presence of a hexagonal lattice with $k=k_0$ becomes energetically favourable.
+\ans{\[B_c=\sqrt{\frac{2\mu_0\mu(\mu+1)\sqrt{\sigma\rho g}}{(\mu-1)^2}}\]}
+
+\qbox{C4}{A hexagonal lattice with what $k_c$ appears on the surface of the liquid for $B>B_c$, $B/B_c-1\ll1$?}{0.20}
+\ans{\[k_c=1\]}
+
+\qbox{C5}{Will the Rosensweig instability be observed in a diamagnetic $(\mu<1)$ liquid?}{0.10}
+\ans{Yes, the effect does not depend on the sign of $\mu-1$.}
+
+\end{document}

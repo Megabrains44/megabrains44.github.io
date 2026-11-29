@@ -1,0 +1,279 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+
+\newcommand{\ml}{~\mathrm{mL}}
+\begin{document}
+\emergencystretch=12pt
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Titration of Casein (8 points)}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A}
+
+\qbox{A1}{Using the photograph, indicate on the circuit on the answer sheet which terminals of the photodiode each of the wires A, C corresponds to.}{0.10}
+
+\ans{\phimg[200pt]{sfigs/img1.png}}
+
+\qbox{A2}{Place 5 cuvettes with $2.8\ml$ of water so that the laser beam passes through them and falls normally on their walls. Successively adding $0.1\ml$ of milk solution to each of the cuvettes, record the dependence of the transmission coefficient $\alpha$ on the number of cuvettes $N$ to which milk solution has been added.\\
+Sketch the optical arrangement used for $N=3$.}{0.50}
+
+The background radiation is $I_\mathrm{back}=1.6~\mathrm{mA}$. The transmission coefficient is then given by
+\[\alpha = \frac{I-I_\mathrm{back}}{I_0 - I_\mathrm{back}}\]
+
+\ans{\begin{center}\small\begin{tabular}{|c|c|c|}\hline
+\textbf{$I,~\mu\mathrm{A}$} & \textbf{$N$} & \textbf{$\alpha$} \\ \hline
+118.10 & 0 & 1.000 \\ \hline
+58.10 & 1 & 0.483 \\ \hline
+32.30 & 2 & 0.260 \\ \hline
+16.10 & 3 & 0.121 \\ \hline
+9.60 & 4 & 0.065 \\ \hline
+6.30 & 5 & 0.036 \\ \hline
+\end{tabular}\end{center}}
+
+In the measurements in this part it is important to take into account the reflections at the interfaces, i.e. to study the light intensity for a given $N$, place $N$ cuvettes with milk solution and $5-N$ cuvettes with pure water.
+
+\qbox{A3}{Place one cuvette with $2.8\ml$ of water so that the laser beam passes through its walls normally. Record the dependence of the transmission coefficient $\alpha$ on the volume $\Delta V$ of added milk solution in the range $\Delta V \le 1\ml$.}{0.50}
+
+\ans{\begin{center}\small\begin{tabular}{|c|c|c|}\hline
+\textbf{$\Delta V,~\mathrm{mL}$} & \textbf{$I,~\mu\mathrm{A}$} & \textbf{$\alpha$} \\ \hline
+0 & 262 & 1.000 \\ \hline
+0.1 & 139.7 & 0.530 \\ \hline
+0.2 & 81.6 & 0.307 \\ \hline
+0.3 & 48.9 & 0.182 \\ \hline
+0.4 & 29.4 & 0.107 \\ \hline
+0.5 & 18.6 & 0.065 \\ \hline
+0.6 & 13.6 & 0.046 \\ \hline
+0.7 & 9.8 & 0.031 \\ \hline
+0.8 & 7.0 & 0.021 \\ \hline
+0.9 & 5.6 & 0.015 \\ \hline
+\end{tabular}\end{center}}
+
+\qbox{A4}{Let a parallel beam of light fall on a layer of milk solution of thickness $L$ with micelle concentration $n$.\\
+Express the transmission coefficient $\alpha$ in terms of $L$, $n$ and the effective scattering area $\delta S$ of the micelles.}{0.30}
+
+A layer of volume $dV=S \cdot dL$ contains $dN=dV\cdot n$ micelles, each of which absorbs the light falling on it. Then, since the intensity of the absorbed light is proportional to the total absorption area in this layer: \[dI=-I\cdot \frac{dN\delta S}{S}=-I\cdot\delta S\cdot dL\cdot n\]
+Integrating this equation, we obtain
+\[ I = I_0 e^{- L n \, \delta S}\]
+
+\ans{\[ \alpha = e^{- L n \, \delta S}\]}
+
+\qbox{A5}{Linearize the dependence of $\alpha$ on $N$ from question A1 and plot its graph. Determine the parameters of the straight line.}{0.70}
+
+In this experiment the length of the absorbing layer $L = L_0 \cdot N$ changes. From the answer to the previous question the linearization follows
+\[ \ln \alpha = -N \cdot L_0 n \, \delta S \]
+
+\ans{\phimg[260pt]{sfigs/img2.png}}
+
+The straight line passes through zero and has slope $k_\textbf{A5}=0.668$.
+
+\qbox{A6}{Linearize the dependence of $\alpha$ on $\Delta V$ from question A2 and plot its graph. Find the parameters of the straight line.}{0.80}
+
+In this experiment the concentration of micelles changes. Let their concentration in the original milk solution be $n_0$; then in the one we consider
+\[n = n_0 \frac{\Delta V}{V + \Delta V},\]
+then the linearization is:
+\[ \ln \alpha = - \frac{\Delta V}{2.8~\text{mL}+\Delta V} \cdot L_0 n_0 \, \delta S.\]
+
+\ans{\phimg[260pt]{figs/s3.png}}
+
+The straight line passes through zero and has slope $k_\textbf{A6}=17.2$.
+
+\qbox{A7}{Assuming that the radius of the micelles is $r_0=60~\text{nm}$, find the number $P$ of casein molecules in each of them. The molar mass of a casein molecule is $23~\mathrm{kg/mol}$ (a protein is a high-molecular organic substance and therefore has a molar mass that is gigantic by the standards of inorganic compounds).}{0.30}
+
+According to the statement, the effective scattering area of the micelles is:\[\delta S = \frac{8\pi}{3} \left(\frac{2\pi}{\lambda}\right)^4\left(\frac{n_b^2-n_0^2}{n_b^2+2n_0^2}\right)^2\cdot r_0^6 = 4.59 \cdot 10^{-17}~\mathrm{m}^2\]
+From the slope of either of the graphs, $k_\textbf{A5}$ or $k_\textbf{A6}$, the concentration of micelles $n_0$ in the original milk solution can be determined.
+\[ n_0 = \frac{k_\textbf{A5}}{L_0 \delta S} \cdot \frac{2.9\ml}{0.1\ml} = 4.0 \cdot 10^{19}~\mathrm{m}^{-3}\]
+\[ n_0 = \frac{k_\textbf{A6}}{L_0 \delta S}= 3.56 \cdot 10^{19}~\mathrm{m}^{-3}\]
+The concentration of casein molecules is $n_\mathrm{Cas}=\frac{2.5~\mathrm{g/L}}{23~\mathrm{kg/mol}} \cdot N_A = 6.5 \cdot 10^{22}~\text{m}^{-3}$ and $P=n_\mathrm{Cas}/n_0$.
+
+\ans{\[P = 1.8 \cdot 10^3\]}
+
+\parthead{Part B}
+
+\qbox{B1}{Record the dependence of the steady-state transmission coefficient $\alpha$ on the acid concentration $c$ in the solution. Measure the concentration $c$ in $\mathrm{g}$ of acid per $1~\mathrm{L}$ of solution.\\
+At the concentration $c_\text{crit}$, measure the value of $\alpha$ both $1~\mathrm{min}$ and $20~\mathrm{min}$ after adding the portion of acid.}{0.90}
+
+\ans{\begin{center}\small\begin{tabular}{|c|c|c|}\hline
+\textbf{$\Delta V,~\mathrm{mL}$} & \textbf{$I, \mu\mathrm{A}$} & \textbf{$\alpha$} \\ \hline
+0 & 100.2 & 0.297 \\ \hline
+0.1 & 106.2 & 0.315 \\ \hline
+0.2 & 113.1 & 0.336 \\ \hline
+0.3 & 120.2 & 0.357 \\ \hline
+0.4 & 126.6 & 0.376 \\ \hline
+0.5 & 133 & 0.395 \\ \hline
+0.6 & 137.1 & 0.407 \\ \hline
+0.7 & 145.8 & 0.433 \\ \hline
+0.8 & 150.5 & 0.447 \\ \hline
+0.9 & 151.1 & 0.448 \\ \hline
+1.0 & 151 & 0.448 \\ \hline
+~ & & \\ \hline
+0.1 & 140 & 0.415 \\ \hline
+0.2 & \textbf{105.8} & 0.314 \\ \hline
+\end{tabular}\end{center}}
+
+Intensity of unscattered light $I_0=337~\mu\mathrm{A}$.
+
+At the last point a time dependence appears, and after $20~\mathrm{min}$ the value of the intensity becomes $I_{2,0.2+19}=56.3~\mu\mathrm{A}$.
+
+\qbox{B2}{Convert the previously obtained dependence $\alpha(c)$ into $\alpha(\mathrm{pH})$ and plot its graph.}{1.40}
+
+Until the volume of $4.0\ml$ is reached, the acid concentration is $c=c_0\frac{\Delta V}{3.0~\mathrm{mL} + \Delta V}$. After the volume of $4.0\ml$ is reached, the acid concentration is
+\[c = \frac{\frac{c_0}{4} \cdot 3.0~\mathrm{mL} + c_0 \Delta V}{3.0~\mathrm{mL} + \Delta V}.\]
+To find the pH we solve the quadratic equation, denoting $\mu=210~\text{g}/\text{mol}$
+\[ [\mathrm H^+ ]^2 +  [\mathrm H^+ ] k_1 - \frac{ck_1}{\mu} = 0\]\[ \mathcal D = k_1^2 + \frac{4 ck_1}{\mu} \quad \Rightarrow \quad [\mathrm H^+ ] = \frac{-k_1 \pm \sqrt{k_1^2 + \frac{4ck_1}{\mu}}}{2} \]
+We choose the positive root and obtain two formulas for converting $\Delta V$ into pH (for the first iteration and for the second)
+\[ \mathrm{pH} = -\log_{10} \left( \frac{-k_1 + \sqrt{k_1^2 + \frac{4c_0k_1}{\mu}  \frac{ \Delta V}{3.0~\mathrm{mL} + \Delta V}}}{2} \right), \quad \mathrm{pH} = -\log_{10} \left( \frac{-k_1 + \sqrt{k_1^2 + \frac{4c_0k_1}{\mu}  \frac{ 0.75~\mathrm{mL} + \Delta V}{3.0~\mathrm{mL} + \Delta V}}}{2} \right)\]
+
+\ans{\phimg[260pt]{figs/s4.png}}
+
+\qbox{B3}{Determine the value of $\rm pI$.}{0.20}
+
+The value of $\rm pI$ corresponds to the pH at $c=c_\text{crit}$
+\[\rm pI = 3.0\]
+
+\qbox{B4}{Estimate the rate of sticking together of micelles $dP/dt$ immediately after the pH of the solution is brought to $\rm pI$.}{0.40}
+
+Let on average $P$ micelles stick together into one. This means that the concentration of micelles decreased by a factor of $P$, and the radius of a micelle increased by a factor of $P^{1/3}$. Hence $-\ln \alpha \propto nr^6$ increases by a factor of $P$.
+
+Then
+\[\frac{dP}{dt} = \frac{1}{19~\text{min}}\frac{\ln \dfrac{I_{2,0.2}-I_\mathrm{back}}{I_0 - I_\mathrm{back}}}{\ln \dfrac{I_{2,0.2+19}-I_\mathrm{back}}{I_0 - I_\mathrm{back}}}=8.1 \cdot 10^{-2} ~1/\mathrm{min}\]
+
+\qbox{B5}{State the sign of the charge of the casein micelles in pure water.}{0.20}
+
+In water $\rm pH=7$ and $\rm pI < 7$, therefore $q < 0$.
+
+\qbox{B6}{Plot a linearized graph of $r$ versus $\mathrm{pH}$ and from the graph estimate the value of $k$.}{1.70}
+
+Until the volume of $4.0\ml$ is reached, the acid concentration is $c=c_0\frac{\Delta V}{3.0~\mathrm{mL} + \Delta V}$, and the concentration of micelles is $n=n_0 \frac{0.2~\mathrm{mL}}{3.0~\mathrm{mL} + \Delta V}$.
+
+After the volume of $4.0\ml$ is reached, the acid concentration is
+\[c = \frac{\frac{c_0}{4} \cdot 3.0~\mathrm{mL} + c_0 \Delta V}{3.0~\mathrm{mL} + \Delta V},\]
+and the concentration of micelles is $n = n_0 \frac{3.0~\mathrm{mL}}{4.0~\mathrm{mL}} \frac{0.2~\mathrm{mL}}{3.0~\mathrm{mL} + \Delta V} $.
+
+If the radius of the micelles did not depend on pH, or if they did not stick together, then
+\[-\ln \alpha_\text{th} = nL_0 \cdot \delta S.\]
+Here $\delta S \propto r^6$, and before sticking begins the concentration $n$ changes only due to dilution according to the formulas above, therefore
+\[r = 60~\mathrm{nm} \cdot \left( \frac{\ln \alpha}{-nL_0 \delta S} \right)^{1/6}\]
+The charge of one $\kappa$-casein molecule is $q$, so the charge of the whole micelle is $Nq$. We will consider the micelle as a sphere with a uniform surface charge density $\sigma = Nq/(4\pi r^2)$. The electric field just above the surface of the micelle is
+\[E_1 = \frac{1}{4 \pi \varepsilon_0} \frac{Nq}{r^2}\]
+and the field just below the surface of the micelle is zero.
+
+Consider a small area $dS$ of the surface of the micelle. It has surface charge density $\sigma$, so it creates an electric field $E_2=\frac{\sigma}{2 \varepsilon_0}$ on both sides of itself. We denote the field of the rest of the sphere, apart from the area $dS$, by $E_\text{rest}$.
+
+\phimg[200pt]{sfigs/img5.png}
+
+The total electric field is the sum of $E_2$ and $E_\text{rest}$, therefore
+\[\begin{cases} E_2 + E_\text{rest}  = E_1\\ -E_2 + E_\text{rest} = 0 \end{cases} \quad \Rightarrow \quad E_\text{rest} = E_2 = \frac{E_1}{2} = \frac{1}{8 \pi \varepsilon_0}\frac{Nq}{r^2}.\]
+Hence each $\kappa$-casein molecule is in the field $E_\text{rest}$, and therefore the electrostatic force acting on its end is
+\[F = \frac{Nq^2}{8 \pi \varepsilon_0 r^2},\]
+which is balanced by the elastic force $k(r-r_0)$. The absolute value of the radius $r$ of the micelle changes very little, which can be confirmed by direct calculation.
+
+The final linearization:
+\[r = r_0 + \frac{N e^2 (9.5 \cdot 10^{-4})^2}{8 \pi \varepsilon_0 k \cdot (60~\mathrm{nm})^2} \left( 10^\mathrm{pH} - 10^{\mathrm{pI}}\right)^2.\]
+We denote $X= \left( 10^\mathrm{pH} - 10^{\mathrm{pI}}\right)^2$ and remove the points with $\rm pH < 3.1$ from the dependence, since in them the radius starts to increase, which is related to the process of micelles sticking together
+
+\phimg[260pt]{figs/s6.png}
+
+\ans{The graph obtained allows one only to estimate the order of magnitude of $k$: the small step in concentration and the absence of additional methods of measuring the radius of the micelle have an effect.
+
+Nevertheless, $k_\textbf{B6}=0.23 \cdot 10^{-6}~\text{nm}$ and therefore $k=0.9~\text{N}/\text{m}$.}
+
+\end{document}

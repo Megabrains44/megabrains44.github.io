@@ -1,0 +1,270 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\emergencystretch=12pt
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Friction in an Elastic Contact}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A}
+
+\qbox{A1}{State the dimensions of Young's modulus $E$ and Poisson's ratio $\nu$.}{0.10}
+
+\ans{\[ [E] = \mathrm{N} / \mathrm{m}^2 = \mathrm{Pa} \quad [\nu] = 1\]}
+
+\qbox{A2}{Express the value of $p_0$ in terms of $F$ and $a$.}{0.50}
+
+\[F = \int\limits_0^a p_0 \sqrt{1 - \frac{r^2}{a^2}} 2 \pi r \, dr = \frac{2}{3} \pi p_0 a^2\]
+
+\ans{\[p_0 = \frac{3F}{2\pi a^2}\]}
+
+\qbox{A3}{Find the moment of the dry friction force $M$ about the axis of rotation. Express the answer in terms of $F$, $R$, $\mu$, $E$, $\nu$ and the numerical constant $J$ given by the expression
+\[J=\int\limits_0^1 u^2 \sqrt{1-u^2}\, du\]\vspace*{-10pt}}{0.40}
+
+\[\mathrm{d}M =\mu\cdot 2\pi  r^2\cdot p(r)\mathrm{d}r \]\[M = \int\limits_0^a \mu p_0 \sqrt{1-\frac{r^2}{a^2}} 2\pi r^2 \, dr = 2\pi a^3 p_0 \mu J = 3 F a \mu J \]From the Hertz formula, $a = \sqrt[3]{\frac{3FR(1-\nu^2)}{4E}}$, therefore finally
+
+\ans{\[M = 3 \sqrt[3]{\frac{3R(1-\nu^2)}{4E}} \mu J F^{4/3} \]}
+
+\qbox{A4}{Obtain the explicit form of the function $J(x)$ given by the expression
+\[J(x) = \int\limits_0^x u^2 \sqrt{1-u^2}\, du.\]
+\emph{Note:} if you did not manage to find the explicit form of $J(x)$, you may use $J(1)=\pi/16$.}{0.50}
+
+Using the substitution $u= \sin v$ ($du =  \cos v \, dv$), we obtain
+
+\[J(x) = \int\limits_0^{\arcsin x} \sin^2 v \cos^2 v \, dv = \frac{1}{4} \int\limits_0^{\arcsin x} \sin^2 2v \, dv = \frac{1}{8} \int\limits_0^{\arcsin x} \left( 1 - \cos 4 v \right) dv = \frac{\arcsin x}{8} - \frac{\sin ( 4 \arcsin x )}{32} \]
+Moreover,
+
+\[\sin 4x = 2 \sin 2x \cos 2x = 4 \sin x \cos x (1-2 \sin^2 x) = 4 \sin x \sqrt{1-\sin^2 x} (1- 2 \sin^2 x),\]
+hence
+
+\[J(x) = \frac{\arcsin x}{8} -\frac{x\sqrt{1-x^2}(1-2x^2)}{8}\]
+
+\ans{\[ J(x) =\frac{\arcsin x}{8} -\frac{x\sqrt{1-x^2}(1-2x^2)}{8}\]}
+
+\parthead{Part B}
+
+\qbox{B1}{Using the oscilloscope, measure the sequence of times $t_i$ at which a black stripe passes over the photodiode.\\
+The sequence must contain at least 15 times!}{0.50}
+
+\begin{center}\resizebox{\linewidth}{!}{\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}\hline
+$i$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\ \hline
+$t_i,~\mathrm{s}$ & 0.10 & 0.22 & 0.34 & 0.45 & 0.56 & 0.68 & 0.78 & 0.91 & 1.03 & 1.15 & 1.28 & 1.41 & 1.53 & 1.66 & 1.79 \\ \hline
+$i/t_i,~\mathrm{s}^{-1}$ & 9.62 & 9.26 & 8.93 & 8.93 & 8.93 & 8.82 & 8.93 & 8.77 & 8.74 & 8.70 & 8.59 & 8.51 & 8.50 & 8.43 & 8.38 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{B2}{Plot the dependence of $t_i$ on $i$ in coordinates in which it is linear. Find the parameters of the straight line.}{0.50}
+
+\ans{\phimg[300pt]{figs/s1.png}}
+
+\qbox{B3}{On the answer sheet, mark with ticks the combinations for which the rotation of the top will be stable.}{0.30}
+
+\qbox{B4}{For 6 different stable combinations of nuts and bolts screwed onto the attachment, carry out measurements similar to question \textbf{B1}. Show the combinations used in the way proposed in the statement.\\
+\emph{Note:} the measurements are completely similar to part \textbf{B1}, i.e. the attachment without bolts and nuts does NOT count as a combination. Combinations that do not differ from the point of view of dynamics count as one.}{3.00}
+
+Combination 1
+
+\phimg[150pt]{sfigs/img2.png}
+
+\ans{\begin{center}\resizebox{\linewidth}{!}{\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}\hline
+$i$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\ \hline
+$t_i,~\mathrm{s}$ & 0.084 & 0.168 & 0.256 & 0.344 & 0.432 & 0.524 & 0.612 & 0.708 & 0.800 & 0.896 & 0.992 & 1.096 & 1.188 & 1.296 & 1.396 \\ \hline
+$i/t_i,~\mathrm{s}^{-1}$ & 11.905 & 11.905 & 11.719 & 11.236 & 11.261 & 11.194 & 11.218 & 11.111 & 11.084 & 11.013 & 10.956 & 10.830 & 10.833 & 10.703 & 10.653 \\ \hline
+\end{tabular}}\end{center}}
+
+Combination 2
+
+\phimg[150pt]{sfigs/img3.png}
+
+\ans{\begin{center}\resizebox{\linewidth}{!}{\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}\hline
+$i$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\ \hline
+$t_i,~\mathrm{s}$ & 0.086 & 0.168 & 0.256 & 0.344 & 0.434 & 0.522 & 0.612 & 0.710 & 0.798 & 0.890 & 0.984 & 1.082 & 1.178 & 1.276 & 1.382 \\ \hline
+$i/t_i,~\mathrm{s}^{-1}$ & 11.628 & 11.905 & 11.719 & 11.628 & 11.521 & 11.494 & 11.438 & 11.268 & 11.278 & 11.236 & 11.179 & 11.091 & 11.036 & 10.972 & 10.854 \\ \hline
+\end{tabular}}\end{center}}
+
+Combination 3
+
+\phimg[150pt]{sfigs/img4.png}
+
+\ans{\begin{center}\resizebox{\linewidth}{!}{\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}\hline
+$i$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\ \hline
+$t_i,~\mathrm{s}$ & 0.108 & 0.208 & 0.320 & 0.428 & 0.540 & 0.652 & 0.772 & 0.888 & 1.008 & 1.140 & 1.264 & 1.392 & 1.536 & 1.676 & 1.828 \\ \hline
+$i/t_i,~\mathrm{s}^{-1}$ & 9.259 & 9.615 & 9.375 & 9.346 & 9.259 & 9.202 & 9.067 & 9.009 & 8.929 & 8.772 & 8.703 & 8.621 & 8.464 & 8.353 & 8.206 \\ \hline
+\end{tabular}}\end{center}}
+
+Combination 4
+
+\phimg[150pt]{sfigs/img5.png}
+
+\ans{\begin{center}\resizebox{\linewidth}{!}{\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}\hline
+$i$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & 19 \\ \hline
+$t_i,~\mathrm{s}$ & 0.100 & 0.216 & 0.312 & 0.416 & 0.524 & 0.628 & 0.744 & 0.856 & 0.968 & 1.084 & 1.200 & 1.328 & 1.448 & 1.576 & 1.724 & 1.852 & 1.996 & 2.156 & 2.316 \\ \hline
+$i/t_i,~\mathrm{s}^{-1}$ & 10.000 & 9.259 & 9.615 & 9.615 & 9.542 & 9.554 & 9.409 & 9.346 & 9.298 & 9.225 & 9.167 & 9.036 & 8.978 & 8.883 & 8.701 & 8.639 & 8.517 & 8.349 & 8.204 \\ \hline
+\end{tabular}}\end{center}}
+
+Combination 5
+
+\phimg[150pt]{sfigs/img6.png}
+
+\ans{\begin{center}\resizebox{\linewidth}{!}{\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}\hline
+$i$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\ \hline
+$t_i,~\mathrm{s}$ & 0.096 & 0.204 & 0.312 & 0.412 & 0.524 & 0.636 & 0.748 & 0.864 & 0.980 & 1.100 & 1.220 & 1.340 & 1.472 & 1.604 & 1.740 \\ \hline
+$i/t_i,~\mathrm{s}^{-1}$ & 10.417 & 9.804 & 9.615 & 9.709 & 9.542 & 9.434 & 9.358 & 9.259 & 9.184 & 9.091 & 9.016 & 8.955 & 8.832 & 8.728 & 8.621 \\ \hline
+\end{tabular}}\end{center}}
+
+Combination 6
+
+\phimg[150pt]{sfigs/img7.png}
+
+\ans{\begin{center}\resizebox{\linewidth}{!}{\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}\hline
+$i$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 \\ \hline
+$t_i,~\mathrm{s}$ & 0.080 & 0.174 & 0.258 & 0.354 & 0.440 & 0.536 & 0.634 & 0.734 & 0.830 & 0.930 & 1.036 & 1.142 & 1.246 & 1.360 & 1.474 \\ \hline
+$i/t_i,~\mathrm{s}^{-1}$ & 12.500 & 11.494 & 11.628 & 11.299 & 11.364 & 11.194 & 11.041 & 10.899 & 10.843 & 10.753 & 10.618 & 10.508 & 10.433 & 10.294 & 10.176 \\ \hline
+\end{tabular}}\end{center}}
+
+\qbox{B5}{Using the method of least squares, carry out an analysis of the dependences obtained in the previous question, similar to your solution of question \textbf{B2}.}{0.30}
+
+\ans{\phimg[300pt]{figs/s8.png}
+
+Combination 1}
+
+\par\penalty0
+\ans{\phimg[300pt]{figs/s9.png}
+
+Combination 2}
+
+\par\penalty0
+\ans{\phimg[300pt]{figs/s10.png}
+
+Combination 3}
+
+\par\penalty0
+\ans{\phimg[300pt]{figs/s11.png}
+
+Combination 4}
+
+\par\penalty0
+\ans{\phimg[300pt]{figs/s12.png}
+
+Combination 5}
+
+\par\penalty0
+\ans{\phimg[300pt]{figs/s13.png}
+
+Combination 6}
+
+\qbox{B6}{On the basis of the results of questions \textbf{B2} and \textbf{B5}, plot a linearized graph that allows you to find Young's modulus $E$ of polybutadiene rubber.}{0.40}
+
+The angular acceleration $\dot{\omega}$ is related to the moment of inertia $I$ and the moment of the friction force $M$ by the basic equation of the dynamics of rotational motion:
+
+\[ I \dot{\omega} = M\]
+The moment of inertia $I$ and the total mass $m$ can be calculated for each combination of bolts and nuts. Then the coordinates that linearize the dependence are $I \dot{\omega}$ versus $m^{4/3}$. The straight line should pass through zero and have the slope
+
+\[k= 3 \sqrt[3]{\frac{3R(1-\nu^2)}{4E}} \mu J g^{4/3}\]
+
+\ans{\phimg[300pt]{figs/s14.png}}
+
+\qbox{B7}{Find Young's modulus $E$ of polybutadiene rubber.}{0.50}
+
+\ans{\[E = 108.6~\mathrm{MPa}\]}
+
+
+\end{document}

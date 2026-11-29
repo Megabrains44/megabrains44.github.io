@@ -1,0 +1,273 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\newcommand{\abstext}[4][base west]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=#1,inner sep=0pt] at ([shift={(#2,-#3)}]current page.north west){#4};\end{tikzpicture}}
+\newcommand{\F}[3]{\absfig{#1pt}{#2pt}{\includegraphics{figs/#3.pdf}}}
+\newcommand{\kin}{E_{\text{kin}}}
+\begin{document}
+\setlength{\parskip}{0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\emergencystretch=12pt\let\oldvec\vec\renewcommand{\vec}[1]{{\vphantom{#1}\smash{\oldvec{#1}}}}
+
+\vspace*{-20.9pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Gauss Gun}
+\end{center}
+\vspace{1.9pt}
+
+A Gauss gun is a device that converts electromagnetic energy into the kinetic energy of a ferromagnetic projectile. In practice this mechanism has a low efficiency ($\sim 1\%$), so it has no applications in science and technology; however, it is widely used as a visual demonstration of the properties of ferromagnets because of the simplicity and safety of the setup. In this problem we will consider the simplest type of Gauss gun: the interaction of a chain consisting of a permanent magnet (NdFeB) and steel balls with a steel ball striking it. The configuration of the magnetic field before the collision differs from that after the collision, so part of the difference in magnetic energy is converted into the kinetic energy of the ball that flies off after the interaction. Thus, the ball flying off has a considerably higher speed than the incoming one.\F{86}{223}{f1}
+
+\vspace{276.7pt}
+\hspace*{15pt}\textbf{Equipment:}
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=3.9pt, parsep=0pt]
+\item Aluminium channel.
+\item Hall sensor (sensitivity $\frac{dU}{dB} = 31.25~\mathrm{V/T}$) with an attachment.
+\item Plastic container for catching the balls.
+\item Masking tape.
+\item Stand with a clamp and holder -- 2 pcs.
+\item Ruler
+\item Banana--banana lead -- 2 pcs.
+\item Additional holder for supporting the angle.
+\item Sheet of carbon paper.
+\item Sheet of A3 graph paper for measurements -- 3 pcs.
+\item Vernier caliper.
+\item 5 rubber tubes of different lengths.
+\item Cylindrical spirit level.
+\item Ball magnet, diameter $10~\mathrm{mm}$.
+\item Steel ball, gauge $10~\mathrm{mm}$, mass $M = 4.17~\mathrm{g}$ -- 5 pcs.
+\item Tape measure.
+\item Multimeter
+\item Piece of pencil.
+\end{enumerate}
+
+\newpage
+\vspace*{-8.1pt}
+\noindent In this problem the steel balls may be considered uniform, $\mu_{\text{st}}\gg 1$. Assume that the magnetization of the ball magnet is constant in time and does not depend on the external magnetic field.\\
+\emph{Attention! No error estimation is required in this problem.}\\
+\emph{Attention! Parts \textbf{C} and \textbf{D} are practically independent of the other parts.}
+
+\par\vspace{10.30pt}\qbox{*}{\emph{Attention! If your steel ball rolls under someone else's table, you are forbidden to retrieve it! Spare balls and magnets will not be issued!}\\
+For making ANY marks on the aluminium channel you will receive a penalty point.\\
+For losing ANY equipment, except for the balls or the magnet, you will receive a penalty point.\\
+For deliberately changing the angle of the aluminium channel you will be disqualified.}{-2}
+
+\par\vspace{0.30pt}\parthead{Part A. Calibration of the setup (2.3 points)}
+\vspace{-5.6pt}\noindent In this part of the problem the rolling of a steel ball along the aluminium channel is studied. Assemble the setup as shown in the figure below. Set the height of the horizontal section $h$ to approximately $24~\mathrm{cm}$.\F{195}{270}{f2}
+
+\par\vspace{147.10pt}\qbox{A1}{State the value of $h$. Determine the angle of inclination $\alpha$ of the setup.}{0.1}
+
+When it falls on the matte side of the sheet of carbon paper, the ball leaves a clear point mark; in this way the landing point of the ball can be determined.
+
+\par\vspace{0.10pt}\qbox{A2}{Measure the dependence of the flight range $l$ on the length $L$ of the inclined section of the ball's path in the range from 0 to $70~\mathrm{cm}$ for 5 values of $L$. Repeat each measurement at least 3 times.\\
+All measurements of $l$ must be taken from the marks left by the ball landing on the A3 sheets. The A3 sheets must be handed in at the end of the work.}{1.0}
+
+We will assume that when the ball passes the corner of the channel, it loses a fraction $\gamma < 1$ of its kinetic energy.\F{250}{556}{f3}
+
+\par\vspace{70.50pt}\qbox{A3}{Obtain a theoretical expression relating the quantities $l$ and $L$. Assume that the ball always moves along the channel without slipping and that the angle between the generatrices of the channel is a right angle. Express the answer in terms of $h, \alpha, \gamma, l, L$}{0.4}
+
+\par\vspace{5.70pt}\qbox{A4}{Using the result of the previous question, plot the graph of the dependence of $l$ on $L$ in coordinates in which it will be linear.}{0.6}
+
+\par\vspace{6.40pt}\qbox{A5}{Find the slope of the graph plotted in the previous question. Determine the loss coefficient $\gamma$.}{0.2}
+
+\newpage
+\vspace*{-27.7pt}
+\par\vspace{5.70pt}\parthead{Part B. Energy of the ``shot'' (3.3 points)}
+\vspace{-5.6pt}\noindent Let us now proceed directly to studying the mechanism of the Gauss gun. To do this, place the magnet and two steel balls attached to it from behind on the horizontal section of the channel (see figure).
+
+\emph{Note.} Do not place the gun near the clamp of the stand, since its influence can distort your results. Place the gun at the very edge of the channel.\F{180}{128}{f4}
+
+\par\vspace{135.10pt}\qbox{B1}{Measure the dependence of the flight range $l'$ of the outgoing ball on the length $L$ of the inclined section of the path of the incoming ball. \textbf{Make the measurements for the same values of $L$ that you used in part A. For each value of $L$ make at least 5 measurements of $l'$.}\\
+All measurements of $l$ must be taken from the marks left by the ball landing on the A3 sheets.}{2.0}
+
+Next we will study the influence of the initial speed on the increase in the kinetic energy $\kin$ of the translational motion of the ``projectile'' after the interaction with the gun. Since there is a one-to-one relation between $\kin$ and $l$, from now on we will describe all energies in terms of the quantities $l$ and $l'$.
+
+\par\vspace{0.10pt}\qbox{B2}{Obtain an expression for the dependence $\kin(l)$.}{0.3}
+
+\par\vspace{6.30pt}\qbox{B3}{Using the results of questions \textbf{A2} and \textbf{B1}, calculate the increase $\Delta \kin$ in the kinetic energy of the translational motion of the projectile obtained in the interaction with the gun, for each experimental value. Calculate the energy using the formula obtained in the previous question, dropping the constant factors in front of the function of $l$.}{0.4}
+
+The Gauss gun works due to the difference between the magnetic energies of the initial and final states. Let $W_1$ denote the work done by the magnetic field of the gun on the ball striking it ($W_1>0$), and $W_2$ the work done by the magnetic field of the gun on the ball that flies off as a result of the ``shot'' ($W_2<0$).
+
+In addition, part of the energy is dissipated in the impact. This fact can be taken into account by introducing the coefficient $\beta$, the fraction of the kinetic energy of the translational motion of the ball that is lost in the impact. The quantities $W_1$ and $W_2$ do not depend on the initial speed of the incoming ball.
+
+We introduce the notation $\Delta E_{max} = W_1(1-\beta)+W_2$.
+
+\par\vspace{12.70pt}\qbox{B4}{Plot the graph of the dependence of $\Delta \kin$ on $l$ in coordinates in which it will be linear.}{0.4}
+
+\par\vspace{6.30pt}\qbox{B5}{Using the graph from question \textbf{B4}, determine the value of $\beta$, as well as the maximum possible increase in kinetic energy $\Delta E_{max}$ observable in the experiment.}{0.2}
+
+\par\vspace{0.20pt}\parthead{Part C. Induced field (5.0 points)}
+\vspace{-5.6pt}\noindent In this part of the problem we will determine the magnetic moment of the ball magnet and study the field induced in a steel ball. Position the aluminium channel so that its long part is horizontal, and fix the Hall sensor in it with tape. A special holder will allow you to keep the sensitive part of the Hall sensor on the axis of the balls.
+
+\emph{Note:} do not make measurements at a voltage across the Hall sensor $> 200~\mathrm{mV}$. In a substance with magnetization $\vec{M}$ the following relation holds:
+\[\vec{B}=\mu_0(\vec{H}+\vec{M})\]
+
+\newpage
+\vspace*{-16.6pt}
+\par\vspace{57.00pt}\qbox{C1}{Using the Hall sensor, measure the field of the magnet for 5 values of $s$.\F{200}{52}{f5}}{0.3}
+
+The field outside a uniformly magnetized ball is equivalent to the field of a point dipole $\vec{m}$ located at its centre. Here $\vec{m}=\int\vec{M}\, dV$, where $\vec{M}$ is the magnetization vector.
+
+\par\vspace{1.00pt}\qbox{C2}{State the dimensions of the quantities $m$ and $M$ in SI units.}{0.1}
+
+\par\vspace{5.80pt}\qbox{C3}{Obtain the theoretical form of the dependence $B(s)$. Express the answer in terms of the quantities $\mu_0, m, s$, where $m$ is the magnetic moment of the ball magnet provided. State the direction of the magnetic field at the point where the sensor is located.}{0.3}
+
+\par\vspace{5.30pt}\qbox{C4}{Using the results of the two previous questions, plot the graph of the dependence $B(s)$ in coordinates in which it will be linear. Determine the magnetization $M$ of the magnet.}{0.6}
+
+\emph{Note.} The typical value of the magnetization of neodymium magnets is $1.5\cdot 10^6$ SI units.
+
+If a steel ball is placed at a distance $x$ from the magnet (the distance between their centres), then a field is induced outside the ball that is, to good accuracy, equivalent to the field of a point dipole located NOT necessarily at its centre. The induced field can be measured as follows: by the superposition principle the fields of the magnet and the steel ball add up, so by subtracting from the total field the field of the magnet measured separately at \textbf{the same distance from the sensor} (it is enough to remove the tube with the steel ball after measuring the total field and record the new value), we obtain the induced field.
+
+For a neodymium magnet $|\mu-1|\ll 1$, so external fields do not affect its magnetization.\F{160}{407}{f6}
+
+\par\vspace{85.50pt}\qbox{C5}{For each tube, measure the value of $x$ with the vernier caliper. Also, for each tube obtain the dependence $B_{\text{ind}}(s)$, taking at least 5 experimental points.}{1.5}
+
+\par\vspace{6.70pt}\qbox{C6}{For each tube, using the results of the previous question, determine by the least squares method the dipole moment $m'$ induced in the steel ball. Graphs need NOT be plotted.\\
+Choose a linearization such that a shift of the position of the dipole induced in the steel ball (i.e. a constant shift of $s$) does not affect the linearity.}{0.5}
+
+Next, let us study theoretically the dipole moment induced in the steel ball.
+
+\par\vspace{1.50pt}\qbox{C7}{Write down the boundary conditions for the vectors $\vec{B}$ and $\vec{H}$ at the steel--air boundary. Using the boundary conditions, obtain the relation between the angles that the magnetic induction vectors $\vec{B}$ make with the normal to the surface in both media. The relation obtained may contain the specified angles and $\mu_{\text{steel}}$.\\
+Obtain an expression for the angle between the magnetic induction vector and the normal in air in the limit $\mu_{\text{steel}}\gg 1$.}{0.4}
+
+With a correct substitution of quantities, magnetostatics is equivalent to electrostatics, so we can apply the well-known methods of solving electrostatic problems.
+
+\par\vspace{-0.00pt}\qbox{C8}{What type of substance corresponds to $\varepsilon \gg 1$ in electrostatics?}{0.1}
+
+\newpage
+\vspace*{-16.6pt}
+\par\vspace{5.70pt}\qbox{C9}{At a distance $y>R$ from a ferromagnetic sphere of radius $R$ there is a magnetic charge $q_m$. The external field created by the ferromagnetic sphere is equivalent to a system of magnetic charges.\\
+Describe the equivalent system of magnetic charges for this situation (find their magnitudes and positions).\\
+\emph{Note.} A magnetic charge $q_m$ creates a magnetic field $\vec{B}$ at the point with radius vector $\vec{r}$ according to the law:
+\[\vec{B}=\dfrac{\mu_0q_m}{4\pi r^3}\vec{r}\]\vspace*{-10pt}}{0.2}
+
+When the steel ball is in the field of a point magnetic dipole, a system of magnetic charges $q_{m,i}$ is induced in it, whose field at large distances from it is characterized by the dipole moment:
+\[\vec{m}=\sum_i q_{m,i}\vec{r_i}\]
+\noindent We will assume that this dipole moment is located at the centre of the ball.
+
+\par\vspace{16.80pt}\qbox{C10}{Obtain an expression for the magnetic moment $m'$ induced in a steel ball of radius $R$ when it is at a distance $x$ from the magnetic dipole $m$.}{0.2}
+
+\par\vspace{5.80pt}\qbox{C11}{Using the dependence obtained in the previous question, linearize the results of the measurements in question \textbf{C6} and plot its graph. Find the parameters of the straight line and compare them with the theoretical values.}{0.8}
+
+\par\vspace{0.30pt}\parthead{Part D. Analysis of the efficiency of the gun (2.4 points)}
+\vspace{-5.6pt}\noindent A ferromagnetic ball in an external uniform magnetic field $\vec{B}_0$ acquires a dipole moment:
+\[\vec{m}=\dfrac{4\pi R^3}{\mu_0}\vec{B}_0.\]
+Further, assume that the steel ball acquires such a magnetic moment as if it were in a uniform magnetic field equal to the external field at its centre. Within this problem this approximation is equivalent to the one considered at the end of part \textbf{C}.
+
+\par\vspace{10.30pt}\qbox{D1}{In a steel ball located at a distance $s_1=2R$ from a dipole with dipole moment $m$, a dipole moment $t_1m$ is induced, and at a distance $s_2=4R$ a moment $t_2m$. Determine $t_1$ and $t_2$. The steel balls do not affect the dipole $m$!\F{215}{503}{f7}\par\vspace{180pt}}{0.2}
+
+\par\vspace{12.10pt}\qbox{D2}{Obtain expressions for the induced dipole moments $m_1$, $m_2$ in the ball--magnet--ball system and $m_3$, $m_4$ in the ball--ball--magnet system. Express the answer in terms of $m$.\\
+\emph{Note.} Do not forget to take into account the influence of the balls on each other.}{0.6}
+
+\newpage
+\vspace*{-16.6pt}
+\par\vspace{168.90pt}\qbox{D3}{Obtain an expression for the magnetic induction $B(x)$ of the ball--ball--magnet system at a distance $x$ from the centre of the magnet. Express the answer in terms of $m,\mu_0, x, R$.\F{160}{55}{f8}\abstext[base east]{251.8pt}{86.8pt}{ball--magnet--ball:}\abstext[base east]{251.8pt}{171.8pt}{ball--ball--magnet}\F{135}{270}{f9}}{0.3}
+
+\par\vspace{107.40pt}\qbox{D4}{Obtain an expression for the magnetic induction $B(x)$ of the ball--magnet--ball system at a distance $x$ from the centre of the magnet. Express the answer in terms of $m,\mu_0, x, R$.\F{150}{416}{f10}}{0.3}
+
+\vspace{101.8pt}
+\emph{Note.} The following integrals may be needed for the next questions:
+\[\int\limits_4^\infty \left(\dfrac{1}{x^3}+\dfrac{A}{(x-2)^3}+\dfrac{B}{(x+2)^3}\right)\cdot \left(\dfrac{1}{x^4}+\dfrac{A}{(x-2)^4}+\dfrac{B}{(x+2)^4}\right)\mathrm{d}x=5.58 \cdot 10^{-8}\cdot (27+8A+216B)^2\]
+\[\int\limits_2^\infty \left(\dfrac{1}{x^3}+\dfrac{A}{(x+2)^3}+\dfrac{B}{(x+4)^3}\right)\cdot \left(\dfrac{1}{x^4}+\dfrac{A}{(x+2)^4}+\dfrac{B}{(x+4)^4}\right)\mathrm{d}x=5.58 \cdot 10^{-8}\cdot \left(27\cdot(8+A)+8B\right)^2\]
+
+\par\vspace{2.80pt}\qbox{D5}{Obtain an expression for the work $W_1$ done by the magnetic field of the gun on the incoming ball in the form of an integral of the force acting on it. Obtain the coefficient in front of the functional part in numerical form. Express the answer in terms of $\mu_0, R, m$.}{0.3}
+
+\par\vspace{5.80pt}\qbox{D6}{Obtain an expression for the work $W_2$ done by the magnetic field of the gun on the outgoing ball in the form of an integral of the force acting on it. Obtain the coefficient in front of the functional part in numerical form. Express the answer in terms of $\mu_0, R, m$.}{0.3}
+
+\par\vspace{5.80pt}\qbox{D7}{Using the expressions for $W_1$, $W_2$ and the values of $\beta$, $m$, $R$, determine the theoretical value of $\Delta E_{max}$.}{0.4}
+
+\end{document}

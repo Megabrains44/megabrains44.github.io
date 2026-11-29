@@ -1,0 +1,174 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\parskip}{0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\emergencystretch=12pt\let\oldvec\vec\renewcommand{\vec}[1]{{\vphantom{#1}\smash{\oldvec{#1}}}}
+
+\vspace*{-21.3pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Josephson Effect}
+\end{center}
+\vspace{0pt}
+
+\absfig{445pt}{88pt}{\includegraphics{figs/f1.pdf}}%
+\absfig{425.2pt}{163.6pt}{\parbox[t]{150pt}{\raggedright $S_1$, $S_2$ -- superconductors,\\ $I$ -- insulator}}%
+\absfig{425pt}{325pt}{\includegraphics{figs/f2.pdf}}%
+\parshape 10 0pt 364.1pt 0pt 364.1pt 0pt 364.1pt 0pt 364.1pt 0pt 364.1pt 0pt 364.1pt 0pt 364.1pt 0pt 364.1pt 0pt 364.1pt 0pt 496.1pt
+A superconductor is a substance through which current can flow at zero voltage without energy losses. It turns out that if two superconductors are separated by a thin layer of a non-superconducting substance (for example, of a normal metal with finite resistance or of an insulator), then a current can still flow through such a layer without resistance, provided that it does not exceed a certain critical value. Such a system, consisting of two superconductors separated by a non-superconducting interlayer, is called a Josephson junction, and the effect of current flowing through such a junction without energy losses is called the Josephson effect. This effect was predicted theoretically by Josephson in 1962 and was soon discovered experimentally. The Josephson effect has several important practical applications, in particular a sensor for measuring magnetic fields and a voltage standard.
+
+The state of a superconductor is specified by the complex number $\Delta = |\Delta|e^{i\theta}$; the square of the modulus of this number gives the concentration of electrons in the superconducting state. The magnitude of the superconducting current through the junction is determined by the phase difference $\varphi = \theta_2-\theta_1$ of these two superconductors. In the simplest case, which will be studied in this problem, the dependence has the form
+\[I_s = I_c\sin\varphi.\]
+\noindent Here the constant $I_c$ is the critical current, which depends on the material and the dimensions of the junction.
+
+\parshape 1 0pt 344.3pt
+If a current greater than $I_c$ is passed through the junction, a voltage $V$ appears across it, and the total current is equal to the sum of the normal current $I_n = V/R$ and the superconducting current. In this case the phase difference changes with time; its change is described by the equation
+\[2eV = \hbar\dot{\varphi}.\]
+\noindent Here $e$ is the electron charge and $\hbar$ is the Planck constant. Below, for writing equations it is convenient to use the combination $\Phi_0 = \pi\hbar/e$, which has the dimension of magnetic flux,
+\[V = \frac{\Phi_0}{2\pi}\dot{\varphi}.\]
+
+\noindent In addition, charges can accumulate at the edges of the junction; they can be taken into account by means of a capacitor connected in parallel to the junction. Thus, in our model the equivalent circuit of the junction consists of an ideal junction (through which current flows without resistance), a resistor $R$ and a capacitor $C$ connected in parallel, the voltages across which are given by the formula above.
+
+\par\vspace{19.10pt}\parthead{Part A. Junction without capacitance (5.3 points)}
+\vspace{-5.6pt}\noindent In this part we will consider the behaviour of the Josephson junction without taking its capacitance into account, so the capacitor in the equivalent circuit can be replaced by a break in the circuit.
+
+\par\vspace{0.60pt}\qbox{A1}{Let a constant voltage $V$ be applied to the junction. The initial value of the current is zero. Determine the dependence of the current on time $I(t)$. Express the answer in terms of $\Phi_0$, $V$, $I_c$, $R$.}{0.5}
+
+\par\vspace{6.50pt}\qbox{A2}{Let a constant current $I > I_c$ be passed through the junction. Write down the differential equation for $\varphi(t)$.}{0.5}
+
+\par\vspace{17.90pt}\qbox{A3}{Differentiate the equation with respect to time. Eliminate the phase from the equation and obtain an expression for $\dot{V}(t)^2$ in terms of $V$, $I$ and the parameters of the system.}{0.7}
+
+\par\vspace{4.10pt}\qbox{A4}{In the previous equation change to the variable $u = 1/V$; express $\dot{u}^2$ in terms of $u$, $I$ and the parameters of the system.}{0.3}
+
+\par\vspace{-1.50pt}\qbox{A5}{You should obtain an equation analogous to the law of conservation of energy for oscillations of a harmonic oscillator. Determine the frequency of oscillations $\omega$, the value $u_0$ about which the oscillations occur, and the amplitude of oscillations $A$.}{0.8}
+
+\newpage
+\enlargethispage{14pt}
+\vspace*{-16.6pt}
+\par\vspace{5.70pt}\qbox{A6}{Write down the dependence $V(t)$. Assume that at $t = 0$ the value of $V(t)$ has a minimum.}{0.2}
+
+\par\vspace{3.20pt}\qbox{A7}{Sketch qualitative graphs of the dependence $V(t)$ for the cases $I = 1.1I_c$ and $I= 3 I_c$; indicate the coordinates of the characteristic points.}{0.6}
+
+\par\vspace{2.80pt}\qbox{A8}{Find the mean (time-averaged) value of the voltage across the junction. Express the answer in terms of $R$, $I$, $I_c$.}{0.8}
+
+\vspace{-2.6pt}Let no current flow through the junction initially. We connect a source to it and slowly increase the value of the current flowing through the junction from zero to some value $I< I_c$. The change of the phase in such a process will also be slow, so the normal component of the current through the junction can be neglected. Hence there will be no energy losses either, and all the work of the source will go into increasing the energy of the Josephson junction.
+
+\par\vspace{-0.20pt}\qbox{A9}{Determine the dependence of the energy $E(\varphi)$ of the Josephson junction on the phase difference $\varphi$ across it. The answer may also contain $\Phi_0$ and $I_c$. Assume that $E(0) = 0$.}{0.7}
+
+\par\vspace{3.30pt}\qbox{A10}{For a typical Josephson junction the critical current is $I_c = 0.5~\mathrm{mA}$ and the resistance is $R = 0.7 ~\Omega$. The fundamental constants are $e = 1.602 \times 10^{-19}~\mathrm{C}$, $\hbar = 1.055 \times 10^{-34}~\mathrm{J \cdot s}$. Find the numerical value of the energy of the Josephson junction $E(\pi)$ and the frequency of the voltage oscillations for a constant current through the junction $I = 2 I_c$.}{0.2}
+
+\par\vspace{-1.50pt}\parthead{Part B. Junction with capacitance (1.5 points)}
+\vspace{-5.6pt}\noindent In this part we will consider the behaviour of the junction taking its capacitance into account.
+
+\par\vspace{0.40pt}\qbox{B1}{Let a constant current $I$ flow into the junction (see the figure in the introduction to the problem). Write down the differential equation describing the change of the phase difference $\varphi$. The answer may also contain $\Phi_0$, $R$, $C$, $I_c$.}{0.3}
+
+\par\vspace{2.90pt}\qbox{B2}{Let the external current be zero and the phase difference $\varphi \ll 1$. In this case $\varphi$ (and hence the other quantities characterizing the junction) will perform damped oscillations. Determine the frequency of oscillations $\omega_p$.}{0.6}
+
+\par\vspace{3.70pt}\qbox{B3}{Determine the quality factor $Q$ of the oscillating system from the previous question. For what values of the capacitance are oscillations possible in the system, rather than damped motion?}{0.6}
+
+\par\vspace{-1.50pt}\parthead{Part C. Superconducting quantum interferometer (1.2 points)}
+\vspace{-5.6pt}\parshape 1 0pt 315.9pt\noindent\absfig{396pt}{531pt}{\includegraphics{figs/f3.pdf}}Consider a pair of Josephson junctions arranged as in the circuit in the figure. These junctions are formed by two superconductors separated by two layers of insulators so that a ring is formed. A coil creating the magnetic flux $\Phi$ is located at the centre of the ring. Because of the magnetic field, the phase inside the conductor begins to depend on the coordinates, so the phase differences across the two junctions $a$ and $b$ are different. If $\varphi_a$ and $\varphi_b$ are the phase differences across these junctions, they are related to the magnetic flux $\Phi$ by
+\[\varphi_a-\varphi_b = 2\pi\frac{\Phi}{\Phi_0}.\]
+\noindent Such a device is called a superconducting quantum interferometer (SQUID, superconducting quantum interference device).
+
+\par\vspace{1.60pt}\qbox{C1}{Let the critical currents through the junctions be $I_{ac}$ and $I_{bc}$ respectively. Then the maximum superconducting current $I$ that can flow through such a junction will depend on the magnetic flux through the interferometer. Determine this maximum value $I_0$, and also the cosines of the phase differences $\varphi_a$, $\varphi_b$ at which this maximum is reached. Express the answer in terms of $I_{ac}$, $I_{bc}$, $\Phi$, $\Phi_0$. Your answers must not contain inverse trigonometric functions.}{1.2}
+
+If the current through the interferometer exceeds the maximum value found in the previous question, a voltage appears across the interferometer, as in the case of a single junction. By studying the behaviour of this voltage, magnetic fields can be measured with extremely high accuracy.
+
+\end{document}

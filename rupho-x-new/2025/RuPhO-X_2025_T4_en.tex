@@ -1,0 +1,245 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\newcommand{\rel}{\text{rel}}
+\begin{document}
+\setlength{\parskip}{0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\emergencystretch=12pt\let\oldvec\vec\renewcommand{\vec}[1]{{\vphantom{#1}\smash{\oldvec{#1}}}}
+
+\vspace*{-20.9pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Rising Bubbles}
+\end{center}
+\vspace{1.9pt}
+
+When observing air bubbles rising in a liquid, one can notice that their shape depends very strongly on the volume of air inside the bubbles and can be either close to spherical or resemble a thin disc. This problem is devoted to the study of the shapes of air bubbles rising in a liquid. In solving the problem we adopt the following model of the phenomenon:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=4pt, itemsep=4pt, parsep=0pt]
+\item unless stated otherwise, all moving bodies have a shape that differs only slightly from spherical;
+\item the compressibility and viscosity of the liquid can be neglected;
+\item the gravitational field can be neglected in parts \textbf{A} and \textbf{B}.
+\end{itemize}
+
+\par\vspace{0.00pt}\parthead{Part A. Well-forgotten old things (5.0 points)}
+\vspace{-5.6pt}\noindent Consider a ball of radius $R$ moving with velocity $\vec{v}_0$ in an infinite volume of incompressible liquid of density $\rho$ with zero viscosity. The ball sets the liquid in motion. Recall that the gravitational field can be neglected. The motion of the liquid is characterized by the quantity $\mu$, called the added mass. The following characteristics of the moving liquid are related to the added mass:
+\begin{enumerate}[leftmargin=33pt, labelsep=6pt, topsep=2pt, itemsep=4pt, parsep=0pt]
+\item If the ball moves in the liquid with velocity $\vec{v}_0$, then the kinetic energy $E_k$ of the liquid surrounding the ball is given by the expression: \[E_k=\cfrac{\mu v_0^2}{2}.\]
+\item If the ball moves in the liquid with velocity $\vec{v}_0$, then the momentum $\vec{p}$ of the liquid surrounding the ball is given by the expression \[\vec{p}=\mu\vec{v_0}.\]
+\end{enumerate}
+\vspace{10pt}
+\noindent Let $\vec{r}$ be the radius vector drawn from the centre of the ball to an arbitrary point in space, and $\vec{v}(\vec{r})$ the velocity of the corresponding small portion of the liquid in the laboratory frame of reference. In solving the problem you will need Thomson's theorem, which states that if an initially stationary incompressible liquid with zero viscosity is set in motion, then the circulation of the velocity vector of the liquid around any closed contour that does not cross the surfaces of the bodies moving in the liquid is zero, which can be written as follows: \[\oint_l\vec{v}d\vec{l}=0{.}\]
+\noindent In questions \textbf{A1} - \textbf{A9} we will solve the problem in in the frame of reference attached to the ball. The velocity of the liquid in this frame of reference will be denoted by $\vec{v}_{\rel}$.
+
+\par\vspace{23.00pt}\qbox{A1}{What is the flux of the relative velocity vector of the liquid through an arbitrary closed surface that does not cross the surface of the ball? Justify your answer.\\
+\emph{Note:} the flux of the relative velocity vector of the liquid through a closed surface is the quantity $\Phi$ defined by the expression: \[\Phi=\oint_S\vec{v}_\rel\bigl(\vec{r}\bigr)d\vec{S}{.}\]\vspace*{-10pt}}{0.3}
+
+\par\vspace{2.40pt}\qbox{A2}{What is the normal component of the velocity of the liquid ${v}_{\rel,n}$ in the frame of reference attached to the ball?}{0.1}
+
+\par\vspace{6.60pt}\qbox{A3}{What is the relative velocity of the liquid $\vec{v}_{\infty}$ at an infinite distance from the ball?}{0.1}
+
+\par\vspace{7.20pt}\qbox{A4}{Consider a superconducting body placed in a uniform magnetic field with induction $\vec{B}_0$. Write down the expression for the circulation of the magnetic field $\vec{B}(\vec{r})$ around a contour that does not cross the surface of the superconductor, and the expression for the flux of the magnetic field through a closed surface that does not cross the surface of the superconductor. Also state the boundary conditions for the magnetic field at the boundary of the body and at an infinite distance from it.}{0.4}
+
+\newpage
+
+\vspace*{-16.6pt}
+\par\vspace{6.90pt}\qbox{A5}{Let us place a superconducting ball of radius $R$ in a uniform magnetic field with induction $\vec{B_0}$. Find the magnetic induction $\vec{B}(\vec{r})$ everywhere in space outside the ball. Express the answer in terms of $\vec{B_0}, \vec{r}$ and $R$.}{0.8}
+
+\par\vspace{6.30pt}\qbox{A6}{Using the results of the previous questions, find the dependence $\vec{v}_{\rel}(\vec{r})$.}{0.2}
+
+Since the ball moves in the liquid with constant velocity, the motion of the liquid in the frame of reference of the ball is steady. This makes it possible to obtain the pressure distribution on the surface of the ball.
+
+\par\vspace{0.60pt}\qbox{A7}{Consider the steady flow of an incompressible liquid with zero viscosity through a thin tube. Let $p$ be the pressure in the liquid, $\varphi$ the potential energy per unit mass of the liquid, and $v$ the flow velocity in the tube.\\
+Using the laws of conservation of energy and mass, show that for all points of the tube the following relation (Bernoulli's equation) holds: \[\varphi  + \frac{p}{\rho} + \frac{ v_\rel^2}{2} = const\]\vspace*{-10pt}}{0.4}
+
+Let $\theta$ be the angle between the radius vector $\vec{r}$ and the velocity $\vec{v_0}$.
+
+\par\vspace{-1.50pt}\qbox{A8}{Assuming that the pressure at an infinite distance from the ball is $p_0$, find the dependence $p(\theta)$ on the surface of the ball. Express the answer in terms of $p_0$, $\rho$, $v_0$, $\theta$.}{0.6}
+
+\par\vspace{5.80pt}\qbox{A9}{Calculate the resultant of the pressure forces acting on the surface of the ball. Express the answer in terms of $\vec{v_0}$, $R$, $\rho$.}{0.4}
+
+Let us return to the laboratory frame of reference. In the laboratory frame the velocity of the liquid at the point with radius vector $\vec{r}$ is $\vec{v}(\vec{r})$
+
+\par\vspace{0.40pt}\qbox{A10}{Find the velocity distribution of the liquid $\vec{v}(\vec{r})$ in the laboratory frame of reference.}{0.1}
+
+\par\vspace{6.30pt}\qbox{A11}{What is the kinetic energy of the liquid $E_k$ in the laboratory frame of reference? Express the answer in terms of $\rho$, $R$, $v_0$.}{0.8}
+
+\par\vspace{5.60pt}\qbox{A12}{Find the added mass $\mu$. Express the answer in terms of $\rho$, $R$.}{0.2}
+
+If you could not solve the previous question, you may assume $\mu = \frac{4}{3}\pi R^3\rho$ in what follows.
+
+\par\vspace{1.50pt}\qbox{A13}{Consider a ball moving with velocity $\vec{v}_0$ and acceleration $\vec{a}_0$. Using the expression for the momentum $\vec{p}$ of the liquid, obtain an expression for the force $\vec{F}$ exerted on the ball by the liquid. Express the answer in terms of $\rho$, $R$ and $\vec{a}_0$.}{0.3}
+
+Since a bubble is not a rigid body, it will be deformed as a result of the motion. In what follows, consider its deformation to be small.
+
+Consider the motion of a bubble with surface tension coefficient $\sigma$ at velocity $v_0$. Assume that all the expressions obtained in the previous questions are applicable. The pressure inside the bubble is the same everywhere and equal to $p_{in}$.
+
+\par\vspace{0.00pt}\qbox{A14}{Obtain the dependence of the curvature $K$ of the bubble surface on the angle $\theta$. Use $p_{in}$, $p_0$, $\rho$, $\theta$ and $v_0$.\\
+\emph{Note:} the curvature $K$ of a surface is the sum of the reciprocals of the principal radii of curvature: \[K=\frac{1}{R_1}+\frac{1}{R_2}\]
+It is related to the Laplace pressure by: \[\Delta p = \sigma K\]\vspace*{-10pt}}{0.3}
+
+\newpage
+
+\vspace*{-27.7pt}
+\par\vspace{5.70pt}\parthead{Part B. Effect of velocity on bubble deformation (2.5 points)}
+\vspace{-5.6pt}\noindent Consider the ellipsoid obtained from an ellipse with semi-major axis $a$ and semi-minor axis $b$ by rotation about the minor axis. We denote the axis of rotation by $y$.
+
+This figure can be obtained by compressing a sphere of radius $a$ along the $y$ axis with the coefficient $k$, where $k = b/a$. Let us find the curvature of the surface of the resulting figure at an arbitrary point $A'$, which before compression corresponded to the point $A$ and the angle $\theta$ measured from the $y$ axis.\absfig{110pt}{140pt}{\includegraphics{figs/f1.pdf}}
+
+\vspace{190pt}
+It can be shown that in the plane $(x, y)$ the radius of curvature of the ellipsoid is:
+\[R_1(\theta)= \frac{a}{k} \cdot (\cos^2{\theta} + k^2 \sin^2{\theta})^\frac{3}{2},\]
+\noindent and in the plane containing the normal to the ellipsoid at the point $A'$ and perpendicular to the plane $(x, y)$, the radius of curvature of the ellipsoid is:
+\[R_2(\theta) = \frac{a}{k} \sqrt{\cos^2{\theta} + k^2 \sin^2{\theta}}.\]
+Since $K(\theta)$ in part \textbf{A} was derived under the assumption that the drop is a sphere, the deviations from a sphere must be small. This means that $k = 1-\varepsilon$, where $\varepsilon \ll1$. Also assume that $a \approx R$, where $R$ is the radius of the bubble that we used in part \textbf{A}.
+
+\par\vspace{-1.30pt}\qbox{B1}{Taking into account that $\varepsilon$ is small, the quantities $R_1$ and $R_2$ can be represented in the form:
+\[R_1(\theta)\approx R(1+A_1\varepsilon-B_1\varepsilon\sin^2\theta)\qquad R_2\approx R(1+A_2\varepsilon-B_2\varepsilon\sin^2\theta){.}\]
+Find $B_1$ and $B_2$. In what follows, the terms $A_1\varepsilon$ and $A_2\varepsilon$ can be neglected.\\
+If you could not solve this question, you may assume below that $B_1=B_2=1$. This does not lead to the loss of subsequent points.}{0.6}
+
+\par\vspace{11.90pt}\qbox{B2}{Find the dependence of the curvature of the ellipsoid $K(\theta)$ to first order in $\varepsilon$. Express the answer in terms of $R$, $\theta$.}{0.2}
+
+\par\vspace{6.30pt}\qbox{B3}{What is the value of $\varepsilon$ for the bubble considered in question \textbf{A15}? Express the answer in terms of the bubble velocity $v_0$, the bubble radius $R$, the surface tension coefficient $\sigma$ and the density of the liquid $\rho$.}{0.6}
+
+\par\vspace{5.90pt}\qbox{B4}{What is the eccentricity $e$ of the bubble considered in question \textbf{A15}? Express the answer in terms of the bubble velocity $v_0$, the bubble radius $R$, the surface tension coefficient $\sigma$ and the density of the liquid $\rho$.}{0.3}
+
+\par\vspace{6.40pt}\qbox{B5}{A spherical bubble with initial diameter $d = 2~\mathrm{mm}$ rises in water of density $\rho = 10^3 ~\mathrm{kg}/\mathrm{s}$ and surface tension $\sigma = 72 \cdot 10^{-3} ~\mathrm{N}/\mathrm{m}$. Having made the necessary measurements, calculate the velocity of the bubble in the last three photographs. Also calculate the acceleration of the bubble $a$.}{0.8}
+
+\newpage
+\absfig{51pt}{57pt}{\includegraphics{figs/f2.pdf}}%
+\vspace*{-27.7pt}
+\par\vspace{260.90pt}\parthead{Part C. Dynamics of bubble motion (1.5 points)}
+\vspace{-5.6pt}\noindent In real life, the free-fall acceleration $g$ creates a vertical pressure gradient in the vessel, as a result of which the buoyant (Archimedes) force $F_A$ appears, accelerating the bubble upwards. Initially the bubble is spherical, but in the process of acceleration, according to the theory of the previous question, it begins to flatten.
+
+Newton's second law for an almost spherical bubble takes the following form:
+\[m \vec{a} = m\vec{g} + \vec{F_A} + \vec{F_\mu} + \vec{F_{\text{fr}}},\]
+\noindent where $m$ is the mass of the bubble, which can be neglected, $\vec{F_A}$ is the buoyant force, $\vec{F_\mu}$ is the force exerted on the bubble by the water associated with the added mass of the water, and $\vec{F_\text{fr}}$ is the friction force arising due to turbulence effects. In our model $\vec{F_\text{fr}}$ is well described by the formula $\vec{F_\text{fr}} = -\pi R^2 \rho v \vec{v}$, where $\vec{v}$ is the velocity of the bubble.
+
+The velocity of the bubble is initially zero.
+
+\par\vspace{13.00pt}\qbox{C1}{What is its acceleration $a$ at the initial moment of time? Express the answer in terms of $g$.}{0.6}
+
+\par\vspace{5.90pt}\qbox{C2}{Find the terminal velocity of the bubble $v_{\max}$. What is $\varepsilon$ at the terminal velocity? Express the answers in terms of $R$, $g$, $\rho$ and $\sigma$.}{0.3}
+
+\par\vspace{5.90pt}\qbox{C3}{Calculate the numerical values of $v_{\max}$ and $\varepsilon$ for $\rho = 10^3~ \mathrm{kg}/\mathrm{m}^3$, $\sigma = 72 \cdot 10^{-3} ~\mathrm{N}/\mathrm{m}$, $g =10 ~\mathrm{m}/ \mathrm{s}^{2}$ and $R = 1~\mathrm{mm}$. Is the chosen model applicable for the given radius?}{0.6}
+
+\newpage
+
+\vspace*{-27.7pt}
+\par\vspace{5.70pt}\parthead{Part D. A cool jellyfish-like bubble (2.0 points)}
+\vspace{-5.6pt}\noindent In bubbles of large volume the surface tension force is weaker than in small ones, so their shape on reaching a constant velocity is far from spherical.\absfig{179pt}{113pt}{\includegraphics{figs/f3.pdf}}
+
+\vspace{319.7pt}
+In the general case the shape of the bubbles shown in the figure above is modelled by computer. However, in the previous parts we were able to study a shape close to spherical: these are bubbles $a$ and $b$. In this part we will study a model applicable to bubbles $m$ and $n$.
+
+We describe the bubble as a segment of a sphere with base radius $r$. The radius of curvature of the bubble, that is, the radius of the sphere, is constant and equal to $R$. The photographs $m$ and $n$ show that the bubbles are almost flat, which means that we can assume $r \ll R$. A point on the surface of the bubble will be characterized by the small angle $\theta$ measured from the centre of curvature. The air pressure inside the bubble is $p_{in}$.\absfig{52pt}{515pt}{\includegraphics{figs/f4.pdf}}
+
+\newpage
+
+\vspace*{-16.6pt}
+\par\vspace{0.00pt}\qbox{D1}{Prove that the water pressure at points on the surface of the bubble is constant.}{0.2}
+
+The streamlines of the water are shown schematically in the figure. We will assume that the velocity distribution of the liquid $\vec{v}_{\rel}(\vec{r})$ above the bubble is exactly the same as in the case of a rigid ball of radius $R$ moving with velocity $v_0$. The free-fall acceleration is $g$.
+
+Let the bubble rise in a deep body of water. The pressure at the surface of the water is equal to atmospheric pressure $p_0$. The distance from the surface of the water to the point $A$ is $h \gg R$.
+
+\par\vspace{0.10pt}\qbox{D2}{Find the dependence of the pressure above the surface of the bubble $p(\theta)$, using $\rho$, $v_0$, $g$, $R$, $\theta$ and $h$.}{1.0}
+
+\par\vspace{6.30pt}\qbox{D3}{Obtain an expression for the terminal velocity of the bubble $v_0$. Calculate its value for $R = 30~\mathrm{cm}$ and $g = 10~\mathrm{m}/\mathrm{s}^2$.}{0.8}
+
+\end{document}

@@ -1,0 +1,206 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\newcommand{\abstext}[4][base west]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=#1,inner sep=0pt] at ([shift={(#2,-#3)}]current page.north west){#4};\end{tikzpicture}}
+\newcommand{\mmol}{~\mathrm{mmol/L}}
+\begin{document}
+\setlength{\parskip}{0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\emergencystretch=12pt\let\oldvec\vec\renewcommand{\vec}[1]{{\vphantom{#1}\smash{\oldvec{#1}}}}
+
+\vspace*{-20.9pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Dynamics of the Membrane Potential (8 points)}
+\end{center}
+\vspace{1.9pt}
+
+A cell is a living object bounded by the cell membrane, which is a double layer of phospholipids. In the cells of the human body there is a voltage between the outer and inner surfaces of the membrane, which is called the \textbf{membrane potential}. In the steady state the potential inside the cell is lower by approximately $60-80~\mathrm{mV}$; this is called the \textbf{resting potential}. The membrane potential plays an important role in the communication of nerve cells. This problem studies the origin of the membrane potential and signal transport in nerve cells. You may need the following values of physical constants:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=4pt, itemsep=4pt, parsep=0pt]
+\item Electron charge $e=1.602\cdot10^{-19}~\mathrm{C}$
+\item Boltzmann constant $k_B=1.381\cdot10^{-23}~\mathrm{J/K}$
+\item Avogadro constant $N_A=6.022\cdot10^{23}~\mathrm{mol}^{-1}$
+\item Vacuum permittivity $\varepsilon_0=8.85\cdot10^{-12}~\mathrm{F/m}$
+\end{itemize}
+\noindent A concentration denoted by the letter $n$ is measured in $\mathrm{m}^{-3}$, and a concentration denoted by the letter $c$ in $\mathrm{mmol/L}$.
+
+\par\vspace{31.00pt}\parthead{Part A. Debye screening length (1.7 points)}
+\vspace{-5.6pt}\noindent Some substances, when dissolved in water, have the property of dissociating, that is, breaking up into positive and negative ions (for example, $\mathrm{NaCl}$ breaks up into $\mathrm{Na^+}$ and $\mathrm{Cl^-}$). Such a solution is called ionized. Before considering the membrane potential, let us study the electrostatic properties of an ionized solution. In such a solution the force of interaction between two charges does not obey Coulomb's law, since the ions are redistributed under the action of the charges, producing a screening effect. The force of interaction between the charges then decreases exponentially with distance.
+
+Consider a small section of the cell membrane as a non-conducting plate of thickness $d$ (Fig.~1). We introduce the $x$ axis perpendicular to the membrane so that it starts at the outer surface and is directed away from the cell. The system is in equilibrium at temperature $T$. The electric field inside the membrane is $\vec E=E_0\hat x$.%
+\absfig{210pt}{426pt}{\includegraphics{figs/f1.pdf}}%
+\abstext[base east]{253pt}{529.5pt}{Inside}%
+\abstext{316.7pt}{529.6pt}{Outside}%
+\abstext[base]{299pt}{653.5pt}{Fig.~1}
+
+\vspace{266.9pt}
+Without loss of generality, let us consider the solution outside the cell. The solution contains several kinds of ions, numbered by the index $i$ from $1$ to $I$. Let the concentration of ions of type $i$ far from the cell be $n_{i0}$, and their charge $q_{i}$. At a large distance from the cell the solution is electrically neutral, that is $\sum\limits_i n_{i0}q_{i}=0$). Let also the modulus of the potential difference between the point $x=0$ and the solution far from the cell be $| V|\ll k_BT/|q_i|$ ($k_B$ is the Boltzmann constant). The relative permittivity of the solution is $\varepsilon$.
+
+\newpage
+
+\vspace*{-16.6pt}
+\par\vspace{0.00pt}\qbox{A1}{Show that the electric field strength can be written as:\[\vec E(x)=E_0\hat xe^{-x/\lambda}.\]The quantity $\lambda$ is called the \textbf{Debye screening length}. Express $\lambda$ in terms of $n_i$, $q_i$, $\varepsilon$, $\varepsilon_0$ and $k_BT$.\\
+\textbf{Hint:} according to the Boltzmann distribution, in thermodynamic equilibrium the concentration $n_i$ of each type of ion depends on the potential energy $U_i$ of these ions according to the law:\[n_i =n_{i0}\exp\left[-\dfrac{Vq_i}{k_BT}\right].\]\vspace*{-10pt}}{1.2}
+
+\par\vspace{8.40pt}\qbox{A2}{Suppose that the extracellular solution is $\mathrm{NaCl}$ with a concentration of $440\mmol$. The relative permittivity of water is $\varepsilon= 81$, $T = 310~\mathrm{K}$. Calculate $\lambda$ in nm and compare your answer with the thickness of the cell membrane $d\approx 5~\mathrm{nm}$.}{0.3}
+
+\par\vspace{5.80pt}\qbox{A3}{Find the charge of the solution ions per unit area of the cell membrane.}{0.2}
+
+If you did everything correctly, you should have found that the Debye screening length is much smaller than the thickness of the cell membrane. This allows us to \textbf{consider the membrane as a parallel-plate capacitor, treating the solution as electrically neutral}. The membrane potential $V$ is then equal to the voltage across the capacitor.
+
+\par\vspace{0.30pt}\parthead{Part B. Resting membrane potential (2.6 points)}
+\vspace{-5.6pt}\noindent In fact, the cell membrane does not completely isolate the inner and outer parts of the cell, but has many ion channels, each of which can pass only certain types of ions. For example, sodium ions pass freely through sodium channels. This is called \textbf{passive transport}.
+
+The membrane potential at which equilibrium is reached for a particular type of ion $i$ is called the \textbf{Nernst potential} $V_i^\mathrm{Nernst}$.
+
+\par\vspace{12.80pt}\qbox{B1}{Let the concentration of sodium ions in equilibrium be $c_{\mathrm{Na}^+}$ inside the cell and $c_{\mathrm{Na}^+}^0$ outside.\\
+Using the Boltzmann distribution, find the Nernst potential $V^\mathrm{Nernst}_{\mathrm{Na}^+}$. In this question consider $|eV|$ to be of the same order of magnitude as $k_BT$.}{0.4}
+
+If for some type of ion the membrane potential is not equal to the Nernst potential, but there are passive transport channels, a flux of these ions through the membrane arises. The resting membrane potential arises when not all ions can pass through the membrane (for example, charged protein molecules).
+
+Let the protein molecules be distributed uniformly in the cell with volume charge density $\rho_\mathrm{macro}$, and let the membrane have channels for the transport of potassium, sodium and chlorine ions. The concentrations of these ions outside the cell are respectively $c_\mathrm{K^+}^0=20\mmol$, $c_\mathrm{Na^+}^0=440\mmol$ and $c_\mathrm{Cl^-}^0=560\mmol$; $\rho_\mathrm{macro}/N_Ae=-400\mmol$. The solution inside the cell is electrically neutral (that is, the total charge density of the protein molecules and ions is zero), and the system is in thermodynamic equilibrium at temperature $T=310~\mathrm{K}$.
+
+\par\vspace{22.50pt}\qbox{B2}{Calculate the resting membrane potential $V$ in mV and the ion concentrations inside the cell $c_\mathrm{K^+}$, $c_\mathrm{Na^+}$ and $c_\mathrm{Cl^-}$.}{0.8}
+
+In addition to passive transport channels, the cell membrane also contains active transport channels, for example, \textbf{sodium-potassium pumps}. An example of the operation of a sodium-potassium pump is shown in Fig.~2. In one cycle this pump removes three sodium ions from the cell and brings two potassium ions into the cell.
+
+The sodium-potassium pumps provide a current $J_\mathrm{pump}=0.5~\mu\mathrm{A/cm^2}$ per unit area of the membrane. The current per unit area through the passive transport channels is given by the expression:\[J_i=g_i(V-V_i^\mathrm{Nernst}),\]
+\noindent where the ``conductances'' are $g_{\mathrm K^+}\approx 25 g_{\mathrm{Na}^+}\approx 2g_{\mathrm{Cl}^-}\approx 4~\Omega^{-1}\cdot \mathrm{m}^{-2}$. The positive direction of the current is outwards from the cell.
+
+\newpage
+\absfig{86.457pt}{56.693pt}{\includegraphics[width=425.195pt]{figs/f2.png}}%
+\abstext[base]{299pt}{226.2pt}{Fig.~2}%
+\vspace*{-16.6pt}
+\par\vspace{191.60pt}\qbox{B3}{Calculate the resting membrane potential $V$ in mV and the ion concentrations inside the cell $c_\mathrm{K^+}$, $c_\mathrm{Na^+}$ and $c_\mathrm{Cl^-}$, taking into account the operation of the sodium-potassium pumps.}{1.0}
+
+\par\vspace{5.90pt}\qbox{B4}{The operation of active transport channels requires the cell to spend energy. The standard mechanism of hydrolysis of an ATP (adenosine triphosphate) molecule makes it possible to obtain about $19k_BT$. How many ATP molecules are needed to complete the cycle in Fig.~2?}{0.4}
+
+\par\vspace{0.30pt}\parthead{Part C. Dynamic membrane potential (3.7 points)}
+\vspace{-5.6pt}\noindent The assumption of equilibrium of the cell does not hold during signal transmission in neurons. Fig.~3 shows a diagram of a nerve cell. A nerve cell consists of three parts: dendrites, the nucleus and the axon. Dendrites are used to receive signals from other cells, and the axon to transmit signals to neurons or muscles. This part studies the process of signal transmission along dendrites and axons.%
+\absfig{143.15pt}{433.764pt}{\includegraphics[width=311.808pt]{figs/f3.png}}%
+\abstext[base]{299pt}{624.7pt}{Fig.~3}
+
+\vspace{219pt}
+For simplicity, we will consider the dendrites and the axon as long straight thin uniform conductors of radius $a$ and conductivity $\sigma$. We direct the $x$ axis along the conductor in the direction of signal propagation (see Fig.~4). The current inside the conductor can be assumed to flow uniformly over the cross section. The thickness of the neuron cell membrane is $\ll a$, and its capacitance per unit length is $C$. We denote the difference between the membrane potential at the point $x$ at time $t$ and the resting membrane potential by $v(x,t)$ (in what follows we will call this quantity the dynamic membrane potential).
+
+\newpage
+\vspace*{54.7pt}
+The total\absfig{125pt}{52pt}{\includegraphics{figs/f4.pdf}}\abstext[base]{299pt}{103.8pt}{Fig.~4} ``conductance'' of the passive transport channels is $g_\mathrm{tot}$, and the rate of operation of the active transport channels does not depend on the membrane potential.
+
+\par\vspace{0.00pt}\qbox{C1}{Let a current $I_0$ be injected into the cell at the point $x=0$. Find the equilibrium distribution of the dynamic membrane potential $v(x)$.}{1.0}
+
+\par\vspace{6.30pt}\qbox{C2}{In the non-equilibrium case the dependence $v(x,t)$ satisfies the equation:\[\dfrac{\partial v}{\partial t}=\alpha\dfrac{\partial^2v}{\partial x^2}-\beta v.\]Write down the expressions for the coefficients $\alpha$ and $\beta$.}{0.4}
+
+\par\vspace{11.90pt}\qbox{C3}{Let the distribution of the dynamic membrane potential as a result of excitation of the neuron be\[v(x,0)=v_0\exp\left[-\dfrac{x^2}{b^2}\right].\]Find the expression for $v(x,t)$ for $t > 0$.\\
+\textbf{Note:} it is convenient to look for the solution in the form\[v(x,t)=\dfrac{v_0b}{\sqrt{f(t)}}\exp\left[-\dfrac{x^2}{f(t)}\right]\exp\left[-\dfrac{t}{\tau}\right],\]where $f(t)$ is a function linear in $t$ and $\tau$ is some constant.}{1.0}
+
+\par\vspace{19.90pt}\qbox{C4}{For the neuron under consideration $a=20~\mu\mathrm{m}$, $g_\mathrm{tot}=5~\Omega^{-1}\cdot \mathrm{m}^{-2}$, the thickness and permittivity of the cell membrane are $d=5~\mathrm{nm}$ and $\varepsilon=7$, and the conductivity is $\sigma=3~\Omega^{-1}\cdot \mathrm{m}^{-1}$. Estimate the scales of distance and time over which the neural signal propagates.}{0.4}
+
+As can be seen, within the simplest model the neural signal decays quickly and does not propagate very far. In reality, more complex processes occur during the propagation of a neural signal. It was found experimentally that the conductance of the sodium channel actually depends on the membrane potential; this dependence $g_{\mathrm{Na}^+}(v)$ is shown by the dashed line in Fig.~5a. For convenience of calculation we approximate this dependence in the form:\[g_{\mathrm{Na}^+}(v)=g_{\mathrm{Na}^+}^0+Bv^2,\]
+\noindent where $B > 0$ is a known constant. Since the conductance at zero potential $g_{\mathrm{Na}^+}^0$ is already included in $g_\mathrm{tot}$, only the effect of $Bv^2$ needs to be considered. Let the difference between the Nernst potential of sodium ions $V_{\mathrm{Na^+}}^\mathrm{Nernst}$ and the resting membrane potential $V_0$ be $H > 0$ and practically not change with time.
+
+\newpage
+\absfig{84pt}{52pt}{\includegraphics{figs/f5.pdf}}%
+\abstext{148.1pt}{211.1pt}{$+10~\mathrm{mV}$}%
+\abstext{183.1pt}{228.9pt}{\fontsize{9}{10}\selectfont a}%
+\abstext[base]{299pt}{250.5pt}{Fig.~5}%
+\vspace*{-16.6pt}
+\par\vspace{217.00pt}\qbox{C5}{The graph of the dependence of the current density through the cell membrane on the membrane potential, $J(v)$, is shown in Fig.~5b. This graph crosses the abscissa axis at three points: $0$, $v_1$ and $v_2$. Find $v_1$ and $v_2$.}{0.6}
+
+\par\vspace{5.80pt}\qbox{C6}{If the dynamic membrane potential is increased to some threshold value $v_\mathrm c$, the cell membrane in this region will no longer return to the resting membrane potential. Find $v_\mathrm c$.}{0.3}
+
+\end{document}

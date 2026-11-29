@@ -1,0 +1,262 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Josephson Effect}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A}
+
+\qbox{A1}{Let the current through the junction be zero at the initial moment of time $t = 0$. At this moment a voltage $V$ is applied to the junction. Determine the dependence of the current on time $I(t)$. Express the answer in terms of $\Phi_0$, $V$, $I_c$, $R$.}{0.50}
+
+The voltage sets the derivative of the phase difference across the junction
+\[\dot{\varphi} = \frac{2 \pi} {\Phi_0}V.\]
+Since the current is zero before the voltage is switched on, the initial phase is $\varphi(0) = 0$. (When the voltage is switched on the phase cannot change instantaneously, since a fast change of the phase leads to an infinitely large voltage.) Then the phase has the form
+\[\varphi = \frac{2 \pi} {\Phi_0}V t.\]
+Then the total current is made up of the normal current $I_n = V/R$ and the superconducting current $I_s = I_c \sin \varphi$
+
+\ans{\[I = \dfrac{V}{R} + I_c \sin \left( \dfrac{2\pi}{\Phi_0}V t\right)\]}
+
+\qbox{A2}{Let a constant current $I > I_c$ be passed through the junction. Write down the differential equation for $\varphi(t)$.}{0.50}
+
+We write the total current as the sum of the normal and superconducting currents, expressing the voltage through the derivative of the phase; as a result we obtain
+
+\ans{\[I = I_c \sin \varphi + \dfrac{\Phi_0}{2 \pi R} \dot{\varphi}\]}
+
+\qbox{A3}{Differentiate the equation with respect to time. Eliminate the phase from the equation and obtain an expression for $\dot{V}(t)^2$ in terms of $V$, $I$ and the parameters of the system.}{0.70}
+
+Differentiating the equation, we obtain
+\[(I_c \cos \varphi )\dot{\varphi} + \frac{\Phi_0}{2 \pi R} \ddot{\varphi} = 0.\]
+We express the derivative $\dot{\varphi}$ through the voltage
+\[V (I_c \cos \varphi) + \frac{\Phi_0}{2 \pi R} \dot{V} = 0,\]
+and the cosine of the phase through the sine from the original equation,
+\[I_c \sin \varphi = I - \frac{V}{R}, \quad I_c^2 \cos^2 \varphi = I_c^2 - \left(I - \frac{V}{R} \right)^2,\]
+Finally we obtain
+
+\ans{\[\dot{V}^2 = \left(\frac{2 \pi R}{\Phi_0} \right)^2 V^2 \left(I_c^2 -  \left(I - \frac{V}{R} \right)^2\right)\]}
+
+\qbox{A4}{In the previous equation change to the variable $u = 1/V$; express $\dot{u}^2$ in terms of $u$, $I$ and the parameters of the system.}{0.30}
+
+We express the derivative of the voltage
+\[\dot{V} = - \frac{\dot{u}}{u^2},\]
+and substitute into the equation
+\[\frac{\dot{u}^2}{u^4} = \left(\frac{2 \pi R}{\Phi_0} \right)^2 \frac{1}{u^2} \left(I_c^2 -  \left(I - \frac{1}{R u} \right)^2\right).\]
+Multiplying by $u^4$, we obtain
+
+\ans{\[\dot{u}^2 = \left(\frac{2 \pi R}{\Phi_0} \right)^2\left(I_c^2 u^2 - \left(I u - \frac{1}{R} \right) ^2\right)\]}
+
+\qbox{A5}{You should obtain an equation analogous to the law of conservation of energy for oscillations of a harmonic oscillator. Determine the frequency of oscillations $\omega$, the value $u_0$ about which the oscillations occur, and the amplitude of oscillations $A$.}{0.80}
+
+Differentiating the equation from the previous question, we obtain the equation of oscillations
+\[\ddot{u} = -  \left(\frac{2 \pi R}{\Phi_0} \right)^2 \left( (I^2 - I_c^2) u  - \frac{I}{R} \right).\]
+From the coefficient of $u$ we find the frequency of oscillations
+\[\omega = \frac{2\pi R}{\Phi_0} \sqrt{I^2 - I_0^2},\]
+and also the equilibrium position
+\[u_0 = \frac{I}{R (I^2 - I_c^2)}.\]
+To find the amplitude of oscillations, we determine the values of $u$ at which $\dot{u} = 0$; we obtain the quadratic equation
+\[(I^2 -I_c^2)u^2 - \frac{2I}{R} u + \frac{1}{R^2} = 0,\]
+whose roots are
+\[u = \frac{1}{I^2 - I_c^2} \left( \frac{I}{R} \pm \frac{I_c}{R}\right), \quad u_1 = \frac{1}{R(I + I_c)}, \quad u_2 = \frac{1}{R(I-I_c)}.\]
+The same result can be found by determining the maximum and minimum values of the voltage from the equation
+\[I = I_c \sin \varphi + \frac{V}{R}, \quad V_{min} = R(I- I_c), \quad V_{max} = R(I + I_c).\]
+Then the amplitude is \[A = \frac{1}{2} (u_2 - u_1) = \frac{I_c}{R(I^2 - I_c^2)}.\]
+
+\ans{\[\omega = \frac{2\pi R}{\Phi_0} \sqrt{I^2 - I_0^2}; \quad u_0 = \frac{I}{R (I^2 - I_c^2)}; \quad A =  \frac{I_c}{R(I^2 - I_c^2)}.\]}
+
+\qbox{A6}{Write down the dependence $V(t)$. Assume that at $t = 0$ the value of $V(t)$ has a minimum.}{0.20}
+
+The dependence of the quantity $u$ on time is
+\[u = u_0 + A \cos \omega t,\]
+where the phase is determined by the condition that $V$ is minimal at the initial moment of time, which means that $u$ is maximal.
+
+\ans{\[V = \frac{R(I^2 - I_c^2)}{I + I_c \cos \left(\dfrac{2\pi R}{\Phi_0} \sqrt{I^2 - I_0^2} t \right)}\]}
+
+\qbox{A7}{Sketch qualitative graphs of the dependence $V(t)$ for the cases $I = 1.1I_c$ and $I= 3 I_c$; indicate the coordinates of the characteristic points.}{0.60}
+
+\ans{\phimg[260pt]{sfigs/img1.png}
+\centerline{Graph for the case $I = 1.1 I_c$}}
+
+\ans{\phimg[260pt]{sfigs/img2.png}
+\centerline{Graph for the case $I = 3 I_c$}}
+
+\qbox{A8}{Find the mean (time-averaged) value of the voltage across the junction. Express the answer in terms of $R$, $I$, $I_c$.}{0.80}
+
+We express the voltage through the derivative of the phase and integrate over time
+\[V =\frac{\Phi_0}{2\pi} \dot{\varphi}, \quad \int\limits_{0}^{T} V(t) dt  = \frac{\Phi_0}{2\pi} (\varphi(T) - \varphi(0)).\]
+If $T$ is the period of oscillations, then $\varphi(T) - \varphi(0) = 2\pi$, and the mean value of the voltage is
+\[\langle V \rangle =  \frac{1}{T} \int\limits_{0}^{T} V(t) dt = \frac{\Phi_0}{T} = \frac{\Phi_0}{2\pi} \omega = R\sqrt{I^2 -I_0^2}.\]
+The same result can be obtained by integrating the explicit expression for $V(t)$ \[\langle V \rangle = \frac{1}{T} \int\limits_{0}^{T} V(t) dt = \frac{1}{T} \int\limits_0^{T} \frac{R(I^2 - I_c^2)}{I + I_c \cos \left(\omega t \right)} dt = \frac{1}{2\pi} \int\limits_0^{2\pi} \frac{R(I^2 - I_c^2)}{I + I_c \cos \theta} d\theta,\]
+where $\theta = \omega t$. This integral can be evaluated using the substitution
+\[\xi = \tan \frac{\theta}{2} , \; \cos \theta = \frac{1-t^2}{1+ t^2}, \; d\theta = \frac{2 dt}{1+ t^2}.\]\[\int\limits_0^{2\pi} \frac{d\theta}{I+I_c \cos \theta} = \int\limits_{-\pi}^{\pi} \frac{d\theta}{I+I_c \cos \theta} = \int\limits_{-\infty}^{\infty} \frac{\frac{2 dt}{1+t^2}}{I + I_c \frac{1-t^2}{1+t^2}} = 2 \int\limits_{-\infty}^{\infty} \frac{dt}{I+ I_c + (I-I_c)t^2} = \frac{2\pi}{\sqrt{I^2 - I_c^2}}.\]
+This gives the same answer
+
+\ans{\[V = R \sqrt{I^2 - I_c^2}\]}
+
+\qbox{A9}{Determine the dependence of the energy $E(\varphi)$ of the Josephson junction on the phase difference $\varphi$ across it. The answer may also contain $\Phi_0$ and $I_c$. Assume that $E(0) = 0$.}{0.70}
+
+The power of the source is \[P = IV = I_s V = I_c \sin\varphi \dfrac{\Phi_0 }{2\pi} \dot{\varphi}.\]
+The contribution of the normal current to the power has the form
+\[P_n = I_n V = \frac{1}{R} \left( \frac{\Phi_0}{2\pi}\right)^2 \dot{\varphi}^2.\]
+As the characteristic time $T$ of the phase change increases, this power changes as $1/T^2$, so the total heat released behaves as $(1/T^2) T \sim 1/T$ and can be made arbitrarily small by increasing $T$.
+
+Integrating over time, we find the work done by the source.
+\[A = \frac{\Phi_0 I_c}{2\pi} \int \sin \varphi \dot{\varphi} dt =  \frac{\Phi_0 I_c}{2\pi} \int\limits_{0}^{\varphi} \sin \varphi d \varphi =  \frac{\Phi_0 I_c}{2\pi} (1 - \cos \varphi).\]
+This work is equal to the energy of the Josephson junction.
+
+\ans{\[E =  \frac{\Phi_0 I_c}{2\pi} (1 - \cos \varphi)\]}
+
+\qbox{A10}{For a typical Josephson junction the critical current is $I_c = 0.5~\mathrm{mA}$ and the resistance is $R = 0.7 ~\Omega$. The fundamental constants are $e = 1.602 \times 10^{-19}~\mathrm{C}$, $\hbar = 1.055 \times 10^{-34}~\mathrm{J \cdot s}$. Find the numerical value of the energy of the Josephson junction $E(\pi)$ and the frequency of the voltage oscillations for a constant current through the junction $I = 2 I_c$.}{0.20}
+
+\[E(\pi) = \frac{\hbar I_c}{e} = 3.3 \times 10^{-19}~\mathrm{J},\]\[\omega = 2 \sqrt{3} \frac{e R I_c}{\hbar} = 1.84 \times 10^{12}~\mathrm{s}^{-1}\]
+
+\parthead{Part B}
+
+\qbox{B1}{Let a constant current $I$ flow into the junction (see the figure in the introduction to the problem). Write down the differential equation describing the change of the phase difference $\varphi$. The answer may also contain $\Phi_0$, $R$, $C$, $I_c$.}{0.30}
+
+To the expression for the current from question A2 we must add the current that goes into charging the capacitor, $I_C = \dot{q} = C \dot{V}$, where the derivative of the voltage is expressed through the second derivative of the phase
+
+\ans{\[I = I_c \sin \varphi + \frac{\Phi_0}{2\pi R} \dot{\varphi} + \frac{\Phi_0 C}{2\pi} \ddot{\varphi}\]}
+
+\qbox{B2}{Let the external current be zero and the phase difference $\varphi \ll 1$. In this case $\varphi$ (and hence the other quantities characterizing the junction) will perform damped oscillations. Determine the frequency of oscillations $\omega_p$.}{0.60}
+
+For small values of the phase the equation has the form (after division by the coefficient of the second derivative)
+\[\ddot{\varphi} + \frac{1}{RC} \dot{\varphi} + \frac{2 \pi I_c }{\Phi_0 C}\varphi = 0.\]
+This equation has the standard form of the equation of damped oscillations
+\[\ddot{\varphi} + 2 \gamma \dot{\varphi}  + \omega_0^2 \varphi = 0,\]
+with the coefficients
+\[\omega_0^2 =  \frac{2 \pi I_c }{\Phi_0 C}, \quad \gamma = \frac{1}{2 RC}.\]
+Then the frequency is $\omega = \sqrt{\omega_0^2 - \gamma^2}$. This answer can be obtained by substituting into the equation a solution of the form $\varphi = A e^{i \omega t}$, finding the corresponding values of $\omega$ and taking the real part.
+
+\ans{\[\omega_p = \sqrt{ \frac{2 \pi I_c }{\Phi_0 C}- \frac{1}{4 R^2 C^2}}\]}
+
+\qbox{B3}{Determine the quality factor $Q$ of the oscillating system from the previous question. For what values of the capacitance are oscillations possible in the system, rather than damped motion?}{0.60}
+
+The quality factor can be expressed as
+\[Q = \frac{\omega_0}{2 \gamma} = R \sqrt{\frac{2 eI_c C}{\hbar}}.\]
+Oscillations are possible as long as the value of $\omega_p$ is real; otherwise the solution of the equation for $\varphi$ is a sum of decaying exponentials. From this we find
+\[C \ge \frac{\Phi_0}{8 \pi R^2 I_c}.\]
+
+\ans{\[Q = R \sqrt{\frac{2 eI_c C}{\hbar}}, \quad C \ge \frac{\Phi_0}{8 \pi R^2 I_c}.\]}
+
+\parthead{Part C}
+
+\qbox{C1}{Let the critical currents through the junctions be $I_{ac}$ and $I_{bc}$ respectively. Then the maximum superconducting current $I$ that can flow through such a junction will depend on the magnetic flux through the interferometer. Determine this maximum value $I_0$, and also the cosines of the phase differences $\varphi_a$, $\varphi_b$ at which this maximum is reached. Express the answer in terms of $I_{ac}$, $I_{bc}$, $\Phi$, $\Phi_0$. Your answers must not contain inverse trigonometric functions.}{1.20}
+
+The total current through the junctions is
+\[I = I_a + I_b = I_{ac} \sin \varphi_{a} + I_{bc} \sin \varphi_{b}.\]
+We use the relation between the phases $\varphi_b = \varphi_a  - \Delta \varphi$, where $\Delta \varphi = 2\pi \Phi/\Phi_0$; after transformations we obtain
+\[I = I_{ac} \sin \varphi_a + I_{bc} \sin (\varphi_a - \Delta \varphi) = (I_{ac} + I_{bc} \cos \Delta \varphi) \sin \varphi_a  - I_{bc} \sin \Delta \varphi \cos \varphi_a = I_0 \sin (\varphi_a - \psi),\]
+where the amplitude is
+\[I_0^2 = (I_{ac} + I_{bc} \cos \Delta \varphi)^2 + (I_{bc} \sin\Delta \varphi)^2 = I_{ac}^2 + I_{bc}^2 + 2 I_{ac} I_{bc} \cos \Delta \varphi,\]
+and the phase is determined by the relations
+\[I_0 \cos \psi = I_{ac} + I_{bc} \cos \Delta \varphi, \quad I_0 \sin \psi = I_{bc} \sin \Delta \varphi.\]
+The current is maximal if the argument of the sine equals $\pi/2$, that is, $\varphi_a = \psi + \pi/2$, whence
+\[\cos \varphi_a  = - \sin \psi= - \frac{I_{bc} \sin \Delta \varphi}{\sqrt{ I_{ac}^2 + I_{bc}^2 + 2 I_{ac} I_{bc} \cos \Delta \varphi}}.\]
+The cosine of the second phase can be obtained using the symmetry between the junctions $a$ and $b$ (if the expression for $I_0$ is written in terms of $\varphi_b$, it differs only by replacing $a$ with $b$ in the subscripts and changing the sign of $\Delta \varphi$). Alternatively, it can be found by direct calculation
+\[\cos \varphi_b = \cos (\varphi_a - \Delta \varphi) = \cos \varphi_a \cos \Delta \varphi + \sin \varphi_a \sin \Delta \varphi.\]
+Substituting the expressions for the cosine and sine in terms of $\psi$, we obtain
+\[\cos \varphi_b = - \sin \psi \cos \Delta \varphi+ \cos \psi \sin \Delta \varphi =  - \frac{I_{bc} \sin \Delta \varphi}{I_0} \cos \Delta \varphi + \frac{I_{ac} + I_{bc} \cos \Delta \varphi}{I_0} \sin \Delta \varphi,\]\[\cos \varphi_b = \frac{I_{ac} \sin \Delta \varphi}{\sqrt{ I_{ac}^2 + I_{bc}^2 + 2 I_{ac} I_{bc} \cos \Delta \varphi}}.\]
+
+\ans{\[I_0 = \sqrt{I_{ac}^2 + I_{bc}^2 + 2 I_{ac} I_{bc} \cos \left( 2\pi \frac{\Phi}{\Phi_0}\right)}\]\[\cos \varphi_a = - \frac{I_{bc} \sin \left( 2\pi \frac{\Phi}{\Phi_0}\right)}{ \sqrt{I_{ac}^2 + I_{bc}^2 + 2 I_{ac} I_{bc} \cos \left( 2\pi \frac{\Phi}{\Phi_0}\right)}}\]\[\cos \varphi_b =  \frac{I_{ac} \sin \left( 2\pi \frac{\Phi}{\Phi_0}\right)}{ \sqrt{I_{ac}^2 + I_{bc}^2 + 2 I_{ac} I_{bc} \cos \left( 2\pi \frac{\Phi}{\Phi_0}\right)}}\]}
+
+\end{document}

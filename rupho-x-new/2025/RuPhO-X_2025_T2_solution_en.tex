@@ -1,0 +1,397 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Don't Lie Down at the Edge (12 points)}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A}
+
+\qbox{A1}{Write down in vector form the expression for the instantaneous velocity $\vec{v}$ of the fragment $dm$ at the moment under consideration. Express the answer in terms of $\vec{\Omega}$, $\vec{r}$.}{0.20}
+
+We use Euler's formula for a rigid body.
+
+\ans{\[\vec{v} = [\vec{\Omega} \times  \vec{r}]\]}
+
+\qbox{A2}{Write down in vector form the expression for the angular momentum $d\vec{L}$ of the fragment $dm$ at the moment under consideration. Express the answer in terms of $\vec{\Omega}$, $\vec{r}$, $dm$.}{0.20}
+
+By definition, the angular momentum of an element of mass $dm$ is:
+
+\ans{\[d\vec{L} =dm [\vec{r}  \times  [\vec{\Omega} \times \vec{r}]]\]}
+
+\qbox{A3}{Obtain expressions for the components of the vector $d \vec{L} = (dL_x, dL_y, dL_z)$ in the coordinate system $OXYZ$. Express the answer in terms of $X$, $Y$, $Z$, $\Omega_x$, $\Omega_y$, $\Omega_z$, $dm$.}{0.30}
+
+We expand the vector triple product in the expression for $d\vec{L}$:
+\[d\vec{L} =dm (\vec{r}  \times  (\vec{\Omega} \times \vec{r})) = dm (\vec{\Omega}r^2 - \vec{r}(\vec{\Omega} \cdot \vec{r})).\]
+We write the resulting vector expression component by component:
+\[\begin{gathered}dL_x = dm\left(\Omega_x(X^2 + Y^2 + Z^2) - X(\Omega_xX + \Omega_y Y + \Omega_z Z)\right), \\ dL_y = dm\left(\Omega_y(X^2 + Y^2 + Z^2) - Y(\Omega_xX + \Omega_y Y + \Omega_z Z)\right), \\ dL_z = dm\left(\Omega_z(X^2 + Y^2 + Z^2) - Z(\Omega_xX + \Omega_y Y + \Omega_z Z)\right).\end{gathered}\]
+Simplifying, we obtain the answer.
+
+\ans{\[\begin{gathered}dL_x = dm\left(\Omega_x(Y^2 + Z^2) - \Omega_y XY - \Omega_z XZ \right)  \\ dL_y = dm\left( - \Omega_x YX + \Omega_y(X^2 + Z^2) - \Omega_z YZ \right)  \\  dL_z = dm\left( - \Omega_x ZX - \Omega_y ZY + \Omega_z(X^2 + Y^2)\right)\end{gathered}\]}
+
+\qbox{A4}{For an arbitrary motion of a rigid body the angular momentum can be written in the form
+\begin{align*} L_x &= I_{xx} \Omega_x+ I_{xy} \Omega_y + I_{xz} \Omega_z;\\ L_y &= I_{yx} \Omega_x + I_{yy} \Omega_y + I_{yz} \Omega_z;\\ L_z &= I_{zx} \Omega_x + I_{zy} \Omega_y + I_{zz} \Omega_z. \end{align*}
+Obtain expressions for the coefficients $I_{xx}$, $I_{xy}$, $I_{xz}$, $I_{yx}$, $I_{yy}$, $I_{yz}$, $I_{zx}$, $I_{zy}$, $I_{zz}$ in the form of integrals over $dm$. An integral over $dm$ is a sum over infinitesimal elements of the rigid body of mass $dm$.\\
+For example, the coordinates of the centre of mass can be written as \[X_c = \frac{1}{m} \int X dm; \quad Y_c = \frac{1}{m} \int Y dm, \quad   Z_c = \frac{1}{m} \int Z dm.\]
+\textbf{The formulas obtained here are not used in the subsequent questions.}}{0.50}
+
+The answer is obtained by integrating the expressions of the previous question over $dm$.
+
+\ans{\[\begin{gathered}I_{xx} = \int{dm(Y^2 + Z^2)} \qquad I_{yy} = \int{dm(X^2 + Z^2)} \qquad I_{zz} = \int{dm(X^2 + Y^2)} \\ I_{xy} = I_{yx} = -\int{dmXY} \qquad I_{yz} = I_{zy} = -\int{dmYZ} \qquad I_{zx} = I_{xz} = -\int{dmXZ}\end{gathered}\]}
+
+\qbox{A5}{Obtain expressions for $\vec{L}$ and $T$ in the principal axes. Express the answer in terms of $I_x$, $I_y$, $I_z$, $\omega_x$, $\omega_y$, $\omega_z$, $\vec{e}_x$, $\vec{e}_y$, $\vec{e}_z$.}{0.50}
+
+In the principal axes the expressions for the components of the angular momentum $\vec{L}$ take the form
+\[L_x = I_x \omega_x, \qquad \qquad L_y = I_y \omega_y, \qquad \qquad L_z = I_z \omega_z.\]
+The answer follows from this.
+
+\ans{\[\vec{L} = I_x \omega_x \vec{e}_x + I_y \omega_y \vec{e}_y +  I_z \omega_z \vec{e}_z\]}
+
+According to the statement
+\[T = \frac{1}{2} \vec\omega \cdot \vec{L}.\]
+Using the expression for $\vec L$ found above, we arrive at the answer.
+
+\ans{\[T = \frac{1}{2}(I_x\omega_x^2 + I_y \omega_y^2 + I_z \omega_z^2)\]}
+
+\qbox{A6}{Obtain expressions for the components of the vector $\dot{\vec{L}}$ in the moving coordinate system, $\left(\dot{\vec{L}}\right)_x$, $\left(\dot{\vec{L}}\right)_y$, $\left(\dot{\vec{L}}\right)_z$. Express the answer in terms of $I_x$, $I_y$, $I_z$, $\omega_x$, $\omega_y$, $\omega_z$, $\dot{\omega}_x$, $\dot{\omega}_y$, $\dot{\omega}_z$.}{0.50}
+
+We differentiate the previously obtained expression for $\vec L$. Since the unit vectors of the coordinate system are moving, they must also be differentiated.
+\[\begin{gathered}\dot{\vec{L}} = I_x \dfrac{d}{dt}(\omega_x \vec{e}_x) + I_y \dfrac{d}{dt}(\omega_y \vec{e}_y) +  I_z \frac{d}{dt}(\omega_z \vec{e}_z) = \\  = I_x \dot{\omega}_x \vec{e}_x + I_y \dot{\omega}_y \vec{e}_y +  I_z \dot{\omega}_z \vec{e}_z +  I_x \omega_x \dot{\vec{e}}_x + I_y \omega_y \dot{\vec{e_y}} +  I_z \omega_z \dot{\vec{e}}_z = \\ = I_x \dot{\omega}_x \vec{e}_x + I_y \dot{\omega}_y \vec{e}_y +  I_z \dot{\omega}_z \vec{e}_z + (\vec\omega \times (I_x \omega_x \vec{e}_x + I_y \omega_y \vec{e}_y + I_z \omega_z \vec{e}_z)) = \\ = I_x \dot{\omega}_x \vec{e}_x + I_y \dot{\omega}_y \vec{e}_y +  I_z \dot{\omega}_z \vec{e}_z + (\vec{\omega} \times \vec{L})\end{gathered}\]
+We write out the vector product in coordinates:
+\[[\vec{\omega} \times \vec{L}] =  \begin{vmatrix}  \vec{e}_x & \vec{e}_y & \vec{e}_z \\ \omega_x & \omega_y & \omega_z \\ L_x & L_y & L_z \end{vmatrix} = \begin{matrix} \vec{e}_x(\omega_y L_z - \omega_z L_y) + \vec{e}_y(\omega_z L_x - \omega_x L_z) + \vec{e}_z(\omega_x L_y - \omega_y L_z) \end{matrix}\]
+Thus we obtain the projections of $\dot {\vec L}$ onto the axes of the system $Oxyz$.
+
+\ans{\[\begin{gathered}\left(\dot{\vec{L}}\right)_x = I_x\dot{\omega}_x + (I_z-I_y)\omega_y \omega_z \\ \left(\dot{\vec{L}}\right)_y = I_y\dot{\omega}_y + (I_x-I_z)\omega_z \omega_x \\ \left(\dot{\vec{L}}\right)_z = I_z\dot{\omega}_z + (I_y-I_x)\omega_x \omega_y\end{gathered}\]}
+
+\parthead{Part B}
+
+\qbox{B1}{Find the projections of the angular velocity $\omega_x$, $\omega_y$, $\omega_z$. Express the answer in terms of $\omega_s$, $\dot{\theta}$, $\dot{\varphi}$, $\theta$.}{0.40}
+
+Projecting $\vec\omega_s, \vec\omega_{\theta}, \vec\omega_{\varphi}$ onto the axes $x$, $y$, $z$ and taking into account
+\[\vec\omega_{\theta} = -\dot\theta \vec{e}_y, \qquad \qquad \vec\omega_{\varphi} =  \dot\varphi \vec e_Z,\]
+we obtain the answer.
+
+\phimg[220pt]{sfigs/img1.png}
+
+\ans{\[\begin{gathered}\omega_x = \dot{\varphi} \sin{\theta} \\ \omega_y = -\dot{\theta} \\ \omega_z =  \omega_s + \dot{\varphi} \cos{\theta}\end{gathered}\]}
+
+\qbox{B2}{Show that the projection $L_1$ of the angular momentum $\vec{L}$ onto the \textbf{fixed vertical} axis $OZ$ is constant. Show that the projection $L_2$ of the angular momentum $\vec{L}$ onto the \textbf{moving} axis $Oz$ is constant.}{0.40}
+
+The moment of gravity is given by the formula
+\[\vec{M} = \vec{l} \times m \vec g,\]
+from which it follows that $\vec{M}$ is perpendicular to the plane $OZz$. From the equation of moments in the fixed axes it follows that
+\[\dot L_1 = \dot L_Z = M_Z = 0.\]
+From Euler's equation for the axis $Oz$ it follows that
+\[I_z \dot{\omega}_z + (I_y - I_x) \omega_x \omega_y = 0.\]
+By symmetry $I_x = I_y$, therefore
+\[\dot L_2 = I_z \dot\omega_z = 0.\]
+Note that the perpendicularity of $\vec{M}$ and $Oz$ is not sufficient for the conservation of $L_2$.
+
+\qbox{B3}{Using the results of question A5, express the projections $L_1$ and $L_2$ in terms of $\omega_s$, $\dot{\theta}$, $\dot{\varphi}$, $\theta$, $A$, $C$.}{0.60}
+
+We express $L_1$ in terms of the projections of $\vec{L}$:
+\[L_1 = L_z \cos{\theta} + L_x\sin{\theta} = A \omega_x \sin{\theta} + C \omega_z \cos{\theta}.\]
+Using the result of question B1, we obtain the final answer for $L_1$:
+\[L_1 =C(\omega_s + \dot{\varphi}\cos{\theta})\cos{\theta} + A\dot{\varphi}\sin^2{\theta}.\]
+For $L_2$ we have
+\[L_2 = L_z = C\omega_z = C(\omega_s + \dot{\varphi}\cos{\theta}).\]
+
+\ans{\[\begin{gathered}L_1 =C(\omega_s + \dot{\varphi}\cos{\theta})\cos{\theta} + A\dot{\varphi}\sin^2{\theta} \\[6pt] L_2 = C(\omega_s + \dot{\varphi}\cos{\theta})\end{gathered}\]}
+
+\qbox{B4}{In this question assume that $l = 0$, so the moment of gravity can be neglected. Let the angular momentum of the top be $L_0$ and directed along the axis $OZ$. At time $t = 0$ the values of the angles are $\theta = \theta_0$, $\varphi  = \varphi_0$. Find the dependence of the angles $\theta$, $\varphi$ on time. Such motion is called regular precession.}{0.70}
+
+In the case described
+\[L_1 = L_0, \qquad \qquad L_2 = L_0 \cos\theta.\]
+Since the quantities $L_0$, $L_1$, $L_2$ are constant, the angle $\theta$ also remains constant.
+
+Using the expressions for $L_1$, $L_2$ from the previous question, we obtain the system of equations:
+\[BEEQUATION\]
+Solving the system, we obtain
+\[\dot\varphi = \frac{L_0}{A}\]
+Then the dependence of $\varphi$ on time is obtained by simple integration.
+
+\ans{\[\begin{gathered}\theta(t) = \theta_0 \\ \varphi(t) = \varphi_0 + \frac{L_0}{A}t\end{gathered}\]}
+
+\parthead{Part C}
+
+\qbox{C1}{For an arbitrary position of the top, express the total energy $E$ of the motion of the top (the sum of the kinetic and potential energies) in terms of $\omega_s$, $\dot{\theta}$, $\dot{\varphi}$, $A$, $C$, $m$, $g$, $l$, $\theta$.}{0.60}
+
+We write the expressions for the potential and kinetic energies:
+\[\begin{gathered}T = \frac{1}{2} (C\omega_z^2 + A(\omega_x^2 + \omega_y^2) ) = \frac{1}{2} (C(\omega_s + \dot\varphi \cos\theta)^2 + A(\dot\theta^2 + \dot\varphi^2 \sin^2 \theta)), \\ \Pi = mgl \cos\theta.\end{gathered}\]
+The total energy is:
+\[E = T + \Pi.\]
+
+\ans{\[E = \frac{1}{2} (C(\omega_s + \dot\varphi \cos\theta)^2 + A(\dot\theta^2 + \dot\varphi^2 \sin^2 \theta)) + mgl \cos\theta\]}
+
+\qbox{C2}{Express $\omega_s$ and $\dot{\varphi}$ in terms of $L_1$, $L_2$, $A$, $C$, $\theta$, using the results of question B3.}{0.30}
+
+The answer is obtained by solving the system for $\omega_s$, $\dot\varphi$.
+\[\left\{ \begin{aligned}
+L_1 &= \dot{\varphi}(A\sin^2{\theta} + C\cos^2{\theta}) + C\omega_s\cos{\theta} \\
+L_2 &= C(\omega_s + \dot{\varphi}\cos{\theta})
+\end{aligned} \right.\]
+
+\ans{\[\begin{gathered}\dot{\varphi} = \frac{L_1 - L_2\cos{\theta}}{A\sin^2{\theta}}\\[6pt] \omega_s = \frac{L_2}{C} - \frac{L_1 - L_2\cos{\theta}}{A\sin^2{\theta}}\cos{\theta}\end{gathered}\]}
+
+\qbox{C3}{Using the constancy of $L_1$, $L_2$, bring the expression for the total energy $E$ to the form \[E = \frac{\mu}{2} \dot{\theta}^2 + U(\theta).\] Obtain expressions for $\mu$, $U(\theta)$ in terms of $A$, $C$, $L_1$, $L_2$, $m$,$g$, $l$.\\[5.7pt]
+\emph{\textbf{Note.}} As is well known, the total energy is defined up to a constant, which for convenience can be set equal to zero.}{0.60}
+
+Substituting $\omega_s$ and $\dot{\varphi}$ from the previous question into the expression for the energy leads to the result
+\[E = \frac{A}{2} \dot\theta^2+\frac{(L_1 - L_2 \cos\theta)^2}{2 A \sin^2\theta} + mgl \cos\theta + \frac{L_2^2}{2C}.\]
+The last, constant term can be dropped:
+\[E = \frac{A}{2} \dot\theta^2+\frac{(L_1 - L_2 \cos\theta)^2}{2 A \sin^2\theta} + mgl \cos\theta.\]
+The answer follows from the expression obtained.
+
+\ans{\[\begin{gathered}\mu = A \\ U(\theta) = mgl\cos{\theta} + \frac{(L_1 - L_2\cos{\theta})^2}{2A\sin^2{\theta}}\end{gathered}\]}
+
+\parthead{Part D}
+
+\qbox{D1}{Find the period of oscillation of the top. Obtain the answer in the form of a definite integral containing $A$, $C$, $l$, $\theta_0$, $g$. Also obtain a simplified expression for the case $\pi - \theta_0 \ll 1$.}{0.80}
+
+For the given initial conditions
+\[L_1 = L_2 = 0.\]
+The law of conservation of energy in this case is written as
+\[\frac{A\dot{\theta}^2}{2} + mgl\cos{\theta} = mgl\cos{\theta_0}.\]
+From this the dependence $\dot\theta(\theta)$ is expressed:
+\[\dot{\theta} = \pm \sqrt{\frac{2mgl}{A}(\cos{\theta_0} - \cos{\theta})}.\]
+
+The motion from $\theta = \theta_0$ to $\theta = \pi$ with $\dot\theta > 0$ takes a quarter of the period. To find this time, the equation
+\[dt = \frac{d\theta}{\dot\theta}\]
+must be integrated. Integrating:
+\[\frac{T}{4} = \sqrt{\frac{A}{2mgl}}\int\limits_{\theta_0}^{\pi}{\frac{d\theta}{\sqrt{\cos{\theta_0} - \cos{\theta}}}}.\]
+The answer follows from this.
+
+\ans{\[T = 4\sqrt{\frac{A}{2mgl}}\int\limits_{\theta_0}^{\pi}{\frac{d\theta}{\sqrt{\cos{\theta_0} - \cos{\theta}}}}\]}
+
+We introduce the variable $\beta = \pi - \theta$; then $\beta \ll 1$.
+
+\textbf{Method 1.}
+Taking into account that $\beta$ is small, the expression for the energy is written as:
+\[E = \frac{A\dot{\beta}^2}{2} + mgl\frac{\beta^2}{2}\]
+This form of the equation corresponds to harmonic oscillations with period
+\[T = 2\pi \sqrt{\frac{A}{mgl}}.\]
+
+\textbf{Method 2.}
+We introduce $\beta_0 = \pi - \theta_0$. We transform the integral
+\[\int\limits_{\theta_0}^{\pi}{\frac{d\theta}{\sqrt{\cos{\theta_0} - \cos{\theta}}}}\]
+in the approximation under consideration.
+\[\begin{gathered}\int\limits_{\theta_0}^{\pi}{\frac{d\theta}{\sqrt{\cos{\theta_0} - \cos{\theta}}}} = \int\limits_{\beta_0}^{0}{\frac{-d\beta}{\sqrt{\cos{(\pi - \beta_0)} - \cos{(\pi - \beta)}}}} = \int\limits_{0}^{\beta_0}{\frac{d\beta}{\sqrt{\cos \beta - \cos \beta_0}}} \simeq \\ \simeq \sqrt{2} \int\limits_{0}^{\beta_0}{\frac{d\beta}{\sqrt{\beta_0^2 - \beta^2}}} = \sqrt{2} \int\limits_{0}^{\beta_0}{\frac{\frac{d\beta}{\beta_0}}{\sqrt{1 - \frac{\beta^2}{\beta_0^2}}}} = \sqrt{2} \int\limits_{0}^{1}{\frac{dx}{\sqrt{1 -x^2}}} = \sqrt{2} \frac{\pi}{2}.\end{gathered}\]
+Substituting the value found into the original expression for $T$ leads to the answer obtained by method 1.
+
+\ans{\[T = 2\pi \sqrt{\frac{A}{mgl}}\]}
+
+\qbox{D2}{Express $L_1$ and $L_2$ in terms of $A$, $C$, $\omega_0$.}{0.20}
+
+In the given situation $L_1 = L_2$. Their values follow immediately from the expression for $\vec{L}$ in the principal axes.
+
+\ans{\[L_1 = L_2 = C \omega_0\]}
+
+\qbox{D3}{Find the condition relating $A$, $C$, $m$, $g$, $l$, $\omega_0$ under which the position $\theta = 0$ is stable with respect to the deflections described above. This condition is called the Maievskii condition.\\
+It turns out that when the condition found is satisfied, the equilibrium position is stable even if the condition of conservation of $L_1$ and $L_2$ is dropped.}{0.50}
+
+For $L_1 = L_2 = C\omega_0$ the expression for the energy takes the form
+\[E = \frac{A}{2} \dot\theta^2 + mgl \cos \theta + \frac{C^2 \omega_0^2 (1-\cos \theta)^2}{2A\sin^2\theta}.\]
+We expand, taking into account that $\theta$ is small:
+\[E = \frac{A\dot\theta^2}{2} + \left(\frac{C^2 \omega_0^2}{4A} - mgl \right)\frac{\theta^2}{2}.\]
+For stability the coefficient of $\theta^2$ must be positive, which gives the required condition.
+
+\ans{\[\frac{C^2\omega_0^2}{4A} > mgl\]}
+
+\qbox{D4}{Obtain an equation for $\theta$ that is satisfied by the angle $\theta_1$. The equation may contain $A$, $C$, $L_1$, $L_2$, $m$, $g$, $l$.\\
+\emph{\textbf{Hint.}} $U(\theta)$ can be represented as a function of the new variable $s = \cos \theta$, which greatly simplifies the solution.}{0.70}
+
+In the equilibrium position $\cfrac{d}{d\theta}U(\theta) = 0$. We change to the variable $s = \cos \theta$. Then
+\[\frac{d}{d\theta} U(\theta) = \frac{d}{ds} U(s) \cdot \frac{ds}{d\theta} = \frac{d}{ds}U(s) \cdot \sin\theta.\]
+It follows that the condition
+\[\frac{d}{d\theta}U(\theta) = 0\]
+is equivalent to the condition
+\[\frac{d}{ds} U(s) = 0\]
+for all $\theta \in (0, \pi/2)$.
+
+Let us obtain $\cfrac{d}{ds}U(s)$
+\[\begin{gathered}U(s) = mgls + \frac{\left(L_1 - L_2s\right) ^ 2}{2A\left(1-s^2\right)} \\ \frac{d}{d\theta}U(s) = mgl - \frac{(L_1 - L_2s)L_2}{A(1 - s^2)} +\frac{(L_1 - L_2s)^2}{A(1-s^2)^2}.\end{gathered}\]
+We simplify the expression and change back to the variable $\theta$. Setting it equal to zero, we obtain the required equation.
+
+\ans{\[\frac{(L_2 \cos \theta - L_1)(L_2 - L_1 \cos \theta)}{\sin^4 \theta} + Amgl = 0\]}
+
+\qbox{D5}{Find the possible precession velocities of the top $\omega_p$ at $\theta = \theta_1$. Express the answer in terms of $A$, $C$, $m$, $g$, $l$, $\omega_s$, $\theta_1$. One possible way of solving is to substitute into the equation from D4 the expressions for $L_1$, $L_2$ in terms of the angular velocities $\omega_s$, $\omega_p$.}{0.80}
+
+Substituting the expressions for $L_1$ and $L_2$ from question B3 into the equation obtained in the previous question, we arrive at a quadratic equation for $\omega_p$:
+\[\omega_p^2 (A-C) \cos\theta_1 - \omega_p C\omega_s + mgl = 0.\]
+It has two solutions, which are the answer.
+
+\ans{\[\omega_p = \frac{C \omega_s}{2(A-C) \cos \theta_1}\left(1 \pm \sqrt{1 - \frac{4mgl(A-C) \cos\theta_1}{C^2 \omega_s^2}}\right)\]}
+
+\qbox{D6}{Obtain approximate expressions for the frequencies in the case $mgl \ll C \omega_s^2$. Assume that $A$ and $C$ are of the same order of magnitude.}{0.30}
+
+We expand $\omega_p$ using the approximate formula $\sqrt{1 + x} \simeq 1 + \frac{x}{2}$ for $x \ll 1$.
+
+For the larger root:
+
+\ans{\[\omega_p^{fast} = \frac{C\omega_s}{(A-C)\cos\theta_1}\]}
+
+For the smaller root:
+
+\ans{\[\omega_p^{slow} = \frac{mgl}{C \omega_s}\]}
+
+Note that the frequency $\omega_p^{slow}$ coincides with the precession frequency of a ``fast'' top in the simplified model, that is, when the contribution of the precession to the angular momentum is neglected.
+
+\qbox{D7}{Determine the angle $\alpha_{max}$ of the maximum deviation of the axis of the top from the horizontal during the subsequent motion. Express the answer in terms of $A$, $C$, $m$, $g$, $l$, $\omega_0$.}{0.70}
+
+We write the expression for the energy taking into account the initial conditions:
+\[\begin{gathered}L_1 = 0, \\ L_2 = C\omega_0. \\ E =\frac{A\dot{\theta}^2}{2} + mgl\cos{\theta} + \frac{C^2 \omega_0^2 \cos^2{\theta}}{2A\sin^2{\theta}} = 0.\end{gathered}\]
+We change to the variable $\alpha$ by the formula:
+\[\theta = \frac{\pi }{2} + \alpha.\]
+Then
+\[\frac{A\dot{\alpha}^2}{2}  -mgl\sin{\alpha} + \frac{C^2 \omega_0^2 \sin^2{\alpha}}{2A\cos^2{\alpha}} = 0.\]
+The condition $\alpha = \alpha_{max}$ corresponds to $\dot{\alpha} = 0$. Substituting $\dot\alpha = 0$ into the equation above and transforming, we obtain a quadratic equation for the sine of the maximum deviation angle:
+\[\sin^2{\alpha_{max}} + \frac{C^2 \omega_0^2}{2Amgl}\sin{\alpha_{max}} - 1 = 0.\]
+We solve the quadratic equation obtained:
+\[\sin{\alpha_{max}} = \pm\sqrt{1+\left(\frac{C^2 \omega_0^2}{4Amgl}\right)^2}-\frac{C^2 \omega_0^2}{4Amgl}\]
+Since $|\sin \alpha_{max}| \leq 1$, the root with ``$+$'' must be chosen.
+
+\ans{\[\alpha_{max} = \arcsin \left(\sqrt{1+\left(\frac{C^2 \omega_0^2}{4Amgl}\right)^2}-\frac{C^2 \omega_0^2}{4Amgl}\right)\]}
+
+\qbox{D8}{Find the dependence of the angle of deviation of the axis of the top from the horizontal on time, $\alpha(t)$. Express the answer in terms of $A$, $C$, $m$, $g$, $l$, $\omega_0$.}{0.70}
+
+We write the approximate expression for $\alpha_{max}$ in this case:
+\[\alpha_{max} = \frac{2Amgl}{C^2\omega^2_0} \sim \frac{mgl}{C \omega_0^2} \ll 1.\]
+Since $\alpha_{max}$ is small, we can consider the expression for the energy for small $\alpha$. Taking into account the initial conditions, the total energy is zero.
+\[\frac{A\dot{\alpha}^2}{2} + \frac{C^2 \omega_0^2}{2A} \alpha^2  -mgl\alpha = 0\]
+This form of the expression for the energy corresponds to oscillations with frequency
+\[\omega = \frac{C}{A} \omega_0,\]
+amplitude
+\[\alpha_0 = \frac{Amgl}{C^2 \omega_0^2}\]
+and offset from the centre
+\[\alpha_1 = \alpha_0 = \frac{Amgl}{C^2 \omega_0^2}.\]
+Taking into account all the motion parameters found and the initial conditions, we obtain the dependence $\alpha(t)$.
+
+\ans{\[\alpha(t) = \frac{Amgl}{C^2 \omega_0^2} \left(1 - \cos \left(\frac{C}{A}\omega_0 t\right)\right)\]}
+
+\qbox{D9}{Find the dependence of the precession angle on time, $\varphi(t)$. At the initial moment $\varphi(0) = \varphi_0$. Express the answer in terms of $A$, $C$, $m$, $g$, $l$, $\omega_0$, $\varphi_0$.}{0.50}
+
+We express $\dot{\varphi}(t)$ using the dependence $\alpha(t)$ found:
+\[\dot{\varphi} = \frac{L_1 - L_2\cos{\theta}}{A\sin^2{\theta}} = \frac{C\omega_0\sin{\alpha}}{A\cos^2{\alpha}} \simeq \frac{mgl}{C\omega_0}\left(1 - \cos \left(\frac{C}{A}\omega_0 t\right)\right)\]
+Integrating, we obtain the answer.
+
+\ans{\[\varphi(t) = \varphi_0 + \frac{mgl}{C\omega_0} \left(t - \frac{A}{C\omega_0} \sin \left(\frac{C}{A} \omega_0 t\right)\right)\]}
+
+\qbox{D10}{Sketch a typical graph of the dependence $\alpha(\varphi)$. Determine the angle $\Delta \varphi$ through which the axis of the top turns between two successive returns of the axis of the top to the horizontal position. Express the answer in terms of $A$, $C$, $m$, $g$, $l$, $\omega_0$.}{0.50}
+
+The expressions $\varphi(t)$, $\alpha(t)$ define a cycloid parametrically; its typical shape is shown in the figure below.
+
+\ans{\phimg[375pt]{sfigs/img2.png}}
+
+The time between successive moments with $\alpha = 0$ is $t = \cfrac{2 \pi}{\omega_0}\cfrac{A}{C}$. Substituting $t$ into the expression for $\varphi$, we obtain the answer.
+
+\ans{\[\Delta \varphi = \frac{2\pi Amgl}{C^2 \omega_0^2}\]}
+
+\qbox{D11}{Calculate $\Delta \varphi$ for the system described.}{0.50}
+
+We find $A$, $C$, $l$:
+\[\begin{gathered}C = \frac{(2m)R^2}{2} =  mR^2 \\ A = \frac{(2m)R^2}{4} + (2m)R^2 + \frac{mR^2}{3} = \frac{17}{6}mR^2 \\ l = \frac{2m  R + m \frac{R}{2}}{3m} = \frac{5}{6}R\end{gathered}\]
+We substitute the quantities found into the formula for $\Delta \varphi$ (it must also be taken into account that the mass of the top is $3m$) and obtain the answer.
+
+\ans{\[\Delta \varphi = \frac{17}{120} \pi\]}
+
+\end{document}

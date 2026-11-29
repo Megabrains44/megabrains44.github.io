@@ -1,0 +1,341 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Gaussian Beams}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Diffraction of Gaussian beams (2.0 points)}
+
+\qbox{A1}{At very large distances $L$, estimate the order of magnitude of the spot size $D$ on the screen. Express the answer in terms of $\lambda$, $w_0$, $L$.}{0.30}
+
+The characteristic deflection angle of the rays due to diffraction is expressed through the beam width as
+\[\theta\sim\frac{\lambda}{w_0}.\]
+Then at a distance $L$ the beam width is $D\sim\theta L$
+\ans{\[D\sim\frac{\lambda L}{w_0}\]}
+
+\qbox{A2}{Under what restriction on $L$ is the Fraunhofer diffraction theory applicable? Express the answer in terms of $L$, $w_0$, $\lambda$.}{0.20}
+
+If the rays coming from different points of the source are parallel, the path difference has the form $\Delta=d\sin\theta$, where $\theta$ is the angle between the ray and the normal to the plane of the screen and $d$ is the distance between the points of the source. The correction to this expression at finite $L$ is of the order of $d^2/L$. Since the path difference appears in the exponent, this correction must be much smaller than the wavelength; then it can be neglected, and the Fraunhofer diffraction approximation will work. As the distance between points of the source one should take a value of the order of the beam width $w_0$.
+\ans{\[\dfrac{w_0^2}{L}\ll\lambda\]}
+
+\qbox{A3}{Write down for this case the expression for the electric field amplitude as an integral over $dx'dy'$. Find the expression for the field amplitude on the screen as a function of the distance $r$ from the symmetry axis. The answer may also contain $E_0$, $w_0$, $k$.
+
+You may need the integral
+\[\int\limits_{-\infty}^{+\infty}dx\,e^{-ax^2+ibx}=\sqrt{\frac{\pi}{a}}e^{-b^2/4a}.\]}{0.80}
+
+For convenience we calculate the field amplitude at a point of the screen lying on the $x$ axis, with coordinates $(r,0,L)$. Because of the axial symmetry of the problem, the amplitude is the same at all points at the same distance $r$ from the axis. Then the angle between the rays going to the observation point and the $z$ axis is $\theta=r/L$ (because of the condition $r\ll L$ this angle is much smaller than 1). Then the distance is $s=L-x'\theta$. The change of the distance in the denominator of the integral can be neglected, so, substituting the explicit dependence for $v$ at $z=0$, we obtain
+\[v(r,L)=-\frac{E_0}{i\lambda L}\int dx'dy'\,\exp\left(-\frac{x^{\prime2}+y^{\prime2}}{w_0^2}-ikL+ikx'\theta\right).\]
+Here the integrals are taken over infinite limits. Calculating them with the formula from the problem, we finally obtain
+\ans{\[v(r,L)=-\frac{\pi E_0w_0^2}{i\lambda L}e^{-ikL}\exp\left(-\frac{k^2w_0^2}{4L^2}r^2\right)\]}
+
+Note that the obtained formula gives the characteristic width of the beam on the screen:
+\[2w'=2\frac{2L}{kw_0}=\frac{2}{\pi}\frac{\lambda L}{w_0}\sim\frac{\lambda L}{w_0},\]
+as predicted by the estimate of question A1.
+
+\qbox{A4}{Now consider the case of Fresnel diffraction. Here the distance $L$ is arbitrary, but the angles between the rays going to the observation point and the $z$ axis can be considered small. Find $A(z)=v(0,0,z)\exp\left(ikz\right)$, the complex amplitude on the $Oz$ axis without the phase of the plane wave. Express the answer in terms of $E_0$, $w_0$, $k$, $z$.}{0.70}
+
+In the case of Fresnel diffraction the distance $s$ in the exponent can be expanded to second order, $s=z+r'^2/2z$, where $r'=\sqrt{x^{\prime2}+y^{\prime2}}$; then the integral takes the form
+\[v(0,0,z)=-\frac{E_0}{i\lambda z}\int\limits_{0}^{\infty}2\pi r'dr'\exp\left(-\frac{r'^2}{w_0^2}-ikz-i\frac{kr'^2}{2z}\right)=-\frac{\pi E_0}{i\lambda z}e^{-ikz}\int\limits_{0}^{\infty}d(r'^2)\exp\left(-\frac{r'^2}{w_0^2}-i\frac{kr'^2}{2z}\right).\]
+Calculating the integral, we find
+\[v(0,0,z)=-\frac{\pi E_0}{i\lambda z}e^{-ikz}\frac{w_0^2}{1+ikw_0^2/2z}=E_0e^{-ikz}\frac{ikw_0^2/2}{z+ikw_0^2/2}.\]
+Taking into account $A(z)=v(0,0,z)e^{ikz}$, we obtain the answer.
+\ans{\[A(z)=E_0\frac{ikw_0^2/2}{z+ikw_0^2/2}\]}
+
+\parthead{Part B. The Gaussian beam as a solution of the wave equation (2.4 points)}
+
+\qbox{B1}{Substitute $(2)$ into $(1)$ and obtain the differential equation satisfied by $u(x,y,z)$.}{0.30}
+
+We calculate the required partial derivatives of $\hat{E}_x$.
+\begin{gather*}
+\frac{\partial\hat{E}_x}{\partial t}=i\omega u\exp(-ikz)\exp(i\omega t),\qquad\frac{\partial^2\hat{E}_x}{\partial t^2}=-\omega^2u\exp(-ikz)\exp(i\omega t),\\[6pt]
+\frac{\partial\hat{E}_x}{\partial x}=\frac{\partial u}{\partial x}\exp(-ikz)\exp(i\omega t),\qquad\frac{\partial^2\hat{E}_x}{\partial x^2}=\frac{\partial^2u}{\partial x^2}\exp(-ikz)\exp(i\omega t),\\
+\frac{\partial\hat{E}_x}{\partial y}=\frac{\partial u}{\partial y}\exp(-ikz)\exp(i\omega t),\qquad\frac{\partial^2\hat{E}_x}{\partial y^2}=\frac{\partial^2u}{\partial y^2}\exp(-ikz)\exp(i\omega t)\\[6pt]
+\frac{\partial\hat{E}_x}{\partial z}=\frac{\partial u}{\partial z}\exp(-ikz)\exp(i\omega t)-iku\exp(-ikz)\exp(i\omega t),\\
+\frac{\partial^2\hat{E}_x}{\partial z^2}=\frac{\partial^2u}{\partial z^2}\exp(-ikz)\exp(i\omega t)-2ik\frac{\partial u}{\partial z}\exp(-ikz)\exp(i\omega t)-k^2u\exp(-ikz)\exp(i\omega t).
+\end{gather*}
+Substituting the expressions found into the wave equation, cancelling $\exp(-ikz)\exp(i\omega t)$ and taking into account $\omega^2=k^2c^2$, we arrive at the equation
+\ans{\[\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}+\frac{\partial^2u}{\partial z^2}-2ik\frac{\partial u}{\partial z}=0\]}
+
+\qbox{B2}{Show that the sum of the second partial derivatives of $u$ with respect to the ``transverse'' coordinates $x$, $y$ can be represented in the form:
+\[\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=\left[-2i\chi(z)-\chi^2(z)\cdot r^2\right]\cdot u.\]
+Express $\chi(z)$ in terms of $q(z)$, $k$.}{0.50}
+
+We calculate the required partial derivatives of $u$.
+\begin{gather*}
+\frac{\partial u}{\partial x}=-\frac{ikx}{q(z)}u,\qquad\frac{\partial^2u}{\partial x^2}=-\frac{ik}{q(z)}u-\frac{k^2x^2}{q^2(z)},\\
+\frac{\partial u}{\partial y}=-\frac{iky}{q(z)}u,\qquad\frac{\partial^2u}{\partial y^2}=-\frac{ik}{q(z)}u-\frac{k^2y^2}{q^2(z)}.
+\end{gather*}
+We obtain
+\[\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}=\left[-\frac{2ik}{q(z)}-\frac{k^2}{q^2(z)}r^2\right]u.\]
+It follows that
+\ans{\[\chi(z)=\frac{k}{q^2(z)}\]}
+
+\qbox{B3}{Show that the partial derivative of $u$ with respect to $z$ can be represented in the form:
+\[\frac{\partial u}{\partial z}=\left[\frac{A'(z)}{A(z)}+i\zeta(z)\cdot r^2\right]\cdot u.\]
+Express $\zeta(z)$ in terms of $q(z)$, $q'(z)$, $k$.}{0.30}
+
+We calculate the partial derivative of $u$ with respect to $z$.
+\[\frac{\partial u}{\partial z}=A'(z)\exp\left(-\frac{ikr^2}{2q(z)}\right)+A(z)\frac{ikr^2q'(z)}{2q^2(z)}\exp\left(-\frac{ikr^2}{2q(z)}\right)=\left[\frac{A'(z)}{A(z)}+\frac{ikr^2q'(z)}{2q^2(z)}\right]u.\]
+It follows that
+\ans{\[\zeta(z)=\frac{kq'(z)}{2q^2(z)}\]}
+
+\qbox{B4}{Obtain a differential equation for $q(z)$. Solve it with the initial condition
+\[q(0)=iz_0,\]
+where $z_0$ is a real quantity, $z_0>0$. Express $z_0$ in terms of $w_0$, $k$.}{0.40}
+
+Using the condition
+\[2k\zeta(z)-\chi^2(z)=0,\]
+we arrive at a differential equation for $q(z)$.
+\ans{\[q'(z)=1\]}
+
+Solving the equation with the given initial condition, we obtain
+\ans{\[q(z)=iz_0+z\]}
+
+Comparing the two expressions for $u(r,0)$
+\[u(r,0)=E_0\exp\left(-\frac{r^2}{w_0^2}\right)=A(0)\exp\left(-\frac{ikr^2}{2iz_0}\right),\]
+we obtain
+\ans{\[z_0=\frac{kw_0^2}{2}\]}
+
+\qbox{B5}{Express $R(z)$ and $w(z)$ in terms of $k$, $z$, $z_0$.}{0.20}
+
+Finding the real and imaginary parts
+\[\frac{1}{q(z)}=\frac{1}{z+iz_0}=\frac{z-iz_0}{z^2+z_0^2},\]
+we arrive at the answer
+\ans{\begin{gather*}R(z)=\frac{z^2+z_0^2}{z}\\w(z)=\sqrt{\frac{2z_0}{k}\left(1+\frac{z^2}{z_0^2}\right)}\end{gather*}}
+
+\qbox{B6}{Check that the function $A(z)$ found in Part \textbf{A} does indeed satisfy equation $(5)$, i.e. when it is substituted, the terms not containing $r^2$ vanish.}{0.40}
+
+We calculate $A'(z)$.
+\begin{gather*}A'(z)=-\frac{E_0ikw_0^2/2}{(z+ikw_0^2/2)^2},\\\frac{A'(z)}{A(z)}=-\frac{1}{z+ikw_0^2/2}=-\frac{1}{z+iz_0}.\end{gather*}
+For $\chi(z)$ we have:
+\[\chi(z)=\frac{k}{q(z)}=\frac{k}{z+iz_0}.\]
+Substitute into equation $(5)$:
+\[-2ik\frac{A'(z)}{A(z)}-2i\chi(z)=-2ik\left(-\frac{1}{z+iz_0}+\frac{1}{z+iz_0}\right)=0.\]
+Thus $A(z)$ does indeed satisfy equation $(5)$.
+
+\qbox{B7}{Represent the function $A(z)$ in the form
+\[A(z)=A_0(z)e^{i\psi(z)}\]
+with real $A_0$ and $\psi$. Express $A_0$ and $\psi$ in terms of $z$, $z_0$, $E_0$.}{0.30}
+
+Calculating the modulus and the phase of the complex-valued function $A(z)$, we arrive at the answer.
+\ans{\begin{gather*}A_0(z)=\frac{E_0}{\sqrt{1+\frac{z^2}{z_0^2}}}\\\psi(z)=\arctan\left(\frac{z}{z_0}\right)\end{gather*}}
+
+\parthead{Part C. Characteristics of a Gaussian beam (4.0 points)}
+
+\qbox{C1}{Find the intensity distribution in the beam $I(r,z)$. Express the answer in terms of $\beta$, $A_0(z)$, $w(z)$. Sketch a typical graph of the intensity distribution in the radial direction at fixed $z$.}{0.50}
+
+At each point of space the time dependence of the real field is $\sim\cos(\omega t+\varphi)$; averaging gives
+\[\langle\cos^2(\omega t+\varphi)\rangle=\frac{1}{2}.\]
+Then
+\[I(r,z)=\frac{1}{2}\beta\left|\hat{E}_x\right|^2=\frac{1}{2}\beta\left|u(r,z)\right|^2=\frac{1}{2}\beta\left|A(z)\exp\left(-\frac{ikr^2}{2q(z)}\right)\right|^2=\frac{1}{2}\beta A_0^2(z)\exp\left(-\frac{2r^2}{w(z)}\right).\]
+\ans{\[I(r,z)=\frac{1}{2}\beta A_0^2(z)\exp\left(-\frac{2r^2}{w(z)}\right)\]}
+
+\ans{\phimg[220pt]{sfigs/img1.jpg}}
+
+\qbox{C2}{Find the total radiation power $P$ transmitted by the beam through the plane $z=\mathrm{const}$. Express the answer in terms of $\beta$, $E_0$, $k$, $z_0$, $z$.}{0.40}
+
+By definition
+\[dP=I\cdot dS.\]
+Because of the radial symmetry
+\[dP=I(r,z)\cdot2\pi r\,dr,\qquad P=\int\limits_0^\infty I(r,z)\cdot2\pi r\,dr.\]
+Substituting $I(r,z)$ from the previous question and using the expressions for $A_0(z)$, $w(z)$ from Part \textbf{A}, we obtain the answer.
+\ans{\[P=\frac{\beta\pi z_0E_0^2}{2k}\]}
+
+Note that $P$ turns out to be independent of $z$, which agrees with the law of conservation of energy.
+
+\qbox{C3}{Express the beam width $d(z)$ in terms of $w(z)$. Sketch a qualitative graph of $d(z)$.}{0.40}
+
+Using the result of question C1, we obtain the distance from the $Oz$ axis to the beam boundary:
+\[r=w(z).\]
+Hence the beam diameter is
+\ans{\[d=2w(z)\]}
+
+Taking into account the expression for $w(z)$
+\[d(z)=\sqrt{\frac{8z_0}{k}\left(1+\frac{z^2}{z_0^2}\right)}\]
+\ans{\phimg[200pt]{sfigs/img2.png}}
+
+\qbox{C4}{Find the minimum beam width $d_{\mathrm w}$. Express the answer in terms of $z_0$, $k$. The quantity $d_{\mathrm w}$ is called the \textbf{waist width}. The plane perpendicular to $Oz$ in which the beam width equals the waist width is called the \textbf{waist plane}.}{0.10}
+
+The answer obviously follows from the previous question
+\ans{\[d_{\mathrm w}=\sqrt{\frac{8z_0}{k}}\]}
+
+\qbox{C5}{Obtain the equation that determines the shape of the wavefront of a Gaussian beam passing through a given point $(0,z_1)$. The equation may contain $R(z)$, $\psi(z)$, $k$, $z$, $z_1$.}{0.40}
+
+The phase of the wave at the point $(r,z)$:
+\[\varphi(r,z)=-kz-\frac{kr^2}{2R(z)}+\psi(z).\]
+The wavefront is determined by the condition
+\[\varphi(r,z)=\varphi(0,z_1).\]
+\ans{\[kz+\frac{kr^2}{2R(z)}-\psi(z)=kz_1-\psi(z_1)\]}
+
+\qbox{C6}{Find the radius of curvature of the front $\rho(z_1)$. Express the answer in terms of $R(z)$. Plot the graph of $\rho(z_1)$, indicating its characteristic features and their coordinates.}{0.50}
+
+Assuming $R(z)\approx R(z_1)$ and $\psi(z)\approx\psi(z_1)$, we get
+\[\Delta z=z_1-z\approx\frac{r^2}{2R(z_1)}.\]
+For the wavefront of a spherical wave at a distance $\rho(z_1)$ from the source we have
+\begin{gather*}r^2+\left(\rho(z_1)-\Delta z\right)^2=\rho^2(z_1),\\r^2-2\rho(z_1)\Delta z+\Delta z^2=0,\end{gather*}
+which for $\Delta z\ll\rho(z_1)$ leads to the expression
+\[\Delta z=\frac{r^2}{2\rho(z_1)}.\]
+Comparing the two expressions leads to the answer
+\ans{\[\rho(z_1)=R(z_1)\]}
+
+Taking into account the expression for $R(z_1)$, we get
+\[\rho(z_1)=\frac{z_1^2+z_0^2}{z_1}.\]
+The dependence has two extrema: $(z_0,2z_0)$, $(-z_0,-2z_0)$.
+\ans{\phimg[240pt]{sfigs/img3.png}}
+
+\qbox{C7}{Let the parameters of the Gaussian beam at some point $z=z_a$ be $R(z_a)=R_a$, $w(z_a)=w_a$. Find $z_a$ and the waist diameter of the beam $d_{\mathrm w}$. Express the answer in terms of $R_a$, $w_a$, $k$.}{0.70}
+
+Using the expressions for $R(z)$, $w(z)$, we write a system of two equations:
+\[\begin{cases}w_a^2=\dfrac{2}{k}\left(z_0+\dfrac{z_a^2}{z_0}\right)\\R_a=z_a+\dfrac{z_0^2}{z_a}\end{cases}\]
+Dividing the first equation by the second gives
+\[\frac{w_a^2}{R_a}=\frac{2z_a}{kz_0}\quad\Rightarrow\quad\frac{z_a}{z_0}=\frac{kw_a^2}{2R_a}.\]
+Substitute the ratio $\dfrac{z_a}{z_0}$ into the second equation:
+\[R_a=z_a\left(1+\left(\frac{2R_a}{kw_a^2}\right)^2\right).\]
+This gives the answer for $z_a$. Then $z_0$ is found from the ratio $\dfrac{z_a}{z_0}$ obtained earlier and, using question C4, converted into $d_{\mathrm w}$.
+\ans{\begin{gather*}z_a=\frac{R_a}{1+\left(\dfrac{2R_a}{kw_a^2}\right)^2}\\[6pt]d_{\mathrm w}=\frac{2w_a}{\sqrt{1+\left(\dfrac{kw_a^2}{2R_a}\right)^2}}\end{gather*}}
+
+\qbox{C8}{Let a Gaussian beam with wavelength $\lambda_0=10.6~\mu\mathrm{m}$ have widths $d_1=3.398~\mathrm{mm}$ and $d_2=6.760~\mathrm{mm}$ at two points separated by a distance $L=10~\mathrm{cm}$. Calculate \textbf{numerically} the waist width of the beam $d_{\mathrm w}$.}{1.00}
+
+Using the expression for $d(z)$ obtained in question C3, we write the equations:
+\[\begin{cases}d_1^2=\dfrac{8z_0}{k}\left(1+\dfrac{(z\mp L/2)^2}{z_0^2}\right)\\d_2^2=\dfrac{8z_0}{k}\left(1+\dfrac{(z\pm L/2)^2}{z_0^2}\right)\end{cases}\]
+Here $z$ is the coordinate of the point midway between the two points given in the problem. The equations are written ambiguously ($\pm$) because the problem does not specify the relative position of the points, i.e. which of them has the larger $z$ coordinate. We transform the equations:
+\[\begin{cases}(z\mp L/2)^2=z_0^2\left(\dfrac{kd_1^2}{8z_0}-1\right)\\(z\pm L/2)^2=z_0^2\left(\dfrac{kd_2^2}{8z_0}-1\right)\end{cases}\]
+To eliminate the unknown $z$, we take the square root of both sides of the equations and subtract the resulting equations from each other. Note that taking the root again introduces an ambiguity ($A^2=B\ \Rightarrow\ A=\pm\sqrt{B}$). Taking into account the condition $d_2>d_1$ and obvious mathematical facts (for example, that the sum of square roots of positive numbers is positive) leads to a set of only two equations, which correspond to the two cases of the relative position of the points described above.
+\[\sqrt{\frac{\pi d_2^2}{4\lambda z_0}-1}\pm\sqrt{\frac{\pi d_1^2}{4\lambda z_0}-1}=\frac{L}{z_0}.\]
+These equations for the variable $z_0$ can be solved numerically by iteration, with tables, or by other available means.
+\[z_{01}=0.131~\mathrm{cm},\qquad\qquad z_{02}=1.186~\mathrm{cm}.\]
+We convert the values of $z_0$ into $d_{\mathrm w}$.
+\ans{\[d_{\mathrm w}=0.13~\mathrm{mm}\qquad\text{or}\qquad d_{\mathrm w}=0.40~\mathrm{mm}\]}
+
+Note that the equations for $z_0$ can also be solved explicitly, but this requires much more computation and time. The explicit expression is:
+\[z_0=\frac{d_1^2+d_2^2\pm\sqrt{(d_1^2+d_2^2)^2-\frac{16L^2\lambda^2}{\pi^2}(1+\alpha^2)}}{\frac{8\lambda}{\pi}(1+\alpha^2)},\]
+where $\alpha=\dfrac{\pi}{4\lambda L}(d_2^2-d_1^2)$.
+
+\parthead{Part D. Gaussian beams in lenses (1.6 points)}
+
+\qbox{D1}{It is known that a lens changes the phase of the incident wave in such a way that all rays arrive at the focus with the same phase. Using this fact, express the coefficient $\eta$ in terms of $k$, $f$.}{0.70}
+
+Let one ray leave the lens at a distance $r$ from the $Oz$ axis, and let the second travel along the $z$ axis. Then for $r\ll f$ the path difference between them is
+\[\delta\approx\frac{r^2}{2f}.\]
+The phase difference between the first and the second ray is
+\[\Delta\varphi=\varphi_1-\varphi_2=-k\delta.\]
+The ``minus'' sign appears because the initial wave was chosen with the factor $\exp(-ikz)$, and the second ray, travelling along $Oz$, covers a longer optical path than the first one. The in-phase condition is written as:
+\[-k\frac{r^2}{2f}+\eta r^2=0,\]
+which leads to the answer
+\ans{\[\eta=\frac{k}{2f}\]}
+
+\qbox{D2}{Let a Gaussian beam propagating along $Oz$ be incident on a thin converging lens with focal length $f$. The plane of the lens is perpendicular to the $Oz$ axis. Immediately before the lens the beam parameters are $R(z_{\mathrm l})=R_1$, $w(z_{\mathrm l})=w_1$. It is known that after the lens it also remains Gaussian. Find the beam parameters $R_2$, $w_2$ immediately after passing through the lens. The diameter of the lens is much larger than $w_1$.}{0.50}
+
+Since the beam remains Gaussian, the distribution of the field amplitude in the plane of the lens before and after passing through it can be written as
+\begin{gather*}u_1=u_0\exp\left(-\frac{ikr^2}{2R_1}-\frac{r^2}{w_1^2}\right),\\u_2=u'_0\exp\left(-\frac{ikr^2}{2R_2}-\frac{r^2}{w_2^2}\right).\end{gather*}
+On the other hand, taking into account the previous question,
+\[u_2=u_1\exp\left(\frac{ikr^2}{2f}\right)=u_0\exp\left(-\frac{ikr^2}{2R_1}+\frac{ikr^2}{2f}-\frac{r^2}{w_1^2}\right).\]
+Comparing the real and imaginary parts of the coefficient of $r^2$ in the two expressions obtained for $u_2$, we get the answer.
+\ans{\begin{gather*}R_2=\frac{R_1f}{f-R_1}\\[4pt]w_2=w_1\end{gather*}}
+
+\qbox{D3}{Find the condition relating $R_1$, $w_1$ and $f$ under which the Gaussian beam is focused behind the lens, i.e. its waist plane is located after the lens.}{0.40}
+
+Obviously, the waist plane will be located after the lens if $R_2<0$. The same follows, for example, from questions C3 or C7. Taking into account the formula for $R_2$, this leads to the condition
+\ans{\[f<R_1\]}
+
+\end{document}

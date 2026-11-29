@@ -1,0 +1,248 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Ferrofluid and Spontaneous Symmetry Breaking}
+\end{center}
+\vspace{13.4pt}
+
+\noindent Many physical systems possess symmetry, i.e. they do not change their properties under certain transformations, for example rotations of the system as a whole. In spontaneous symmetry breaking, the state of the system with minimum energy is less symmetric than the system itself. For example, for some ferromagnets the energy does not depend on the direction of the magnetic moment, but in the magnetized state the magnetic moment points in some direction, which clearly defines a preferred direction. Spontaneous symmetry breaking often occurs at phase transitions, for example from the paramagnetic state to the ferromagnetic one. Symmetries and their breaking are also important in elementary particle physics.
+
+A ferromagnetic fluid (ferrofluid) is a liquid that becomes strongly polarized in the presence of a magnetic field. Ferrofluids are colloidal systems consisting of nanometre-sized ferromagnetic particles suspended in a carrier liquid, which is usually an organic solvent or water.
+
+\textbf{Throughout the problem, partial derivatives, for example $\partial/\partial x$, are denoted as $\partial_x$. In particular, for some function $f$:}
+\[\frac{\partial f}{\partial x}=\partial_xf,\quad\frac{\partial f}{\partial y}=\partial_yf,\quad\frac{\partial f}{\partial z}=\partial_zf.\]
+
+\parthead{Part A. Preliminaries (3 points)}
+\noindent Consider an \textbf{incompressible} liquid with the following characteristics: density $\rho$, surface tension coefficient $\sigma$, magnetic permeability $\mu\neq1$. In a vertical gravitational field $g$ this liquid fills the half-space $z<0$ below vacuum. After a sufficiently large vertical uniform magnetic field $B_0$ is switched on, its surface becomes distorted and becomes a function of the coordinates $\Theta(X,Y)$.
+
+\phimg[375pt]{figs/img1.png}
+
+This process is called the Rosensweig instability; it is due to the fact that when the magnetic field $B_0$ exceeds some $B_c$, the formation of peaks on the surface of the liquid becomes energetically favourable: the paramagnetic substance is drawn into the region of a locally large field $B$, and on a sharp structure the local field $B$ in turn increases further. The effect of field localization on sharp metal structures is well known for the electric field and manifests itself in this system because of the complete analogy between electrostatics and magnetostatics.
+
+\phimg[375pt]{figs/img2.png}
+
+{\small Knieling H. et al., 2007. Growth of surface undulations at the Rosensweig instability. Physical Review E---Statistical, Nonlinear, and Soft Matter Physics, 76(6), p.066301.}
+
+In experiment, for $B_0>B_c$, hexagonal lattices of peaks $\Theta(X,Y)$ are observed as the equilibrium state. This effect can be regarded as a parametric crystallization of a two-dimensional liquid into a two-dimensional crystal. Such a two-dimensional crystal can be ``melted'' if it is ``heated'', i.e. if random waves are sent through it. Generally speaking, the behaviour of a ferrofluid in an external field is strongly nonlinear, and the system has many stable states: solitons, one-dimensional waves, a square lattice, etc. But in this problem we consider only the hexagonal lattice.
+
+We call the phase at $B_0<B_c$ \textbf{liquid}, and the phase at $B_0>B_c$ \textbf{crystalline}. Further, we will work in terms of averaging over the surface of the liquid and denote such averaging by angle brackets:
+\[\langle F\rangle=\lim_{S\to\infty}\frac{1}{S}\int_{S}F\,dX\,dY\]
+Note that the integration is over the variables $X$ and $Y$, i.e. this expression is \textbf{not} an integral over the surface of the liquid $\Theta(X,Y)$.
+
+\qbox{A1}{What is $\langle\Theta\rangle$ in the crystalline phase?}{0.20}
+
+\noindent\begin{minipage}[t]{0.64\textwidth}\vspace{0pt}
+\begin{itemize}[leftmargin=17pt, labelsep=6pt, topsep=2pt, itemsep=1pt, parsep=0pt]
+\item A \textbf{symmetry of a system} is a transformation of it that does not change its laws of motion.
+\item A \textbf{symmetry of a state of a system} is a transformation of this state under which it transforms into itself.
+\end{itemize}
+\vspace{4pt}
+Consider a classical example of a system demonstrating symmetry breaking: the energy $\Pi$ of \textbf{one} material point of mass $m$ at rest in a gravitational field in a well:
+\[\Pi(\xi)=mg\left(\alpha\xi^2+\beta\xi^4\right),\quad\beta>0.\]
+The energy of a state of such a system at fixed $\alpha$ and $\beta$ is a function of the coordinate $\xi$, i.e. the state of the system (the position of the material point) is completely determined by the choice of the value of $\xi$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\textwidth}\vspace{0pt}
+\centering\includegraphics[width=\linewidth]{figs/well.png}
+\end{minipage}
+
+\vspace{6pt}
+\noindent Moreover, the energy of the system itself does not change the form of its dependence on $\xi$ under the reflection $\xi\to-\xi$ for any value of the parameter $\alpha$. That is, the reflection of the coordinate is a \textbf{symmetry of the system}.
+
+For $\alpha>0$ the equilibrium position is at the point $\xi=0$, and this case corresponds to the \textbf{liquid phase}. Under the reflection $\xi\to-\xi$ this equilibrium position transforms into itself, i.e. the reflection is a \textbf{symmetry of the liquid phase}.
+
+For $\alpha<0$ the equilibrium position $\xi=0$ loses its stability, and two physically \textbf{different} stable positions of the ball appear in the system: $\pm\xi_0$; this corresponds to the \textbf{crystalline phase}. Let the ball be on the right; then under reflection it goes into the left state, i.e. it is characterized by a different $\xi$. This means that the equilibrium positions transform into each other but \textbf{NOT} into themselves, so the reflection is \textbf{NOT} a \textbf{symmetry of the crystalline phase}.
+
+Let us describe the ferrofluid in an external field in a similar way. The total energy of the ferrofluid $\Pi[\Theta(X,Y)]$ depends on the shape of its surface $\Theta(X,Y)$ as a functional, i.e. $\Theta(X,Y)$ is the analogue of $\xi$. The analogue of the parameter $\alpha$ is some function of the external magnetic field $B_0$.
+
+Consider two transformations of the system:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=2pt, itemsep=1pt, parsep=0pt]
+\item Translation $T_{\vec{a}}$ by the vector $\vec{a}$. Transformation: $(X',Y')=(X+a_X,Y+a_Y)$;
+\item Rotation $R_\varphi$ by the angle $\varphi$. Transformation: $(X',Y')=(X\cos\varphi-Y\sin\varphi,Y\cos\varphi+X\sin\varphi)$
+\end{itemize}
+and their combinations.
+
+\emph{Note:} Questions A2--A4 are independent of the rest of the problem and are not needed to solve it.
+
+\qbox{A2}{Describe the symmetries of the system, i.e. the transformations that do not change the form of the dependence of the energy $\Pi$ of the system on $\Theta(X,Y)$.}{0.20}
+\qbox{A3}{Describe the symmetries of the equilibrium state of the liquid phase, i.e. the transformations that do not change the state of the system: $\Theta(X',Y')=\Theta(X,Y)$.}{0.20}
+\qbox{A4}{Describe the symmetries of the equilibrium states of the crystalline phase.}{0.40}
+
+Three effects contribute to the energy per unit area of the liquid surface $dS=dX\,dY$: the energy of the liquid in the gravitational field $\Pi_g$, the surface energy $\Pi_\sigma$ of the liquid, and the energy $\Pi_B$ of the dipoles of the liquid in the magnetic field with volume density $-\frac{\mu_0}{2}\vec{H}_0\vec{M}(X,Y,Z)$, where $\vec{H}_0$ is the strength of the external magnetic field in vacuum (before the liquid is placed in it) and $\vec{M}(X,Y,Z)$ is the magnetization of the substance.
+
+\textbf{Each term implies averaging of certain quantities over the area.}
+
+\qbox{A5}{Write $\Pi_g$ in terms of $\rho$, $g$ and $\langle\Theta^2\rangle$.}{0.60}
+
+Let a surface be given by the equation $Z=f(X,Y)$. Then the element of area of the surface lying above the element $dX\,dY$ is given by
+\[dS=dX\,dY\sqrt{1+\left(\partial_Xf\right)^2+\left(\partial_Yf\right)^2}.\]
+
+\qbox{A6}{Write $\Pi_\sigma$ in terms of $\sigma$ and an average containing $(\nabla_0\Theta)^2$, where $\nabla_0=(\partial_X,\partial_Y)$ is the two-dimensional nabla vector.
+\[\nabla_0\Theta=\begin{pmatrix}\partial_X\Theta\\\partial_Y\Theta\end{pmatrix}\]}{0.20}
+\qbox{A7}{Write $\Pi_B$ in terms of $\vec{B}(X,Y,Z)$, $\vec{B}_0$, $\mu$, $\mu_0$ and $\Theta$. The expression may contain the average of an integral along the $Z$ axis.
+
+Assume that the liquid layer is infinitely deep.}{0.60}
+
+Let us make the problem dimensionless; to do this, consider
+\[U=U_g+U_\sigma+U_B=(\Pi_g+\Pi_\sigma+\Pi_B)/\sigma\]
+and make the linear dimensions dimensionless: $(X,Y,Z)=\sqrt{\sigma/(\rho g)}\cdot(x,y,z)$. Under this transformation the surface $\Theta(X,Y)$ becomes a dimensionless function $\zeta(x,y)$ of the dimensionless coordinates $x,y$:
+\[\Theta(X,Y)=\sqrt{\sigma/(\rho g)}\cdot\zeta(x,y)\]
+
+\qbox{A8}{Write an expression for the dimensionless energy $U$ per unit dimensionless area of the system. The answer may contain $\zeta$, $\mu$, $\mu_0$, $\sqrt{\sigma\rho g}$, $\vec{B}(x,y,z)$, $\vec{B}_0$, the dimensionless $\nabla=(\partial_x,\partial_y)$ and integration over the dimensionless $z$.}{0.60}
+
+\parthead{Part B. Magnetic field at an uneven boundary (5 points)}
+\noindent In this part we consider how a uniform magnetic field $B_0$ changes at an uneven boundary between vacuum and a paramagnetic ($\mu>1$) substance.
+
+We solve the problem perturbatively: we consider small perturbations of the magnetic field relative to the case when the surface is flat and horizontal, i.e. $\zeta(x,y)=0$ for all $x$ and $y$.
+
+\textbf{We work in the dimensionless units of length introduced in the previous part.}
+
+When the paramagnetic substance has a flat surface, the magnetic field is vertical and uniform and has induction $B_0$.
+
+If some quantity depends on $z$, use the index $\uparrow$ for its value in vacuum and the index $\downarrow$ for its value in the paramagnet.
+
+\qbox{B1}{What is the jump $\Delta H$ of the magnetic field strength at the surface of the paramagnet in the case of a flat surface? The sign is chosen as follows: $\Delta H=H_{0\uparrow}(z=0)-H_{0\downarrow}(z=0)$. Express the answer in terms of $B_0$, $\mu$ and $\mu_0$.}{0.30}
+
+In the case of small distortions of the surface $\zeta(x,y)\neq0$ the magnetic field experiences small perturbations: $\vec{B}=\vec{B}_0+\vec{b}$, $\vec{H}=\vec{H}_0+\vec{h}$. We consider a magnetostatic problem in the absence of currents, so we can introduce the magnetostatic potential $\phi$:
+\[(\partial_x\phi,\partial_y\phi,\partial_z\phi)=\vec{h}.\]
+We consider the surface perturbations to be weak in the sense $\partial_{x,y}\zeta\ll1$. We consider the case $\langle\zeta\rangle=0$.
+
+The definition of the divergence does not change on passing to dimensionless coordinates:
+\[\mathrm{div}\,\vec{b}=\partial_xb_x+\partial_yb_y+\partial_zb_z\]
+
+\qbox{B2}{Write the equation $\mathrm{div}\,\vec{b}=0$ in vacuum and inside the substance in terms of the second-order partial derivatives $\partial^2_{x,y,z}\phi_{\uparrow,\downarrow}$.}{0.30}
+\qbox{B3}{Write the approximate equation corresponding to the boundary condition for the field $\vec{B}$. The answer may contain \textbf{only} components of the fields $\vec{b}_{\uparrow,\downarrow}$.}{0.30}
+\qbox{B4}{Write the approximate equations corresponding to the boundary condition for the field $\vec{H}$. The answer may contain components of the field $\vec{h}_{\uparrow,\downarrow}$, $\Delta H$ and $\partial_{x,y}\zeta$.
+
+Because the perturbations are small, $|\vec{h}|\ll\Delta H$.}{0.60}
+
+Let us expand the surface in modes $\vec{k}=(k_x,k_y)$ and shift the point $\vec{r}_0=(0,0)$ to the nearest peak. Then $\zeta(x,y)=\sum a_i\cos\vec{k}_i\vec{r}$, where $i$ is the mode number. In the linear approximation such surfaces generate perturbations $\phi(x,y,z)=\sum u_i(z)\cos\vec{k}_i\vec{r}$. The approximate boundary conditions are then satisfied only to leading order in $|\vec{k}_i|a_i$.
+
+Note that $\vec{k}$ and $\vec{r}$ are two-dimensional. Our equations are linear, so $u_i(z)$ can be found for each mode independently.
+
+\qbox{B5}{Using question \textbf{B2}, obtain the differential equation satisfied by the functions $u_{i\uparrow,\downarrow}$. Find the form of the solutions (i.e. the answer may contain unknown constants) $u_{i\uparrow,\downarrow}(z)$ in vacuum and in the paramagnet. Sketch qualitative graphs of $u_{i\uparrow}$ and $u_{i\downarrow}$ versus $z$.
+
+Recall that $\phi(x,y,z)$ creates \textbf{small} perturbations of the magnetic field \textbf{in all} of space, including at $z=\pm\infty$.}{0.70}
+\qbox{B6}{Find the values of the constants from the previous question and write $\phi_{\uparrow,\downarrow}(\vec{r},z)$ in vacuum and in the paramagnet. The answer may contain $\Delta H$, $\mu$, $k_i$ and $a_i\cos\vec{k}_i\vec{r}$.
+
+Take into account that $k_i\cdot\zeta(x,y)\ll1$.}{0.80}
+
+Let the dimensionless energy of the magnetic field per unit dimensionless area be $U_{B0}$ in the case of a flat surface $\zeta(x,y)=0$, and $U_{B0}+\Delta U_B$ in the case of the uneven surface $\zeta(x,y)$ considered above.
+
+We impose an additional restriction on the possible $\zeta(x,y)$. Let the surface $\zeta(x,y)$ consist only of modes with the same magnitude of the wave vector $k$, i.e. for every $k_i$ in the formula
+\[\zeta(x,y)=\sum a_i\cos\vec{k}_i\vec{r}\]
+we have $|\vec{k}_i|=k$.
+
+Use the dimensionless energy per unit area $U_B$ from \textbf{Part A}.
+
+\qbox{B7}{Express the correction to the magnetic field energy $\Delta U_B$ in terms of an averaged integral containing $\vec{b}$.}{0.80}
+\qbox{B8}{Find the correction to the magnetic field energy $\Delta U_B$ per unit area. Express the answer in terms of $\mu$, $\mu_0$, $B_0$, $\sqrt{\sigma\rho g}$, $k$, $a$ and $\langle\zeta^2\rangle$.}{1.20}
+
+\parthead{Part C. Linear analysis (2 points)}
+\noindent A surface with a regular hexagonal lattice of peaks with amplitude $A$ can be represented as a sum over three $\vec{k}$ with the same magnitude: $\zeta(\vec{r})=\sum a_i\cos\vec{k}_i\vec{r}$. Also $ka\ll1$.
+
+\qbox{C1}{How are the directions of the $\vec{k}_i$ related to each other? How are the $a_i$ related to each other and to $A$?}{0.30}
+\qbox{C2}{Find $U$ as a function of $A$, $k$ and the system parameters $\mu$, $\mu_0$, $\sqrt{\sigma\rho g}$ and $B_0$.}{1.20}
+\qbox{C3}{At what $B_c$ does the state $\zeta(x,y)=0$ lose stability?}{0.20}
+\qbox{C4}{A hexagonal lattice with what $k_c$ appears on the surface of the liquid for $B>B_c$, $B/B_c-1\ll1$?}{0.20}
+\qbox{C5}{Will the Rosensweig instability be observed in a diamagnetic $(\mu<1)$ liquid?}{0.10}
+
+\end{document}

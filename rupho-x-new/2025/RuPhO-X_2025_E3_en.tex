@@ -1,0 +1,207 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\newcommand{\abstext}[4][base west]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=#1,inner sep=0pt] at ([shift={(#2,-#3)}]current page.north west){#4};\end{tikzpicture}}
+\newcommand{\F}[3]{\absfig{#1pt}{#2pt}{\includegraphics{figs/#3.pdf}}}
+\begin{document}
+\setlength{\parskip}{0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\emergencystretch=12pt
+
+\vspace*{-22.4pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Friction in an Elastic Contact}
+\end{center}
+\vspace{-4.5pt}
+
+This problem is devoted to the physics of dry friction arising at the point of contact between an elastic ball and a surface. We will study how the angular velocity of rotation of a ball lying on a surface decreases with time. The angular velocity will be measured optically using a large round attachment on the ball with 4 black stripes. The mass of the load will be changed using weights screwed into the attachment.
+
+The free-fall acceleration is $g=9.81~\text{m}/\text{s}^2$.
+
+\emph{Attention! No error estimation is required in this problem.}\F{86}{169}{f1}
+
+\vspace{243.6pt}
+\hspace*{3pt}\textbf{Equipment:}
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=3.6pt, parsep=0pt]
+\item Round attachment with holes
+\item 8 M10 bolts
+\item 16 M10 nuts
+\item Polybutadiene rubber ball
+\item Photodiode
+\item Masking tape
+\item Oscilloscope
+\item Rotation stand
+\end{enumerate}\F{175}{540}{f2}
+
+\vspace{216.2pt}
+\noindent Drawing of the attachment. Dimensions are given in millimetres. The hole for the ball in the centre is deliberately made slightly smaller than the ball.
+
+\newpage
+\vspace*{-7.7pt}
+\noindent{\renewcommand{\arraystretch}{1.465}\begin{tabular}{|p{235.2pt}|p{235.2pt}|}\hline
+\textbf{Object} & $m,~\mathrm{g}$ \\ \hline
+Ball & 18.9 \\ \hline
+Attachment & 200.3 \\ \hline
+M10 bolt & 24.0 \\ \hline
+M10 nut & 10.0 \\ \hline
+\end{tabular}}
+
+\par\vspace{-0.10pt}\parthead{Part A. Contact interaction (1.5 points)}
+\vspace{-5.6pt}\noindent The elastic forces arising at the point of contact of two spherical bodies were first considered by Hertz in 1882, and the theory he constructed describes many contact phenomena very well.
+
+Consider a uniform elastic ball of radius $R$ that is pressed weakly by a force $F$ into an absolutely rigid surface (its Young's modulus $E\to \infty$).\F{230}{232}{f4}
+
+\vspace{170.0pt}
+The elastic properties of the ball are completely characterized by Young's modulus $E$ and Poisson's ratio $\nu$. Under these conditions, at the point of contact the surface of the ball ceases to be spherical and becomes a flat circle of radius $a \ll R$. The quantities above are related to each other by the Hertz equation:
+\[F = \frac{4}{3} \frac{E}{1-\nu^2} \frac{a^3}{R}\]
+
+\par\vspace{8.40pt}\qbox{A1}{State the dimensions of Young's modulus $E$ and Poisson's ratio $\nu$.}{0.1}
+
+The pressure on the surface exerted by the ball at the points of contact is proportional to the displacement of these points associated with the deformation, therefore
+\[p(r) = p_0 \sqrt{ 1 - \frac{r^2}{a^2} },\]
+\noindent where $r$ is the distance to the centre of the contact circle.
+
+\par\vspace{6.30pt}\qbox{A2}{Express the value of $p_0$ in terms of $F$ and $a$.}{0.5}
+
+Let the coefficient of dry friction between the surface and the ball be $\mu$, and let the ball rotate about a vertical axis.
+
+\par\vspace{-1.80pt}\qbox{A3}{Find the moment of the dry friction force $M$ about the axis of rotation. Express the answer in terms of $F$, $R$, $\mu$, $E$, $\nu$ and the numerical constant $J$ given by the expression
+\[J=\int\limits_0^1 u^2 \sqrt{1-u^2}\, du\]\vspace*{-10pt}}{0.4}
+
+\newpage
+\vspace*{-16.6pt}
+\par\vspace{6.10pt}\qbox{A4}{Obtain the explicit form of the function $J(x)$ given by the expression
+\[J(x) = \int\limits_0^x u^2 \sqrt{1-u^2}\, du.\]
+\emph{Note:} if you did not manage to find the explicit form of $J(x)$, you may use $J(1)=\pi/16$.}{0.5}
+
+\par\vspace{2.20pt}\parthead{Part B. Optical measurements (5.5 points)}
+\vspace{-5.6pt}\noindent Strips of black insulating tape transmit light much more weakly than the round plastic attachment. Therefore, if a photodiode is placed under the rotating attachment, the voltage across it will drop each time the photodiode is under a black strip.
+
+Launch the ball with the attachment so that it always stays on the rotation stand. You may stick the rotation stand to the table (the ball must not spin on the tape!). The larger part of the ball should be underneath.
+
+For the measurements it is convenient to use the Run/Stop button on the oscilloscope. When Run/Stop is pressed once, the oscilloscope finishes the measurement (and saves it) when the signal reaches the end of the screen; when pressed twice, it finishes the measurement immediately (and also saves it).
+
+Once the ball is fixed in the hole of the attachment, do not pull it out again, so that the point about which the rotation occurs does not change.\F{205}{312}{f5}
+
+\vspace{83.5pt}
+Spin the ball with the attachment about its axis by hand. The reverse voltage across the photodiode will drop each time a black stripe of the attachment is above it.\F{205}{412}{f6}\abstext[base]{299pt}{578.1pt}{Typical dependence of the voltage across the photodiode on time}
+
+\vspace{150pt}
+\par\vspace{41.40pt}\qbox{B1}{Using the oscilloscope, measure the sequence of times $t_i$ at which a black stripe passes over the photodiode.\\
+The sequence must contain at least 15 times!}{0.5}
+
+\par\vspace{18.20pt}\qbox{B2}{Plot the dependence of $t_i$ on $i$ in coordinates in which it is linear. Find the parameters of the straight line.}{0.5}
+
+By screwing nuts and bolts onto the attachment, the mass of the system can be changed. Various combinations of nuts and bolts are proposed in the table below. In the figures, the hole containing a bolt with $n$ nuts screwed onto it is filled in, and $n$ is indicated next to it.
+
+\newpage
+\vspace*{-16.6pt}
+\par\vspace{279.60pt}\qbox{B3}{On the answer sheet, mark with ticks the combinations for which the rotation of the top will be stable.\absfig{101pt}{57pt}{\includegraphics{figs/f7.pdf}}}{0.3}
+
+\par\vspace{15.80pt}\qbox{B4}{For 6 different stable combinations of nuts and bolts screwed onto the attachment, carry out measurements similar to question \textbf{B1}. Show the combinations used in the way proposed in the statement.\\
+\emph{Note:} the measurements are completely similar to question \textbf{B1}, i.e. the attachment without bolts and nuts does NOT count as a combination. Combinations that do not differ from the point of view of dynamics count as one.}{3.0}
+
+\par\vspace{18.40pt}\qbox{B5}{Using the method of least squares, carry out an analysis of the dependences obtained in the previous question, similar to your solution of question \textbf{B2}.}{0.3}
+
+The ball provided to you is made of polybutadiene rubber, whose Poisson's ratio is $\nu = 0.50$. The coefficient of friction of polybutadiene rubber with the rotation stand surface is $\mu = 0.90$.
+
+\par\vspace{0.30pt}\qbox{B6}{On the basis of the results of questions \textbf{B2} and \textbf{B5}, plot a linearized graph that allows you to find Young's modulus $E$ of polybutadiene rubber.}{0.4}
+
+\par\vspace{6.30pt}\qbox{B7}{Find Young's modulus $E$ of polybutadiene rubber.}{0.5}
+
+\end{document}

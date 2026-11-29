@@ -1,0 +1,337 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+
+\begin{document}
+\emergencystretch=12pt
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Horizons of Physics}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A}
+
+\qbox{A1}{Let the side of the square hole be $a = 1 ~\mathrm{m}$. Find the characteristic angular size $\beta$ of the hole as seen from the screen. Compare it with the angular size of the Sun.}{0.20}
+
+We calculate the angular size of the side of the square. Since $a\ll L$:
+\[\beta \approx \cfrac{a}{L}.\]
+
+\ans{\[\beta \approx 6^\circ\]}
+
+\ans{\[\beta \gg \alpha\]}
+
+\qbox{A2}{Now let the side of the square hole be $a = 5 ~\mathrm{mm}$. Find the characteristic angular size $\beta$ of the hole as seen from the screen. Compare it with the angular size of the Sun.}{0.20}
+
+As in the previous question:
+\[\beta \approx \cfrac{a}{L}.\]
+
+\ans{\[\beta \approx 0.03^\circ\]}
+
+\ans{\[\beta \ll \alpha\]}
+
+\qbox{A3}{On the answer sheets, draw qualitatively the image of the Sun for $a = 1~\mathrm{m}$. Indicate the dimensions characterizing this image.}{0.30}
+
+The image will look like a square with rounded corners. The straight part of each side has length $a$, and the radius of curvature of the corners is $r = \cfrac{\alpha L}{2} = 4.4~\mathrm{cm}.$
+
+\ans{\phimg[180pt]{sfigs/img1.png}}
+
+\qbox{A4}{On the answer sheets, draw qualitatively the image of the Sun for $a = 5~\mathrm{mm}$. Indicate the dimensions characterizing this image.}{0.50}
+
+In this case the image will differ little from a circle of diameter $D = \alpha L = 8.7~\mathrm{cm}$.
+
+\ans{\phimg[150pt]{sfigs/img2.png}}
+
+\parthead{Part B}
+
+\qbox{B1}{Find the dependence of the size $a$ of the image of the person on time $t$.}{0.30}
+
+From the similarity of triangles $AOB$ and $A'OB'$:
+\[\cfrac{a}{h}=\cfrac{L}{l_0+vt}.\]
+
+\phimg[230pt]{sfigs/img3.png}
+
+\ans{\[a=\cfrac{Lh}{l_0+vt}.\]}
+
+\qbox{B2}{The figure shows images of an adult person and of the Sun (angular size of the Sun $\alpha = 0.5^\circ$) at an unknown scale. Estimate at what distance the adult was at the moment the photograph was taken.}{0.70}
+
+The angular sizes of the Sun and of the person are of the same order, so all rays can be considered paraxial and the sizes in the photograph are proportional to the angular sizes.
+
+From the figure, the ratio of the angular sizes of the person and the Sun is:
+\[\cfrac{h/l}{\alpha} = \cfrac{75~\mathrm{mm}}{30~\mathrm{mm}}=\cfrac{5}{2}.\]
+For the estimate we take $h = 2~\mathrm{m}$:
+\[l = \cfrac{2h}{5\alpha} \approx 90~\mathrm{m}.\]
+
+\ans{\[l \approx 90~\mathrm{m}\]}
+
+\parthead{Part C}
+
+\qbox{C1}{Prove that the image of a line segment in the photograph will be a line segment or a ray.}{0.20}
+
+Note that $A$, $B$, $O$ and the image of the segment lie in one plane, so the image of $AB$ lies entirely on a straight line, the intersection of this plane with the plane of the screen.
+
+If $A$ and $B$ are in front of the front plane of the camera, the image will be a segment.
+
+\phimg[200pt]{sfigs/img4.png}
+
+If $A$ and $B$ are on different sides of the front plane of the camera, the image will be a ray.
+
+\phimg[150pt]{sfigs/img5.png}
+
+\qbox{C2}{For what relation between $l_0$ and $a$ will all points of the flag be shown on the screen at any moment of time, if the finite size of the screen is neglected? In all subsequent questions of this part, assume that the condition obtained is satisfied.}{0.50}
+
+Some part of the flag will not be in the photograph if it lies on the far side of the front plane of the camera. Let us consider what happens in projection onto the plane perpendicular to the plane of the flag and to the front plane of the camera.
+
+\phimg[130pt]{sfigs/img6.png}
+
+For the flag to be always visible, it is necessary that for any position of the point $E$ ($E$ is the centre of the flag) $EC < EF$ holds. The length $EC$ is constant:
+\[EC = \cfrac{a\sqrt2}{2}.\]
+$EF$ is the hypotenuse of the right triangle $EOF$, so $EF = 2l_{m}$, where $l_{m}$ is the length of the median of this triangle from the vertex $O$. The altitude of $EOF$ from the vertex $O$ equals $l_0$, and it cannot be greater than $l_{m}$:
+\[l_0 \leqslant l_m = \cfrac{EF}{2}.\]
+That is, $EF \geqslant 2l_0$, with equality when the triangle under consideration is isosceles. Thus, for the flag to be always visible, it is necessary that:
+\[\cfrac{a}{\sqrt2}<2l_0.\]
+
+\ans{\[a<2\sqrt2l_0.\]}
+
+\qbox{C3}{Find the coordinates $(X, Y)$ of the vertices of the flag in the photograph as functions of time.}{1.40}
+
+\phimg[200pt]{sfigs/img7.png}
+
+The distance from the origin of the $XY$ coordinates to the image of a point is determined by the tangent of the angle between the camera axis and the direction to this point (for the points $A$, $B$, $C$ and $D$ we denote these angles by $\theta_A$, $\theta_B$, $\theta_C$ and $\theta_D$ respectively). We can find the coordinates $x$, $y$ and $z$ of these points and obtain:
+\[\tan \theta_B = \tan\theta_D = \cfrac{\left|x_B\right|}{z_B} = \cfrac{a/\sqrt2}{\sqrt{l_0^2+v^2t^2}} = \cfrac{a}{\sqrt{2\left(l_0^2+v^2t^2\right)}};\]\[\tan\theta_A = \cfrac{\left|y_A\right|}{z_A} = \cfrac{\cfrac{a}{\sqrt2}\sin\xi}{\sqrt{l_0^2+v^2t^2}+\cfrac{a}{\sqrt2}\cos\xi};\]\[\tan\theta_C =\cfrac{\left|y_C\right|}{z_C}= \cfrac{\cfrac{a}{\sqrt2}\sin\xi}{\sqrt{l_0^2+v^2t^2}-\cfrac{a}{\sqrt2}\cos\xi}.\]
+Here $\xi$ can be expressed through the given quantities:
+\[\cos\xi = \cfrac{vt}{\sqrt{l_0^2+v^2t^2}} \qquad \text{and}\qquad \sin\xi = \cfrac{l_0}{\sqrt{l_0^2+v^2t^2}}.\]
+We obtain the final answer:
+
+\ans{\[X_A = 0 \qquad Y_A = \cfrac{\cfrac{a}{\sqrt2}l_0 L}{{l_0^2+v^2t^2}+\cfrac{a}{\sqrt2}vt}\]\[X_B = -\cfrac{aL}{\sqrt{2\left(l_0^2+v^2t^2\right)}} \qquad Y_B = 0\]\[X_C = 0 \qquad Y_C = -\cfrac{\cfrac{a}{\sqrt2}l_0 L}{{l_0^2+v^2t^2}-\cfrac{a}{\sqrt2}vt}\]\[X_D = \cfrac{aL}{\sqrt{2\left(l_0^2+v^2t^2\right)}} \qquad Y_D = 0\]}
+
+\qbox{C4}{The figure shows a photograph of the flag at an unknown scale. Determine at what moment of time $\tau$ the photograph was taken.}{1.20}
+
+From the photograph we can find the coordinates of the images of the vertices at an unknown scale, that is, we can find the tangents of the angles $\theta_A$, $\theta_B$, $\theta_C$ and $\theta_D$ up to an unknown factor.
+
+\phimg[230pt]{figs/s8.png}
+
+For convenience in intermediate calculations we will use $\xi$.
+\[\tan \theta_B = \cfrac{a/\sqrt2}{\sqrt{l_0^2+v^2t^2}} = \cfrac{\cfrac{a}{\sqrt2}\sin\xi}{l_0} = 8k\]\[\tan\theta_A = \cfrac{\cfrac{a}{\sqrt2}\sin\xi}{\cfrac{l_0}{\sin\xi}+\cfrac{a}{\sqrt2}\cos\xi} = 3.6k\]\[\tan\theta_C = \cfrac{\cfrac{a}{\sqrt2}\sin\xi}{\cfrac{l_0}{\sin\xi}-\cfrac{a}{\sqrt2}\cos\xi} = 7k\]
+We divide $\tan\theta_B$ by $\tan\theta_A$ and by $\tan\theta_C$.
+\[\cfrac{8}{3.6} = \cfrac{1}{\sin\xi}+\cfrac{a}{\sqrt2 l_0}\cos\xi\]\[\cfrac{8}{7} = \cfrac{1}{\sin\xi}-\cfrac{a}{\sqrt2 l_0}\cos\xi\]
+Adding them, we obtain the value of $\xi$.
+\[\cfrac{8}{7}+\cfrac{8}{3.6} = \cfrac{2}{\sin\xi}\]\[\sin\xi = \cfrac{l_0}{\sqrt{l_0^2+v^2t^2}} = 0.594\]\[vt = 4.06~\mathrm{m}\]
+We obtain the answer:
+
+\ans{\[t = 4.06~\mathrm{s}\]}
+
+\parthead{Part D}
+
+\qbox{D1}{What is the angle $\theta$? Express the answer in terms of $R$ and $h$.}{0.10}
+
+\ans{\[\theta = \arccos \cfrac{R}{R+h}\]}
+
+\qbox{D2}{Determine the coordinates $x$, $y$ and $z$ of the point of the horizon corresponding to the angle $\varphi$. Express the answer in terms of $\theta$, $R$, $\varphi$.}{0.40}
+
+The $y$ coordinate of the points of the horizon does not depend on $\varphi$ and is equal to:
+\[y = -\cfrac{R}{\cos\theta}+R\cos\theta.\]
+The coordinates $x$ and $z$ are:
+\[x = R\sin\theta\sin\varphi;\]\[z = R\sin\theta\cos\varphi.\]
+
+\ans{\[x = R\sin\theta\sin\varphi\]\[y = -\cfrac{R}{\cos\theta}+R\cos\theta\]\[z = R\sin\theta\cos\varphi\]}
+
+\qbox{D3}{Prove that the coordinates $X$, $Y$ are related to the coordinates $x$, $y$ and $z$ by:
+\[\cfrac{X}{x} = \cfrac{Y}{y} = \cfrac{L}{z}.\]\vspace*{-10pt}}{0.20}
+
+Let us consider what happens in projection onto $yz$.
+
+\phimg[230pt]{sfigs/img9.png}
+
+From the similarity of triangles we obtain:
+\[\cfrac{Y}{y} = \cfrac{L}{z}.\]
+Similarly, in projection onto $xz$ we obtain:
+\[\cfrac{X}{x} = \cfrac{L}{z}.\]
+
+\qbox{D4}{Show that the image of the horizon on the screen is described by the following equation: \[\cfrac{Y^2}{A^2} - \cfrac{X^2}{B^2} = 1,\] where $A, B > 0$. Express $A$ and $B$ in terms of $L$ and $\theta$.\\
+\emph{Note:} the following expression may turn out to be useful: \[\cfrac{1}{\cos^2\varphi} = 1+\tan^2\varphi.\]\vspace*{-10pt}}{0.70}
+
+Using the results obtained earlier, we express $X$ and $Y$ in terms of $L$, $\theta$ and $\varphi$.
+\[X = \cfrac{xL}{z} = L\tan\varphi\]\[Y = \cfrac{yL}{z} = L\cfrac{-\cfrac{1}{\cos\theta}+\cos\theta}{\sin\theta\cos\varphi}=-\cfrac{L\tan\theta}{\cos\varphi}\]
+We square $Y$ and express it through $X$:
+\[Y^2 = \cfrac{L^2\tan^2\theta}{\cos^2\varphi} = L^2\tan^2\theta+X^2\tan^2\theta.\]\[\cfrac{Y^2}{\left(L\tan\theta\right)^2} - \cfrac{X^2}{L^2} = 1\]
+
+\ans{\[A = L\tan\theta\]\[B = L\]}
+
+\qbox{D5}{Determine from what height $h$ the photograph was taken.}{1.00}
+
+We use the formula from the previous question. We substitute into it two points from the graph: $(0, 7k)$ and $(40k,10k)$, where $k$ is an unknown factor responsible for the scale.
+\[\cfrac{\left(7k\right)^2}{A^2}=1=\cfrac{\left(10k\right)^2}{A^2}-\cfrac{\left(40k\right)^2}{B^2}\]\[\tan^2\theta = \cfrac{A^2}{B^2} = \cfrac{10^2-7^2}{40^2}\]
+We find $\theta$ and substitute into the expression in terms of $h$ and $R$.
+\[\theta = 10.1^\circ\]\[\cfrac{h}{R} = \cfrac{1}{\cos{\theta}} - 1\]
+
+\ans{\[h = 100~\mathrm{km}\]}
+
+\qbox{D6}{Determine the angle $\theta'$. Express the answer in terms of $R$, $n_0$ and $h$.}{0.50}
+
+The Earth's atmosphere is spherically symmetric, so as the ray propagates in the atmosphere the quantity $n(r)\cdot r\cdot\cos\theta(r)$ is conserved, where $r$ is the distance to the centre of the Earth, $n(r)$ is the refractive index of air at this point, and $\theta(r)$ is the angle between the direction of the ray and the horizon. We substitute the values at the surface of the Earth and at the height $h$.
+\[n_0R=\left(R+h\right)\cos\theta'\]
+
+\ans{\[\theta' = \arccos\cfrac{n_0R}{R+h}\]}
+
+\qbox{D7}{Taking into account that $n_0-1$ is small, determine by how much $\Delta h$ the real height of photographing differs from the one you obtained in question \textbf{D5}. Express the answer in terms of $n_0-1$, $R$ and $h$, and calculate its numerical value.}{0.60}
+
+We write the new expression for $\theta$ and equate it to the old one, since the angle $\theta$ is determined from the graph and its value in the calculations is the same.
+\[\cfrac{n_0 R}{R+h+\Delta h}=\cfrac{R}{R+h}\]\[\left(R+h\right)\left(n_0-1\right)=\Delta h\]
+
+\ans{\[\Delta h = \left(R+h\right)\left(n_0-1\right) = 1.77~\mathrm{km}\]}
+
+\parthead{Part E}
+
+\qbox{E1}{Determine the height $h_{cr}$ starting from which, as the camera rises, the horizon is seen completely.}{0.30}
+
+\phimg[120pt]{figs/s10.png}
+
+The horizon is seen completely when the whole cone of rays from the horizon lies on one side of the front plane of the camera. This condition is satisfied for $2\psi<90^\circ$. Here $\theta = 90^\circ-\psi$, so the condition on $\theta$ is:
+\[\theta > 45^\circ.\]
+This is equivalent to the following inequality:
+\[R+h > \sqrt2 R.\]
+
+\ans{\[h_{cr} = \left(\sqrt2 - 1\right)R\]}
+
+\qbox{E2}{Determine the dependence of the visible part of the horizon $\eta$ on the quantity $h/R$. Plot a graph of this dependence.\\
+\emph{Note:} in intermediate calculations the angle $\theta$ shown in the figure may be useful.}{1.10}
+
+Consider the section of the circle of the horizon by the front plane of the camera when the horizon is not seen completely.
+
+\phimg[200pt]{sfigs/img11.png}
+
+\phimg[180pt]{sfigs/img12.png}
+
+Note that the required quantity is:
+\[\eta = \cfrac{2\pi - 2\gamma}{2\pi} = 1-\cfrac{\gamma}{\pi}.\]
+The height of the triangle in the first figure is $\cfrac{R}{\cos{\theta}}-R\cos\theta$. We express $\Delta$ through $R$, $\theta$.
+\[\Delta = \left(\cfrac{R}{\cos{\theta}}-R\cos\theta\right)\tan\left(90^\circ-\psi\right)=\left(\cfrac{R}{\cos{\theta}}-R\cos\theta\right)\tan\theta = R\cos\theta\tan^3\theta\]
+We express $\gamma$:
+\[\gamma = \arccos\cfrac{\Delta}{r}=\arccos\cfrac{R\cos\theta\tan^3\theta}{R\sin\theta}=\arccos{\left(\tan^2\theta\right)}.\]
+The visible part of the horizon in this case is:
+\[\eta = 1-\cfrac{\arccos{\left(\tan^2\theta\right)}}{\pi} = 1-\cfrac{1}{\pi}\arccos\left(\left(1+\cfrac{h}{R}\right)^2-1\right).\]
+Note that this formula makes sense for $\theta<45^\circ$, that is, for $h < h_{cr}$. For $h\geqslant h_{cr}$ the horizon is seen completely, so $\eta=1$.
+
+\ans{For $\cfrac{h}{R}<\sqrt2-1:$
+\[\eta = 1-\cfrac{1}{\pi}\arccos\left(\left(1+\cfrac{h}{R}\right)^2-1\right).\]
+For $\cfrac{h}{R}\geqslant\sqrt2-1:$
+\[\eta = 1.\]}
+
+\ans{\phimg[230pt]{sfigs/img13.png}}
+
+\qbox{E3}{Draw qualitative images of the horizon for $h < h_{cr}$, $h = h_{cr}$ and $h > h_{cr}$. Determine the types of curves obtained when photographing from different heights.}{0.60}
+
+Note that the image is a conic section. In the notation of the statement, $\alpha=\psi=90^\circ-\theta$.
+
+In this case the image will be an ellipse for $\theta>90^\circ-\theta$, a parabola for $\theta=90^\circ-\theta$ and a hyperbola for $\theta<90^\circ-\theta$. Substituting $h$, we obtain the answer.
+
+\ans{For $h < h_{cr}$ the image is a hyperbola.}
+
+\ans{\phimg[180pt]{sfigs/img14.png}}
+
+\ans{For $h = h_{cr}$ the image is a parabola.}
+
+\ans{\phimg[170pt]{sfigs/img15.png}}
+
+\ans{For $h > h_{cr}$ the image is an ellipse.}
+
+\ans{\phimg[150pt]{sfigs/img16.png}}
+
+\end{document}

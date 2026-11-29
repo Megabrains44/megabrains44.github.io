@@ -1,0 +1,388 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Spacecraft in the Atmosphere}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A}
+
+\qbox{A1}{First let us obtain the exact equations that describe the dynamics of the spacecraft. Express the time derivatives of the height $h$ and of the range $s$ in terms of $v$, $\gamma$, $r_0$, $r$.}{0.20}
+
+The rate of decrease of the height is the vertical projection of the velocity, $v \sin \gamma$; the rate of horizontal displacement, $v \cos \gamma$, decreases by a factor of $r/r_0$ after projection onto the Earth's surface.
+
+\ans{\[\dot h=-v \sin{\gamma}, \quad\dot s= v\cos{\gamma}\cdot r_0/r\]}
+
+\qbox{A2}{Find the derivatives of the magnitude of the velocity $v$ and of the angle $\gamma$. The answer may also contain the lift force $L$, the air drag force $D$, the free-fall acceleration at the given height $g$, the mass of the spacecraft $m$, $v$, $\gamma$, $r$.}{1.00}
+
+Newton's second law projected onto the axes along and perpendicular to the velocity:
+\[ma_\tau=-D+mg\sin{\gamma}, \quad ma_n=-L+mg\cos{\gamma}.\]
+The tangential acceleration is $a_\tau=\dot v$, therefore
+\[a_\tau = - \frac{D}{m} + g \sin\gamma.\]
+The normal acceleration is $a_n = \omega v $, where $\omega$ is the angular velocity of rotation of the velocity vector, which we take to be positive if the angular velocity rotates downwards. This angular velocity is not equal to the derivative of the angle $\gamma$, since the direction of the horizontal changes from point to point with the angular velocity $\omega_h = v \cos \gamma/r$; then
+\[\omega = \dot{\gamma} + \frac{v \cos \gamma}{r},\]
+so the equation for the normal acceleration is
+\[mv \left (\dot{\gamma} + \frac{v \cos \gamma}{r}\right) = - L + mg \cos \gamma,\]
+from which we find the required derivative
+\ans{\[\dot v= -\frac{D}{m}+g\sin{\gamma}, \quad \dot\gamma=-\frac{L}{mv}+\frac{g}{v}\cos{\gamma}-\frac{v\cos{\gamma}}{r}\]}
+
+\parthead{Part B}
+
+\qbox{B1}{Obtain an expression for the derivative $dv/dh$. Present the answer in the form \[\frac{dv}{dh} = A f(v,\,h),\] where $A$ is a constant that may depend on all the constants characterizing the spacecraft and the atmosphere ($m$, $S$, $C_D$, $C_L$, $\rho_0$, $\beta$, $\gamma$), and $f$ is some function of height and velocity. \textbf{From now on, use the constant }$\mathbf{A}$\textbf{ to write the answers.}}{0.40}
+
+We substitute the expression for the air drag force $D$ into the equation of motion and, neglecting the gravitational acceleration, obtain
+\[\dot v = - \dfrac{\rho_0 SC_D}{2m}v^2e^{-\beta h}.\]
+Taking into account the formula $\dot{h} = - v\sin \gamma$, we obtain
+\[\dfrac{dv}{dh}=\dfrac{\dot v}{\dot h}=\dfrac{\rho_0 C_D S}{2m\sin{\gamma}}\cdot ve^{-\beta h}\]
+
+\ans{\[\dfrac{dv}{dh}=A ve^{-\beta h}, \quad A = \dfrac{\rho_0 C_D S}{2m\sin{\gamma}}\]}
+
+\qbox{B2}{Find the dependence of the speed of the spacecraft on height. At the initial height $h_0$ the speed was $v_0$. Express the answer in terms of $A$, $\beta$, $h$, $v_0$, $h_0$. Also obtain an approximate answer assuming that the density of the atmosphere at the height $h_0$ is negligibly small (in this case the answer must not contain $h_0$). \textbf{From now on, use the approximate expression everywhere.}}{0.80}
+
+Separating the variables, we obtain
+\[\frac{dv}{v} = A e^{- \beta h} dh,\]
+and integrating, we obtain
+\[\int\limits_{v_0}^{v}\dfrac{dv}{v}=\int\limits_{h_0}^{h}Ae^{-\beta h}dh, \quad \ln\dfrac{v}{v_0}=-\dfrac{A}{\beta}(e^{-\beta h}-e^{-\beta h_0}).\]
+From this we find the expression for the speed
+\[v=v_0\exp\left(-\dfrac{A}{\beta}(e^{-\beta h}-e^{-\beta h_0})\right)\]
+For a sufficiently large value of $h_0$ the term $e^{- \beta h_0} \ll e^{- \beta h}$ can be neglected
+\[v=v_0\exp\left(-\dfrac{A}{\beta}e^{-\beta h}\right)\]
+
+\ans{\[v=v_0\exp\left(-\dfrac{A}{\beta}(e^{-\beta h}-e^{-\beta h_0})\right), \quad v\approx v_0\exp\left(-\dfrac{A}{\beta}e^{-\beta h}\right)\]}
+
+\qbox{B3}{Find the dependence of the acceleration $a$ (that is, the derivative of the magnitude of the velocity) of the spacecraft on height. Express the answer in terms of $v_0$, $A$, $\beta$, $h$, $\gamma$.}{0.30}
+
+Substituting the formula for the speed into the equation for the tangential acceleration, we obtain
+\[a=\dot v=-\frac{D}{m}=- \dfrac{\rho_0 SC_D}{2m}v^2e^{-\beta h}=-Av_0^2\sin{\gamma}\exp\left(-\dfrac{2A}{\beta}e^{-\beta h}-\beta h\right)\]
+
+\ans{\[a=-Av_0^2\sin{\gamma}\exp\left(-\dfrac{2A}{\beta}e^{-\beta h}-\beta h\right)\]}
+
+\qbox{B4}{Find the height $h_c$ at which the magnitude of the acceleration is maximal. Obtain a formula for the maximum value of the magnitude of the acceleration $a_{\text{max}}$ and for the speed $v_c$ at the height $h_c$. Express the answers in terms of $A$, $\beta$, $\gamma$, $v_0$.}{0.50}
+
+The magnitude of the acceleration is maximal when the exponent is minimal, \[\dfrac{d}{dh}\left(-\dfrac{2A}{\beta}e^{-\beta h}-\beta h\right)=2A e^{- \beta h} - \beta=0.\]
+Hence the critical value of the height is
+\[h_c=\dfrac{1}{\beta}\ln\dfrac{2A}{\beta}.\]
+Substituting this value of the height into the formulas for the height and the acceleration, we obtain
+\[a_{max}=Av_0^2\sin{\gamma}\exp\left(-\dfrac{2A}{\beta}e^{-\beta h_c}-\beta h_c\right)=\dfrac{\beta v_0^2\sin{\gamma}}{2e}\]\[v_c=v_0\exp\left(-\dfrac{A}{\beta}e^{-\beta h_c}\right)=v_0e^{-1/2}\]
+
+\ans{\[h_c=\dfrac{1}{\beta}\ln\dfrac{2A}{\beta}, \quad v_c=v_0e^{-1/2}, \quad a_{max}=\dfrac{\beta v_0^2\sin{\gamma}}{2e}\]}
+
+\qbox{B5}{For the numerical data given, find the speed (in km/s) and the acceleration (in units of $g_0$) at the heights $h_1 = 80~\mathrm{km}$, $h_2 = 60~\mathrm{km}$, $h_3 = 40~\mathrm{km}$.}{0.60}
+
+Substituting the values of the height into the formulas for the speed and the acceleration, we obtain
+
+\ans{\begin{center}\small\begin{tabular}{|c|c|c|}\hline
+$h, ~\mathrm{km}$ & $a/g_0$ & $v, ~\mathrm{km}/\mathrm{s}$ \\ \hline
+$80$ & $-0.20$ & $7.7$ \\ \hline
+$60$ & $-2.8$ & $7.2$ \\ \hline
+$40$ & $-5.9$ & $2.7$ \\ \hline
+\end{tabular}\end{center}}
+
+\qbox{B6}{Find the maximum acceleration (in units of $g_0$) and the critical height $h_c$ at which it is reached.}{0.20}
+
+\ans{\[a_{max}=8.6~g_0, \quad h_c=45.5~\mathrm{km}\]}
+
+\parthead{Part C}
+
+\qbox{C1}{Find the first cosmic velocity $v_s$, the speed of the spacecraft on a circular orbit whose radius equals the radius of the Earth. Express the answer in terms of $r_0$, $g_0$.}{0.10}
+
+We write the equation of motion for the acceleration in motion along a circle
+\[\frac{v^2}{r_0} = g_0,\]
+
+\ans{\[v_s=\sqrt{g_0r_0}\]}
+
+\qbox{C2}{Determine the speed with which the spacecraft must move at the height $h$ in the motion described in the introduction to this part. Express the answer in terms of $v_s$, $\rho_0$, $\beta$, $C_L$, $S$, $m$, $r_0$, $h$.}{0.40}
+
+We write the equation for the normal acceleration, taking into account that the derivative $\dot{\gamma}$ is small, and $\cos \gamma \approx 1$, and it can be neglected
+\[-\frac{L}{m}+g_0 -\frac{v^2}{r_0} = 0.\]
+Substituting the formula for the lift force, and also for the dependence of the air density on height, we obtain
+\[v^2 \left( \frac{1}{r_0} + \frac{C_L S \rho_0}{2 m}e^{- \beta h}\right) = g_0,\]
+from which we find
+\[v^2=\frac{g_0r_0}{1+\dfrac{C_L \rho_0 r_0 S}{2m}\cdot e^{-\beta h}}\]
+
+\ans{\[v= \frac{v_s}{\sqrt{1+\dfrac{C_L \rho_0 r_0 S}{2m}\cdot e^{-\beta h}} }\]}
+
+\qbox{C3}{Determine the acceleration $a$ (the derivative of the magnitude of the velocity) produced by the air drag force in such motion. Express the answer in terms of $v$, $C_L$, $C_D$, $r_0$, $g_0$.}{0.40}
+
+The lift force and the air drag force are related by
+\[\frac{D}{L} = \frac{C_L}{C_D}\]
+\[\dot v=-D/m=-\dfrac{C_D}{C_Lm}\cdot L=-\dfrac{C_D}{C_L}\left(g_0-\dfrac{v^2}{r_0}\right)\]
+
+\ans{\[a=-\dfrac{C_D}{C_L}\left(g_0-\dfrac{v^2}{r_0}\right)\]}
+
+\qbox{C4}{Let the initial speed of the spacecraft be $v_1< v_s$ and the final speed $v_2 < v_1$. Find the horizontal displacement of the spacecraft $s$ during the motion. Assume that the whole change in the magnitude of the velocity is due to the air drag force. Express the answer in terms of $r_0$, $C_L$, $C_D$, $v_s$, $v_1$, $v_2$.}{0.50}
+
+Using the relations $a = dv/dt$ and $v = ds/dt$ (in the approximation $\cos \gamma \approx 1$), we obtain the relation between the displacement and the change in speed,
+\[\frac{ds}{dv} = \frac{v}{a} = - \frac{C_L}{C_D} \frac{v}{g_0 - v^2/r_0} =  - \frac{C_L}{C_D} r_0 \frac{v}{v_s^2 - v^2}.\]
+Integrating, we obtain
+\[s = - \frac{C_L}{C_D} r_0 \int\limits_{v_1}^{v_2} \frac{vdv}{v_s^2 -v^2} = - \frac{C_L}{2C_D} r_0  \int\limits_{v_1}^{v_2} dv\left( \frac{1}{v_s - v} + \frac{1}{v_s + v}\right) = \frac{C_L}{2 C_D}r_0 \ln \frac{v_s^2 -v_2^2}{v_s^2 -v_1^2}.\]
+
+\ans{\[s=\dfrac{C_L}{2C_D}r_0\ln\dfrac{v_s^2-v_2^2}{v_s^2-v_1^2}\]}
+
+\qbox{C5}{Let the spacecraft have the following parameters:
+\begin{itemize}[leftmargin=17pt, labelsep=6pt, topsep=4pt, itemsep=3.5pt, parsep=0pt]
+\item $m  = 84 \times 10^3~\mathrm{kg}$
+\item $S = 250~\mathrm{m}^2$
+\item $C_D = 0.8$
+\item $C_L = 0.9$
+\end{itemize}
+Find the values of the speed (in km/s) and of the acceleration due to air drag (in units of $g_0$) at the heights $h_1 = 80~\mathrm{km}$, $h_1 = 60~\mathrm{km}$, $h_1 = 40~\mathrm{km}$.}{0.60}
+
+Using the formulas for the speed and for the acceleration expressed in terms of the speed, we obtain
+
+\ans{\begin{center}\small\begin{tabular}{|c|c|c|}\hline
+$h, ~\mathrm{km}$ & $a/g_0$ & $v, ~\mathrm{km}/\mathrm{s}$ \\ \hline
+$80$ & $-0.13$ & $7.3$ \\ \hline
+$60$ & $-0.65$ & $4.1$ \\ \hline
+$40$ & $-0.87$ & $1.2$ \\ \hline
+\end{tabular}\end{center}}
+
+\qbox{C6}{Under the conditions of the previous question, calculate the horizontal range of the spacecraft when it descends from the height $h_0 = 90~\mathrm{km}$ to the height $h_f = 30~\mathrm{km}$.}{0.20}
+
+We calculate the initial and final speeds of the spacecraft
+\[v_1 = v(h_0)=7.7~\mathrm{km/s}, \quad v_2 = v(h_f)=0.61~\mathrm{km/s},\]
+then the range of the displacement is
+\ans{\[s=11.4\cdot 10^3~\mathrm{km}\]}
+
+\parthead{Part D}
+
+\qbox{D1}{Write down the expressions for the energy $E$ and the angular momentum $L$. Express the answer in terms of $G, m, a, e, M$.\\[3pt]
+\emph{Note:} It may be convenient to write the energy conservation law at the apocentre or pericentre.}{0.40}
+
+Let the distances from the Earth to the spacecraft at the pericentre (the closest point) and the apocentre (the farthest point) be $r_1$ and $r_2$ respectively. The speeds of the spacecraft at these points are $L/(mr_1)$ and $L/(mr_2)$ respectively. Then: \[E =  \frac{L^2}{2 mr_1^2} - \frac{GMm}{r_1} =   \frac{L^2}{2 m r_2^2} - \frac{GMm}{r_2},\]
+From this we express the angular momentum $L$:
+\[L^2 = 2 m r_1^2 E_1+ 2 GMm^2 r_1 = 2 m r_2^2 E_2 + 2 GMm^2 r_2.\]
+From this we express the energy
+\[E (r_2^2 - r_1^2) = GMm^2 (r_1  - r_2),\]
+and therefore
+\[E = - \frac{GMm}{r_1 + r_2} = - \frac{GMm}{2a}.\]
+In the same way we express the angular momentum
+\[\frac{L^2}{2 m} \left( \frac{1}{r_1^2} - \frac{1}{r_2^2}\right) = GMm \left(\frac{1}{r_1} - \frac{1}{r_2} \right), \quad L^2 = 2G Mm^2 \frac{r_1 r_2}{r_1 + r_2}.\]
+Expressing the distances in terms of the semi-major axis and the eccentricity, $r_1 = a (1-e)$, $r_2 = a (1+ e)$, we find
+\[L^2 = G Mm^2 a (1-e^2).\]
+
+\ans{\[E=-\dfrac{GMm}{2a}, \quad L = \sqrt{GMm^2a(1-e^2)}\]}
+
+\qbox{D2}{Write down the equation of moments and the expression for the power of the friction force $P$. Express the answer in terms of $\vec r, \vec v, \alpha$.}{0.20}
+
+\ans{\[\frac{d}{dt} \vec{L}= -\alpha [\vec r, \vec v]\]
+\[P=-\alpha v^2\]}
+
+\qbox{D3}{Obtain an expression for the dependence of $\vec L$ on $t$, if at time $t=0$ $~\vec L=\vec L_0$. Express the answer in terms of $\alpha$, $m$, $\vec L_0$.}{0.20}
+
+Using the definition of $\vec L$, we write the equation of moments in the form
+\[\dfrac{d}{dt}\vec L=-\dfrac{\alpha}{m}\vec L,\]
+
+\ans{\[\vec L=\vec L_0 \exp\left(-\dfrac{\alpha}{m}t\right)\]}
+
+\qbox{D4}{Show that: \[[\vec a, \vec L]=\beta \frac{d}{dt}\vec e_i\] where $\vec a$ is the acceleration of the rocket and $\vec e_i$ is some unit vector of polar coordinates with origin at the centre of the Earth. Find $\vec e_i$ and $\beta$.\\[3pt]
+\emph{Note:} It may be convenient to use the expression $\vec L=mr^2 \vec\omega$.}{0.30}
+
+Newton's second law has the form
+\[m\vec a=-\dfrac{GmM}{r^2}\vec e_r.\]
+We substitute the acceleration into the vector product:
+\[[\vec a, ~\vec L]=-\left[\dfrac{GM}{r^2}\vec e_r, ~\vec L\right]= -GM\left[\dfrac{1}{r^2}\vec e_r, ~mr^2\vec\omega\right] =GmM\left[\vec\omega,~\vec e_r\right]=GmM\dfrac{d}{dt}\vec e_r.\]
+
+\ans{\[\beta=GMm, \quad \vec e_i=\vec e_r\]}
+
+\qbox{D5}{Multiplying expression (1) by $\vec r$ (scalar product) and using the results of question D4, obtain the dependence of the magnitude of the radius vector $\vec r$ on $\varphi$, the angle between the vectors $\vec A$ and $\vec e_r$. Express the answer in terms of $L, m, G, e, \varphi, M$.}{0.30}
+
+Multiplying the expression by $\vec{r}$, we obtain
+\[(\vec r, [\vec v, \vec L]) = GMmr + \vec{A} \cdot \vec{r}.\]
+On the left-hand side we rearrange the factors using the properties of the scalar triple product:
+\[(\vec r, [\vec v, \vec L]) = (\vec{L}, [\vec{r}, \vec{v}]) = \frac{L^2}{m}.\]
+Then we obtain
+\[\frac{L^2}{m} = GmMr(1 + e \cos \varphi),\]
+from which we find
+\ans{\[r=\dfrac{L^2/GMm^2}{1+e\cos{\varphi}}\]}
+
+\qbox{D6}{Using expression (1) and the results of question D4, obtain the dependence of the square of the velocity $v^2$ on $\varphi$. Express the answer in terms of $L, G, m, e, \varphi, M$.}{0.50}
+
+We square expression (1):
+\[[\vec v, ~\vec L]^2=v^2L^2= (GmM)^2 + 2 GmM \vec{e}_r \cdot \vec{A} + A^2 = (GmM)^2 (1 + 2e \cos \varphi + e^2),\]
+
+\ans{\[v^2=\dfrac{(GMm)^2}{L^2}(1+e^2+2e\cos{\varphi})\]}
+
+\qbox{D7}{Obtain an expression for the time-averaged square of the velocity $\langle v^2\rangle $ in the form of an integral over the angle $\varphi$. Express the answer in terms of $  L,  m,  e,  M, G, a, \varphi, \tau$, the period of revolution of the rocket.\\[3pt]
+\emph{Note:} It may be convenient to express the square of the mean velocity from the averaged energy conservation law ($\langle T+U\rangle=\langle E\rangle$, where $T$ is the kinetic energy and $U$ is the potential energy).}{0.40}
+
+\textbf{Method 1.}
+By definition, the mean square of the velocity is expressed through the integral as ($\tau$ is the period of the motion)
+\[\langle v^2\rangle= \dfrac{1}{\tau}\int\limits_{0}^{\tau}v^2 dt.\]
+The differentials of time and of the angle $\varphi$ can be related through the angular momentum:
+\[L=mr^2\dfrac{d\varphi}{dt}.\]
+We change to integration over the angle
+\[\langle v^2 \rangle =\dfrac{1}{\tau}\int\limits_{0}^{\tau}v^2\dfrac{dt}{d\varphi}d\varphi=\dfrac{m}{\tau L}\int\limits_{0}^{2\pi}v^2r^2d\varphi.\]
+Substituting the expressions from D5, D6, we obtain
+\[\langle v^2 \rangle= \dfrac{L}{m\tau} \int\limits_{0}^{2\pi}\dfrac{1+e^2+2e\cos{\varphi}}{(1+e\cos{\varphi})^2}d\varphi .\]
+
+\textbf{Method 2.}
+From the averaged energy conservation law we obtain:
+\[\langle T\rangle=\dfrac{m}{2}\langle v^2\rangle=\langle E\rangle-\langle U\rangle=E+\left\langle \dfrac{GMm}{r}\right\rangle\]
+We write the expression for the time average of $1/r$ as an integral over the angle:
+\[\left\langle \dfrac{1}{r}\right\rangle= \dfrac{1}{\tau}\int\limits_{0}^{\tau}\dfrac{1}{r} dt =  \dfrac{1}{\tau}\int\limits_{0}^{\tau}\dfrac{1}{r} dt\dfrac{dt}{d\varphi}d\varphi=\dfrac{m}{\tau L}\int\limits_{0}^{2\pi}rd\varphi\]
+We substitute everything into the expression for $\langle v^2 \rangle$:
+\[\langle v^2 \rangle=\dfrac{2}{m}\left(E+\dfrac{L}{\tau}\int\limits_{0}^{2\pi}\dfrac{d\varphi}{1+e\cos{\varphi}}\right)\]
+
+\ans{\[\langle v^2 \rangle= \dfrac{L}{m\tau} \int\limits_{0}^{2\pi}\dfrac{1+e^2+2e\cos{\varphi}}{(1+e\cos{\varphi})^2}d\varphi.\]}
+
+\qbox{D8}{Obtain an expression for $ \langle\dot E\rangle $. Express the answer in terms of $G, m, a, e, M$.}{1.00}
+
+\textbf{Method 1.}
+\[\langle v^2 \rangle= \dfrac{L}{m\tau} \int\limits_{0}^{2\pi}\dfrac{1+e^2+2e\cos{\varphi}}{(1+e\cos{\varphi})^2}d\varphi.\]
+We use the universal trigonometric substitution:
+\[\int\limits_{0}^{2\pi}\dfrac{1+e^2+2e\cos{\varphi}}{(1+e\cos{\varphi})^2}d\varphi=2\int\limits_{0}^{+\infty}\dfrac{1+e^2+2e(1-t^2)/(1+t^2)}{(1+e(1-t^2)/(1+t^2))^2}\dfrac{2dt}{1+t^2}=\]
+\[=4\int\limits_{0}^{+\infty}\dfrac{(1+e^2)(1+t^2)+2e(1-t^2)}{(1+t^2+e(1-t^2))^2}dt=4\int\limits_{0}^{+\infty}\dfrac{(1+e)^2+t^2(1-e)^2}{(1+e+t^2(1-e))^2}dt=\]
+\[=4\int\limits_{0}^{+\infty}\dfrac{(1+e)^2+t^2(1-e)^2}{(1+e+t^2(1-e))^2}dt=4\int\limits_{0}^{+\infty}\dfrac{1+t^2(1-e)^2/(1+e)^2}{(1+t^2(1-e)/(1+e))^2}dt\]
+We change to the variable $\tan u=t\sqrt{\dfrac{1-e}{1+e}}\Rightarrow \dfrac{du}{\cos^2u}=dt\sqrt{\dfrac{1-e}{1+e}}$
+\[4\int\limits_{0}^{+\infty}\dfrac{1+t^2(1-e)^2/(1+e)^2}{(1+t^2(1-e)/(1+e))^2}dt=4\sqrt{\dfrac{1+e}{1-e}}\int\limits_{0}^{+\pi/2}\dfrac{1+\tan^2u(1-e)/(1+e)}{(1+\tan^2u)^2}\dfrac{du}{\cos^2u}=\]
+\[=\dfrac{4}{\sqrt{1-e^2}}\int\limits_{0}^{+\pi/2}((1+e)\cos^2u+\sin^2u(1-e))du=\dfrac{4}{\sqrt{1-e^2}}\int\limits_{0}^{+\pi/2}du(1+e\cos2u)=\dfrac{2\pi}{\sqrt{1-e^2}}\]
+We substitute into the expression for the mean:
+\[\langle v^2 \rangle= \dfrac{L}{m\tau} \dfrac{2\pi}{\sqrt{1-e^2}}=\sqrt{GMa}\cdot\sqrt{\dfrac{GM}{a^3}}=\dfrac{GM}{a}\]
+
+\textbf{Method 2.}
+\[\langle v^2 \rangle=\int\limits_{0}^{\tau}\dfrac{(GMm)^2}{L^2\tau}(1+e^2+2e\cos{\varphi})dt\]
+Averaging a constant gives the constant itself, and from the result of the previous question it is clear that changing to the variable $\varphi$ gives the factor $1/(1+e\cos\varphi)^2$; we collect $(1+e\cos\varphi)$ in the numerator:
+\[=\langle v^2 \rangle=\int\limits_{0}^{\tau}\dfrac{(GMm)^2}{L^2\tau}(e^2-1+2(1+e\cos{\varphi}))dt=\]
+\[=\dfrac{(GMm)^2}{L^2}(e^2-1)+ \int\limits_{0}^{\tau}\dfrac{(GMm)^2}{L^2\tau}(2(1+e\cos{\varphi}))dt=\]
+\[=\dfrac{(GMm)^2}{L^2}(e^2-1)+\int\limits_{0}^{\tau}\dfrac{(GMm)^2}{L^2\tau}(1+e\cos{\varphi})dt=\]
+We evaluate the resulting integral using the universal trigonometric substitution:
+\[\dfrac{(GMm)^2}{L^2\tau}\int\limits_{0}^{\tau}(1+e\cos{\varphi})dt=\dfrac{2L}{m\tau}\int\limits_{0}^{2\pi}\dfrac{d\varphi}{1+e\cos{\varphi}}=\dfrac{4L}{m\tau}\int\limits_{0}^{+\infty}\dfrac{1}{1+e(1-t^2)/(1+t^2)}\dfrac{2dt}{1+t^2}=\]
+\[=\dfrac{8L}{m\tau}\int\limits_{0}^{+\infty}\dfrac{1}{1+t^2+e(1-t^2)}dt=\dfrac{8L}{m\tau}\int\limits_{0}^{+\infty}\dfrac{dt}{1+e+t^2(1-e)}=\dfrac{8L}{m\tau}\dfrac{\pi/2}{\sqrt{1-e^2}}\]
+We substitute into the expression for the mean velocity:
+\[\langle v^2 \rangle= \dfrac{(GMm)^2}{L^2}(e^2-1)+\dfrac{4\pi}{m\tau}\dfrac{L}{\sqrt{1-e^2}}=-\dfrac{GM}{a}+2\sqrt{GMa}\cdot \sqrt{\dfrac{GM}{a^3}}=-\dfrac{GM}{a}+2\dfrac{GM}{a}=\dfrac{GM}{a}\]
+
+\textbf{Method 3.}
+\[\langle v^2 \rangle=\dfrac{2}{m}\left(E+\dfrac{L}{\tau}\int\limits_{0}^{2\pi}\dfrac{d\varphi}{1+e\cos{\varphi}}\right)\]
+We evaluate the resulting integral using the universal trigonometric substitution:
+\[\dfrac{2L}{m\tau}\int\limits_{0}^{2\pi}\dfrac{d\varphi}{1+e\cos{\varphi}}=\dfrac{4L}{m\tau}\int\limits_{0}^{+\infty}\dfrac{1}{1+e(1-t^2)/(1+t^2)}\dfrac{2dt}{1+t^2}=\]
+\[=\dfrac{8L}{m\tau}\int\limits_{0}^{+\infty}\dfrac{1}{1+t^2+e(1-t^2)}dt=\dfrac{8L}{m\tau}\int\limits_{0}^{+\infty}\dfrac{dt}{1+e+t^2(1-e)}=\dfrac{8L}{m\tau}\dfrac{\pi/2}{\sqrt{1-e^2}}\]
+We substitute into the expression for the mean velocity:
+\[\langle v^2 \rangle= \dfrac{2E}{m}+\dfrac{4\pi}{m\tau}\dfrac{L}{\sqrt{1-e^2}}=-\dfrac{GM}{a}+2\sqrt{GMa}\cdot \sqrt{\dfrac{GM}{a^3}}=-\dfrac{GM}{a}+2\dfrac{GM}{a}=\dfrac{GM}{a}\]
+Finally:
+\[\langle \dot E\rangle=-\dfrac{\alpha GM}{a}\]
+
+\ans{\[\langle \dot E\rangle=-\dfrac{\alpha GM}{a}\]}
+
+\[\langle \dot E\rangle=-\dfrac{\alpha GM}{a}\]
+
+\qbox{D9}{Using the results of questions D1, D3, D8, obtain the dependences of $a$ and $e$ on $t$, if at time $t=0$ $a=a_0$, $e=e_0$.}{0.40}
+
+From the result of the previous question:
+\[\dot E=-\dfrac{\alpha GM}{a} \Rightarrow \dfrac{d}{dt}\left(\dfrac{1}{a}\right)=\dfrac{2\alpha}{m}\dfrac{1}{a}\]
+\[a=a_0e^{-2\alpha t/m}\]
+We substitute the expression for the semi-axis into the time dependence of the angular momentum:
+\[L=m\sqrt{GMa(1-e^2)}\Rightarrow \sqrt{a(1-e^2)}=\sqrt{a_0(1-e_0^2)}e^{-\alpha t/m}\]
+\[\sqrt{1-e^2}=\sqrt{1-e_0^2}\Rightarrow e=e_0\]
+
+\ans{\[a=a_0e^{-2\alpha t/m}\]
+\[e=e_0\]}
+
+\qbox{D10}{Find the time $T$ for the orbit to descend from the height $h_0=408~\mathrm{km}$ to the height $h=400~\mathrm{km}$, if the parameter $\alpha=7.17\cdot 10^{-5}~\mathrm{kg/s}$, the mass is $m=420~\mathrm{t}$, $r_0=6378~\mathrm{km}$. Express the answer in days.}{0.10}
+
+From the result of the previous question:
+\[T=\dfrac{m}{2\alpha}\ln\dfrac{r_0+h_0}{r_0+h}\]
+
+\ans{\[T=40~\text{days}\]}
+
+\end{document}

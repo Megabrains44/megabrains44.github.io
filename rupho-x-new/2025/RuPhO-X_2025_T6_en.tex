@@ -1,0 +1,224 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\newcommand{\F}[3]{\absfig{#1pt}{#2pt}{\includegraphics{figs/#3.pdf}}}
+\begin{document}
+\setlength{\parskip}{0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\emergencystretch=12pt
+
+\vspace*{-20.9pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Horizons of Physics}
+\end{center}
+\vspace{1.9pt}
+
+In this problem you are invited to study the principle of operation of a camera using the example of a camera obscura. It is a box with parallel walls, in one of which a small hole is made. Light passing through this hole forms an image on the opposite wall, the screen. The image of any point in space will be located at the intersection of the screen with the ray going from this point through the hole.\F{200}{145}{f1}
+
+\vspace{121.7pt}
+An inverted image of the objects in front of the camera is obtained on the screen, so the photograph is obtained by flipping the resulting picture. It is convenient to introduce a coordinate system for the camera as shown in the figure. The coordinates $x$, $y$ and $z$ determine the positions of objects in space, and $X$ and $Y$ are the coordinates of the image.\F{200}{300}{f2}
+
+\par\vspace{169.50pt}\parthead{Part A. Ancient physics (1.2 points)}
+\vspace{-5.6pt}\noindent The first camerae obscurae were darkened rooms with a hole in one of the walls. Mentions of the camera obscura are found as early as the 5th--4th centuries BC: followers of the Chinese philosopher Mozi described the formation of an inverted image on the wall of a darkened room. Possibly, the camera obscura is also mentioned by Aristotle, who wondered how a round image of the Sun can arise when it shines through a square hole. Let us study this effect in more detail.
+
+The setting Sun is photographed with a camera obscura which is a room of length $L = 10 ~\mathrm{m}$ with a square hole. The camera is pointed at the Sun; the angular size of the Sun (the ratio of the diameter of the Sun to its distance from the Earth) is $\alpha = 0.5^\circ$, so all rays can be considered paraxial.\F{190}{608}{f3}
+
+\newpage
+
+\vspace*{-16.6pt}
+\par\vspace{0.00pt}\qbox{A1}{Let the side of the square hole be $a = 1 ~\mathrm{m}$. Find the characteristic angular size $\beta$ of the hole as seen from the screen. Compare it with the angular size of the Sun.}{0.2}
+
+\par\vspace{5.90pt}\qbox{A2}{Now let the side of the square hole be $a = 5 ~\mathrm{mm}$. Find the characteristic angular size $\beta$ of the hole as seen from the screen. Compare it with the angular size of the Sun.}{0.2}
+
+\par\vspace{6.00pt}\qbox{A3}{On the answer sheets, draw qualitatively the image of the Sun for $a = 1~\mathrm{m}$. Indicate the dimensions characterizing this image.}{0.3}
+
+\par\vspace{6.30pt}\qbox{A4}{On the answer sheets, draw qualitatively the image of the Sun for $a = 5~\mathrm{mm}$. Indicate the dimensions characterizing this image.}{0.5}
+
+From now on, in all parts of the problem the hole will be considered a point, that is, its angular size as seen from the screen will be much smaller than the characteristic angular sizes of the objects being photographed.
+
+\par\vspace{0.30pt}\parthead{Part B. Photograph of a person (1.0 points)}
+\vspace{-5.6pt}\noindent Consider photographing a person with a camera obscura. For a qualitative description we will treat the person as a rod of length $h$. Let the camera of length $L$ be directed horizontally and always oriented at the middle of the person. The person moves away from the camera with velocity $v$. At time $t=0$ the distance between the camera and the person is $l_0$. Assume that the image of the person is located entirely on the screen.
+
+\par\vspace{12.20pt}\qbox{B1}{Find the dependence of the size $a$ of the image of the person on time $t$.\F{160}{377}{f4}}{0.3}
+
+\par\vspace{239.40pt}\qbox{B2}{The figure shows images of an adult person and of the Sun (angular size of the Sun $\alpha = 0.5^\circ$) at an unknown scale. Estimate at what distance the adult was at the moment the photograph was taken.}{0.7}
+
+\par\vspace{0.10pt}\parthead{Part C. Flag on a balloon (3.3 points)}
+\vspace{-5.6pt}\noindent Let a square flag of side $a$ be suspended by one of its vertices from a balloon rising vertically upwards with velocity $v$. A camera obscura of length $L$ photographs the flag and is always pointed at its centre. Assume that the camera is turned so that its hole stays fixed. Initially the centre of the flag and the camera are at the same height at a distance $l_0$ from each other, and the plane of the flag at this moment is perpendicular to the direction of the camera. The diagonal $AC$ is vertical at all times, and the flag does not rotate.
+
+\par\vspace{0.30pt}\qbox{C1}{Prove that the image of a line segment in the photograph will be a line segment or a ray.}{0.2}
+
+\newpage
+
+\vspace*{-16.6pt}
+\par\vspace{274.80pt}\qbox{C2}{For what relation between $l_0$ and $a$ will all points of the flag be shown on the screen at any moment of time, if the finite size of the screen is neglected? In all subsequent questions of this part, assume that the condition obtained is satisfied.\F{150}{50}{f5}}{0.5}
+
+\par\vspace{5.80pt}\qbox{C3}{Find the coordinates $(X, Y)$ of the vertices of the flag in the photograph as functions of time.}{1.4}
+
+It is further known that $l_0 = 3~\mathrm{m}$, $v = 1~\mathrm{m/s}$.\F{60}{422}{f6}
+
+\newpage
+
+\vspace*{-16.6pt}
+\par\vspace{0.40pt}\qbox{C4}{The figure shows a photograph of the flag at an unknown scale. Determine at what moment of time $\tau$ the photograph was taken.}{1.2}
+
+\par\vspace{0.10pt}\parthead{Part D. Photograph of the horizon (3.5 points)}
+\vspace{-5.6pt}\noindent In this part of the problem we will study a photograph of the horizon obtained with a horizontal camera obscura. The radius of the Earth is $R = 6378~\mathrm{km}$; the unevenness of the surface can be neglected.\F{190}{155}{f7}
+
+\vspace{444.7pt}
+We will characterize the position of a point of the horizon by the angles $\varphi$ and $\theta$ (see figure).\\
+To begin with, we neglect the influence of the atmosphere.
+
+\par\vspace{-0.10pt}\qbox{D1}{What is the angle $\theta$? Express the answer in terms of $R$ and $h$.}{0.1}
+
+\par\vspace{5.90pt}\qbox{D2}{Determine the coordinates $x$, $y$ and $z$ of the point of the horizon corresponding to the angle $\varphi$. Express the answer in terms of $\theta$, $R$, $\varphi$.}{0.4}
+
+\par\vspace{-1.50pt}\qbox{D3}{Prove that the coordinates $X$, $Y$ are related to the coordinates $x$, $y$ and $z$ by:
+\[\cfrac{X}{x} = \cfrac{Y}{y} = \cfrac{L}{z}.\]\vspace*{-10pt}}{0.2}
+
+\newpage
+\enlargethispage{14pt}
+\vspace*{-16.6pt}
+\par\vspace{5.70pt}\qbox{D4}{Show that the image of the horizon on the screen is described by the following equation: \[\cfrac{Y^2}{A^2} - \cfrac{X^2}{B^2} = 1,\] where $A, B > 0$. Express $A$ and $B$ in terms of $L$ and $\theta$.\\
+\emph{Note:} the following expression may turn out to be useful: \[\cfrac{1}{\cos^2\varphi} = 1+\tan^2\varphi.\]\vspace*{-10pt}}{0.7}
+
+On the figure part of a photograph of the horizon is shown, at an unknown but equal scale along both axes.\F{40}{199}{f8}
+
+\par\vspace{182.00pt}\qbox{D5}{Determine from what height $h$ the photograph was taken.}{1.0}
+
+In reality, the rays entering the camera do not propagate in straight lines. The path of the rays that form the horizon in the photograph is shown in the figure.\F{190}{435}{f9}
+
+\vspace{229.2pt}
+The refractive index of air depends linearly on the density: $n = 1+\alpha \rho_{air}$. The difference of the refractive index of air at the surface of the Earth from unity is $n_0-1 = 2.74\cdot 10^{-4}$. The difference of the refractive index from unity at the height of photographing can be neglected.
+
+\par\vspace{-0.40pt}\qbox{D6}{Determine the angle $\theta'$. Express the answer in terms of $R$, $n_0$ and $h$.}{0.5}
+
+\par\vspace{5.90pt}\qbox{D7}{Taking into account that $n_0-1$ is small, determine by how much $\Delta h$ the real height of photographing differs from the one you obtained in question \textbf{D5}. Express the answer in terms of $n_0-1$, $R$ and $h$, and calculate its numerical value.}{0.6}
+
+From now on we will neglect the influence of the atmosphere.
+
+\newpage
+
+\vspace*{-27.7pt}
+\par\vspace{7.80pt}\parthead{Part E. Focusing on the horizon (2.0 points)}
+\vspace{-5.6pt}\noindent To analyse the boundaries of the image of an object, knowledge of conic sections may be needed.
+
+A cone is a surface formed in space by the set of rays (generatrices of the cone) joining all points of some plane curve (the directrix of the cone) with a given point in space (the apex of the cone).
+
+A particular case of a cone is a right circular cone: its directrix is a circle, and its apex lies on the axis of symmetry of this circle.
+
+Note that the boundaries of the image of an object in a camera obscura are formed by the rays tangent to it passing through the hole of the camera. These rays form a cone. The image of the boundaries of the object is the section of this cone by the plane of the screen.
+
+The case of a circular cone may be of particular interest. In this case the section by a plane is a curve of the second order: an ellipse for $90^\circ - \psi > \alpha$, a parabola for $90^\circ - \psi = \alpha$, a hyperbola for $90^\circ - \psi < \alpha$.\F{220}{200}{f10}
+
+\vspace{166.3pt}
+Now consider photographing the horizon with a camera pointed at one of its points.\F{210}{375}{f11}
+
+\vspace{223.2pt}
+At small heights the camera can photograph only a part of the horizon, while at large heights it is seen completely.
+
+\par\vspace{-1.50pt}\qbox{E1}{Determine the height $h_{cr}$ starting from which, as the camera rises, the horizon is seen completely.}{0.3}
+
+The visible fraction of the horizon is defined as the ratio of the length of the arc of the horizon consisting of the points that appear in the photograph to the length of the whole circle of the horizon.
+
+\par\vspace{0.10pt}\qbox{E2}{Determine the dependence of the visible part of the horizon $\eta$ on the quantity $h/R$. Plot a graph of this dependence.\\
+\emph{Note:} in intermediate calculations the angle $\theta$ shown in the figure may be useful.}{1.1}
+
+\par\vspace{6.00pt}\qbox{E3}{Draw qualitative images of the horizon for $h < h_{cr}$, $h = h_{cr}$ and $h > h_{cr}$. Determine the types of curves obtained when photographing from different heights.}{0.6}
+
+\end{document}
