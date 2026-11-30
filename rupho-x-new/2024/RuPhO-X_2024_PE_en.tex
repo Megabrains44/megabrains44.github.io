@@ -101,184 +101,117 @@
 
 \vspace*{-20.5pt}
 \begin{center}
-  {\fontsize{18}{21.6}\selectfont Diffusion in Polycrystals}
+  {\fontsize{18}{21.6}\selectfont Unusual Diffusion}
 \end{center}
 \vspace{13.4pt}
 
-\noindent\textbf{Instructions for working with the program can be found in the Appendix. It is recommended to read the entire text of the problem and the Appendices before starting the measurements.}
+\noindent\textbf{Diffusion} (Lat. \emph{diffusio} ``spreading, flowing out, scattering; interaction'') is a non-equilibrium process of transfer of a substance (molecules and atoms in gases, ions in a plasma, electrons in semiconductors, and so on) from a region of high concentration to a region of low concentration, leading to spontaneous equalization of concentrations over the whole occupied volume.
 
-The preparatory lectures have already covered diffusion in solids and its applications. This problem also discusses the diffusion of impurities in solids, in particular in polycrystals.
+Diffusion processes are described by \textbf{Fick's laws}.
 
-\parthead{Part A. Temperature dependence of the diffusion coefficient (2.6 points)}
-\noindent\begin{minipage}[t]{0.58\textwidth}
-\hspace*{15pt}This part of the problem discusses the diffusion of impurity particles inside the crystal lattice of a substance.
+Fick's first law states that in a one-dimensional system with a concentration gradient of a substance $\mathrm dn{/}\mathrm dx$, the flux of the substance $j$ caused by diffusion is given by:\[j=-D\cdot\mathrm dn{/}\mathrm dx,\]where $D$ is the so-called diffusion coefficient. Its dimension is $[D]=\mathrm{m^2/s}$.
 
-\hspace*{15pt}In most ``ordinary'' substances, the diffusion process in a crystal lattice occurs by hops of atoms of the diffusing impurity between neighbouring lattice cells. Most of the time, the impurity particles spend in the vicinity of a point where the potential energy of interaction of the impurity particle with the lattice atoms is minimal. The vicinities of such points are called \textbf{interstitial sites}.
+Fick's second law states that in a one-dimensional system with a concentration gradient of a substance $\mathrm dn{/}\mathrm dx$, the rate of change of the concentration of the substance at a given point due to diffusion is given by:\[\frac{\partial}{\partial t}n=\frac{\partial}{\partial x}\left[D\frac{\partial n}{\partial x}\right].\]
+
+Usually, when solving olympiad problems, diffusion is assumed to be one-dimensional, homogeneous and isotropic; however, such a model is too simple. In this problem two more specific models of diffusion will be considered, covering a rather wide class of real problems. In particular, Part \textbf{A} considers mutual diffusion, in which the diffusion coefficient $D$ depends on the concentration of one of the substances. Part \textbf{B} considers anisotropic non-stationary diffusion in nanostructures.
+
+\parthead{Part A. Mutual diffusion. The Boltzmann--Matano method (7.0 points)}
+\noindent Consider a mixture of two substances that can mutually penetrate each other by diffusion. This phenomenon is called \textbf{mutual diffusion}. In the general case, the mutual diffusion coefficient depends on the concentration of one of the substances at the given point. In this case Fick's law is written as:\[\frac{\partial}{\partial t}n=\frac{\partial}{\partial x}\left[D(n)\frac{\partial n}{\partial x}\right].\]Surprisingly, this equation has a simple and elegant method of solution!
+
+In 1894 the famous scientist Ludwig Boltzmann showed that by the transformation $\eta=(x-x_M)/2\sqrt t$ (here $x_M$ is a quantity that will be defined later) the equation can be reduced to the form:\[-2\eta\frac{\mathrm dn}{\mathrm d\eta}=\frac{\mathrm d}{\mathrm d\eta}\left[D(n)\frac{\mathrm dn}{\mathrm d\eta}\right],\]and also developed a method for solving this equation. In particular, when solving the problem of two materials brought into contact with initial concentrations $n_L$ for $x < 0$ and $n_R$ for $x > 0$, integration of the obtained equation gives:\[-2\int\limits_{n_L}^{n^*}\eta~\mathrm dn=D(n^*)\cdot(\mathrm dn{/}\mathrm d\eta)|_{n^*}-D(n_L)\cdot(\mathrm dn{/}\mathrm d\eta)|_{n_L}\implies D(n^*)=-\frac2{(\mathrm dn{/}\mathrm dx)|_{n=n^*}}\int\limits_{n_L}^{n^*}\eta~\mathrm dn\]\[\implies D(n^*)=-\frac1{2t(\mathrm dn{/}\mathrm dx)|_{n^*}}\int\limits_{n_L}^{n^*}(x-x_M)~\mathrm dn.\]This relation is called the \textbf{Boltzmann--Matano equation}. It allows one to determine $D$ for any $n^*$ from an experimental concentration profile.
+
+It remains only to find the quantity $x_M$, the position of the so-called \textbf{Matano plane}. It is easy to see that:\[\int\limits_{n_L}^{n_R}\eta~\mathrm dn=0\implies\int\limits_{n_L}^{n(x_M)}(x-x_M)~\mathrm dn+\int\limits_{n(x_M)}^{n_R}(x-x_M)~\mathrm dn=0.\]Thus, the quantity $x_M$ can be found by solving the obtained integral equation with the available experimental data.
+
+\phimg[330pt]{figs/img1.png}
+\centerline{Fig.\,1}
+
+So, to find the mutual diffusion coefficient from an experimental concentration profile by the Boltzmann--Matano method, one needs to:
+\begin{enumerate}
+\item Determine the position of the Matano plane $x_M$ from the integral equation above.
+\item Choose $n^*$ and determine the integral\[A^*=\int\limits_{n_L}^{n^*} (x_M-x)~ \mathrm d n\quad\text{or}\quad A^*=\int\limits_{n^*}^{n_R} (x-x_M)~ \mathrm d n\]from the experimental dependences of concentration on distance. The integral corresponds to the shaded region $A^*$ in Fig.~1.
+\item Determine the concentration gradient\[S=\left.\cfrac{\mathrm d n}{ \mathrm d x}\right|_{n^*}.\]$S$ corresponds to the slope of the curve of concentration versus distance at the point $x^*$.
+\item Determine the mutual diffusion coefficient $D$ for $n=n^*$ from the Boltzmann--Matano equation as\[D\left(n^*/n_0\right)=\cfrac{A^*}{2 t S}.\]
+\end{enumerate}
+
+To obtain the concentration profile, a small amount of \emph{``tagged''} atoms is first deposited on the contact boundary of the materials. Usually these are radioactive isotopes of the substance under study, from whose radiation the concentration at a given point can be estimated.
+
+The problem considers the case when two materials are brought into contact in the plane $x=0$. Initially the concentration of the particle species of interest is $n_0$ for $x>0$ and $0$ for $x<0$. After this the materials are kept in contact for some time, and then the resulting concentration profile is examined.
+
+The table in the answer sheet gives the concentration profiles obtained after times of $0.01~\text{year}$ and $0.02~\text{year}$, respectively. The results obtained from each profile will not be entirely accurate. In the first profile the result is affected by the non-ideality of the initial concentration distribution. In the second profile this non-ideality is smoothed out by the long holding time, but effects related to the finite size of the sample and the influence of its boundaries begin to play a role. To obtain maximum accuracy, it is suggested to average the result at the end.
+
+\qbox{A1}{Determine the position of the Matano plane $x_M$ for the first profile.
+
+\emph{Note.} Intuitively it may seem that the Matano plane should be located at the origin (where the ``tagged'' atoms were initially located); however, in reality this may not hold. This phenomenon is called the \textbf{Kirkendall effect}. It is a consequence of the dependence of the mutual diffusion coefficient on the concentration of the substance.
+
+Taking into account the obtained value of $x_M$, state explicitly whether the Kirkendall effect must be taken into account in further calculations.
+
+If you are unable to solve this question, assume $x_M=0$ from now on.}{0.50}
+
+\qbox{A2}{Using the data in the answer sheet, find the dependence $A^*(n^*){/}n_0$.
+
+\emph{Note.} To calculate the integral you may use the trapezoidal rule. If you need to calculate the integral $\int_{x_0}^{x_0+Nh}f(x)~\mathrm dx$ of a function given in tabular form as $f(x_0+nh)=f_n$, it can be calculated with good accuracy by the formula:\[\int_{x_0}^{x_0+Nh}f(x)~\mathrm dx=h\cdot\frac{f(x_0)+f(x_0+Nh)}2+h\cdot\sum_{n=1}^{N-1}f(x_0+nh).\]}{1.00}
+
+\qbox{A3}{Using the data in the answer sheet, find the dependence $S(n^*){/}n_0$.
+
+\emph{Note.} Experimental data are often noisy, so derivatives cannot be calculated numerically from adjacent points. In this case you can use the formula:\[f'(x)=\frac{f(x+h)-f(x-h)}{2h}.\]}{0.50}
+
+\qbox{A4}{Determine the dependence $D(n/n_0)$ for the first profile. Use $\mathrm{\mu m^2/year}$ as the units.}{0.50}
+
+\qbox{A5}{Determine the dependence $D(n/n_0)$ for the second profile. Use $\mathrm{\mu m^2/year}$ as the units.
+
+\emph{Note.} Over a large range of $n$ the values will be very close to the results of \textbf{A4}; however, near $n=0$ and $n_0$ noticeable discrepancies are possible. This is due to the large relative errors in calculating the derivatives and integrals in the ``tails'' of the profile. The regions of noticeable discrepancy in $D(n/n_0)$ may be disregarded in the further graphical analysis.}{2.50}
+
+Let us try to find out why the mutual diffusion coefficient $D$ depends on the concentration. In order of magnitude it can be estimated as $D\sim l v$, where $v$ is the speed of the particles (depends only on temperature), and $l$ is the so-called \emph{mean free path} (the characteristic distance a particle travels between successive collisions). The reciprocal of the mean free path is estimated as $1/l\sim\sigma n$, where $n$ is the concentration of particles in the substance and $\sigma$ is the cross-sectional area of the particles. This quantity, as expected, is additive if the substance consists of particles of different species.
+
+Thus, in general form the mutual diffusion coefficient should behave as $D=1/(a+b\cdot n/n_0)$, where $a$ and $b$ are some positive coefficients. The next question is devoted to finding these coefficients.
+
+\qbox{A6}{Plot a linearized graph of the dependence $D(n/n_0)$. Find the coefficients $a$ and $b$ numerically. Be sure to exclude ``bad'' points from consideration.}{2.00}
+
+The dependence $D(n/n_0)$ obtained in this way can tell materials-science theorists a great deal about the internal structure of the substance and the interaction of its atoms.
+
+\parthead{Part B. Anisotropic self-similar diffusion. Layered nanostructures (3 points)}
+\noindent Diffusion need not be only one-dimensional. In the simplest case of \emph{two-dimensional diffusion}, Fick's second law is modified and takes the form:\[\frac{\partial}{\partial t}n=D\left[\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}\right]n.\]As can be seen, in such a model of diffusion there is no preferred direction, i.e.\ it is \textbf{isotropic}. In the general case, however, this is not so. This can be taken into account by making the diffusion coefficient different along different axes:\[\frac{\partial}{\partial t}n=\left[D_x\frac{\partial^2}{\partial x^2}+D_y\frac{\partial^2}{\partial y^2}\right]n.\]This is how diffusion occurs, for example, in some nanostructured materials.
+
+Consider a thin slice of a nanostructure, shown in Fig.~2. This ``layered'' structure consists mainly of substance 1, which is interleaved with a small period $h$ with layers of substance 2. Substance 2 occupies a fraction $\alpha$ of the total volume of the nanostructure. Diffusion in substances 1 and 2 separately is isotropic. However, in the described nanostructure on scales $\gg h$ diffusion is \textbf{anisotropic}, i.e.\ it proceeds as if the diffusion coefficients along the $x$ axis and along the $y$ axis were different. This property can be used to study the properties of nanostructures and to control their quality.
+
+In this part of the problem we will consider the diffusion of some substance in a two-dimensional layered nanostructure.
+
+\phimg[300pt]{figs/img2.png}
+\centerline{Fig.\,2}
+
+\noindent\begin{minipage}[t]{0.56\textwidth}
+\hspace*{15pt}By writing down Fick's first law, it is easy to show that the effective diffusion coefficient of the described ``layered'' structure in the direction parallel to the plane of the layers (Fig.~3) is\[D_\|=D_1\cdot\left[(1-\alpha)+\alpha\cdot D_2{/}D_1\right].\]
 \end{minipage}\hfill
-\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}\centering
-\includegraphics[width=150pt]{figs/img1.png}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}\centering
+\includegraphics[width=170pt]{figs/img3.png}
 
-\small Fig.\,1. Interstitial diffusion of impurity atoms
+Fig.\,3
 \end{minipage}
 
-\vspace{6pt}
-Usually the energy of the impurity particles is small, so they can hop only between neighbouring interstitial sites. For this an energy barrier of height at least $E_g$ must be overcome. The energy $E_g$ is called the \textbf{activation energy}. It is known from statistical physics that the probability of such a transition is proportional to $\exp(-E_g/kT)$. Moreover, the hopping time between neighbouring interstitial sites must be inversely proportional to the characteristic speed of the particles. Thus,\[D\propto v\exp(-\Delta E_g/kT),\]where $v$ is the root-mean-square speed associated with the thermal motion of the impurity particles.
-
-\qbox{A1}{Write the expression for $v$ in terms of $T$ and physical constants. From this, obtain the proportionality law $D(T)$.}{0.20}
-
-\qbox{A2}{Write how the root-mean-square displacement of a particle $\Delta r_{sq}$ is related to the diffusion coefficient $D$ and the simulation time $t$ \textbf{in the three-dimensional case.}}{0.40}
-
-\textbf{Note:} the motion of a particle along each of the three axes in a random walk can be considered independent. The diffusion coefficient $D$ in the \textbf{one-dimensional case} is related to the cell size $a$ and the characteristic hopping time $\tau$ as $D=a^2 /2 \tau$.
-
-\textbf{Note:} if you were unable to solve this question, from now on assume $\Delta r_{sq}=\sqrt{Dt}$.
-
-The program for Part \textbf{A} simulates the motion of impurity particles over the interstitial sites of a cubic lattice. Choose the number of particles whose motion is to be simulated, as well as the temperature and the simulation time. The program outputs the root of the mean square displacement of a particle and its error over the simulations performed. All inputs and outputs of the program are in arbitrary units.
-
-\qbox{A3}{Take the points needed to find $D(T)$ and linearize the obtained dependence. Find the energy $E_g$ in arbitrary units with an accuracy of at least $2\%$. State explicitly how you achieve this accuracy.
-
-Carry out measurements in the range $T\in[1;10]$, $t\in[1;10]$ and $N\in[10^2;10^4]$.}{2.00}
-
-In the rest of the problem a large solid with a flat boundary is modelled, onto whose surface a large number of impurity atoms is uniformly deposited. Over time the impurity atoms diffuse into the substance. The result of the simulation is the distribution of the concentration $c$ of impurity particles in the solid as a function of the penetration depth $z$ of these particles.
-
-\parthead{Part B. Effective diffusion coefficient (2.4 points)}
-\noindent\begin{minipage}[t]{0.58\textwidth}
-\hspace*{15pt}If all solids were completely homogeneous on the microscopic level, the problem of diffusion inside them would be trivial. However, most materials consist structurally of many small single-crystal grains, at the boundaries between which the atoms of the substance are arranged chaotically. Although this state does not have the minimum energy, at normal temperatures it is still the most probable from the thermodynamic point of view. In particular, practically all metals have a polycrystalline nature (for example, it is this mechanism that ensures their plasticity, since it allows sections of the crystal lattice to move relative to each other).
+\vspace{8pt}
+\noindent\begin{minipage}[t]{0.56\textwidth}
+\hspace*{15pt}Similarly, by writing down Fick's first law, it is easy to show that the effective diffusion coefficient of the described ``layered'' structure in the direction perpendicular to the plane of the layers (Fig.~4) is\[D_\perp=D_1\cdot \frac{D_2{/}D_1}{\alpha+(1-\alpha)\cdot D_2{/}D_1}.\]
 \end{minipage}\hfill
-\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}\centering
-\includegraphics[width=150pt]{figs/img2.jpg}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}\centering
+\includegraphics[width=150pt]{figs/img4.png}
 
-\small Fig.\,2. Typical structure of a polycrystal
+Fig.\,4
 \end{minipage}
 
-\vspace{6pt}
-Since the atoms at the grain boundaries are arranged chaotically and much more ``loosely'', the motion of impurity atoms between them does not require as much energy as motion inside the lattice of a single crystal. Because of this, the diffusion coefficient at the grain boundaries is much larger than inside them, which can noticeably affect diffusion processes in a polycrystal.
+\qbox{B1}{Which of the coefficients will be larger if $D_2{/}D_1 > 1$: $D_\|$ or $D_\perp$?}{0.50}
 
-The goal of Parts \textbf{B} and \textbf{C} of this problem is to study the phenomena that arise in the process of polycrystalline diffusion.
+Let us now consider the problem of non-stationary diffusion in such a nanostructure.
 
-\noindent\begin{minipage}[t]{0.58\textwidth}
-\hspace*{15pt}Diffusion processes in a polycrystal have three different regimes. They are called kinetic regimes of type A, B and C, respectively. The type A kinetic regime is observed on the largest time scales, regime C on the smallest. Regime B is intermediate between them. The problem studies only regimes A and B.
+In the case when the diffusion coefficient along the $x$ axis is $D_x$ and along the $y$ axis is $D_y$, \emph{any initial distribution localized on scales} $a$ near the origin will, after a sufficiently long time $t\gg a^2/(D_x+D_y)$, turn into the distribution:\[n(x,y,t)=\frac{N_0}{4\pi t\sqrt{D_xD_y}}\exp\left[-\frac{x^2}{4tD_x}-\frac{y^2}{4tD_y}\right].\]The answer sheets contain a contour plot of the concentration $n(x,y)$ at different moments of time.
 
-\hspace*{15pt}Let us first consider regime A.
-\end{minipage}\hfill
-\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}\centering
-\includegraphics[width=130pt]{figs/img3.png}
+The contour plot is a family of lines of constant concentration with a step of $10\%\cdot n(0,0)$; the regions between them are uniformly filled with different shades of grey. The scale of the superimposed grid is unknown and is measured in arbitrary units (a.u.).
 
-\small Fig.\,3. Photograph of a polycrystal taken with an atomic force microscope
-\end{minipage}
+\qbox{B2}{From the given contour plot, determine the ratio $D_y{/}D_x$ in this system.}{1.50}
 
-\vspace{6pt}
-When the characteristic diffusion length $\sim\sqrt{Dt}$ exceeds the grain size of the polycrystal, each atom of the ``introduced'' substance passes through a large number of grains. Due to this, diffusion proceeds as a single ``front'' and can be characterized by an effective diffusion coefficient $D_{eff}$, depending on the diffusion coefficient in the grains $D$, at the grain boundaries $D_{gb}$, and on the relative volume $\delta$ occupied by the boundaries.
+\qbox{B3}{Using the expressions for $D_\|$ and $D_\perp$, obtain a quadratic equation for the \textbf{filling factor} $\alpha$ in terms of the ratio $D_2{/}D_1$ and the ratio $D_y{/}D_x$.}{0.70}
 
-If the grain boundaries in the polycrystal were oriented exclusively along the direction of diffusion, the effective diffusion coefficient would simply be equal to the weighted average of $D$ and $D_{gb}$, i.e.:\[D_{eff}=D+\delta(D_{gb}-D).\]If the boundaries are oriented perpendicular to the direction of diffusion, then for $\delta\ll1$ the effective diffusion coefficient \textbf{would practically not change.}
+\qbox{B4}{Find $\alpha$ numerically if it is known that in the material used $D_2{/}D_1=10.0$.
 
-In a real polycrystal the grain boundaries are oriented arbitrarily. Because of this, the effective diffusion coefficient differs from the examples given above. It is very difficult to solve the problem of the effective diffusion coefficient in such a structure exactly, and in reality one can only give an estimate in the limiting case $g\ll1$, $D_{gb}/D\gg1$:\[D_{eff}/D=1+\alpha\delta(D_{gb}/D-1).\]Let us try to estimate $\alpha$ in some approximation, and then find it experimentally.
-
-The simplest way to estimate $\alpha$ is to take $D\to0$ at $D_{gb}=\operatorname{const}$ and find $D_{eff}$ for some simple three-dimensional configuration of the polycrystal. As an example, take a polycrystal consisting of cubic single crystals of size $a$ separated by boundaries of thickness $\delta a/3$. The effective diffusion coefficient can be estimated as the diffusion coefficient along one of the axes of the system (fortunately, it is the same along all three axes).
-
-\qbox{B1}{What will the coefficient $\alpha$ be in such a structure?}{0.40}
-
-\textbf{Note:} you do not have to solve this question to proceed to the numerical simulation.
-
-Let us check the validity of the estimate using the program. The program simulates an arbitrary polycrystalline structure. In Parts \textbf{B} and \textbf{C} the program takes input values in relative units such that $a,D=1$, and the unit of time is $D/a^2$. You can adjust the diffusion coefficient at the boundary $D_{gb}$, the simulation time $t$ and the relative volume of the boundaries $\delta$.
-
-\textbf{Note:} when doing the next question, take as known that the distribution of the particle concentration $c$ over the penetration depth $z$ in the case of a homogeneous crystal with diffusion coefficient $D_{eff}$ would have the form:\[c(z)=\frac{N_0}{4\sqrt{\pi D_{eff}t}}\exp\left[-\frac{z^2}{4D_{eff}t}\right].\]
-
-\qbox{B2}{By simulating diffusion in the polycrystal for $t\in[2;5]$, $D_{gb}/D\in[2;5]$, $\delta\in[0.005;0.05]$, obtain the experimental value of $\alpha$. Compare it with the result of \textbf{B1}.}{2.00}
-
-\textbf{Note:} As a result of the program's work, the dependence of the logarithm of the mean concentration $\ln\bar c$ of impurity particles on the square of the penetration depth $z^2$ is written to the file Bavg.csv. This dependence can be analysed using the program B.nb.
-
-Finally, it should be noted that the coefficient $\alpha$ depends on the dimensionality of the space in which diffusion takes place.
-
-\parthead{Part C. Type B kinetics (5 points)}
-\noindent\begin{minipage}[t]{0.58\textwidth}
-\hspace*{15pt}In the previous parts of the problem we considered the type of diffusion in which the characteristic diffusion lengths are much larger than the size of the inhomogeneities in the polycrystal. However, this is not the only diffusion regime that can be observed in a polycrystal. If the diffusion lengths are much larger than the width of the grain boundaries of the polycrystal and much smaller than the size of the grains themselves, type B kinetic diffusion is obtained.
-
-\hspace*{15pt}The main distinctive characteristic of this type of diffusion is that the logarithm of the mean concentration $\bar c$ depends on the depth $z$ not quadratically, but to the power $6/5$. This value cannot be derived analytically at all, but it is observed so well in experiment that the presence of such a dependence is used as an indicator of the quality of the experimental setup! Despite this ``non-analyticity'', the parameters of the dependence $\ln\bar c(z^{6/5})$ enter empirical relations with rather precisely known parameters. The rest of the problem is devoted to the study of type B diffusion and the relations that arise there.
-\end{minipage}\hfill
-\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}\centering
-\includegraphics[width=170pt]{figs/img4.jpg}
-
-\small Fig.\,5. Diffusion concentration distributions in the type B kinetic regime for different boundary conditions (a --- constant concentration at the boundary, b --- constant number of particles in the system). A linear dependence $\ln\bar c(z^{6/5})$ is observed in both cases
-\end{minipage}
-
-\vspace{6pt}
-Although the linear dependence $\ln c(z^{6/5})$ cannot be obtained analytically, the parameters of this dependence are uniquely expressed through the input parameters of the problem (from physical considerations, through the dimensionless variables $\delta$, $D_{gb}/D$ and $Dt/a^2$, where $a^3$ is the volume of one grain of the polycrystal). One can write:\[\cfrac{\mathrm d\ln c}{\mathrm dz^{6/5}}=-C\delta^\xi a^\psi\left[\cfrac{D_{gb}}D\right]^\eta\left[\cfrac{Dt}{a^2}\right]^\zeta.\]Here $C$ is a numerical coefficient $\sim10^0$.
-
-\qbox{C1}{What can be said about the coefficients without resorting to numerical simulation? Find all the values of the coefficients that can be determined a priori.}{0.40}
-
-\qbox{C2}{By numerical simulation, find the remaining coefficients. Carry out measurements in the range $t\in[0.005;0.200]$, $D_{gb}/D\in[5;50]$, $\delta\in[0.02;0.20]$.}{4.00}
-
-As a result of the program's work, the dependence of the logarithm of the mean concentration $\ln\bar c$ of impurity particles on the power of the penetration depth $z^{6/5}$ is written to the file Cavg.csv, and the dependence of the logarithm of the concentration $\ln c$ on the power of the penetration depth $z^{6/5}$ and on the coordinate $y$, measured along the surface of the solid, is written to the file Cmap.csv. These dependences can be analysed using the program C.nb.
-
-\qbox{C3}{Find the value of $C$ as accurately as possible.}{0.60}
-
-\parthead{Appendix No.\,1}
-\noindent The software for solving the problem is in the ISPhO folder. The programs you will need are
-\begin{itemize}
-\item A.exe
-\item B.exe
-\item C.exe
-\item InteractiveBuffer.nb
-\item B.nb
-\item C.nb
-\end{itemize}
-The first three programs are used for simulation, the other three for visualizing and processing the obtained data.
-
-\textbf{Working with .exe}
-
-Files with the extension .exe provide a command-line interface. When started, the programs ask for a set of input parameters:
-\begin{itemize}
-\item A.exe is used in Part \textbf{A.} The program asks for the simulation time, the crystal temperature and the number of repetitions of the simulation. Time and temperature are measured in arbitrary units. \textbf{The activation energy must be given in the same units!} Increasing the number of repetitions and the simulation time increases the accuracy of the results, but may take quite a long time. It is strongly recommended to first run the simulation with small values of these parameters.
-\item B.exe is used in Part \textbf{B.} The program asks for the simulation time, the relative diffusion coefficient of the impurity at the grain boundaries of the polycrystal and the relative volume of the boundaries. Usually the simulation runs fairly quickly.
-\item C.exe is used in Part \textbf{C.} The program asks for the same set of parameters, but requires \textbf{orders of magnitude} more time, since it simulates the effect on considerably smaller scales. It may be worth \textbf{planning} the measurements in this part.
-\end{itemize}
-\textbf{All programs display the expected simulation time. It may differ from the real one depending on the characteristics of your computer.}
-
-\textbf{Do not delete or edit the generated .csv files!}
-
-\textbf{Working with .nb}
-
-To visualize and process the results quickly and conveniently, programs with the extension .nb (so-called ``\textbf{notebooks}'') are used, which run on the Wolfram Mathematica computer algebra package.
-\begin{itemize}
-\item InteractiveBuffer.nb is a simple program that can remember the points entered into it, plot them and draw a least-squares straight line through them. The program exists as an ``applied tool'' for solving the problem.
-\item B.nb is a tool that allows you to load the current simulation results from Part \textbf{B}, plot the dependence $\ln\bar c(z^2)$ for them and fit it in accordance with the requirements of the problem.
-\item C.nb is a tool that allows you to load the current simulation results from Part \textbf{C}, plot the dependence $\ln\bar c(z^{6/5})$ for them and fit it in accordance with the requirements of the problem. It also allows you to plot a detailed concentration distribution at the boundary of the polycrystalline grains.
-\end{itemize}
-\textbf{ATTENTION! Although it is technically possible to change the source code in the .nb files, doing so is strongly discouraged! If you break the source code, no help in restoring the initial state will be provided!}
-
-\parthead{Appendix No.\,2}
-\noindent\textbf{Example of working with InteractiveBuffer.nb}
-
-To make working with Wolfram Mathematica easier for the participants of the olympiad, this appendix gives a step-by-step guide to working with one of the programs, InteractiveBuffer.nb.
-
-After opening the file, its contents should appear on the screen (the details of the layout may look different depending on the version of WM):
-
-\phimg[375pt]{figs/img5.png}
-
-Click anywhere in the code cell and press Shift+Enter. This executes the code in the cell. A new cell will appear below, which will look as follows:
-
-\phimg[375pt]{figs/img6.png}
-
-This is the interactive buffer, which you can work with when solving the problem. You can enter the coordinates $x$ and $y$ in the \textbf{interactive input fields}. If you then press the Add point button, these values are added to the buffer:
-
-\phimg[300pt]{figs/img7.png}
-
-If a wrong point has been added to the buffer, the program lets you delete the last point in the buffer. To do this, press the Remove last point button:
-
-\phimg[300pt]{figs/img8.png}
-
-To clear the buffer completely, press Clear data:
-
-\phimg[300pt]{figs/img9.png}
-
-After filling the buffer with the required points, evaluate the cell in the second section. The result will look as follows:
-
-\phimg[375pt]{figs/img10.png}
-
-When the Plot \& fit button is pressed, the program plots the points from the buffer and calculates the linear regression coefficients for them. An example of buffer contents and the corresponding fitting result:
-
-\phimg[330pt]{figs/img11.png}
-
-The other .nb files look and work in a similar way, and are provided with comments and an intuitive interface.
+\emph{Note.} You may assume that the filling factor $\alpha<1/2$.}{0.30}
 
 \end{document}

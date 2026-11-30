@@ -1,0 +1,457 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Ferrite Core and Transformer}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Shielding of magnetic fields by eddy currents (3.8 points)}
+\qbox{A0}{Measure the resistances of coils \textbf{A} and \textbf{B} ($r_A$ and $r_B$, respectively), and also the resistances of the resistors connected in series with them. All values should lie in the range up to $15~\Omega$.}{0.0}
+Using the multimeter in ohmmeter mode, we measure the resistances of the coils and make sure that they work.
+
+\ans{\[r_A=(13.3\pm0.1)~\Omega\] \[r_B=(9.0\pm0.1)~\Omega\] \[r_{A,\mathrm{res}}=r_{B,\mathrm{res}}=(0.97\pm0.04)~\Omega\]}
+
+\qbox{A1}{Carry out measurements to test the above model of magnetic field shielding at frequency $f=10~\mathrm{kHz}$. Plot a linearized graph and find the attenuation coefficient $\alpha$ for this frequency. The foil must be placed between coil \textbf{A} and the sensor coil.}{0.6}
+From Faraday's law of electromagnetic induction it follows that the induced EMF is \[\mathcal{E}_{\mathrm{ind}}(t)=-N\dfrac{d\Phi(t)}{dt}=-NS\dfrac{dB}{dt}\]
+
+Neglecting the ohmic resistance of the coil, we find that the voltage on the coil is \[U(t)=-\mathcal{E}_{\mathrm{ind}}(t)=NS\dfrac{dB}{dt}\]
+
+Consequently, the amplitudes of the voltage on the coil and of the magnetic induction are related as \[U_{\mathrm{ampl}}=2\pi{}f_0{}NSB_{\mathrm{ampl}}\implies{}U_{\mathrm{ampl}}\sim{}B_{\mathrm{ampl}}\]
+
+Let $U_0$ be the voltage amplitude on the sensor coil in the absence of foil, and $U_d$ the voltage amplitude on the sensor coil with a foil layer of thickness $d~\mathrm{\mu m}$. $B_0$ and $B_d$ are defined similarly. Then \[\dfrac{B_d}{B_0}=\dfrac{U_d}{U_0}\implies-\alpha{}d=\ln\dfrac{B_d}{B_0}=\ln\dfrac{U_d}{U_0}\] It can be seen that $\ln\dfrac{U_d}{U_0}(d)$ is a linear dependence.
+
+The table of measured and calculated quantities is given below.
+
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+$d,~\mathrm{\mu m}$ & $U_d,~\mathrm V$ & $\ln\dfrac{U_d}{U_0}$ \\ \hline
+0 & 2.12 & 0 \\ \hline
+50 & 1.70 & -0.22 \\ \hline
+100 & 1.26 & -0.52 \\ \hline
+200 & 0.78 & -1.00 \\ \hline
+300 & 0.46 & -1.53 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[375pt]{sfigs/img1.jpg}
+
+We plot the graph of the linear dependence $\ln\dfrac{U_d}{U_0}(d)$ and determine $\alpha$ from its slope.
+
+\ans{$\alpha=5160~\mathrm{m^{-1}}$}
+
+\qbox{A2}{Determine the attenuation coefficient $\alpha$ for several frequencies in the range $5-25~\mathrm{kHz}$.}{2.0}
+We repeat the measurements of the previous question for other frequencies. The measurements and the corresponding values of $\alpha$ are given in the table below.
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+$f,~\mathrm{kHz}$ & $U_0,~\mathrm V$ & $U_{50},~\mathrm V$ & $U_{100},~\mathrm V$ & $U_{200},~\mathrm V$ & $U_{300},~\mathrm V$ & $\alpha,~10^3\mathrm{m^{-1}}$ \\ \hline
+5.00 & 2.10 & 1.88 & 1.62 & 1.17 & 0.74 & 3170 \\ \hline
+6.00 & 2.10 & 1.84 & 1.55 & 1.06 & 0.65 & 3690 \\ \hline
+7.00 & 2.12 & 1.82 & 1.48 & 0.98 & 0.58 & 4130 \\ \hline
+8.00 & 2.12 & 1.78 & 1.41 & 0.90 & 0.53 & 4540 \\ \hline
+9.00 & 2.12 & 1.74 & 1.34 & 0.82 & 0.50 & 5000 \\ \hline
+10.00 & 2.12 & 1.70 & 1.26 & 0.78 & 0.46 & 5140 \\ \hline
+12.00 & 2.12 & 1.62 & 1.14 & 0.66 & 0.40 & 5910 \\ \hline
+14.00 & 2.21 & 1.54 & 1.03 & 0.60 & 0.34 & 6160 \\ \hline
+16.00 & 2.15 & 1.46 & 0.94 & 0.54 & 0.31 & 6480 \\ \hline
+18.00 & 2.31 & 1.38 & 0.86 & 0.50 & 0.30 & 6580 \\ \hline
+20.00 & 2.18 & 1.31 & 0.82 & 0.46 & 0.27 & 6810 \\ \hline
+25.00 & 2.58 & 1.04 & 0.70 & 0.40 & 0.25 & 6980 \\ \hline
+\end{tabular}\end{center}
+
+\qbox{A3}{Plot the graph of $\alpha$ versus frequency.}{1.2}
+\phimg[375pt]{sfigs/img2.jpg}
+
+\parthead{Part B. Study of a transformer (4.8 points)}
+\qbox{B1}{Determine $m$ experimentally. Draw the circuit diagrams of the measurements needed to obtain the numerical value of this quantity.}{0.3}
+We assemble the circuit shown in the figure and measure $U_{in}$ and $U_{out}$ with the oscilloscope.
+
+$U_{in,0}=(6.10\pm0.05)~\mathrm V.$
+
+$U_{out,0}=(3.48\pm0.04)~\mathrm V.$
+
+We obtain the value $m=\dfrac{U_{out,0}}{U_{in,0}}:$
+
+\phimg[225pt]{sfigs/img3.png}
+
+\ans{$m=0.57\pm0.01.$}
+
+\qbox{B2}{Measure the dependence of $P_{\mathrm{use}}$ and $P_0$ on the current amplitude in the secondary coil $I_{B,0}$.}{1.3}
+Let us introduce the notation: $U_1$ and $I_1$ are the voltage and current amplitudes in the primary coil, respectively, $\varphi$ is the phase difference between the voltage and current in the primary coil, $U_2$ is the voltage amplitude on the rheostat, and $I_2$ is the current amplitude through it ($I_2=I_{B,0}$).
+
+Then $P_0=\dfrac{U_1I_1\cos\varphi}{2}$, $P_{\mathrm{use}}=\dfrac{U_2I_2}{2}=\dfrac{U^2_2}{2R}$
+
+$U_1$, $U_2$, $\varphi$ are measured directly with the oscilloscope.
+
+$I_1=\dfrac{U_r}{r}$, where $r=10~\Omega$ is the resistance connected in series with the primary coil, and $U_r$ is the voltage amplitude on it.
+
+$I_{B,0}$ is changed by turning the knob of the rheostat.
+
+The measured and calculated quantities are given in the table below.
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|c|c|}\hline
+$U_1,~\mathrm V$ & $I_1,~\mathrm{mA}$ & $\cos\varphi$ & $P_0,~\mathrm{mW}$ & $R,~\Omega$ & $U_2,~\mathrm V$ & $I_{B,0},~\mathrm{mA}$ & $P_{\mathrm{use}},~\mathrm{mW}$ & $\eta$ \\ \hline
+3.36 & 59.0 & 0.85 & 84.1 & 2.1 & 0.16 & 78.1 & 6.4 & 0.08 \\ \hline
+3.60 & 54.5 & 0.88 & 86.6 & 8.3 & 0.58 & 70.0 & 20.3 & 0.23 \\ \hline
+4.20 & 39.2 & 0.92 & 75.8 & 33.5 & 1.77 & 52.9 & 46.9 & 0.62 \\ \hline
+4.60 & 31.8 & 0.91 & 66.9 & 53.8 & 2.26 & 42.0 & 47.4 & 0.71 \\ \hline
+4.92 & 26.2 & 0.88 & 56.9 & 79.3 & 2.62 & 33.0 & 43.1 & 0.76 \\ \hline
+5.10 & 23.0 & 0.86 & 50.3 & 102 & 2.83 & 27.8 & 39.3 & 0.78 \\ \hline
+5.20 & 21.8 & 0.77 & 43.3 & 125 & 2.89 & 23.2 & 33.4 & 0.77 \\ \hline
+5.30 & 19.4 & 0.80 & 41.1 & 146 & 3.09 & 21.2 & 32.7 & 0.80 \\ \hline
+5.45 & 16.6 & 0.71 & 32.0 & 200 & 3.26 & 16.3 & 26.5 & 0.83 \\ \hline
+5.60 & 15.6 & 0.55 & 23.8 & 303 & 3.45 & 11.4 & 19.6 & 0.82 \\ \hline
+5.70 & 14.0 & 0.50 & 20.0 & 399 & 3.55 & 8.9 & 15.7 & 0.79 \\ \hline
+5.70 & 13.2 & 0.44 & 16.5 & 506 & 3.56 & 7.0 & 12.5 & 0.76 \\ \hline
+5.85 & 12.8 & 0.28 & 10.3 & 1080 & 3.65 & 3.4 & 6.2 & 0.60 \\ \hline
+5.90 & 13.0 & 0.14 & 5.3 & 5810 & 3.81 & 0.7 & 1.2 & 0.23 \\ \hline
+5.90 & 12.8 & 0.14 & 5.2 & 10500 & 3.85 & 0.4 & 0.7 & 0.13 \\ \hline
+\end{tabular}\end{center}
+
+\qbox{B3}{Plot the graph of $\eta(I_{B,0})$. Give the maximum efficiency $\eta_{max}$ and the value $I_{B,0}^{max}$ at which it is reached.}{1.2}
+\phimg[375pt]{sfigs/img4.jpg}
+
+From the graph we find $\eta_{max}$ and $I^{max}_{B,0}:$
+
+\ans{$\eta_{max}=0.83\pm0.01.$
+
+$I^{max}_{B,0}=(15\pm5)~\mathrm{mA}.$}
+
+\qbox{B4}{Obtain the dependences of the relative contribution of each source of losses $\dfrac{P_{\mathrm J}}{P_0}$ and $\dfrac{P_{\mathrm{core}}}{P_0}$ on the current amplitude in the secondary coil $I_{B,0}$. Plot their graphs.}{2.0}
+The Joule losses consist of the power dissipated directly in the coils because of their ohmic resistance and the power dissipated in the resistor connected in series with the primary coil.
+
+Knowing the currents in both coils, their resistances and the nominal value of the resistor $r$, we can calculate the Joule losses $P_{\mathrm J}$, and we find the losses in the core $P_{\mathrm{core}}$ as the remainder of the ``decomposition'' of $P_0$ given in the problem.
+
+\[P_{\mathrm J}=I^2_1(r_A+r)+I^2_2r_B,\]\[P_{\mathrm{core}}=P_0-P_{\mathrm{use}}-P_{\mathrm J}.\]
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|}\hline
+$I_{B,0},~\mathrm{mA}$ & $P_{\mathrm J},~\mathrm{mW}$ & $P_{\mathrm{core}},~\mathrm{mW}$ & $\dfrac{P_{\mathrm J}}{P_0}$ & $\dfrac{P_{\mathrm{core}}}{P_0}$ \\ \hline
+78.1 & 67.7 & 10.0 & 0.81 & 0.12 \\ \hline
+70.0 & 56.4 & 9.9 & 0.65 & 0.11 \\ \hline
+52.9 & 30.4 & 0 & 0.40 & 0 \\ \hline
+42.0 & 19.6 & 0 & 0.29 & 0 \\ \hline
+33.0 & 12.8 & 1.0 & 0.23 & 0.02 \\ \hline
+27.8 & 9.6 & 1.4 & 0.19 & 0.03 \\ \hline
+23.2 & 7.9 & 2.1 & 0.18 & 0.05 \\ \hline
+21.2 & 6.4 & 2.0 & 0.16 & 0.05 \\ \hline
+16.3 & 4.4 & 1.1 & 0.14 & 0.03 \\ \hline
+11.4 & 3.4 & 0.8 & 0.14 & 0.03 \\ \hline
+8.9 & 2.6 & 1.6 & 0.13 & 0.08 \\ \hline
+7.0 & 2.3 & 1.7 & 0.14 & 0.10 \\ \hline
+3.4 & 2.0 & 2.2 & 0.19 & 0.21 \\ \hline
+0.7 & 2.0 & 2.1 & 0.37 & 0.40 \\ \hline
+0.4 & 1.9 & 2.6 & 0.36 & 0.50 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[375pt]{sfigs/img5.jpg}
+
+\phimg[375pt]{sfigs/img6.jpg}
+
+\parthead{Part C. Coils on a core (6.4 points)}
+\qbox{C1}{Obtain the equation relating the current and voltage amplitudes in the coil.}{0.1}
+From Faraday's law of electromagnetic induction, the induced EMF is \[\mathcal{E}_{\mathrm{ind}}(t)=-N\dfrac{d\Phi(t)}{dt}=-\mu\mu_0gN^2\dfrac{dI(t)}{dt}\]Since the ohmic resistance is neglected, the voltage on the coil is \[U(t)=-\mathcal{E}_{\mathrm{ind}}(t)=\mu\mu_0gN^2\dfrac{dI(t)}{dt}\]From this it follows immediately that
+
+\ans{\[U_{\mathrm{ampl}}=2\pi\mu\mu_0gf_0N^2I_{\mathrm{ampl}}\]}
+
+\qbox{C2}{In this case obtain the expressions for the induced EMFs $\mathcal E_A(t)$ and $\mathcal E_B(t)$ in coils \textbf{A} and \textbf{B}, respectively. Express the answer in terms of $N_A$, $N_B$, $k$, $U_g(t)$. Take the current in the primary coil as positive if it flows from the ``plus'' of the source to the ``minus''.}{0.1}
+Since the ohmic resistance of the coils is neglected, \[-N_A\dfrac{d\Phi_A}{dt}=\mathcal{E}_A(t)=-U_g(t),\]\[\mathcal{E}_B(t)=-N_B\dfrac{d\Phi_B}{dt}=-kN_B\dfrac{d\Phi_A}{dt}=-\dfrac{kN_B}{N_A}U_g(t).\]
+
+\ans{$\mathcal{E}_A(t)=-U_g(t),$
+
+$\mathcal{E}_B(t)=-\dfrac{kN_B}{N_A}U_g(t).$}
+
+\qbox{C3}{Obtain the expression for the derivative of the current in coil \textbf{A} $\dfrac{dI_A(t)}{dt}$. Express the answer in terms of $\mu$, $\mu_0$, $g$, $N_A$, $N_B$, $k$, $U_g(t)$, $I_B(t)$. Take the currents $I_A$ and $I_B$ to be of the same sign if the fluxes they create add up.}{0.3}
+\[\mathcal{E}_A(t)=-N_A\dfrac{d(\Phi_A+k\Phi'_B)}{dt}=-\mu\mu_0gN_A\left(N_A\dfrac{dI_A(t)}{dt}+kN_B\dfrac{dI_B(t)}{dt}\right)=-U_g(t).\]From this we obtain
+
+\ans{\[\dfrac{dI_A(t)}{dt}=\dfrac{1}{\mu\mu_0gN^2_A}\left(U_g(t)-\mu\mu_0gkN_AN_B\dfrac{dI_B(t)}{dt}\right).\]}
+
+\qbox{C4}{Obtain theoretical expressions for the self-inductances $L_A$ and $L_B$. Express the answer in terms of $\mu$, $\mu_0$, $g$, $N_A$, $N_B$.}{0.6}
+Using Faraday's law of electromagnetic induction and the expression for the magnetic flux, we obtain:
+
+\[\mathcal{E}_{\mathrm{ind}}(t)=-N\dfrac{d\Phi(t)}{dt}=-\mu\mu_0gN^2\dfrac{dI(t)}{dt}\]And from the definition of inductance we find the expressions for $L_A$ and $L_B$:
+
+\ans{\[L_A=\mu\mu_0gN^2_A,\] \[L_B=\mu\mu_0gN^2_B.\]}
+
+\qbox{C5}{Determine $L_A$, $L_B$, $k$ experimentally. Draw the circuit diagrams of the measurements needed to obtain the numerical values of these quantities.}{0.8}
+Let us determine the amplitudes of the voltage and current in coil \textbf{A}, $U_{A,\mathrm{ampl}}$ and $I_{A,\mathrm{ampl}}$. The voltage amplitude is measured directly with the oscilloscope; to determine the current amplitude one must measure the voltage amplitude on the resistance connected in series with the coil (see the figure) and divide it by the nominal value of the resistance. \[U_{A,\mathrm{ampl}}=(6.0\pm0.1)~\mathrm V,\hspace{2cm}I_{A,\mathrm{ampl}}=(1.20\pm0.05)~\mathrm{mA}.\]
+
+Then we use the expression for the impedance of the coil \[L_A=\dfrac{U_{A,\mathrm{ampl}}}{2\pi{}f_0I_{A,\mathrm{ampl}}}=(80\pm5)~\mathrm{mH}\]
+
+Similarly for coil \textbf{B} \[U_{B,\mathrm{ampl}}=(6.0\pm0.1)~\mathrm V,\hspace{2cm}I_{B,\mathrm{ampl}}=(2.80\pm0.15)~\mathrm{mA}.\] \[L_B=\dfrac{U_{B,\mathrm{ampl}}}{2\pi{}f_0I_{B,\mathrm{ampl}}}=(34\pm2)~\mathrm{mH}.\]
+
+To determine $k$ one must find the ratio of the induced EMFs of the coils per turn: \[k=\dfrac{U_{out,0}/N_B}{U_{in,0}/N_A}=m\dfrac{N_A}{N_B}=0.86\pm0.02.\]
+
+\phimg[375pt]{sfigs/img7.png}
+
+\qbox{C6}{Show that neglecting the internal resistance of the coil is justified.}{0.3}
+The internal resistance of the coil is $r_{A,B}\approx10~\Omega$.
+
+The impedance of its inductance at frequency $f_0$ is $Z_{A,B}\approx3000~\Omega$.
+
+It follows that $r_{A,B}\ll{}Z_{A,B},$ so the neglect is justified.
+
+\qbox{C7}{Obtain an explicit expression for $I_P(t)$ in terms of $f_0$, $L_A$, $k$, $U_g(t)$ and find the numerical value of its amplitude $I_{P,0}$.}{0.6}
+Coil \textbf{B} is short-circuited, so the voltage drop across it is zero: \[\mathcal{E}_B(t)=-N_B\dfrac{d(k\Phi_A+\Phi'_B)}{dt}=-\mu\mu_0gN_B\left(kN_A\dfrac{dI_P(t)}{dt}+N_B\dfrac{dI_B(t)}{dt}\right)=0.\]
+
+From this we obtain
+
+\[\dfrac{dI_P(t)}{dt}=-\dfrac{N_B}{kN_A}\dfrac{dI_B(t)}{dt}.\]
+
+We use the result obtained in question \textbf{C3}: \[-\dfrac{N_B}{kN_A}\dfrac{dI_B(t)}{dt}=\dfrac{dI_P(t)}{dt}=\dfrac{1}{\mu\mu_0gN^2_A}\left(U_g(t)-\mu\mu_0gkN_AN_B\dfrac{dI_B(t)}{dt}\right).\]
+
+And we express $\dfrac{dI_B(t)}{dt}$:
+
+\[\dfrac{dI_B(t)}{dt}=-\dfrac{kU_g(t)}{\mu\mu_0gN_AN_B(1-k^2)}.\]
+
+Substituting into the expression for $\dfrac{dI_P(t)}{dt}$:
+
+\[\dfrac{dI_P(t)}{dt}=\dfrac{U_g(t)}{\mu\mu_0gN^2_A(1-k^2)}=\dfrac{U_g(t)}{L_A(1-k^2)}.\]
+
+Since we know that $U_g(t)=U_{g,0}\cos{2\pi{}f_0t}:$
+
+\[I_P(t)=-\dfrac{U_{g,0}}{2\pi{}f_0L_A(1-k^2)}\cos2\pi{}f_0t.\]
+
+Finally we obtain:
+
+\ans{\[I_{P,0}=\dfrac{U_{g,0}}{2\pi{}f_0L_A(1-k^2)}=(4.6\pm1.0)~\mathrm{mA}\]}
+
+\qbox{C8}{Determine $I_{P,0}$ experimentally.}{0.6}
+We short-circuit coil \textbf{B} and determine the current amplitude in the primary coil $I_{P,0}$ by the method described earlier in question \textbf{C5} (using a series-connected resistor).
+
+We obtain:
+
+\ans{$I_{P,0}=(5.0\pm0.3)~\mathrm{mA}.$}
+
+The obtained values agree within the errors.
+
+\qbox{C9}{Express the self-inductance of the series-connected coils $L_{A+B}$ in the case when the fluxes from the different coils add up. Express the answer in terms of $L_A$, $L_B$, $k$.}{0.2}
+Let us express the total induced EMF on the series-connected coils by finding the total flux through coils \textbf{A} and \textbf{B}:
+
+\[\mathcal{E}_{A+B}(t)=-N_A\dfrac{d(\mu\mu_0gN_AI_A(t)+k\mu\mu_0{}gN_BI_B(t))}{dt}-N_B\dfrac{d(k\mu\mu_0gN_AI_A(t)+\mu\mu_0gN_BI_B(t))}{dt}\]
+
+\[I_A(t)=I_B(t)=I_{A+B}(t)\implies\mathcal{E}_{A+B}(t)=-(L_A+L_B+2k\sqrt{L_AL_B})\dfrac{dI_{A+B}(t)}{dt}\]
+
+And by definition we obtain the inductance $L_{A+B}:$
+
+\ans{\[L_{A+B}=L_A+L_B+2k\sqrt{L_AL_B}.\]}
+
+\qbox{C10}{Determine $L_{A+B}$ experimentally.}{0.3}
+The measurement method is the same as in \textbf{C5}, except that now the coils are connected in series in the circuit.
+
+\[U_{A+B,\mathrm{ampl}}=(6.1\pm0.1)~\mathrm V,\hspace{2cm}I_{A+B,\mathrm{ampl}}=(0.50\pm0.05)~\mathrm{mA}.\]
+
+\ans{\[L_{A+B}=\dfrac{U_{A+B,\mathrm{ampl}}}{2\pi{}f_0I_{A+B,\mathrm{ampl}}}=(190\pm20)~\mathrm{mH}.\]}
+
+\qbox{C11}{Using the experimental values of $L_A$, $L_B$, $L_{A+B}$, find the coupling coefficient $k$. Compare the obtained value with the one obtained in question \textbf{C5}.}{0.2}
+From the expression in \textbf{C9} we express the coupling coefficient $k$:
+
+\ans{\[k=\dfrac{L_{A+B}-L_A-L_B}{2\sqrt{L_AL_B}}=0.73\pm0.20.\]}
+
+Within the error the value agrees with the one obtained in question \textbf{C5}.
+
+\qbox{C12}{Measure the amplitudes of the induced EMFs on the coils $\mathcal E_{A,0}$ and $\mathcal E_{B,0}$ when the directions of the created fluxes are opposite, and find the ratio $\dfrac{\mathcal E_{A,0}}{\mathcal E_{B,0}}$. Obtain the theoretical expression for $\dfrac{\mathcal E_{A,0}}{\mathcal E_{B,0}}$. Express the answer in terms of $k$, $N_A$, $N_B$.}{0.3}
+We measure the amplitudes of the EMFs on the coils with oppositely directed fluxes:
+
+\[\mathcal{E}_{A,0}=(8.7\pm0.4)~\mathrm V,\] \[\mathcal{E}_{B,0}=(2.7\pm0.2)~\mathrm V.\]
+
+Then the experimental ratio of the EMF amplitudes is:
+
+\ans{\[\dfrac{\mathcal{E}_{A,0}}{\mathcal{E}_{B,0}}=3.2\pm0.4.\]}
+
+From Faraday's law of electromagnetic induction, taking into account the series connection ($I_1=I_2=I$):
+
+\[\mathcal{E}_A(t)=-\mu\mu_0gN_A(N_A-kN_B)\dfrac{dI(t)}{dt},\] \[\mathcal{E}_B(t)=-\mu\mu_0gN_B(N_B-kN_A)\dfrac{dI(t)}{dt}.\]
+
+Then
+
+\ans{\[\dfrac{\mathcal{E}_{A,0}}{\mathcal{E}_{B,0}}=\dfrac{N_A}{N_B}\left|\dfrac{N_A-kN_B}{N_B-kN_A}\right|\approx3.3.\]}
+
+The obtained values agree within the errors.
+
+\qbox{C13}{Determine the relative magnetic permeability $\mu$ of the ferrite material. Draw the circuit diagrams of the measurements, showing the magnetic field lines on them.}{2.0}
+Denote $l=(24\pm1)~\mathrm{cm}$, $h=(1.20\pm0.02)~\mathrm{mm}$.
+
+Let us write the circulation theorem for the magnetic field strength for two systems: with the spacer and without it.
+
+\[\dfrac{B_1}{\mu\mu_0}l=N_AI_1,\]
+
+\[\dfrac{B_2}{\mu\mu_0}l+\dfrac{B_2}{\mu_0}2h=N_AI_2.\]
+
+Let us write the relation between the flux $\Phi$ and $L:$
+
+\[LI=\Phi=BSN\Rightarrow\dfrac{NS}{L}=\dfrac{I}{B},\]
+
+where $S$ is the cross-sectional area of the core.
+
+Hence
+
+\[\dfrac{l}{\mu\mu_0}=\dfrac{SN_A^2}{L_1},\hspace{2cm}\dfrac{l}{\mu\mu_0}+\dfrac{2h}{\mu_0}=\dfrac{SN_A^2}{L_2}.\]
+
+Dividing one by the other:
+
+\[\dfrac{L_1}{L_2}=1+\dfrac{2h}{l}\mu.\]
+
+As in question \textbf{C5}, where we found the inductances, we find $L_1$ and $L_2$ --- the inductances of coil \textbf{A} without and with the spacer, respectively.
+
+\[L_1=(78\pm7)~\mathrm{mH},\hspace{2cm}L_2=(22\pm1)~\mathrm{mH}.\]
+
+\ans{\[\mu=\dfrac{l}{2h}\left(\dfrac{L_1}{L_2}-1\right)=(260\pm50).\]}
+
+\parthead{Part D. Study of hysteresis (5.0 points)}
+\qbox{D1}{Assemble the integrating circuit for the figure above whose output signal is proportional to $B(t)$. Choose its parameters so that the current through the secondary coil can be neglected. Draw the assembled circuit in the answer sheets and indicate the chosen parameters.}{1.0}
+We assemble the circuit shown in the figure below (it consists of a resistor $R$ and a capacitor $C$), and choose the values of $R$ and $f$ so that it is integrating, i.e.
+
+\[U_2(t)\sim{\Large\int}{}U_B(t)dt.\]
+
+For this the condition $f{}RC\gg1$ must hold, where $f$ is the angular frequency of the applied signal (this is satisfied for $R=51~\mathrm{k}\Omega$ and $f\approx50~\mathrm{Hz}$). Let us show this.
+
+For $fRC\gg1$ the voltage on the resistor is approximately equal to $U_B(t)$, then $I_R(t)\approx\dfrac{U_B(t)}{R}$.
+
+In this case $I_B(t)=C\dot{U}_C(t)$, hence
+
+\[\dot{U}_C(t)=\dfrac{U_B(t)}{RC}\Rightarrow{}U_C(t)=\dfrac{1}{RC}{\Large{\int}}U_B(t)dt=U_2(t).\]Moreover $U_B(t)=N_BS\dfrac{dB(t)}{dt}\Rightarrow{}U_C(t)=\dfrac{N_BS}{RC}B(t)\Rightarrow B(t)=\dfrac{RC}{N_BS}U_C(t).$
+
+\phimg[375pt]{sfigs/img8.png}
+
+\qbox{D2}{Using the oscilloscope, obtain hysteresis loops at different frequencies and sketch the obtained dependences.}{0.5}
+Having obtained hysteresis loops at different frequencies, we find the frequency at which it ``reaches saturation''. The first figure below shows the hysteresis with saturation at a frequency of $40~\mathrm{Hz}$. The second shows the hysteresis at a frequency of $100~\mathrm{Hz}$.
+
+\phimg[375pt]{sfigs/img9.jpg}
+
+\phimg[375pt]{sfigs/img10.jpg}
+
+\qbox{D3}{Record $f_b$ in the answer sheet. At frequency $f_b$ obtain the magnetization curve $B(H)$ by adjusting the voltage $U_{in}$, and plot it.}{2.0}
+$f_b=(45\pm5)~\mathrm{Hz}$
+
+Also, from the circulation theorem we obtain: $H(t)=\dfrac{N}{l}I(t)$, where $l=(24\pm1)~\mathrm{cm}$.
+
+The measured and calculated quantities are given in the table below.
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|}\hline
+$I_1,~\mathrm{mA}$ & $U_2,~\mathrm V$ & $H,~\mathrm{A/m}$ & $B,~\mathrm{mT}$ & $\mu_n$ \\ \hline
+184 & 1.02 & 153 & 163 & 844 \\ \hline
+172 & 0.98 & 143 & 156 & 867 \\ \hline
+160 & 0.94 & 133 & 150 & 894 \\ \hline
+146 & 0.90 & 122 & 143 & 938 \\ \hline
+132 & 0.86 & 110 & 137 & 991 \\ \hline
+120 & 0.80 & 100 & 127 & 1010 \\ \hline
+108 & 0.74 & 90 & 118 & 1040 \\ \hline
+100 & 0.70 & 83 & 112 & 1070 \\ \hline
+94.0 & 0.66 & 78 & 105 & 1070 \\ \hline
+86.0 & 0.58 & 72 & 92.4 & 1030 \\ \hline
+74.4 & 0.52 & 62 & 82.9 & 1060 \\ \hline
+68.0 & 0.48 & 57 & 76.5 & 1070 \\ \hline
+61.6 & 0.43 & 51 & 68.8 & 1070 \\ \hline
+44.0 & 0.30 & 37 & 47.2 & 1020 \\ \hline
+35.2 & 0.23 & 29 & 37.0 & 1000 \\ \hline
+28.0 & 0.19 & 23 & 30.6 & 1040 \\ \hline
+17.4 & 0.09 & 15 & 15.0 & 822 \\ \hline
+9.0 & 0.05 & 8 & 7.3 & 778 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[375pt]{sfigs/img11.jpg}
+
+\qbox{D4}{Plot the graph of $\mu_n(H)$ for the dependence from the previous question. Indicate the characteristic points, if any.}{1.5}
+\phimg[375pt]{sfigs/img12.jpg}
+
+\ans{The dependence has a maximum $\mu_{max}=1050\pm50$ at $H_{max}=60 \pm 15~\mathrm{A/m}.$}
+
+\end{document}

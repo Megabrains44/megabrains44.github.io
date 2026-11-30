@@ -1,0 +1,354 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Conductors in a Magnetic Field}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Free damped oscillations (1.2 points)}
+\qbox{A1}{Let at the moment $t_0=0$ the load be at the origin, and the projection of its velocity on the $x$ axis be $v_0$. Determine the dependences of the coordinate $x(t)$ and the velocity $v_x(t)$ of the load on time $t$. Express the answer in terms of $v_0$, $\gamma$, $\omega_0$ and $t$.}{0.6}
+Let us write the equation of motion of the load:
+
+\[m\ddot{x}=-\beta\dot{x}-kx\Rightarrow \ddot{x}+\cfrac{\beta}{m}\dot{x}+\cfrac{k}{m}x=0{.}\]With the introduced notation:
+
+\[\ddot{x}+2\gamma\dot{x}+\omega^2_0x=0{.}\]We look for a solution in complex form:
+
+\[x=\mathrm{Re}\left\{Ae^{\lambda t}\right\}{,}\]where $A\neq 0$ and $\lambda$ are some complex numbers.
+
+Then:
+
+\[A\left(\lambda^2+2\gamma\lambda+\omega^2_0\right)=0\Rightarrow{\lambda=-\gamma\pm{i\sqrt{\omega^2_0-\gamma^2}}}{.}\]The solution is the sum of the solutions corresponding to the different values of $\lambda$:
+
+\[x(t)=e^{-\gamma t}\mathrm{Re}\left\{A_1e^{i\sqrt{\omega^2_0-\gamma^2}t}+A_2e^{-i\sqrt{\omega^2_0-\gamma^2}t}\right\}=Ce^{-\gamma t}\sin\left(\sqrt{\omega^2_0-\gamma^2}t+\varphi_0\right){,}\]where $C$ and $\varphi_0$ are real numbers.
+
+Differentiating:
+
+\[v_x(t)=Ce^{-\gamma t}\left(\sqrt{\omega^2_0-\gamma^2}\cos\left(\sqrt{\omega^2_0-\gamma^2}t+\varphi_0\right)-\gamma\sin\left(\sqrt{\omega^2_0-\gamma^2}t+\varphi_0\right)\right){.}\]For the moment $t=0$ we have:
+
+\[\begin{cases} x(0)=C\sin\varphi_0\\ v_x(0)=C\left(\sqrt{\omega^2_0-\gamma^2}\cos\varphi_0-\gamma\sin\varphi_0\right) \end{cases}\]Taking into account the initial conditions:
+
+\[\begin{cases} x(0)=0\\ v_x(0)=v_0 \end{cases} \Rightarrow \begin{cases} \varphi_0=0\\ C=\cfrac{v_0}{\sqrt{\omega^2_0-\gamma^2}} \end{cases}\]Finally we obtain:
+
+\ans{\[x(t)=\cfrac{v_0}{\sqrt{\omega^2_0-\gamma^2}}e^{-\gamma t}\sin\left(\sqrt{\omega^2_0-\gamma^2}t\right){.}\]}
+
+\ans{\[v_x(t)=\cfrac{v_0\omega_0}{\sqrt{\omega^2_0-\gamma^2}}e^{-\gamma t}\cos\left(\sqrt{\omega^2_0-\gamma^2}t+\arcsin\cfrac{\gamma}{\omega_0}\right){.}\]}
+
+\qbox{A2}{Obtain the exact expression for $Q$.\\ Express the answer in terms of $\omega_0$ and $\gamma$.}{0.4}
+Let us rewrite the expression for the quality factor in the following form:
+
+\[Q=\cfrac{2\pi}{1-\left(\cfrac{v_1}{v_0}\right)^2}{,}\]where $v_1$ is the projection of the velocity of the load at the next passage through the origin with the same direction of velocity.
+
+The velocity $v_1$ is reached after a period $T$ equal to:
+
+\[T=\cfrac{2\pi}{\sqrt{\omega^2_0-\gamma^2}}{.}\]Then:
+
+\[\cfrac{v_1}{v_0}=e^{-\gamma T}=e^{-2\pi\gamma/\sqrt{\omega^2_0-\gamma^2}}{,}\]whence we obtain:
+
+\ans{\[Q=\cfrac{2\pi}{1-e^{-4\pi\gamma/\sqrt{\omega^2_0-\gamma^2}}}{.}\]}
+
+\qbox{A3}{Obtain an approximate expression for the quality factor $Q$ for weak damping ($\gamma\ll\omega_0$).\\ Express the answer in terms of $m$, $k$ and $\beta$.}{0.2}
+The expansion of the denominator for $\gamma\ll{\omega_0}$ is as follows:
+
+\[1-e^{-4\pi\gamma/\sqrt{\omega^2_0-\gamma^2}}\approx 1-e^{-4\pi\gamma/\omega_0}\approx 1-\left(1-\cfrac{4\pi\gamma}{\omega_0}\right)=\cfrac{4\pi\gamma}{\omega_0}{,}\]whence we obtain the approximation for the quality factor $Q$ for weak damping:
+
+\[Q\approx\cfrac{\omega_0}{2\gamma}{.}\]Substituting $\omega_0$ and $\gamma$, we obtain:
+
+\ans{\[Q\approx\cfrac{\sqrt{mk}}{\beta(H)}{.}\]}
+
+\parthead{Part B. Forced oscillations (1.2 points)}
+\qbox{B1}{The displacement $x$ of the load from the position depends on time $t$ as follows:
+\[x(t)=A\sin\left(\Omega t+\varphi_0\right).\]
+Find $A$ and $\varphi_0$. Express the answers in terms of $A_0$, $\Omega$, $\omega_0$ and $\gamma$.}{0.6}
+The equation of motion is:
+
+\[m\ddot{x}=k(A_0\sin\Omega t-x)-\beta\dot{x}{,}\]whence:
+
+\[\ddot{x}+2\gamma\dot{x}+\omega^2_0\Delta{x}=\omega^2_0A_0\sin\Omega t{.}\]We look for a solution in the form:
+
+\[x=\mathrm{Re}\left\{\hat{A}e^{i\Omega t}\right\}{,}\]where $\hat{A}\neq 0$ is some complex number.
+
+Then:
+
+\[\hat{A}\left((\omega^2_0-\Omega^2)+2i\Omega\gamma\right)=\omega^2_0A_0e^{-i\pi/2}{.}\]Let us express $A$:
+
+\[\hat{A}=\cfrac{\omega^2_0A_0\left((\omega^2_0-\Omega^2)-2i\Omega\gamma\right)e^{-i\pi/2}}{\left((\omega^2_0-\Omega^2)^2+4\gamma^2\Omega^2\right)}=\cfrac{A_0\omega^2_0e^{-i(\pi/2-\varphi)}}{\sqrt{(\omega^2_0-\Omega^2)^2+4\gamma^2\omega^2_0}}{,}\]where $\varphi$ is the argument of the complex number $z=(\omega^2_0-\Omega^2)-2i\Omega\gamma$.
+
+Taking the real part, we find:
+
+\[\Delta{x}(t)=\cfrac{A_0\omega^2_0}{\sqrt{(\omega^2_0-\Omega^2)^2+4\gamma^2\Omega^2}}\sin\left(\Omega t+\varphi\right){.}\]Thus:
+
+\[A=\cfrac{A_0\omega^2_0}{\sqrt{(\omega^2_0-\Omega^2)^2+4\gamma^2\Omega^2}}\qquad \varphi_0=\varphi{.}\]In determining $\varphi$ there are three cases:
+
+\[\varphi=\begin{cases} -\arctan\cfrac{2\gamma\Omega}{\omega^2_0-\Omega^2}\quad\text{for}\quad \Omega{<}\omega_0\\ -\cfrac{\pi}{2}\quad\text{for}\quad \Omega=\omega_0\\ -\pi-\arctan\cfrac{2\gamma\Omega}{\omega^2_0-\Omega^2}\quad\text{for}\quad \Omega{>}\omega_0 \end{cases}\]Thus:
+
+\ans{\[A=\cfrac{A_0\omega^2_0}{\sqrt{(\omega^2_0-\Omega^2)^2+4\gamma^2\Omega^2}}{.}\]\[\varphi_0=\begin{cases} -\arctan\cfrac{2\gamma\Omega}{\omega^2_0-\Omega^2}\quad\text{for}\quad \Omega{<}\omega_0\\ -\cfrac{\pi}{2}\quad\text{for}\quad \Omega=\omega_0\\ -\pi-\arctan\cfrac{2\gamma\Omega}{\omega^2_0-\Omega^2}\quad\text{for}\quad \Omega{>}\omega_0 \end{cases}\]}
+
+\qbox{B2}{Obtain the exact expressions for the resonant cyclic frequency $\Omega_{\mathrm{res}}$ and the corresponding amplitude of oscillations $A_{\mathrm{res}}$. Express the answers in terms of $\omega_0$, $\gamma$ and $A_0$. Assume that $\gamma\sqrt2<\omega_0$.}{0.3}
+Differentiating the denominator with respect to $\Omega^2$, we obtain:
+
+\[-2(\omega^2_0-\Omega^2)+4\gamma^2=0{,}\]whence:
+
+\ans{\[\Omega_\text{res}=\sqrt{\omega^2_0-2\gamma^2}{.}\]}
+
+Substituting $\Omega_\text{res}$ into the expression for $A$, we find:
+
+\ans{\[A_\text{res}=\cfrac{A_0\omega^2_0}{2\gamma\sqrt{\omega^2_0-\gamma^2}}{.}\]}
+
+\qbox{B3}{Obtain approximate expressions for $\Omega_{\mathrm{res}}$, $A_{\mathrm{res}}$ and $\Delta\omega$ for weak damping ($\gamma\ll\omega_0$).\\ Express the answers in terms of $A_0$, $\omega_0$ and $\gamma$.}{0.3}
+The simplified expressions for $\Omega_\text{res}$ and $A_\text{res}$ are obtained trivially and take the following form:
+
+\ans{\[\Omega_\text{res}\approx{\omega_0}\qquad A_\text{res}\approx{\cfrac{A_0\omega_0}{2\gamma}}{.}\]}
+
+Consider the cyclic frequency $\Omega=\Omega_\text{res}+\Delta\Omega$, where $\Delta\Omega\ll\Omega_\text{res}$.
+
+The quantity $\Omega_\text{res}$ can be taken equal to $\omega_0$, since:
+
+\[\Omega_\text{res}=\sqrt{\omega^2_0-2\gamma^2}\approx \omega_0-\cfrac{\gamma^2}{\omega_0}{.}\]The deviation of $\Omega_\text{res}$ from $\omega_0$ is a quantity of second order of smallness.
+
+Then for the expression under the root we obtain:
+
+\[\left(\omega^2_0-\Omega^2\right)^2+4\gamma^2\Omega^2\approx \left(\omega^2_0-\left(\omega_0+\Delta\Omega\right)\right)^2+4\gamma^2\left(\omega_0+\Delta\Omega\right)^2\approx 4\omega^2_0\Delta\Omega^2+4\gamma^2\omega^2_0{.}\]The quantity $\Delta{\Omega}$ is such that the expression under the root is twice as large as at resonance. Hence:
+
+\[4\Delta{\Omega}^2\omega^2_0+4\gamma^2\omega^2_0=8\gamma^2\omega^2_0\Rightarrow \Delta{\Omega}_{1,2}=\pm\gamma{.}\]Since $\Delta\omega=\Delta\Omega_1-\Delta\Omega_2$, we obtain:
+
+\ans{\[\Delta{\omega}=2\gamma{.}\]}
+
+\parthead{Part C. Influence of the field of a ring on the motion of a ball (4.2 points)}
+\qbox{C1}{Find the induction $B_x$ of the magnetic field of the ring on its axis at the point with coordinate $x$.\\ Express the answer in terms of $x$, $R$, $I$ and the magnetic constant $\mu_0$.}{0.3}
+From the Biot--Savart--Laplace law:
+
+\[d\vec{B}=\cfrac{\mu_0}{4\pi}\cfrac{\left[\vec{r}\times d\vec{r}\right]}{r^3}{,}\]where $\vec{r}$ is the radius vector of an element of the ring relative to the point with coordinate $x$.
+
+For every point of the ring:
+
+\[r=\sqrt{R^2+x^2}{.}\]The contour integral of the vector product is obtained from its geometric meaning:
+
+\[\oint_L\left[\vec{r}\times d\vec{r}\right]=2\vec{S}=2\pi{R}^2\vec{e}_x{,}\]whence:
+
+\ans{\[B_x(x)=\cfrac{\mu_0IR^2}{2\left(R^2+x^2\right)^{3/2}}{.}\]}
+
+\qbox{C2}{Determine the magnetic moment $\vec m$ of the disc.\\ Express the answer in terms of $\vec e_x$, $r_0$, $h$, $\rho$ and $\dot B$.}{1.0}
+From Faraday's law of electromagnetic induction we obtain:
+
+\[\mathcal{E}_\text{ind}=-\cfrac{d\Phi}{dt}=-\pi{r}^2\dot{B}=2\pi rE_\text{vort}{,}\]whence:
+
+\[E_\text{vort}=-\cfrac{\dot{B}r}{2}{.}\]From Ohm's law in differential form:
+
+\[\vec{j}=\cfrac{\vec{E}}{\rho}{,}\]whence:
+
+\[j(r)=-\cfrac{\dot{B}r}{2\rho}{.}\]The moment of a ring current of height $h$ and thickness $dr$ is:
+
+\[dm_x=\pi{r}^2dI=\pi{r}^2jhdr=-\cfrac{\pi\dot{B}h}{2\rho}r^3dr{,}\]whence:
+
+\[m_x=-\cfrac{\pi\dot{B}h}{2\rho}\int\limits_0^{r_0}r^3dr{.}\]Integrating, we find:
+
+\ans{\[\vec{m}=-\vec{e}_x\cdot{\cfrac{\pi{r}^4_0h\dot{B}}{8\rho}}{.}\]}
+
+\qbox{C3}{Determine the magnetic moment $\vec m$ of the ball.\\ Express the answer in terms of $\vec e_x$, $R_0$, $\rho$ and $\dot B$.}{0.5}
+We use spherical coordinates (i.e.\ we measure the angle $\theta$ from the positive direction of the $x$ axis). Then for $r_0$ and $h$ we have:
+
+\[r_0=R_0\sin\theta\qquad h=d(R_0(1-\cos\theta))=R_0\sin\theta d\theta{.}\]Then for an element of the magnetic moment of the ball we have:
+
+\[dm_x=-\cfrac{\pi{R}^5_0\dot{B}}{8\rho}\sin^5\theta d\theta{,}\]whence:
+
+\[m_x=-\cfrac{\pi{R}^5_0\dot{B}}{8\rho}\int\limits_{0}^{\pi}\sin^5\theta d\theta{.}\]Let us integrate the obtained expression using the substitution $x=\cos\theta$:
+
+\[\int\limits_{0}^{\pi}\sin^5\theta d\theta=\int\limits_{-1}^{1}(1-x^2)^2dx=\int\limits_{-1}^{1}(1-2x^2+x^4)dx=\left(x-\cfrac{2x^3}{3}+\cfrac{x^5}{5}\right)\Biggl|_{-1}^{1}=\cfrac{16}{15}{,}\]whence:
+
+\ans{\[\vec{m}=-\vec{e}_x\cdot\cfrac{2\pi{R}^5_0\dot{B}}{15\rho}{.}\]}
+
+\qbox{C4}{Obtain the time derivative of the induction of the magnetic field of the ring at the centre of the ball $dB_x/dt$, equivalent to the quantity $\dot B$. Express the answer in terms of $v$, $I$, $R$, $x$ and the magnetic constant $\mu_0$.}{0.4}
+When the ball moves, the magnetic induction $B_x(x)=B_x(x(t))$, i.e.\ it is a composite function of time, so we have:
+
+\[\dot{B_x}=\cfrac{dB_x}{dt}=\cfrac{dB_x}{dx}\cfrac{dx}{dt}=v\cfrac{dB_x}{dx}\]Let us find the derivative $dB_x/dx$:
+
+\[\cfrac{dB_x}{dx}=-\cfrac{3\mu_0IR^2x}{2(R^2+x^2)^{\frac{5}{2}}}{,}\]whence:
+
+\ans{\[\dot{B}=-\cfrac{3\mu_0IR^2xv}{2(R^2+x^2)^{\frac{5}{2}}}{.}\]}
+
+\qbox{C5}{Find the proportionality coefficient $\beta(x)$. Express the answer in terms of $I$, $R$, $x$, $R_0$, $\rho$ and the magnetic constant $\mu_0$.}{0.5}
+Since the ball moves along the $x$ axis:
+
+\[\vec{F}=m_x\cdot\cfrac{\partial\vec{B}}{\partial x}=\vec{e}_x\cdot m_x\cfrac{dB_x}{dx}{.}\]For the magnetic moment $m_x$ we have:
+
+\[m_x=-\cfrac{2\pi{R}^5_0v}{15\rho}\cdot\cfrac{dB_x}{dx}{,}\]whence:
+
+\[F_x=-\cfrac{2\pi{R}^5_0}{15\rho}\left(\cfrac{dB_x}{dx}\right)^2v{.}\]Substituting $dB_x/dx$, we find:
+
+\ans{\[\beta(x)=\cfrac{3\pi\mu^2_0I^2R^4R^5_0x^2}{10\rho(R^2+x^2)^5}{.}\]}
+
+\qbox{C6}{Determine the resistivity $\rho$ of the ball used in the first experiment.\\ Express the answer in terms of $m$, $k$, $R_0$, $R$, $H$, $I$ and the magnetic constant $\mu_0$.}{0.8}
+The first peak is reached at $\Delta{x}\approx{47~\text{a.u.}}$, and the 12th at $\Delta{x}\approx{6~\text{a.u.}}$
+
+Hence:
+
+\[\cfrac{\gamma}{\sqrt{\omega^2_0-\gamma^2}}\approx{\cfrac{\ln\left(\cfrac{47}{6}\right)}{11\cdot{2\pi}}}\approx{0.0297}\Rightarrow \cfrac{\gamma}{\omega_0}\approx 0.03\ll{1}{.}\]In this case we have:
+
+\[\cfrac{\omega_0}{2\gamma}=\cfrac{\sqrt{mk}}{\beta(H)}{,}\]whence:
+
+\[\beta(H)\approx{\cfrac{2\gamma\sqrt{mk}}{\omega_0}}{,}\]and finally
+
+\ans{\[\rho=15.7\cdot\cfrac{\mu^2_0I^2R^5_0R^4H^2}{\sqrt{mk}(R^2+H^2)^5}\]}
+
+\qbox{C7}{Determine the resistivity $\rho$ of the ball used in the second experiment.\\ Express the answer in terms of $m$, $k$, $R_0$, $R$, $H$, $I$ and the magnetic constant $\mu_0$.}{0.7}
+From the expression for the resonant amplitude we find:
+
+\[Q=\cfrac{A_\text{res}}{A_0}=\cfrac{\sqrt{mk}}{\beta(H)}\approx 25\]whence finally:
+
+\ans{\[\rho=23.6\cfrac{\mu^2_0I^2R^5_0R^4H^2}{\sqrt{mk}(R^2+H^2)^5}\]}
+
+\parthead{Part D. ``Frozen-in'' magnetic field (3.4 points)}
+\qbox{D1}{Determine the induction $B_z$ of the magnetic field of the solenoid, and also its derivative $dB_z/dz$ at the point with coordinate $z$. Express the answer in terms of $\mu_0$, $n$, $I$, $R$ and $z$.}{0.6}
+From the solid angle theorem for the magnetic field we have:
+
+\[B_z=\cfrac{\mu_0i\Omega_\text{lat}}{4\pi}{,}\]where $i=In$ is the linear current density of the solenoid, and $\Omega_\text{lat}$ is the solid angle subtended by its lateral surface.
+
+The solid angle subtended by the lateral surface of the solenoid is equal to the solid angle subtended by its base from the point with coordinate $z$, so we have:
+
+\[\Omega_\text{lat}=2\pi(1-\cos\alpha)=2\pi\left(1-\cfrac{z}{\sqrt{z^2+R^2}}\right){.}\]Thus:
+
+\ans{\[B_z=\cfrac{\mu_0nI}{2}\left(1-\cfrac{z}{\sqrt{z^2+R^2}}\right){.}\]}
+
+Differentiating, we find:
+
+\ans{\[\cfrac{dB_z}{dz}=-\cfrac{\mu_0nIR^2}{2(R^2+z^2)^{3/2}}{.}\]}
+
+\qbox{D2}{Determine the linear current density $i$ on the surface of the cylinder at the point with coordinate $z$. Express the answer in terms of $\mu_0$, $x$ and $dB_z(z)/dz$.}{1.0}
+Since outside the cylinder the magnetic induction can be taken equal to the magnetic induction of the solenoid, we have:
+
+\[B_{z(in)}=B_z(z-x)\qquad B_{z(out)}=B(z){.}\]From the circulation theorem for the magnetic induction we obtain:
+
+\[(B_{z(in)}-B_{z(out)})\approx -x\cfrac{dB_z}{dz}=\mu_0ix{,}\]whence:
+
+\ans{\[i(z)=-\cfrac{x}{\mu_0}\cfrac{dB_z}{dz}{.}\]}
+
+\qbox{D3}{Determine the force $F_x$ acting on the cylinder from the magnetic field of the solenoid. Express the answer in terms of $\mu_0$, $r$, $R$, $n$, $I$ and $x$.}{1.5}
+The magnetic moment of an infinitesimal portion of the cylinder is:
+
+\[dm_z=i(z)\pi r^2dz{.}\]For the force $dF_x$ acting on it we have:
+
+\[dF_x=dm_z\cfrac{dB_z}{dz}{.}\]Substituting the expression for $i$, we obtain:
+
+\[dF_x=-\cfrac{\pi{r}^2x}{\mu_0}\left(\cfrac{dB_z}{dz}\right)^2dz{.}\]We use the expression for $dB_z/dz$:
+
+\[dF_x=-\cfrac{\mu_0\pi{r}^2n^2I^2xR^4dz}{4(R^2+z^2)^3}{,}\]whence, taking into account the large distance of the ends of the cylinder from the base of the solenoid:
+
+\[F_x\approx -\cfrac{\mu_0\pi{r}^2n^2I^2R^4x}{4}\int\limits_{-\infty}^{\infty}\cfrac{dz}{(R^2+z^2)^3}{.}\]We use the change of variable $z=R\tan\varphi$ and obtain:
+
+\[F_x=\cfrac{\mu_0\pi{r}^2n^2I^2R^4x}{4}\int\limits_{-\infty}^{\infty}\cfrac{dz}{(R^2+z^2)^3}=\cfrac{\mu_0\pi{r}^2n^2I^2x}{4R}\int\limits_{-\pi/2}^{\pi/2}\cos^4\varphi d\varphi{.}\]Let us calculate the last integral:
+
+\[\int\limits_{-\pi/2}^{\pi/2}\cos^4\varphi d\varphi=\int\limits_{-\pi/2}^{\pi/2}\left(\cfrac{1+\cos 2\varphi}{2}\right)^2d\varphi=\int\limits_{-\pi/2}^{\pi/2}\left(\cfrac{1}{4}+\cfrac{\cos 2\varphi}{2}+\cfrac{\cos^22\varphi}{4}\right)d\varphi=\]\[=\int\limits_{-\pi/2}^{\pi/2}\left(\cfrac{1}{4}+\cfrac{\cos 2\varphi}{2}+\cfrac{1}{4}\left(\cfrac{1+\cos 4\varphi}{2}\right)\right)d\varphi=\int\limits_{-\pi/2}^{\pi/2}\left(\cfrac{3}{8}+\cfrac{\cos 2\varphi}{2}+\cfrac{\cos 4\varphi}{8}\right)d\varphi=\]\[=\left(\cfrac{3\varphi}{8}+\cfrac{\sin 2\varphi}{4}+\cfrac{\sin 4\varphi}{32}\right)\Biggl|_{-\pi/2}^{\pi/2}=\cfrac{3\pi}{8}{.}\]Thus:
+
+\ans{\[F_x=-\cfrac{3\pi^2\mu_0\pi r^2n^2I^2}{32R}x{.}\]}
+
+\qbox{D4}{Obtain the dependence of the displacement of the rod $x$ on time $t$. Express the answer in terms of $\mu_0$, $r$, $R$, $n$, $I$ and $m$.}{0.3}
+Let us write the equation of motion of the cylinder:
+
+\[m\ddot{x}=-\cfrac{3\mu_0\pi^2 r^2n^2I^2}{32R}x\Rightarrow \omega^2_0=\cfrac{3\mu_0\pi^2 r^2n^2I^2}{32mR}\Rightarrow x(t)=A\sin\omega_0t+B\cos\omega_0t{.}\]We determine the constants $A$ and $B$ from the initial conditions:
+
+\[\begin{cases} x(0)=B=0\\ v_x(0)=\omega_0A=v_0 \end{cases} \Rightarrow A=\cfrac{v_0}{\omega_0}\]Thus:
+
+\ans{\[x(t)=v_0\sqrt{\cfrac{32mR}{3\mu_0\pi^2{r}^2n^2I^2}}\sin\sqrt{\cfrac{3\mu_0\pi^2 r^2n^2I^2}{32mR}}t{.}\]}
+
+\end{document}

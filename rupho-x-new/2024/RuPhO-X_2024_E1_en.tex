@@ -1,0 +1,295 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\parskip}{0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}\let\oldvec\vec\renewcommand{\vec}[1]{{\vphantom{#1}\smash{\oldvec{#1}}}}\emergencystretch=12pt
+\newcommand{\ps}{\par\vspace{6pt}}
+
+\vspace*{-18.2pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Ferrite Core and Transformer}
+\end{center}
+\vspace{12pt}
+
+\par\vspace{24.50pt}\noindent{\bfseries\fontsize{12}{14.4}\selectfont Equipment}\absfig{86.5pt}{148.5pt}{\includegraphics[width=425.2pt,height=250.5pt]{figs/p1_0.jpg}}
+
+\vspace{286pt}
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=0pt, itemsep=1.6pt, parsep=0pt]
+\item Oscilloscope
+\item AC signal generator
+\item Digital multimeter
+\item BNC--banana cables
+\item BNC--BNC cables
+\item Banana--banana cables
+\item Triple DuPont male--female wire
+\item Breadboard
+\item Potentiometers ($1~\mathrm{k}\Omega$ and $10~\mathrm{k}\Omega$)
+\item Two rubber bands
+\item Triple BNC--board adapter
+\item Pieces of foil of thickness $50~\mathrm{\mu m}$, $100~\mathrm{\mu m}$, $200~\mathrm{\mu m}$, $300~\mathrm{\mu m}$
+\item Block with a built-in sensor coil
+\item Plastic spacer
+\item Two ferrite cores
+\item Coils \textbf{A} with number of turns $N_A=300\pm1$ and \textbf{B} with $N_B=200\pm1$
+\item Capacitor of nominal value $(1.0\pm0.1)~\mathrm{\mu F}$
+\item Resistors of nominal values $(10.0\pm0.1)~\Omega$, $(100\pm1)~\Omega$, $(51\pm1)~\mathrm{k}\Omega$
+\end{enumerate}
+
+\vspace{14pt}
+\textbf{\textit{Note 1.}} Throughout the work the generator signal is sinusoidal with double amplitude $2U_0=12~\mathrm V$ (note that the generator displays exactly the double amplitude) and frequency $f_0=10~\mathrm{kHz}$, unless stated otherwise.\ps
+\textbf{\textit{Note 2.}} Use the potentiometers only in questions \textbf{B2-B4}.
+
+\newpage
+
+\vspace*{-10.1pt}
+Ferrites are compounds of iron oxide $\mathrm{Fe_2O_3}$ with more basic oxides of other metals; they are \textbf{ferrimagnets}. Ferrites are widely used as magnetic materials in radio electronics, radio engineering and computer engineering, since they combine high magnetic susceptibility ($\chi\gg1$) with semiconducting or dielectric properties. Under normal conditions ferrite has low electrical conductivity. Therefore losses associated with eddy currents in ferrite cores can be neglected unless stated otherwise. Handle the ferrite cores with care, \textbf{they are fragile!}
+
+\par\vspace{31.90pt}\parthead{Part A. Shielding of magnetic fields by eddy currents (3.8 points)}
+\vspace{-5.6pt}\noindent As is well known, alternating magnetic fields induce eddy currents in conductors. In turn, the eddy currents produce opposing fields. In superconductors the eddy currents completely expel the magnetic field. Ordinary metals do not have such a property because of their finite conductivity, and are therefore less effective at shielding magnetic fields.\ps
+\noindent\absfig{433.7pt}{250.8pt}{\includegraphics[width=113.4pt,height=93.9pt]{figs/p2_0.jpg}}\begin{minipage}[t]{372pt}
+\hspace*{15pt}To describe the shielding of magnetic fields by aluminium foil, use the following model
+\[B=B_0e^{-\alpha d},\]
+\hspace*{15pt}where $B_0$ is the magnetic field in the absence of the foil, $B$ is the magnitude of the magnetic field that has passed through the foil, $\alpha$ is the attenuation constant, and $d$ is the thickness of the foil.
+\end{minipage}
+
+\vspace{40pt}
+The correspondence between the ``banana'' terminals and the pins is shown in the figure. Between terminals 1 and 2 is the coil itself, and between terminals 2 and 3 is a resistor connected in series with it. Instead of it you may also use the resistors (18).
+
+\par\vspace{0.00pt}\qbox{A0}{Measure the resistances of coils \textbf{A} and \textbf{B} ($r_A$ and $r_B$, respectively), and also the resistances of the resistors connected in series with them. All values should lie in the range up to $15~\Omega$.}{0.0}
+
+\textbf{\textit{Note 3.}} In the following questions the ohmic resistance of the coils can be neglected unless stated otherwise. Put coil \textbf{A} on a ferrite core (as shown in the figure) and place the core legs down on the block so that coil \textbf{A} is directly above the sensor coil built into the platform. Fix the core on the block with the rubber bands.\absfig{157.3pt}{488.3pt}{\includegraphics[width=283.5pt,height=226.2pt]{figs/p2_1.png}}
+
+\vspace{200pt}
+\par\vspace{63.20pt}\qbox{A1}{Carry out measurements to test the above model of magnetic field shielding at frequency $f=10~\mathrm{kHz}$. Plot a linearized graph and find the attenuation coefficient $\alpha$ for this frequency. The foil must be placed between coil \textbf{A} and the sensor coil.}{0.6}
+
+\newpage
+
+\vspace*{-16.6pt}
+\par\vspace{5.70pt}\qbox{A2}{Determine the attenuation coefficient $\alpha$ for several frequencies in the range $5-25~\mathrm{kHz}$.}{2.0}
+
+\par\vspace{5.80pt}\qbox{A3}{Plot the graph of $\alpha$ versus frequency.}{1.2}
+
+\par\vspace{5.90pt}\parthead{Part B. Study of a transformer (4.8 points)}
+\vspace{-5.6pt}\noindent A transformer consists of several wire windings wound on a common core (magnetic circuit) made of a material with magnetic permeability $\mu\gg1$, where $\mu$ is defined by
+\[\vec B=\mu\mu_0\vec H,\]
+where $\vec B$ is the magnetic induction vector and $\vec H$ is the magnetic field strength vector. The winding connected to the current source is called the primary, and the other, connected to the load, the secondary. In this part consider coil \textbf{A} as the primary winding and coil \textbf{B} as the secondary. The current in the primary winding creates a flux which, owing to the properties of the core, practically does not leak along the magnetic circuit.\par
+\noindent\absfig{377pt}{273.3pt}{\includegraphics[width=170.1pt,height=114.7pt]{figs/p3_0.png}}\begin{minipage}[t][146pt][t]{320pt}
+This flux induces a current in the secondary winding. Transformers are usually used to increase or decrease the voltage amplitude and to galvanically separate the input and output circuits (i.e.\ to transfer a signal from one circuit to another without current leakage).
+
+\hspace*{15pt}Arrange two U-shaped ferrite cores with two coils (as shown in the figure) and fasten them with the rubber bands. Using the generator, apply a sinusoidal signal $U_g(t)=U_0\sin2\pi f_0t$ with frequency $f_0$ to the primary coil.
+\end{minipage}
+
+\vspace{12pt}
+One of the characteristics of a transformer is the transformation ratio $m=\dfrac{U_{out,0}}{U_{in,0}}$, where $U_{in,0}$ and $U_{out,0}$ are the voltage amplitudes on the primary and secondary coils, respectively.
+
+\par\vspace{0.00pt}\qbox{B1}{Determine $m$ experimentally. Draw the circuit diagrams of the measurements needed to obtain the numerical value of this quantity.}{0.3}
+
+Now let us close the secondary coil on a rheostat. Denote the resistance of the rheostat by $R$. Introduce $P_{\mathrm{use}}$ --- the averaged useful power dissipated in the rheostat, and $P_0$ --- the time-averaged power of the generator. Work at the generator frequency $f_1=200~\mathrm{Hz}$.
+
+\par\vspace{3.90pt}\qbox{B2}{Measure the dependence of $P_{\mathrm{use}}$ and $P_0$ on the current amplitude in the secondary coil $I_{B,0}$.}{1.3}
+
+The efficiency of the transformer $\eta$ is defined as $\eta=\dfrac{P_{\mathrm{use}}}{P_0}$.
+
+\par\vspace{7.00pt}\qbox{B3}{Plot the graph of $\eta(I_{B,0})$. Give the maximum efficiency $\eta_{max}$ and the value $I_{B,0}^{max}$ at which it is reached.}{1.2}
+
+In question \textbf{B4} the ohmic resistance of the coils should be taken into account. Let us analyse the various sources of losses. The power $P_0$ delivered to the transformer is ``split'' into the useful power $P_{\mathrm{use}}$, other Joule losses in the coils and resistors $P_{\mathrm J}$, and losses in the core $P_{\mathrm{core}}$.
+\[P_0=P_{\mathrm{use}}+P_{\mathrm J}+P_{\mathrm{core}}\]
+
+\par\vspace{29.30pt}\qbox{B4}{Obtain the dependences of the relative contribution of each source of losses $\dfrac{P_{\mathrm J}}{P_0}$ and $\dfrac{P_{\mathrm{core}}}{P_0}$ on the current amplitude in the secondary coil $I_{B,0}$. Plot their graphs.}{2.0}
+
+\newpage
+
+\vspace*{-27.7pt}
+\par\vspace{5.70pt}\parthead{Part C. Coils on a core (6.4 points)}
+\vspace{-5.6pt}\noindent\textbf{One coil} First consider a core with one coil through which a current $I$ flows. The magnetic flux $\Phi$ that the current creates in the ferrite core inside the coil is proportional to the current $I$ and the number of turns $N$. In addition, the flux depends on the geometric factor $g$, which is determined by the size and shape of the core, and on the magnetic permeability $\mu$, which describes the magnetic properties of the core material. Thus, the magnetic flux $\Phi$ is given by the formula
+\[\Phi=\mu\mu_0gNI.\]
+Assume that a signal with angular frequency $\omega$ is applied to the coil. Assume that $g$ is the same for coils \textbf{A} and \textbf{B}.
+
+\par\vspace{23.60pt}\qbox{C1}{Obtain the equation relating the current and voltage amplitudes in the coil.}{0.1}
+
+\textbf{Two coils} Now consider a core with two coils. A ferrite core can be used to couple coils \textbf{A} and \textbf{B}. In an ideal core the magnetic flux would be the same through all cross-sections, but because of flux leakage in real cores the flux of the field created by coil \textbf{A} through coil \textbf{A} and the flux of this field through coil \textbf{B} are related as follows:
+\[\Phi_B=k\Phi_A,\]
+where $k<1$ is the so-called coupling coefficient. Similarly, a current in coil \textbf{B} creates a flux $\Phi'_B$ through coil \textbf{B} and
+\[\Phi'_A=k\Phi'_B\]
+through coil \textbf{A}. It has been verified experimentally that the coefficient $k$ does not depend on which coil is taken as the primary. Let coil \textbf{A} be the primary coil, i.e.\ connected to the generator with sinusoidal voltage $U_g(t)=U_0\sin2\pi f_0t$ (recall, $N_A=300\pm1$). Consider the situation when no current flows through coil \textbf{B}. \textbf{In all questions of this part (except C13) the arrangement of the coils on the core is the same as in Part B.}
+
+\par\vspace{39.80pt}\qbox{C2}{In this case obtain the expressions for the induced EMFs $\mathcal E_A(t)$ and $\mathcal E_B(t)$ in coils \textbf{A} and \textbf{B}, respectively. Express the answer in terms of $N_A$, $N_B$, $k$, $U_g(t)$. Take the current in the primary coil as positive if it flows from the ``plus'' of the source to the ``minus''.}{0.1}
+
+Now let a current $I_B(t)$ flow through coil \textbf{B}.
+
+\par\vspace{12.20pt}\qbox{C3}{Obtain the expression for the derivative of the current in coil \textbf{A} $\dfrac{dI_A(t)}{dt}$. Express the answer in terms of $\mu$, $\mu_0$, $g$, $N_A$, $N_B$, $k$, $U_g(t)$, $I_B(t)$. Take the currents $I_A$ and $I_B$ to be of the same sign if the fluxes they create add up.}{0.3}
+
+The conventional way of describing the relation between the current and the induced EMF in a coil is to define the self-inductance of the coil $L$ as follows:
+\[\mathcal E(t)=-L\frac{dI(t)}{dt}\]
+
+\par\vspace{16.20pt}\qbox{C4}{Obtain theoretical expressions for the self-inductances $L_A$ and $L_B$. Express the answer in terms of $\mu$, $\mu_0$, $g$, $N_A$, $N_B$.}{0.6}
+
+\par\vspace{6.10pt}\qbox{C5}{Determine $L_A$, $L_B$, $k$ experimentally. Draw the circuit diagrams of the measurements needed to obtain the numerical values of these quantities.}{0.8}
+
+\par\vspace{4.00pt}\qbox{C6}{Show that neglecting the internal resistance of the coil is justified.}{0.3}
+
+When the secondary coil is short-circuited, the current in the primary changes. Denote it by $I_P(t)$.
+
+\newpage
+
+\vspace*{-16.6pt}
+\par\vspace{0.40pt}\qbox{C7}{Obtain an explicit expression for $I_P(t)$ in terms of $f_0$, $L_A$, $k$, $U_g(t)$ and find the numerical value of its amplitude $I_{P,0}$.}{0.6}
+
+\par\vspace{5.10pt}\qbox{C8}{Determine $I_{P,0}$ experimentally.}{0.6}
+
+Coils \textbf{A} and \textbf{B} can be connected in series in the circuit in two different ways: the two fluxes created either add up or subtract from each other.
+
+\par\vspace{5.10pt}\qbox{C9}{Express the self-inductance of the series-connected coils $L_{A+B}$ in the case when the fluxes from the different coils add up. Express the answer in terms of $L_A$, $L_B$, $k$.}{0.2}
+
+Connect coils \textbf{A} and \textbf{B} in series so that the fluxes they create add up.
+
+\par\vspace{4.40pt}\qbox{C10}{Determine $L_{A+B}$ experimentally.}{0.3}
+
+\par\vspace{4.60pt}\qbox{C11}{Using the experimental values of $L_A$, $L_B$, $L_{A+B}$, find the coupling coefficient $k$. Compare the obtained value with the one obtained in question \textbf{C5}.}{0.2}
+
+\par\vspace{4.30pt}\qbox{C12}{Measure the amplitudes of the induced EMFs on the coils $\mathcal E_{A,0}$ and $\mathcal E_{B,0}$ when the directions of the created fluxes are opposite, and find the ratio $\dfrac{\mathcal E_{A,0}}{\mathcal E_{B,0}}$. Obtain the theoretical expression for $\dfrac{\mathcal E_{A,0}}{\mathcal E_{B,0}}$. Express the answer in terms of $k$, $N_A$, $N_B$.}{0.3}
+
+A thin plastic spacer inserted between the two cores considerably reduces the inductance of the coil. Assume that $\mu_{\mathrm{pl}}=1$ for the plastic spacer. The thickness of the spacer is $(1.20\pm0.02)~\mathrm{mm}$. Assume that the presence of the plastic spacer has little effect on the pattern of the magnetic field lines, and their characteristic length inside the ferrite cores closed on each other is $(24\pm1)~\mathrm{cm}$.\absfig{214pt}{422.3pt}{\includegraphics[width=170.1pt,height=117.5pt]{figs/p5_0.png}}
+
+\vspace{130pt}
+\par\vspace{12.90pt}\qbox{C13}{Determine the relative magnetic permeability $\mu$ of the ferrite material. Draw the circuit diagrams of the measurements, showing the magnetic field lines on them.}{2.0}
+
+\par\vspace{4.50pt}\parthead{Part D. Study of hysteresis (5.0 points)}
+\vspace{-5.6pt}\noindent\absfig{377pt}{653pt}{\includegraphics[width=170.1pt,height=79.6pt]{figs/p5_1.jpg}}\begin{minipage}[t][106pt][t]{318pt}
+Attention! In this part you will need the X-Y mode of the oscilloscope. To switch to this mode, press the MENU button, select Time Base and the X-Y mode (see the figure on the right).
+
+\hspace*{15pt}\textbf{Hysteresis} is the property of systems whose response to an applied action depends not only on their current state but also on their ``history''. For example, if a rubber cord is stretched and then returned to the unstretched state, its length before and after stretching will be different. This is called elastic hysteresis.
+\end{minipage}
+
+\vspace{2pt}\noindent A similar phenomenon is observed for the field in matter and is called magnetic hysteresis. It turns out that if the magnitude of the field strength $H$ is changed periodically, the graph of $B(H)$ will not pass through the point $(0,0)$. In the figure the dependence $B(H)$ for a certain fixed amplitude of $H$ is shown in bold. When $H$ increases, $B$ changes along the path $4-5-6-1$, when
+
+\newpage
+
+\vspace*{-10.1pt}
+\noindent it decreases --- along the path $1-2-3-4$. Such a cycle is called a \textbf{hysteresis loop}. The dashed lines show hysteresis loops for different amplitudes of $H$. If we connect the extreme points of all the loops, we obtain a curve (curve $0-1$ in the figure) called the \textbf{magnetization curve}; it describes the relation between $B$ and $H$ for a demagnetized sample placed in an external field for the first time (line $0-1$). In this part of the problem we will need to obtain the magnetization curve of the ferrite and use it to study other magnetic properties of this material.\absfig{199.8pt}{140.5pt}{\includegraphics[width=198.5pt,height=201.9pt]{figs/p6_0.png}}
+
+\vspace{226pt}
+In this part use two coils on the ferrimagnetic core (apply the signal to coil \textbf{A} and take the signal from coil \textbf{B}). Use the maximum possible value of the amplitude $U_{in}$ unless stated otherwise. The frequency of the applied sinusoidal signal can be changed, but it must lie in the range $[40;10000]~\mathrm{Hz}$. To obtain a hysteresis loop on the oscilloscope screen, the signals on the two channels of the oscilloscope $U_1(t)$ and $U_2(t)$ must be proportional to $H$ and $B$, respectively. By the circulation theorem
+\[H\sim I\]
+where $I$ is the current through the primary coil. It can be measured using a resistor connected in series with the primary coil. The voltage on the secondary coil $U$, by Faraday's law, is
+\[U\sim\frac{dB}{dt}\]
+To obtain $B(t)$, the voltage from the secondary coil $U$ must be fed to an integrating circuit whose output voltage is
+\[U_2\sim\int U\,dt\sim B\]
+Assume the cross-section of the core to be circular with diameter $d=(20.1\pm0.1)~\mathrm{mm}$. During the measurements do not allow strong vibrations of the cores (to do this use the rubber bands and additionally hold them with your hand). \textbf{Note:} if the cores start to vibrate strongly, put them on top of each other again and press from above.
+
+\par\vspace{60.80pt}\qbox{D1}{Assemble the integrating circuit for the figure above whose output signal is proportional to $B(t)$. Choose its parameters so that the current through the secondary coil can be neglected. Draw the assembled circuit in the answer sheets and indicate the chosen parameters.}{1.0}
+
+\par\vspace{6.40pt}\qbox{D2}{Using the oscilloscope, obtain hysteresis loops at different frequencies and sketch the obtained dependences.}{0.5}
+
+\newpage
+
+\vspace*{-10.1pt}
+\noindent\absfig{86.5pt}{56.7pt}{\includegraphics[width=425.2pt,height=172.4pt]{figs/p7_0.png}}\hbox{}
+
+\vspace{190pt}
+\noindent Let us denote by $f_b$ the frequency at which the hysteresis is seen best. In the next question you may adjust the voltage $U_{in}$.
+
+\par\vspace{0.00pt}\qbox{D3}{Record $f_b$ in the answer sheet. At frequency $f_b$ obtain the magnetization curve $B(H)$ by adjusting the voltage $U_{in}$, and plot it.}{2.0}
+
+Let us introduce the normal relative magnetic permeability $\mu_n=\dfrac{1}{\mu_0}\dfrac{B}{H}$.
+
+\par\vspace{6.60pt}\qbox{D4}{Plot the graph of $\mu_n(H)$ for the dependence from the previous question. Indicate the characteristic points, if any.}{1.5}
+
+\end{document}

@@ -1,0 +1,255 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\parskip}{0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}\let\oldvec\vec\renewcommand{\vec}[1]{{\vphantom{#1}\smash{\oldvec{#1}}}}\emergencystretch=12pt
+
+\vspace*{-23.2pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Conductors in a Magnetic Field}
+\end{center}
+\vspace{4.5pt}
+
+If a conductor is in an alternating magnetic field, or moves in a non-uniform magnetic field, an electric current arises in it. The appearance of electric current in conductors is a consequence of the phenomenon of electromagnetic induction and has been studied quite well. In particular, the appearance of electric current in conductors leads to the so-called ``magnetic braking'' effect, which many of you have surely had the chance to observe live. In this problem we study the oscillations of conducting bodies taking into account the influence of the magnetic field. We will study two limiting cases corresponding to conducting bodies:
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=4.7pt, parsep=0pt]
+\item The resistivity $\rho$ of the conductor is so large that the phenomenon of self-induction can be neglected when determining the eddy currents arising in the conductor. Parts $A$, $B$ and $C$ of this problem are devoted to this limiting case.
+\item The resistivity $\rho$ of the conductor is so small that it can be taken equal to zero, and the field lines of the magnetic induction can be considered ``frozen'' into the conducting body. Part $D$ of this problem is devoted to this limiting case; the effect of the field lines of the magnetic induction being frozen into the conductor will be described in detail in its description.
+\end{enumerate}
+
+\par\vspace{7.00pt}\parthead{Part A. Free damped oscillations (1.2 points)}
+\vspace{-5.6pt}\noindent\absfig{405pt}{288pt}{\includegraphics{figs/f1.pdf}}\begin{minipage}[t]{342pt}
+Consider a vertical spring pendulum consisting of a weightless spring with stiffness $k$, one end of which is fixed, and to the other end a load of mass $m$ is attached. When it moves with velocity $\vec v$, a drag force $\vec F_{\mathrm{d}}=-\beta\vec v$ acts on it, where $\beta$ is a known constant.
+
+\hspace*{15pt}Let us introduce the $x$ axis, directed along the spring so that as the coordinate $x$ of the load increases the length of the spring decreases, and in the equilibrium position the coordinate of the load is $x_0=0$. In all questions of Parts \textbf{A--C} the ball moves only vertically.
+
+\hspace*{15pt}Let us also introduce the notation:
+\end{minipage}
+\[\gamma=\frac{\beta}{2m}\qquad\omega_0=\sqrt{\frac{k}{m}}\qquad\gamma<\omega_0.\]
+
+\par\vspace{13.50pt}\qbox{A1}{Let at the moment $t_0=0$ the load be at the origin, and the projection of its velocity on the $x$ axis be $v_0$. Determine the dependences of the coordinate $x(t)$ and the velocity $v_x(t)$ of the load on time $t$. Express the answer in terms of $v_0$, $\gamma$, $\omega_0$ and $t$.}{0.6}
+
+Let $E_0$ be the kinetic energy of the load when it passes through the origin, and $E_1$ the kinetic energy of the load at the next passage through the origin with the same direction of velocity. Let us define the quality factor $Q$ of the oscillating system as follows:
+\[Q=\frac{2\pi E_0}{E_0-E_1}.\]
+
+\par\vspace{10.80pt}\qbox{A2}{Obtain the exact expression for $Q$.\\ Express the answer in terms of $\omega_0$ and $\gamma$.}{0.4}
+
+\par\vspace{5.80pt}\qbox{A3}{Obtain an approximate expression for the quality factor $Q$ for weak damping ($\gamma\ll\omega_0$).\\ Express the answer in terms of $m$, $k$ and $\beta$.}{0.2}
+
+\newpage
+
+\vspace*{-27.7pt}
+\par\vspace{5.70pt}\parthead{Part B. Forced oscillations (1.2 points)}
+\vspace{-5.6pt}\noindent\absfig{400pt}{42pt}{\includegraphics{figs/f2.pdf}}\begin{minipage}[t]{345pt}
+Consider the spring pendulum from Part \textbf{A} of the problem. The coordinate $x_1$ of the other end of the spring (to which the load is not attached) changes according to the following law:
+\[x_1(t)=x_{1(0)}+A_0\sin\Omega t,\]
+where $A_0>0$, and $x_{1(0)}$ corresponds to the load at rest.
+
+\hspace*{15pt}From now on consider only the steady-state regime of motion under the action of the driving force. Use the previously introduced quantities $\omega_0$ and $\gamma$.
+\end{minipage}
+
+\par\vspace{0.00pt}\qbox{B1}{The displacement $x$ of the load from the position depends on time $t$ as follows:
+\[x(t)=A\sin\left(\Omega t+\varphi_0\right).\]
+Find $A$ and $\varphi_0$. Express the answers in terms of $A_0$, $\Omega$, $\omega_0$ and $\gamma$.}{0.6}
+
+We call resonant the cyclic frequency of oscillations $\Omega_{\mathrm{res}}$ at which the amplitude of the oscillations of the system is maximal; this amplitude is denoted $A_{\mathrm{res}}$.
+
+\par\vspace{8.80pt}\qbox{B2}{Obtain the exact expressions for the resonant cyclic frequency $\Omega_{\mathrm{res}}$ and the corresponding amplitude of oscillations $A_{\mathrm{res}}$. Express the answers in terms of $\omega_0$, $\gamma$ and $A_0$. Assume that $\gamma\sqrt2<\omega_0$.}{0.3}
+
+The width of the resonance curve $\Delta\omega$ is the difference between the maximum and minimum cyclic frequencies $\Omega_{\max}$ and $\Omega_{\min}$, respectively, at which the amplitude of oscillations is $\sqrt2$ times smaller than the resonant one.
+
+\par\vspace{0.00pt}\qbox{B3}{Obtain approximate expressions for $\Omega_{\mathrm{res}}$, $A_{\mathrm{res}}$ and $\Delta\omega$ for weak damping ($\gamma\ll\omega_0$).\\ Express the answers in terms of $A_0$, $\omega_0$ and $\gamma$.}{0.3}
+
+\par\vspace{0.10pt}\parthead{Part C. Influence of the field of a ring on the motion of a ball (4.2 points)}
+\vspace{-5.6pt}\noindent A solid uniform ball of mass $m$ and radius $R_0$ is made of a material with a large resistivity $\rho$. Its centre can move along the axis of rotation of a ring of radius $R$ whose plane is horizontal.
+
+The current in the ring is slowly increased to $I$ and then kept constant. To determine the position of the centre of the ball we introduce the $x$ axis with origin at the centre of the ring, directed upwards. Assume that the permittivity and permeability of the ball, $\varepsilon$ and $\mu$, are both equal to one, and the radius of the ball $R_0$ satisfies the conditions:
+\[R_0\ll R,x.\]
+From general physical considerations it is clear that when the ball moves with velocity $\vec v$ along the axis of rotation of the ring, the force acting on it from the ring has the form:
+\[\vec F=-\beta(x)\vec v,\]
+where $\beta(x)$ is a proportionality coefficient depending on the coordinate $x$ of the centre of the ball.
+
+We begin by studying the magnetic field of the ring.
+
+\par\vspace{14.40pt}\qbox{C1}{Find the induction $B_x$ of the magnetic field of the ring on its axis at the point with coordinate $x$.\\ Express the answer in terms of $x$, $R$, $I$ and the magnetic constant $\mu_0$.}{0.3}
+
+Consider the original ball of radius $R_0$ with resistivity $\rho$ placed in a uniform magnetic field $\vec B=\vec e_xB$. Without changing its direction, the magnitude of the magnetic field is changed at the rate $dB/dt=\dot B$.
+
+Let us single out in the ball a disc of radius $r_0$ and thickness $h\ll r_0$ whose bases are perpendicular to the $x$ axis.
+
+\par\vspace{0.20pt}\qbox{C2}{Determine the magnetic moment $\vec m$ of the disc.\\ Express the answer in terms of $\vec e_x$, $r_0$, $h$, $\rho$ and $\dot B$.}{1.0}
+
+\par\vspace{4.40pt}\qbox{C3}{Determine the magnetic moment $\vec m$ of the ball.\\ Express the answer in terms of $\vec e_x$, $R_0$, $\rho$ and $\dot B$.}{0.5}
+
+\newpage
+
+\vspace*{-10.1pt}
+Now consider the motion of the ball along the axis of the ring with velocity $v_x$.
+
+\par\vspace{0.00pt}\qbox{C4}{Obtain the time derivative of the induction of the magnetic field of the ring at the centre of the ball $dB_x/dt$, equivalent to the quantity $\dot B$. Express the answer in terms of $v$, $I$, $R$, $x$ and the magnetic constant $\mu_0$.}{0.4}
+
+\par\vspace{4.60pt}\qbox{C5}{Find the proportionality coefficient $\beta(x)$. Express the answer in terms of $I$, $R$, $x$, $R_0$, $\rho$ and the magnetic constant $\mu_0$.}{0.5}
+
+We use the result obtained for $\beta(x)$ to determine the resistivity of the ball from free oscillations, and also from the amplitude-frequency response of forced oscillations.
+
+The ball was fixed to one end of a weightless non-conducting spring with stiffness $k$. The other end of the spring is fixed at the point with coordinate $x_{1(0)}$.
+
+In the equilibrium position the centre of the ball is at a height $H\gg R_0$ above the centre of the ring.
+
+The deviation of the centre of the ball $\Delta x$ from the equilibrium position always satisfies the condition:
+\[\Delta x\ll R,H.\]
+
+\noindent\absfig{405pt}{246pt}{\includegraphics{figs/f3.pdf}}\absfig{128pt}{380pt}{\includegraphics{figs/g1.pdf}}\begin{minipage}[t]{342pt}
+\hspace*{15pt}The first graph shows the dependence of the deviation of the ball from the equilibrium position during free oscillations, in some arbitrary units. The other end of the spring is fixed in this case.
+
+\hspace*{15pt}The second graph shows the dependence of the amplitude of forced oscillations $A$ on the frequency $\Omega$ in some arbitrary units. The coordinate of the other end of the spring begins to change according to the law:
+\[x_1(t)=x_{1(0)}+A_0\sin\Omega t.\]
+\end{minipage}
+
+\vspace{262pt}
+\par\vspace{47.60pt}\qbox{C6}{Determine the resistivity $\rho$ of the ball used in the first experiment.\\ Express the answer in terms of $m$, $k$, $R_0$, $R$, $H$, $I$ and the magnetic constant $\mu_0$.}{0.8}
+
+\par\vspace{5.90pt}\qbox{C7}{Determine the resistivity $\rho$ of the ball used in the second experiment.\\ Express the answer in terms of $m$, $k$, $R_0$, $R$, $H$, $I$ and the magnetic constant $\mu_0$.}{0.7}
+
+\newpage
+
+\vspace*{-10.1pt}
+\noindent\absfig{128pt}{55pt}{\includegraphics{figs/g2.pdf}}\hbox{}
+
+\vspace{270pt}
+\par\vspace{0.00pt}\parthead{Part D. ``Frozen-in'' magnetic field (3.4 points)}
+\vspace{-5.6pt}\noindent\absfig{475pt}{352pt}{\includegraphics{figs/f4.pdf}}\begin{minipage}[t][176pt][t]{362pt}
+This part of the problem is devoted to the study of the magnetic field arising as a result of the motion of very good conductors in it.
+
+\hspace*{15pt}Consider the following setup: coaxially with a semi-infinite circular solenoid of radius $R$ with turn density $n$ and current $I$ in the turns there is a very long, highly conducting cylinder of mass $m$ and radius $r\ll R$, whose ends are located on opposite sides of the base of the solenoid and are at distances from it many times greater than its radius. In the initial position of the cylinder there are no currents in it.
+
+\hspace*{15pt}Because of the high conductivity of the substance, the field lines of the magnetic induction turn out to be frozen into it. This means that when the substance moves, the field lines of the magnetic induction move together with it. In this case, corresponding to a rigid body, this leads to the magnetic induction at each point of the cylinder being conserved as it moves, which is due to the appearance of circular eddy currents in the rod.
+
+\hspace*{15pt}Solve the problem in the following approximations:
+\end{minipage}
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=4.7pt, parsep=0pt]
+\item The currents arising in the cylinder flow only over its surface;
+\item Outside the cylinder the magnetic induction is equal to the magnetic induction of the solenoid;
+\item The cylinder is displaced from the initial position by an amount $x\ll R$;
+\item The interaction of the cylinder with the lead wires can be neglected;
+\item Over the times considered in this problem, the decay of the currents in the cylinder can be neglected.
+\end{itemize}
+
+\vspace{6pt}
+We characterize the magnetic induction of the solenoid by the $z$ axis, directed out of the solenoid along its axis. The origin of the $z$ axis coincides with the centre of the base of the solenoid.
+
+\par\vspace{0.00pt}\qbox{D1}{Determine the induction $B_z$ of the magnetic field of the solenoid, and also its derivative $dB_z/dz$ at the point with coordinate $z$. Express the answer in terms of $\mu_0$, $n$, $I$, $R$ and $z$.}{0.6}
+
+Let the cylinder be displaced by $x\ll R$ along the $z$ axis from the initial position.
+
+\par\vspace{0.10pt}\qbox{D2}{Determine the linear current density $i$ on the surface of the cylinder at the point with coordinate $z$. Express the answer in terms of $\mu_0$, $x$ and $dB_z(z)/dz$.}{1.0}
+
+\newpage
+
+\vspace*{-10.1pt}
+\noindent\absfig{230pt}{55pt}{\includegraphics{figs/f5.pdf}}\hbox{}
+
+\vspace{153pt}
+\par\vspace{0.00pt}\qbox{D3}{Determine the force $F_x$ acting on the cylinder from the magnetic field of the solenoid. Express the answer in terms of $\mu_0$, $r$, $R$, $n$, $I$ and $x$.}{1.5}
+
+Let the cylinder be given in the initial position a velocity $v_0$ directed along the $z$ axis.
+
+\par\vspace{0.20pt}\qbox{D4}{Obtain the dependence of the displacement of the rod $x$ on time $t$. Express the answer in terms of $\mu_0$, $r$, $R$, $n$, $I$ and $m$.}{0.3}
+
+\end{document}

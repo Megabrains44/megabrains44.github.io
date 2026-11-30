@@ -1,0 +1,230 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Unusual Diffusion}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Mutual diffusion. The Boltzmann--Matano method (7.0 points)}
+\qbox{A1}{Determine the position of the Matano plane $x_M$ for the first profile.
+
+\emph{Note.} Intuitively it may seem that the Matano plane should be located at the origin (where the ``tagged'' atoms were initially located); however, in reality this may not hold. This phenomenon is called the \textbf{Kirkendall effect}. It is a consequence of the dependence of the mutual diffusion coefficient on the concentration of the substance.
+
+Taking into account the obtained value of $x_M$, state explicitly whether the Kirkendall effect must be taken into account in further calculations.
+
+If you are unable to solve this question, assume $x_M=0$ from now on.}{0.50}
+\begin{center}\resizebox{\linewidth}{!}{\begin{tabular}{|c|c|c|c|c|c|c|c|c|}\hline
+$x,~\mathrm{\mu m}$ & $n/n_0$ & $\int\limits_{-0.5~\mathrm{\mu m}}^{x}n(x'){/}n_0~\mathrm{d}x',~\mathrm{\mu m}$ & $\int\limits_{x}^{0.5~\mathrm{\mu m}}(1-n(x'){/}n_0)~\mathrm {d}x',~\mathrm{\mu m}$ & $-xn(x){/}n_0,~\mathrm{\mu m}$ & $A{/}n_0,~\mathrm{\mu m}$ & $S{/}n_0,~\mathrm{\mu m}^{-1}$ & $D,~\mathrm{\mu m}^{2}/year$ & $D^{-1},~\mathrm{year/\mu m^2}$ \\ \hline
+-0.50 & 0.0073 & 0.0000 & $-$ & 0.0037 & 0.0037 & $-$ & $-$ & $-$ \\ \hline
+-0.45 & 0.0118 & 0.0005 & $-$ & 0.0053 & 0.0058 & 0.027 & 10.741 & 0.093 \\ \hline
+-0.40 & 0.0100 & 0.0010 & $-$ & 0.0040 & 0.0050 & 0.127 & 1.969 & 0.508 \\ \hline
+-0.35 & 0.0245 & 0.0019 & $-$ & 0.0086 & 0.0105 & 0.345 & 1.522 & 0.657 \\ \hline
+-0.30 & 0.0445 & 0.0036 & $-$ & 0.0134 & 0.0170 & 0.310 & 2.742 & 0.365 \\ \hline
+-0.25 & 0.0555 & 0.0061 & $-$ & 0.0139 & 0.0200 & 0.592 & 1.689 & 0.592 \\ \hline
+-0.20 & 0.1037 & 0.0101 & $-$ & 0.0207 & 0.0308 & 1.077 & 1.430 & 0.699 \\ \hline
+-0.15 & 0.1632 & 0.0168 & $-$ & 0.0245 & 0.0413 & 1.271 & 1.625 & 0.615 \\ \hline
+-0.10 & 0.2308 & 0.0266 & $-$ & 0.0231 & 0.0497 & 1.636 & 1.519 & 0.658 \\ \hline
+-0.05 & 0.3268 & 0.0406 & $-$ & 0.0163 & 0.0569 & 2.279 & 1.248 & 0.801 \\ \hline
+0.00 & 0.4587 & 0.0602 & 0.0575 & $x(1-n(x){/}n_0),~\mathrm{\mu m}$ & 0.0588 & 2.802 & 1.049 & 0.953 \\ \hline
+0.05 & 0.6070 & 0.0868 & 0.0341 & 0.0197 & 0.0538 & 2.837 & 0.948 & 1.055 \\ \hline
+0.10 & 0.7424 & 0.1206 & 0.0178 & 0.0258 & 0.0436 & 2.545 & 0.857 & 1.167 \\ \hline
+0.15 & 0.8615 & 0.1607 & 0.0079 & 0.0208 & 0.0287 & 1.996 & 0.719 & 1.391 \\ \hline
+0.20 & 0.9420 & 0.2058 & 0.0030 & 0.0116 & 0.0146 & 1.140 & 0.640 & 1.563 \\ \hline
+0.25 & 0.9755 & 0.2537 & 0.0010 & 0.0061 & 0.0071 & 0.520 & 0.683 & 1.464 \\ \hline
+0.30 & 0.9940 & 0.3029 & 0.0002 & 0.0018 & 0.0020 & 0.239 & 0.418 & 2.392 \\ \hline
+0.35 & 0.9994 & 0.3528 & 0.0000 & 0.0002 & 0.0002 & 0.073 & 0.137 & 7.299 \\ \hline
+0.40 & 1.0013 & 0.4028 & 0.0001 & -0.0005 & -0.0004 & -0.028 & 0.714 & 1.401 \\ \hline
+0.45 & 0.9966 & 0.4527 & 0.0000 & 0.0015 & 0.0015 & 0.018 & 4.167 & 0.240 \\ \hline
+0.50 & 1.0031 & 0.5027 & 0.0000 & -0.0016 & -0.0016 & $-$ & $-$ & $-$ \\ \hline
+\end{tabular}}\end{center}
+
+If $\int\limits_{n_L}^{n(x_M)}(x_M-x)~\mathrm dn=\int\limits_{n(x_M)}^{n_R}(x-x_M)~\mathrm dn$, then $\int_{-\infty}^{X}n~\mathrm dx=\int_{x_M}^Xn_0~\mathrm dx$, where $X$ is a large but finite coordinate. Within the data of the problem\[\int\limits_{-0.5~\mathrm{\mu m}}^{0.5~\mathrm{\mu m}}n{/}n_0~\mathrm dx=0.5~\mathrm{\mu m}-x_M.\]Hence the position of the Matano plane is calculated from the table above:
+
+\ans{\[x_M=-0.0027~\mathrm{\mu m}.\]
+
+Since the step is $0.05~\mathrm{\mu m}$, the Kirkendall effect can be neglected.}
+
+\qbox{A2}{Using the data in the answer sheet, find the dependence $A^*(n^*){/}n_0$.
+
+\emph{Note.} To calculate the integral you may use the trapezoidal rule. If you need to calculate the integral $\int_{x_0}^{x_0+Nh}f(x)~\mathrm dx$ of a function given in tabular form as $f(x_0+nh)=f_n$, it can be calculated with good accuracy by the formula:\[\int_{x_0}^{x_0+Nh}f(x)~\mathrm dx=h\cdot\frac{f(x_0)+f(x_0+Nh)}2+h\cdot\sum_{n=1}^{N-1}f(x_0+nh).\]}{1.00}
+For convenience of calculation, to find $A$ for $x < 0$ we use the formula:\[A(x){/}n_0=\int\limits_{-0.05~\mathrm{\mu m}}^{x}n(x'){/}n_0~\mathrm dx'+|x|n(x){/}n_0.\]Similarly, for $x > 0$ we use:\[A(x){/}n_0=\int\limits_{x}^{0.05~\mathrm{\mu m}}(1-n(x'){/}n_0)~\mathrm dx'+x\cdot(1-n(x){/}n_0).\]
+
+\qbox{A3}{Using the data in the answer sheet, find the dependence $S(n^*){/}n_0$.
+
+\emph{Note.} Experimental data are often noisy, so derivatives cannot be calculated numerically from adjacent points. In this case you can use the formula:\[f'(x)=\frac{f(x+h)-f(x-h)}{2h}.\]}{0.50}
+\qbox{A4}{Determine the dependence $D(n/n_0)$ for the first profile. Use $\mathrm{\mu m^2/year}$ as the units.}{0.50}
+\qbox{A5}{Determine the dependence $D(n/n_0)$ for the second profile. Use $\mathrm{\mu m^2/year}$ as the units.
+
+\emph{Note.} Over a large range of $n$ the values will be very close to the results of \textbf{A4}; however, near $n=0$ and $n_0$ noticeable discrepancies are possible. This is due to the large relative errors in calculating the derivatives and integrals in the ``tails'' of the profile. The regions of noticeable discrepancy in $D(n/n_0)$ may be disregarded in the further graphical analysis.}{2.50}
+\begin{center}\resizebox{\linewidth}{!}{\begin{tabular}{|c|c|c|c|c|c|c|c|c|}\hline
+$x,~\mathrm{\mu m}$ & $n/n_0$ & $\int\limits_{-0.5~\mathrm{\mu m}}^{x}n(x'){/}n_0~\mathrm{d}x',~\mathrm{\mu m}$ & $\int\limits_{x}^{0.5~\mathrm{\mu m}}(1-n(x'){/}n_0)~\mathrm {d}x',~\mathrm{\mu m}$ & $-xn(x){/}n_0,~\mathrm{\mu m}$ & $A{/}n_0,~\mathrm{\mu m}$ & $S{/}n_0,~\mathrm{\mu m}^{-1}$ & $D,~\mathrm{\mu m}^{2}/year$ & $D^{-1},~\mathrm{year/\mu m^2}$ \\ \hline
+-0.50 & 0.0455 & 0.0000 & $-$ & 0.0228 & 0.0228 & $-$ & $-$ & $-$ \\ \hline
+-0.45 & 0.0461 & 0.0023 & $-$ & 0.0207 & 0.0230 & 0.029 & 19.828 & 0.050 \\ \hline
+-0.40 & 0.0484 & 0.0047 & $-$ & 0.0194 & 0.0241 & 0.235 & 2.564 & 0.390 \\ \hline
+-0.35 & 0.0696 & 0.0076 & $-$ & 0.0244 & 0.0320 & 0.406 & 1.970 & 0.508 \\ \hline
+-0.30 & 0.0890 & 0.0116 & $-$ & 0.0267 & 0.0383 & 0.563 & 1.701 & 0.588 \\ \hline
+-0.25 & 0.1259 & 0.0169 & $-$ & 0.0315 & 0.0484 & 0.718 & 1.685 & 0.593 \\ \hline
+-0.20 & 0.1608 & 0.0241 & $-$ & 0.0322 & 0.0563 & 0.971 & 1.450 & 0.690 \\ \hline
+-0.15 & 0.2230 & 0.0337 & $-$ & 0.0335 & 0.0672 & 1.147 & 1.465 & 0.683 \\ \hline
+-0.10 & 0.2755 & 0.0462 & $-$ & 0.0276 & 0.0738 & 1.418 & 1.301 & 0.769 \\ \hline
+-0.05 & 0.3648 & 0.0622 & $-$ & 0.0182 & 0.0804 & 1.842 & 1.091 & 0.917 \\ \hline
+0.00 & 0.4597 & 0.0828 & 0.0811 & $x(1-n(x){/}n_0),~\mathrm{\mu m}$ & 0.0820 & 1.976 & 1.037 & 0.964 \\ \hline
+0.05 & 0.5624 & 0.1083 & 0.0566 & 0.0219 & 0.0785 & 2.059 & 0.953 & 1.049 \\ \hline
+0.10 & 0.6656 & 0.1390 & 0.0373 & 0.0334 & 0.0707 & 2.050 & 0.862 & 1.160 \\ \hline
+0.15 & 0.7674 & 0.1749 & 0.0231 & 0.0349 & 0.0580 & 1.756 & 0.826 & 1.211 \\ \hline
+0.20 & 0.8412 & 0.2151 & 0.0133 & 0.0318 & 0.0451 & 1.375 & 0.820 & 1.220 \\ \hline
+0.25 & 0.9049 & 0.2587 & 0.0070 & 0.0238 & 0.0308 & 1.074 & 0.717 & 1.395 \\ \hline
+0.30 & 0.9486 & 0.3051 & 0.0033 & 0.0154 & 0.0187 & 0.762 & 0.614 & 1.629 \\ \hline
+0.35 & 0.9811 & 0.35331 & 0.0016 & 0.0066 & 0.0082 & 0.361 & 0.568 & 1.761 \\ \hline
+0.40 & 0.9847 & 0.4025 & 0.0007 & 0.0061 & 0.0068 & 0.138 & 1.232 & 0.812 \\ \hline
+0.45 & 0.9949 & 0.4519 & 0.0002 & 0.0023 & 0.0025 & 0.125 & 0.500 & 2.000 \\ \hline
+0.50 & 0.9972 & 0.5017 & 0.0000 & 0.0014 & 0.0014 & $-$ & $-$ & $-$ \\ \hline
+\end{tabular}}\end{center}
+
+The position of the Matano plane is $x_M=-0.0017~\mathrm{\mu m}$. Once again the Kirkendall effect can be neglected.
+
+\qbox{A6}{Plot a linearized graph of the dependence $D(n/n_0)$. Find the coefficients $a$ and $b$ numerically. Be sure to exclude ``bad'' points from consideration.}{2.00}
+\phimg[375pt]{sfigs/img1.png}
+
+We linearize the dependence by plotting $D^{-1}(n{/}n_0)$. In the ``tails'' of the profiles there is indeed a large number of outliers, but they are very easy to identify and a straight line can be drawn through the ``correct'' points. Processing the ``raw'' data from the previous questions without a graphical representation is not accepted.
+
+From the graph we determine the values of the coefficients $a$ and $b$:
+
+\ans{\[a=0.5\hspace{3 cm}b=1.0\]}
+
+The graph in a convenient range is shown in the figure above.
+
+\parthead{Part B. Anisotropic self-similar diffusion. Layered nanostructures (3 points)}
+\qbox{B1}{Which of the coefficients will be larger if $D_2{/}D_1 > 1$: $D_\|$ or $D_\perp$?}{0.50}
+\[D_\|/D_\perp=\frac1{D_2/D_1}\big[1-\alpha+\alpha\cdot D_2/D_1\big]\big[\alpha+(1-\alpha)\cdot D_2/D_1\big]=\big[\alpha+(1-\alpha)\cdot D_2/D_1\big]\big[\alpha+(1-\alpha)\cdot D_1/D_2\big]=\]\[=(1-\alpha)^2+\alpha^2+\alpha(1-\alpha)(D_1/D_2+D_2/D_1) > 1,\]since $x+1/x > 2$ for $x\ne1$.
+
+\ans{Thus, the coefficient $D_\|$ is larger.}
+
+\qbox{B2}{From the given contour plot, determine the ratio $D_y{/}D_x$ in this system.}{1.50}
+The curve $n(x,y)=\operatorname{const}$ is an ellipse. The ratio of its semi-axes is related to the diffusion coefficients as:\[a^2/D_y=b^2/D_x\implies D_y/D_x=(a/b)^2.\]We determine the semi-axes of the ellipses from the grid and average the results:
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}\hline
+$n/n_0$ & 0.1 & 0.2 & 0.3 & 0.4 & 0.5 & 0.6 & 0.7 & 0.8 & 0.9 \\ \hline
+$2a$ & 20 & 29 & 37 & 44 & 52 & 59 & 68 & 79 & 94 \\ \hline
+$2b$ & 13 & 19 & 24 & 29 & 34 & 39 & 44 & 52 & 62 \\ \hline
+$(a/b)^2$ & 2.37 & 2.33 & 2.38 & 2.30 & 2.34 & 2.29 & 2.39 & 2.31 & 2.30 \\ \hline
+\end{tabular}\end{center}
+
+Averaging the obtained results:
+
+\ans{\[D_y/D_x=\overline{(a/b)^2}\approx2.3\]}
+
+\qbox{B3}{Using the expressions for $D_\|$ and $D_\perp$, obtain a quadratic equation for the \textbf{filling factor} $\alpha$ in terms of the ratio $D_2{/}D_1$ and the ratio $D_y{/}D_x$.}{0.70}
+Taking into account the result of question \textbf{B1}, $D_y/D_x=D_\|/D_\perp$, therefore:\[(1-\alpha)^2+\alpha^2+\alpha(1-\alpha)(D_1/D_2+D_2/D_1) =D_y/D_x\implies\]
+
+\ans{\[\alpha^2-\alpha+\frac{D_y/D_x-1}{(\sqrt{D_2/D_1}-\sqrt{D_1/D_2})^2}=0\]}
+
+\qbox{B4}{Find $\alpha$ numerically if it is known that in the material used $D_2{/}D_1=10.0$.
+
+\emph{Note.} You may assume that the filling factor $\alpha<1/2$.}{0.30}
+Substituting the numbers:
+
+\ans{\[\alpha^2-\alpha+0.16=0\implies\alpha\approx0.2\]}
+
+\end{document}
