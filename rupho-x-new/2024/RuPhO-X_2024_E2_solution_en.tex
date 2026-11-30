@@ -1,0 +1,439 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Lamp and Photodiode}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Electrical and radiative properties of the lamp (4.3 points)}
+\qbox{A1}{Measure the I--V characteristic of the lamp in the voltage range $[0; 10]~\mathrm V$ across it (at least 25 points). Take at least 15 points in the range $[0; 5]~\mathrm V$. Plot the obtained dependence.}{2.00}
+We connect the lamp and the $1~\Omega$ resistor in series and connect them to the source. Using the multimeter in voltmeter mode, we measure the voltage on the lamp $U$ and the voltage on the resistor, whose value can be converted into the current $I$ flowing through the lamp.
+
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$U, \mathrm{V}$ & $I, \mathrm{A}$ & $U, \mathrm{V}$ & $I, \mathrm{A}$ \\ \hline
+0.15 & 0.015 & 5.81 & 0.103 \\ \hline
+0.40 & 0.024 & 6.39 & 0.109 \\ \hline
+0.81 & 0.034 & 6.82 & 0.113 \\ \hline
+1.37 & 0.045 & 7.25 & 0.117 \\ \hline
+1.82 & 0.053 & 7.52 & 0.120 \\ \hline
+2.23 & 0.059 & 7.77 & 0.122 \\ \hline
+2.64 & 0.065 & 8.04 & 0.125 \\ \hline
+3.01 & 0.070 & 8.46 & 0.128 \\ \hline
+3.52 & 0.077 & 8.69 & 0.130 \\ \hline
+3.87 & 0.081 & 8.91 & 0.133 \\ \hline
+4.27 & 0.086 & 9.21 & 0.136 \\ \hline
+4.60 & 0.090 & 9.52 & 0.138 \\ \hline
+5.03 & 0.095 & 9.86 & 0.141 \\ \hline
+5.41 & 0.099 & 10.11 & 0.143 \\ \hline
+\end{tabular}\end{center}
+
+\ans{\phimg[375pt]{sfigs/img1.png}
+
+\centerline{Fig.\,1. I--V characteristic of the lamp}}
+
+\qbox{A2}{Within the assumptions made at the beginning of this part, plot a linearized graph of the dependence of the power dissipated in the lamp on its temperature. Draw conclusions about the correctness of the assumptions made.}{1.00}
+We calculate the resistance $R$ of the lamp as the ratio of the voltage across it to the current flowing through it. We convert the obtained values into temperature using the formula:
+
+\[T = T_0 + \frac{R - R_0}{\alpha R_0}.\]The resistance of the lamp at room temperature $R_0$ is measured with the ohmmeter.
+
+The power dissipated in the lamp $P = U \cdot I$ is proportional to the fourth power of the temperature. We calculate the corresponding values and plot the linearized graph $P(T^4)$:
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|}\hline
+$T, \mathrm{K}$ & $T^4, 10^{13}\,\mathrm{K}^4$ & $P, \mathrm{W}$ & $T, \mathrm{K}$ & $T^4, 10^{13}\,\mathrm{K}^4$ & $P, \mathrm{W}$ \\ \hline
+375 & 0.00 & 0.00 & 1760 & 0.96 & 0.60 \\ \hline
+586 & 0.01 & 0.01 & 1827 & 1.12 & 0.70 \\ \hline
+796 & 0.04 & 0.03 & 1875 & 1.23 & 0.77 \\ \hline
+988 & 0.10 & 0.06 & 1922 & 1.36 & 0.85 \\ \hline
+1113 & 0.15 & 0.10 & 1949 & 1.44 & 0.90 \\ \hline
+1205 & 0.21 & 0.13 & 1977 & 1.53 & 0.95 \\ \hline
+1287 & 0.27 & 0.17 & 2003 & 1.61 & 1.00 \\ \hline
+1357 & 0.34 & 0.21 & 2045 & 1.75 & 1.09 \\ \hline
+1445 & 0.44 & 0.27 & 2065 & 1.82 & 1.13 \\ \hline
+1498 & 0.50 & 0.31 & 2073 & 1.85 & 1.19 \\ \hline
+1559 & 0.59 & 0.37 & 2101 & 1.95 & 1.25 \\ \hline
+1603 & 0.66 & 0.41 & 2128 & 2.05 & 1.32 \\ \hline
+1661 & 0.76 & 0.48 & 2159 & 2.17 & 1.39 \\ \hline
+1710 & 0.86 & 0.54 & 2181 & 2.26 & 1.45 \\ \hline
+\end{tabular}\end{center}
+
+\ans{\phimg[375pt]{sfigs/img2.png}
+
+\centerline{Fig.\,2. Graph of the dependence $P(T^4)$}}
+
+\ans{The graph is well described by a linear function, which means that our assumptions are correct.}
+
+\qbox{A3}{From the graph, determine the absorptivity $\varepsilon$ of the tungsten of which the lamp filament is made. You may assume that the filament has a circular cross-section, the length of its glowing part is $L = (15.5 \pm 0.5)~\mathrm{mm}$, and its diameter is $d = (130 \pm 5)~\mathrm{\mu m}$.}{0.50}
+Using the least-squares method, we find the slope of the graph:
+
+\[\frac{dP}{d(T)^4} = (0.64 \pm 0.02) \cdot 10^{-13} \ \mathrm{W/K^4}.\]
+
+We can write:
+
+\[P = S \varepsilon \sigma T^4,\]where $S$ is the surface area of the filament, $S = \pi d L$.
+
+Hence
+
+\[\varepsilon = \frac{dP}{d(T)^4} (\pi d L \sigma)^{-1}.\]Numerically we obtain:
+
+\[\varepsilon = (0.18 \pm 0.01).\]
+
+\ans{\[\varepsilon = (0.18 \pm 0.01)\]}
+
+\qbox{A4}{Plot the graph of the dependence of the filament temperature on the voltage across it. This graph will be used in Part C.}{0.80}
+We calculate the filament resistance $R = U/I$ and, using the formula from the problem, convert it into the filament temperature $T$.
+
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$U, \mathrm{V}$ & $T, \mathrm{K}$ & $U, \mathrm{V}$ & $T, \mathrm{K}$ \\ \hline
+0.15 & 375 & 5.81 & 1760 \\ \hline
+0.40 & 586 & 6.39 & 1827 \\ \hline
+0.81 & 796 & 6.82 & 1875 \\ \hline
+1.37 & 988 & 7.25 & 1922 \\ \hline
+1.82 & 1113 & 7.52 & 1949 \\ \hline
+2.23 & 1205 & 7.77 & 1977 \\ \hline
+2.64 & 1287 & 8.04 & 2003 \\ \hline
+3.01 & 1357 & 8.46 & 2045 \\ \hline
+3.52 & 1445 & 8.69 & 2065 \\ \hline
+3.87 & 1498 & 8.91 & 2073 \\ \hline
+4.27 & 1559 & 9.21 & 2101 \\ \hline
+4.60 & 1603 & 9.52 & 2128 \\ \hline
+5.03 & 1661 & 9.86 & 2159 \\ \hline
+5.41 & 1710 & 10.11 & 2181 \\ \hline
+\end{tabular}\end{center}
+
+\ans{\phimg[375pt]{sfigs/img3.png}
+
+\centerline{Fig.\,3. Graph of $T(U)$}}
+
+\parthead{Part B. Study of the photodiode (5.7 points)}
+\qbox{B1}{Measure the I--V characteristic of the photodiode for three different values of the radiation power falling on the photodiode, corresponding in your configuration to lamp voltages of $0~\mathrm V$, $5~\mathrm V$, $7~\mathrm V$ (at least 20 points for each value).
+
+\textbf{The current through the photodiode in the forward direction must not exceed $1~\mathrm{\mu A}$. In this question do not study photodiode voltages less than $-0.4~\mathrm V$.}
+
+Draw the measurement circuit used. Take the resistance of the oscilloscope $R_{osc} = 1~\mathrm{M}\Omega$ as known.
+
+\textbf{\textit{Note.}} The voltage on the photodiode means the voltage across it alone, not the total voltage across it and the resistor connected to it.}{3.60}
+We connect the DC source, the photodiode with the resistor and the oscilloscope in series, and connect a voltmeter in parallel with the DC source (Fig.~4). Instead of the voltmeter, the second channel of the oscilloscope can be used. Taking into account that the resistances of the resistor and of the oscilloscope are equal, for the voltage and current of the photodiode we can write:
+
+\[U_d = U_V-2U_{osc}; \qquad I_d = \frac{U_{osc}}{R_{osc}}.\]
+
+We position the lamp and the photodiode as shown in the figure. We measure $U_V$ and $U_{osc}$ for the required values of the lamp voltage, and then convert them into $U_d$, $I_d$. After taking the points in the positive direction, we reverse the polarity of the source and reconnect the oscilloscope so that its ground and the minus of the source are connected.
+
+\phimg[300pt]{sfigs/img4.png}
+
+\centerline{Fig.\,4. Connection diagram}
+
+$U_{l} = 0 \ \mathrm V$
+
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$U, \mathrm{V}$ & $I, \mathrm{\mu A}$ & $U, \mathrm{V}$ & $I, \mathrm{\mu A}$ \\ \hline
+0.060 & -0.06 & 0.250 & 0.64 \\ \hline
+0.142 & -0.04 & 0.249 & 0.88 \\ \hline
+0.152 & -0.02 & 0.252 & 0.99 \\ \hline
+0.163 & -0.03 & 0.257 & 1.07 \\ \hline
+0.198 & 0.05 & -0.244 & -0.06 \\ \hline
+0.211 & 0.123 & -0.070 & -0.03 \\ \hline
+0.227 & 0.293 & -0.150 & -0.04 \\ \hline
+0.238 & 0.37 & 0.120 & -0.02 \\ \hline
+0.248 & 0.52 & 0.180 & 0.01 \\ \hline
+0.245 & 0.59 & 0.226 & 0.22 \\ \hline
+\end{tabular}\end{center}
+
+$U_{l} = 5 \ \mathrm V$
+
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$U, \mathrm{V}$ & $I, \mathrm{\mu A}$ & $U, \mathrm{V}$ & $I, \mathrm{\mu A}$ \\ \hline
+0.216 & -0.10 & 0.252 & 0.644 \\ \hline
+0.202 & -0.26 & 0.262 & 0.734 \\ \hline
+0.178 & -0.37 & 0.272 & 0.931 \\ \hline
+0.162 & -0.46 & 0.086 & -0.748 \\ \hline
+0.132 & -0.68 & 0.028 & -0.789 \\ \hline
+0.229 & 0.05 & -0.170 & -0.800 \\ \hline
+0.218 & 0.12 & -0.210 & -0.805 \\ \hline
+0.230 & 0.19 & -0.370 & -0.805 \\ \hline
+0.237 & 0.28 & -0.226 & -0.797 \\ \hline
+0.240 & 0.37 & -0.374 & -0.803 \\ \hline
+\end{tabular}\end{center}
+
+$U_{l} = 7 \ \mathrm V$
+
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$U, \mathrm{V}$ & $I, \mathrm{\mu A}$ & $U, \mathrm{V}$ & $I, \mathrm{\mu A}$ \\ \hline
+0.236 & -0.130 & 0.235 & -0.250 \\ \hline
+0.244 & -0.032 & 0.228 & -0.322 \\ \hline
+0.256 & -0.008 & 0.209 & -0.408 \\ \hline
+0.240 & 0.110 & 0.203 & -0.620 \\ \hline
+0.262 & 0.134 & 0.094 & -1.30 \\ \hline
+0.257 & 0.188 & 0.086 & -1.40 \\ \hline
+0.260 & 0.276 & 0.065 & -1.50 \\ \hline
+0.261 & 0.345 & 0.184 & -0.781 \\ \hline
+0.262 & 0.416 & 0.109 & -1.34 \\ \hline
+0.279 & 0.492 & 0.014 & -1.74 \\ \hline
+0.277 & 0.524 & 0.150 & -1.05 \\ \hline
+0.275 & 0.724 & -0.053 & -1.96 \\ \hline
+0.294 & 0.889 & -0.250 & -2.12 \\ \hline
+0.295 & 0.951 & -0.175 & -2.12 \\ \hline
+0.224 & -0.178 & -0.330 & -2.12 \\ \hline
+0.226 & -0.198 & -0.360 & -2.12 \\ \hline
+\end{tabular}\end{center}
+
+\qbox{B2}{Plot the graphs of the obtained dependences on one sheet of graph paper.}{1.90}
+\ans{\phimg[375pt]{sfigs/img5.png}
+
+\centerline{Fig.\,5. I--V characteristics of the photodiode for different lamp voltages}}
+
+\qbox{B3}{Draw a conclusion: at which voltages on the photodiode ($U<0$ or $U>0$) can it be used to measure the power of the radiation falling on it almost independently of the voltage applied to it?}{0.20}
+The obtained graphs show that at negative voltages the current flowing through the photodiode levels off at a constant value that depends only on the power of the radiation falling on it. Therefore this part of the I--V characteristic is convenient for determining the radiation power.
+
+\ans{\[U<0\]}
+
+\parthead{Part C. Thermal properties of the lamp (10.0 points)}
+\qbox{C1}{Explain qualitatively why the obtained signals $V(t)$ have frequencies $2f_1$ and $f_2$, respectively.}{0.20}
+\ans{The filament temperature in the steady regime is determined by the power dissipated in it, and the power is proportional to $U^2(t)$. For the sine this function has frequency $2f_1$, for the steps $f_2$.}
+
+\qbox{C2}{Write down the equation that determines a small change in the filament temperature $dT$ during a small time $dt$ at the moment $t$ when the lamp temperature is $T$. The equation may contain $C(T)$, $R(T)$, $P(T)$, $U(t)$.}{0.30}
+Let us write the heat balance equation.
+
+\ans{\[C(T)dT = \left(\frac{U^2(t)}{R(T)} - P(T)\right)dt\]}
+
+\qbox{C3}{Express $P_1$ in terms of $\langle U^2(t) \rangle$ and $R_1$ by integrating the equation of question C2 over time within one period. Here $\langle U^2(t) \rangle$ denotes the period-average of the function $U^2(t)$:
+\[\langle U^2(t) \rangle = f \int \limits_0^{1/f} U^2(t)\, dt.\]}{0.30}
+\[\int \limits_0^{1/f} C_1 dT = 0 = \frac{1}{f} \left(\frac{\langle U^2(t) \rangle}{R_1} - P_1 \right).\]The answer follows from this.
+
+\ans{\[P_1 = \frac{\langle U^2(t) \rangle}{R_1}\]}
+
+\qbox{C4}{Obtain the dependence $\Delta T(t)$. Express the answer in terms of $U(t)$, $\langle U^2(t) \rangle$, $R_1$, $C_1$. The answer may contain definite integrals.}{0.30}
+We integrate the expression from C2, substituting $P_1$ from C3.
+
+\ans{\[\Delta T(t) = \frac{1}{R_1C_1} \left(\int \limits_0^t U^2(t) dt - \langle U^2(t) \rangle \cdot t \right)\]}
+
+\qbox{C5}{Express $\Delta V$ at an arbitrary moment in terms of $\Delta T$ and $(dV/dT)(T_1)$.}{0.10}
+We write the expression for $\Delta V$, taking into account the smallness of the voltage oscillations.
+
+\ans{\[\Delta V = \Delta T \frac{dV}{dT}\]}
+
+\qbox{C6}{Obtain an explicit expression for $V(t)$. Assume that $V(0) = V_1$. Express the answer in terms of $U(t)$, $\langle U^2(t) \rangle$, $R_1$, $C_1$, $(dV/dT)(T_1)$. The answer may contain definite integrals.}{0.20}
+From the results of questions C4, C5 we obtain the dependence.
+
+\ans{\[V(t) = V_1 + \frac{(dV/dT)(T_1)}{R_1 C_1} \left(\int \limits_0^t U^2(t) dt - \langle U^2(t) \rangle \cdot t \right)\]}
+
+\qbox{C7}{Obtain the dependence $V(t)$ in the following cases:
+\begin{enumerate}
+\item Sinusoidal signal: $U(t) = U_0 \sin (2\pi f t)$
+\item Step signal:
+\[U(t) = \begin{cases} U_1, \qquad t \in \left[\frac{N}{f}; \frac{N}{f} + \frac{1}{2f}\right], \\ U_2, \qquad t \in \left[\frac{N}{f}+ \frac{1}{2f}; \frac{N+1}{f}\right], \end{cases}\]
+where $N$ is an integer. For definiteness assume $|U_1|>|U_2|$.
+\end{enumerate}
+Present the answer as a graph of $V(t)$, indicating all its characteristic parameters. Use $(dV/dT)(T_1)$, $R_1$, $C_1$, $f$, $U_0$, $U_1$, $U_2$.
+
+For each of the cases, express the heat capacity of the filament $C_1$ in terms of the difference between the maximum and minimum oscilloscope voltages $\Delta V = V_{max}-V_{min}$, $(dV/dT)(T_1)$, $R_1$, $f$, $U_0$, $U_1$, $U_2$.}{1.00}
+For a sinusoidal voltage on the lamp: \begin{multline*}\int \limits_0^t U^2(t) dt - \langle U^2(t) \rangle \cdot t  =  \int \limits_0^t U_0^2 \sin^2(2 \pi f t) \cdot dt - \langle U_0^2 \sin^2(2 \pi f t)  \rangle \cdot t =\\ =U_0^2 \int \limits_0^t \frac{1 - \cos (4 \pi f t)}{2} dt - U_0^2 \frac{t}{2} = -\frac{U_0^2}{8 \pi f }  \sin(4\pi f t).\end{multline*}
+
+Taking this into account, the voltage $V$ depends on $t$ as follows:
+
+\[V(t) = V_1 -  \frac{U_0^2}{8 \pi f R_1} \frac{(dV/dT)(T_1)}{C_1} \sin (4 \pi f t).\]In this case the relation between the heat capacity and the difference between the maximum and minimum voltages is:
+
+\[C_1 = \frac{U_0^2}{4 \pi f R_1} \cdot \frac{(dV/dT)(T_1)}{\Delta V}.\]
+
+For the step signal the derivative $dV/dt$ can take only two values, equal in magnitude and opposite in sign. This means that the signal on the oscilloscope $V(t)$ is triangular.
+
+\[dV/dt = \frac{(dV/dT)(T_1)}{R_1 C_1} \left(U_1^2 - \frac{U_2^2 + U_1^2}{2} \right) = \frac{(dV/dT)(T_1)}{R_1 C_1} \frac{U_1^2 - U_2^2}{2}\]Then over half a period the increase is
+
+\[\Delta V = \frac{U_1^2 - U_2^2}{4fR_1} \frac{(dV/dT)(T_1)}{C_1}\]Let us express the heat capacity:
+
+\[C_1 = \frac{U_1^2-U_2^2}{4 fR_1} \cdot \frac{(dV/dT)(T_1)}{\Delta V}\]
+
+\ans{\phimg[375pt]{sfigs/img6.png}}
+
+\ans{\phimg[375pt]{sfigs/img7.png}}
+
+\ans{For the sine:
+
+\[C_1 = \frac{U_0^2}{4 \pi f R_1} \cdot \frac{(dV/dT)(T_1)}{\Delta V}\]
+
+For the steps:
+
+\[C_1 = \frac{U_1^2-U_2^2}{4 fR_1} \cdot \frac{(dV/dT)(T_1)}{\Delta V}\]}
+
+\qbox{C8}{Measure the dependence of the voltage $V$ on the oscilloscope connected to the photodiode on the lamp voltage $U$ in the range $[0; U_c]$ (at least 15 points). Using the graph of question A4, convert $U$ into the filament temperature $T$. Enter the points of the obtained dependence $V(T)$ into the file ``\textit{V(T)\_sine.txt}'' according to the instructions for working with the program. The temperature $T$ must be in the first column and the voltage $V$ in the second. \textbf{\textit{After the end of the round, the file ``V(T)\_sine.txt'' must still contain the data from which you plotted the graph. These points must also be present in the answer sheet.}}}{0.90}
+We position the photodiode and the lamp according to the problem and take the necessary data. Then we enter the data into the program and plot the graph.
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|}\hline
+$V, \mathrm{V}$ & $U, \mathrm{V}$ & $T, \mathrm{K}$ & $V, \mathrm{V}$ & $U, \mathrm{V}$ & $T, \mathrm{K}$ \\ \hline
+0.04 & 1.09 & 903 & 2.83 & 3.20 & 1390 \\ \hline
+0.07 & 1.33 & 977 & 3.40 & 3.41 & 1425 \\ \hline
+0.29 & 1.58 & 1049 & 3.99 & 3.62 & 1459 \\ \hline
+0.54 & 1.87 & 1123 & 4.62 & 3.79 & 1485 \\ \hline
+0.87 & 2.20 & 1197 & 5.17 & 3.98 & 1515 \\ \hline
+1.27 & 2.41 & 1241 & 5.57 & 4.08 & 1530 \\ \hline
+1.75 & 2.67 & 1293 & 6.37 & 4.27 & 1558 \\ \hline
+2.39 & 3.00 & 1355 & 7.04 & 4.49 & 1589 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[375pt]{sfigs/img8.png}
+
+\qbox{C9}{Changing the amplitude of the voltage on the lamp, for each amplitude value record the values of the mean oscilloscope voltage $V_1$ and the difference $\Delta V = V_{max}-V_{min}$. Using the dependence $V(T)$, convert $V_1$ into the lamp temperature. Obtain the dependence of the heat capacity of the lamp on temperature over the widest possible temperature range (at least 10 points).}{1.70}
+We take the data and calculate the required quantities, obtaining the dependence $C(T)$.
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+$V_1, \mathrm{V}$ & $\Delta V, \mathrm{mV}$ & $U_0, \mathrm{V}$ & $T, \mathrm{K}$ & $R, \Omega$ & $dV/dT, \mathrm{mV/K}$ & $C, \mathrm{\mu J/K}$ \\ \hline
+6.39 & 1149 & 6.10 & 1563 & 49.0 & 27 & 71.0 \\ \hline
+4.84 & 670 & 5.10 & 1495 & 46.5 & 22 & 72.3 \\ \hline
+2.60 & 335 & 4.20 & 1366 & 42.3 & 14 & 66.9 \\ \hline
+3.45 & 466 & 4.64 & 1423 & 44.2 & 17 & 69.8 \\ \hline
+2.76 & 346 & 4.32 & 1378 & 42.7 & 14 & 71.2 \\ \hline
+1.67 & 197 & 3.76 & 1285 & 39.6 & 10 & 69.5 \\ \hline
+0.99 & 105 & 3.32 & 1201 & 36.8 & 7 & 74.7 \\ \hline
+0.70 & 68 & 2.96 & 1152 & 35.2 & 5 & 76.0 \\ \hline
+0.26 & 27 & 2.32 & 1035 & 31.3 & 3 & 69.3 \\ \hline
+0.38 & 35 & 2.56 & 1077 & 32.7 & 3 & 79.4 \\ \hline
+\end{tabular}\end{center}
+
+\qbox{C10}{Measure the dependence of the voltage $V$ on the oscilloscope connected to the photodiode on the lamp voltage $U$ in the range $[0; U_c]$ (at least 15 points). Using the graph of question A4, convert $U$ into the filament temperature $T$. Enter the points of the obtained dependence $V(T)$ into the file ``\textit{V(T)\_steps.txt}'' according to the instructions for working with the program. The temperature $T$ must be in the first column and the voltage $V$ in the second. \textbf{\textit{After the end of the round, the file ``V(T)\_steps.txt'' must still contain the data from which you plotted the graph. These points must also be present in the answer sheet.}}}{0.90}
+We take and process the data in the same way as in C8.
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|}\hline
+$V, \mathrm{V}$ & $U, \mathrm{V}$ & $T, \mathrm{K}$ & $V, \mathrm{V}$ & $U, \mathrm{V}$ & $T, \mathrm{K}$ \\ \hline
+0.01 & 1.16 & 909 & 2.96 & 3.23 & 1396 \\ \hline
+0.11 & 1.38 & 983 & 3.52 & 3.48 & 1431 \\ \hline
+0.29 & 1.63 & 1055 & 4.14 & 3.66 & 1465 \\ \hline
+0.57 & 1.91 & 1129 & 4.66 & 3.88 & 1491 \\ \hline
+0.98 & 2.26 & 1203 & 5.33 & 4.06 & 1521 \\ \hline
+1.30 & 2.45 & 1247 & 5.70 & 4.18 & 1536 \\ \hline
+1.76 & 2.70 & 1299 & 6.42 & 4.36 & 1564 \\ \hline
+2.48 & 3.04 & 1361 & 7.31 & 4.56 & 1595 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[375pt]{sfigs/img9.png}
+
+\qbox{C11}{Changing the amplitude of the voltage on the lamp, for each pair of amplitude and offset record the values of $V_1$ and $\Delta V = V_{max}-V_{min}$. Using the dependence $V(T)$, convert $V_1$ into the lamp temperature. Obtain the dependence of the heat capacity of the lamp on temperature over the widest possible temperature range (at least 10 points).}{1.70}
+We take and process the data in the same way as in C9.
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+$V_1, \mathrm{V}$ & $\Delta V, \mathrm{mV}$ & $U_1, \mathrm{V}$ & $U_2, \mathrm{V}$ & $T, \mathrm{K}$ & $R_1, \Omega$ & $dV/dT, \mathrm{mV/K}$ & $C, \mathrm{\mu J/K}$ \\ \hline
+6.03 & 871 & 4.96 & 2.40 & 1545 & 48.2 & 26 & 72.9 \\ \hline
+5.78 & 804 & 4.96 & 1.92 & 1535 & 47.9 & 25 & 85.3 \\ \hline
+5.31 & 1072 & 5.20 & 0.64 & 1516 & 47.2 & 24 & 77.3 \\ \hline
+5.11 & 871 & 4.88 & 1.76 & 1507 & 46.9 & 23 & 72.2 \\ \hline
+4.83 & 1032 & 4.96 & 0.72 & 1495 & 46.5 & 22 & 68.4 \\ \hline
+4.36 & 898 & 4.88 & 0.56 & 1472 & 45.8 & 20 & 71.9 \\ \hline
+3.55 & 683 & 4.56 & 0.64 & 1429 & 44.4 & 17 & 72.2 \\ \hline
+3.03 & 563 & 4.32 & 0.32 & 1396 & 43.3 & 15 & 72.3 \\ \hline
+2.36 & 410 & 4.00 & 0.16 & 1348 & 41.7 & 13 & 73.3 \\ \hline
+1.65 & 288 & 3.76 & 0.16 & 1284 & 39.5 & 10 & 74.1 \\ \hline
+\end{tabular}\end{center}
+
+\qbox{C12}{Plot the graphs of the dependences $C(T)$ obtained in C9 and C11. Calculate $dC/dT$ from both graphs by approximating the dependence with a straight line.}{2.40}
+\ans{\phimg[375pt]{sfigs/img10.png}
+
+\centerline{Fig.\,6. $C(T)$ for the sinusoidal signal}}
+
+\ans{\phimg[375pt]{sfigs/img11.png}
+
+\centerline{Fig.\,7. $C(T)$ for the step signal}}
+
+Both graphs give $\frac{dC}{dT} \approx 0$, which means that in the temperature range under consideration the heat capacity changes very little. According to tabulated data, the relative change in the heat capacity of tungsten in the temperature range $[1000; 1600] \ \mathrm K$ is $\sim 1\%$.
+
+\ans{\[\frac{dC}{dT} \approx 0\]}
+
+\end{document}

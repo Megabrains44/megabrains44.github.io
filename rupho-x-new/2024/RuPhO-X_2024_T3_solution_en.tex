@@ -1,0 +1,385 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Off-Centre Motions of a Ball}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Collision of a ball with a vertical wall (4.5 points)}
+\qbox{A1}{Express the component $\vec u_A$ of the velocity of the point $A$ in terms of the component $\vec u_C$ of the velocity of the centre of the ball, its angular velocity $\vec\omega$, and the radius vector $\vec r$ at an arbitrary moment.
+
+Obtain also the time derivative $\dot{\vec u}_A$ of the vector $\vec u_A$. Express the answer in terms of $\dot{\vec u}_C$, $\dot{\vec\omega}$ and $\vec r$.}{0.4}
+The velocity of the point $A$ is given by:
+
+\[\vec{v}_A=\vec{v}_C+\bigl[\vec{\omega}\times\vec{r}\bigr]{.}\]Since the vector $\vec{r}$ is perpendicular to the plane of the wall, we have:
+
+\ans{\[\vec{u}_A=\vec{u}_C+\bigl[\vec{\omega}\times\vec{r}\bigr]{.}\]}
+
+Since the wall is flat, the vector $\vec{r}$ remains constant during the motion, so after differentiation we have:
+
+\ans{\[\dot{\vec{u}}_A=\dot{\vec{u}}_C+\bigl[\dot{\vec{\omega}}\times\vec{r}\bigr]{.}\]}
+
+
+\qbox{A2}{Determine the friction force $\vec F_0$ acting on the ball at the initial moment of contact with the wall. Express the answer in terms of $\vec e_x$, $\vec e_z$, $\alpha$, $\mu$ and the normal reaction force of the wall $N_0$ at the initial moment.}{0.6}
+At the initial moment we have:
+
+\[\vec{u}_C(0)=v\sin\alpha\vec{e}_x\qquad \bigl[\vec{\omega}(0)\times\vec{r}\bigr]=-v\cos\alpha\vec{e}_z\Rightarrow \vec{u}_A(0)=v\left(\sin\alpha\vec{e}_x-\cos\alpha\vec{e}_z\right){.}\]Note that the vector $(\sin\alpha\vec{e}_x-\cos\alpha\vec{e}_z)$ is a unit vector.
+
+The friction force $\vec{F}$ has magnitude $\mu N$ and is directed opposite to the velocity component $\vec{u}_A$, therefore:
+
+\[\vec{F}=-\cfrac{\vec{u}_A}{|\vec{u}_A|}\cdot \mu N{,}\]or:
+
+\ans{\[\vec{F}=\mu N(\cos\alpha\vec{e}_z-\sin\alpha\vec{e}_x){.}\]}
+
+
+\qbox{A3}{Prove that the time derivative $\dot{\vec u}_A$ of the velocity component $\vec u_A$ is related to the friction force $\vec F$ by:
+\[\dot{\vec u}_A=\frac{7\vec F}{2m}.\]
+This fact may be used below even if you were unable to prove it.}{1.0}
+From the theorem on the motion of the centre of mass of the ball it follows that:
+
+\[m\dot{\vec{u}}_C=\vec{F}{.}\]Let $I=2mR^2/5$ be the moment of inertia of a uniform ball about a diameter. Since the ball is spherically symmetric, its angular momentum $\vec{L}_C$ about the centre of mass is:
+
+\[\vec{L}_C=I\vec{\omega}{.}\]We write the basic equation of the dynamics of rotational motion about the centre of mass of the ball:
+
+\[\cfrac{d\vec{L}_C}{dt}=I\dot{\vec{\omega}}=\vec{M}=\bigl[\vec{r}\times\vec{F}\bigr]{.}\]Multiplying vectorially on the left by $\vec{r}$, we get:
+
+\[I\bigl[\vec{r}\times\dot{\vec{\omega}}\bigr]=\bigl[\vec{r}\times\bigl[\vec{r}\times\vec{F}\bigr]\bigr]=\vec{r}\bigl(\vec{r}\cdot\vec{F}\bigr)-r^2\vec{F}=-r^2\vec{F}\Rightarrow \vec{F}=\cfrac{I\bigl[\dot{\vec{\omega}}\times\vec{r}\bigr]}{r^2}{.}\]In the last step we have taken into account that $\vec{r}\perp\vec{F}$.
+
+We use the result of question $\mathrm{A1}$:
+
+\[\dot{\vec{u}}_A=\dot{\vec{u}}_C+\bigl[\dot{\vec{\omega}}\times\vec{r}\bigr]=\cfrac{\vec{F}}{m}+\cfrac{\vec{F}r^2}{I}=\cfrac{7\vec{F}}{2m}{.}\]
+
+
+\qbox{A4}{Determine the velocity component $\vec u_A'$ immediately after the collision, assuming that the ball slips on the wall during the whole time of the collision. Express the answer in terms of $v$, $\alpha$, $\mu$, $\vec e_x$ and $\vec e_z$.
+
+For what maximum value of the coefficient of friction $\mu_{max}$ does the slipping not stop during the whole time of the collision? Express the answer in terms of $\alpha$.}{0.5}
+The friction force vector $\vec{F}$ is directed opposite to the velocity component $\vec{u}_A$ and in the same direction as the derivative of the velocity component $\dot{\vec{u}}_A$. It follows that the directions of $\vec{u}_A$ and $\vec{F}$ are preserved during the collision. Then from question $\mathrm{A3}$ we have:
+
+\[\cfrac{du_A}{dt}=-\cfrac{7F}{2m}=-\cfrac{7\mu N}{2m}\Rightarrow u_{A}'-u_A(0)=u_{A}'-v=-\cfrac{7\mu}{2m}\int\limits_{0}^t Ndt{.}\]Before the collision the velocity component of the centre of the ball $v_{Cy}(0)$ equals $-v\cos\alpha$. Since the impact is elastic, immediately after the collision the velocity component of the centre of the ball $v_{Cy}$ equals $v\cos\alpha$. Then for the impulse of the reaction force $N$ we have:
+
+\[\int\limits_{0}^tNdt=\Delta{p}_y=2mv\cos\alpha{.}\]Thus:
+
+\[u_{A}'=v(1-7\mu\cos\alpha){,}\]The slipping does not stop if $u_{A}'\geq 0$, which leads to the following restriction on $\mu$:
+
+\[\mu\leq\cfrac{1}{7\cos\alpha}{.}\]If $\mu\geq 1/(7\cos\alpha)$, then $u_{A}'=0$.
+
+Finally:
+
+\ans{\[\vec{u}_A'= \begin{cases} v(1-7\mu\cos\alpha)(\sin\alpha\vec{e}_x-\cos\alpha\vec{e}_z)\quad\text{for}\quad\mu\leq\cfrac{1}{7\cos\alpha}\\ 0\quad\text{for}\quad\mu\geq\cfrac{1}{7\cos\alpha} \end{cases}\]}
+
+
+\qbox{A5}{For $\mu<\mu_{max}$, determine the velocity of the centre of the ball $\vec v_C'$, and also the angle $\beta$ to the horizontal at which it is directed immediately after the collision. Express the answers in terms of $v$, $\alpha$, $\mu$, $\vec e_x$, $\vec e_y$ and $\vec e_z$.}{0.6}
+For the angle $\beta$ we have:
+
+\[\beta=\arctan\cfrac{v_{Cz}}{\sqrt{v^2_{Cx}+v^2_{Cy}}}{.}\]After the impact the velocity vector of the centre of the ball is:
+
+\[\vec{v}_C=v\cos\alpha\vec{e}_y+\vec{u}_C{.}\]For $\vec{u}_C$ we have:
+
+\[\vec{u}_C=\vec{u}_C(0)+\int\limits_0^t\cfrac{\vec{F}dt}{m}=v\sin\alpha\vec{e}_x+\cfrac{2(\vec{u}_A-\vec{u}_A(0))}{7}\]For $\mu\leq 1/(7\cos\alpha)$ we have:
+
+\[\vec{u}_C=v\sin\alpha\vec{e}_x-\cfrac{2}{7}\cdot 7\mu v\cos\alpha(\sin\alpha\vec{e}_x-\cos\alpha\vec{e}_z)=v\sin\alpha(1-2\mu\cos\alpha)\vec{e}_x+2\mu v\cos^2\alpha\vec{e}_z{.}\]Thus:
+
+\[\vec{v}_C=v\sin\alpha(1-2\mu\cos\alpha)\vec{e}_x+v\cos\alpha\vec{e}_y+2\mu v\cos^2\alpha\vec{e}_z{,}\]or:
+
+\[\beta=\arctan\cfrac{2\mu\cos^2\alpha}{\sqrt{\cos^2\alpha+\sin^2\alpha(1-2\mu\cos\alpha)^2}}{.}\]If $\mu\geq 1/(7\cos\alpha)$, then $\vec{u}_A=0$. Then:
+
+\[\vec{u}_C=v\sin\alpha\vec{e}_x-\cfrac{2v(\sin\alpha\vec{e}_x-\cos\alpha\vec{e}_z)}{7}=\cfrac{5v\sin\alpha\vec{e}_x}{7}+\cfrac{2v\cos\alpha\vec{e}_z}{7}{.}\]Thus:
+
+\[\vec{v}_C=\cfrac{5v\sin\alpha\vec{e}_x}{7}+v\cos\alpha\vec{e}_y+\cfrac{2v\cos\alpha\vec{e}_z}{7}{,}\]or:
+
+\[\beta=\arctan\cfrac{2\cos\alpha}{\sqrt{(5\sin\alpha)^2+(7\cos\alpha)^2}}{.}\]Finally:
+
+\ans{\[\beta=\begin{cases} \arctan\cfrac{2\mu\cos^2\alpha}{\sqrt{\cos^2\alpha+\sin^2\alpha(1-2\mu\cos\alpha)^2}}\quad\text{for}\quad \mu\leq\cfrac{1}{7\cos\alpha}\\ \arctan\cfrac{2\cos\alpha}{\sqrt{(5\sin\alpha)^2+(7\cos\alpha)^2}}\quad\text{for}\quad \mu\geq\cfrac{1}{7\cos\alpha} \end{cases}\]}
+
+
+\qbox{A6}{For $\mu<\mu_{max}$, determine the coordinates $x_C$, $y_C$ of the centre of the ball at the moment it falls onto the table. Express the answers in terms of $v$, $g$, $\mu$ and $\alpha$.}{0.4}
+The ball falls onto the surface of the table after a time $t$ equal to:
+
+\[t=\cfrac{2v_{Cz}}{g}{.}\]Then for the coordinates $x_C$ and $y_C$ we have:
+
+\[x_C=v_{Cx}t=\cfrac{2v_{Cx}v_{Cz}}{g}\qquad y_C=v_{Cy}t=\cfrac{2v_{Cy}v_{Cz}}{g}{.}\]Substituting $v_{Cx}$, $v_{Cy}$ and $v_{Cz}$ for different values of $\mu$, we get:
+
+\ans{\[x_C=\begin{cases} \cfrac{4\mu v^2\cos^2\alpha\sin\alpha(1-2\mu\cos\alpha)}{g}\quad\text{for}\quad \mu\leq\cfrac{1}{7\cos\alpha}\\ \cfrac{10v^2\sin 2\alpha}{49g}\quad\text{for}\quad \mu\geq\cfrac{1}{7\cos\alpha} \end{cases}\]}
+
+\ans{\[y_C=\begin{cases} \cfrac{4\mu v^2\cos^3\alpha}{g}\quad\text{for}\quad \mu\leq\cfrac{1}{7\cos\alpha}\\ \cfrac{4v^2\cos^2\alpha}{7g}\quad\text{for}\quad \mu\geq\cfrac{1}{7\cos\alpha} \end{cases}\]}
+
+
+\qbox{A7}{For arbitrary values of $\mu$, determine the amount of heat $Q$ released during the collision of the ball with the wall. Express the answer in terms of $m$, $v$, $\mu$ and $\alpha$.
+
+\emph{Note:} explicit calculation of the work of the friction force will considerably simplify the solution of the problem.}{1.0}
+For the power $P_F$ of the friction force we have:
+
+\[P_F=\vec{F}\cdot\vec{u}_A=\cfrac{2m\vec{u}_A\cdot\dot{\vec{u}}_A}{7}{.}\]Then for the amount of heat $Q$ we have:
+
+\[Q=-\int\limits_{0}^{t}P_Fdt=\int\limits_{u_{A}'}^{u_{A}(0)}\cfrac{2mu_A\dot{u}_A}{7}=\cfrac{m(u^2_A(0)-u^2_A')}{7}{.}\]Taking into account that $u_A(0)=v$, and also the expression for $u_{A}'(\mu)$, we get:
+
+\ans{\[Q=\begin{cases} mv^2(2\mu\cos\alpha-7\mu^2\cos^2\alpha)\quad\text{for}\quad \mu\leq\cfrac{1}{7\cos\alpha}\\ \cfrac{mv^2}{7}\quad\text{for}\quad \mu\geq\cfrac{1}{7\cos\alpha} \end{cases}\]}
+
+
+\parthead{Part B. Kinematic constraint equations (0.9 points)}
+\qbox{B1}{Determine the components of the velocity vector of the centre of the ball $v_\varphi$ and $v_z$ in the cylindrical coordinate system. Express the answers in terms of $r$, $\dot\varphi$ and $\dot z$.}{0.2}
+The radius vector $\vec{r}_C$ of the centre of the ball can be represented in the following form:
+
+\[\vec{r}_C=r\vec{e}_r+z\vec{e}_z{.}\]Differentiating:
+
+\[\vec{v}_C=\cfrac{d\vec{r}_C}{dt}=r\dot{\vec{e}}_r+\dot{z}\vec{e}_z=r\dot{\varphi}\vec{e}_\varphi+\dot{z}\vec{e}_z{.}\]Thus:
+
+\ans{\[v_\varphi=r\dot{\varphi}\qquad v_z=\dot{z}{.}\]}
+
+
+\qbox{B2}{Determine the components of the acceleration vector of the centre of the ball $a_r$, $a_\varphi$ and $a_z$ in the cylindrical coordinate system. Express the answers in terms of $r$, $v_\varphi$, $\dot v_\varphi$ and $\dot v_z$.}{0.3}
+We differentiate the velocity vector with respect to time:
+
+\[\vec{a}_C=\cfrac{d\vec{v}_C}{dt}=v_\varphi\dot{\vec{e}}_\varphi+\dot{v}_\varphi\vec{e}_\varphi+\dot{v}_z\vec{e}_z=-v_\varphi\dot{\varphi}\vec{e}_r+\dot{v}_\varphi\vec{e}_\varphi+\dot{v}_z\vec{e}_z{.}\]Taking into account that $v_\varphi=r\dot{\varphi}$, we get:
+
+\ans{\[a_r=-\cfrac{v^2_\varphi}{r}\qquad a_\varphi=\dot{v}_\varphi\qquad a_z=\dot{v}_z{.}\]}
+
+
+\qbox{B3}{From the condition of no slipping, determine the components of the angular velocity of the ball $\omega_\varphi$ and $\omega_z$ in the cylindrical coordinate system. Express the answers in terms of $r$, $v_\varphi$ and $v_z$.}{0.4}
+For the velocity of the point $A$ of the ball at which it is in contact with the edge of the table, we have:
+
+\[\vec{v}_A=\vec{v}_C+\bigl[\vec{\omega}\times\overrightarrow{CA}\bigr]{,}\]where $\overrightarrow{CA}$ is the vector drawn from the centre $C$ of the ball to the point $A$.
+
+We write the condition that the velocity of the point $A$ of the ball at which it is in contact with the edge of the table is zero:
+
+\[v_{A\varphi}=v_\varphi-\omega_zr\qquad v_{Az}=v_z+\omega_\varphi r{.}\]Thus:
+
+\ans{\[\omega_z=\cfrac{v_\varphi}{r}\qquad \omega_\varphi=-\cfrac{v_z}{r}{.}\]}
+
+
+\parthead{Part C. Motion in the plane perpendicular to the edge of the table (2.0 points)}
+\qbox{C1}{Determine the component of the friction force $F_\varphi(\varphi)$ acting on the ball, and also the component of the acceleration $a_\varphi(\varphi)$ of its centre. Express the answers in terms of the mass of the ball $m$, $g$ and $\varphi$.}{0.8}
+We write the theorem on the motion of the centre of mass of the ball in projection onto the axis directed along the vector $e_\varphi$:
+
+\[ma_\varphi=F_\varphi+mg\sin\varphi{.}\]We write the equation of dynamics of rotational motion about the $z$ axis passing through the centre of the ball:
+
+\[I_C\varepsilon_z=I_C\dot{\omega}_z=-rF_\varphi{.}\]Since $\dot{\omega}_z=\dot{v}_\varphi/r=a_\varphi/r$, after dividing the equations we get:
+
+\[\cfrac{mr^2}{I_C}=-\cfrac{F_\varphi+mg\sin\varphi}{F_\varphi}{,}\]whence:
+
+\ans{\[F_\varphi=-\cfrac{mg\sin\varphi}{1+mr^2/I_C}=-\cfrac{2mg\sin\varphi}{7}{.}\]}
+
+Eliminating $F_\varphi$, we get:
+
+\ans{\[a_\varphi=\cfrac{mgr^2\sin\varphi}{I_C+mr^2}=\cfrac{5g\sin\varphi}{7}{.}\]}
+
+
+\qbox{C2}{Obtain the dependence $v_\varphi(\varphi)$. Express the answer in terms of $v$, $g$, $r$, $\alpha$ and $\varphi$.}{0.5}
+Multiplying the expression by $v_\varphi$ and taking into account that $v_\varphi=r\dot{\varphi}$, we get:
+
+\[a_\varphi v_\varphi=v_\varphi\dot{v}_\varphi=\cfrac{5gv_\varphi\sin\varphi}{7}=\cfrac{5gr\sin\varphi\dot{\varphi}}{7}{.}\]We integrate the expression obtained over time:
+
+\[\int\limits_{v\cos\alpha}^{v_\varphi(\varphi)}v_\varphi dv_\varphi=\int\limits_{0}^{\varphi}\cfrac{5gr\sin\varphi d\varphi}{7}\Rightarrow \cfrac{v^2_\varphi-v^2\cos^2\alpha}{2}=\cfrac{5gr(1-\cos\varphi)}{7}{.}\]Thus:
+
+\ans{\[v_\varphi=\sqrt{v^2\cos^2\alpha+\cfrac{10gr(1-\cos\varphi)}{7}}{.}\]}
+
+
+\qbox{C3}{Under what condition does the ball not leave the table at the moment when the lowest point of the ball reaches its edge? Write this condition in terms of $v$, $g$, $r$ and $\alpha$. In all subsequent questions assume that this condition holds.}{0.2}
+For the reaction force $N$ at the moment when the lowest point of the ball reaches the edge of the table, we have:
+
+\[N=mg-\cfrac{mv^2\cos^2\alpha}{r}{.}\]There is no separation provided $N\geq{0}$, therefore:
+
+\ans{\[v\cos\alpha\leq\sqrt{gr}{.}\]}
+
+
+\qbox{C4}{Determine the angle $\varphi_1$ at the moment the ball leaves the table. Express the answer in terms of $v$, $g$, $r$ and $\alpha$.}{0.5}
+At the moment the ball leaves the table $N=0$, so we have:
+
+\[N=mg\cos\varphi_1-\cfrac{mv^2_{\varphi_1}}{r}{.}\]We equate the two expressions for $v^2_\varphi$:
+
+\[v^2_{\varphi_1}=gr\cos\varphi_1=v^2\cos^2\alpha+\cfrac{10gr(1-\cos\varphi_1)}{7}{.}\]Thus:
+
+\[\cos\varphi_1=\cfrac{10gr+7v^2\cos^2\alpha}{17gr}{,}\]whence for $\varphi_1$ we find:
+
+\ans{\[\varphi_1=\arccos\left(\cfrac{10}{17}+\cfrac{7v^2\cos^2\alpha}{17gr}\right){.}\]}
+
+
+\parthead{Part D. Motion of the ball along the z axis (3.6 points)}
+\qbox{D1}{Express the kinetic energy of the ball $E_k$ in terms of $m$, $v_\varphi$, $v_z$, $\omega_r$ and $r$.}{0.5}
+We use K\"onig's theorem:
+
+\[E_k=\cfrac{mv^2_C}{2}+\cfrac{I_C\omega^2}{2}=\cfrac{mv^2_\varphi}{2}+\cfrac{mv^2_z}{2}+\cfrac{I_C\omega^2_r}{2}+\cfrac{I_C\omega^2_\varphi}{2}+\cfrac{I_C\omega^2_z}{2}{.}\]Substituting $\omega_\varphi$ and $\omega_z$, we get:
+
+\ans{\[E_k=\left(m+\cfrac{I_C}{r^2}\right)\cfrac{v^2_\varphi}{2}+\left(m+\cfrac{I_C}{r^2}\right)\cfrac{v^2_z}{2}+\cfrac{I_C\omega^2_r}{2}=\cfrac{7m(v^2_\varphi+v^2_z)}{10}+\cfrac{mr^2\omega^2_r}{5}{.}\]}
+
+
+\qbox{D2}{Write down the law of conservation of mechanical energy for the ball. Combining it with the result of question \textbf{C2}, show that the quantities $\omega_r$ and $v_z$ are related by:
+\[1=\frac{\omega_r^2}{A^2}+\frac{v_z^2}{B^2},\]
+where $A,B>0$ are constant coefficients. Determine $A$ and $B$. Express the answers in terms of $v$, $r$ and $\alpha$.}{0.6}
+The law of conservation of energy is as follows:
+
+\[E_k=\cfrac{7m(v^2_\varphi+v^2_z)}{10}+\cfrac{mr^2\omega^2_r}{5}=E_{k0}+A_\text{grav}=\cfrac{7mv^2}{10}+mgr(1-\cos\varphi){.}\]whence:
+
+\[v^2_\varphi=v^2+\cfrac{10gr(1-\cos\varphi)}{7}-v^2_z-\cfrac{2\omega^2_rr^2}{7}{.}\]Substituting the dependence $v^2_\varphi(\varphi)$, we get:
+
+\[v^2\cos^2\alpha+\cfrac{10gr(1-\cos\varphi)}{7}=v^2+\cfrac{10gr(1-\cos\varphi)}{7}-v^2_z-\cfrac{2\omega^2_rr^2}{7}{,}\]whence:
+
+\[v^2_z+\cfrac{2\omega^2_rr^2}{7}=v^2\sin^2\alpha\Rightarrow 1=\cfrac{v^2_z}{v^2\sin^2\alpha}+\cfrac{2\omega^2_rr^2}{7v^2\sin^2\alpha}{.}\]For $A$ and $B$ we have:
+
+\ans{\[A=\sqrt{\cfrac{7}{2}}\cfrac{v\sin\alpha}{r}\qquad B=v\sin\alpha{.}\]}
+
+
+\qbox{D3}{The angular acceleration vector $\vec\varepsilon$ of the ball can be represented in the form:
+\[\vec\varepsilon=\varepsilon_r\vec e_r+\varepsilon_\varphi\vec e_\varphi+\varepsilon_z\vec e_z.\]
+Using the equation of dynamics of rotational motion about the centre of the ball, show that $\varepsilon_r=0$. Using the equality obtained, express $\dot\omega_r$ in terms of $\dot\varphi$, $v_z$ and $r$.}{0.5}
+From the equation of dynamics of rotational motion about the centre of the ball we have:
+
+\[\cfrac{d\vec{L}_C}{dt}=I\vec{\varepsilon}=\bigl[\overrightarrow{CA}\times\left(\vec{F}+\vec{N}\right)\bigr]{.}\]Since $\vec{N}\parallel\overrightarrow{CA}$, we have:
+
+\[I\vec{\varepsilon}=\bigl[\overrightarrow{CA}\times\vec{F}\bigr]{.}\]
+
+\ans{Since $\vec{\varepsilon}\perp\overrightarrow{CA}$, the component of the angular acceleration $\varepsilon_r=0$.}
+
+We use the expression for the angular acceleration in the cylindrical coordinate system:
+
+\[\varepsilon_r=\dot{\omega}_r-\dot{\varphi}\omega_\varphi=0{,}\]whence:
+
+\ans{\[\dot{\omega}_r=-\cfrac{\dot{\varphi}v_z}{r}{.}\]}
+
+
+\qbox{D4}{Combining the results of questions \textbf{D2} and \textbf{D3}, obtain the dependences $\omega_r(\varphi)$ and $v_z(\varphi)$. Express the answers in terms of $v$, $\alpha$, $r$ and $\varphi$.}{1.2}
+We use the result of question $\mathrm{B4}$:
+
+\[\dot{\omega}_r=-\cfrac{\dot{\varphi}v_z}{r}{.}\]Expressing $v_z$ and substituting into the equation obtained in the previous question, we find:
+
+\[1=\cfrac{\omega^2_r}{A^2}+\cfrac{r^2\dot{\omega}^2_r}{B^2\dot{\varphi}^2}{.}\]Note that this is an equation with separable variables $\omega_r$ and $\varphi$:
+
+\[d\varphi=-\cfrac{r}{B}\cfrac{d\omega_r}{\sqrt{1-\cfrac{\omega^2_r}{A^2}}}{.}\]Here we have taken into account that $\dot{\omega}_r{<}0$, and hence $\omega_r{<}0$.
+
+Introducing the variable $t=\omega_r/A$ and integrating, we find:
+
+\[\varphi=-\cfrac{rA}{B}\int\limits_{0}^{t(\varphi)}\cfrac{dt}{\sqrt{1-t^2}}=-\cfrac{rA}{B}\arcsin t\Biggl|_{0}^{t(\varphi)}\Rightarrow t(\varphi)=-\sin\left(\cfrac{B\varphi}{rA}\right){,}\]or:
+
+\[\omega_r(\varphi)=-A\sin\left(\cfrac{B\varphi}{rA}\right){.}\]Substituting $t(\varphi)$ into the equation relating $v_z$ and $\omega_r$, we find:
+
+\[\cfrac{v^2_z}{B^2}=1-t^2=\cos^2\left(\cfrac{B\varphi}{rA}\right){,}\]or:
+
+\[v_z=B\cos\left(\cfrac{B\varphi}{rA}\right){,}\]since $v_z(0){>}0$.
+
+Finally:
+
+\ans{\[\omega_r(\varphi)=-\sqrt{\cfrac{7}{2}}\cfrac{v\sin\alpha}{r}\sin\left(\sqrt{\cfrac{2}{7}}\varphi\right)\qquad v_z=v\sin\alpha\cos\left(\sqrt{\cfrac{2}{7}}\varphi\right){.}\]}
+
+
+\qbox{D5}{Consider the limiting case when the angle $\alpha\to\pi/2$, i.e. the motion of the ball before contact with the edge of the table is almost parallel to it.
+
+Determine the projection of the velocity $v_z$ of the centre of the ball, and also the projection of its angular velocity $\omega_y$ onto the $y$ axis directed vertically downwards, at the moment the ball leaves the table. Express the answers in terms of $v$ and $r$. All numerical coefficients in the answer must be analytical, not approximate!}{0.8}
+For $\alpha=\pi/2$ we have for $\varphi_1$:
+
+\[\varphi_1=\arccos\left(\cfrac{10}{17}\right){.}\]
+
+\ans{Then for the velocity $v_z$ we find:
+
+\[v_z=v\cos\left(\sqrt{\cfrac{2}{7}}\arccos\left(\cfrac{10}{17}\right)\right){.}\]}
+
+The projection of the angular velocity of the ball onto the $y$ axis directed vertically downwards is:
+
+\[\omega_y=\omega_\varphi\sin\varphi_1-\omega_r\cos\varphi_1{.}\]Substituting $\omega_r$, $\omega_\varphi$, we get:
+
+\[\omega_y=\cfrac{v}{r}\left(\sqrt{\cfrac{7}{2}}\cos\varphi_1\sin\left(\sqrt{\cfrac{2}{7}}\varphi_1\right)-\sin\varphi_1\cos\left(\sqrt{\cfrac{2}{7}}\varphi_1\right)\right){.}\]After substituting $\varphi_1$ we find:
+
+\ans{\[\omega_y=\cfrac{v}{r}\left(\sqrt{\cfrac{7}{2}}\cfrac{10}{17}\sin\left(\sqrt{\cfrac{2}{7}}\arccos\left(\cfrac{10}{17}\right)\right)-\cfrac{\sqrt{189}}{17}\cos\left(\sqrt{\cfrac{2}{7}}\arccos\left(\cfrac{10}{17}\right)\right)\right){.}\]}
+
+
+\end{document}

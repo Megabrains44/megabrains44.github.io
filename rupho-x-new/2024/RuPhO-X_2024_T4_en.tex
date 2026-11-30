@@ -1,0 +1,260 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\parskip}{0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}\let\oldvec\vec\renewcommand{\vec}[1]{{\vphantom{#1}\smash{\oldvec{#1}}}}\emergencystretch=12pt
+
+\vspace*{-23.2pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Oil Production}
+\end{center}
+\vspace{4.5pt}
+
+Oil deposits are a layer of a porous, fluid-conducting medium, covered from above by a cap of rock that conducts fluid poorly. Below the conducting porous medium there must be a source rock. Over a long time (of the order of millions of years), under the action of high temperatures and pressures in a practically oxygen-free environment, the organic matter of the source rock (kerogen) decomposes into hydrocarbons. The pores of the medium are filled with a mixture of these hydrocarbons and water, of which there is on average always more. This mixture is called a fluid. Because of the increase in specific volume, and also because of the compaction of the rock over time under gravity, the pressure in the pore liquid, the fluid, begins to increase. This leads to motion of the fluid. The non-conducting clay cap is a natural barrier for the fluid. Over millions of years it accumulates at the interface in ``traps'' --- irregularities of the rock (see the figure).\absfig{100.63pt}{212.88pt}{\includegraphics[width=396.84pt]{figs/img1.png}}
+
+\vspace{423pt}
+\centerline{Schematic representation of an oil deposit}
+
+\vspace{11pt}
+Take the following numerical data as known:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=4.7pt, parsep=0pt]
+\item Density of oil $\rho=800~\mathrm{kg/m^3}$;
+\item Atmospheric pressure $p_0=1~\mathrm{atm}=10^5~\mathrm{Pa}$;
+\item Free-fall acceleration $g=10~\mathrm{m/s^2}$. In all parts of the problem except \textbf{A}, neglect it completely.
+\end{itemize}
+
+\newpage
+
+\vspace*{-27.7pt}
+\par\vspace{8.20pt}\parthead{Part A. Estimating oil reserves (1.5 points)}
+\vspace{-5.6pt}\noindent As stated in the introduction, all the oil fluid is located in the pores of the medium. An important characteristic of the medium is its porosity, the quantity
+\[\varphi=\frac{V_{\mathrm{pore}}}{V_{\mathrm{med}}},\]
+where $V_{\mathrm{pore}}$ is the volume occupied by pores in a selected volume of the medium $V_{\mathrm{med}}$.
+
+\par\vspace{-1.70pt}\qbox{A1}{Let the oil deposit be a section of ancient river sandstone deposits in the form of a parallelepiped of height $h=10~\mathrm{m}$, width $b=100~\mathrm{m}$ and length $L=2000~\mathrm{m}$. The porosity of the rock is $\varphi=0.1$. Estimate the oil reserves $m_{\mathrm o}$ in this deposit. Express the answer in terms of $L$, $b$, $h$, $\rho$ and $\varphi$, and also give its numerical value in tonnes. Assume that the oil fluid completely fills the volume of the pores.}{0.3}
+
+One of the most important quantities in the oil industry is the reservoir pressure. The reservoir pressure $p_{\mathrm{res}}$ is the pressure of the liquids in the pores when the pores are connected with each other. This case is the one most often realized in reality.
+
+The reservoir pressure is due to the fact that the fluid in the pores is compressed relative to normal conditions. The compression of the fluid is characterized by the compressibility of the substance $\beta$, defined by:
+\[\beta=-\frac{1}{V}\frac{dV}{dp},\]
+where $p$ and $V$ are the pressure and volume of the substance, and the derivative $dV/dp$ is taken at a constant amount of it.
+
+From now on, in all questions of this part of the problem, assume that all the pores are connected with each other, so the pressure distribution in them is determined by the laws of hydrostatics.
+
+\par\vspace{-1.80pt}\qbox{A2}{Let the reservoir pressure of oil at the bottom of the deposit be $p_{\mathrm{res}}=250~\mathrm{atm}$. Find the maximum depth $H_{\max}$ of the deposit at which it will be gushing, i.e. the oil will flow out to the surface under its own pressure. Express the answer in terms of $\rho$, $g$ and $p_{\mathrm{res}}$, and also give its numerical value. The compressibility of oil can be neglected.}{0.3}
+
+By no means all the oil can be extracted from a deposit, only part of it. The fraction of extracted oil relative to the total reserves is called the oil recovery factor (RF) $\alpha$. As a rule it is low and almost never reaches one half.
+
+\par\vspace{23.50pt}\qbox{A3}{Estimate the maximum possible RF $\alpha_{\max}$ in the gushing regime at reservoir pressure $p_{\mathrm{res}}=250~\mathrm{atm}$, if the compressibility of oil is $\beta=5\cdot10^{-10}~\mathrm{Pa}$. Express the answer in terms of $\beta$ and $p_{\mathrm{res}}$, and also give its numerical value. Assume that the river channel deposits are isolated by impermeable clays of low porosity. The depth of the deposit $H$ may be chosen arbitrarily.}{0.6}
+
+\par\vspace{5.90pt}\qbox{A4}{With the same data, estimate the maximum possible RF $\alpha_{\max}$ in the gushing regime if below, in the reservoir deposits, there is water of volume $kV_0$ ($k=9$) with initial oil reserves $V_0$. Take the compressibility of water equal to that of oil. Express the answer in terms of $\beta$ and $p_{\mathrm{res}}$, and also give its numerical value. Assume that the liquid is withdrawn from above, i.e. only oil is withdrawn. The depth of the deposit $H$ may be chosen arbitrarily.}{0.3}
+
+\par\vspace{12.20pt}\parthead{Part B. Hydraulic fracturing (3.2 points)}
+\vspace{-5.6pt}\noindent A common method of increasing oil recovery from a deposit is that, before production, a special liquid --- a proppant fluid --- is pumped into the well under high pressure. This leads to the formation of a flat crack of the order of $100~\mathrm m$ in length and not more than $1~\mathrm{cm}$ in width. A crack created in the oil-bearing layers noticeably facilitates the inflow of oil into the well at the same pressure, which considerably speeds up production and reduces costs. This method is called hydraulic fracturing.
+
+To describe the crack we use the following model:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=4.7pt, parsep=0pt]
+\item The crack consists of two identical symmetric halves lying in one vertical plane (Fig.~a);
+\item Assume the velocity of the liquid flowing in the crack to be directed horizontally along the crack (Fig.~b);
+\end{itemize}
+
+\newpage
+
+\vspace*{-10.1pt}
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=0pt, itemsep=4.7pt, parsep=0pt]
+\item The velocities of liquid elements lying on one vertical are the same;
+\item The flow $Q=6~\mathrm{m^3/min}$ of the proppant fluid is divided equally between the halves of the crack under consideration, enters them at $x=0$ and remains constant in all cross-sections $wh$ (Fig.~b);
+\item The height $h=10~\mathrm m$ of the crack under consideration is the same at every point of it;
+\item The width of the crack $w$ (Fig.~a) depends on the excess pressure over the rock pressure $p'=p-\sigma_0$, where $\sigma_0=\mathrm{const}$, according to the law
+\[w=\frac{p'h}{E},\]
+where $E=10^{10}~\mathrm{Pa}$ is the plane strain modulus;
+\item The viscosity of the proppant fluid is $\eta=1.00~\mathrm{Pa\cdot s}$.
+\end{itemize}
+
+\vspace{4pt}
+Fig.~a shows a top view of the crack, and Fig.~b shows the cross-section $wh$ of the crack, lying in a vertical plane perpendicular to the $x$ axis, through which the liquid flows.\absfig{85pt}{236pt}{\includegraphics{figs/f2.pdf}}
+
+\vspace{196pt}
+In questions \textbf{B1} and \textbf{B2} we consider the half of the crack corresponding to $x>0$, in which the velocity of the proppant fluid is directed along the $x$ axis.
+
+\par\vspace{2.20pt}\qbox{B1}{Consider the horizontal flow of a liquid along the $x$ axis between two parallel planes of height $h$. The distance between the planes is $w\ll h$. Determine the volume flow rate (from now on in all questions --- the flow) of the liquid $Q$ through the cross-section $wh$. Express the answer in terms of $\eta$, $w$, $h$ and the pressure gradient $dp(x)/dx$.}{1.0}
+
+Since the distance between the planes decreases slowly along the length of the crack, always consider the result obtained in question \textbf{B1} to be applicable.
+
+\par\vspace{12.70pt}\qbox{B2}{An excess pressure $\Delta p$ is created at the centre of the slit. Find the dependence of the excess pressure $p'$ in the slit on the coordinate $x$. Express the answer in terms of $\Delta p$, $Q$, $E$, $h$, $\eta$ and $x$.}{1.0}
+
+\par\vspace{5.80pt}\qbox{B3}{The crack ends at the position corresponding to zero excess pressure. Determine the length of the crack $L$. Express the answer in terms of $\Delta p$, $E$, $h$, $\eta$ and $Q$.}{0.2}
+
+\par\vspace{5.90pt}\qbox{B4}{Determine the volume of the crack $V$. Express the answer in terms of $\Delta p$, $h$, $\eta$, $Q$ and $E$.}{0.7}
+
+The critical excess pressure that the barriers can withstand is $\Delta p=100~\mathrm{atm}$.
+
+\par\vspace{0.40pt}\qbox{B5}{Calculate the maximum possible values of the length of the crack $L_{\max}$ and its volume $V_{\max}$.}{0.3}
+
+\newpage
+
+\vspace*{-27.7pt}
+\par\vspace{5.70pt}\parthead{Part C. Oil production time (3.2 points)}
+\vspace{-5.6pt}\noindent Let a well be drilled at each edge of an oil deposit, each of which creates a crack. The cracks are parallel to the side faces of the deposit and cover them completely. The injection well creates increased pressure, and the production well reduced pressure.
+
+The propagation of liquid in the reservoir is described by Darcy's law
+\[\vec v=-\frac{k\nabla p}{\eta},\]
+where $\vec v$ is the velocity of the liquid flow, $\eta$ is the viscosity of the liquid, and $k$ is a quantity called the permeability of the reservoir for the given liquid. Within this problem the motion is one-dimensional, so the quantity $\nabla p$ can be written as follows:
+\[\nabla p=\vec e_x\frac{dp}{dx}.\]\absfig{178pt}{256pt}{\includegraphics{figs/f3.pdf}}
+
+\vspace{150pt}
+Consider the following model of the liquid flow:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=10pt, itemsep=4.7pt, parsep=0pt]
+\item The liquids can be considered incompressible;
+\item The liquids flow along a pipe of constant cross-section without mixing with each other;
+\item During the flow of the liquids, the region of their contact (hereafter --- the front) always keeps a flat shape perpendicular to the direction of the velocity of the liquids;
+\item The injected liquid with permeability $k_2$ and viscosity $\eta_2=1\cdot10^{-3}~\mathrm{Pa\cdot s}$ enters the tube at pressure $p_2=350~\mathrm{atm}$, and the outflowing liquid with permeability $k_1$ and viscosity $\eta_1=5\cdot10^{-2}~\mathrm{Pa\cdot s}$ flows out of the tube at pressure $p_1=100~\mathrm{atm}$;
+\item The length of the tube is $L=2~\mathrm{km}$, and the quantity $S$ denotes the $x$ coordinate of the front;
+\item At the initial moment liquid 1 completely fills the tube, so that $S(0)=0$;
+\item Assume that in each of the liquids the pressure varies linearly along the reservoir.
+\end{itemize}
+
+\par\vspace{20.90pt}\qbox{C1}{Determine the velocity $v$ of the boundary between the liquids when the front has moved by $S$. Express the answer in terms of $p_1$, $p_2$, $L$, $\eta_1$, $\eta_2$, $k_1$ and $k_2$.}{1.0}
+
+In questions \textbf{C2} and \textbf{C3} assume that $k_1=k_2=k=5\cdot10^{-12}~\mathrm{m^2}$.
+
+\par\vspace{0.00pt}\qbox{C2}{Determine the dependence of the displacement $S$ of the front on time $t$. Express the answer in terms of $p_1$, $p_2$, $L$, $\eta_1$, $\eta_2$, $k$ and $t$}{0.9}
+
+\par\vspace{-5.70pt}\qbox{C3}{Determine the total time $\tau$ of displacement of oil from the deposit. Express the answer in terms of $p_1$, $p_2$, $L$, $\eta_1$, $\eta_2$ and $k$, and calculate it.}{0.5}
+
+\par\vspace{5.80pt}\qbox{C4}{Under what condition on the parameters of the system will the motion of the boundary be stable, that is, for a small deviation of the shape of the boundary from flat this deviation will not grow? Write the stability condition in terms of $\eta_1$, $\eta_2$, $k_1$ and $k_2$.
+
+Is the liquid flow considered in questions \textbf{C2} and \textbf{C3} stable?}{0.8}
+
+\newpage
+
+\vspace*{-27.7pt}
+\par\vspace{5.70pt}\parthead{Part D. Oil flow in the bottomhole of a well (2.1 points)}
+\vspace{-5.6pt}\noindent The bottomhole of a well is a cylindrical section of the well with permeable walls through which oil can penetrate. In this part of the problem you are asked to study the distribution of the velocity field of the liquid inside this cylinder.
+
+To begin with, consider the classical flow of a liquid of viscosity $\eta$ in a pipe of length $L$ and radius $R$, to the ends of which a pressure difference $\Delta p$ is applied. In questions \textbf{D1} and \textbf{D2} the lateral surface of the cylinder is impermeable, i.e. the liquid does not leave through the walls, and the motion of each of its elements is one-dimensional.
+
+\par\vspace{-1.70pt}\qbox{D1}{Find the dependence of the flow velocity of the liquid in such a pipe on the distance from the axis of the pipe $v(r)$, the maximum value of the velocity $v_{\max}$ and the total flow $Q$ of the liquid through the cross-section of the cylinder. Express the answers in terms of $\Delta p$, $\eta$, $L$, $R$ and $r$.}{0.8}
+
+\par\vspace{5.70pt}\qbox{D2}{Express the distribution of the flow velocity of the liquid $v(r)$ in terms of the total flow $Q$, $R$ and $r$.}{0.2}
+
+\noindent\absfig{360pt}{283pt}{\includegraphics{figs/f4.pdf}}\begin{minipage}[t][235pt][t]{302pt}
+\hspace*{15pt}We now turn directly to the analysis of the liquid flow in the bottomhole of the well. It is a cylinder of radius $R$ and height $H$, through the walls of which the total flow of oil $Q_0$ enters.
+
+\hspace*{15pt}In solving the problem use the following model and notation:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=4.7pt, parsep=0pt]
+\item The quantity $h$ is the distance measured from the lower edge of the bottomhole;
+\item The liquid enters the bottomhole uniformly over the whole area of the lateral surface of the cylinder, and its flow through the lower edge of the bottomhole is zero;
+\item The quantity $u_r$ denotes the radial component of the velocity of the liquid flow, directed away from the axis of the cylinder;
+\item Despite the presence of the radial component of the velocity of the liquid flow, it is small, so when finding the distribution of the axial component of the velocity $v$ of the liquid flow use the results obtained in questions \textbf{D1} and \textbf{D2}.
+\end{itemize}
+\end{minipage}
+
+\par\vspace{5.70pt}\qbox{D3}{Find the flow $Q$ in the cross-section of the bottomhole at a distance $h$ from its lower edge and the corresponding expression for the vertical velocity $v(r,h)$ as a function of the distance from the axis $r$ and the height $h$. Express the answers in terms of $Q_0$, $H$, $R$, $r$ and $h$.}{0.2}
+
+\par\vspace{5.70pt}\qbox{D4}{Consider a ring of height $dh$ with inner and outer radii $r$ and $r+dr$, respectively. Using the fact that the liquid is incompressible, show that the condition that the volume of liquid inside the selected ring is constant implies the relation:
+\[\frac{\partial v}{\partial h}=-\frac1r\frac{\partial(u_rr)}{\partial r}.\]
+You may use this relation even if you were unable to prove it.}{0.3}
+
+\par\vspace{16.30pt}\qbox{D5}{Find the radial velocity of the liquid flow $u_r(r,h)$ as a function of the distance from the axis $r$ and the height $h$, and also the maximum value of its magnitude $u_{r(\max)}$. Express the answers in terms of $Q_0$, $R$, $H$, $h$ and $r$.}{0.5}
+
+\par\vspace{7.30pt}\qbox{D6}{What is the ratio $u_{r(\max)}/v_{\max}$? Express the answer in terms of $R$ and $H$.}{0.1}
+
+\end{document}

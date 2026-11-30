@@ -1,0 +1,284 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Diffusion in Polycrystals}
+\end{center}
+\vspace{13.4pt}
+
+\noindent\textbf{Instructions for working with the program can be found in the Appendix. It is recommended to read the entire text of the problem and the Appendices before starting the measurements.}
+
+The preparatory lectures have already covered diffusion in solids and its applications. This problem also discusses the diffusion of impurities in solids, in particular in polycrystals.
+
+\parthead{Part A. Temperature dependence of the diffusion coefficient (2.6 points)}
+\noindent\begin{minipage}[t]{0.58\textwidth}
+\hspace*{15pt}This part of the problem discusses the diffusion of impurity particles inside the crystal lattice of a substance.
+
+\hspace*{15pt}In most ``ordinary'' substances, the diffusion process in a crystal lattice occurs by hops of atoms of the diffusing impurity between neighbouring lattice cells. Most of the time, the impurity particles spend in the vicinity of a point where the potential energy of interaction of the impurity particle with the lattice atoms is minimal. The vicinities of such points are called \textbf{interstitial sites}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}\centering
+\includegraphics[width=150pt]{figs/img1.png}
+
+\small Fig.\,1. Interstitial diffusion of impurity atoms
+\end{minipage}
+
+\vspace{6pt}
+Usually the energy of the impurity particles is small, so they can hop only between neighbouring interstitial sites. For this an energy barrier of height at least $E_g$ must be overcome. The energy $E_g$ is called the \textbf{activation energy}. It is known from statistical physics that the probability of such a transition is proportional to $\exp(-E_g/kT)$. Moreover, the hopping time between neighbouring interstitial sites must be inversely proportional to the characteristic speed of the particles. Thus,\[D\propto v\exp(-\Delta E_g/kT),\]where $v$ is the root-mean-square speed associated with the thermal motion of the impurity particles.
+
+\qbox{A1}{Write the expression for $v$ in terms of $T$ and physical constants. From this, obtain the proportionality law $D(T)$.}{0.20}
+
+\qbox{A2}{Write how the root-mean-square displacement of a particle $\Delta r_{sq}$ is related to the diffusion coefficient $D$ and the simulation time $t$ \textbf{in the three-dimensional case.}}{0.40}
+
+\textbf{Note:} the motion of a particle along each of the three axes in a random walk can be considered independent. The diffusion coefficient $D$ in the \textbf{one-dimensional case} is related to the cell size $a$ and the characteristic hopping time $\tau$ as $D=a^2 /2 \tau$.
+
+\textbf{Note:} if you were unable to solve this question, from now on assume $\Delta r_{sq}=\sqrt{Dt}$.
+
+The program for Part \textbf{A} simulates the motion of impurity particles over the interstitial sites of a cubic lattice. Choose the number of particles whose motion is to be simulated, as well as the temperature and the simulation time. The program outputs the root of the mean square displacement of a particle and its error over the simulations performed. All inputs and outputs of the program are in arbitrary units.
+
+\qbox{A3}{Take the points needed to find $D(T)$ and linearize the obtained dependence. Find the energy $E_g$ in arbitrary units with an accuracy of at least $2\%$. State explicitly how you achieve this accuracy.
+
+Carry out measurements in the range $T\in[1;10]$, $t\in[1;10]$ and $N\in[10^2;10^4]$.}{2.00}
+
+In the rest of the problem a large solid with a flat boundary is modelled, onto whose surface a large number of impurity atoms is uniformly deposited. Over time the impurity atoms diffuse into the substance. The result of the simulation is the distribution of the concentration $c$ of impurity particles in the solid as a function of the penetration depth $z$ of these particles.
+
+\parthead{Part B. Effective diffusion coefficient (2.4 points)}
+\noindent\begin{minipage}[t]{0.58\textwidth}
+\hspace*{15pt}If all solids were completely homogeneous on the microscopic level, the problem of diffusion inside them would be trivial. However, most materials consist structurally of many small single-crystal grains, at the boundaries between which the atoms of the substance are arranged chaotically. Although this state does not have the minimum energy, at normal temperatures it is still the most probable from the thermodynamic point of view. In particular, practically all metals have a polycrystalline nature (for example, it is this mechanism that ensures their plasticity, since it allows sections of the crystal lattice to move relative to each other).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}\centering
+\includegraphics[width=150pt]{figs/img2.jpg}
+
+\small Fig.\,2. Typical structure of a polycrystal
+\end{minipage}
+
+\vspace{6pt}
+Since the atoms at the grain boundaries are arranged chaotically and much more ``loosely'', the motion of impurity atoms between them does not require as much energy as motion inside the lattice of a single crystal. Because of this, the diffusion coefficient at the grain boundaries is much larger than inside them, which can noticeably affect diffusion processes in a polycrystal.
+
+The goal of Parts \textbf{B} and \textbf{C} of this problem is to study the phenomena that arise in the process of polycrystalline diffusion.
+
+\noindent\begin{minipage}[t]{0.58\textwidth}
+\hspace*{15pt}Diffusion processes in a polycrystal have three different regimes. They are called kinetic regimes of type A, B and C, respectively. The type A kinetic regime is observed on the largest time scales, regime C on the smallest. Regime B is intermediate between them. The problem studies only regimes A and B.
+
+\hspace*{15pt}Let us first consider regime A.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}\centering
+\includegraphics[width=130pt]{figs/img3.png}
+
+\small Fig.\,3. Photograph of a polycrystal taken with an atomic force microscope
+\end{minipage}
+
+\vspace{6pt}
+When the characteristic diffusion length $\sim\sqrt{Dt}$ exceeds the grain size of the polycrystal, each atom of the ``introduced'' substance passes through a large number of grains. Due to this, diffusion proceeds as a single ``front'' and can be characterized by an effective diffusion coefficient $D_{eff}$, depending on the diffusion coefficient in the grains $D$, at the grain boundaries $D_{gb}$, and on the relative volume $\delta$ occupied by the boundaries.
+
+If the grain boundaries in the polycrystal were oriented exclusively along the direction of diffusion, the effective diffusion coefficient would simply be equal to the weighted average of $D$ and $D_{gb}$, i.e.:\[D_{eff}=D+\delta(D_{gb}-D).\]If the boundaries are oriented perpendicular to the direction of diffusion, then for $\delta\ll1$ the effective diffusion coefficient \textbf{would practically not change.}
+
+In a real polycrystal the grain boundaries are oriented arbitrarily. Because of this, the effective diffusion coefficient differs from the examples given above. It is very difficult to solve the problem of the effective diffusion coefficient in such a structure exactly, and in reality one can only give an estimate in the limiting case $g\ll1$, $D_{gb}/D\gg1$:\[D_{eff}/D=1+\alpha\delta(D_{gb}/D-1).\]Let us try to estimate $\alpha$ in some approximation, and then find it experimentally.
+
+The simplest way to estimate $\alpha$ is to take $D\to0$ at $D_{gb}=\operatorname{const}$ and find $D_{eff}$ for some simple three-dimensional configuration of the polycrystal. As an example, take a polycrystal consisting of cubic single crystals of size $a$ separated by boundaries of thickness $\delta a/3$. The effective diffusion coefficient can be estimated as the diffusion coefficient along one of the axes of the system (fortunately, it is the same along all three axes).
+
+\qbox{B1}{What will the coefficient $\alpha$ be in such a structure?}{0.40}
+
+\textbf{Note:} you do not have to solve this question to proceed to the numerical simulation.
+
+Let us check the validity of the estimate using the program. The program simulates an arbitrary polycrystalline structure. In Parts \textbf{B} and \textbf{C} the program takes input values in relative units such that $a,D=1$, and the unit of time is $D/a^2$. You can adjust the diffusion coefficient at the boundary $D_{gb}$, the simulation time $t$ and the relative volume of the boundaries $\delta$.
+
+\textbf{Note:} when doing the next question, take as known that the distribution of the particle concentration $c$ over the penetration depth $z$ in the case of a homogeneous crystal with diffusion coefficient $D_{eff}$ would have the form:\[c(z)=\frac{N_0}{4\sqrt{\pi D_{eff}t}}\exp\left[-\frac{z^2}{4D_{eff}t}\right].\]
+
+\qbox{B2}{By simulating diffusion in the polycrystal for $t\in[2;5]$, $D_{gb}/D\in[2;5]$, $\delta\in[0.005;0.05]$, obtain the experimental value of $\alpha$. Compare it with the result of \textbf{B1}.}{2.00}
+
+\textbf{Note:} As a result of the program's work, the dependence of the logarithm of the mean concentration $\ln\bar c$ of impurity particles on the square of the penetration depth $z^2$ is written to the file Bavg.csv. This dependence can be analysed using the program B.nb.
+
+Finally, it should be noted that the coefficient $\alpha$ depends on the dimensionality of the space in which diffusion takes place.
+
+\parthead{Part C. Type B kinetics (5 points)}
+\noindent\begin{minipage}[t]{0.58\textwidth}
+\hspace*{15pt}In the previous parts of the problem we considered the type of diffusion in which the characteristic diffusion lengths are much larger than the size of the inhomogeneities in the polycrystal. However, this is not the only diffusion regime that can be observed in a polycrystal. If the diffusion lengths are much larger than the width of the grain boundaries of the polycrystal and much smaller than the size of the grains themselves, type B kinetic diffusion is obtained.
+
+\hspace*{15pt}The main distinctive characteristic of this type of diffusion is that the logarithm of the mean concentration $\bar c$ depends on the depth $z$ not quadratically, but to the power $6/5$. This value cannot be derived analytically at all, but it is observed so well in experiment that the presence of such a dependence is used as an indicator of the quality of the experimental setup! Despite this ``non-analyticity'', the parameters of the dependence $\ln\bar c(z^{6/5})$ enter empirical relations with rather precisely known parameters. The rest of the problem is devoted to the study of type B diffusion and the relations that arise there.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}\centering
+\includegraphics[width=170pt]{figs/img4.jpg}
+
+\small Fig.\,5. Diffusion concentration distributions in the type B kinetic regime for different boundary conditions (a --- constant concentration at the boundary, b --- constant number of particles in the system). A linear dependence $\ln\bar c(z^{6/5})$ is observed in both cases
+\end{minipage}
+
+\vspace{6pt}
+Although the linear dependence $\ln c(z^{6/5})$ cannot be obtained analytically, the parameters of this dependence are uniquely expressed through the input parameters of the problem (from physical considerations, through the dimensionless variables $\delta$, $D_{gb}/D$ and $Dt/a^2$, where $a^3$ is the volume of one grain of the polycrystal). One can write:\[\cfrac{\mathrm d\ln c}{\mathrm dz^{6/5}}=-C\delta^\xi a^\psi\left[\cfrac{D_{gb}}D\right]^\eta\left[\cfrac{Dt}{a^2}\right]^\zeta.\]Here $C$ is a numerical coefficient $\sim10^0$.
+
+\qbox{C1}{What can be said about the coefficients without resorting to numerical simulation? Find all the values of the coefficients that can be determined a priori.}{0.40}
+
+\qbox{C2}{By numerical simulation, find the remaining coefficients. Carry out measurements in the range $t\in[0.005;0.200]$, $D_{gb}/D\in[5;50]$, $\delta\in[0.02;0.20]$.}{4.00}
+
+As a result of the program's work, the dependence of the logarithm of the mean concentration $\ln\bar c$ of impurity particles on the power of the penetration depth $z^{6/5}$ is written to the file Cavg.csv, and the dependence of the logarithm of the concentration $\ln c$ on the power of the penetration depth $z^{6/5}$ and on the coordinate $y$, measured along the surface of the solid, is written to the file Cmap.csv. These dependences can be analysed using the program C.nb.
+
+\qbox{C3}{Find the value of $C$ as accurately as possible.}{0.60}
+
+\parthead{Appendix No.\,1}
+\noindent The software for solving the problem is in the ISPhO folder. The programs you will need are
+\begin{itemize}
+\item A.exe
+\item B.exe
+\item C.exe
+\item InteractiveBuffer.nb
+\item B.nb
+\item C.nb
+\end{itemize}
+The first three programs are used for simulation, the other three for visualizing and processing the obtained data.
+
+\textbf{Working with .exe}
+
+Files with the extension .exe provide a command-line interface. When started, the programs ask for a set of input parameters:
+\begin{itemize}
+\item A.exe is used in Part \textbf{A.} The program asks for the simulation time, the crystal temperature and the number of repetitions of the simulation. Time and temperature are measured in arbitrary units. \textbf{The activation energy must be given in the same units!} Increasing the number of repetitions and the simulation time increases the accuracy of the results, but may take quite a long time. It is strongly recommended to first run the simulation with small values of these parameters.
+\item B.exe is used in Part \textbf{B.} The program asks for the simulation time, the relative diffusion coefficient of the impurity at the grain boundaries of the polycrystal and the relative volume of the boundaries. Usually the simulation runs fairly quickly.
+\item C.exe is used in Part \textbf{C.} The program asks for the same set of parameters, but requires \textbf{orders of magnitude} more time, since it simulates the effect on considerably smaller scales. It may be worth \textbf{planning} the measurements in this part.
+\end{itemize}
+\textbf{All programs display the expected simulation time. It may differ from the real one depending on the characteristics of your computer.}
+
+\textbf{Do not delete or edit the generated .csv files!}
+
+\textbf{Working with .nb}
+
+To visualize and process the results quickly and conveniently, programs with the extension .nb (so-called ``\textbf{notebooks}'') are used, which run on the Wolfram Mathematica computer algebra package.
+\begin{itemize}
+\item InteractiveBuffer.nb is a simple program that can remember the points entered into it, plot them and draw a least-squares straight line through them. The program exists as an ``applied tool'' for solving the problem.
+\item B.nb is a tool that allows you to load the current simulation results from Part \textbf{B}, plot the dependence $\ln\bar c(z^2)$ for them and fit it in accordance with the requirements of the problem.
+\item C.nb is a tool that allows you to load the current simulation results from Part \textbf{C}, plot the dependence $\ln\bar c(z^{6/5})$ for them and fit it in accordance with the requirements of the problem. It also allows you to plot a detailed concentration distribution at the boundary of the polycrystalline grains.
+\end{itemize}
+\textbf{ATTENTION! Although it is technically possible to change the source code in the .nb files, doing so is strongly discouraged! If you break the source code, no help in restoring the initial state will be provided!}
+
+\parthead{Appendix No.\,2}
+\noindent\textbf{Example of working with InteractiveBuffer.nb}
+
+To make working with Wolfram Mathematica easier for the participants of the olympiad, this appendix gives a step-by-step guide to working with one of the programs, InteractiveBuffer.nb.
+
+After opening the file, its contents should appear on the screen (the details of the layout may look different depending on the version of WM):
+
+\phimg[375pt]{figs/img5.png}
+
+Click anywhere in the code cell and press Shift+Enter. This executes the code in the cell. A new cell will appear below, which will look as follows:
+
+\phimg[375pt]{figs/img6.png}
+
+This is the interactive buffer, which you can work with when solving the problem. You can enter the coordinates $x$ and $y$ in the \textbf{interactive input fields}. If you then press the Add point button, these values are added to the buffer:
+
+\phimg[300pt]{figs/img7.png}
+
+If a wrong point has been added to the buffer, the program lets you delete the last point in the buffer. To do this, press the Remove last point button:
+
+\phimg[300pt]{figs/img8.png}
+
+To clear the buffer completely, press Clear data:
+
+\phimg[300pt]{figs/img9.png}
+
+After filling the buffer with the required points, evaluate the cell in the second section. The result will look as follows:
+
+\phimg[375pt]{figs/img10.png}
+
+When the Plot \& fit button is pressed, the program plots the points from the buffer and calculates the linear regression coefficients for them. An example of buffer contents and the corresponding fitting result:
+
+\phimg[330pt]{figs/img11.png}
+
+The other .nb files look and work in a similar way, and are provided with comments and an intuitive interface.
+
+\end{document}

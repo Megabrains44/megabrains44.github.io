@@ -1,0 +1,383 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Atmospheric Electricity}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Recharging of raindrops (4.6 points)}
+\qbox{A1}{Let a conducting sphere of radius $R$ carrying a charge $Q$ be placed in a uniform electrostatic field of strength $\vec{E}_0$. Determine the total electric field strength $\vec{E}$ at a point with radius vector $\vec{r}$ relative to the centre of the sphere, located outside the sphere. Express the answer in terms of $Q$, $\vec{E}_0$, $R$, $\varepsilon_0$ and $\vec{r}$.}{0.80}
+Consider first an uncharged sphere placed in a uniform field of strength $\vec{E}_0$. Inside the sphere the electric field strength is zero, and outside it is the superposition of the electric field of strength $\vec{E}_0$ and the field of an electric dipole with dipole moment $\vec{p}$ at its centre:
+
+\[\vec{E}=\vec{E}_0+\cfrac{1}{4\pi\varepsilon_0}\left(\cfrac{3\bigl(\vec{p}\cdot\vec{r}\bigr)\vec{r}}{r^5}-\cfrac{\vec{p}}{r^3}\right){.}\]The dipole moment can be determined from the condition that the tangential component of the electric field strength vanishes at every point of the surface of the sphere:
+
+\[\bigl[\vec{E}\times\vec{r}\bigr]=0\Rightarrow \vec{p}=4\pi\varepsilon_0R^3\vec{E}_0{.}\]Thus, in this setup:
+
+\[\vec{E}=\vec{E}_0\left(1-\cfrac{R^3}{r^3}\right)+\cfrac{3\bigl(\vec{E}_0\cdot\vec{r}\bigr)\vec{r}}{r^2}\cfrac{R^3}{r^3}{.}\]If the sphere carries a charge $Q$ and we add to the distribution found above this charge $Q$ distributed uniformly over the surface, the electric field inside the sphere remains zero, as does its tangential component on the surface of the sphere.
+
+Adding the electric field of a sphere uniformly charged over its surface, we obtain:
+
+\ans{\[\vec{E}=\vec{E}_0\left(1-\cfrac{R^3}{r^3}\right)+\cfrac{3\bigl(\vec{E}_0\cdot\vec{r}\bigr)\vec{r}}{r^2}\cfrac{R^3}{r^3}+\cfrac{Q\vec{r}}{4\pi\varepsilon_0r^3}{.}\]}
+
+\qbox{A2}{Let $\theta$ be the angle between the direction of the electrostatic field vector $\vec{E}_0$ and the radius vector $\vec{r}$ of some point of the surface of the sphere relative to its centre.
+
+Determine the projection of the electric field strength $E_n(\theta)$ on the direction of the normal. Express the answer in terms of $Q$, $E_0$, $R$, $\varepsilon_0$ and $\theta$.}{0.40}
+For $R=r$ we obtain:
+
+\[\vec{E}=\cfrac{Q\vec{r}}{4\pi\varepsilon_0R^3}+\cfrac{3\bigl(\vec{E}_0\cdot\vec{r}\bigr)\vec{r}}{R^2}{.}\]Projecting on the direction of the normal vector, we obtain:
+
+\ans{\[E_n=\cfrac{Q}{4\pi\varepsilon_0R^2}+3E_0\cos\theta\]}
+
+\qbox{A3}{For what values of the charge $Q$ of the sphere can the quantity $E_n$ vanish? Express the answer in terms of $E_0$, $\varepsilon_0$ and $R$.}{0.20}
+The condition that the component of the electrostatic field $E_n$ vanishes can be written as:
+
+\[Q=-12\pi\varepsilon_0R^2E_0\cos\theta{.}\]Since $\cos\theta\in[-1;1]$, we have:
+
+\ans{\[Q\in\bigl[-12\pi R^2\varepsilon_0E_0;12\pi R^2\varepsilon_0E_0\bigr]{.}\]}
+
+\qbox{A4}{Let the charge of the sphere be $Q$. At what value of the angle $\theta_0$ does the component of the field strength $E_n(\theta_0)$ vanish? Express the answer in terms of $Q$, $E_0$, $\varepsilon_0$ and $R$.
+
+Determine also for which values of the angle $\theta$ negative ions reach the surface of the sphere, and for which positive ones. Express the answers in terms of $\theta_0$.}{0.50}
+$E_n$ vanishes at the angle $\theta_0$ equal to:
+
+\ans{\[\theta_0=\arccos\left(-\cfrac{Q}{12\pi R^2\varepsilon_0E_0}\right){.}\]}
+
+Positive ions reach the surface of the sphere for $E_n{<}0$, and negative ones for $E_n{>}0$. Thus:
+
+\ans{Negative ions reach the surface of the sphere for $\theta\in[0,\theta_0]$;
+
+Positive ions reach the surface of the sphere for $\theta\in[\theta_0,\pi]$.}
+
+\qbox{A5}{Determine the total time derivative of the charge of the sphere $dQ/dt$. Express the answer in terms of $Q$, $E_0$, $\varepsilon_0$, $R$, $\sigma_+$, $\sigma_-$ and, if necessary, $\theta_0$.}{1.00}
+Taking into account the regions determined in the previous question, $dQ/dt$ is given by:
+
+\[\cfrac{dQ}{dt}=\cfrac{dQ_-}{dt}+\cfrac{dQ_+}{dt}{,}\]where $dQ_+/dt$ and $dQ_-/dt$ denote the currents flowing onto the surface of the sphere due to positive and negative ions, respectively.
+
+For $dQ_+/dt$ and $dQ_-/dt$ we have:
+
+\[\cfrac{dQ_-}{dt}=-\sigma_-\int\limits_{0}^{\theta_0}E_n(\theta)\cdot2\pi R^2\sin\theta d\theta\qquad \cfrac{dQ_+}{dt}=-\sigma_+\int\limits_{\theta_0}^{\pi}E_n(\theta)\cdot 2\pi R^2\sin\theta d\theta{.}\]Let us find $dQ_-/dt$:
+
+\[\cfrac{dQ_-}{dt}=-\sigma_-\int\limits_{0}^{\theta_0}E_n(\theta)\cdot2\pi R^2\sin\theta d\theta=-\sigma_-\int\limits_{0}^{\theta_0}\left(\cfrac{Q}{2\varepsilon_0}+6\pi R^2R_0\cos\theta\right)\sin\theta d\theta{,}\]or:
+
+\[\cfrac{dQ_-}{dt}=-\sigma_-\left(\cfrac{Q(1-\cos\theta_0)}{2\varepsilon_0}+3\pi R^2E_0\sin^2\theta_0\right){.}\]Similarly for $dQ_+/dt$:
+
+\[\cfrac{dQ_+}{dt}=-\sigma_+\int\limits_{\theta_0}^{\pi}E_n(\theta)\cdot 2\pi R^2\sin\theta d\theta=-\sigma_+\int\limits_{\theta_0}^{\pi}\left(\cfrac{Q}{2\varepsilon_0}+6\pi R^2E_0\cos\theta\right)\sin\theta d\theta{,}\]or:
+
+\[\cfrac{dQ_+}{dt}=-\sigma_+\left(\cfrac{Q(1+\cos\theta_0)}{2\varepsilon_0}-3\pi R^2E_0\sin^2\theta_0\right){.}\]Adding, we find:
+
+\ans{\[\cfrac{dQ}{dt}=-\cfrac{Q(\sigma_++\sigma_-)}{2\varepsilon_0}+(\sigma_+-\sigma_-)\left(3\pi R^2E_0\sin^2\theta_0-\cfrac{Q\cos\theta_0}{2\varepsilon_0}\right){.}\]}
+
+\qbox{A6}{Determine the stationary charge of the sphere $Q_0$ at which it remains constant in time. Express the answer in terms of $E_0$, $\varepsilon_0$, $R$, $\sigma_+$ and $\sigma_-$.}{0.80}
+In the stationary regime $dQ/dt=0$, whence we have:
+
+\[-\cfrac{Q_0(\sigma_++\sigma_-)}{2\varepsilon_0}+(\sigma_+-\sigma_-)\left(3\pi R^2E_0\sin^2\theta_0-\cfrac{Q_0\cos\theta_0}{2\varepsilon_0}\right)=0{.}\]Substituting $\theta_0$, we obtain:
+
+\[-\cfrac{Q_0(\sigma_++\sigma_-)}{2\varepsilon_0}+(\sigma_+-\sigma_-)\left(3\pi R^2E_0-\cfrac{Q^2_0}{48\pi\varepsilon^2_0R^2E_0}+\cfrac{Q^2_0}{24\pi\varepsilon^2_0R^2E_0}\right)=0{,}\]or:
+
+\[Q^2_0-Q_0\cfrac{24\pi R^2\varepsilon_0E_0(\sigma_++\sigma_-)}{(\sigma_+-\sigma_-)}+144\pi^2R^4\varepsilon^2_0E^2_0=0{.}\]For the roots of the quadratic equation we have:
+
+\[Q_0=\cfrac{12\pi R^2\varepsilon_0E_0}{\sigma_+-\sigma_-}\left(\sigma_++\sigma_-\pm\sqrt{(\sigma_++\sigma_-)^2-(\sigma_+-\sigma_-)^2}\right){,}\]or:
+
+\[Q_0=\cfrac{12\pi R^2\varepsilon_0E_0(\sqrt{\sigma_+}\pm\sqrt{\sigma_-})^2}{\sigma_+-\sigma-}=12\pi R^2\varepsilon_0E_0\left(\cfrac{\sqrt{\sigma_+}+\sqrt{\sigma_-}}{\sqrt{\sigma_+}-\sqrt{\sigma_-}}\right)^{\pm1}{.}\]Taking into account that $Q{<}12\pi R^2\varepsilon_0E_0$, we choose the root with the minus sign:
+
+\ans{\[Q_0=12\pi R^2\varepsilon_0E_0\left(\cfrac{\sqrt{\sigma_+}-\sqrt{\sigma_-}}{\sqrt{\sigma_+}+\sqrt{\sigma_-}}\right){.}\]}
+
+\qbox{A7}{For small values of $\Delta{Q}$ the dependence $\dot{Q}(\Delta{Q})$ can be represented as: \[\dot{Q}\approx A\Delta{Q}{.}\] Express $A$ in terms of $\sigma_+$, $\sigma_-$ and $\varepsilon_0$.
+
+Is the found value of the charge $Q_0$ stable? Justify your answer.}{0.60}
+The expression for $\dot{Q}$ can be written in the following form:
+
+\[\dot{Q}=aQ^2-bQ+c{.}\]Expanding near $Q=Q_0$, we obtain:
+
+\[\dot{Q}=a(Q_0+\Delta{Q})^2-b(Q_0+\Delta{Q})+c\approx -(b-2aQ_0)\Delta{Q}{.}\]Let us substitute $a$, $b$ and $Q_0$:
+
+\[\dot{Q}\approx -\left(\cfrac{\sigma_++\sigma_-}{2\varepsilon_0}-\cfrac{(\sigma_+-\sigma_-)Q_0}{24\pi R^2\varepsilon^2_0E_0}\right)\Delta{Q}{,}\]or:
+
+\[\dot{Q}=-\cfrac{1}{2\varepsilon_0}\left(\sigma_++\sigma_--\left(\sqrt{\sigma_+}-\sqrt{\sigma_-}\right)^2\right)\Delta{Q}=-\cfrac{\sqrt{\sigma_+\sigma_-}}{\varepsilon_0}\Delta{Q}{.}\]Thus:
+
+\ans{\[A=-\cfrac{\sqrt{\sigma_+\sigma_-}}{\varepsilon_0}{.}\]}
+
+Since $A{<}0$:
+
+\ans{The value of the charge $Q_0$ is stable.}
+
+\qbox{A8}{Obtain the dependence of the deviation of the charge of the sphere $\Delta{Q}$ on time $t$. Express the answer in terms of $\Delta{Q}_0$, $\varepsilon_0$, $\sigma_+$, $\sigma_-$ and $t$. Show also that the form of the time dependence is determined only by the product $\sigma_+\sigma_-$.}{0.30}
+To find the dependence $\Delta{Q}(t)$ we separate the variables:
+
+\[\cfrac{dQ}{\Delta{Q}}=-\cfrac{\sqrt{\sigma_+\sigma_-}dt}{\varepsilon_0}{.}\]Integrating, we find:
+
+\ans{\[\Delta{Q}(t)=\Delta{Q}_0\exp\left(-\cfrac{\sqrt{\sigma_+\sigma_-}t}{\varepsilon_0}\right){.}\]}
+
+\parthead{Part B. Onset of a corona discharge at a tip (2.4 points)}
+\qbox{B1}{Determine the electrostatic field strength vector $\vec{E}$ in the region of intersection of the isolated ellipsoids. Express the answer in terms of $\rho$, $\vec{l}$, $\varepsilon_0$ and $A$.}{0.50}
+The coordinate $z_+$ relative to the centre of the positively charged ellipsoid equals $z-l$, while the coordinates $y_+$ and $z_+$ are equal to the coordinates $y$ and $z$, respectively.
+
+Hence:
+
+\[\vec{E}=\cfrac{\rho}{\varepsilon_0}\left(A(z_+-z)\vec{e}_z+B(y_+-y)\vec{e}_y+B(x_+-x)\vec{e}_x\right){.}\]Substituting the relations between the coordinates, we obtain:
+
+\[\vec{E}=-\cfrac{\rho Al\vec{e}_z}{\varepsilon_0}{,}\]or:
+
+\ans{\[\vec{E}=-\cfrac{\rho A\vec{l}}{\varepsilon_0}{.}\]}
+
+\qbox{B2}{Consider an isolated ellipsoid uniformly polarized along the $z$ axis.
+
+Let the electrostatic field strength inside the ellipsoid be $\vec{E}$. Determine the polarization vector of the ellipsoid $\vec{P}$. Express the answer in terms of $\vec{E}$, $\varepsilon_0$ and $A$.}{0.30}
+In the limit, the quantity $\rho\vec{l}$ is by definition the polarization vector $\vec{P}$. Thus:
+
+\[\vec{E}=-\cfrac{A\vec{P}}{\varepsilon_0}{.}\]Thus:
+
+\ans{\[\vec{P}=-\cfrac{\varepsilon_0\vec{E}}{A}{.}\]}
+
+\qbox{B3}{Determine the polarization vector $\vec{P}$ of the ellipsoid. Express the answer in terms of $\vec{E}_0$, $\varepsilon_0$ and $A$.
+
+Determine also the maximum surface charge density $\sigma_{max}$ on the surface of the ellipsoid. Express the answer in terms of $P$.}{0.30}
+When a conducting ellipsoid is placed in a uniform electric field, the electric field strength inside the ellipsoid must be zero. This is achieved if the strength of the ellipsoid's own electric field is $\vec{E}=-\vec{E}_0$; all the boundary conditions are then satisfied automatically.
+
+Thus:
+
+\ans{\[\vec{P}=\cfrac{\varepsilon_0\vec{E}_0}{A}{.}\]}
+
+The surface charge density $\sigma$ is given by:
+
+\[\sigma=\vec{P}\cdot\vec{n}{,}\]where $\vec{n}$ is the outward normal vector to the surface of the conductor.
+
+The maximum value is reached where the polarization vector is directed along the normal vector, i.e.\ at the apex of the ellipsoid.
+
+Thus:
+
+\ans{\[\sigma_{max}=P{.}\]}
+
+\qbox{B4}{Express the total component of the electrostatic field strength $E_n$ at the surface of the conductor in terms of the surface charge density $\sigma$ and $\varepsilon_0$.
+
+Determine the maximum electrostatic field strength $E_{max}$ at the surface of the ellipsoid. Express the answer in terms of $E_0$ and $A$.}{0.40}
+We use Gauss's theorem for the electrostatic field strength. As the Gaussian surface we choose a cylinder whose bases are parallel to the surface of the conductor. The bases are located infinitely close to the surface of the conductor, one of them inside the conductor and the other outside.
+
+We obtain:
+
+\[\oint_S\vec{E}\cdot d\vec{S}=(\vec{E}_n-0)dS=\cfrac{q}{\varepsilon_0}=\cfrac{\sigma dS}{\varepsilon_0}\Rightarrow E_n=\cfrac{\sigma}{\varepsilon_0}{.}\]Thus, the electric field at the surface of the conductor is directly proportional to the surface charge density and, accordingly, is maximal at the point where it equals $\sigma_{max}$:
+
+\[E_{max}=\cfrac{\sigma_{max}}{\varepsilon_0}=\cfrac{P}{\varepsilon_0}{.}\]Substituting $P$, we find:
+
+\ans{\[E_{max}=\cfrac{E_0}{A}{.}\]}
+
+\qbox{B5}{The answer sheets contain a figure in which a point dipole is located above an infinite conducting plane, its dipole moment directed perpendicular to the plane. In the answer sheets, draw the electrostatic image of the dipole in the conducting plane.
+
+Using the obtained result, draw in the answer sheets the electrostatic image of half of a uniformly polarized ellipsoid of revolution whose equatorial cross-section is in contact with the conducting plane.}{0.40}
+It is known that the electrostatic image of a point charge $q$ in a plane is located at the same distance from the plane as the charge $q$ and carries the charge $-q$. Let us use this to obtain the electrostatic image of a point dipole in the plane.
+
+Since the image of the charge farther from the plane is also farther away and changes sign, the dipole moment keeps not only its magnitude but also its direction:
+
+\phimg[183pt]{sfigs/img1.png}
+
+Using this fact, it becomes clear that the electrostatic image of half of a uniformly polarized ellipsoid in a conducting plane completes it to a whole ellipsoid:
+
+\ans{\phimg[182pt]{sfigs/img2.png}}
+
+\qbox{B6}{Show that the expression for the maximum electrostatic field strength $E_{max}$ coincides with the expression found in question $\mathrm{B4}$, and find its numerical value. Is the electrostatic field strength $E_0$ sufficient for air breakdown at any point of space, if breakdown occurs at a field strength of $E_\text{br}=30~\text{kV}/\text{cm}$?}{0.50}
+If the electrostatic field of the plane is $\vec{E}_0$, then the charge distribution in which the original half of the ellipsoid is uniformly polarized and the electrostatic image of the ellipsoid completes it to a whole one satisfies all the boundary conditions, since the electrostatic field strength of the ellipsoid is perpendicular to the flat surface at every point of it. By the uniqueness theorem for electrostatic problems, this charge distribution is the only correct one.
+
+Thus:
+
+\ans{\[E_{max}=\left(\cfrac{a}{b}\right)^2\cfrac{E_0}{\ln\cfrac{2a}{b}-1}\approx 7.4\cdot 10^{12}~\text{V}/\text{m}{.}\]}
+
+\ans{The field strength $E_0$ is sufficient for air breakdown.}
+
+\parthead{Part C. Extracting electricity from the atmosphere (1.6 points)}
+\qbox{C1}{Taking the potential of the sphere equal to the potential at the Earth's surface, i.e.\ zero, determine the charge $q_0$ of the sphere. Express the answer in terms of $\varepsilon_0$, $E_0$, $R_0$ and $h$.}{0.30}
+The potential at the surface of the sphere must be zero.
+
+Since the influence of the wire can be neglected, we obtain:
+
+\[\Delta\varphi=E_0h+\cfrac{kq}{R_0}=0{,}\]whence:
+
+\ans{\[q=-4\pi\varepsilon_0R_0hE_0{.}\]}
+
+\qbox{C2}{Determine the current $I$ flowing from the atmosphere into the sphere, if the conductivity of air in the whole atmosphere can be taken equal to $\sigma_0$. Express the answer in terms of $E_0$, $R_0$, $h$, $\varepsilon_0$ and $\sigma_0$.}{0.40}
+We use Ohm's law in differential form:
+
+\[\vec{j}=\sigma_0\vec{E}{.}\]Since the surface is spherical, we have:
+
+\[I=-4\pi R^2_0j=-4\pi R^2_0\sigma_0E{.}\]For the electric field we have:
+
+\[E=\cfrac{q}{4\pi\varepsilon_0R^2_0}=-\cfrac{E_0h}{R_0}{,}\]whence:
+
+\ans{\[I=4\pi R_0h\sigma_0E_0{.}\]}
+
+\qbox{C3}{Write down the expression for the condition that the potential of the sphere is zero. The equation may contain $E_0$, $h$, $q_0$, $q$, $R_0$ and $R$.}{0.30}
+The potential at the centre of the sphere is the sum of the potential of the Earth's electrostatic field and the potentials of the spherical surfaces:
+
+\[\varphi(h)-\varphi(0)=E_0h+\cfrac{kq_0}{R_0}+\cfrac{kq}{R}=0{.}\]Thus:
+
+\ans{\[E_0h+\cfrac{1}{4\pi\varepsilon_0}\left(\cfrac{q_0}{R_0}+\cfrac{q}{R}\right)=0{.}\]}
+
+\qbox{C4}{From the condition that the current $I$ crossing a spherical surface inside and outside the ionized layer is the same, obtain an equation relating the charges $q_0$ and $q$. The equation may also contain the conductivities $\sigma_0$ and $\sigma$.}{0.30}
+In the ionized region we have:
+
+\[I=-4\pi R^2\sigma E_{in}=-\cfrac{q_0\sigma}{\varepsilon_0}{.}\]Outside the ionized layer we have:
+
+\[I=-4\pi R^2\sigma_0E_{out}=-\cfrac{(q_0+q)\sigma_0}{\varepsilon_0}{.}\]Equating, we obtain:
+
+\ans{\[(q_0+q)\sigma_0=q_0\sigma{.}\]}
+
+\qbox{C5}{Determine the current $I$ flowing from the atmosphere into the sphere in this case. Express the answer in terms of $E_0$, $R_0$, $R$, $h$, $\varepsilon_0$, $\sigma_0$ and $\sigma$.}{0.20}
+Let us determine the charge $q_0$:
+
+\[E_0h=-\cfrac{1}{4\pi\varepsilon_0}\left(\cfrac{q_0}{R_0}+\cfrac{q}{R}\right)=-\cfrac{q_0}{4\pi\varepsilon_0R_0}\left(1+\cfrac{R_0}{R}\left(\cfrac{\sigma}{\sigma_0}-1\right)\right){,}\]whence:
+
+\[q_0=-\cfrac{4\pi\varepsilon_0R_0hE_0}{1+\cfrac{R_0}{R}\left(\cfrac{\sigma}{\sigma_0}-1\right)}{.}\]Substituting into the expression for $I$, we find:
+
+\ans{\[I=\cfrac{4\pi R_0h\sigma E_0}{1+\cfrac{R_0}{R}\left(\cfrac{\sigma}{\sigma_0}-1\right)}{.}\]}
+
+\qbox{C6}{Show that for $R\approx R_0$ the approximate expression for the current $I$ turns into the expression corresponding to the absence of the ionized layer.}{0.10}
+For $R\approx R_0$ and $\sigma\gg\sigma_0$ we obtain:
+
+\ans{\[I\approx 4\pi Rh\sigma_0E_0{.}\]}
+
+\parthead{Part D. Lightning propagation channel (2.4 points)}
+\qbox{D1}{Determine the drift speed $u$ of the electrons. Express the answer in terms of $e$, $E$, $\lambda$, $m$ and $\overline{v}_\text{th}$.}{0.20}
+Within the given model:
+
+\[u=\cfrac{a\tau}{2}{.}\]For $a$ and $\tau$ we have:
+
+\[a=\cfrac{eE}{m}\qquad \tau=\cfrac{\lambda}{\overline{v}_\text{th}}{,}\]whence:
+
+\ans{\[u=\cfrac{eE\lambda}{2m\overline{v}_\text{th}}{.}\]}
+
+\qbox{D2}{From the energy balance, determine the mean loss of kinetic energy $\overline{\Delta{W}}$ of an electron in a collision with air molecules. Express the answer in terms of $e$, $E$, $\lambda$, $m$ and $\overline{W}$.}{0.40}
+On average, in one collision a particle loses energy $\Delta{W}$, and this happens once per time $\tau$. Then the mean power of the energy losses of the particle must be balanced by the work of the electrostatic field:
+
+\[\overline{\Delta{W}}=eEu\tau{.}\]Substituting $u$ and $\tau$, we obtain:
+
+\[\overline{\Delta{W}}=\cfrac{e^2E^2\lambda^2}{2m\overline{v}^2_\text{th}}{,}\]or:
+
+\ans{\[\overline{\Delta{W}}=\cfrac{(eE\lambda)^2}{4\overline{W}}{.}\]}
+
+\qbox{D3}{Obtain the exact expression for $\overline{\Delta{W}}/\overline{W}$. Express the answer in terms of $m$ and $M$. Simplify your answer taking into account $m\ll{M}$.}{1.00}
+We use the method of velocity vector diagrams. Since the heavy ion of mass $M$ is initially at rest, the velocity of the centre of mass of the system $v_c=mv/(m+M)$ is equal to the velocity of the heavy ion relative to the centre of mass.
+
+Then, if immediately after the collision the velocity of the heavy ion relative to the centre of mass makes an angle $\varphi$ with the velocity of the incident electron, in the laboratory frame the speed of the heavy ion is:
+
+\[v_M=2v_C\cos(\varphi/2){,}\]whence for the kinetic energy $K_M$ of the heavy ion in the laboratory frame we find:
+
+\[K_M=2Mv^2_C\cos^2(\varphi/2)=\cfrac{Mm^2v^2(1+\cos\varphi)}{(m+M)^2}{.}\]Let us average as indicated in the problem statement:
+
+\[\overline{\Delta W}=\cfrac{Mm^2v^2}{4\pi(m+M)^2}\int\limits_{0}^{\pi}(1+\cos\varphi)\cdot 2\pi\sin\varphi d\varphi=\cfrac{Mm^2v^2}{(m+M)^2}{.}\]Taking into account that $W=mv^2/2$, we find:
+
+\ans{\[\cfrac{\overline{\Delta{W}}}{\overline{W}}=\cfrac{2Mm}{(M+m)^2}\approx\cfrac{2m}{M}{.}\]}
+
+\qbox{D4}{Determine the stationary value of the kinetic energy of the thermal motion of the electrons $\overline{W}$ and the rate of formation of the spark channel $u$. Express the answers in terms of $m$, $M$, $e$, $E$ and $\lambda$. Calculate the obtained values.}{0.80}
+We use the expressions for $\Delta{W}$ obtained in questions $\mathrm{B2}$ and $\mathrm{B3}$:
+
+\[\overline{\Delta{W}}=\cfrac{2m\overline{W}}{M}=\cfrac{(eE\lambda)^2}{4\overline{W}}{,}\]whence:
+
+\ans{\[\overline{W}=\cfrac{1}{2}\sqrt{\cfrac{M}{2m}}eE\lambda\approx 4.2\cdot 10^{-17}~\text{J}{.}\]}
+
+We use the expression for $u$:
+
+\[u=\cfrac{eE\lambda}{2m\overline{v}_\text{th}}=\cfrac{eE\lambda}{2\sqrt{2Wm}}{.}\]Substituting the expression for $W$, we find:
+
+\ans{\[u=\cfrac{1}{2}\sqrt{\cfrac{eE\lambda\sqrt{2}}{\sqrt{Mm}}}\approx 27.6~\text{km}/\text{s}{.}\]}
+
+\end{document}

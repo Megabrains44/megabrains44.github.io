@@ -1,6 +1,5 @@
 import argparse
 import json
-import os
 import re
 from pathlib import Path
 
@@ -48,6 +47,40 @@ def gather_section_files(root_path: Path, section: str):
         for entry in sorted(year_path.iterdir()):
             if not entry.is_file():
                 continue
+
+            if section.endswith('-new'):
+                new_match = re.match(r'^RuPhO-[WXY]_\d{4}_(.+?)(?:_(solution))?(?:_(answer_sheet))?_en(?:\.pdf|\.tex)?$', entry.name, flags=re.IGNORECASE)
+                if not new_match:
+                    continue
+
+                label = new_match.group(1)
+                item = items.setdefault(label, {
+                    'key': label,
+                    'label': label,
+                    'problem': None,
+                    'solution': None,
+                    'problem_tex': None,
+                    'solution_tex': None,
+                    'figures': None,
+                    'answer_sheet': None,
+                })
+                relative_path = f'{section}/{year}/{entry.name}'
+                lower_name = entry.name.lower()
+
+                if lower_name.endswith('_solution_en.pdf'):
+                    item['solution'] = relative_path
+                elif lower_name.endswith('_answer_sheet_en.pdf'):
+                    item['answer_sheet'] = relative_path
+                elif lower_name.endswith('_solution_en.tex'):
+                    item['solution_tex'] = relative_path
+                elif lower_name.endswith('_en.pdf'):
+                    item['problem'] = relative_path
+                elif lower_name.endswith('_en.tex'):
+                    item['problem_tex'] = relative_path
+                elif lower_name.endswith('_figs.zip'):
+                    item['figures'] = relative_path
+                continue
+
             result = parse_pdf_filename(entry.name)
             if result is None:
                 continue
@@ -97,9 +130,9 @@ def write_js_bundle(path: Path, data):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Generate rupho site data from rupho-x, rupho-y, and rupho-w folders.')
-    parser.add_argument('--root', default='.', help='Repository root path containing rupho-x, rupho-y, rupho-w.')
-    parser.add_argument('--sections', default='rupho-x,rupho-y,rupho-w', help='Comma-separated section directories to process.')
+    parser = argparse.ArgumentParser(description='Generate rupho site data from all Rupho folders.')
+    parser.add_argument('--root', default='.', help='Repository root path containing Rupho folders.')
+    parser.add_argument('--sections', default='rupho-x,rupho-y,rupho-w,rupho-w-new,rupho-x-new,rupho-y-new', help='Comma-separated section directories to process.')
     parser.add_argument('--json-out', default='assets/rupho-data.json', help='Output JSON file path.')
     parser.add_argument('--js-out', default='assets/rupho-data.js', help='Output JS bundle path.')
     args = parser.parse_args()

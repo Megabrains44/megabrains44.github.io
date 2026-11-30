@@ -1,0 +1,343 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Lamp and Photodiode}
+\end{center}
+\vspace{13.4pt}
+
+\noindent\textbf{\textit{Equipment:}}
+\begin{enumerate}
+\item Oscilloscope
+\item AC generator
+\item DC power supply (2 pcs.)
+\item Multimeter
+\item Incandescent lamp in a holder
+\item Resistor $1~\Omega$
+\item Photodiode in a housing, connected in series with a $1~\mathrm{M}\Omega$ resistor
+\item BNC--crocodile clip wires (3 pcs.)
+\item Banana--crocodile clip wires (6 pcs.)
+\item Stand with two clamps
+\item Ruler $50~\mathrm{cm}$
+\item Black cardboard base
+\item Laptop
+\end{enumerate}
+
+\noindent\textbf{\textit{Attention!}}
+\begin{enumerate}
+\item You have been given a photodiode connected in series with a $1~\mathrm{M}\Omega$ resistor; the resistor is wrapped in insulating tape. \textbf{It is strictly forbidden} to remove the tape or to connect the photodiode into a circuit in any way other than in series with this resistor. \textbf{\textit{If this requirement is not met, the round will be annulled.}}
+\item \textbf{It is forbidden} to open or use anything on the computer outside the folder with your surname. \textbf{\textit{If this requirement is not met, the round will be annulled.}}
+\item The effective (rms) voltage on the lamp must not exceed $11~\mathrm V$, otherwise the lamp may burn out. \textbf{\textit{Burnt-out lamps are not replaced.}}
+\item The multimeter may be used only in voltmeter and ohmmeter modes.
+\end{enumerate}
+
+\phimg[375pt]{figs/img1.jpg}
+\centerline{Fig.\,1. Equipment}
+
+\parthead{Instructions for working with the program}
+\noindent The program is used to approximate experimental data by a smoothing function. \textbf{\textit{Use the program only when the problem text says so.}}
+
+The experimental data are written to the files ``\textit{V(T)\_sine.txt}'' or ``\textit{V(T)\_steps.txt}''. Which file to write the data to will be indicated in the problem text.
+
+In the first line, enter the quantities under study and their units in the format ``X, [X] Y, [Y]'', where X, Y are the quantities and [X], [Y] their units. \textbf{\textit{There must be a space after the comma!}}
+
+Then, in each line, enter pairs of values X, Y (X and Y separated by any number of spaces). The decimal separator is a point.
+
+\phimg[100pt]{figs/img2.png}
+\centerline{Fig.\,2. Example of data input}
+
+A few seconds after starting, the program asks you to choose the file to import data from. To choose the file, type 1 or 2 in the console. After this the program displays two plots (see Fig.~3): the first shows the original points and the graph of the function approximating them, the second shows the graph of the derivative of the approximating function.
+
+\textbf{\textit{Note 1.}} After starting the program, it may take some time ($\sim 1~\mathrm{min}$) to process the data.
+
+When the cursor is moved over a plot, the cursor coordinates are shown in the lower right corner of the window. The buttons in the lower left corner of the window perform the following actions:
+\begin{enumerate}
+\item Return the plots to their original view.
+\item Step back.
+\item Step forward.
+\item Pan mode. After pressing the button you can move the plot around the screen by holding it with the left mouse button.
+\item Zoom mode. After pressing the button you can zoom in on a selected region of the plot. Holding the left mouse button and moving the cursor, you can select the required region.
+\item Display settings. By moving the sliders you can adjust the sizes of the plots and the distances between them and the window borders.
+\item Save the plots. After pressing, lets you save the window with the plots as a .png image. \textbf{\textit{The saved image is not interactive, so before saving bring the plots to the form in which you want the graders to see them.}}
+\end{enumerate}
+
+\textbf{\textit{Note 2.}} Sometimes the buttons do not respond to clicks. In this case try clicking other buttons, or close the window and restart the program.
+
+\phimg[300pt]{figs/img3.png}
+\centerline{Fig.\,3. Example of data output}
+
+Note that the approximating function is chosen for the specific physical dependence described in the problem, so for points that do not correspond to this dependence the approximation turns out to be unacceptable.
+
+\parthead{Theoretical background}
+\noindent\textbf{Electromagnetic radiation} (hereafter radiation) is a set of electromagnetic waves of different wavelengths.
+
+The \textbf{radiant exitance} $w$ of a body is the total power emitted by the body \textbf{per unit surface area}.
+
+A \textbf{grey body} is a model in which the radiant exitance and the temperature of the body are related by the formula:
+\[w = \varepsilon \sigma T^4,\]
+where $\sigma$ is the Stefan--Boltzmann constant and $\varepsilon$ is the so-called absorptivity of the body ($\varepsilon < 1$). The numerical value of the Stefan--Boltzmann constant is:
+\[\sigma = 5.67 \cdot 10^{-8}~\mathrm{W/(m^2 \cdot K^4)}.\]
+
+An \textbf{incandescent lamp} is an artificial light source in which light is emitted by a filament heated by an electric current to a high temperature. In the lamp given to you, a tungsten filament is used. To prevent oxidation of the filament in contact with air, it is placed in an evacuated bulb.
+
+The resistance of tungsten depends on temperature; within this problem this dependence can be considered linear:
+\[R = R_0(1+\alpha (T-T_0)),\]
+where $R_0$ is the resistance of the lamp filament at room temperature $T_0$. For tungsten, take $\alpha$ as known:
+\[\alpha = 4.8 \cdot 10^{-3}~\mathrm{K^{-1}}.\]
+When measuring the resistance of the lamp with the ohmmeter, its heating relative to room temperature can be neglected. Assume room temperature to be constant and equal to $T_0 = 295~\mathrm K$.
+
+This problem is devoted to the study of the electrical properties of the lamp and the photodiode, and also of the radiative and thermal properties of the lamp.
+
+\parthead{Part A. Electrical and radiative properties of the lamp (4.3 points)}
+
+\qbox{A1}{Measure the I--V characteristic of the lamp in the voltage range $[0; 10]~\mathrm V$ across it (at least 25 points). Take at least 15 points in the range $[0; 5]~\mathrm V$. Plot the obtained dependence.}{2.00}
+
+The power dissipated in the lamp filament when a constant voltage is applied to it is removed from it in two ways:
+\begin{enumerate}
+\item Electromagnetic radiation
+\item Heat exchange with the environment
+\end{enumerate}
+Since the bulb containing the filament is evacuated, one can assume that the power of heat exchange with the environment is small compared with the radiated power. One can also assume that the lamp filament is a grey body, and for its radiant exitance $w$, as stated in the theoretical background, the formula
+\[w = \varepsilon \sigma T^4\]
+holds.
+
+\qbox{A2}{Within the assumptions made at the beginning of this part, plot a linearized graph of the dependence of the power dissipated in the lamp on its temperature. Draw conclusions about the correctness of the assumptions made.}{1.00}
+
+\qbox{A3}{From the graph, determine the absorptivity $\varepsilon$ of the tungsten of which the lamp filament is made. You may assume that the filament has a circular cross-section, the length of its glowing part is $L = (15.5 \pm 0.5)~\mathrm{mm}$, and its diameter is $d = (130 \pm 5)~\mathrm{\mu m}$.}{0.50}
+
+\qbox{A4}{Plot the graph of the dependence of the filament temperature on the voltage across it. This graph will be used in Part C.}{0.80}
+
+\parthead{Part B. Study of the photodiode (5.7 points)}
+\noindent A \textbf{photodiode} is a semiconductor element that is sensitive to light. This means that its electrical properties depend on the power of the radiation falling on it.
+
+The photodiode has two terminals: the anode and the cathode. On the photodiode given to you, the red wire corresponds to the anode and the black one to the cathode.
+
+\textbf{We take the voltage on the photodiode as positive if the potential of the anode is higher than the potential of the cathode. We take the current as positive if it flows through the photodiode from the anode to the cathode. If the current is positive, we say that it flows in the forward direction; if negative, in the reverse direction.}
+
+In this part of the problem we study how the illumination of the photodiode affects its behaviour in an electric circuit.
+
+\textbf{\textit{Attention! The ``minus'' of the DC power supply is grounded, so it must be connected to the ``ground'' of the oscilloscope.}}
+
+\phimg[200pt]{figs/img4.png}
+\centerline{Fig.\,4. Terminals of the photodiode}
+
+Place the stand on the black cardboard base. Using it reduces the background illumination of the photodiode. From now on neglect its influence on the measurements.
+
+Fix the photodiode in one clamp of the stand, and in the other clamp fix the incandescent lamp below the photodiode (the orientation of the photodiode and the lamp is shown in Fig.~5). The distance between the lamp filament and the photodiode should be approximately $10~\mathrm{cm}$.
+
+\phimg[220pt]{figs/img5.jpg}
+\centerline{Fig.\,5. Orientation of the photodiode and the lamp}
+
+\qbox{B1}{Measure the I--V characteristic of the photodiode for three different values of the radiation power falling on the photodiode, corresponding in your configuration to lamp voltages of $0~\mathrm V$, $5~\mathrm V$, $7~\mathrm V$ (at least 20 points for each value).
+
+\textbf{The current through the photodiode in the forward direction must not exceed $1~\mathrm{\mu A}$. In this question do not study photodiode voltages less than $-0.4~\mathrm V$.}
+
+Draw the measurement circuit used. Take the resistance of the oscilloscope $R_{osc} = 1~\mathrm{M}\Omega$ as known.
+
+\textbf{\textit{Note.}} The voltage on the photodiode means the voltage across it alone, not the total voltage across it and the resistor connected to it.}{3.60}
+
+\qbox{B2}{Plot the graphs of the obtained dependences on one sheet of graph paper.}{1.90}
+
+\qbox{B3}{Draw a conclusion: at which voltages on the photodiode ($U<0$ or $U>0$) can it be used to measure the power of the radiation falling on it almost independently of the voltage applied to it?}{0.20}
+
+\parthead{Part C. Thermal properties of the lamp (10.0 points)}
+\noindent The main goal of this part of the problem is to obtain the dependence of the heat capacity of the lamp filament on its temperature over the widest possible temperature range.
+
+According to the theoretical background, the total radiated power of a grey body (which we take the lamp filament to be) depends only on its temperature and size, so the radiated power of the lamp completely determines its temperature.
+
+Connect the photodiode, the oscilloscope and the power supply as shown in Fig.~6. Set the voltage of the power supply to $16~\mathrm V$ and do not change it afterwards. With this connection the current through the photodiode and, consequently, the voltage on the oscilloscope will depend in some way on the power of the light falling on the photodiode. We study the dependence of the oscilloscope voltage on the lamp temperature experimentally (questions C8, C10), and then approximate it by some function, which we will use for calculations later.
+
+From now on, the voltage on the oscilloscope channel included in the circuit of Fig.~6 will be denoted by $V$, the voltage on the lamp by $U$ (note that it may differ from the generator reading), time by $t$, and the temperature of the lamp filament by $T$.
+
+Orient the lamp and the photodiode in the same way as in Part B.
+
+\phimg[260pt]{figs/img6.png}
+\centerline{Fig.\,6. Connection diagram}
+
+Connect the lamp to the AC generator and apply to it a sinusoidal voltage of the maximum possible amplitude and frequency $f_1 \approx 20~\mathrm{Hz}$. Make sure that the dependence $V(t)$ has the form of a sinusoid with frequency $2f_1$ and a constant offset from zero.
+
+\textbf{\textit{Note.}} By default the generator output signal may contain a small constant offset, which significantly changes the signal observed on the oscilloscope. Remove this offset using the DC LEVEL setting of the generator.
+
+Now apply to the circuit a step voltage with some constant offset and frequency $f_2 = 40~\mathrm{Hz}$. Make sure that the dependence $V(t)$ has a sawtooth shape with frequency $f_2$ and a constant offset.
+
+\qbox{C1}{Explain qualitatively why the obtained signals $V(t)$ have frequencies $2f_1$ and $f_2$, respectively.}{0.20}
+
+Let us describe theoretically the oscilloscope output signal for an arbitrary \textbf{\textit{periodic}} signal on the lamp $U(t)$ with frequency $f$. We assume that \textbf{the regime is steady}, so the change in temperature is also periodic. Questions C2--C6 allow one to find the dependence $V(t)$ in general form.
+
+\textbf{\textit{If you have difficulties deriving the theory, you may turn to question C7 and use the expressions given there.}}
+
+Let $P(T)$, $R(T)$ be the radiated power of the lamp and the resistance of the lamp filament, respectively, at filament temperature $T$. Denote the heat capacity of the filament at the same temperature by $C(T)$. We will also assume that at any moment the temperatures of all points of the filament are the same.
+
+\qbox{C2}{Write down the equation that determines a small change in the filament temperature $dT$ during a small time $dt$ at the moment $t$ when the lamp temperature is $T$. The equation may contain $C(T)$, $R(T)$, $P(T)$, $U(t)$.}{0.30}
+
+In the following questions we will assume that the relative deviation of the filament temperature from its mean value is small. Let the filament temperature perform small oscillations about some value $T_1$ when the signal $U(t)$ is applied to the lamp. With this approximation, at any moment the following functions can be considered constant: $P(T) \approx P(T_1) = P_1$, $R(T) \approx R(T_1) = R_1$, $C(T) \approx C(T_1) = C_1$.
+
+\qbox{C3}{Express $P_1$ in terms of $\langle U^2(t) \rangle$ and $R_1$ by integrating the equation of question C2 over time within one period. Here $\langle U^2(t) \rangle$ denotes the period-average of the function $U^2(t)$:
+\[\langle U^2(t) \rangle = f \int \limits_0^{1/f} U^2(t)\, dt.\]}{0.30}
+
+Let the filament temperature be $T_1$ at the moment $t = 0$. Denote $\Delta T = T-T_1$.
+
+\qbox{C4}{Obtain the dependence $\Delta T(t)$. Express the answer in terms of $U(t)$, $\langle U^2(t) \rangle$, $R_1$, $C_1$. The answer may contain definite integrals.}{0.30}
+
+Because the temperature oscillations are small, the oscilloscope voltage $V$ also performs small oscillations about some steady value $V_1$. Denote $\Delta V = V-V_1$.
+
+Let the dependence of the oscilloscope voltage on the filament temperature $V(T)$ be known, and accordingly the dependence of the derivative on temperature $(dV/dT)(T)$ (later these dependences will be obtained experimentally).
+
+\qbox{C5}{Express $\Delta V$ at an arbitrary moment in terms of $\Delta T$ and $(dV/dT)(T_1)$.}{0.10}
+
+\qbox{C6}{Obtain an explicit expression for $V(t)$. Assume that $V(0) = V_1$. Express the answer in terms of $U(t)$, $\langle U^2(t) \rangle$, $R_1$, $C_1$, $(dV/dT)(T_1)$. The answer may contain definite integrals.}{0.20}
+
+Now, having obtained the dependence in general form, let us consider two particular cases of the signal on the lamp $U(t)$.
+
+\qbox{C7}{Obtain the dependence $V(t)$ in the following cases:
+\begin{enumerate}
+\item Sinusoidal signal: $U(t) = U_0 \sin (2\pi f t)$
+\item Step signal:
+\[U(t) = \begin{cases} U_1, \qquad t \in \left[\frac{N}{f}; \frac{N}{f} + \frac{1}{2f}\right], \\ U_2, \qquad t \in \left[\frac{N}{f}+ \frac{1}{2f}; \frac{N+1}{f}\right], \end{cases}\]
+where $N$ is an integer. For definiteness assume $|U_1|>|U_2|$.
+\end{enumerate}
+Present the answer as a graph of $V(t)$, indicating all its characteristic parameters. Use $(dV/dT)(T_1)$, $R_1$, $C_1$, $f$, $U_0$, $U_1$, $U_2$.
+
+For each of the cases, express the heat capacity of the filament $C_1$ in terms of the difference between the maximum and minimum oscilloscope voltages $\Delta V = V_{max}-V_{min}$, $(dV/dT)(T_1)$, $R_1$, $f$, $U_0$, $U_1$, $U_2$.}{1.00}
+
+\textbf{\textit{If you were unable to obtain the answers in this question, you may use the following expressions from now on:}}
+\begin{enumerate}
+\item $C_1 = \frac{U_0^2}{\pi f R_1} \cdot \frac{(dV/dT)(T_1)}{\Delta V}$
+\item $C_1 = \frac{U_1^2-U_2^2}{fR_1} \cdot \frac{(dV/dT)(T_1)}{\Delta V}$
+\end{enumerate}
+\textbf{\textit{If you use these formulas, state this explicitly in your solution.}}
+
+Now, for further calculations, it is necessary to obtain the experimental dependence $V(T)$, approximate it by some function, and use the computer program to obtain the graphs of the function itself and its derivative.
+
+It follows from theory that, with the photodiode connected according to the circuit of Fig.~6, as the radiation power falling on the photodiode increases the voltage $V$ increases, but the maximum possible voltage $V$ is limited to $\approx8~\mathrm V$. If the radiation power is increased further after this value is reached, the voltage $V$ changes very little (you can check this yourself), so voltages $V<8~\mathrm V$ should be used for measurements.
+
+To use the graph $V(T)$ as effectively as possible later, the voltage $V$ must be close to the limit of $8~\mathrm V$ (we will use the value $7~\mathrm V$ ``with a margin'') at the maximum possible radiation power of the lamp in each particular operating mode.
+
+Connect the lamp to the generator, applying to it a sinusoidal signal of maximum amplitude and frequency $f_0 = 1~\mathrm{kHz}$. This connection corresponds to the maximum possible radiation power of the lamp when a sinusoidal signal from the available generator is applied to it. Position the lamp and the photodiode relative to each other so that the steady voltage on the oscilloscope included in the photodiode circuit is $V_c \approx 7~\mathrm V$. \textbf{\textit{While carrying out questions C8, C9, do not change the relative position of the lamp and the photodiode!}}
+
+Disconnect the lamp from the AC source and connect it to the DC source. Apply to it a voltage $U_c$ such that the oscilloscope voltage is again equal to $V_c \approx 7~\mathrm V$.
+
+\qbox{C8}{Measure the dependence of the voltage $V$ on the oscilloscope connected to the photodiode on the lamp voltage $U$ in the range $[0; U_c]$ (at least 15 points). Using the graph of question A4, convert $U$ into the filament temperature $T$. Enter the points of the obtained dependence $V(T)$ into the file ``\textit{V(T)\_sine.txt}'' according to the instructions for working with the program. The temperature $T$ must be in the first column and the voltage $V$ in the second. \textbf{\textit{After the end of the round, the file ``V(T)\_sine.txt'' must still contain the data from which you plotted the graph. These points must also be present in the answer sheet.}}}{0.90}
+
+Run the program ``\textit{lamp.exe}'' and choose data input from the file ``\textit{V(T)\_sine.txt}''. The program will display the graph of the approximated dependence $V(T)$ and the graph of its derivative.
+
+Apply to the lamp a sinusoidal voltage of the maximum possible amplitude and frequency $f_1 = 20~\mathrm{Hz}$. If necessary, you may change the frequency slightly.
+
+\qbox{C9}{Changing the amplitude of the voltage on the lamp, for each amplitude value record the values of the mean oscilloscope voltage $V_1$ and the difference $\Delta V = V_{max}-V_{min}$. Using the dependence $V(T)$, convert $V_1$ into the lamp temperature. Obtain the dependence of the heat capacity of the lamp on temperature over the widest possible temperature range (at least 10 points).}{1.70}
+
+Now it is necessary to obtain the dependence $V(T)$ again, since the maximum effective voltages on the lamp for sinusoidal and step signals may differ noticeably.
+
+Connect the lamp to the generator, applying to it a step signal of maximum amplitude and frequency $f_0 = 1~\mathrm{kHz}$. Remove the constant voltage offset. This connection corresponds to the maximum possible radiation power of the lamp when a step signal from the available generator is applied to it. Position the lamp and the photodiode relative to each other so that the steady voltage on the oscilloscope included in the photodiode circuit is $V_c \approx 7~\mathrm V$. \textbf{\textit{While carrying out questions C10, C11, do not change the relative position of the lamp and the photodiode!}}
+
+Disconnect the lamp from the AC source and connect it to the DC source. Apply to it a voltage $U_c$ such that the oscilloscope voltage is again equal to $V_c \approx 7~\mathrm V$.
+
+\qbox{C10}{Measure the dependence of the voltage $V$ on the oscilloscope connected to the photodiode on the lamp voltage $U$ in the range $[0; U_c]$ (at least 15 points). Using the graph of question A4, convert $U$ into the filament temperature $T$. Enter the points of the obtained dependence $V(T)$ into the file ``\textit{V(T)\_steps.txt}'' according to the instructions for working with the program. The temperature $T$ must be in the first column and the voltage $V$ in the second. \textbf{\textit{After the end of the round, the file ``V(T)\_steps.txt'' must still contain the data from which you plotted the graph. These points must also be present in the answer sheet.}}}{0.90}
+
+Run the program ``\textit{lamp.exe}'' and choose data input from the file ``\textit{V(T)\_steps.txt}''. The program will display the graph of the approximated dependence $V(T)$ and the graph of its derivative.
+
+Apply to the lamp a step voltage of the maximum possible amplitude and frequency $f_2 = 40~\mathrm{Hz}$. If necessary, you may change the frequency.
+
+\qbox{C11}{Changing the amplitude of the voltage on the lamp, for each pair of amplitude and offset record the values of $V_1$ and $\Delta V = V_{max}-V_{min}$. Using the dependence $V(T)$, convert $V_1$ into the lamp temperature. Obtain the dependence of the heat capacity of the lamp on temperature over the widest possible temperature range (at least 10 points).}{1.70}
+
+\qbox{C12}{Plot the graphs of the dependences $C(T)$ obtained in C9 and C11. Calculate $dC/dT$ from both graphs by approximating the dependence with a straight line.}{2.40}
+
+\end{document}

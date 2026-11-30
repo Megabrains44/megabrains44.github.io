@@ -1,0 +1,219 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Curved Mirrors}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. A photo in a bubble (4 points)}
+\qbox{A1}{Express $r$ in terms of $\rho$, $R$ and $L$.}{0.50}
+Let $\alpha$ be the angle of incidence of the ray on the bubble, $\beta$ the angle that the radius drawn to the point of incidence makes with the horizontal, and $\theta$ the angle of the incident ray with the horizontal. Then:
+\begin{gather*}\sin\beta=\frac{\rho}{R}\\\tan\theta=\frac{\rho}{L-R\cos\beta}\\\alpha=\beta+\theta\end{gather*}
+The angle that the reflected ray makes with the horizontal is then $\alpha+\beta=2\beta+\theta$. Consequently:
+\[r=\rho+(L-R\cos\beta)\tan2\beta+\theta\]
+Now we use the approximation $\rho<R\ll L$. Then $\theta\ll1$, whence:
+\begin{gather*}\theta\approx\frac{\rho}{L}\\\tan2\beta+\theta\approx\tan2\beta+\frac{\theta}{\cos^22\beta}\\r=L\tan2\beta+\left(\rho-R\cos\beta\tan2\beta+\frac{L\theta}{\cos^22\beta}-\frac{\theta R\cos\beta}{\cos^22\beta}\right)\end{gather*}
+All the terms in brackets are of order not greater than $R\ll L$. Thus:
+\[r=L\tan2\beta=\frac{2L\rho\sqrt{R^2-\rho^2}}{R^2-2\rho^2}\]
+\ans{\[r=\frac{2L\rho\sqrt{R^2-\rho^2}}{R^2-2\rho^2}\]}
+
+\qbox{A2}{Express a small element of area of the object $\mathrm dS$ in terms of the parameters of the corresponding part of the image. The answer may contain the quantities $\rho$, $R$, $L$, and also the differential of the distance $\mathrm d\rho$ and the differential of the polar angle $\mathrm d\varphi$.}{1.00}
+A small element of area in polar coordinates:
+\[\mathrm{d}S=r\,\mathrm{d}r\,\mathrm{d}\varphi=\frac{\mathrm{d}\varphi}{2}\mathrm{d}(r^2)\]
+We find $\mathrm{d}(r^2)$:
+\begin{gather*}r^2=\frac{4L^2\rho^2(R^2-\rho^2)}{(R^2-2\rho^2)^2}\\\mathrm{d}(r^2)=\frac{8L^2R^4\rho}{(R^2-2\rho^2)^3}\mathrm{d}\rho\end{gather*}
+For convenience we introduce the dimensionless quantity $\delta=\frac{\rho}{R}$. Then:
+\[\mathrm{d}S=\frac{4L^2\delta\,\mathrm{d}\delta}{(1-2\delta^2)^3}\mathrm{d}\varphi\]
+\ans{\[\mathrm{d}S=\frac{4L^2R^4\rho}{(R^2-2\rho^2)^3}\mathrm{d}\rho\,\mathrm{d}\varphi\]}
+
+\qbox{A3}{The answer sheet contains a full-size photograph of the bubble. Find the area of the object on the wall as accurately as possible. The numerical value is $L=1~\mathrm{m}$.
+
+\vspace{4pt}
+\emph{Note:} It is convenient to represent the answer as the area under some graph. Graph paper for plotting is provided in the answer sheet.}{2.50}
+We divide the area into segments of rings of radius $\delta$ and thickness $\mathrm{d}\delta$. Denote the angle subtended by this segment at the centre by $\psi(\delta)=\int\mathrm{d}\varphi$. Then for one ring:
+\[\mathrm{d}S=4L^2\frac{\delta\,\psi(\delta)}{(1-2\delta^2)^3}\mathrm{d}\delta=L^2k(\delta)\psi(\delta)\mathrm{d}\delta\]
+In total we have:
+\[S=\int_{\delta_{min}}^{\delta_{max}}k(\delta)\psi(\delta)\mathrm{d}\delta\]
+This integral can be calculated as the area under the graph of $k\psi(\delta)$.
+
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+$\delta,~\frac{1}{60}$ & $\psi,~\frac{\pi}{180}~\text{rad}$ & $k\cdot\psi$ \\ \hline
+22.0 & 15 & 1.0 \\ \hline
+23.0 & 33 & 2.5 \\ \hline
+24.0 & 44 & 3.9 \\ \hline
+25.0 & 58.5 & 6.1 \\ \hline
+26.0 & 67 & 8.3 \\ \hline
+27.0 & 71.5 & 10.7 \\ \hline
+27.5 & 64 & 10.5 \\ \hline
+28.0 & 59.5 & 10.8 \\ \hline
+28.5 & 40.5 & 8.1 \\ \hline
+29.0 & 30 & 6.7 \\ \hline
+30.0 & 17 & 4.8 \\ \hline
+31.0 & 12 & 4.3 \\ \hline
+31.5 & 7 & 2.8 \\ \hline
+32.0 & 1 & 0.5 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[300pt]{sfigs/img1.png}
+
+Numerical integration gives $S=59\cdot\frac{1}{60}~\mathrm{m}^2$ (here we have taken into account that $L=1~\mathrm{m}$).
+\ans{\[S=0.98~\mathrm{m}^2\]}
+
+\parthead{Part B. Area of a square (6 points)}
+\qbox{B1}{Obtain a theoretical formula for the area $S(x)$ of the image of the square. Assume that $x-x_0>F+a/2$.}{1.00}
+From the thin lens formula it is obvious that the side of the square nearer to the lens is imaged into the base of the trapezoid farther from the lens.
+
+Let $L_1$ be the distance from the near base of the trapezoid to the lens, and $L_2$ from the far one to the lens. Let also $2b$ and $2c$ be the smaller and larger bases of the trapezoid, respectively. Then:
+\[S(x)=(b+c)(L_2-L_1)\]
+From the geometric construction of the ray passing through the focus:
+\begin{gather*}b=(L_1-F)\tan\alpha=(L_1-F)\frac{a}{2F}\\c=(L_2-F)\tan\alpha=(L_2-F)\frac{a}{2F}\\S(x)=\frac{a}{2F}(L_1+L_2-2F)(L_2-L_1)\end{gather*}
+We determine $L_1$, $L_2$ from the thin lens formula:
+\begin{gather*}\frac{1}{L_1}+\frac{1}{x-x_0+\frac{a}{2}}=\frac{1}{F}\Rightarrow L_1=\frac{F(x-x_0+\frac{a}{2})}{x-x_0+\frac{a}{2}-F}\\\frac{1}{L_2}+\frac{1}{x-x_0-\frac{a}{2}}=\frac{1}{F}\Rightarrow L_2=\frac{F(x-x_0-\frac{a}{2})}{x-x_0-\frac{a}{2}-F}\\
+L_2-L_1=\frac{aF^2}{(x-x_0-F)^2-\frac{a^2}{4}}\\L_1+L_2-2F=\frac{2F^2(x-x_0-F)}{(x-x_0-F)^2-\frac{a^2}{4}}\end{gather*}
+Substituting into the expression for $S(x)$, we get:
+\ans{\[S(x)=\frac{a^2F^3(x-x_0-F)}{((x-x_0-F)^2-\frac{a^2}{4})^2}\]}
+
+\qbox{B2}{To remove the divergence of the dependence at $x=16~\mathrm{cm}$, it is convenient to multiply it by some function $f(x)$ that vanishes at this point. Propose such a function. Recalculate the points for $f(x)S(x)$.}{1.00}
+Taking into account the form of the original function, the divergence disappears on multiplication by $(x-16~\mathrm{cm})^2$. At the same time we can conclude that $x_0+F+a/2=16~\mathrm{cm}$. We enter the recalculated values in the table.
+\ans{\begin{center}\resizebox{\linewidth}{!}{\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+$x,~\mathrm{cm}$ & $S,~\mathrm{cm^2}$ & $S\cdot(x-16~\mathrm{cm})^2,~\mathrm{cm^4}$ & $S\cdot(x-16~\mathrm{cm})^2,~\mathrm{cm^4}/S_0$ & $S(x)f(x)/C$ & $a,~\mathrm{cm}$ & $F,~\mathrm{cm}$ & $x_0,~\mathrm{cm}$ \\ \hline
+16 & $-$ & $-$ & $-$ & 1.00 & - & - & - \\ \hline
+18 & 440 & 1780 & 1.00 & 0.95 & 6.9 & 8.1 & 4.39 \\ \hline
+20 & 94 & 1500 & 0.84 & 0.80 & 5.0 & 9.1 & 4.42 \\ \hline
+22 & 36 & 1280 & 0.72 & 0.68 & 4.7 & 9.29 & 4.38 \\ \hline
+24 & 17.4 & 1110 & 0.63 & 0.59 & 4.6 & 9.36 & 4.36 \\ \hline
+26 & 9.8 & 980 & 0.55 & 0.52 & 4.5 & 9.41 & 4.35 \\ \hline
+28 & 6.1 & 880 & 0.49 & 0.47 & 4.5 & 9.44 & 4.34 \\ \hline
+30 & 4.0 & 790 & 0.44 & 0.42 & 4.4 & 9.47 & 4.33 \\ \hline
+32 & 2.8 & 720 & 0.41 & 0.39 & 4.4 & 9.47 & 4.33 \\ \hline
+34 & 2.0 & 660 & 0.37 & 0.35 & 4.4 & 9.49 & 4.32 \\ \hline
+\end{tabular}}\end{center}}
+
+\qbox{B3}{Obtain the extrapolated value $C=f(x)S(x)$ at the point $x=16~\mathrm{cm}$.
+
+\vspace{4pt}
+\emph{Note:} Bear in mind that the dependence may not be linear near this point.}{1.00}
+We denote $x_0+F+\frac{a}{2}=16~\mathrm{cm}=x_1$, $(x-x_1)=\delta$. Then:
+\[S(x)f(x)=\frac{a^2F^3(\delta+\frac{a}{2})}{(\delta+a)^2}=\frac{aF^3(1+\frac{2\delta}{a})}{2(1+\frac{\delta}{a})^2}\]
+We use the approximation $\delta\ll a$:
+\[S(x)f(x)\approx\frac{aF^3}{2}\left(1+\frac{2\delta}{a}\right)\left(1-2\frac{\delta}{a}-\frac{\delta^2}{a^2}+4\frac{\delta^2}{a^2}\right)\approx\frac{aF^3}{2}\left(1-\frac{\delta^2}{a^2}\right)\]
+As can be seen, near $x_1$ the quantity $S(x)f(x)$ depends quadratically on $x-x_1$, so one must plot $S(x)f(x)$ against $(x-x_1)^2$. In this case $C=\frac{aF^3}{2}$. Extrapolating from the first two points, we get $C=1870~\mathrm{cm}^4$; from the first three points, $1800~\mathrm{cm}^4$.
+
+Note that since $a\approx4.5~\mathrm{cm}$ and the condition $\delta\ll a$ is required, points beyond the second are not suitable for extrapolation: already the third point gives $\frac{\delta}{a}\sim1$.
+
+\phimg[300pt]{sfigs/img2.png}
+
+\qbox{B4}{Recalculate the points for $f(x)S(x)/C$.}{0.50}
+\qbox{B5}{For each point, find $a$, $F$ and $x_0$. Also give in the answer sheet the averaged results $\bar a$, $\bar F$ and $\bar x_0$.}{2.50}
+In question B3 we found:
+\[\frac{S(x)f(x)}{C}=\frac{1+2\frac{\delta}{a}}{(1+\frac{\delta}{a})^2}=A\]
+Solving the quadratic equation for $\frac{\delta}{a}$:
+\begin{gather*}\frac{\delta}{a}=\frac{1-A+\sqrt{1-A}}{A}\\a=\frac{(x-x_1)A}{1-A+\sqrt{1-A}}\end{gather*}
+Here the positive root is chosen, since only points with $x>x_1=16~\mathrm{cm}$ are used.
+
+Next:
+\begin{gather*}C=\frac{aF^3}{2}\Rightarrow F=\left(\frac{2C}{a}\right)^{1/3}\\x_1=x_0+F+\frac{a}{2}\Rightarrow x_0=x_1-F-\frac{a}{2}\end{gather*}
+Finally, treating the point $x=18~\mathrm{cm}$ as an outlier, we have:
+\ans{\begin{gather*}\bar a=(4.54\pm0.19)~\mathrm{cm}\\\bar F=(9.38\pm0.13)~\mathrm{cm}\\\bar x_0=(4.35\pm0.03)~\mathrm{cm}\end{gather*}}
+
+\end{document}

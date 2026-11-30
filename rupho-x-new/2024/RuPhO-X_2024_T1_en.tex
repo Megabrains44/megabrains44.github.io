@@ -1,0 +1,207 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\parskip}{0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}\let\oldvec\vec\renewcommand{\vec}[1]{{\vphantom{#1}\smash{\oldvec{#1}}}}\emergencystretch=12pt
+
+\vspace*{-23.2pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Physics of Raindrops (8 points)}
+\end{center}
+\vspace{4.5pt}
+
+The mechanism of cloud formation can be outlined as follows. Moist air rises and cools with height, as a result of which the water vapour becomes supersaturated, that is, its partial pressure becomes greater than the saturated vapour pressure at the corresponding temperature. The water vapour then begins to condense and form water droplets. While these droplets are small enough, they fall slowly enough and remain in the cloud. If the droplets are large enough to reach the Earth without evaporating, rain begins. This problem considers the mechanism of droplet formation in supersaturated water vapour and their further growth due to diffusion.
+
+The following notation and numerical values are used in the problem
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=4.7pt, parsep=0pt]
+\item $\sigma=7.5\cdot10^{-2}~\mathrm{N/m}$ -- the surface tension coefficient of water;
+\item $T=283~\mathrm K$ -- the temperature of the atmosphere;
+\item $p_s=1.23~\mathrm{kPa}$ -- the saturated water vapour pressure at the temperature of the atmosphere considered;
+\item $\rho_s$ -- the density of saturated water vapour at this temperature;
+\item $p_v$, $\rho_v$ -- the pressure and density of water vapour in the atmosphere;
+\item $\varphi=\rho_v/\rho_s=p_v/p_s$ -- the supersaturation coefficient of water vapour;
+\item $\rho_L=1.0\cdot10^{3}~\mathrm{kg/m^3}$ -- the density of water;
+\item $\mu=0.018~\mathrm{kg/mol}$ -- the molar mass of water;
+\item $m$ -- the mass of water molecules;
+\item $k=1.38\cdot10^{-23}~\mathrm{J/K}$ -- the Boltzmann constant;
+\item $L=2.48~\mathrm{MJ/K}$ -- the specific heat of vaporization of water;
+\item $R=8.31~\mathrm{J/(mol\cdot K)}$ -- the universal gas constant;
+\item $N_A=6.02\cdot10^{23}~\mathrm{mol^{-1}}$ -- the Avogadro constant.
+\end{itemize}
+
+\vspace{4pt}
+\noindent Water vapour in all parts of the problem can be considered an ideal gas.
+
+\par\vspace{15.40pt}\parthead{Part A. Droplets in a uniform atmosphere (4 points)}
+\vspace{-5.6pt}\noindent Let the atmosphere consist only of air and water vapour without impurities. Forming a droplet requires additional energy to create the water surface. Therefore, even in the case of supersaturated water vapour, the formation of droplets is hindered by the fact that at small sizes the relative magnitude of the surface energy is large.
+
+From thermodynamics it is known that, for a process at constant energy, its possibility is determined by the value of the Gibbs free energy $G$. The greater the required free energy, the less probable the process. Let us investigate how the free energy needed to form a droplet depends on its radius $r$. For this you will need the following facts:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=3.9pt, parsep=0pt]
+\item The free energy of a liquid surface of area $A$ is $\Delta G_{surf}=\sigma A$, where $\sigma$ is the surface tension coefficient.
+\item The free energy of one mole of saturated water vapour is equal to the free energy of a mole of water (without the surface energy) at the same temperature and pressure.
+\item The difference between the free energy of one mole of supersaturated water vapour and of saturated water vapour at the same temperature is $\Delta G_v=RT\ln\varphi$ ($\varphi=\rho_v/\rho_s>1$ is the supersaturation coefficient of the vapour). The free energy of water vapour is proportional to its amount of substance.
+\end{itemize}
+
+\par\vspace{28.60pt}\qbox{A1}{Find the change in the free energy of water vapour if a droplet of radius $r$ is formed from it. Express the answer in terms of $r$, $\sigma$, $\varphi$, $R$, $T$, $\rho_L$, $\mu$.}{1.0}
+
+\par\vspace{5.80pt}\qbox{A2}{Find the critical value of the droplet radius $r_c$ at which $\Delta G$ is maximal, and the corresponding value $\Delta G_c$. Express the answer in terms of $\sigma$, $\varphi$, $R$, $T$, $\rho_L$, $\mu$. Find the numerical value of $r_c$ for $\varphi=1.01$.}{0.8}
+
+\newpage
+
+\vspace*{-10.1pt}
+While the droplet has not reached the radius $r_c$, its growth is accompanied by an increase in free energy and is therefore unlikely. As soon as the radius exceeds the critical one, further growth proceeds without difficulty with a decrease in free energy. Therefore, in studying the number of droplets that arise, one can concentrate on droplets of critical radius. A droplet can form around any of the water molecules, but the probability of such a process is small and is determined by the required free energy. It follows from statistical mechanics that the concentration of centres around which condensation can actually occur is
+\[n_c=ne^{-\Delta G_c/kT},\]
+where $n$ is the concentration of water molecules in the vapour and $\Delta G_c$ was found in the previous question.
+
+\par\vspace{6.00pt}\qbox{A3}{Consider a droplet of critical radius $r_c$. Determine the time $\tau$ during which the number of molecules in it increases by $g$. Express the answer in terms of $r_c$, $g$, $p_s$, $m$, $k$, $T$, $\varphi$. Assume that the radius of the droplet does not change during growth and that evaporation of molecules from the droplet can be neglected.
+
+It is known that during a time $dt$ the number of molecules striking an area $dS$ of the surface is
+\[dN=dt\,dS\frac{p_v}{\sqrt{2\pi mkT}}.\]
+Here $p_v$ is the vapour pressure, $m$ is the mass of the molecules and $T$ is the temperature of the gas.}{0.7}
+
+We will consider the time $\tau$ to be the characteristic time of growth of droplets from a nucleus. During the time $\tau$ all nuclei present in the system turn into droplets of critical radius, and new nuclei appear in their place in the same number.
+
+\par\vspace{5.10pt}\qbox{A4}{Find the number of droplets $J$ that form per unit time per unit volume of supersaturated water vapour. Express the answer in terms of $\sigma$, $\varphi$, $p_s$, $r_c$, $T$, $g$.}{0.6}
+
+\par\vspace{6.20pt}\qbox{A5}{It follows from the results of the previous question that the rate of droplet formation depends very strongly on the supersaturation coefficient of the vapour. Determine numerically the value of the supersaturation coefficient $\varphi$ at which, at temperature $T=283~\mathrm K$, one droplet is born per second in $1~\mathrm{cm^3}$ of air. Assume $g=100$. The other numerical data are given at the beginning of the problem.}{0.9}
+
+\par\vspace{0.10pt}\parthead{Part B. Diffusive growth of droplets (4 points)}
+\vspace{-5.6pt}\noindent In this part we use the following notation (in addition to that given at the beginning of the problem):
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=3.9pt, parsep=0pt]
+\item $\rho_v$ -- the density of water vapour at a large distance from the droplet;
+\item $\rho_r$ -- the density of water vapour near the surface of the droplet;
+\item $\rho_s$ -- the density of saturated water vapour at the temperature of the atmosphere at a large distance from the droplet;
+\item $T=283~\mathrm K$ -- the temperature of the atmosphere at a large distance from the droplet;
+\item $T_r$ -- the temperature of the droplet;
+\item $K=2.40\cdot10^{-2}~\mathrm{J/(m\cdot s\cdot K)}$ -- the thermal conductivity of air;
+\item $D=2.36\cdot10^{-5}~\mathrm{m^2/s}$ -- the diffusion coefficient of water vapour in air;
+\item $r$ -- the radius of the droplet;
+\item $M$ -- the mass of the droplet.
+\end{itemize}
+
+\vspace{4pt}
+The droplet grows by diffusion. The rate of change of the mass of the droplet and the rate of heat removal are given by
+\[\frac{dM}{dt}=4\pi rD(\rho_v-\rho_r);\qquad\frac{dQ}{dt}=4\pi Kr(T_r-T).\]
+We will assume that the temperature of the droplet remains constant during its growth, and that all the heat is released only by condensation of water.
+
+\newpage
+
+\vspace*{-16.6pt}
+\par\vspace{0.00pt}\qbox{B1}{For saturated vapour in equilibrium with the liquid, express the derivative of the pressure with respect to temperature $dp_s/dT$ in terms of $p_s$, $L$, $R$, $T$, $\mu$. Using the result obtained, find the relative change in the density of saturated water vapour $\Delta\rho_s/\rho_s$ for a small change in temperature $\Delta T$. Express the answer in terms of $\Delta T$, $T$, $L$, $\mu$, $R$. You may use the relation between small changes in pressure, density and temperature of an ideal gas
+\[\frac{\Delta p_s}{p_s}=\frac{\Delta\rho_s}{\rho_s}+\frac{\Delta T}{T}.\]\vspace*{-8pt}}{0.8}
+
+\par\vspace{2.20pt}\qbox{B2}{Express $dQ/dt$ in terms of $dM/dt$ and $L$.}{0.2}
+
+\par\vspace{6.40pt}\qbox{B3}{Using the result of the previous question and the heat conduction equation, express the temperature difference between the droplet and the atmosphere, $T_r-T$, in terms of $dM/dt$, and also $r$, $L$, $K$.}{0.3}
+
+\par\vspace{6.20pt}\qbox{B4}{Assume that near the surface of the droplet the vapour density is equal to the density of saturated vapour at the temperature of the droplet. Assuming the temperature and density differences to be small and using the results of \textbf{B2}, \textbf{B3}, express the ratio $(\rho_r-\rho_s)/\rho_s$ ($\rho_r$ is the vapour pressure near the surface of the droplet) in terms of $L$, $r$, $K$, $\mu$, $R$, $T$ and $dM/dt$.}{0.3}
+
+\par\vspace{6.80pt}\qbox{B5}{Using the diffusion equation, express the ratio $(\rho_r-\rho_v)/\rho_s$ in terms of $dM/dt$, $r$, $D$, $\rho_s$.}{0.3}
+
+\par\vspace{6.20pt}\qbox{B6}{Eliminating the vapour density near the surface of the droplet $\rho_r$ from the answers to the two previous questions, obtain an expression for $dM/dt$. Express the answer in terms of $\varphi$, $\mu$, $R$, $T$, $D$, $p_s$, $L$, $K$, $r$.}{0.6}
+
+\par\vspace{6.80pt}\qbox{B7}{The rate of increase of the droplet radius has the form
+\[\frac{dr}{dt}=\frac{\xi}{r^k}.\]
+Determine $k$ and $\xi$; express the answer in terms of $\varphi$, $\rho_L$, $\mu$, $R$, $T$, $D$, $p_s$, $L$, $K$.}{0.5}
+
+\par\vspace{11.60pt}\qbox{B8}{Find the dependence of the droplet radius on time. The initial radius of the droplet is $r_0$. Express the answer in terms of $r_0$, $\xi$, $t$.}{0.5}
+
+\par\vspace{6.20pt}\qbox{B9}{Let the initial radius of the droplet be $r_0=0.7~\mu\mathrm m$. Find the numerical value of the time during which it grows to the size $r_1=10~\mu\mathrm m$ at the supersaturation coefficient $\varphi=1.1$. The other numerical values are given at the beginning of this part.}{0.5}
+
+\end{document}

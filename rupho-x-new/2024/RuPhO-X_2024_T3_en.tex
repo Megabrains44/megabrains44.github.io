@@ -1,0 +1,232 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\parskip}{0pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}\let\oldvec\vec\renewcommand{\vec}[1]{{\vphantom{#1}\smash{\oldvec{#1}}}}\emergencystretch=12pt
+
+\vspace*{-23.2pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Off-Centre Motions of a Ball (11 points)}
+\end{center}
+\vspace{4.5pt}
+
+In everyday life you have surely encountered physical situations such as the collision of a rolling ball with a vertical wall, or a ball falling off the edge of a horizontal table. You have also surely solved problems related to these situations, but you restricted yourself to cases where the ball rolls in the direction perpendicular to the plane of the wall or to the edge of the table.
+
+In this problem you are asked to generalize the results to the case where the velocity of the centre of the ball is not perpendicular to the plane of the wall or the edge of the table.
+
+In all questions of the problem, take the following as known:
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=4.7pt, parsep=0pt]
+\item The ball under consideration, of mass $m$ and radius $r$, is uniform.
+\item Rolling friction and spinning friction can be neglected within this problem.
+\item The free-fall acceleration is $g$.
+\end{enumerate}
+
+\par\vspace{5.70pt}\parthead{Part A. Collision of a ball with a vertical wall (4.5 points)}
+\vspace{-5.6pt}\noindent\absfig{396pt}{258pt}{\includegraphics{figs/f1.pdf}}\begin{minipage}[t][94pt][t]{316pt}
+\hspace*{0pt}This part of the problem is devoted to the study of the collision of a ball with a vertical wall. The ball rolls without slipping on a horizontal table, and its centre moves with velocity $v$ in a direction making an angle $\alpha$ with the normal to the wall. The ball does not rotate about the vertical axis $z$.
+
+\hspace*{15pt}At some moment the ball collides elastically with the wall. The coefficient of friction between the ball and the wall is $\mu$.
+\end{minipage}
+
+We introduce a rectangular coordinate system $xyz$ with origin at the centre of the ball at the moment of collision, as shown in the figure.\absfig{225pt}{385pt}{\includegraphics{figs/f2.pdf}}
+
+\vspace{118pt}
+\noindent We will use the following notation:
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=4.7pt, parsep=0pt]
+\item $C$ -- the centre of the ball;
+\item $\vec v_C$ -- the velocity of the centre of the ball;
+\item $\vec\omega$ -- the angular velocity of the ball;
+\item $A$ -- the point of the ball in contact with the wall (it is variable), and $\vec v_A$ -- the velocity of this point;
+\item $\vec u_A=v_{Ax}\vec e_x+v_{Az}\vec e_z$ and $\vec u_C=v_{Cx}\vec e_x+u_{Cz}\vec e_z$ -- the components of the velocity vectors of the points $A$ and $C$, respectively, parallel to the wall;
+\item $\vec r$ -- the radius vector drawn from the centre of the ball $C$ to the point $A$.
+\end{enumerate}
+
+\par\vspace{18.80pt}\qbox{A1}{Express the component $\vec u_A$ of the velocity of the point $A$ in terms of the component $\vec u_C$ of the velocity of the centre of the ball, its angular velocity $\vec\omega$, and the radius vector $\vec r$ at an arbitrary moment.
+
+Obtain also the time derivative $\dot{\vec u}_A$ of the vector $\vec u_A$. Express the answer in terms of $\dot{\vec u}_C$, $\dot{\vec\omega}$ and $\vec r$.}{0.4}
+
+\par\vspace{12.90pt}\qbox{A2}{Determine the friction force $\vec F_0$ acting on the ball at the initial moment of contact with the wall. Express the answer in terms of $\vec e_x$, $\vec e_z$, $\alpha$, $\mu$ and the normal reaction force of the wall $N_0$ at the initial moment.}{0.6}
+
+\newpage
+
+\vspace*{-16.6pt}
+\par\vspace{6.90pt}\qbox{A3}{Prove that the time derivative $\dot{\vec u}_A$ of the velocity component $\vec u_A$ is related to the friction force $\vec F$ by:
+\[\dot{\vec u}_A=\frac{7\vec F}{2m}.\]
+This fact may be used below even if you were unable to prove it.}{1.0}
+
+\par\vspace{11.50pt}\qbox{A4}{Determine the velocity component $\vec u_A'$ immediately after the collision, assuming that the ball slips on the wall during the whole time of the collision. Express the answer in terms of $v$, $\alpha$, $\mu$, $\vec e_x$ and $\vec e_z$.
+
+For what maximum value of the coefficient of friction $\mu_{max}$ does the slipping not stop during the whole time of the collision? Express the answer in terms of $\alpha$.}{0.5}
+
+\par\vspace{12.00pt}\qbox{A5}{For $\mu<\mu_{max}$, determine the velocity of the centre of the ball $\vec v_C'$, and also the angle $\beta$ to the horizontal at which it is directed immediately after the collision. Express the answers in terms of $v$, $\alpha$, $\mu$, $\vec e_x$, $\vec e_y$ and $\vec e_z$.}{0.6}
+
+\par\vspace{6.70pt}\qbox{A6}{For $\mu<\mu_{max}$, determine the coordinates $x_C$, $y_C$ of the centre of the ball at the moment it falls onto the table. Express the answers in terms of $v$, $g$, $\mu$ and $\alpha$.}{0.4}
+
+\par\vspace{5.80pt}\qbox{A7}{For arbitrary values of $\mu$, determine the amount of heat $Q$ released during the collision of the ball with the wall. Express the answer in terms of $m$, $v$, $\mu$ and $\alpha$.
+
+\emph{Note:} explicit calculation of the work of the friction force will considerably simplify the solution of the problem.}{1.0}
+
+\noindent\absfig{398pt}{362pt}{\includegraphics{figs/f3.pdf}}\begin{minipage}[t][250pt][t]{316pt}
+\hspace*{15pt}Further, within this problem, you are asked to study the dynamics of a uniform ball falling off the straight edge of a horizontal table. Before reaching the edge, the centre of the ball moved on the table with velocity $v$ at an angle $\alpha$ to the perpendicular drawn to the edge of the table in its plane. Before reaching the edge of the table, the ball did not rotate about the vertical axis. In the further solution, assume that the ball never slips on the table.
+
+\hspace*{15pt}The solution of the problem is most conveniently carried out in the cylindrical coordinate system $(r,\varphi,z)$. The $z$ axis coincides with the edge of the table.
+
+\hspace*{15pt}The figure shows the unit vectors $\vec e_r$, $\vec e_\varphi$ and $\vec e_z$ of the cylindrical coordinate system. The radius $r$ of the ball is the distance from its centre to the $z$ axis, and the angle $\varphi$ is the angle of rotation of the line connecting the centre of the ball with the point of its contact with the table, measured from the position in which this line is vertical.
+
+\hspace*{15pt}An arbitrary vector in the cylindrical coordinate system can be represented in the following form:
+\[\vec A=A_r\vec e_r+A_\varphi\vec e_\varphi+A_z\vec e_z.\]
+\end{minipage}
+
+When differentiating a vector given by its components in the cylindrical coordinate system, one must take into account that the unit vectors of the cylindrical coordinate system are variable. For their time derivatives one can write:
+\[\frac{d\vec e_i}{dt}=\left[\vec\Omega\times\vec e_i\right],\]
+where $\vec\Omega=\dot\varphi\vec e_z$ is the angular velocity of rotation of the cylindrical coordinate system.
+
+Thus, the projections of the time derivative of the vector $\vec A$ are written as follows:
+\[\left(\dot{\vec A}\right)_r=\dot A_r-\dot\varphi A_\varphi\qquad\left(\dot{\vec A}\right)_\varphi=\dot A_\varphi+\dot\varphi A_r\qquad\left(\dot{\vec A}\right)_z=\dot A_z\]
+These relations may prove useful in the further solution of the problem.
+
+\newpage
+
+\vspace*{-27.7pt}
+\par\vspace{7.80pt}\parthead{Part B. Kinematic constraint equations (0.9 points)}
+\vspace{-5.6pt}\noindent This part is devoted to obtaining the basic kinematic equations describing the motion of the ball.
+
+\par\vspace{0.00pt}\qbox{B1}{Determine the components of the velocity vector of the centre of the ball $v_\varphi$ and $v_z$ in the cylindrical coordinate system. Express the answers in terms of $r$, $\dot\varphi$ and $\dot z$.}{0.2}
+
+\par\vspace{5.80pt}\qbox{B2}{Determine the components of the acceleration vector of the centre of the ball $a_r$, $a_\varphi$ and $a_z$ in the cylindrical coordinate system. Express the answers in terms of $r$, $v_\varphi$, $\dot v_\varphi$ and $\dot v_z$.}{0.3}
+
+\par\vspace{6.70pt}\qbox{B3}{From the condition of no slipping, determine the components of the angular velocity of the ball $\omega_\varphi$ and $\omega_z$ in the cylindrical coordinate system. Express the answers in terms of $r$, $v_\varphi$ and $v_z$.}{0.4}
+
+\par\vspace{0.90pt}\parthead{Part C. Motion in the plane perpendicular to the edge of the table (2.0 points)}
+\vspace{-5.6pt}\noindent In the plane perpendicular to the edge of the table, the ball moves along a circle, which greatly simplifies the analysis of this part of its motion.
+
+\par\vspace{0.00pt}\qbox{C1}{Determine the component of the friction force $F_\varphi(\varphi)$ acting on the ball, and also the component of the acceleration $a_\varphi(\varphi)$ of its centre. Express the answers in terms of the mass of the ball $m$, $g$ and $\varphi$.}{0.8}
+
+\par\vspace{6.50pt}\qbox{C2}{Obtain the dependence $v_\varphi(\varphi)$. Express the answer in terms of $v$, $g$, $r$, $\alpha$ and $\varphi$.}{0.5}
+
+\par\vspace{6.60pt}\qbox{C3}{Under what condition does the ball not leave the table at the moment when the lowest point of the ball reaches its edge? Write this condition in terms of $v$, $g$, $r$ and $\alpha$. In all subsequent questions assume that this condition holds.}{0.2}
+
+\par\vspace{0.00pt}\qbox{C4}{Determine the angle $\varphi_1$ at the moment the ball leaves the table. Express the answer in terms of $v$, $g$, $r$ and $\alpha$.}{0.5}
+
+\par\vspace{0.20pt}\parthead{Part D. Motion of the ball along the z axis (3.6 points)}
+\vspace{-5.6pt}\noindent In this part of the problem you are asked to analyse the dependences on the angle $\varphi$ of the velocity component of the centre of the ball $v_z$, and also of its spinning angular velocity $\omega_r$.
+
+\par\vspace{0.20pt}\qbox{D1}{Express the kinetic energy of the ball $E_k$ in terms of $m$, $v_\varphi$, $v_z$, $\omega_r$ and $r$.}{0.5}
+
+\par\vspace{6.70pt}\qbox{D2}{Write down the law of conservation of mechanical energy for the ball. Combining it with the result of question \textbf{C2}, show that the quantities $\omega_r$ and $v_z$ are related by:
+\[1=\frac{\omega_r^2}{A^2}+\frac{v_z^2}{B^2},\]
+where $A,B>0$ are constant coefficients. Determine $A$ and $B$. Express the answers in terms of $v$, $r$ and $\alpha$.}{0.6}
+
+The solution of this problem is complicated by the fact that the angular velocity component $\omega_r$ cannot be obtained solely from the kinematic constraint equation; however, one can obtain an expression for its time derivative $\dot\omega_r$.
+
+\par\vspace{8.30pt}\qbox{D3}{The angular acceleration vector $\vec\varepsilon$ of the ball can be represented in the form:
+\[\vec\varepsilon=\varepsilon_r\vec e_r+\varepsilon_\varphi\vec e_\varphi+\varepsilon_z\vec e_z.\]
+Using the equation of dynamics of rotational motion about the centre of the ball, show that $\varepsilon_r=0$. Using the equality obtained, express $\dot\omega_r$ in terms of $\dot\varphi$, $v_z$ and $r$.}{0.5}
+
+\newpage
+
+\vspace*{-16.6pt}
+\par\vspace{5.70pt}\qbox{D4}{Combining the results of questions \textbf{D2} and \textbf{D3}, obtain the dependences $\omega_r(\varphi)$ and $v_z(\varphi)$. Express the answers in terms of $v$, $\alpha$, $r$ and $\varphi$.}{1.2}
+
+\par\vspace{6.10pt}\qbox{D5}{Consider the limiting case when the angle $\alpha\to\pi/2$, i.e. the motion of the ball before contact with the edge of the table is almost parallel to it.
+
+Determine the projection of the velocity $v_z$ of the centre of the ball, and also the projection of its angular velocity $\omega_y$ onto the $y$ axis directed vertically downwards, at the moment the ball leaves the table. Express the answers in terms of $v$ and $r$. All numerical coefficients in the answer must be analytical, not approximate!}{0.8}
+
+\end{document}

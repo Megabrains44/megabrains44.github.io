@@ -1,0 +1,305 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Atmospheric Electricity}
+\end{center}
+\vspace{13.4pt}
+
+\noindent The phenomena of atmospheric electricity can be seen by anyone in everyday life. Each of us, though somewhat afraid, still admires the beauty of lightning flashing in the sky, or watches sparks in the air with delight.
+
+In this problem you are invited to get better acquainted with the electrical phenomena arising in the atmosphere.
+
+\parthead{Part A. Recharging of raindrops (4.6 points)}
+\noindent The first thought that comes to mind about the charge of raindrops is that, when falling, they keep the same charge that they carried inside the clouds, i.e.\ on average equal to zero. As experience shows, this assumption is wrong, and the average charge of drops falling on the Earth's surface is positive. This part of the problem is devoted to the explanation and quantitative analysis of this phenomenon.
+
+You certainly know Ohm's law in differential form: \[\vec{j}=\sigma\vec{E}{,}\] where $\vec{j}$ and $\vec{E}$ are the current density and the electrostatic field strength in the medium, and $\sigma$ is the reciprocal of the resistivity, called the conductivity. In atmospheric air the current density is due to the motion of positively and negatively charged ions, which move independently of each other, so we can write: \[\vec{j}=\vec{j}_++\vec{j}_-{,}\] where $\vec{j}_+$ and $\vec{j}_-$ are the current densities due to the motion of positively and negatively charged ions, respectively.
+
+Each of the current densities turns out to be proportional to the electrostatic field strength $\vec{E}$, so Ohm's law in differential form for the atmosphere is written as follows: \[\vec{j}=\sigma_+\vec{E}+\sigma_-\vec{E}{.}\] Here $\sigma_+$ characterizes the current density due to the motion of positively charged ions, and $\sigma_-$ the current density due to the motion of negatively charged ions. Both $\sigma_+$ and $\sigma_-$ are strictly positive quantities.
+
+From the positivity of the conductivities $\sigma_+$ and $\sigma_-$ it follows that positively charged ions move along the direction of the electric field, and negatively charged ions opposite to it.
+
+The difference between positively and negatively charged ions in the atmosphere lies not only in the signs of their charges but also in their concentrations. Positive ions predominate in the Earth's atmosphere, so for it we will always assume the relation: \[\sigma_+{>}\sigma_-{.}\]
+
+\noindent\begin{minipage}[t]{0.64\textwidth}
+\hspace*{15pt}Let us now turn to the problem itself. A water drop, which can be considered a conducting sphere of radius $R$, is located in an electrostatic field of strength $\vec{E}_0$ directed vertically downwards. The drop moves in an atmosphere with positive and negative ions whose conductivities are $\sigma_+$ and $\sigma_-$, respectively. The overall goal of this part of the problem is to find the stationary charge of the drop $Q_0$. If the drop falls fast enough relative to the surrounding air, the change in the charge of the sphere is due only to the motion of ions towards the surface of the drop.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\textwidth}\vspace{0pt}\centering
+\includegraphics[width=150pt]{figs/img1.png}
+\end{minipage}
+
+\vspace{6pt}
+In solving the problem use the following model:
+\begin{itemize}
+\item When falling, the drop always keeps the shape of a sphere of radius $R$;
+\item The magnitude and direction of the electrostatic field $\vec{E}_0$ remain constant during the entire fall of the drop;
+\item The charge of the drop changes only when it comes into contact with positively and negatively charged ions, and the charges already on the surface of the drop never leave it.
+\end{itemize}
+
+\qbox{A1}{Let a conducting sphere of radius $R$ carrying a charge $Q$ be placed in a uniform electrostatic field of strength $\vec{E}_0$. Determine the total electric field strength $\vec{E}$ at a point with radius vector $\vec{r}$ relative to the centre of the sphere, located outside the sphere. Express the answer in terms of $Q$, $\vec{E}_0$, $R$, $\varepsilon_0$ and $\vec{r}$.}{0.80}
+
+Let $\vec{n}$ be the outward normal vector to the surface of the sphere.
+
+\qbox{A2}{Let $\theta$ be the angle between the direction of the electrostatic field vector $\vec{E}_0$ and the radius vector $\vec{r}$ of some point of the surface of the sphere relative to its centre.
+
+Determine the projection of the electric field strength $E_n(\theta)$ on the direction of the normal. Express the answer in terms of $Q$, $E_0$, $R$, $\varepsilon_0$ and $\theta$.}{0.40}
+
+\qbox{A3}{For what values of the charge $Q$ of the sphere can the quantity $E_n$ vanish? Express the answer in terms of $E_0$, $\varepsilon_0$ and $R$.}{0.20}
+
+From now on, in all questions assume that the charge of the sphere $Q$ lies in the range you have found.
+
+Let us turn to the analysis of the change in the charge of the sphere.
+
+Consider some element of its surface $dS$ with normal vector $\vec{n}$. If at the point of the surface under consideration the electrostatic field strength is $\vec{E}$, then per unit time this surface element receives a charge $dq/dt$ equal to: \[\cfrac{dq}{dt}=\begin{cases} -\sigma_-E_ndS\quad\text{for}\quad E_n{>}0\\ -\sigma_+E_ndS\quad\text{for}\quad E_n{<}0 \end{cases}\] The signs coincide in both cases because for $E_n{>}0$ negative ions reach the surface of the sphere, and for $E_n{<}0$ positive ones.
+
+\qbox{A4}{Let the charge of the sphere be $Q$. At what value of the angle $\theta_0$ does the component of the field strength $E_n(\theta_0)$ vanish? Express the answer in terms of $Q$, $E_0$, $\varepsilon_0$ and $R$.
+
+Determine also for which values of the angle $\theta$ negative ions reach the surface of the sphere, and for which positive ones. Express the answers in terms of $\theta_0$.}{0.50}
+
+\qbox{A5}{Determine the total time derivative of the charge of the sphere $dQ/dt$. Express the answer in terms of $Q$, $E_0$, $\varepsilon_0$, $R$, $\sigma_+$, $\sigma_-$ and, if necessary, $\theta_0$.}{1.00}
+
+\qbox{A6}{Determine the stationary charge of the sphere $Q_0$ at which it remains constant in time. Express the answer in terms of $E_0$, $\varepsilon_0$, $R$, $\sigma_+$ and $\sigma_-$.}{0.80}
+
+Let $\Delta{Q}=Q-Q_0$ be the deviation of the charge of the sphere from the stationary one. At the moment $t=0$ the deviation of the charge of the sphere from the stationary one was $\Delta{Q}_0=Q(0)-Q_0$, with $|\Delta{Q}_0|\ll{Q}_0$.
+
+\qbox{A7}{For small values of $\Delta{Q}$ the dependence $\dot{Q}(\Delta{Q})$ can be represented as: \[\dot{Q}\approx A\Delta{Q}{.}\] Express $A$ in terms of $\sigma_+$, $\sigma_-$ and $\varepsilon_0$.
+
+Is the found value of the charge $Q_0$ stable? Justify your answer.}{0.60}
+
+\qbox{A8}{Obtain the dependence of the deviation of the charge of the sphere $\Delta{Q}$ on time $t$. Express the answer in terms of $\Delta{Q}_0$, $\varepsilon_0$, $\sigma_+$, $\sigma_-$ and $t$. Show also that the form of the time dependence is determined only by the product $\sigma_+\sigma_-$.}{0.30}
+
+Next we will study the set of phenomena called thunderstorm phenomena. It covers a whole range of questions relating both to thunderstorm discharges, that is, lightning, and to glow discharges associated with the corona on pointed objects.
+
+\parthead{Part B. Onset of a corona discharge at a tip (2.4 points)}
+\noindent Let us consider the anomalous increase in the electrostatic field strength near pointed objects.
+
+Let the conductor be a prolate ellipsoid of revolution given by the equation: \[\cfrac{z^2}{a^2}+\cfrac{x^2+y^2}{b^2}=1{.}\] Here $a$ and $b$ denote the semi-major and semi-minor axes of the ellipsoid, respectively. The $z$ axis of the ellipsoid is oriented parallel to the external uniform electrostatic field of strength $\vec{E}_0$, directed vertically downwards.
+
+It can be shown that the electric field strength $\vec{E}$ inside an isolated ellipsoid of revolution uniformly charged over its volume depends linearly on the coordinates $x,y,z$: \[\vec{E}=\cfrac{\rho}{\varepsilon_0}\left(Az\vec{e}_z+B(x\vec{e}_x+y\vec{e}_y)\right){.}\] Here $A$ and $B$ are \[A=\left(\cfrac{b}{c}\right)^2\left(\cfrac{a}{c}\cdot\ln\cfrac{a+c}{b}-1\right)\qquad B=\cfrac{a}{2c}\left(\cfrac{a}{c}-\left(\cfrac{b}{c}\right)^2\ln\cfrac{a+c}{b}\right){,}\] where $c=\sqrt{a^2-b^2}$ is half the distance between the foci of the ellipsoid. If $b\ll{a}$, these expressions can be approximated by the following: \[A\approx \left(\cfrac{b}{a}\right)^2\left(\ln\cfrac{2a}{b}-1\right)\qquad B\approx\cfrac{1}{2}\left(1-\left(\cfrac{b}{a}\right)^2\ln\cfrac{2a}{b}\right)\] From now on, in all questions requiring the substitution of $A$, use the approximate expression.
+
+\noindent\begin{minipage}[t]{0.68\textwidth}
+\hspace*{15pt}The problem of placing a conducting ellipsoid in a uniform electric field directed parallel to its $z$ axis can be solved in the same way as the problem for a conducting sphere:
+
+\hspace*{15pt}Consider two ellipsoids with a common $z$ axis, carrying charges with constant densities $\rho$ and $-\rho$. The centre of the positive ellipsoid has radius vector $\vec{l}$ relative to the centre of the negatively charged ellipsoid.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.29\textwidth}\vspace{0pt}\centering
+\includegraphics[width=135pt]{figs/img2.png}
+\end{minipage}
+
+\qbox{B1}{Determine the electrostatic field strength vector $\vec{E}$ in the region of intersection of the isolated ellipsoids. Express the answer in terms of $\rho$, $\vec{l}$, $\varepsilon_0$ and $A$.}{0.50}
+
+If the distance $l$ between the centres of the ellipsoids tends to zero, their combination can be regarded as a single ellipsoid with a constant polarization vector $\vec{P}$.
+
+\qbox{B2}{Consider an isolated ellipsoid uniformly polarized along the $z$ axis.
+
+Let the electrostatic field strength inside the ellipsoid be $\vec{E}$. Determine the polarization vector of the ellipsoid $\vec{P}$. Express the answer in terms of $\vec{E}$, $\varepsilon_0$ and $A$.}{0.30}
+
+Consider an uncharged conducting ellipsoid placed in a uniform electrostatic field of strength $\vec{E}_0$ directed along the $z$ axis of the ellipsoid.
+
+\qbox{B3}{Determine the polarization vector $\vec{P}$ of the ellipsoid. Express the answer in terms of $\vec{E}_0$, $\varepsilon_0$ and $A$.
+
+Determine also the maximum surface charge density $\sigma_{max}$ on the surface of the ellipsoid. Express the answer in terms of $P$.}{0.30}
+
+\qbox{B4}{Express the total component of the electrostatic field strength $E_n$ at the surface of the conductor in terms of the surface charge density $\sigma$ and $\varepsilon_0$.
+
+Determine the maximum electrostatic field strength $E_{max}$ at the surface of the ellipsoid. Express the answer in terms of $E_0$ and $A$.}{0.40}
+
+Consider half of an ellipsoid uniformly polarized along the $z$ axis as shown in the figure below. Its equatorial cross-section is in contact with an infinite conducting plane.
+
+\phimg[140pt]{figs/img3.png}
+
+\qbox{B5}{The answer sheets contain a figure in which a point dipole is located above an infinite conducting plane, its dipole moment directed perpendicular to the plane. In the answer sheets, draw the electrostatic image of the dipole in the conducting plane.
+
+Using the obtained result, draw in the answer sheets the electrostatic image of half of a uniformly polarized ellipsoid of revolution whose equatorial cross-section is in contact with the conducting plane.}{0.40}
+
+The above reasoning can be used to study a real structure: consider a conductor in the form of half of a prolate ellipsoid of revolution with semi-axes $a = 1~\text{km}$ and $b = 1~\text{mm}$, resting with its equatorial cross-section on the horizontal surface of the Earth, which can also be considered conducting. In the atmosphere, far from the ellipsoid, there is an electrostatic field of strength $E_0 = 100 ~\text{V}/\text{m}$ directed vertically downwards.
+
+\qbox{B6}{Show that the expression for the maximum electrostatic field strength $E_{max}$ coincides with the expression found in question $\mathrm{B4}$, and find its numerical value. Is the electrostatic field strength $E_0$ sufficient for air breakdown at any point of space, if breakdown occurs at a field strength of $E_\text{br}=30~\text{kV}/\text{cm}$?}{0.50}
+
+\parthead{Part C. Extracting electricity from the atmosphere (1.6 points)}
+\noindent Using a structure similar to the one considered in Part $\mathrm{B}$ of the problem, one can extract electric charge from the atmosphere.
+
+In this part of the problem the conductivity of atmospheric air under normal conditions is $\sigma_0$, and the effects described in Part $\mathrm{A}$ of the problem can be neglected.
+
+Consider a conducting sphere of radius $R_0$ connected to the Earth by a long thin straight wire of length $h \gg R_0$. Assume the radius of the wire to be small compared with $R_0$.
+
+The electrostatic field in the Earth's atmosphere can be taken to be constant, directed vertically downwards and equal to $E_0$.
+
+\phimg[120pt]{figs/img4.png}
+
+\qbox{C1}{Taking the potential of the sphere equal to the potential at the Earth's surface, i.e.\ zero, determine the charge $q_0$ of the sphere. Express the answer in terms of $\varepsilon_0$, $E_0$, $R_0$ and $h$.}{0.30}
+
+The influence of the electrostatic field of the sphere on the electrostatic field of the Earth can be neglected. The influence of the electrostatic field of the charges located on the wire can be neglected in the whole space.
+
+\qbox{C2}{Determine the current $I$ flowing from the atmosphere into the sphere, if the conductivity of air in the whole atmosphere can be taken equal to $\sigma_0$. Express the answer in terms of $E_0$, $R_0$, $h$, $\varepsilon_0$ and $\sigma_0$.}{0.40}
+
+\noindent\begin{minipage}[t]{0.64\textwidth}
+\hspace*{15pt}From the results obtained in the previous questions of Parts $\mathrm{B}$ and $\mathrm{C}$ it can be seen that the electrostatic field strength near the surface of a conductor can reach rather large values, which leads to ionization of the nearest layers of air and a strong increase in their conductivity. To take this effect into account, we will assume that the conducting sphere is inside a spherical shell with inner and outer radii $R_0$ and $R$, respectively, which contains ionized air with conductivity $\sigma$. At distances $r{>}R$ from the centre of the sphere the conductivity remains equal to $\sigma_0$.
+
+\hspace*{15pt}Assume the charge distribution in the medium to be stationary, so that at every point of space the charge density remains constant.
+
+\hspace*{15pt}In this system the charge is located only on the spherical surfaces of radii $R_0$ and $R$, with the total charge on the surface of radius $R_0$ equal to $q_0$, and on the surface of radius $R$ equal to $q$ (see the figure).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\textwidth}\vspace{0pt}\centering
+\includegraphics[width=150pt]{figs/img5.png}
+\end{minipage}
+
+\qbox{C3}{Write down the expression for the condition that the potential of the sphere is zero. The equation may contain $E_0$, $h$, $q_0$, $q$, $R_0$ and $R$.}{0.30}
+
+\qbox{C4}{From the condition that the current $I$ crossing a spherical surface inside and outside the ionized layer is the same, obtain an equation relating the charges $q_0$ and $q$. The equation may also contain the conductivities $\sigma_0$ and $\sigma$.}{0.30}
+
+\qbox{C5}{Determine the current $I$ flowing from the atmosphere into the sphere in this case. Express the answer in terms of $E_0$, $R_0$, $R$, $h$, $\varepsilon_0$, $\sigma_0$ and $\sigma$.}{0.20}
+
+\qbox{C6}{Show that for $R\approx R_0$ the approximate expression for the current $I$ turns into the expression corresponding to the absence of the ionized layer.}{0.10}
+
+\parthead{Part D. Lightning propagation channel (2.4 points)}
+\noindent Let us study the formation and development of a thunderstorm discharge. As an example, consider the mechanism of the formation of lightning from the tip considered in Part $\mathrm{B}$ of the problem. A conductor can create a strong electrostatic field near itself, causing ionization of the air. Ionized air behaves as a conductor for a relatively long time, since the recombination of ions in it is slow. As a result, the conducting region of space will grow as long as the electrostatic field is sufficient for ionization. If the conducting region formed in this way (the spark channel) connects the clouds and the Earth's surface, a very large electric current can flow through it.
+
+This part of the problem is devoted to estimating the rate of formation of the spark channel. It has been found experimentally that it is approximately equal to the speed of the free electrons at the boundary of the conducting region, where the field strength equals the critical value $E_\text{br}$ at which ionization occurs.
+
+The proposed model of the phenomenon is as follows:
+
+In the atmospheric region there are electrons with charge $-e$ and mass $m$. There are also neutral air molecules in the atmosphere, whose mass $M$ is many times greater than the mass of the electrons, i.e.\ $M\gg{m}$.
+
+Under the action of the electrostatic field the electrons are accelerated and collide with air molecules, and the mean distance travelled by the electrons between two successive collisions with air molecules is $\lambda$. The quantity $\lambda$ is called the mean free path. The air molecules can always be considered stationary.
+
+The mean kinetic energy of the thermal motion of the electrons is $\overline{W}$ and is so large that it practically does not change between two successive collisions. Assume that $\overline{W}$ is related to the mean thermal speed of the electrons $\overline{v}_\text{th}$ by: \[\overline{W}=\cfrac{m\overline{v}^2_\text{th}}{2}{.}\] The whole setup is located in a uniform electric field $\vec{E}$ directed opposite to the velocity of propagation of the spark channel.
+
+The mean vector of the thermal velocity of the electrons is zero:
+\[\langle\vec{v}_\text{th}\rangle=0{.}\]Then the mean displacement of the electrons in the direction of the electrostatic field during the time $\tau=\lambda/\overline{v}_\text{th}$, corresponding to the characteristic time of motion of an electron between two successive collisions with air molecules, is:
+\[\langle\vec{S}\rangle=\langle\vec{v}_\text{th}\rangle\tau+\vec{a}\tau^2/2=\vec{a}\tau^2/2\Rightarrow \vec{u}=\cfrac{\langle\vec{S}\rangle}{\tau}=\cfrac{\vec{a}\tau}{2}{.}\]The vector $\vec{u}$ is called the mean drift velocity of the electrons in the electrostatic field. This quantity is equal to the speed of propagation of the spark channel.
+
+\qbox{D1}{Determine the drift speed $u$ of the electrons. Express the answer in terms of $e$, $E$, $\lambda$, $m$ and $\overline{v}_\text{th}$.}{0.20}
+
+When the mean kinetic energy of the thermal motion of the electrons reaches the stationary value $\overline{W}$, the mean power of the kinetic energy losses of the electrons in collisions with air molecules is balanced by the work done by the electric field in moving the electrons.
+
+\qbox{D2}{From the energy balance, determine the mean loss of kinetic energy $\overline{\Delta{W}}$ of an electron in a collision with air molecules. Express the answer in terms of $e$, $E$, $\lambda$, $m$ and $\overline{W}$.}{0.40}
+
+The quantity $\overline{\Delta{W}}$ can also be found directly from an analysis of the collisions.
+
+To determine $\overline{\Delta W}$ we adopt the following model:
+\begin{itemize}
+\item All collisions between electrons and air molecules are elastic;
+\item Initially the air molecule of mass $M$ is at rest, and the kinetic energy of the electron of mass $m$ colliding with it is always $\overline{W}$;
+\item In the centre-of-mass frame of the two-particle system under consideration, all directions of the velocity of the air molecule immediately after the collision with the electron are equally probable.
+\end{itemize}
+
+Let $\varphi$ be the angle between the velocity vector of the incident electron and the velocity of the air molecule in the centre-of-mass frame immediately after the collision. Then, since all directions of the velocity of the air molecule in the centre-of-mass frame are equally probable, the mean loss of kinetic energy of the electron is given by:
+\[\overline{\Delta W}=\cfrac{1}{4\pi}\int_{\Omega}E_k(\varphi)d\Omega{,}\]
+where $E_k(\varphi)$ is the kinetic energy in the laboratory frame of an air molecule that, immediately after the collision, moves in the direction of the angle $\varphi$ in the centre-of-mass frame, and $d\Omega=2\pi\sin\varphi d\varphi$ is the solid angle subtended by the segment of the sphere surface between the angles $\varphi$ and $\varphi+d\varphi$.
+
+\qbox{D3}{Obtain the exact expression for $\overline{\Delta{W}}/\overline{W}$. Express the answer in terms of $m$ and $M$. Simplify your answer taking into account $m\ll{M}$.}{1.00}
+
+If you were unable to solve this question, from now on assume that $\overline{\Delta{W}}/\overline{W}=m/M$.
+
+Take the following data as known:
+\begin{itemize}
+\item Electron charge $-e=-1.6\cdot 10^{-19}~\text{C}$;
+\item Electron mass $m=9.1\cdot 10^{-31}~\text{kg}$;
+\item Mass of an air molecule $M\approx 6\cdot 10^4~m$;
+\item The critical electrostatic field strength at which breakdown occurs is $E_\text{br}=30~\text{kV}/\text{cm}$;
+\item Mean free path $\lambda\approx 1~\mu\text{m}$.
+\end{itemize}
+
+\qbox{D4}{Determine the stationary value of the kinetic energy of the thermal motion of the electrons $\overline{W}$ and the rate of formation of the spark channel $u$. Express the answers in terms of $m$, $M$, $e$, $E$ and $\lambda$. Calculate the obtained values.}{0.80}
+
+\end{document}

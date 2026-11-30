@@ -1,0 +1,303 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Precession of the Orbit of Mercury}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Model parameters (1.4 points)}
+\qbox{A1}{In this question consider the motion of Mercury without taking the other planets into account. Assume the orbit to be circular. Find the period of its revolution around the Sun $T$ (formula and numerical value in years) and the magnitude of the angular momentum $L$ (formula only). Express the answer in terms of $G$, $a$, $M_S$, $m$.}{0.4}
+For motion along a circle
+
+\[\frac{m v^2}{a} = \frac{GM_S m}{a^2}, \quad  v = \sqrt{\frac{G M_S}{a}},\]whence the period of motion is
+
+\[T = \frac{2 \pi a}{v} = 2\pi \sqrt{\frac{a^3}{G M_S}},\]and the angular momentum is
+
+\[L= m v a = m \sqrt{G M_S a}.\]
+
+\ans{\[T = \frac{2 \pi a}{v} = 2\pi \sqrt{\frac{a^3}{G M_S}} = 0.24 ~\text{years}, \quad L= m v a = m \sqrt{G M_S a}\]}
+
+\qbox{A2}{Find the projection of the free-fall acceleration $g_z$ created by the ring on its axis of symmetry at a distance $z\ll R$ from the centre. Express the answer in terms of $G$, $M$, $R$, $z$.}{0.2}
+By symmetry, the components of the free-fall acceleration not directed along the $z$ axis are equal to 0. Consider a portion of the ring of mass $dM$. It creates an acceleration $dg = G dM/(R^2 + z^2) \approx GdM/R^2$, and its projection on the $z$ axis is $dg_z = - dg /\sqrt{R^2 + z^2} \approx dg z/R =  -G dM z/R^3$ (the minus sign means that the field is directed towards the centre of the ring), therefore
+
+\ans{\[g_z = -  \frac{G M z }{R^3}\]}
+
+\qbox{A3}{Find the radial projection of the free-fall acceleration $g_r$ created by the ring at a point in the plane of the ring at a distance $r\ll R$ from its centre. Use Gauss's theorem for the gravitational field. Write the answer to within terms of order $r$. Express the answer in terms of $G$, $M$, $R$, $r$. The direction away from the axis of the ring is taken as positive.}{0.5}
+Inside the ring there are no massive bodies creating a gravitational field, so the flux of the vector $\vec{g}$ through any closed surface is zero. As such a surface we choose a cylinder of radius $r$ whose axis coincides with the axis of the ring, whose lower base lies in the plane of the ring and whose upper base has coordinate $z$. Since $r \ll R$, we may assume that at all points of the upper base the projection $g_z$ equals its value at the centre. On the lower base $g_z = 0$, since all the masses lie in the plane of the ring. Since $z \ll r$, at all points of the lateral surface of the cylinder the radial component is equal to its value $g_r$ in the plane of the ring. Finally, the flux through the cylinder is
+
+\[\Phi_g = \pi r^2 g_z + 2\pi r z g_r = 0,\]whence
+
+\[g_r = - \frac{r}{2z} g_z = +\frac{G M r }{ 2 R^3}.\]
+
+\ans{\[g_r  = +\frac{G M r }{ 2 R^3}\]}
+
+\qbox{A4}{Find the potential energy $V(r)$ of Mercury when it is at a distance $r$ from the Sun. Express the answer in terms of $r$, $R$, $G$, $M_S$, $M$, $m$. The potential energy of the interaction with the ring is zero when Mercury is at its centre, and the potential energy of the interaction with the Sun is zero when Mercury is at infinity.}{0.3}
+The force acting on Mercury from the ring is
+
+\[F_r = m g_r = \frac{GMm}{2 R^3} r;\]integrating, we find the potential energy
+
+\[V_1 = - \frac{GM m}{4 R^3}r^2.\]To it we must add the potential energy of the interaction with the Sun.
+
+\ans{\[V = - \frac{GM m}{4 R^3}r^2 - \frac{GM_S m}{r}\]}
+
+\parthead{Part B. Equations of motion (1.4 points)}
+\qbox{B1}{Let the angular momentum of Mercury be $L$. Express the time derivative of the distance to the Sun $\dot r=dr/dt$ in terms of the derivative of $u$ with respect to the angle $u'=du/d\theta$, and also in terms of $L$, $u$, $m$.}{0.4}
+Let us express the angular momentum in terms of the time derivative of the angle:
+
+\[L = m r v_\theta = m r^2 \frac{d\theta}{dt}.\]Then
+
+\[\frac{dr}{dt} = \frac{d r}{d \theta} \frac{d \theta}{dt} = \frac{L}{m r^2} \frac{d}{d\theta} \left( \frac{1}{u}\right) = - \frac{L u^2}{m} \frac{1}{u^2} \frac{du}{d\theta} = - \frac{L}{m} u'.\]
+
+\ans{\[\frac{dr}{dt} = - \frac{L}{m} u'\]}
+
+\qbox{B2}{Write the expression for the total mechanical energy of Mercury. Express the answer in terms of $u$, $u'$, $m$, $L$, $V(r)$.}{0.4}
+The kinetic energy is
+
+\[T = \frac{m v^2}{2} = \frac{m \dot{r}^2}{2 } + \frac{m v_\theta^2}{2} = \frac{L^2}{2 m} u^{\prime 2} + \frac{L^2}{2 m r^2},\]\[T = \frac{L^2}{2 m} (u^{\prime 2} + u^2).\]To it we must add the potential energy $V(r) = V(1/u)$.
+
+\ans{\[E =  \frac{L^2}{2 m} (u^{\prime 2} + u^2) + V \left( \frac{1}{u}\right)\]}
+
+\qbox{B3}{By differentiating the conservation law (for example with respect to the angle), obtain an expression for $u''(\theta)$. Express the answer in terms of $u$, $G$, $m$, $M_S$, $M$, $R$, $L$.}{0.6}
+Substitute the expression for the potential energy:
+
+\[E = \frac{L^2}{2 m} (u^{\prime 2} + u^2) - \frac{GM m}{4 R^3}\frac{1}{u^2} - GM_S m u.\]Differentiating, we obtain
+
+\[E' = 0 = \frac{L^2}{m} (u' u'' + u u') + \frac{G M m}{2 R^3} \frac{u'}{u^3} - G M_S m u'.\]Cancelling $u'$ (since in the general case $u' = 0$ is not a solution of the equations of motion), we find
+
+\ans{\[u'' = - u + \frac{G M_S m^2 }{L^2} - \frac{GM m^2}{2 R^3 L^2} \frac{1}{u^3}\]}
+
+\parthead{Part C. Precession of a nearly circular orbit (3.4 points)}
+\qbox{C1}{Using the equation from \textbf{B3}, obtain an equation from which the radius of the circular orbit $a$ can be found (you do not need to solve it). The equation may contain $m$, $M_s$, $M$, $R$, $G$, $L$, $a$.}{0.3}
+For motion along a circular orbit $u'' = 0$. Substituting $u = 1/a$, we obtain the equation for the radius of the orbit.
+
+\ans{\[- \frac{1}{a} + \frac{G M_S m^2 }{L^2}- \frac{GM m^2}{2 R^3 L^2} a^3 = 0\]}
+
+\qbox{C2}{Obtain the linearized equation of motion for the deviation $\delta u$ of the shape of the orbit from circular, that is, an expression for $\delta u''$ to first order in $\delta u$. The answer may contain the quantities used in \textbf{C1}.}{0.6}
+Substitute $u = u_0 + \delta u$ into the equation and expand to first order in $\delta u$:
+
+\[\delta u '' = - u_0 - \delta u+  \frac{G M_S m^2 }{L^2} - \frac{GM m^2}{2 R^3 L^2} \left(\frac{1}{u_0^3}  - \frac{3 \delta u}{u_0^4} \right).\]The terms independent of $\delta u$ cancel by virtue of the equation from the previous question. Substituting $u_0 = 1/a$, we obtain
+
+\ans{\[\delta u'' = - \left( 1 - \frac{3 G M m^2}{2 R^3 L^2} a^4\right) \delta u\]}
+
+\qbox{C3}{Neglect the terms describing the field of the ring. Write the solution for $\delta u(\theta)$ in this approximation. Assume that $\theta=0$ corresponds to the maximum value of $u$. Express the answer in terms of the radius of the circular orbit $a$ and the eccentricity $e\ll1$. Show that the solution describes a closed orbit.}{0.5}
+The field of the ring corresponds to the term containing $M$. Dropping it, we obtain
+
+\[\delta u ''  = - \delta u.\]Note that this equation is exact, since if the contribution of the ring is neglected, the equation for $u$ is linear.
+
+Its solution with a maximum at $\theta = 0$ has the form
+
+\[\delta u = A \cos \theta, \quad A > 0.\]Then the complete solution is
+
+\[u = \frac{1}{a} \left(1 + a A \cos \theta \right) = \frac{1}{a} \left(1 + e \cos \theta \right),\]so the coefficient of the cosine is
+
+\[A = \frac{e}{a}.\]Since $u(\theta) = u(\theta  + 2\pi)$, the orbit is closed.
+
+\ans{\[\delta u = \frac{e}{a } \cos \theta.\]}
+
+\qbox{C4}{Find the solution of the equation for $\delta u(\theta)$ from \textbf{C2} with the same initial conditions as in \textbf{C3}. Now take into account the contribution of the ring. Express the answer in terms of the radius of the orbit $a$, its eccentricity $e\ll1$ and $M$, $M_S$, $R$. The value of the angular momentum is equal to the one found in \textbf{A1}.}{0.5}
+Substitute the expression for the angular momentum into the equation from C2:
+
+\[\delta u'' = - \left(1 -\frac{3 G M m^2 a^4}{2 R^3 m^2 G M_S a}  \right) \delta u = - \left(1 -\frac{3  M a^3 }{2 M_S R^3 } \ \right) \delta u.\]Its solution has the form
+
+\ans{\[\delta u = \frac{e}{a} \cos \left( \theta\sqrt{1 - \frac{3  M a^3 }{2 M_S R^3 } }\right)\]}
+
+\qbox{C5}{It follows from the solution found that during one revolution of the orbit the position of the perihelion of Mercury changes by some amount $\delta\theta$. Obtain the exact expression for $\delta\theta$ following from the solution in \textbf{C4}, and also the approximate expression for $\delta\theta$ to first order in $M$. Indicate the direction of the shift of the perihelion (in the direction of Mercury's rotation or opposite to it). Express the answer in terms of $M$, $M_S$, $R$, $a$.}{0.5}
+Mercury is at perihelion (i.e.\ its distance to the Sun is minimal) when the quantity $u$ is maximal, that is, at
+
+\[\theta = \frac{2\pi n}{\sqrt{1 - \dfrac{3  M a^3 }{2 M_S R^3 }} }.\]In particular, the change in the position of the perihelion per revolution is
+
+\[\delta \theta  = \frac{2\pi }{\sqrt{1 - \dfrac{3  M a^3 }{2 M_S R^3 }} } - 2\pi \approx 2\pi \left( 1 + \dfrac{3  M a^3 }{4 M_S R^3 }\right) - 2\pi = \frac{3 \pi }{2} \frac{M a^3}{M_S R^3}.\]Since $\delta \theta > 0$, i.e.\ the next perihelion is separated from the previous one by an angle greater than $2\pi$, the direction of rotation of the perihelion coincides with the direction of motion of Mercury.
+
+\ans{\[\delta \theta  = \frac{3 \pi }{2} \frac{M a^3}{M_S R^3}\]}
+
+\qbox{C6}{The table gives the radii of the orbits (we take them approximately equal to the semi-major axes) and the masses of the planets of the Solar System. For each of them calculate the shift of the perihelion of Mercury per one revolution around the Sun. In all cases you may assume that the radius of the orbit of the planet is much greater than the radius of the orbit of Mercury. Express the answer in arcseconds. Indicate the two planets giving the largest contribution to the precession.
+
+\vspace{4pt}\textbf{Note:} An arcsecond is a unit of angle equal to $1/3600$ of a degree.}{0.7}
+\ans{\begin{center}\begin{tabular}{|c|c|}\hline
+Planet & Contribution to $\delta \theta$, $''$ \\ \hline
+Venus & $0.3669$ \\ \hline
+Earth & $0.1677$ \\ \hline
+Mars & $0.0051$ \\ \hline
+Jupiter & $0.3806$ \\ \hline
+Saturn & $0.0183$ \\ \hline
+Uranus & $3.47\cdot 10^{-4} $ \\ \hline
+Neptune & $1.06 \cdot 10^{-4}$ \\ \hline
+\end{tabular}\end{center}}
+
+\ans{The largest contributions come from Venus (since it is the closest) and Jupiter (since its mass is the largest).}
+
+\qbox{C7}{Find the angle by which the perihelion of Mercury shifts in one century, taking into account the contributions of all the planets given in the table. Express the answer in arcseconds.}{0.3}
+To a first approximation the contributions of all the planets can be added. To obtain the shift per century, we multiply the total contribution of all the planets by $100/T$, where $T$ is the period of Mercury in years, and obtain
+
+\ans{\[\Delta \theta = 391'' \text{ per century}\]}
+
+Note that the obtained value of $\Delta \theta$ differs from the exact prediction of Newtonian mechanics for the precession of the orbit. This is because we did not take into account the higher orders in the expansion of the potential of the planets (the orbital radius of Venus is only 2 times larger than the orbit of Mercury, so the first term of the expansion is clearly insufficient). In addition, one has to take into account the ellipticity of the orbits and the fact that they do not lie in one plane. The exact prediction of classical mechanics is $\Delta \theta = 532''$ per century.
+
+\parthead{Part D. Precession of an arbitrary orbit (3.8 points)}
+\qbox{D1}{Let Mercury move in a central field, with the force acting on it equal to $\vec F=F_r\vec e_r$. Show that the derivative is
+\[\frac{d}{dt}\left(\vec v\times\vec L\right)=B\frac{d}{dt}\vec e_r.\]
+Find the coefficient $B$, express it in terms of $r$, $m$, $F_r$.}{0.8}
+We use Newton's second law
+
+\[m \vec{a} = m \frac{d}{dt} \vec{v}  = \vec{F} = F_r \vec{e}_r,\]and also the expression for the angular momentum in terms of the angular velocity of Mercury
+
+\[\vec{L}  = m r^2 \vec{\omega}.\]Then the required derivative is
+
+\[\frac{d}{dt} \left( \vec{v} \times \vec{L}\right) = \vec{a} \times \vec{L} = \frac{F_r}{m} \vec{e}_r \times m r^2 \vec{\omega}= - r^2F_r \vec{\omega} \times \vec{e}_r = - r^2 F_r \frac{d \vec{e}_r}{dt}.\]The same result can also be obtained by a more straightforward calculation:
+
+\[\frac{d}{dt} \left( \vec{v} \times \vec{L}\right) = \frac{F_r}{m} \vec{e}_r \times \vec{L}  = \frac{F_r}{m} \vec{e}_r \times m \left[\vec{r} \times \vec{v} \right].\]Expanding the vector triple product, we obtain
+
+\[\frac{d}{dt} \left( \vec{v} \times \vec{L}\right) = F_r \left(\vec{r} (\vec{e}_r \vec{v}) - \vec{v} (\vec{r} \vec{e}_r) \right)= F_r \left( \frac{(\vec{r} \vec{v}) \vec{r}}{r} - r \vec{v}\right) = F_r r^2\left( \frac{(\vec{r} \vec{v}) \vec{r}}{r^3} - \frac{\vec{v}}{r}\right) .\]Now let us find the derivative of $\vec{e}_r$:
+
+\[\frac{d}{dt} \vec{e}_r = \frac{d}{dt} \left( \frac{\vec{r}}{r}\right) = \frac{\vec{v}}{r} - \vec{r} \frac{1}{r^2} \frac{d r}{dt} = \frac{\vec{v}}{r} - \frac{\vec{r} (\vec{v} \vec{r})}{r^3}.\]Comparing these expressions, we return to the same result
+
+\ans{\[\frac{d}{dt} \left( \vec{v} \times \vec{L}\right)  = - r^2 F_r \frac{d \vec{e}_r}{dt}, \quad B = - r^2 F_r\]}
+
+\qbox{D2}{Find the time derivative of the Laplace vector for Mercury moving in the field of the Sun and the ring. Express the answer in terms of $m$, $M$, $R$, $r$, $G$, $\dfrac{d\vec e_r}{dt}$.}{0.5}
+Using the relation from the previous question, we differentiate the Laplace vector and obtain
+
+\[\frac{d \vec{A}}{dt} = \frac{d}{dt} \left( \vec{v} \times \vec{L}\right) - G M_S m \frac{d \vec{e}_r}{dt} = \left( -r^2 F_r - G M_S m\right) \frac{d \vec{e}_r}{dt}.\]The force acting on Mercury is
+
+\[F_r = - \frac{GM_S m}{r^2 } + \frac{GMm}{2 R^3} r.\]The first term in the force cancels the second term from the definition of the Laplace vector. Therefore, for motion under the attraction of the Sun alone the Laplace vector is conserved. Taking the ring into account, we obtain
+
+\ans{\[\frac{d \vec{A}}{dt} = - \frac{GMm}{2 R^3} r^3\frac{d \vec{e}_r}{dt}\]}
+
+\qbox{D3}{Let $\theta$ be the polar angle between the radius vector of Mercury $\vec r$ and the direction of the $x$ axis. The angle $\theta$ increases as Mercury moves. Calculate the derivatives of the components of the Laplace vector with respect to $\theta$, $A'_x$ and $A'_y$. Express the answer in terms of $m$, $M$, $R$, $r$, $G$, $\theta$.}{1.0}
+From the previous result it follows that
+
+\[d \vec{A} = - \frac{GMm}{2 R^3} r^3 d \vec{e}_r;\]differentiating with respect to the angle, we obtain
+
+\[\frac{d \vec{A}}{d\theta} = - \frac{GMm}{2 R^3} r^3\frac{d \vec{e}_r}{d\theta}.\]The projections of the unit vector $\vec{e}_r$ on the coordinate axes are
+
+\[e_{rx} = \cos \theta, \quad e_{r y} = \sin \theta,\]and their derivatives are
+
+\[\frac{d e_{rx}}{d\theta}  = - \sin\theta, \quad \frac{d e_{ry}}{d\theta} = \cos \theta.\]Then for the Laplace vector
+
+\ans{\[\frac{d A_x}{d\theta} =  \frac{GMm}{2 R^3} r^3 \sin \theta, \quad \frac{d A_y}{d\theta} =   - \frac{GMm}{2 R^3} r^3 \cos \theta\]}
+
+\qbox{D4}{Find the change of the Laplace vector $\Delta\vec A$ over a period. Give the projections of this change on the axes specified in the previous question. In the calculation assume that Mercury moves along an elliptical orbit. Express the answer in terms of the semi-major axis of the orbit $a$, the eccentricity $e$, $G$, $m$, $M$, $M_S$.}{1.0}
+For motion along an elliptical orbit
+
+\[r = \frac{p} {1 + e \cos \theta},\]where $p = a(1 - e^2)$ is the parameter of the ellipse.
+
+Then the derivatives of the components of the Laplace vector have the form
+
+\[\frac{d A_x}{d\theta} =  \frac{GMm}{2 R^3} \frac{p^3}{(1 + e\cos \theta)^3} \sin \theta, \quad \frac{d A_y}{d\theta} =   - \frac{GMm}{2 R^3} \frac{p^3}{(1 + e\cos \theta)^3} \cos \theta.\]Integrating over the angle from $0$ to $2 \pi $ (or, equivalently, from $-\pi$ to $\pi$, since the functions are periodic), we obtain the change of the Laplace vector over a period:
+
+\[\Delta A_x = \frac{GM mp^3}{2 R^3} \int_{-\pi}^{\pi} \frac{\sin \theta \, d \theta}{(1 + e \cos \theta)^3} = 0,\]since the integrand is odd;
+
+\[\Delta A_y =- \frac{GM mp^3}{2 R^3} \int_{0}^{2 \pi} \frac{\cos \theta \, d \theta}{(1 + e \cos \theta)^3} = \frac{GM mp^3}{2 R^3} \frac{3 \pi e}{(1- e^2)^{5/2}}.\]Here we used the integral from the problem statement. Substituting the formula for the parameter, we obtain
+
+\ans{\[\Delta A_x = 0, \quad \Delta A_y = \frac{3 \pi GM m a^3}{2 R^3}  e(1- e^2)^{1/2}.\]}
+
+\qbox{D5}{Find the rotation of the direction to the perihelion of Mercury over a period $\Delta\theta$. Express the answer in terms of $G$, $M_S$, $M$, $R$, $a$, $e$. By how many percent will the result of question \textbf{C7} for the shift of the perihelion change due to taking into account the eccentricity of the orbit of Mercury?}{0.5}
+The Laplace vector is directed along the $x$ axis, so the change of the Laplace vector is perpendicular to it. Hence, to a first approximation its length does not change, while the vector itself rotates by the angle
+
+\[\Delta \theta = \frac{\Delta A_y}{A} = \frac{3\pi }{2} \frac{M a^3}{M_S R^3} (1 - e^2)^{1/2}.\]Since the Laplace vector is directed towards the perihelion, its angle of rotation equals the shift of the perihelion. The exact answer differs from the approximate answer of Part C only by the factor $(1 - e^2)^{1/2} \approx 1 - e^2/2$. Because of this correction the answer decreases by $e^2/2 \approx 0.02 = 2\%$.
+
+\ans{\[\Delta \theta =  \frac{3\pi }{2} \frac{M a^3}{M_S R^3} (1 - e^2)^{1/2}.\]
+
+The angle of rotation of the perihelion decreases by $2\%$.}
+
+\end{document}

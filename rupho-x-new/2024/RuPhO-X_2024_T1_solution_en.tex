@@ -1,0 +1,261 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Physics of Raindrops}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Droplets in a uniform atmosphere (4 points)}
+\qbox{A1}{Find the change in the free energy of water vapour if a droplet of radius $r$ is formed from it. Express the answer in terms of $r$, $\sigma$, $\varphi$, $R$, $T$, $\rho_L$, $\mu$.}{1.0}
+Owing to the surface tension energy, the free energy increases by
+
+\[\Delta G_{surf} = \sigma A = 4 \pi \sigma r^2.\]On the other hand, when the vapour passes into the liquid state, its free energy decreases by
+
+\[\Delta G _v = \nu R T \ln \varphi,\]where the amount of substance in the droplet is
+
+\[\nu = \frac{4\pi \rho_L r^3}{3 \mu}.\]Here we have used the formula for the change in the free energy of the vapour and the fact that for saturated vapour the free energy is equal to the free energy of the liquid.
+
+\ans{\[\Delta G = 4 \pi \sigma r^2 - \frac{4\pi \rho_L }{3 \mu}r^3 R T \ln \varphi\]}
+
+
+\qbox{A2}{Find the critical value of the droplet radius $r_c$ at which $\Delta G$ is maximal, and the corresponding value $\Delta G_c$. Express the answer in terms of $\sigma$, $\varphi$, $R$, $T$, $\rho_L$, $\mu$. Find the numerical value of $r_c$ for $\varphi=1.01$.}{0.8}
+To find the maximum, we find the derivative
+
+\[\frac{\partial \Delta G}{\partial r}  = 8 \pi \sigma r - \frac{4\pi \rho_L }{ \mu} r^2 RT \ln \varphi = 0.\]Hence
+
+\[r_c = \frac{2 \sigma \mu}{\rho_L R T \ln \varphi}.\]Substituting into the formula for $\Delta G$, we get
+
+\[\Delta G_c = \frac{16 \pi}{3} \frac{\sigma^3 \mu^2}{\rho_L^2 R^2 T^2 \ln^2 \varphi} = \frac{4\pi r_c^2 \sigma}{3}.\]
+
+\ans{\[r_c = \frac{2 \sigma \mu}{\rho_L R T \ln \varphi} = 1.15 \cdot 10^{-7}~\text{m}, \quad \Delta G_c = \frac{16 \pi}{3} \frac{\sigma^3 \mu^2}{\rho_L^2 R^2 T^2 \ln^2 \varphi}.\]}
+
+
+\qbox{A3}{Consider a droplet of critical radius $r_c$. Determine the time $\tau$ during which the number of molecules in it increases by $g$. Express the answer in terms of $r_c$, $g$, $p_s$, $m$, $k$, $T$, $\varphi$. Assume that the radius of the droplet does not change during growth and that evaporation of molecules from the droplet can be neglected.
+
+It is known that during a time $dt$ the number of molecules striking an area $dS$ of the surface is
+\[dN=dt\,dS\frac{p_v}{\sqrt{2\pi mkT}}.\]
+Here $p_v$ is the vapour pressure, $m$ is the mass of the molecules and $T$ is the temperature of the gas.}{0.7}
+During a time $dt$ the number of molecules striking the whole surface area of the droplet is
+
+\[dN = 4\pi r_c^2 \frac{p_v}{\sqrt{2\pi m kT}} = 4\pi r_c^2 \frac{p_s \varphi}{\sqrt{2\pi m kT}}\]Here we have used the relation $p_v = p_s \varphi$. Since the change in radius can be neglected, the proportionality coefficient is constant, and therefore the required time is
+
+\[\tau = g \left( 4\pi r_c^2 \frac{p_s \varphi}{\sqrt{2\pi m kT}} \right)^{-1}.\]
+
+\ans{\[\tau = \frac{g \sqrt{2\pi m kT}}{4\pi r_c^2 p_s \varphi}.\]}
+
+
+\qbox{A4}{Find the number of droplets $J$ that form per unit time per unit volume of supersaturated water vapour. Express the answer in terms of $\sigma$, $\varphi$, $p_s$, $r_c$, $T$, $g$.}{0.6}
+By the condition, during the time $\tau$ all the nuclei in the volume turn into droplets, therefore
+
+\[J = \frac{n_c}{\tau} = \frac{4\pi r_c^2 p_s \varphi}{g \sqrt{2\pi m kT}} n\exp\left( -  \frac{16 \pi}{3 kT} \frac{\sigma^3 \mu^2}{\rho_L^2 R^2 T^2 \ln^2 \varphi}\right).\]We express the vapour concentration in terms of the pressure:
+
+\[n = \frac{p_v}{k T} = \frac{p_s \varphi}{k T},\]we get
+
+\ans{\[J =  \frac{4\pi r_c^2 }{ \sqrt{2\pi m kT}} \frac{p_s^2 \varphi^2}{k T} \frac{1}{g}\exp\left( -  \frac{16 \pi}{3 kT} \frac{\sigma^3 \mu^2}{\rho_L^2 R^2 T^2 \ln^2 \varphi}\right) =  \frac{4\pi r_c^2 }{ \sqrt{2\pi m kT}} \frac{p_s^2 \varphi^2}{k T} \frac{1}{g}\exp\left( -  \frac{4\pi r_c^2 \sigma}{3 k T}\right).\]}
+
+
+\qbox{A5}{It follows from the results of the previous question that the rate of droplet formation depends very strongly on the supersaturation coefficient of the vapour. Determine numerically the value of the supersaturation coefficient $\varphi$ at which, at temperature $T=283~\mathrm K$, one droplet is born per second in $1~\mathrm{cm^3}$ of air. Assume $g=100$. The other numerical data are given at the beginning of the problem.}{0.9}
+We substitute the expression for $r_c$ into the result of the previous question:
+
+\[J = \frac{4\pi p_s^2}{\sqrt{2\pi m k T}} \frac{4 \sigma^2 \mu^2}{g k T \rho_L^2 R^2 T^2} \frac{\varphi^2}{\ln^2 \varphi}\exp\left( -  \frac{16 \pi}{3 kT} \frac{\sigma^3 \mu^2}{\rho_L^2 R^2 T^2 \ln^2 \varphi}\right) = J_0 \frac{\varphi^2}{\ln^2 \varphi} \exp\left(- \frac{A}{\ln^2 \varphi} \right),\]where
+
+\[J_0 = \frac{16\pi p_s^2}{\sqrt{2\pi m k T}} \frac{ \sigma^2 \mu^2}{g k T \rho_L^2 R^2 T^2} =  2.37 \cdot 10^{30} ~ \text{m}^{-3} \cdot \text{s}^{-1},\]\[A = \frac{16 \pi}{3 kT} \frac{\sigma^3 \mu^2}{\rho_L^2 R^2 T^2 } =  106.\]We need to obtain the value $J = 10^6 ~ \text{m}^{-3} \cdot \text{s}^{-1}$. Numerically we find $\varphi \approx 3.86 $. We also give a table of values of $J$ for nearby values of $\varphi$; we see that the growth is very fast.
+
+\begin{center}\begin{tabular}{|c|c|}\hline
+$\varphi$ & $J, \, \text{m}^{-3} \cdot \text{s}^{-1}$ \\ \hline
+3.5 & $8.4 \cdot 10^1$ \\ \hline
+3.6 & $1.61 \cdot 10^2$ \\ \hline
+3.7 & $2.34 \cdot 10^4$ \\ \hline
+3.8 & $2.79 \cdot 10^5$ \\ \hline
+3.9 & $2.68 \cdot 10^6$ \\ \hline
+\end{tabular}\end{center}
+
+\ans{\[\varphi = 3.86\]}
+
+
+\parthead{Part B. Diffusive growth of droplets (4 points)}
+\qbox{B1}{For saturated vapour in equilibrium with the liquid, express the derivative of the pressure with respect to temperature $dp_s/dT$ in terms of $p_s$, $L$, $R$, $T$, $\mu$. Using the result obtained, find the relative change in the density of saturated water vapour $\Delta\rho_s/\rho_s$ for a small change in temperature $\Delta T$. Express the answer in terms of $\Delta T$, $T$, $L$, $\mu$, $R$. You may use the relation between small changes in pressure, density and temperature of an ideal gas
+\[\frac{\Delta p_s}{p_s}=\frac{\Delta\rho_s}{\rho_s}+\frac{\Delta T}{T}.\]\vspace*{-8pt}}{0.8}
+The dependence of the saturated vapour pressure on temperature is determined by the Clausius--Clapeyron equation (we assume that the volume of the vapour is much greater than the corresponding volume of water at the same temperature):
+
+\[\frac{dp_s}{dT} = \frac{L \mu p}{R T^2}.\]Using the relation from the problem, we find
+
+\[\frac{\Delta \rho_s}{\rho_s} = \frac{\Delta p_s}{p_s} - \frac{\Delta T}{T} =  \frac{\lambda \mu p}{R T^2} \Delta T  - \frac{\Delta T}{T} = \frac{\Delta T}{T} \left( \frac{\mu L}{R T} - 1\right).\]
+
+\ans{\[\frac{\Delta \rho_s}{\rho_s} = \frac{\Delta T}{T} \left( \frac{\mu L}{R T} - 1\right).\]}
+
+
+\qbox{B2}{Express $dQ/dt$ in terms of $dM/dt$ and $L$.}{0.2}
+Since heat is released only by condensation of water, $dQ = L dM$
+
+\ans{\[\frac{dQ}{dt} = L \frac{dM}{dt}\]}
+
+
+\qbox{B3}{Using the result of the previous question and the heat conduction equation, express the temperature difference between the droplet and the atmosphere, $T_r-T$, in terms of $dM/dt$, and also $r$, $L$, $K$.}{0.3}
+From the heat conduction equation
+
+\[T_r -  T = \frac{1}{4 \pi r K} \frac{dQ}{dt} = \frac{L}{4 \pi r K} \frac{dM}{dt}.\]
+
+\ans{\[T_r -  T = \frac{L}{4 \pi r K} \frac{dM}{dt}.\]}
+
+
+\qbox{B4}{Assume that near the surface of the droplet the vapour density is equal to the density of saturated vapour at the temperature of the droplet. Assuming the temperature and density differences to be small and using the results of \textbf{B2}, \textbf{B3}, express the ratio $(\rho_r-\rho_s)/\rho_s$ ($\rho_r$ is the vapour pressure near the surface of the droplet) in terms of $L$, $r$, $K$, $\mu$, $R$, $T$ and $dM/dt$.}{0.3}
+From the result of B1
+
+\[\frac{\rho_r - \rho_s}{\rho_s} = \frac{T_r - T}{T}  \left( \frac{\mu L}{R T} - 1\right).\]Substituting the expression for the temperature difference into it, we get
+
+\ans{\[\frac{\rho_r - \rho_s}{\rho_s} =  \left( \frac{\mu L}{R T} - 1\right)\frac{L}{4 \pi r K T} \frac{dM}{dt}.\]}
+
+
+\qbox{B5}{Using the diffusion equation, express the ratio $(\rho_r-\rho_v)/\rho_s$ in terms of $dM/dt$, $r$, $D$, $\rho_s$.}{0.3}
+From the diffusion equation
+
+\[\rho_v - \rho_r = \frac{1}{4 \pi r D} \frac{dM}{dt},\]
+
+\ans{\[\frac{\rho_r - \rho_v}{\rho_s} = - \frac{1}{4 \pi r \rho_s D} \frac{dM}{dt}\]}
+
+
+\qbox{B6}{Eliminating the vapour density near the surface of the droplet $\rho_r$ from the answers to the two previous questions, obtain an expression for $dM/dt$. Express the answer in terms of $\varphi$, $\mu$, $R$, $T$, $D$, $p_s$, $L$, $K$, $r$.}{0.6}
+Subtracting the expressions from the last two questions from each other, we get
+
+\[\frac{\rho_v - \rho_s}{\rho_s} = \varphi - 1= \frac{1}{4 \pi r}\left( \left( \frac{\mu L}{R T} - 1\right)\frac{L}{ K T} +\frac{1}{\rho_s D}  \right) \frac{dM}{dt}.\]We also express the density of saturated vapour in terms of the pressure:
+
+\[\rho_s = \frac{\mu p_s}{R T},\]and finally we get
+
+\ans{\[\frac{dM}{dt} = \frac{4 \pi r (\varphi - 1)}{\left( \frac{\mu L}{R T} - 1\right)\frac{L}{ K T} +\frac{R T}{\mu p_s D} }\]}
+
+
+\qbox{B7}{The rate of increase of the droplet radius has the form
+\[\frac{dr}{dt}=\frac{\xi}{r^k}.\]
+Determine $k$ and $\xi$; express the answer in terms of $\varphi$, $\rho_L$, $\mu$, $R$, $T$, $D$, $p_s$, $L$, $K$.}{0.5}
+The mass of the droplet is related to its radius by
+
+\[M = \frac{4 \pi}{3} \rho_L r^3,\]therefore
+
+\[\frac{dM}{dt} = 4 \pi \rho_L r^2 \frac{dr}{dt},\]which means
+
+\[\frac{dr}{dt} = \frac{1}{4 \pi \rho_L r^2} \frac{dM}{dt} = \frac{1}{r \rho_L}  \frac{\varphi - 1}{\left( \frac{\mu L}{R T} - 1\right)\frac{L}{ K T} +\frac{R T}{\mu p_s D} }\]
+
+\ans{\[k = 1, \quad \xi = \frac{\varphi - 1}{\left( \frac{\mu L}{R T} - 1\right)\frac{L}{ K T} +\frac{R T}{\mu p_s D} } \frac{1}{\rho_L}.\]}
+
+
+\qbox{B8}{Find the dependence of the droplet radius on time. The initial radius of the droplet is $r_0$. Express the answer in terms of $r_0$, $\xi$, $t$.}{0.5}
+We integrate the equation
+
+\[r \frac{dr}{dt} = \xi,\]we get
+
+\[\frac{r^2}{2} - \frac{r_0^2}{2} = \xi t,\]
+
+\ans{\[r(t) = \sqrt{r_0^2 + 2 \xi t}.\]}
+
+
+\qbox{B9}{Let the initial radius of the droplet be $r_0=0.7~\mu\mathrm m$. Find the numerical value of the time during which it grows to the size $r_1=10~\mu\mathrm m$ at the supersaturation coefficient $\varphi=1.1$. The other numerical values are given at the beginning of this part.}{0.5}
+For the parameters given in the problem
+
+\[\xi = 9.04 \cdot 10^{-12} ~\text{m}^2 \cdot \text{s}^{-1},\]then the time is
+
+\ans{\[t = \frac{r_1^2 - r_0^2}{2 \xi} = 5.50~\text{s}.\]}
+
+
+\end{document}

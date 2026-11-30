@@ -1,0 +1,188 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Unwinding Tape}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Motion without separation (6.7 points)}
+\qbox{A1}{Take the potential energy of the system in the Earth's gravitational field $W_p$ to be zero in the initial position. Determine the dependence of the potential energy $W_p$ on the mass $m$. Express the answer in terms of $M$, $\lambda$, $g$ and $m$.}{1.20}
+The length $x$ of the unwound part of the tape is:
+\[x=\cfrac{M-m}{\lambda}.\]
+Then for the potential energy $W_p$ we get:
+\[W_p=-(M-m)g\cdot\cfrac{x}{2}-mgx=-\cfrac{(M+m)gx}{2}\Rightarrow W_p=-\cfrac{(M^2-m^2)g}{2\lambda}.\]
+\ans{\[W_p=-\cfrac{(M^2-m^2)g}{2\lambda}\]}
+
+\qbox{A2}{Express the kinetic energy $E_k$ of the system in terms of $m$ and $v$ for $m\gg\lambda R$ (here $R$ is the \textbf{unknown} radius of the cylinder).}{0.80}
+Only the cylinder and the part of the tape on it have kinetic energy. This system is a uniform thin-walled cylinder of mass $m$. From K\"onig's theorem we have:
+\[E_k=\cfrac{mv^2}{2}+E_{k(\text{rel})},\]
+where $E_{k(\text{rel})}$ is the kinetic energy of the system in the centre-of-mass frame.
+
+Since the tape is inextensible, the point $O$ where its vertical section touches the cylinder is at rest. Then the angular velocity of the cylinder is $\omega=v/R$, where $R$ is the radius of the cylinder. Hence in the centre-of-mass frame we have:
+\[E_{k(\text{rel})}=\cfrac{m\omega^2R^2}{2}=\cfrac{mv^2}{2}\Rightarrow E_k=mv^2.\]
+\ans{\[E_k=mv^2\]}
+
+\qbox{A3}{Obtain the dependence of the speed $v$ of the axis of the cylinder on the mass $m$. Express the answer in terms of $M$, $\lambda$, $g$ and $m$.}{0.40}
+From the results of questions A1 and A2 we find:
+\ans{\[v=\sqrt{\cfrac{g}{2\lambda}\left(\cfrac{M^2}{m}-m\right)}\]}
+
+\qbox{A4}{Determine the dependence of the momentum $p$ of the system on the mass $m$. Express the answer in terms of $M$, $\lambda$, $g$ and $m$.}{0.40}
+The momentum of the system is $p=mv$, therefore:
+\ans{\[p=\sqrt{\cfrac{g\left(M^2m-m^3\right)}{2\lambda}}\]}
+
+\qbox{A5}{Determine the dependence of the acceleration $a$ of the axis of the cylinder on the mass $m$. Express the answer in terms of $g$, $M$ and $m$.}{1.50}
+For the acceleration of the axis of the cylinder we have:
+\[a=\cfrac{dv}{dt}=\cfrac{dv}{dx}\cfrac{dx}{dt}=\cfrac{v\,dv}{dx}=\cfrac{1}{2}\cfrac{d(v^2)}{dx}.\]
+Thus:
+\[a=-\cfrac{g}{4\lambda}\left(\cfrac{M^2}{m^2}+1\right)\cfrac{dm}{dx}\Rightarrow a=\cfrac{g}{4}\left(1+\cfrac{M^2}{m^2}\right).\]
+\ans{\[a=\cfrac{g}{4}\left(1+\cfrac{M^2}{m^2}\right)\]}
+
+\qbox{A6}{Determine the dependence of the tension $T_1$ of the tape at the point where it is attached to the vertical wall on the mass $m$. Express the answer in terms of $g$, $M$ and $m$.}{1.60}
+From the theorem on the motion of the centre of mass:
+\[\cfrac{dp}{dt}=Mg-T_1.\]
+Thus:
+\[T_1=Mg-\cfrac{dp}{dt}=Mg-\sqrt{\cfrac{g}{2\lambda}}\cdot\cfrac{(M^2-3m^2)}{2\sqrt{M^2m-m^3}}\cfrac{dm}{dt}=Mg+\sqrt{\cfrac{g}{2\lambda}}\cdot\cfrac{(M^2-3m^2)\lambda v}{2\sqrt{M^2m-m^3}}.\]
+Substituting $v$, we find:
+\ans{\[T_1=Mg+\cfrac{(M^2-3m^2)g}{4m}\]}
+
+\qbox{A7}{Determine the dependence of the tension $T_O$ of the tape at the point where the vertical section of the tape touches the cylinder on the mass $m$. Express the answer in terms of $g$, $M$ and $m$.}{0.80}
+Since the vertical section of the tape is at rest, for its tension at the point $O$ we have:
+\[T_O=T_1-(M-m)g\Rightarrow T_O=\cfrac{mg}{4}\left(1+\cfrac{M^2}{m^2}\right).\]
+\ans{\[T_O=\cfrac{mg}{4}\left(1+\cfrac{M^2}{m^2}\right)\]}
+
+\parthead{Part B. Condition for separation (5.3 points)}
+\qbox{B1}{Write down the condition relating the tension $T_O$, the speed $v$ and the linear density $\lambda$ under which the tape does not separate from the surface of the cylinder. Assume the tension of the tape to be constant along the whole length of the first turn of the tape around the cylinder. Also assume that the relation $v^2\gg gR$ holds.}{1.70}
+We pass to the translationally moving frame of reference attached to the axis of the cylinder. In this frame the elements of the tape move along a circle of radius $R$ with speed $v$. They are acted on by the tension of the tape $T$, friction forces, the normal reaction force of the surface, and also gravity and the inertial force arising from the transition to a non-inertial frame of reference.
+
+The normal acceleration of the tape elements is $a_n=v^2/R$. Since $v^2\gg gR$, and the acceleration of the axis of the cylinder is of the same order as $g$, gravity and the inertial force can be neglected, since $a_n\gg g$.
+
+Consider an element of the tape on the surface of the cylinder subtending an angle $d\varphi$. Let the normal reaction force acting on it be $dN$, and the tension of the tape in the section under consideration be $T$. Then from Newton's second law for this tape element, in projection onto the normal direction, we get:
+\[T\,d\varphi-dN=a_n\,dm=\cfrac{v^2}{R}\cdot\lambda R\,d\varphi=\lambda v^2d\varphi.\]
+The condition of no separation is that $dN>0$. Then we have:
+\[T>\lambda v^2.\]
+But since $T\approx T_O$:
+\ans{\[T_O>\lambda v^2\]}
+
+\qbox{B2}{At what value $m_c$ does the tape begin to separate from the surface of the cylinder? Express the answer in terms of $M$.}{0.40}
+We find the values of $m$ for which the no-separation condition holds:
+\[T_O=\cfrac{mg}{4}\left(1+\cfrac{M^2}{m^2}\right)>\lambda v^2=\cfrac{mg}{2}\left(\cfrac{M^2}{m^2}-1\right)\Rightarrow m<\cfrac{M}{\sqrt{3}}.\]
+Thus:
+\ans{\[m_c=\cfrac{M}{\sqrt{3}}\]}
+
+\qbox{B3}{Determine the values of $T_1(m_c)$, $T_O(m_c)$ and $a(m_c)$. Express the answers in terms of $M$ and $g$.}{1.20}
+Substituting $m_c$, we get:
+\ans{\[a(m_c)=g\]}
+\ans{\[T_1(m_c)=Mg\]}
+\ans{\[T_O(m_c)=\cfrac{Mg}{\sqrt{3}}\]}
+
+\qbox{B4}{Determine the value of $v(m_c)$. Express the answer in terms of $M$, $g$ and $\lambda$.}{0.40}
+After substituting $m_c$ we get:
+\ans{\[v(m_c)=\sqrt{\cfrac{Mg}{\lambda\sqrt{3}}}\]}
+
+\qbox{B5}{What values can $v(m_c)$ take for a fixed tape length $L$, if by that moment the tape has not had time to unwind completely? Express the answer in terms of $g$ and $L$.}{1.60}
+Since the tape has not unwound completely by the moment of separation, its mass is not less than $M(1-1/\sqrt{3})$ and not greater than $M$. Then its linear density lies in the range:
+\[\cfrac{M}{L}\left(1-\cfrac{1}{\sqrt{3}}\right)<\lambda<\cfrac{M}{L}.\]
+Thus:
+\ans{\[v_{m_c}\in\left(\sqrt{\cfrac{gL}{\sqrt{3}}}\,;\,\sqrt{\cfrac{gL}{\sqrt{3}-1}}\right)\]}
+
+\end{document}
