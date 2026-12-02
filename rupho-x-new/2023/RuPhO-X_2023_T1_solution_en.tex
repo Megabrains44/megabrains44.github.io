@@ -1,0 +1,293 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Microfluidics}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Flow in a capillary under a pressure difference (2 points)}
+\qbox{A1}{Let there be a steady laminar flow of water in the capillary. Find the dependence of the flow velocity of the liquid $v(z)$ in the capillary on the coordinate $z$ for steady laminar flow of water in the capillary. The $z$ axis is directed along side $b$, and the origin is on one of the walls of the capillary. Express the answer in terms of $\Delta P$, the parameters of the capillary and the viscosity of the liquid $\eta$.}{1.0}
+Consider a thin layer of liquid enclosed between the planes with coordinates $z_1=z$ and $z_2=z+dz$. The viscous friction forces acting in the corresponding planes are:
+
+\[\begin{gathered}f_1 = -\eta \ aL \frac{dv_x}{dz} (z) \\
+ f_2 = \eta \ aL \frac{dv_x}{dz} (z+dz)\end{gathered}\]
+
+Then Newton's second law takes the form:
+
+\[\Delta Pa \ dz + f_1+f_2 = 0 \tag{1}\]
+
+Hence the equation for the velocity:
+
+\[\frac{d^2v_x}{dz^2} = -\frac{\Delta P}{\eta L} \tag{2}\]
+
+Note that it was not at all necessary to let the thickness of the layer tend to zero (i.e. equation (1) is also valid for finite $dz$). Moreover, by fixing (for example $z_1 =0$ or $z_1 = b/2$), we obtain an integrated analogue of equation (2).
+
+The general solution of equation (2) has the form:
+
+\[v_x = -\frac{\Delta P}{\eta L} \frac{z^2}{2} + C_1 z + C_2\]
+
+The constants of integration are determined by the boundary conditions, in this case $v(0)=0$ and $v(b)=0$. From this we obtain the correct answer
+
+\ans{\[v(z) = \frac{\Delta P}{2\eta L} \left(bz -z^2 \right)\]}
+
+\qbox{A2}{At some moment a reagent is uniformly injected into the initial cross-section $AA'$ of the capillary. In the figure the thick horizontal lines denote the walls of the capillary. On the answer sheet, draw where the reagent will be after $\tau=5~\text{s}$. For the drawing, choose a suitable scale along the horizontal axis, which is directed along the flow of the liquid.\newline
+Capillary parameters: $L=8~\text{mm}$, $b=0.2~\text{mm}$, pressure difference $\Delta P=1.5~\text{Pa}$, $\eta=8.9\cdot10^{-4}~\text{Pa}\cdot\text{s}$. Neglect the diffusion of the reagent.}{1.0}
+We plot the dependence $x(z) = \tau v(z)$ on a graph
+
+\ans{\phimg[300pt]{sfigs/img1.jpg}}
+
+\parthead{Part B. Interaction of an electrolyte with the capillary wall (4 points)}
+\qbox{B1}{Find the steady-state velocity of the ions $v_z(z)$ at a distance $z$ from the boundary of the capillary. Assume that the displacement of an ion during the time it takes for the velocity to become steady is small. Express the answer in terms of the ion charge $q$ ($q=\pm e$), $\alpha$ and the potential $\varphi(z)$ (and its derivatives).}{0.5}
+In the steady state, Newton's second law in projection onto the $z$ axis looks as follows:
+
+\[-\alpha v_z + q E_z = 0\]
+
+Expressing the electric field in terms of the potential gradient $E_z = - \tfrac{d \varphi}{dz}$, we obtain the answer
+
+\ans{\[v_z = - \frac{q}{\alpha} \frac{d \varphi}{dz} \tag{3}\]}
+
+\qbox{B2}{Express the concentrations of cations ($n_+$) and anions ($n_-$) near the capillary wall in terms of the potential at this point, and also in terms of $n_0$, $e$, $\alpha$, $k$, $T$.}{1.5}
+The flux of particles associated with the presence of the electric field is balanced by the flux of ions associated with diffusion. Thus, the balance condition looks as follows:
+
+\[n v_z -D \frac{dn}{dz} = 0\]
+
+Substituting equation (3) here, we obtain
+
+\[-\frac{q}{\alpha D} \frac{d \varphi}{dz} = \frac{1}{n} \frac{dn}{dz}\]
+
+Integrating both sides of the equation over $z$ and substituting $D=\frac{kT}{\alpha}$, we find
+
+\[-\frac{q}{kT} (\varphi - 0) = \ln(\frac{n}{n_0})\]
+
+As a result,
+
+\ans{\[n = n_0 \exp \left( -\frac{q \varphi}{kT} \right)\]}
+
+The result of this question is a special case of the Boltzmann distribution. Of course, this coincidence is not accidental.
+
+\qbox{B3}{Express the volume density of uncompensated charge $\rho(z)$ near the capillary wall in terms of the potential $\varphi(z)$, the ion concentration $n_0$ and the physical constants $e$, $k$, $T$. Assuming that the potential applied to the wall is small ($e\varphi_0\ll kT$), obtain an approximate value of $\rho(z)$.}{0.5}
+\[\rho = e(n_+ - n_-) = en_0 \left[ \exp \left( -\frac{e \varphi}{kT} \right)  - \exp \left( \frac{e \varphi}{kT} \right) \right] = - 2 e n_0 \sinh{\left( \frac{e \varphi}{kT} \right)} \tag{4}\]
+
+Expanding the expression in the parameter $\frac{e \varphi}{kT}$, we find
+
+\ans{\[\rho \approx - 2 \frac{e^2 n_0 \varphi}{kT} \tag{5}\]}
+
+\qbox{B4}{Find the dependence of the potential $\varphi(z)$ on the coordinate near the capillary wall in the diffuse layer. Remember that at the boundary the potential is $\varphi_\delta$. Express the answer in terms of $n_0$, $\varphi_\delta$, $T$, physical constants and the parameters of the electrolyte.}{1.0}
+Gauss's theorem in differential form in the one-dimensional case has the form:
+
+\[\rho = - \varepsilon \varepsilon_0 \frac{d^2 \varphi}{dz^2}\]Using the expansion (5) we obtain
+
+\[\frac{d^2 \varphi}{ dz^2} = 2 \frac{e n_0}{ \varepsilon_0 kT} \varphi \tag{6}\]This is a linear differential equation; its general solution in this case looks as follows:
+
+\[\varphi(z) = C_1 \exp \left( z/\lambda \right) + C_2 \exp \left( - z/\lambda \right),\]where $\lambda$ is determined from equation (6), and the coefficients $C_1$ and $C_2$ from the initial conditions $\varphi(0) = \varphi_\delta$ and $\varphi(+\infty) = 0$. Note that the second boundary condition automatically implies $\lambda \ll b$, i.e. that the second wall is at infinity. If deviations from this condition are taken into account, strictly speaking, $C_1 \neq 0$. However, the answer to question B5 allows any doubts on this point to be dismissed. As a result
+
+\ans{\[\varphi(z) = \varphi_\delta \: \exp \left( - z/\lambda \right), \tag{7}\]where $\lambda = \sqrt{\tfrac{\varepsilon_0 kT}{2e n_0}}$.}
+
+\textit{Note.}
+
+Let us note a point that is more interesting from the physical point of view. For the expansion (5) to be applicable with characteristic values $\varphi_\delta \sim 1\:  \text{V}$, the temperature $T$ must be $ T \gg \frac{e \varphi_\delta}{k} \sim 10^4\: \text{K}$!
+
+However, the approximation used in the problem is not as bad as it might seem at first glance. Let us verify this by solving the equations without using approximation (5).
+
+From the combination of (4) and Gauss's theorem we find:
+
+\[\frac{d^2 \varphi}{dz^2} = 2 \frac{e n_0}{\varepsilon \varepsilon_0} \sinh{\left( \frac{e \varphi}{kT} \right)}\]Next, integrating the equation over $\varphi$:
+
+\[\begin{gathered}\int \sinh{\left( \frac{e \varphi}{kT} \right)} d \varphi = \frac{kT}{e} \cosh{\left( \frac{e \varphi}{kT} \right)} + C \\ \int \frac{d^2 \varphi}{dz^2} d\varphi = \int \frac{d \varphi'_z}{dz} \varphi'_z \: dz = \int \varphi'_z d  \varphi'_z = \frac{ (\varphi'_z)^2}{2} + C,\end{gathered}\]where $\varphi'_z \equiv \frac{d \varphi}{dz} = - E_z $. Substituting the boundary condition $\varphi'_z (+\infty) = 0$ we obtain:
+
+\[\varphi'_z = -2\sqrt{ \frac{e n_0}{\varepsilon \varepsilon_0} \frac{kT}{e} \left( \cosh{\left( \frac{e \varphi}{kT} \right)} -1 \right)} = -2\sqrt{2\frac{e n_0}{\varepsilon \varepsilon_0} \frac{kT}{e}} \sinh{\left( \frac{e \varphi}{2kT} \right)}\]Next, separating the variables and integrating:
+
+\[-2\sqrt{2\frac{e n_0}{\varepsilon \varepsilon_0} \frac{kT}{e}} z = \int  \limits_{\varphi_\delta}^\varphi \frac{d \varphi}{\sinh{\left( \frac{e \varphi}{2kT} \right)}} = \frac{2kT}{e} \ln{\tanh{\frac{e \varphi}{4kT}}} \Bigg|_{\varphi_\delta}^\varphi\]Hence
+
+\[\varphi = \frac{4kT}{e} \tanh^{-1} \left[ \tanh{ \left( \frac{e \varphi_\delta}{4kT} \right)}{\exp \left(- z/\lambda \right)} \right],\]where $\lambda$ is exactly equal to its value in the previous treatment.
+
+Now let us analyse the asymptotics of this solution at infinity. For $z \gg \lambda$ the exponential turns out to be small, so in the leading approximation $\tanh^{-1} (x) \approx x$, and the real dependence turns out to be
+
+\[\varphi \rightarrow  \frac{4kT}{e} \tanh{ \left( \frac{e \varphi_\delta}{4kT} \right)}{\exp \left(- z/\lambda \right)}\]Thus, our approximation at low temperatures gives the correct value of $\lambda$, but the coefficient in front of the exponential (the prefactor) will be inaccurate.
+
+\qbox{B5}{Find the distance $\lambda$ (formula and numerical value) over which the potential $\varphi(z)$ decreases by a factor of $e$. This length is considered the characteristic size of the diffuse Gouy layer. Viscosity of the liquid $\eta=8.9\cdot10^{-4}~\text{Pa}\cdot\text{s}$, ion concentration $n=1.1\cdot10^{25}~\text{m}^{-3}$, electric constant $\varepsilon_0=8.85\cdot10^{-12}~\text{F/m}$, Boltzmann constant $k=1.38\cdot10^{-23}~\text{J/K}$, temperature $T=300~\text{K}$, permittivity $\varepsilon=100$.}{0.5}
+The potential decreases by a factor of $e$ at $z = \lambda$; the formula for $\lambda$ was found in question $B4$.
+
+\ans{$\lambda = \sqrt{\tfrac{ \varepsilon_0 kT}{2e n_0}} \approx 2.85~\text{nm}$}
+
+\parthead{Part C. Motion of an electrolyte in a capillary (4 points)}
+\qbox{C1}{Write Newton's second law for a small volume of liquid, in projection onto the direction of the electric field, taking into account the viscous friction and the electric field acting on the uncompensated charge. Express the answer in terms of the electric field $E$, the ion concentration $n_0$, the potential $\varphi(z)$, the parameters of the liquid and the capillary, and also the velocity $v(z)$ and its derivatives.}{0.8}
+This question is analogous to the solution of question $A1$. The viscous friction forces acting on the layer will be equivalent, and the electric field will act with the force
+
+\[F_E = \rho E\: aL \: dz\]
+
+Then, analogously to equation $(1)$:
+
+\[\eta\frac{d^2v}{dz^2} + \rho E = 0\]
+
+Taking into account expressions $(5)$ and $(7)$:
+
+\[\eta \frac{d^2 v}{dz^2} -  \frac{\varepsilon \varepsilon_0 E}{\lambda^2} \varphi_\delta \exp \left( - z/\lambda \right)= 0\]
+
+\ans{\[\eta \frac{d^2 v}{dz^2} -  \frac{\varepsilon \varepsilon_0 E}{\lambda^2} \varphi_\delta \exp \left( - z/\lambda \right)= 0\]}
+
+\qbox{C2}{Find the dependence of the flow velocity of the liquid on the coordinate, $v(z)$.}{1.2}
+From question $C1$ we have the differential equation:
+
+\[\frac{d^2 v}{dz^2} =  \frac{\varepsilon \varepsilon_0 E}{ \eta \lambda^2} \varphi_\delta e^{-z/\lambda}\]
+
+We find its solution by integrating both sides over $dz$ twice:
+
+\[v = \frac{\varepsilon \varepsilon_0 E}{ \eta} \varphi_\delta e^{-z/\lambda} + C_1z + C_2 \quad (C_1, C_2 = const)\]
+
+From the boundary condition $v(0) = 0$ we find:
+
+\[C_2 = -\frac{\varepsilon \varepsilon_0 E}{ \eta} \varphi_\delta\]
+
+With the second boundary condition things are a little more complicated. Strictly speaking, the \textit{correct} boundary condition is $v(b)=0$. However, in order to consider the second wall, changes must also be made to the potential distribution by adding a growing exponential. But from the physical point of view this will only add the same picture of the potential distribution at the other wall.
+
+When only one wall is considered, the following problem arises: with the accuracy used, for $z \sim \lambda$ any boundary conditions for $z \sim  b$ will be indistinguishable from each other, since in fact they are all equivalent to infinity and terms of the form $z/b \ll 1$ are negligibly small. Nevertheless, if we want to find the potential distribution on the scale of the size of the tube, the contribution of these terms becomes significant.
+
+In our model, however, $C_2$ can be found as follows. Let us turn to formula (8) --- it is valid for any $\varphi (z)$. Since the boundary conditions on the walls are the same, $v(z)$ and $\varphi(z)$ must be symmetric about the centre of the tube. From this fact and formula (8) it follows that $C_1 = 0$.
+
+\ans{\[v =-\frac{\varepsilon \varepsilon_0 E}{\eta} \varphi_\delta \left( 1- e^{- z/\lambda} \right)\]}
+
+\textit{Note.}
+
+In fact, a more general expression for the velocity $v$ can be obtained by showing that it depends only on $\varphi (z)$, while the form of the dependence of the potential itself on the coordinate is unimportant. Let us write the equation:
+
+\[\eta\frac{d^2v}{dz^2} + \rho E = 0\]
+
+Taking Gauss's theorem into account, it is written in the form:
+
+\[\eta\frac{d^2v}{dz^2} - \varepsilon \varepsilon_0 \frac{d^2 \varphi}{dz^2} E = 0\]
+
+Similarly, integrating twice over $dz$ we obtain:
+
+\[v =\frac{ \varepsilon \varepsilon_0 E \varphi}{\eta} + C_3 z + C_4 \quad (C_3, C_4 = const)\]
+
+$C_3 = 0$ by the symmetry of the tube.
+
+For $\varphi = \varphi_\delta$, $v = 0$, whence $C_4 = -\frac{ \varepsilon \varepsilon_0 E \varphi_\delta}{\eta}$.
+
+The final answer:
+
+\[v = \frac{ \varepsilon \varepsilon_0 E}{\eta}(\varphi - \varphi_\delta) \tag{8}\]
+
+\qbox{C3}{Let there be a steady laminar flow of water in the capillary. At some moment a reagent is uniformly injected into the cross-section $AA'$ of the capillary; the figure is the same as in Part A. On the answer sheet, draw where the reagent will be after $\tau=5~\text{s}$. Use the capillary parameters from A2 and the numerical data from B5. The potential $\varphi_\delta=1.8~\text{V}$, the voltage drop along the length of the capillary $U=0.3~\text{V}$. Neglect the diffusion of the reagent outside the diffusion layer. For the drawing, choose a suitable scale along the horizontal axis directed along the flow of the liquid.}{1.0}
+Using the formula for the velocity obtained in question $C2$, the displacement of a layer of liquid ($\Delta x = v \tau$) is easily calculated. Having obtained values for several $z$, one can plot the graph shown below.
+
+\ans{\phimg[300pt]{sfigs/img2.png}}
+
+Note that the exponential decays considerably already at $z \sim \lambda$. Taking into account that $\lambda \ll b$, for $z \sim b$ $v \approx -\frac{\varepsilon \varepsilon_0 E}{\eta} \varphi_\delta = const.$, and in the figure the front will be shown as a straight line parallel to the $z$ axis.
+
+\phimg[375pt]{sfigs/img3.png}
+
+Photographs of a real experiment. Left: the profile of the reagent distribution in the case of a uniformly distributed pressure; right: the case considered in Part C.
+
+\qbox{C4}{Based on part of this problem, propose a system that makes it possible to mix the layers of liquid flowing near the capillary wall.}{1.0}
+\ans{Various systems are possible in this part; let us give a qualitative example of one of them.
+
+Denote by $Ox$ the axis co-directed with $\vec{E}$ in the figure from Part $C$. Let the projection of the field onto this axis have the following dependence on the coordinate $x$:
+
+\[E_x = E_0\sin(k x)\]
+
+Based on the previous questions of Part $C$, we can state that this will cause the layers in some places to be forced to move towards each other. Such motion will lead to their mixing.}
+
+\end{document}

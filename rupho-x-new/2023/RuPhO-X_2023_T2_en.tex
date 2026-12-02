@@ -1,0 +1,267 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\newcommand{\abscap}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north,inner sep=0pt,font=\fontsize{10}{12}\selectfont] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\newcommand{\Hg}{(\text{Hg})}\newcommand{\w}{(\text{w})}
+\begin{document}
+\setlength{\emergencystretch}{12pt}\setlength{\parskip}{0pt}
+\setlist[enumerate]{leftmargin=25pt, labelsep=6pt, topsep=6pt, itemsep=4pt, parsep=0pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Binary Thermodynamic Cycles}
+\end{center}
+\vspace{-2pt}
+
+Work on raising the efficiency of steam power plants is an important part of reducing the economic costs of maintaining power stations. The development of this field has always come up against the difficulties of the technical implementation of the plants, and also against the transition of a real gas into the liquid phase. Engineers formulated the following requirements for the substances used in the cycles:
+\begin{enumerate}
+\item The specific heat capacity of the substance in the liquid phase should be as small as possible;
+\item The critical point of the substance should be reached at a high temperature and a comparatively low pressure;
+\item The saturated vapour pressure at the lowest temperature should not be too low;
+\item The substance should be readily available.
+\end{enumerate}
+\noindent The restrictions on the heat capacity in the liquid phase and on the temperature of the substance at the critical point are clear from theoretical considerations, while building a chamber that withstands high pressure and a vacuum condenser that maintains low pressure are technically difficult tasks. At present no substances are known that satisfy all the listed requirements, and therefore the idea of \textbf{binary cycles} was proposed: to use the advantages of one heat-transfer medium at high temperatures and of another at low temperatures. Binary cycles have a higher efficiency than cycles with either of the substances considered. The idea of binary cycles is that heat exchange takes place between two substances \textbf{located in different vessels}. This makes it possible to run two cycles simultaneously while avoiding forced supply of heat to one of the working bodies during heat exchange. The \textbf{Rankine cycle} $1-2-3-4-1$ is one of the most widely used in binary cycles. It consists of the following processes:
+\begin{enumerate}
+\item $1-2$ -- adiabatic expansion;
+\item $2-3$ -- isothermal cooling (heat removal);
+\item $3-4$ -- adiabatic compression;
+\item $4-1$ -- isobaric heating.
+\end{enumerate}
+\noindent From now on, unless stated otherwise, keep to the notation introduced for Rankine cycles. Parts A and B analyse Rankine cycles with the working substance being an ideal gas and water respectively, while parts C and D analyse, respectively, a binary gas--steam cycle (described separately) and a binary Rankine cycle with water and mercury as the working bodies in both cases.
+
+\par\vspace{23.50pt}\parthead{Part A. Rankine cycle with an ideal gas (2.0 points).}
+\noindent Consider a Rankine cycle with an ideal polyatomic gas. Denote the absolute temperatures at points 1, 2 and 4 by $T_1$, $T_2$ and $T_4$ respectively. We introduce the quantities $\alpha$ and $\beta$ that determine the relation between the temperatures and pressures at points 2 and 4:
+\[\alpha=\frac{T_4}{T_2}\qquad\beta=\frac{p_4}{p_2}\]
+
+\par\vspace{5.60pt}\qbox{A1}{Express the amount of heat $Q_-$ removed from the gas per cycle in terms of $T_1$, $T_2$, $T_4$, $R$, the amount of substance of the gas $\nu$ and the adiabatic index $\gamma$.}{0.7}
+
+\par\vspace{5.80pt}\qbox{A2}{Express the ratio $T_1/T_4$ in terms of $\alpha$, $\beta$ and $\gamma$.}{0.8}
+
+\par\vspace{6.60pt}\qbox{A3}{Obtain an expression for the efficiency of the cycle $\eta_1$. Express the answer in terms of $\alpha$, $\beta$ and $\gamma$. Find the numerical value of $\eta_1$ for $p_2=15~\text{kPa}$, $p_4=60~\text{kPa}$, $T_2=340~\text{K}$ and $T_4=400~\text{K}$.}{0.5}
+
+\newpage
+
+As already mentioned, real gases tend to pass into the liquid phase. In accordance with the engineers' requirements for the working substances of binary cycles, it was established experimentally that water and mercury compensate for each other's shortcomings. Water does not satisfy the condition of low heat capacity in the liquid phase and has a low critical temperature, but it satisfies the condition of a not-too-low pressure in the condenser. Mercury, on the other hand, has a low saturated vapour pressure at high temperatures and a high critical temperature at a comparatively low pressure, but a very low saturated vapour pressure in the condenser. In the course of \textbf{heat exchange}, water at temperatures close to the critical one exchanges heat with mercury at temperatures that are comparatively low for mercury (of the order of $200-300^\circ\text{C}$). All subsequent parts of the problem consider cycles with water and mercury. The indices ``(Hg)'' and ``(w)'' will denote the mercury and water cycles respectively.
+
+Use the notation, numerical data and approximations described below:
+\begin{enumerate}
+\item Universal gas constant $R=8.31~\text{J/(mol}\cdot\text{K)}$;
+\item Adiabatic index $C_p/C_V=\gamma$;
+\item The specific heat capacity of water in the liquid phase is $c_\text{w}=4190~\text{J/(kg}\cdot\text{K)}$ and is constant;
+\item The molar mass of water is $\mu_\text{w}=18.02~\text{g/mol}$;
+\item The specific heat capacity of mercury in the liquid phase is $c_\text{Hg}=140~\text{J/(kg}\cdot\text{K)}$ and is constant;
+\item The molar mass of mercury is $\mu_\text{Hg}=200.59~\text{g/mol}$;
+\item Always consider mercury vapour (both saturated and unsaturated) to be an ideal monatomic gas.
+\end{enumerate}
+\noindent Below are the dependences of the specific heat of vaporization of mercury and water on temperature, and also (on two graphs each, in the regions of comparatively low and high pressures) the dependences of the saturated vapour pressures of mercury and water on temperature:
+
+\absfig{62pt}{359pt}{\includegraphics{figs/f1.pdf}}\abscap{299pt}{687.5pt}{Dependence of the specific heat of vaporization of water on temperature}%
+
+\newpage
+
+\absfig{64pt}{56pt}{\includegraphics{figs/f2.pdf}}\abscap{299pt}{384.5pt}{Dependence of the specific heat of vaporization of mercury on temperature}%
+\vspace*{345pt}
+
+\par\vspace{-2.80pt}\parthead{Part B. Binary gas--steam cycle (2.5 points).}
+\noindent This part of the problem considers a binary cycle that is a combination of a gas cycle and a steam cycle. \emph{Note:} in this part of the problem both the mercury and the water are entirely in the gaseous phase all the time. The gas cycle $a_{\Hg}-b_{\Hg}-c_{\Hg}-d_{\Hg}-a_{\Hg}$ for mercury vapour consists of the following processes:
+\begin{enumerate}
+\item $a_{\Hg}-b_{\Hg}$ -- adiabatic expansion of the mercury vapour;
+\item $b_{\Hg}-c_{\Hg}$ -- isobaric compression of the mercury vapour to the state of saturation;
+\item $c_{\Hg}-d_{\Hg}$ -- adiabatic compression of the mercury vapour;
+\item $d_{\Hg}-a_{\Hg}$ -- isothermal expansion of the mercury vapour.
+\end{enumerate}
+\noindent The steam cycle $a_{\w}-b_{\w}-c_{\w}-d_{\w}-a_{\w}$ consists of the following processes:
+\begin{enumerate}
+\item $a_{\w}-b_{\w}$ -- adiabatic expansion of water vapour superheated (to a temperature above the critical one);
+\item $b_{\w}-c_{\w}$ -- isothermal compression of the water vapour to the state of saturation;
+\item $c_{\w}-d_{\w}$ -- adiabatic compression of the water vapour;
+\item $d_{\w}-a_{\w}$ -- isobaric heating of the water vapour.
+\end{enumerate}
+\noindent\emph{Note:} in this part of the problem consider water vapour to be an ideal polyatomic gas whose heat capacity $C_V$ does not depend on temperature. The cycle is carried out so that the corresponding temperatures are related as follows:
+\[t_{a\Hg}=t_{d\Hg}=t_1\quad t_{b\w}=t_{c\w}=t_2\quad t_{b\Hg}=t_{a\w}=t_3\quad t_{c\Hg}=t_{d\w}=t_4\]
+
+Consider the following data to be known:
+\[t_1=640^\circ\text{C}\quad t_2=40^\circ\text{C}\quad t_3=470^\circ\text{C}\quad t_4=230^\circ\text{C}\]
+
+\newpage
+
+In the isobaric processes heat exchange takes place between the mercury and the water vapour, so that the amount of heat removed from the mercury vapour in section $b_{\Hg}-c_{\Hg}$ is equal to the amount of heat supplied to the water vapour in section $d_{\w}-a_{\w}$:
+\[-Q_{bc\Hg}=Q_{da\w}\]
+
+\par\vspace{3.80pt}\qbox{B1}{Find the ratio of the masses of mercury and water $m_{\Hg}/m_{\w}$ taking part in the cycle.}{0.5}
+
+\par\vspace{6.80pt}\qbox{B2}{Using the graphs of the dependence of the saturated vapour pressures of mercury and water on temperature, estimate the values of the pressures $p_{c\Hg}$ and $p_{c\w}$.}{0.4}
+
+\par\vspace{6.70pt}\qbox{B3}{Find the efficiencies of the mercury and water cycles, $\eta_{\Hg}$ and $\eta_{\w}$ respectively.}{0.8}
+
+\par\vspace{6.80pt}\qbox{B4}{Find the efficiency $\eta_\text{gs}$ of the binary gas--steam cycle. Compare it with $\eta_{\Hg}$ and $\eta_{\w}$.}{0.8}
+
+In reality, the binary cycle considered in Part B works somewhat differently, since the heat capacity of water vapour depends on temperature even at constant pressure. This is because saturated water vapour is in reality not an ideal gas, and also because as the temperature of the gas rises, the contribution of the vibrational motion of the molecules to their kinetic energy ceases to be negligibly small; therefore in all subsequent questions of the problem water vapour can no longer be considered an ideal gas. In reality, the molar heat capacity of water vapour $C_V$ depends both on temperature and on pressure; however, within the problem, when finding an elementary amount of heat $\delta Q$, the dependence of $C_V$ on pressure can be considered weak, and one can also use the approximation of a stepwise change of the heat capacity:
+\[C_V=\begin{cases}3R & \text{for } t\leq180^\circ\text{C}\\ 7R/2 & \text{for } t>180^\circ\text{C}\end{cases}\]
+\emph{Note:} since the heat capacity $C_V$ depends continuously on both temperature and pressure, any integral equation of state in $pT$ coordinates (for example, Poisson's equation for an adiabatic process) applied at a temperature higher than $t_{crit}\approx200^\circ$ will give a substantial error and lead to \textbf{rather paradoxical results}! At temperatures below $t_{crit}$, the equations of state can be used with good accuracy even in $pT$ coordinates.
+
+\par\vspace{17.20pt}\parthead{Part C. Rankine cycle with intermediate superheating of the steam (2.0 points).}
+\noindent This part of the problem considers the steam Rankine cycle $1-2-3-4-5-6-1$. The complete sequence of processes in the cycle is as follows:
+\begin{enumerate}
+\item $1-2$ -- adiabatic expansion of water vapour;
+\item $2-3$ -- isothermal compression of the water vapour to saturation and subsequent complete condensation;
+\item $3-4$ -- adiabatic compression of water (the change in temperature can be neglected);
+\item $4-5$ -- isobaric heating of water to the boiling point;
+\item $5-6$ -- isobaric evaporation of water;
+\item $6-1$ -- isobaric heating of water vapour.
+\end{enumerate}
+\hspace*{15pt}The temperature at point 1 is $t_1=630^\circ\text{C}$. At point 3 the pressure in the system is $p_3=16~\text{kPa}$, and at point 4 it is $p_4=2.8~\text{MPa}$. The cycle is carried out with a mass $m_\text{w}=17~\text{kg}$.
+
+\par\vspace{-2.00pt}\qbox{C1}{Find the temperatures of the system at points 2, 3, 4, 5 and 6.}{0.4}
+
+\par\vspace{5.90pt}\qbox{C2}{Find the amount of heat $Q_+$ supplied to the system per cycle.}{0.6}
+
+\par\vspace{6.20pt}\qbox{C3}{Find the amount of heat $Q_-$ removed from the system per cycle.}{0.8}
+
+\par\vspace{6.10pt}\qbox{C4}{Find the work done by the gas $A$ per cycle and its efficiency $\eta_2$.}{0.2}
+
+\newpage
+
+\par\vspace{26.40pt}\parthead{Part D. Binary Rankine cycle (3.5 points)}
+\noindent In this part of the problem we will consider a binary Rankine cycle for mercury and water. Processes of the mercury cycle $a_\text{Hg}-b_\text{Hg}-c_\text{Hg}-d_\text{Hg}-e_\text{Hg}-a_\text{Hg}$:
+\begin{enumerate}
+\item $a_\text{Hg}-b_\text{Hg}$ -- adiabatic expansion of the mercury vapour;
+\item $b_\text{Hg}-c_\text{Hg}$ -- isothermal compression of the mercury vapour followed by complete condensation;
+\item $c_\text{Hg}-d_\text{Hg}$ -- adiabatic compression of the liquid phase of mercury (the change in temperature can be neglected);
+\item $d_\text{Hg}-e_\text{Hg}$ -- isobaric heating of the liquid phase of mercury;
+\item $e_\text{Hg}-a_\text{Hg}$ -- complete evaporation of the liquid phase of mercury.
+\end{enumerate}
+\noindent Processes of the water cycle $a_\text{w}-b_\text{w}-c_\text{w}-d_\text{w}-e_\text{w}-f_\text{w}-a_\text{w}$:
+\begin{enumerate}
+\item $a_\text{w}-b_\text{w}$ -- adiabatic expansion of water vapour;
+\item $b_\text{w}-c_\text{w}$ -- isothermal compression of the water vapour to saturation and subsequent complete condensation;
+\item $c_\text{w}-d_\text{w}$ -- adiabatic compression of water (the change in temperature can be neglected);
+\item $d_\text{w}-e_\text{w}$ -- isobaric heating of water to the boiling point;
+\item $e_\text{w}-f_\text{w}$ -- isobaric evaporation of water;
+\item $f_\text{w}-a_\text{w}$ -- isobaric heating of water vapour.
+\end{enumerate}
+\hspace*{15pt}The cycles are carried out in coordination and in such a way that the amount of heat removed from the mercury in section $b_\text{Hg}-c_\text{Hg}$ is equal to the amount of heat supplied to the water vapour in section $e_\text{w}-f_\text{w}$:
+\[-Q_{bc\Hg}=Q_{ef\w}\]
+The processes $b_\text{Hg}-c_\text{Hg}$ and $e_\text{w}-f_\text{w}$ are carried out at the same temperature.\\
+\hspace*{15pt}The pressures at points $b_\text{w}$, $c_\text{w}$ and $e_\text{w}$ of the water cycle are respectively:
+\[p_{b\w}=25~\text{kPa}\qquad p_{c\w}=88~\text{kPa}\qquad p_{e\w}=1.2~\text{MPa}\]
+The ratio of the masses of mercury and water $m_\text{Hg}/m_\text{w}=10.3$
+
+\par\vspace{7.60pt}\qbox{D1}{Find the temperatures at points $b_\text{w}$, $c_\text{w}$, $d_\text{w}$, $e_\text{w}$, $f_\text{w}$ of the water cycle.}{0.2}
+
+\par\vspace{6.00pt}\qbox{D2}{Find the temperature at point $a_\text{w}$ of the water cycle.}{1.0}
+
+\par\vspace{5.90pt}\qbox{D3}{Find the pressure of the mercury in section $d_\text{Hg}-e_\text{Hg}-a_\text{Hg}$.}{1.3}
+
+\par\vspace{6.60pt}\qbox{D4}{Find the efficiency $\eta_3$ of the binary Rankine cycle with mercury and water.}{1.0}
+
+\newpage
+
+\absfig{121pt}{109pt}{\includegraphics{figs/f3.pdf}}\abscap{299pt}{347.9pt}{Dependence of the saturated vapour pressure of water at low temperatures}%
+\absfig{123pt}{476pt}{\includegraphics{figs/f4.pdf}}\abscap{299pt}{719.2pt}{Dependence of the saturated vapour pressure of water at high temperatures}%
+\null
+
+\newpage
+
+\absfig{123pt}{100pt}{\includegraphics{figs/f5.pdf}}\abscap{299pt}{349.4pt}{Dependence of the saturated vapour pressure of mercury at low temperatures}%
+\absfig{125pt}{465pt}{\includegraphics{figs/f6.pdf}}\abscap{299pt}{719.7pt}{Dependence of the saturated vapour pressure of mercury at high temperatures}%
+\null
+
+\end{document}
