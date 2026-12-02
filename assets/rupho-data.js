@@ -1650,6 +1650,28 @@ window.ruphoData = {
     ]
   },
   "rupho-x-new": {
+    "2023": [
+      {
+        "key": "T1",
+        "label": "T1",
+        "problem": "rupho-x-new/2023/RuPhO-X_2023_T1_en.pdf",
+        "solution": "rupho-x-new/2023/RuPhO-X_2023_T1_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2023/RuPhO-X_2023_T1_en.tex",
+        "solution_tex": "rupho-x-new/2023/RuPhO-X_2023_T1_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T2",
+        "label": "T2",
+        "problem": "rupho-x-new/2023/RuPhO-X_2023_T2_en.pdf",
+        "solution": "rupho-x-new/2023/RuPhO-X_2023_T2_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2023/RuPhO-X_2023_T2_en.tex",
+        "solution_tex": "rupho-x-new/2023/RuPhO-X_2023_T2_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      }
+    ],
     "2024": [
       {
         "key": "E1",
