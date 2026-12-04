@@ -1,0 +1,393 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Rotation of a Dumbbell in an Electrostatic Field}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Metal rod (2.0 points)}
+\qbox{A1}{Determine the dipole moment of the dumbbell $\vec{p}$. Express the answer in terms of $\vec{E}_0$, $r$, $\varepsilon_0$ and $\vec{l}$.}{0.50}
+Since the balls and the rod are metallic, the surface of the dumbbell is equipotential. Also, since the induced dipole moments of the balls and of the rod can be neglected because $l\gg r$, we may assume that the charges are distributed uniformly over the surfaces of balls $1$ and $2$. These charges determine the dipole moment $\vec{p}$ of the dumbbell. Note that the potential of the electrostatic field of one of the balls at the surface of the other can also be neglected.
+
+Since the dumbbell is electrically neutral:
+
+\[q_2=-q_1=q{.}\]Let us write the condition that the surface of the dumbbell is equipotential. Setting the potential difference between the centres of balls $1$ and $2$ equal to zero:
+
+\[\varphi_2 - \varphi_1 = \int_1^2 -\vec{E} d\vec{l} = -\bigl(\vec{E_0}{,}\vec{l}\bigr) + \frac{q_2}{4\pi \varepsilon_0 r}- \frac{q_1}{4\pi \varepsilon_0 r}=0{,}\]whence:
+
+\[q=2\pi\varepsilon_0r\bigl(\vec{E}_0{,}\vec{l}\bigr){.}\]Since $\vec{p}=q\vec{l}$, we have:
+
+\ans{\[\vec{p}=2\pi\varepsilon_0r\bigl(\vec{E}_0{,}\vec{l}\bigr)\vec{l}{.}\]}
+
+\qbox{A2}{Determine the torque $\vec{M}$ acting on the dumbbell. Express the answer in terms of $\vec{E_0}$, $r$, $\varepsilon_0$, $\vec{l}$.}{0.20}
+For the torque $\vec{M}$ we have:
+
+\[\vec{M}=\bigl[\vec{p}\times\vec{E}_0\bigr]{,}\]whence:
+
+\ans{\[\vec{M}=2\pi\varepsilon_0r\bigl(\vec{E}_0{,}\vec{l}\bigr)\bigl[\vec{l}\times\vec{E}_0\bigr]{.}\]}
+
+\qbox{A3}{Find the equilibrium positions of the system. As the answer, give the values of the angles $\alpha_0$ between the rod and the direction of the electrostatic field strength $\vec{E}_0$.}{0.20}
+The equilibrium positions of the dumbbell correspond to zero torque $\vec{M}$ acting on the dumbbell from the electrostatic field.
+
+The torque $\vec{M}$ vanishes in two cases: $\vec{l} \perp \vec{E_0}$ and $\vec{l}  \parallel  \vec{E_0}$. These are the two equilibrium positions of the system.
+
+Thus:
+
+\ans{\[\alpha_0=0{,}~\pi/2{.}\]}
+
+\qbox{A4}{Which of the equilibrium positions you found in question $\mathrm{A3}$ are stable and which are unstable? Justify your answer.
+
+Also find the periods of small oscillations near the positions of stable equilibrium. Express the answers in terms of $l$, $R$, $m$, $E_0$ and $\varepsilon_0$.}{0.50}
+If $\alpha=\angle\vec{E}_0{,}\vec{l}$, the expression for the torque takes the form:
+
+\[\vec{M} =  - 2\pi \varepsilon_0 rE^2_0l^2 \cos{\alpha} \sin{\alpha} \cdot \vec{n}{.}\]For small deviations about $\alpha_0= 0$:
+
+\[\vec{M}(\alpha)=- 2\pi \varepsilon_0rE^2_0l^2 \alpha{.}\]Thus, the equilibrium position $\alpha_0=0$ is stable.
+
+For small deviations about $\alpha_0=\pi/2$:
+
+\[2\pi \varepsilon_0rE^2_0l^2 \Delta \alpha{.}\]Thus, the equilibrium position $\alpha_0=\pi/2$ is unstable.
+
+\ans{The equilibrium position $\alpha_0=0$ is stable, and $\alpha_0=\pi/2$ is unstable.}
+
+To determine the period of small oscillations about the position of stable equilibrium, we write the fundamental equation of rotational dynamics about the centre of the rod. The moment of inertia of the dumbbell about the axis passing through its centre perpendicular to the rod is $I=2\cdot ml^2/4=ml^2/2$, therefore:
+
+\[- 2\pi \varepsilon_0rE^2_0l^2 \alpha=\cfrac{ml^2\ddot{\alpha}}{2}\Rightarrow \omega^2_0=\cfrac{4\pi\varepsilon_0rE^2_0}{m}{.}\]Finally:
+
+\ans{\[T=2\pi\sqrt{\cfrac{m}{4\pi\varepsilon_0rE^2_0}}{.}\]}
+
+\qbox{A5}{In the position of stable equilibrium, the rod is instantaneously given an angular velocity $\vec{\omega}_0$ perpendicular to the electric field. At what minimum initial angular velocity $\omega_{min}$ will the dumbbell be able to make a full revolution? Express the answer in terms of $l$, $r$, $m$, $E_0$ and $\varepsilon_0$.}{0.60}
+\textbf{First solution:}
+
+The dumbbell is an elastic dipole, so its potential energy in the electrostatic field is:
+
+\[W_p=-\cfrac{\bigl(\vec{p}{,}\vec{E}_0\bigr)}{2}=-\pi\varepsilon_0r\bigl(\vec{E}_0{,}\vec{l}\bigr)^2{.}\]The maximum value of the potential energy is reached in the position of unstable equilibrium, so the condition for a full revolution is passing through the position of unstable equilibrium.
+
+From the law of conservation of energy we have:
+
+\[E_k=\cfrac{I\omega^2_{min}}{2}=\cfrac{ml^2\omega^2_{min}}{4}=-\Delta{W}_p=\pi\varepsilon_0rE^2_0l^2{,}\]whence:
+
+\ans{\[\omega_{min}=\sqrt{\cfrac{4\pi\varepsilon_0rE^2_0}{m}}{.}\]}
+
+\textbf{Second solution:}
+
+From the work--kinetic energy theorem we obtain:
+
+\[\cfrac{I\omega^2}{2}-\cfrac{I\omega^2_0}{2}=\cfrac{ml^2(\omega^2-\omega^2_0)}{4}=A_E{,}\]where $A_E$ is the work done on the dumbbell by the electrostatic field, for which we have:
+
+\[A_E=\int\limits_{0}^{\alpha}M(\alpha)d\alpha=-2\pi\varepsilon_0rE^2_0l^2\int\limits_{0}^\alpha \sin\alpha\cos\alpha d\alpha=-\pi\varepsilon_0rE^2_0l^2\sin^2\alpha{.}\]The minimum value of the angular velocity corresponds to $\alpha=\pi/2$, so for a full revolution it is sufficient to pass the position of unstable equilibrium.
+
+We have:
+
+\[\cfrac{ml^2\omega^2_{min}}{4}=\pi\varepsilon_0rE^2_0l^2{,}\]whence:
+
+\ans{\[\omega_{min}=\sqrt{\cfrac{4\pi\varepsilon_0rE^2_0}{m}}{.}\]}
+
+\parthead{Part B. Rotation with constant angular velocity (2.6 points)}
+\qbox{B1}{Write down the equation that determines the current $I$ in the rod. Show that the current in our system is equal to the current in some $RLC$ circuit connected to a generator of alternating harmonic voltage $\mathcal{E}(t)$.
+
+Using the obtained equation, determine the parameters of the equivalent circuit: the time dependence of the EMF of the equivalent generator $\mathcal{E}_{eff}(t)$, the inductance $L_{eff}$, the capacitance $C_{eff}$ and the resistance $R_{eff}$. Express the answers in terms of $E_0$, $l$, $r$, $R$, $\varepsilon_0$, $\omega$, $\theta$ and $t$.}{0.90}
+Let $\varphi_1$ and $\varphi_2$ be the potentials at the centres of balls $1$ and $2$, respectively. The voltage drop across the rod is equal to their difference, so from Ohm's law we have:
+
+\[\varphi_1-\varphi_2=IR{.}\]On the other hand, we can use the result of question $\mathrm{A1}$:
+
+\[\varphi_1-\varphi_2=\int\limits_{1}^2 \vec{E}d\vec{l}=\bigl(\vec{E}_0{,}\vec{l}\bigr)-\cfrac{q}{2\pi\varepsilon_0r}{.}\]Equating, we obtain:
+
+\ans{\[\bigl(\vec{E}_0{,}\vec{l}\bigr)=IR+\cfrac{q}{2\pi\varepsilon_0r}\]}
+
+The equation describing the current in an oscillating $RLC$ circuit is written as follows:
+
+\[\mathcal{E}(t)=L_{eff}\dot{I}+IR_{eff}+\cfrac{q}{C_{eff}}\]Comparing the coefficients, for $L_{eff}$, $R_{eff}$ and $C_{eff}$ we find:
+
+\ans{\[L_{eff}=0{,}\qquad R_{eff}=R{,}\qquad C_{eff}=2\pi\varepsilon_0r{.}\]}
+
+The projection of the electrostatic field strength onto the plane of rotation of the rod is $E_0\cos\theta$. Then, if $\varphi$ is the angle of rotation of the rod from the initial position, for the quantity $\bigl(\vec{E}_0{,}\vec{l}\bigr)(\varphi)$ we have:
+
+\[\bigl(\vec{E}_0{,}\vec{l}\bigr)(\varphi)=E_0l\cos\theta\cos\varphi{.}\]Since the rod rotates with constant angular velocity $\omega$:
+
+\[\varphi=\omega t\Rightarrow \bigl(\vec{E}_0{,}\vec{l}\bigr)(t)=E_0l\cos\theta\cos\omega t{.}\]Then for $\mathcal{E}_{eff}$ and $\omega_{eff}$ we obtain:
+
+\ans{\[\mathcal{E}_{eff}=E_0l\cos\theta\cos\omega t\qquad f_{eff}=\cfrac{\omega}{2\pi}{.}\]}
+
+\qbox{B2}{Obtain the dependence on time $t$ of the projection $p_l(t)$ of the dipole moment of the dumbbell on the axis directed along the vector $\vec{l}$. Express the answer in terms of $E_0$, $l$, $r$, $R$, $\varepsilon_0$, $\omega$, $\theta$ and $t$.}{0.50}
+The quantity $p_l(t)$ is described by the expression:
+
+\[p_l=q(t)l{,}\]where $q(t)$ is the charge of ball $2$ as a function of time.
+
+The equation describing the time dependence of the charge of ball $2$ is as follows:
+
+\[E_0l\cos\theta \cos\omega t=R\dot{q}+\cfrac{q}{2\pi\varepsilon_0r}{.}\]We use the method of complex amplitudes. Let $q(t)=\Re(\hat{q}_0e^{i\omega t})$. Then:
+
+\[E_0l\cos\theta=\hat{q}_0\left(\cfrac{1}{2\pi\varepsilon_0r}+i\omega R\right)\Rightarrow \hat{q}_0=\cfrac{2\pi\varepsilon_0rE_0l\cos\theta e^{i\varphi_0}}{\sqrt{1+(2\pi\varepsilon_0rR\omega)^2}}{,}\]where $\varphi_0=-\arctan(2\pi\varepsilon_0rR\omega)$.
+
+Thus:
+
+\ans{\[p_l(t)=\cfrac{2\pi\varepsilon_0rE_0l^2\cos\theta}{\sqrt{1+(2\pi\varepsilon_0rR\omega)^2}}\cos(\omega t-\arctan(2\pi\varepsilon_0rR\omega)){.}\]}
+
+\qbox{B3}{Simplify your answer for $p_l(t)$ obtained in question \textbf{B2}, taking into account the smallness of the resistance $R$. The simplified answer should contain only quantities whose order of smallness in $R$ does not exceed the first. Express the answer in terms of $E_0$, $l$, $r$, $R$, $\varepsilon_0$, $\omega$, $\theta$ and $t$.}{0.20}
+Since the voltage across the resistor is always much smaller than the amplitude of the effective source voltage, we may assume that $2\pi\varepsilon_0rR\omega\ll 1$.
+
+Hence:
+
+\ans{\[p_l(t)\approx 2\pi\varepsilon_0rE_0l^2\cos\theta\cos(\omega t-2\pi\varepsilon_0rR\omega)\approx2\pi\varepsilon_0rE_0l^2\cos\theta(\cos\omega t+2\pi\varepsilon_0rR\omega\sin\omega t){.}\]}
+
+\qbox{B4}{Determine the long-time averages of the components of the dipole moment of the dumbbell $\langle p_x\rangle$, $\langle p_y\rangle$ and $\langle p_z\rangle$. Express the answers in terms of $E_0$, $l$, $r$, $R$, $\varepsilon_0$, $\omega$ and $\theta$.}{1.00}
+Let us determine the projections of the dipole moment $\vec{p}$ on the coordinate axes. In the $xz$ plane the vector $\vec{l}$ describes an ellipse with semi-axes $a_x=l$ and $a_z=l\cos\theta$, and in the $xy$ plane an ellipse with semi-axes $a_x=l$ and $a_y=l\sin\theta$. From this we obtain:
+
+\[p_x(t)=p_l(t)\sin\theta\cos\omega t\qquad p_y(t)=p_l(t)\sin\omega t\qquad p_z(t)=p_l(t)\cos\theta\cos\omega t{.}\]We take into account that $\langle\sin^2\omega t\rangle=\langle\cos^2\omega t\rangle=1/2$ and $\langle\sin\omega t\cos\omega t\rangle=0$. From this, for $\langle p_x\rangle$ we obtain:
+
+\[\langle p_x\rangle=2\pi\varepsilon_0\sin\theta\cos\theta rE_0l^2\langle\cos^2\omega t+2\pi\varepsilon_0rR\omega\sin\omega t\cos\omega t\rangle{,}\]whence:
+
+\ans{\[\langle p_x\rangle=\pi\varepsilon_0\sin\theta\cos\theta rE_0l^2{.}\]}
+
+Similarly for $\langle p_z\rangle$:
+
+\ans{\[\langle p_z\rangle=\pi\varepsilon_0\cos^2\theta rE_0l^2{.}\]}
+
+For $\langle p_y\rangle$ we have:
+
+\[\langle p_x\rangle=2\pi\varepsilon_0\cos\theta rE_0l^2\langle\sin\omega t\cos\omega t+2\pi\varepsilon_0rR\omega\sin^2\omega t\rangle{,}\]or:
+
+\ans{\[\langle p_y\rangle=2\pi^2\varepsilon^2_0\cos\theta r^2E_0l^2\omega R{.}\]}
+
+\parthead{Part C. Plane motion of the dumbbell (0.8 points)}
+\qbox{C1}{Find the dependence of the angular velocity of the rod $\omega(t)$ on time $t$, assuming that $\omega(t)\gg\omega_{min}$ at any moment of time and $t\gg 2\pi/\omega_0$. Express the answer in terms of $\omega_0$, $E_0$, $l$, $r$, $R$, $\varepsilon_0$ and $t$.}{0.50}
+Since $\omega\gg\omega_{min}$, the angular velocity during one period can be considered constant and equal to its average over the period.
+
+The motion of the dumbbell will be plane, since the torque $\vec{M}$ at any moment is perpendicular to the plane containing the rod and the direction of the electrostatic field strength $\vec{E}_0$, and the angle $\theta=0$.
+
+From the fundamental equation of rotational dynamics about the centre of the rod we obtain:
+
+\[\Biggl\langle\cfrac{dL_x}{dt}\Biggr\rangle=-\cfrac{ml^2}{2}\Biggl\langle\cfrac{d\omega}{dt}\Biggr\rangle=\cfrac{ml^2}{2}\cfrac{d\omega}{dt}=\langle M_x\rangle=\langle p_y\rangle E_0=2\pi^2\varepsilon^2_0r^2E^2_0l^2\omega R{.}\]Hence:
+
+\[\cfrac{d\omega}{\omega}=-\cfrac{4\pi^2\varepsilon^2_0r^2E^2_0Rdt}{m}{.}\]Integrating, we obtain:
+
+\ans{\[\omega(t)=\omega_0\exp\biggl(-\cfrac{4\pi^2\varepsilon^2_0r^2E^2_0Rt}{m}\biggr)\]}
+
+\qbox{C2}{Estimate the time $\tau$ after which the rod will stop making full revolutions. Express the answer in terms of $\omega_0$, $E_0$, $l$, $r$, $R$ and $\varepsilon_0$.}{0.30}
+The rod will stop making full revolutions when its angular velocity $\omega$ decreases to $\omega_{min}$. In order of magnitude, the time $\tau$ can be estimated using the dependence $\omega(t)$ from question $\mathrm{C1}$.
+
+Assuming that $\omega(\tau)=\omega_{min}$, we obtain:
+
+\[\tau\approx\cfrac{m}{4\pi^2\varepsilon^2_0r^2E^2_0R}\ln\cfrac{\omega_0}{\omega_{min}}{,}\]or:
+
+\ans{\[\tau\approx\cfrac{m}{4\pi^2\varepsilon^2_0r^2E^2_0R}\ln\left(\omega_0\sqrt{\cfrac{m}{4\pi\varepsilon_0rE^2_0}}\right){.}\]}
+
+\parthead{Part D. Precession of the rod (4.6 points)}
+\qbox{D1}{Obtain an exact expression for the angular momentum $\vec{L}$ of the dumbbell in the regime of regular precession. Express the answer in terms of $m$, $l$, $\vec{\omega}'$ and $\vec{\Omega}$. Simplify your answer taking into account $\Omega_z\ll\omega'$.}{0.50}
+Let us introduce a Cartesian coordinate system $x'y'z'$ such that the coordinate axes $x'$ and $y'$ are directed perpendicular to the rod, and the $z'$ axis is directed along the rod.
+
+The chosen coordinate axes are the principal axes of inertia of the dumbbell, with $I_{x'}=I_{y'}=ml^2/2$ and $I_{z'}=0$, so the angular momentum $\vec{L}$ of the dumbbell about its centre is written as follows:
+
+\[\vec{L}=\cfrac{ml^2\bigl(\omega_{x'}\vec{e}_{x'}+\omega_{y'}\vec{e}_{y'}\bigr)}{2}=\cfrac{ml^2\vec{\omega}_\perp}{2}{.}\]Here the subscript $\perp$ means ``perpendicular to the rod''.
+
+For $\vec{\omega}_\perp$, taking into account that $\vec{\omega}'$ is perpendicular to the rod and the angle $\theta=const$, we have:
+
+\[\vec{\omega}_\perp=\vec{\omega}'\left(1+\cfrac{\bigl(\vec{\omega}'{,}\vec{\Omega}\bigr)}{\omega'^2}\right){.}\]Thus:
+
+\ans{\[\vec{L}=\cfrac{ml^2\vec{\omega}'}{2}\left(1+\cfrac{\bigl(\vec{\omega}'{,}\vec{\Omega}\bigr)}{\omega'^2}\right){.}\]}
+
+Taking into account $\Omega_z\ll\omega'$, we have:
+
+\ans{\[\vec{L}\approx \cfrac{ml^2\vec{\omega}'}{2}{.}\]}
+
+\qbox{D2}{Show that a regime of motion of the dumbbell is possible in which it, on average, undergoes regular precession about the $z$ axis. Give all the corresponding equations of motion on the basis of which you carry out the proof.
+
+Determine for this regime of motion the average angular velocity of precession of the plane of motion of the rod $\Omega_z$. Express the answer in terms of $E_0$, $\varepsilon_0$, $m$, $l$, $r$, $R$, $\omega'$ and $\theta$. Also express the answer in terms of $\omega_{min}$, $\omega'$ and $\theta$ and make sure that $\Omega_z\ll\omega'$.}{1.50}
+If during the motion of the dumbbell the angle $\theta$ remains constant on average, then the angular velocity vector of the dumbbell can at each moment be considered to lie in the $xz$ plane. Then the angular momentum $\vec{L}$ of the dumbbell about the centre of the rod can also lie only in the $xz$ plane.
+
+The components of the torque acting on the dumbbell from the electrostatic field are:
+
+\[M_x=p_yE_0\qquad M_y=-p_xE_0\qquad M_z=0{,}\]since $\vec{E}_0\parallel\vec{e}_z$.
+
+Averaging over time, we obtain:
+
+\[\langle M_x\rangle=\langle p_y\rangle E_0=0{,}\]since for a metal rod $R=0$, and hence $\langle p_y\rangle=0$.
+
+For $\langle M_y\rangle$ we have:
+
+\[\langle M_y\rangle=-\langle p_x\rangle E_0=-\pi\varepsilon_0r\sin\theta\cos\theta E^2_0l^2{.}\]Thus, at any moment of time $\langle\vec{M}\rangle\perp\vec{L}$, from which it follows that the magnitude of the angular momentum $L$ will remain constant.
+
+Also, since $M_z=0$ at any moment of time, the projection $L_z$ of the angular momentum on the $z$ axis also remains constant. From the conditions $L=const$ and $L_z=const$, combined with $L_y=0$, it follows that $L_x=const$.
+
+Let us write the fundamental equation of rotational dynamics for the rod in projection on the $y$ axis:
+
+\[\Biggl\langle\left(\cfrac{d\vec{L}}{dt}\right)_y\Biggr\rangle=\Omega_zL_x=\langle M_y\rangle=-\pi\varepsilon_0r\sin\theta\cos\theta E^2_0l^2{.}\]Since the quantities $\theta$ and $L_x$ are constant, the quantity $\Omega_z$ is also constant.
+
+Let us determine the projection of the angular momentum $L_x$ on the $x$ axis:
+
+\[L_x=\cfrac{ml^2\omega'_x}{2}=-\cfrac{ml^2\omega'\cos\theta}{2}{.}\]Substituting into the fundamental equation of rotational dynamics in projection on the $y$ axis, we obtain:
+
+\[-\cfrac{ml^2\Omega_z\omega'\cos\theta}{2}=-\pi\varepsilon_0r\sin\theta\cos\theta E^2_0l^2{.}\]Thus:
+
+\ans{\[\Omega_z=\cfrac{2\pi\varepsilon_0rE^2_0\sin\theta}{m\omega'}=\cfrac{\omega^2_{min}\sin\theta}{2\omega'}{.}\]}
+
+\ans{Since $\omega_{min}\ll\omega'$, the condition $\Omega_z\ll\omega'$ is also satisfied.}
+
+\qbox{D3}{What is the steady-state angular velocity of rotation of the rod $\omega_\infty$ after a long period of time? Express the answer in terms of $\omega_0$ and $\theta_0$.}{0.50}
+Because of the energy dissipation in the system, after a long time the dumbbell will move in such a way that no electric current flows in the rod. This is possible if the dumbbell moves in the position corresponding to $\theta=\pi/2$.
+
+During the transition process the component of the angular momentum $L_z$ remains constant. At the moment the dumbbell is launched we have:
+
+\[L_z=\cfrac{ml^2\omega_0\sin\theta_0}{2}{.}\]Since in the steady-state regime $\theta=\pi/2=const$, we have:
+
+\[L_z=\cfrac{ml^2\omega_\infty}{2}{.}\]Thus:
+
+\ans{\[\omega_\infty=\omega_0\sin\theta_0{.}\]}
+
+\qbox{D4}{Obtain the dependence of the average angular velocity of precession $\Omega_z$ on the angle $\theta$. Express the answer in terms of $\omega_{min}$, $\omega_0$, $\theta_0$ and $\theta$.}{0.50}
+In the presence of the rod resistance $R$, the torque $\langle\vec{M}\rangle$ averaged over one revolution has the following components:
+
+\[\langle M_x\rangle=\langle p_y\rangle E_0=2\pi^2\varepsilon^2_0\cos\theta r^2E^2_0l^2\omega R\qquad \langle M_y\rangle=-\pi\varepsilon_0\cos^2\theta rE^2_0l^2\qquad \langle M_z\rangle=0{.}\]Let us write the equation of rotational dynamics in projection on the $y$ axis:
+
+\[L_x\Omega_z+\cfrac{ml^2\ddot{\theta}}{2}=\langle M_y\rangle{.}\]From the approximations described in the problem statement it follows that $\ddot{\theta}\approx 0$, since during one period of rotation of the rod in its plane the quantity $\dot{\theta}$ can be considered constant.
+
+Thus:
+
+\[\Omega_z=\cfrac{\langle M_y\rangle}{L_x}=\cfrac{\omega^2_{min}\sin\theta}{2\omega'}\]During the motion the quantity $\omega'_z$ remains constant and equal to:
+
+\[\omega'_z=\omega\sin\theta=\omega_0\sin\theta_0{.}\]Thus:
+
+\[\omega'(\theta)=\cfrac{\omega_0\sin\theta_0}{\sin\theta}{,}\]whence:
+
+\ans{\[\Omega_z(\theta)=\cfrac{\omega^2_{min}\sin^2\theta}{2\omega_0\sin\theta_0}{.}\]}
+
+\qbox{D5}{Obtain the dependence of the quantity $\theta$ on time $t$ for $t\gg 2\pi/\omega_0$. Express the answer in terms of $\theta_0$, $E_0$, $m$, $r$, $R$, $\varepsilon_0$ and $t$.}{1.00}
+Let us write the equation of rotational dynamics in projection on the $x$ axis:
+
+\[\langle M_x\rangle=\dot{L}_x-\Omega_zL_y{.}\]Since the quantity $\Omega_z$ is two orders of magnitude smaller than $\omega$, the contribution of the second term is negligible.
+
+Thus:
+
+\[\langle M_x\rangle=2\pi^2\varepsilon^2_0r^2E^2_0l^2R\omega\cos\theta=-2\pi^2\varepsilon^2_0r^2E^2_0l^2R\omega_x=\cfrac{ml^2\dot{\omega}_x}{2}{.}\]Integrating the obtained expression, we get:
+
+\[\omega_x(t)=-\omega_0\cos\theta_0\exp\left(-\cfrac{4\pi^2\varepsilon^2_0r^2E^2_0Rt}{m}\right)\]Moreover:
+
+\[\omega_x=-\omega'\cos\theta=-\cfrac{\omega_0\sin\theta_0}{\tan\theta}{,}\]whence, after substituting $\omega_x(t)$, we have:
+
+\[\tan\theta=\tan\theta_0\exp\left(\cfrac{4\pi^2\varepsilon^2_0r^2E^2_0Rt}{m}\right){.}\]Finally, for $\theta(t)$ we find:
+
+\ans{\[\theta(t)=\arctan\left(\tan\theta_0\exp\left(\cfrac{4\pi^2\varepsilon^2_0r^2E^2_0Rt}{m}\right)\right){.}\]}
+
+\qbox{D6}{Determine the maximum value of the quantity $\dot\theta$. Express the answer in terms of $\theta_0$, $E_0$, $m$, $r$, $R$ and $\varepsilon_0$. Make sure that $\dot\theta_{max}\ll\omega_0$.}{0.40}
+Let us write $\tan\theta(t)$ in the following form:
+
+\[\tan\theta(t)=\tan\theta_0e^{At}\qquad A=\cfrac{4\pi^2\varepsilon^2_0r^2E^2_0R}{m}{.}\]Differentiating with respect to time:
+
+\[\dot{\theta}=\cfrac{A\tan\theta_0e^{At}}{1+\tan^2\theta_0e^{2At}}{.}\]The maximum of this expression is reached at $\tan\theta_0e^{At}=1$. However, if $\theta_0>\pi/4$, the maximum condition corresponds to $t<0$, which is impossible. Then the maximum value of $\dot\theta$ is reached at $\theta=\theta_0$.
+
+Thus:
+
+\ans{\[\dot{\theta}_{max}=\begin{cases} \cfrac{2\pi^2\varepsilon^2_0r^2E^2_0R}{m}\quad \text{for}\quad \theta_0\leq\pi/4\\ \cfrac{2\pi^2\varepsilon^2_0r^2E^2_0R\sin 2\theta_0}{m}\quad \text{for}\quad \theta_0>\pi/4 \end{cases}\]}
+
+\ans{The quantity $\dot{\theta}_{max}\sim r^2R$, i.e.\ it is extremely small compared with $\omega$.}
+
+\qbox{D7}{Find the time dependence of the precession rate $\Omega(t)$. Express the answer in terms of $E_0$, $\omega_0$, $m$, $r$, $R$, $\varepsilon_0$, $\theta_0$ and $t$.}{0.20}
+Let us rewrite the expression for $\Omega_z(\theta)$:
+
+\[\Omega_z(\theta)=\cfrac{\omega^2_{min}\tan^2\theta}{2\omega_0\sin\theta_0(1+\tan^2\theta)}{.}\]Substituting the dependence $\tan\theta(t)$, we find:
+
+\ans{\[\Omega_z(t)=\cfrac{\pi\varepsilon_0rE^2_0\sin2\theta_0}{m\omega_0\left(\tan^2\theta_0+\exp\left(-\cfrac{4\pi^2\varepsilon^2_0r^2E^2_0Rt}{m}\right)\right)}\]}
+
+\end{document}

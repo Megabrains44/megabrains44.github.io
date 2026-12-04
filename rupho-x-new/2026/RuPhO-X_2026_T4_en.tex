@@ -1,0 +1,188 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlist[itemize]{leftmargin=22pt, labelsep=6pt, topsep=4pt, itemsep=2pt, parsep=0pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Problems of Astronomy}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Collision of the Earth and an asteroid (3.5 points)}
+
+This part discusses a potential collision of the Earth with an asteroid and the possibility of preventing such a collision. In this part you may need the following data:
+\begin{itemize}
+\item Distance from the Earth to the Sun $r_a = 1.5 \cdot10^{11} ~ \text{m}$. Consider the Earth's orbit to be circular.
+\item Radius of the Earth $R_E = 6.4 \cdot 10^6 ~ \text{m}$.
+\item Mass of the Earth $M_E = 6.0 \cdot 10^{24}~ \text{kg}$.
+\item Mass of the Sun $M_S = 2.0 \cdot 10^{30} ~\text{kg}$.
+\item Gravitational constant $G = 6.67 \cdot 10^{-11} ~\frac{\text{m}^3}{\text{kg} \cdot \text{s}^2}$.
+\end{itemize}
+
+Parameters of the asteroid:
+\begin{itemize}
+\item Diameter $D = 250 ~ \text{m}$.
+\item Density of the asteroid $\rho = 2700~ \text{kg/m}^3$.
+\item The asteroid moves around the Sun in an elliptical orbit in the plane of the Earth's orbit. The eccentricity is $e = 0.4$, and the minimum distance to the Sun equals the radius of the Earth's orbit. The direction of revolution around the Sun is the same as that of the Earth.
+\end{itemize}
+
+\qbox{A1}{Find the orbital speed $v_0$ of the Earth around the Sun, assuming the orbit is circular (formula and numerical value). Express the answer in terms of $G$, $M_S$, $r_a$.}{0.30}
+
+\qbox{A2}{Find the speed $v_1$ of the asteroid when it passes at the minimum distance from the Sun. Express the answer in terms of $v_0$, $e$ and give the numerical value.}{0.70}
+
+\qbox{A3}{It is known that at some moment the asteroid collides with the Earth. The collision is head-on (central). Find the energy released as a result of the collision (formula and numerical value). Express the answer in terms of the mass of the asteroid $m_A$, $G$, $v_0$, $e$, $R_E$, $M_E$.}{0.60}
+
+Let us consider how to avoid such a collision. For this, a bomb is delivered to the asteroid; its explosion gives the asteroid an additional momentum $\Delta p$.
+
+\qbox{A4}{Suppose that the asteroid is already at a rather small distance $s \ll r_a$ from the Earth, so that the influence of the Sun and other celestial bodies on its motion can be neglected. At the same time still $s \gg R_E$. Its velocity in the Earth's frame of reference (at a large distance from it) is $v_r$ and is directed towards the centre of the Earth. What is the minimum momentum $\Delta p_\text{min}$ that must be given to it so that it does not collide with the Earth? Express the answer in terms of $s$, $G$, $M_E$, $R_E$, $v_r$ and the mass of the asteroid $m_A$. For safety, the minimum distance to the centre of the Earth must be at least $2 R_E$. Assume that the transferred momentum is much smaller than the momentum of the asteroid.}{1.40}
+
+\qbox{A5}{What is the minimum distance $s_\text{min}$ at which the asteroid can still be deflected, if the change of momentum produced by the bomb is $\Delta p =2 \cdot 10^{12} ~ \text{kg}\cdot \text{m/s}$? Express the answer in terms of $\Delta p$, $G$, $m_A$, $v_r$, $M_E$, $R_E$ and give the numerical value.}{0.50}
+
+\parthead{Part B. Bertrand's theorem (6.5 points)}
+
+In this part we consider the motion of a particle of mass $m$ in a central field in which the potential energy of the particle is $U(r)$. It is well known that in the gravitational field of a point mass, $U = - A/r$, the bounded trajectories are ellipses and are therefore closed. For an arbitrary dependence of the potential energy on distance one can also find closed trajectories, for example circles. However, under a small change of the initial conditions the trajectories become open and fill a certain region of space.
+
+It turns out that one can show that the only potential decreasing at infinity for which all bounded trajectories are closed is the gravitational potential. This statement is called Bertrand's theorem.
+
+In all questions of this part the polar coordinate system $r$, $\theta$ is used. The mass of the particle $m$ is considered known. Frequency of oscillations always means the angular (cyclic) frequency.
+
+Consider an arbitrary potential energy $U(r)$.
+
+\qbox{B1}{Find the angular velocity $\omega_0$ of the particle in a circular orbit. Express the answer in terms of $m$, the orbit radius $R$, $U(r)$ and its derivatives.}{0.30}
+
+\qbox{B2}{From now on we will consider deviations of the orbits from circular ones. Express the angular momentum of the particle $L$ in terms of $r$, $\dot{\theta}$ and $m$.}{0.20}
+
+\qbox{B3}{Express the energy of the system $E$ in terms of $L,~m,~r,~\dot{r}$ and $U(r)$.}{0.20}
+
+\qbox{B4}{Introduce an effective potential energy $U_\text{eff}(r)$ such that the energy of the particle has the form
+\[E = U_\text{eff}(r) + f\left(\dot{r}\right).\]
+Write down the expression for $U_\text{eff}(r)$.}{0.10}
+
+\qbox{B5}{Express the second time derivative $\ddot{r}$ of the magnitude of the radius vector in terms of $m$, $U_\text{eff}(r)$ and its derivatives.\newline
+Show that for motion in a circle the effective potential energy $U_\text{eff}$ reaches an extremum.}{0.40}
+
+Consider a potential energy of the form $U(r) = -\cfrac{A}{r^\alpha}$, where $\alpha > 0$.
+
+Let the particle move in such a potential field in a circular orbit of radius $R$. Consider a small deviation $\delta r$ of the particle from the circle in the radial direction, so that $r = R + \delta r$. Take the value of the angular momentum $L$ of the particle to be the same as for its motion in the circle of radius $R$. A circular trajectory is stable if a sufficiently small deviation from it does not grow without bound with time.
+
+\qbox{B6}{For which values of $\alpha$ is the circular orbit stable? Investigate the boundary cases as well. Sketch qualitative graphs of the effective potential energy $U_\text{eff}(r)$ for various stable, unstable and boundary cases. Each graph must correctly reflect the qualitative behaviour of the function (increase/decrease/convexity); calculating the coordinates of characteristic points is not required.}{2.00}
+
+\qbox{B7}{Return to the case of an \textbf{arbitrary} potential energy $U(r)$. Let the circular trajectory be stable. As in the previous question, consider a small deviation from the circular trajectory, $r = R + \delta r$. Determine the frequency $\omega_r$ of the radial oscillations of the particle. Express the answer in terms of $m$, $R$, $U(r)$ and its derivatives.}{0.80}
+
+For a trajectory close to a circle to be closed, the ratio of the oscillation frequency to the angular velocity of motion in the circular orbit must be a rational number: $\cfrac{\omega_r}{\omega_0} = q$ is a rational number. When the particle performs one oscillation in the radial direction (i.e.\ $r$ increases from the minimum distance to the maximum and decreases back to the minimum), a time $\Delta t = 2\pi/\omega_r$ passes, and the change in the polar angle equals $\omega_0 \Delta t = 2\pi/q$. Then after an integer number of revolutions the particle performs an integer number of oscillations in the radial direction, and the trajectory closes.
+
+\qbox{B8}{Using the relation between the frequencies given above, obtain a differential equation for $U(r)$. The equation may also contain $r$ and $q$.\newline
+Show that this equation is satisfied by solutions of the form $U(r) = -\cfrac{A}{r^\alpha}$. We will consider only solutions with $\alpha>0$. Obtain an expression for the exponent $\alpha$ in terms of $q$.}{1.00}
+
+The previous relation was obtained in the limit of infinitesimal deviations from the circular orbit. To determine the possible values of the exponent $\alpha$, one needs to consider substantial deviations of the trajectory from a circular one. The ratio of the frequency of radial oscillations to the angular velocity of rotation in the circle is a continuous function of $E$, $L$ and other parameters of the system. On the other hand, for the trajectory to be closed it must always remain a rational number. Consequently, this ratio, equal to $q$, is constant.
+
+\qbox{B9}{Determine the change in the polar angle $\Delta \theta$ during the motion from a point of the trajectory with the minimum value $r = r_\text{min}$ to the nearest point with the maximum value $r = r_\text{max}$. Express the answer as an integral over $dr$ from the minimum distance $r_\text{min}$ to the maximum distance $r_\text{max}$. Your answer may also contain $r$, $E$, $L$, $U(r)$, $m$.\newline
+\emph{Hint.} Express $\dot{r}$ from the law of conservation of energy and $\dot{\theta}$ from the law of conservation of angular momentum; from these one can find the derivative $d\theta/dr$.}{0.60}
+
+\qbox{B10}{Consider a convenient limiting case of motion with infinitesimal energy for the potential energy $U = - \dfrac{A}{r^\alpha}$. In this case one can set $E = 0$, $r_\text{max} = \infty$ in the integral and change to the variable $u  = r_\text{min}/r$. Express $\Delta \theta$ in this limit in terms of $\alpha$. You will need the value of the integral
+\[\int\limits_0^1 \frac{du}{\sqrt{u^\alpha - u^2}} = \frac{\pi}{2 - \alpha}.\]}{0.60}
+
+\qbox{B11}{As stated earlier, the ratio $q$ remains constant. Therefore the change in angle found above must equal half the change in angle during a radial oscillation: $\Delta \theta  = \dfrac{\pi}{q}$, where the motion from minimum to maximum is considered, not a full oscillation. Using this fact, obtain an equation for $\alpha$ and find all its solutions.}{0.30}
+
+\end{document}

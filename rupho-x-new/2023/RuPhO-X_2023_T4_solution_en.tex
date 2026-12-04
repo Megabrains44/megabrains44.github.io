@@ -1,0 +1,353 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont A Rather Strange Spinner\dots}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Central collisions without dissipation (2.0 points)}
+\qbox{A1}{Determine the moment of inertia of the system of the rod and the spheres about the axis of rotation. Express the answer in terms of $m$ and $l$.}{0.3}
+The moment of inertia of each sphere about the axis of rotation is $ml^2$, since their sizes can be neglected.
+
+The original rod is equivalent to two other rods of mass $2m$ and length $l$.
+
+The moment of inertia of a rod of mass $M$ and length $L$ about an axis perpendicular to the rod through its end is:
+
+\[I_\text{rod}=\cfrac{ML^2}{3}\]
+
+Then the moment of inertia $I$ of the system about the axis of rotation is:
+
+\ans{\[I=\cfrac{10ml^2}{3}\]}
+
+\qbox{A2}{Express the angular velocity $\omega_{i+1}$ of the system after the collision with the $(i+1)$-th ball in terms of $\omega_i$, $v$ and $l$.}{0.5}
+We use the laws of conservation of energy and of angular momentum about the axis of rotation:
+
+\[\begin{cases}
+ E=\cfrac{mv^2}{2}+\cfrac{I\omega^2_i}{2}=\cfrac{mu^2}{2}+\cfrac{I\omega^2_{i+1}}{2}\\
+ L=mvl+I\omega_i=mul+I\omega_{i+1}
+ \end{cases}\]
+
+Here $u$ is the velocity of the incident ball immediately after the impact, in the same direction as the velocity $v$.
+
+We eliminate $u$ from the system:
+
+\[u=v-\cfrac{I(\omega_{i+1}-\omega_i)}{ml}\Rightarrow I(\omega^2_{i+1}-\omega^2_i)=v^2-\left(v-\cfrac{I(\omega_{i+1}-\omega_i)}{ml}\right)^2\]
+
+Discarding the root $\omega_{i+1}=\omega_i$, we obtain:
+
+\[\omega_{i+1}\left(1+\cfrac{I}{ml^2}\right)+\omega_{i}\left(1-\cfrac{I}{ml^2}\right)=\cfrac{2v}{l}\]
+
+Thus:
+
+\ans{\[\omega_{i+1}=\cfrac{7\omega_i}{13}+\cfrac{6v}{13l}\]}
+
+\qbox{A3}{What is $\omega_1$? Express the answer in terms of $v$ and $l$.}{0.2}
+Since $\omega_0=0$, we find:
+
+\ans{\[\omega_1=\cfrac{6v}{13l}\]}
+
+\qbox{A4}{Express $\omega^*$ in terms of $v$ and $l$.}{0.2}
+Equating $\omega_{i+1}$ and $\omega_i$, we find:
+
+\ans{\[\omega^*=\cfrac{v}{l}\]}
+
+\qbox{A5}{By solving the recurrence equation obtained in question \textbf{A1}, obtain an explicit expression for $\omega_i$. Express the answer in terms of $i$, $v$ and $l$. \emph{Hint:} use the variable $\omega_i'=\omega_i-v/l$.}{0.6}
+The equation obtained in question $\mathrm{A1}$ reduces to the following form:
+
+\[13\left(\omega_{i+1}-\cfrac{v}{l}\right)=7\left(\omega_i-\cfrac{v}{l}\right)\]
+
+Introducing the variable $\omega'_i=\omega_i-v/l$, we obtain:
+
+\[13\omega'_{i+1}=7\omega'_i\]
+
+Whence:
+
+\[\omega'_i=\omega'_1\cdot{\left(\cfrac{7}{13}\right)^{i-1}}\]
+
+Since $\omega_0=0$, $\omega_1=6v/(13l)$. Then $\omega'_1=-7v/(13l)$, whence:
+
+\[\omega'_i=-\cfrac{v}{l}\left(\cfrac{7}{13}\right)^i\]
+
+and finally
+
+\ans{\[\omega_i=\cfrac{v}{l}\left(1-\left(\cfrac{7}{13}\right)^i\right)\]}
+
+\qbox{A6}{What will the limiting value $\omega^*$ be for such a system?}{0.2}
+Note that if in the recurrence equation obtained in question $\mathrm{A1}$ we set $\omega_{i+1}=\omega_i$, then for any value of the moment of inertia $I$ we obtain the value:
+
+\ans{\[\omega^*=\cfrac{v}{l}\]}
+
+\parthead{Part B. Non-central collisions without dissipation (3.0 points)}
+\qbox{B1}{For what value of the parameter $k_0$ will the velocity of the first ball that flies out be directed horizontally immediately after its collision with the sphere?}{1.0}
+Let $u$ be the velocity of the ball immediately after the impact. Since it is directed horizontally, immediately after the impact the angular momentum of the ball about the axis of rotation is zero.
+
+Then the laws of conservation of energy and angular momentum are written as follows:
+
+\[\begin{cases}
+ E=\cfrac{mv^2}{2}=\cfrac{I\omega^2_1}{2}+\cfrac{mu^2}{2}\\
+ L=mvl=I\omega_1
+ \end{cases}\]
+
+Let us consider explicitly the collision of the ball with the sphere. Note that if $\alpha$ is the angle between the line of centres and the vertical, then $k=\sin\alpha$.
+
+\phimg[225pt]{sfigs/img1.png}
+
+Since there is no friction, the interaction force between them is directed along the line of centres. Then during the impact the component of the velocity of the ball perpendicular to the line of centres remains constant and equal to $v_\perp=v\sin\alpha$.
+
+\phimg[225pt]{sfigs/img2.png}
+
+We use the conservation of the velocity component $v_\perp$.
+
+Immediately after the impact the velocity vector of the ball $\vec{u}$ is:
+
+\[\vec{u}=\vec{v}+\cfrac{\Delta{\vec{p}}_N}{m}\]
+
+where $\Delta{\vec{p}}_N$ is the impulse of the reaction force exerted on the ball by the sphere.
+
+Since $\Delta{\vec{p}}_N$ is directed along the line of centres, from the figure we find:
+
+\[u=v\tan\alpha\] 
+
+\phimg[207pt]{sfigs/img3.png}
+
+Substituting the value of $u$ into the system of equations from the conservation laws, we obtain:
+
+\[v^2=\cfrac{I\omega^2_1}{m}+u^2=\cfrac{I}{m}\left(\cfrac{mvl}{I}\right)^2+v^2\tan^2\alpha\Rightarrow{\tan^2\alpha=1-\cfrac{ml^2}{I}}\]
+
+Taking into account that $\sin\alpha=\frac{\tan\alpha}{\sqrt{1+\tan^2\alpha}}$, we find:
+
+\ans{\[k_0=\sqrt{\cfrac{I-ml^2}{2I-ml^2}}=\sqrt{\cfrac{7}{17}}\]}
+
+\qbox{B2}{Express the angular velocity $\omega_{i+1}$ of the system after the collision with the $(i+1)$-th ball in terms of $\omega_i$, $v$, $l$ and $k$.}{1.0}
+We decompose the velocity of the ball into the components $v_\parallel$ and $v_\perp$, directed along and perpendicular to the line of centres respectively.
+
+The angular momentum of the ball about point $O$ is:
+
+\[\vec{L}_O=m\big[\vec{v}\times\vec{r}\big]=m\big[\vec{v}_\parallel\times\vec{r}\big]+m\big[\vec{v}_\perp\times\vec{r}\big]\]
+
+The figure shows the lever arms of the velocities $v_\parallel$ and $v_\perp$ about the axis of rotation, equal to $l\cos\alpha$ and $l\sin\alpha$ respectively.
+
+\phimg[225pt]{sfigs/img4.png}
+
+We also decompose the velocity of the ball immediately after the impact into $u_\parallel$ and $u_\perp$. We choose their directions to be the same as those of $v_\parallel$ and $v_\perp$ respectively.
+
+We write the laws of conservation of energy and of angular momentum about the axis of rotation:
+
+\[\begin{cases}
+ E=\cfrac{I\omega^2_i}{2}+\cfrac{m(v^2_\parallel+v^2_\perp)}{2}=\cfrac{I\omega^2_{i+1}}{2}+\cfrac{m(u^2_\parallel+u^2_\perp)}{2}\\
+ L=I\omega_i+mv_\parallel l\cos\alpha+mv_\perp l\sin\alpha=I\omega_{i+1}+mu_\parallel l\cos\alpha+mu_\perp l\sin\alpha
+ \end{cases}\]
+
+Since $v_\perp=u_\perp$ and $v_\parallel=v\cos\alpha$, we rewrite the system more compactly:
+
+\[\begin{cases}
+ I\omega^2_i+mv^2\cos^2\alpha=I\omega^2_{i+1}+mu^2_\parallel\\
+ I\omega_i+mvl\cos^2\alpha=I\omega_{i+1}+mu_{\parallel}l\cos\alpha
+ \end{cases}\]
+
+We eliminate $u_\parallel$ from the system:
+
+\[u^2_\parallel=v^2\cos^2\alpha-\cfrac{I(\omega^2_{i+1}-\omega^2_i)}{m}=\left(v\cos\alpha-\cfrac{I(\omega_{i+1}-\omega_i)}{ml\cos\alpha}\right)^2\]
+
+Expanding the brackets and cancelling the factor $\omega_{i+1}-\omega_i$, we obtain:
+
+\[\cfrac{2v}{l}=\omega_{i+1}\left(1+\cfrac{I}{ml^2\cos^2\alpha}\right)-\omega_i\left(\cfrac{I}{ml^2\cos^2\alpha}-1\right)\]
+
+\ans{\[\omega_{i+1}=\cfrac{6v(1-k^2)}{l(13-3k^2)}+\omega_i\cdot\cfrac{7+3k^2}{13-3k^2}\]}
+
+\qbox{B3}{What is $\omega_1$? Express the answer in terms of $v_0$, $l$ and $k$.}{0.2}
+Since $\omega_0=0$, we find:
+
+\ans{\[\omega_1=\cfrac{6v(1-k^2)}{l(13-3k^2)}\]}
+
+\qbox{B4}{By solving the recurrence equation obtained in question \textbf{B2}, obtain an explicit expression for $\omega_i$. Express the answer in terms of $i$, $v$ and $l$.}{0.8}
+Again we introduce the variable $\omega'_i=\omega_i-v/l$ and obtain:
+
+\[\omega'_{i+1}\left(1+\cfrac{I}{ml^2\cos^2\alpha}\right)=\omega'_i\left(\cfrac{I}{ml^2\cos^2\alpha}-1\right)\]
+
+whence, after substituting $I$:
+
+\[\omega'_{i+1}=\omega'_i\left(\cfrac{7+3k^2}{13-3k^2}\right)\Rightarrow \omega'_i=\omega'_1\left(\cfrac{7+3k^2}{13-3k^2}\right)^{i-1}\]
+
+For $\omega'_1$ we have:
+
+\[\omega'_1=\omega_1-\cfrac{v}{l}=-\cfrac{v(7+3k^2)}{l(13-3k^2)}\]
+
+Thus:
+
+\[\omega'_i=\cfrac{v}{l}\left(\cfrac{7+3k^2}{13-3k^2}\right)^i\]
+
+and finally:
+
+\ans{\[\omega_i=\cfrac{v}{l}\left(1-\left(\cfrac{7+3k^2}{13-3k^2}\right)^i\right)\]}
+
+\parthead{Part C. After Kotkin and Serbo (4.0 points)}
+\qbox{C1}{Find for what values of the parameter $\alpha$ the system in the dry friction regime will continue to move indefinitely after the first collision with a ball.}{0.5}
+For convenience, let us first find the angular velocity of the system $\omega^\uparrow$ after the first collision with a ball. Substituting $\omega_i=0$ and $\omega_{i+1}=\omega^\uparrow$ into the recurrence equation, we obtain:\[\omega^\uparrow=\frac{2\varepsilon\omega_0}{1+\varepsilon}.\]The time dependences $\omega(t)$ for the viscous friction regimes can be found as in the solutions to questions \textbf{C5} and \textbf{C7}.
+
+
+
+\textbf{Case of dry friction.}
+
+
+
+The kinetic energy of the rotational motion of the system must be greater than the friction losses over half a revolution, i.e.:\[\frac I2\omega^{\uparrow\,2} > \pi\alpha I\implies \alpha < \frac{\omega^{\uparrow\,2}}{2\pi}=\frac{2\varepsilon^2\omega_0^2}{\pi(1+\varepsilon)^2}.\]
+
+\ans{\[\alpha < \frac{2\varepsilon^2\omega_0^2}{\pi(1+\varepsilon)^2}\]}
+
+\qbox{C2}{Find for what values of the parameter $\beta$ the system in the linear viscous friction regime will continue to move indefinitely after the first collision with a ball.}{0.5}
+\textbf{Case of linear viscous friction.}
+
+
+
+Since $\omega(t)=\omega^\uparrow e^{-\beta T}$, the limiting angle of rotation of the system after the first collision is:\[\varphi=\int_0^{+\infty}\omega^\uparrow e^{-\beta t}~\mathrm dt=\frac{\omega^\uparrow}\beta.\]This angle must be greater than $\pi$, therefore:\[\beta < \frac{\omega^\uparrow}{\pi}=\frac{2\varepsilon\omega_0}{\pi(1+\varepsilon)}\]
+
+\ans{\[\beta < \frac{2\varepsilon\omega_0}{\pi(1+\varepsilon)}\]}
+
+\qbox{C3}{Find for what values of the parameter $\gamma$ the system in the quadratic viscous friction regime will continue to move indefinitely after the first collision with a ball.}{0.5}
+\textbf{Case of quadratic viscous friction.}
+
+
+
+Since an integral of the form $\int\frac1x~\mathrm dx$ diverges as $x\to+\infty$, for any value of $\gamma$ the system will be able to complete one revolution in a finite, albeit exponentially large, time. Thus $\gamma$ can be an \emph{arbitrary positive} quantity.
+
+\ans{\[\gamma < +\infty\]}
+
+\emph{Note: }Since in reality, in the limit of small angular velocities, viscous friction passes into the linear regime, the value of $\gamma$ actually has an upper limit; however, we neglect this here.
+
+\qbox{C4}{Find the steady-state period-averaged angular velocity of the system $\overline{\omega}_1$ in the dry friction regime. Express the answer in terms of $\varepsilon$, $\alpha$ and $\omega_0$.}{0.8}
+Equating the change in the kinetic energy of the system over one revolution to the friction losses, we have:\[\frac I2\omega^{\uparrow\,2}-\frac I2\omega^{\downarrow\,2}=\pi\alpha I\implies\omega^{\uparrow\,2}-\omega^{\downarrow\,2}=2\pi\alpha.\]Since in the dry friction regime the system moves with constant angular acceleration, the average angular velocity $\overline\omega$ is equal to the arithmetic mean of $\omega^\uparrow$ and $\omega^\downarrow$. For convenience we introduce one more quantity:\[\Delta\omega=\frac{\omega^\uparrow-\omega^\downarrow}2,\]then, adding the recurrence equation, we obtain the following system:\[\left\{\begin{array}l\overline\omega\Delta\omega=\frac{\pi\alpha}2\\\overline\omega+\cfrac{\Delta\omega}\varepsilon=\omega_0\end{array}\right.\implies\overline\omega^2-\omega_0\overline\omega+\frac{\pi\alpha}{2\varepsilon}=0.\]This is a quadratic equation whose roots are:\[\overline\omega_\pm=\frac{\omega_0\pm\sqrt{\omega_0^2-\cfrac{2\pi\alpha}\varepsilon}}{2}.\]From physical considerations it is clear that the larger root $\overline\omega_+$ must be taken. So:
+
+\ans{\[\overline\omega_1=\frac12\left[\omega_0+\sqrt{\omega_0^2-\cfrac{2\pi\alpha}\varepsilon}\right]\]}
+
+\qbox{C5}{Find the stationary value of the angular velocity $\omega_2^\uparrow$ of the system immediately after the next collision with a ball in the linear viscous friction regime.}{0.5}
+\textbf{Case of linear viscous friction.}
+
+
+
+The equation for the angular velocity between collisions with the balls is written as:\[\dot\omega=-\beta\omega.\]Its solution with the initial condition $\omega(t=0)=\omega^\uparrow$ has the form:\[\frac{\mathrm d\omega}\omega=-\beta~\mathrm dt\implies \omega=Ce^{-\beta t},~\omega(t=0)=C=\omega^\uparrow\implies\omega(t)=\omega^\uparrow e^{-\beta t}.\]Then the time $T$ of the next collision with a ball is determined from the condition:\[\pi=\int_0^T\omega(t)~\mathrm dt=\int_0^T\omega^\uparrow e^{-\beta t}~\mathrm dt=\frac1\beta\left(1-e^{-\beta T}\right)\omega^\uparrow.\]Since the angular velocity of the system $\omega^\downarrow$ immediately before the collision with a ball is:\[\omega^\downarrow=\omega^\uparrow e^{-\beta T},\]we finally have:\[\omega^\uparrow-\omega^\downarrow=\pi\beta.\]Substituting this into the recurrence equation, we obtain:\[\omega^\uparrow\left(1+\varepsilon^{-1}\right)+\left(\omega^\uparrow-\pi\beta\right)\left(1-\varepsilon^{-1}\right)=2\omega_0\implies\omega^\uparrow=\omega_0-\frac{\pi\beta}2\left(\varepsilon^{-1}-1\right).\]
+
+\ans{\[\omega^\uparrow=\omega_0-\frac{\pi\beta}2\left(\varepsilon^{-1}-1\right)\]}
+
+\qbox{C6}{Find the steady-state period-averaged angular velocity of the system $\overline{\omega}_2$ in the linear viscous friction regime.}{0.4}
+From the results obtained in the previous question, the exact value of the average angular velocity is:\[\overline\omega_2=\frac{\pi}T=\frac{\pi\beta}{-\ln\left(1-\frac{\pi\beta}{\omega^\uparrow}\right)}=\frac{\pi\beta}{\ln\left(2\varepsilon\omega_0-\pi\beta(1-\varepsilon)\right)-\ln\left(2\varepsilon\omega_0-\pi\beta(1+\varepsilon)\right)}.\]
+
+\ans{\[\overline\omega_2=\frac{\pi\beta}{\ln\left(2\varepsilon\omega_0-\pi\beta(1-\varepsilon)\right)-\ln\left(2\varepsilon\omega_0-\pi\beta(1+\varepsilon)\right)}\]}
+
+\qbox{C7}{Find the stationary value of the angular velocity $\omega_3^\uparrow$ of the system immediately after the next collision with a ball in the quadratic viscous friction regime.}{0.5}
+\textbf{Case of quadratic viscous friction.}
+
+
+
+The equation for the angular velocity between collisions with the balls is written as:\[\dot\omega=-\gamma\omega^2.\]Its solution with the initial condition $\omega(t=0)=\omega^\uparrow$ has the form:\[\frac{\mathrm d\omega}{\omega^2}=-\gamma~\mathrm dt\implies\frac1\omega=\gamma t+C,~\omega(t=0)=\frac1C=\omega^\uparrow\implies\omega(t)=\frac1{\gamma t+\frac1{\omega^\uparrow}}=\frac{\omega^\uparrow}{1+\gamma\omega^\uparrow t}.\]Then the time $T$ of the next collision with a ball is determined from the condition:\[\pi=\int_0^T\omega(t)~\mathrm dt=\int_0^T\frac{\omega^\uparrow}{1+\gamma\omega^\uparrow t}~\mathrm dt=\frac1\gamma\ln\left(1+\gamma\omega^\uparrow T\right)\implies T=\frac{e^{\pi\gamma}-1}{\gamma\omega^\uparrow}.\]The angular velocity of the system $\omega^\downarrow$ immediately before the collision with a ball is:\[\omega^\downarrow=\omega(T)=\omega^\uparrow e^{-\pi\gamma}.\]Substituting this into the recurrence equation, we have:\[\omega^\uparrow\left(1+\varepsilon^{-1}\right)+\omega^\uparrow e^{-\pi\gamma}\left(1-\varepsilon^{-1}\right)=2\omega_0\implies\omega^\uparrow=\frac{2\omega_0\varepsilon}{1-e^{-\pi\gamma}+\varepsilon\left(1+e^{-\pi\gamma}\right)}.\]
+
+\ans{\[\omega^\uparrow=\frac{2\omega_0\varepsilon}{1-e^{-\pi\gamma}+\varepsilon\left(1+e^{-\pi\gamma}\right)}\]}
+
+\qbox{C8}{Find the steady-state period-averaged angular velocity of the system $\overline{\omega}_3$ in the quadratic viscous friction regime.}{0.4}
+From the results obtained in the previous question, the exact value of the average angular velocity is:\[\overline\omega_3=\frac{\pi}T=\frac{\pi\gamma\omega^\uparrow}{e^{\pi\gamma}-1}=\frac{\pi\varepsilon\gamma\omega_0}{2\sinh\frac{\pi\gamma}2\left(\sinh\frac{\pi\gamma}2+\varepsilon\cosh\frac{\pi\gamma}2\right)}.\]
+
+\ans{\[\overline\omega_3=\frac{\pi\varepsilon\gamma\omega_0}{2\sinh(\pi\gamma/2)\left[\sinh(\pi\gamma/2)+\varepsilon\cosh(\pi\gamma/2)\right]}\]}
+
+
+\end{document}

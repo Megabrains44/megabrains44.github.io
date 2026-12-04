@@ -1,0 +1,178 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlist[enumerate]{leftmargin=20pt, labelsep=6pt, topsep=2pt, itemsep=4pt, parsep=0pt}
+\setlist[itemize]{leftmargin=20pt, labelsep=6pt, topsep=2pt, itemsep=2pt, parsep=0pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Don't Oversalt It}
+\end{center}
+\vspace{6pt}
+
+\par\vspace{3.90pt}\begin{enumerate}
+\item Laboratory power supply (set the voltage limit to $4.5~\text{V}$)
+\item Voltage control and measurement unit with three terminals, whose circuit is shown in the figure (central terminal: black; output of potentiometer $R_2=100~\Omega$: red; output of the limiting resistor $R_1=10~\Omega$: white)
+\item Connecting wires ($3\times$ crocodile--crocodile, $4\times$ crocodile--banana)
+\item Glass syringe with a metal plunger and needle cone
+\item Multimeters ($\times2$)
+\item Beaker with a three-percent salt solution
+\item Container with clean water (for rinsing the syringe)
+\item Ruler
+\item Napkins for keeping the workplace clean
+\item Container for draining the used solution (shared, on the floor, not shown in the photo)
+\end{enumerate}
+
+\absfig{170pt}{288pt}{\includegraphics{figs/fig1.pdf}}%
+\absfig{285.5pt}{421.9pt}{\fontsize{10}{12}\selectfont Fig.~1}%
+\par\vspace*{143pt}
+
+\par\vspace{-1.20pt}The dependence of current on voltage (the current--voltage characteristic, I--V curve) in salt solutions does not obey Ohm's law. This happens because of chemical processes occurring at the metal contacts (the cathode and the anode) immersed in the solution to connect it to an electric circuit. A possible way of modelling the electrical properties of such a system is shown in Fig.~2. The contact potential difference $U_\text{c}$ arising at the electrodes is connected in opposition to the external voltage $U_0$. The constant contact resistance $r_\text{c}$ is due to the mechanisms of current transfer directly in the contact regions and is not related to the resistance of the bulk of the solution, which in Fig.~1 is represented by a resistor of value $R$.
+
+\absfig{165pt}{548pt}{\includegraphics{figs/fig2.pdf}}%
+\absfig{285.5pt}{694.7pt}{\fontsize{10}{12}\selectfont Fig.~2}%
+\par\vspace*{186pt}
+
+\par\vspace{-2.40pt}In this work it is not required to estimate uncertainties!
+
+\newpage
+
+\par\vspace{9.90pt}For the three-percent (by mass) solution of NaCl in water provided to you:
+
+\par\vspace{1.80pt}\qbox{A1}{Measure with an ohmmeter the resistance of the limiting resistor $R_1$ (see the equipment). Its approximate value $10~\Omega$ is given above; however, use the more accurate value you obtain in your calculations.}{0.0}
+
+\par\vspace{2.10pt}\qbox{A2}{Confirm experimentally the validity of the proposed model. For this, investigate the I--V curve of the solution for 5 different distances between the electrodes.}{1.0}
+
+\par\vspace{3.30pt}\qbox{A3}{Estimate the contact potential difference $U_\text{c}$.}{0.3}
+
+\par\vspace{-7.80pt}\qbox{A4}{Determine the contact resistance $r_\text{c}$.}{0.5}
+
+\par\vspace{0.00pt}\qbox{A5}{Calculate the conductivity $\sigma$ of the three-percent solution of sodium chloride in water.}{0.2}
+
+\par\vspace{0.00pt}\qbox{A6}{Calculate the mobility $\mu$ of the sodium and chlorine ions in this solution.}{0.5}
+
+\par\vspace{8pt}\par\vspace{0.00pt}\noindent\hspace*{15pt}{\bfseries\fontsize{12}{14.4}\selectfont Reference data}\par\vspace{2pt}
+\begin{itemize}
+\item Molar mass of NaCl: $58.4~\text{g/mol}$
+\item Elementary charge: $1.6\cdot10^{-19}~\text{C}$
+\item Avogadro's number: $6.02\cdot10^{23}~\text{mol}^{-1}$
+\item Take the density of the solution to be $\rho=1~\text{g/cm}^3$
+\end{itemize}
+
+\par\vspace{8pt}\par\vspace{0.00pt}\noindent\hspace*{15pt}{\bfseries\fontsize{12}{14.4}\selectfont Notes}\par\vspace{2pt}
+\begin{enumerate}
+\item The multimeter is NOT GUARANTEED to work in ammeter mode!
+\item The conductivity $\sigma$ is the reciprocal of the resistivity $\rho$.
+\item The mobility $\mu$ of charge carriers in a conductor is the proportionality coefficient between the electric field strength $E$ and the drift velocity of the carriers, $v=\mu E$.
+\item Consider the electric field inside the syringe to be uniform.
+\item The mobilities of sodium ions and chlorine ions at this concentration of the solution can be approximately taken to be equal.
+\item Connect the positive pole of the voltage source to the plunger of the syringe, and the negative pole to the needle cone.
+\item When passing current through the solution in the syringe, keep the syringe horizontal and try to avoid contact of the gas bubble that forms inside with the electrodes (the bubble should be located midway between the electrodes).
+\item Carry out each new series of measurements using fresh salt solution.
+\item Carry out the measurements for each portion of the solution quickly enough to avoid the formation of a large amount of gas in the volume.
+\item For the calculations of $\sigma$ and $R$, use the internal cross-sectional area of the syringe $S$, even though the area of the electrode connected to the needle cone is much smaller than $S$.
+\item Place a napkin folded many times under the open needle cone of the syringe.
+\end{enumerate}
+
+\end{document}

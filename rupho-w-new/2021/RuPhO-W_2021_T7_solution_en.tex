@@ -1,0 +1,227 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Length of a Shadow}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Before the bend}
+\qbox{A1}{Express $L$ in terms of $R$ and $\alpha$ for $h=0$.}{0.20}
+The sun's rays can be considered parallel. When the liquid level in the vessel is zero, the extreme rays not illuminating the bottom are the rays tangent to the ball. Extending them to the bottom,
+
+\[L=\frac{2R}{\cos(\alpha)}\]
+
+\qbox{A2}{Express $L$ in terms of $R$, $\alpha$, $\beta$, $l$ and $h$ for $0 < h < h_1$.}{0.30}
+The rays are refracted and remain parallel to each other. Since the surface of the liquid is parallel to the bottom of the vessel, the refraction of the rays tangent to the ball does not affect the length of the shadow. Thus
+
+\[L=\frac{2R}{\cos(\alpha)}\]
+
+\qbox{A3}{Express $h_1$ in terms of $l$, $R$, $\alpha$ and $\beta$.}{1.00}
+The bend of the graph begins when one of the extreme rays cannot touch the ball before being refracted in the liquid. Thus, at the moment when the bend begins on the graph, the tangent to the ball is directed at the angle $\alpha$ to the vertical. Hence we obtain the answer
+
+\[h_1=l+R\left(1-\sin(\alpha)\right)\]
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Investigation of the bend}
+\qbox{B1}{For $h_1 < h < h_2$, obtain the dependence of the length of the shadow on $l$, $R$, $\alpha$, $\beta$ and $h$.}{2.50}
+Since $\beta<\alpha$, until the tangent to the ball makes the angle $\beta$ with the vertical, none of the rays intersects the ball after refraction. Then the boundary of the shadow is the ray refracted at the point of contact of the ball with the surface of the liquid. Let $H$ be the height of the centre of the ball above the surface of the liquid. Then we find the length of the shadow:
+
+\[L=\frac{R}{\cos(\alpha)}+H\tan(\alpha)+\sqrt{R^2-H^2}\]
+
+The expression for $H$ is
+
+\[H=l+R-h\]
+
+Whence
+
+\[L=\frac{R}{\cos(\alpha)}+(l+R-h)\tan(\alpha)+\sqrt{R^2-(l+R-h)^2}\]
+
+\qbox{B2}{Express $h_2$ in terms of $l$, $R$, $\alpha$, $\beta$.}{1.00}
+As we already know, while the tangent to the ball makes an angle with the vertical larger than $\beta$, the boundary of the shadow is the ray refracted at the point of contact of the ball with the surface. Hence
+
+\[h_2=l+R(1-\sin(\beta))\]
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Linear part}
+\qbox{C1}{Since this part is linear, the dependence $L(h)$ has the form $L=L_0-kh$. Express $L_0$ and $k$ in terms of $l$, $R$, $\alpha$ and $\beta$.}{1.30}
+If the tangent to the ball at the point of contact with the surface of the liquid makes an angle with the vertical smaller than $\beta$, one of the rays after refraction touches the ball already inside the liquid and is then the boundary of the shadow. We keep the notation $H$ introduced in the solution of question $B1$. Then
+
+\[L=\frac{R}{\cos(\alpha)}+H\tan(\alpha)+\frac{R}{\cos(\beta)}-H\tan(\beta)\]
+
+Substituting the expression for $H$, we obtain
+
+\[L=\frac{R}{\cos(\alpha)}+\frac{R}{\cos(\beta)}+(l+R)(\tan(\alpha)-\tan(\beta))-(\tan(\alpha)-\tan(\beta))h\]
+
+Whence
+
+\[L_0=\frac{R}{\cos(\alpha)}+\frac{R}{\cos(\beta)}+(l+R)(\tan(\alpha)-\tan(\beta))\]
+
+\[k=\tan(\alpha)-\tan(\beta)\]
+
+\qbox{C2}{Express the minimum length of the shadow in terms of $l$, $R$, $\alpha$ and $\beta$.}{0.20}
+At some moment the level rises so high that the upper ray tangent to the ball also touches it after refraction. From then on it is the upper ray touching the ball after refraction that determines the length of its shadow. It remains constant and equal to
+
+\[L=\frac{2R}{\cos(\beta)}\]
+
+\qbox{C3}{Express $h_3$ in terms of $l$, $R$, $\alpha$ and $\beta$.}{0.50}
+We use the result of the previous question:
+
+\[\frac{2R}{\cos(\beta)}=\frac{R}{\cos(\alpha)}+\frac{R}{\cos(\beta)}+(l+R)(\tan(\alpha)-\tan(\beta))-(\tan(\alpha)-\tan(\beta))h_3\]
+
+Whence
+
+\[h_3=l+R\left(1+\frac{\cos(\beta)-\cos(\alpha)}{\sin(\alpha-\beta)}\right)\]
+
+\Needspace{10\baselineskip}
+\parthead{Part D. Numerical values}
+\qbox{D1}{Find the numerical values of $\cos\alpha$ and $\cos\beta$.}{1.50}
+From the graph we obtain
+
+\[\frac{L_{max}}{L_{min}}=\frac{\cos(\beta)}{\cos(\alpha)}=\frac{4}{3}\]
+
+Let us find the slope of the linear part of the graph:
+
+\[k=\tan(\alpha)-\tan(\beta)=\frac{7}{12}\]
+
+Using the well-known expression
+
+\[\frac{1}{\cos^2(\alpha)}=1+\tan^2(\alpha)\]
+
+we obtain
+
+\[\tan(\alpha)-\sqrt{\frac{9}{16}(1+\tan^2(\alpha))-1}=\frac{7}{12}\]
+
+We obtain a quadratic equation in $\tan(\alpha)$:
+
+\[\tan^2(\alpha)-\frac{8\tan(\alpha)}{3}+\frac{16}{9}=0\]
+
+Its solution is
+
+\[\tan(\alpha)=\frac{4}{3}\]
+
+We obtain the answers to the questions:
+
+\[\cos(\alpha)=\frac{3}{5};~\cos(\beta)=\frac{4}{5}\]
+
+\qbox{D2}{Find the radius of the ball $R$.}{0.50}
+The maximum length of the shadow equals
+
+\[L_{max}=\frac{2R}{\cos(\alpha)}=14~\text{cm}\]
+
+whence
+
+\[R=\frac{L_{max}\cos(\alpha)}{2}=4.2~\text{cm}\]
+
+\qbox{D3}{Find the refractive index of the liquid $n$.}{0.50}
+\[n=\frac{\sin(\alpha)}{\sin(\beta)}=\frac{4}{3}\]
+
+\qbox{D4}{Find the length of the thread $l$.}{0.50}
+$l$ can be measured most accurately from the point $h_3$:
+
+\[l=h_3-R\left(1+\frac{\cos(\beta)-\cos(\alpha)}{\sin(\alpha-\beta)}\right)=h_3-\frac{12}{7}R=5.3~\text{cm}\]
+
+\end{document}

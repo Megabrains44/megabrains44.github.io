@@ -1,0 +1,274 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Contact Angle Hysteresis}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. The Wenzel model and the Cassie model (2.3 points)}
+\qbox{A1}{Prove that the change of the surface energy at the liquid--solid interface is given by
+\[\Delta U_S=-\sigma_0\cos\theta\,\Delta S,\]
+where $\Delta S$ is the change of the area of contact of the liquid with the solid.}{0.80}
+\ans{The change of the surface energy of the interaction of the liquid with the solid can be written as 
+
+\[\Delta U_S=-(\sigma_2-\sigma_1)\Delta S.\]Considering a small segment $\Delta l$ of the boundary of the drop, we can write the condition of its equilibrium
+
+\[(\sigma_2-\sigma_1)\Delta l=\sigma_0\Delta l\cos\theta\]These formulas imply that 
+
+\[\Delta U_S=-\sigma_0\cos\theta\Delta S\]}
+
+\qbox{A2}{As is well known, equilibrium is reached when the potential energy is minimised. Assume that the boundary of the drop is extended and flat, and obtain the equilibrium measured contact angle $\theta_{W}$ for the Wenzel model. Express the answer in terms of $r$ and $\theta_{0}$, where $\theta_{0}$ is the equilibrium measured contact angle for an ideally smooth substrate.}{0.60}
+Consider the change of the surface energy of the system when the vertical projection of the area of contact of the liquid with the solid changes by $\mathrm dS$. Since the system is in mechanical equilibrium, this change is zero:
+
+\[\sigma_0\cos\theta_W\mathrm dS+r(\sigma_1-\sigma_2)\mathrm dS=0\]Taking into account that $\cos\theta_0=\dfrac{\sigma_2-\sigma_1}{\sigma_0}$, we obtain
+
+\ans{\[\theta_W=\arccos (r\cos\theta_0)\]}
+
+\qbox{A3}{Express the equilibrium contact angle $\theta_{CB}$ in the Cassie--Baxter model. Express the answer in terms of $\theta_0$ and $f$.}{0.60}
+As in the previous question, let us express the change of the total surface energy:
+
+\[\sigma_0\cos\theta_{CB}\mathrm dS+f(\sigma_1-\sigma_2)\mathrm dS+(1-f)\sigma_0\mathrm dS=0\]Hence we obtain
+
+\ans{\[\theta_{CB}=\arccos(f\cos\theta_0-(1-f))\]}
+
+\qbox{A4}{Below are several examples from everyday experience that can be described using the effects considered. Match each example with the model that is better suited to describe it.
+\begin{enumerate}
+\item Lotus leaf
+\item Terry towel
+\item Goose feathers
+\end{enumerate}}{0.30}
+\emph{(No solution is given in the source.)}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Microscopic hysteresis (5.9 points)}
+\qbox{B1}{Obtain the dependence of the mass $m$ of the drop on its half-width $r$ and on the measured angle $\theta$. The answer may also contain the quantities $\rho$ and $L$.}{0.70}
+In mechanical equilibrium the potential energy is minimal, so the drop is a cylindrical segment.
+
+The radius of curvature of the drop is then $R=\dfrac{r}{\sin\theta}$. The volume of such a drop is
+
+\[V=L\left(\theta R^2-R^2\sin\theta\cos\theta\right)\]Hence
+
+\ans{\[m=\dfrac{\rho L r^2}{\sin^2\theta}\left(\theta-\sin\theta\cos\theta\right)\]}
+
+\qbox{B2}{Let initially the three-phase line have the maximum vertical coordinate. What is the measured angle $\theta$ in this position? Express the answer in terms of $\varphi_0$.}{0.20}
+The tangent to the surface of the irregularity is horizontal in this case, therefore
+
+\ans{\[\theta=\varphi_0\]}
+
+\qbox{B3}{Find the maximum difference $\alpha = \theta_{\max} - \varphi_0$ in the experiment described above. Express the answer in terms of $A$ and $k$. Everywhere below use the numerical relation $kA = \pi/3$.}{0.50}
+Let us express $\theta-\varphi_0$:
+
+\[\tan(\theta-\varphi_0)=-\mathrm dz/\mathrm dx=-kA\cos kx\]Obviously, the value of $\alpha$ corresponds to the maximum possible value of the tangent:
+
+\ans{\[\alpha=\arctan (kA) \]}
+
+\qbox{B4}{Determine the maximum increase $\Delta m$ of the mass of water in the drop at which the boundary is still stationary. Express the answer in terms of $m$. Round the numerical coefficient to tenths.}{1.50}
+Let us calculate the initial mass of the drop:
+
+\[m=\dfrac{\rho L r^2}{\sin^2\varphi_0}\left(\varphi_0-\sin\varphi_0\cos\varphi_0\right)\approx 0.82\rho Lr^2\]As the measured contact angle grows, the mass of the drop grows while the boundary remains stationary. When the maximum measured contact angle is reached, the drop leaves equilibrium.
+
+Let us calculate the maximum mass of the drop:
+
+\[m+\Delta m=\dfrac{\rho L r^2}{\sin^2(\varphi_0+\alpha)}\left(\varphi_0+\alpha-\sin(\varphi_0+\alpha)\cos(\varphi_0+\alpha)\right)\approx 2.31\rho Lr^2.\]Hence
+
+\[\Delta m=\left(\dfrac{2.31}{0.82}-1\right)m\approx 1.82m \approx1.8m.\]
+
+\ans{\[\Delta m\approx 1.8m\]}
+
+\qbox{B5}{Determine the half-width $r'$ of the drop after the process described. Express the answer in terms of $m$, $\rho$ and $L$. Round the numerical coefficient to tenths.}{1.60}
+The drop expands quasi-statically. Therefore, after each transition to the next irregularity the measured contact angle settles at the same value $\theta_{\max}=\varphi_0+\alpha_{\max}$ (a change of the measured angle would lead to an immediate macroscopic change of the radius of the drop).
+
+The total mass of the drop at the end of the process described:
+
+\[M=m+2\Delta m \approx 4.6m.\]Let us express $r'$:
+
+\[r'=\sqrt{\dfrac{M\sin^2\theta_{\max}}{\rho L(\theta_{\max}-\sin\theta_{\max}\cos\theta_{\max})}}\approx 1.43 \sqrt{\dfrac{m}{\rho L}}.\]
+
+\ans{\[r'\approx1.4\sqrt{\dfrac{m}{\rho L}}\]}
+
+\qbox{B6}{Plot the graph of the angle $\theta$ versus the pressure $p$ inside the drop during the process described. Mark on it the coordinates of all the characteristic points. Express the pressures in terms of $m$, $\sigma$, $L$ and $\rho$.}{1.40}
+The pressure in a cylindrical drop is
+
+\[p=\dfrac{\sigma\sin\theta}{r}.\]For convenience we introduce the function
+
+\[f(\theta) = \frac{\theta}{\sin^2\theta} - \cot\theta,\]and the notation for the dimensional combination\[p_0 = \sigma \sqrt{\frac{\rho L}{m}}.\]
+
+Let us find the initial pressure $p_1$. In the initial state $\theta_1 = \varphi_0 = \frac{\pi}{6}$, and the radius $r_1$ satisfies the relation\[m = \rho L r_1^2 f(\theta_1)~\Rightarrow~r_1\approx1.105\sqrt{\frac{m}{\rho L}}.\]Hence \[p_1 \approx 0.78\sigma\sqrt{\frac{\rho L}{m}} =0.78 p_0.\]
+
+As the angle increases, the radius remains constant and equal to $r_1$. The angle changes up to its maximum value, so that at the kink point
+
+\[\theta_2 = \theta_{\text{max}} = \frac{\pi}{3} + \arctan\frac{\pi}{4} \approx 106^{\circ},\]which at fixed $r$ corresponds on the graph to motion along a sinusoid (inverse sine).
+
+Then, at fixed $\theta = \theta_2 = \theta_{\text{max}}$, the radius starts to increase. The new radius $r_3$ satisfies the equality
+
+\[m + 2\Delta m = \rho L r_3^2 f(\theta_{\text{max}})~\Rightarrow~r_3 \approx 1.43 \sqrt{\frac{m}{\rho L}},\] whence
+
+\[p_3 = \sigma\frac{\sin\theta_{\text{max}}}{r_3} \approx 0.67 p_0.\]
+
+Then water starts to be pumped out of the drop. Clearly the boundary will start to shift to the left along the sinusoid, which entails a large change of the apparent contact angle. This, in turn, changes the volume considerably, so the boundary is again stationary. It could start to move only if the measured contact angle reached $\theta_{\text{min}} = \varphi_0 - \arctan\frac{\pi}{3} \approx 13.7^{\circ}.$ However, this does not happen, since to reach such an angle one would have to pump out so much mass that the remaining mass would be at least smaller than the initial one (verified by direct check). Thus the radius remains constant, and the end point on the graph ($\theta_4$) is determined by the relation\[m+2\Delta m - \Delta m = m + \Delta m = \rho L r_3^2f(\theta_4)~\Rightarrow~f(\theta_4) = \frac{m + \Delta m}{\rho L r_3^2} \approx 1.39~\Rightarrow~\theta_4 \approx 84^{\circ}.\]The pressure is then given by\[p_4 = \frac{\sin\theta_4}{\sin\theta_2} p_3 \approx 0.69p_0.\]
+
+\ans{%IMG
+\phimg[320pt]{sfigs/img1.png}}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Hysteresis under shear (3.8 points)}
+\qbox{C1}{Obtain the dependence of the pressure $p(y)$ inside the drop on the coordinate $y$. Express the answer in terms of $\Delta p$, $\rho$, $g$ and $y$.}{0.50}
+Note that the pressure at the point $y = 0$ is $\Delta p$. Further, since the liquid inside the drop is in equilibrium, it changes according to the hydrostatic law: $p(y) = \Delta p + \rho gy.$
+
+Although the film is present, it only sets the boundary conditions, while in the bulk of the drop the change of pressure is affected only by the gravitational field. In other words, the pressure does not depend on $x$.
+
+\ans{\[p(y) = \Delta p + \rho g y\]}
+
+\qbox{C2}{Determine the curvature $K(y) = \xi(y)$ at an arbitrary point of the surface. Express the answer in terms of $\sigma$, $\Delta p$, $\rho$, $g$ and $y$.\newline
+\emph{Hint:} the curvature of a curve is the reciprocal of its radius of curvature.}{0.30}
+According to the laws of Laplace and Pascal,\[p(y) = \sigma K(y).\]Writing the equation in this form is valid for any surface if we consider the mean curvature, but for a cylindrical surface it is obvious, since the radius of curvature of the curve that is the boundary of the section by the plane $z = \mathrm{const}$ coincides with the radius of curvature of the surface at the same point.
+
+\ans{\[K(y) = \frac{p(y)}{\sigma} = \frac{\rho g}{\sigma}y + \frac{\Delta p}{\sigma}\]}
+
+\qbox{C3}{Obtain an equation relating $H$ and $\Delta p$ by integrating the equation from \textbf{C2}. The equation may also contain $\theta$, $g$ and $\sigma$.}{0.80}
+Let us multiply everything by $y'$:
+
+\[\int_0^R \frac{y'y''}{\left(1 + (y')^2\right)^{3/2}} \mathrm{d}x = \int_0^R\frac{\rho g}{\sigma}yy' \mathrm{d}x + \int_0^R\frac{\Delta p}{\sigma}y'\mathrm{d}x.\]\[\int_0^{\tan\theta}\mathrm{d}\left(-\frac{1}{\sqrt{1 + (y')^2}}\right) = \frac{\rho g}{\sigma}\int_0^Hy \mathrm{d}y + \frac{\Delta p}{\sigma}\int_0^H\mathrm{d}y.\]\[- \frac{1}{\sqrt{1 + \tan^2\theta}} + 1 = 1 - \cos\theta = \frac{\rho g}{2\sigma}H^2 + \frac{\Delta p}{\sigma}H.\]
+
+\ans{\[2\sigma\left(1 - \cos\theta\right) = H\left(\rho gH + 2\Delta p\right)\]}
+
+\qbox{C4}{Write down the projection of Newton's second law onto the vertical axis for the system consisting of the drop and its surface. The equation may contain $\sigma$, $\rho$, $R$, $g$, $m$, $\Delta p$, $L$, $H$ and $\theta$.}{0.60}
+In the vertical direction the following forces act on the system: gravity, the surface tension force and the normal reaction force of the support. The first is clear. The vertical projection of the second is $2L \sigma \sin\theta$, and the last, by Newton's third law, is equal to the force of pressure of the water on the substrate. This, in turn, is equal to $2RL\cdot p(H)$. Thus,
+
+\ans{\[mg + 2\sigma L \sin\theta = 2RL \left(\Delta p + \rho g H\right)\]}
+
+\qbox{C5}{Using the results obtained in this part of the problem, determine the quantities $R$ and $H$. Express them in terms of $m$, $\Delta p$, $g$, $L$, $\rho$, $\sigma$ and $\theta$.}{0.80}
+Let us determine $H$ from the equation of \textbf{C3}:
+
+\[\rho gH^2+2\Delta p H-2\sigma(1-\cos\theta)=0\]
+
+The positive root is
+
+
+\ans{\[H=\dfrac{-\Delta p+\sqrt{\Delta p^2+2\rho g\sigma(1-\cos\theta)}}{\rho g}\]}
+
+Using the equation of \textbf{C4} and substituting $H$ found above, we obtain the value of $R$:
+
+\ans{\[R=\dfrac{mg+2\sigma L\sin\theta}{2L\sqrt{\Delta p^2+2\rho g\sigma(1-\cos\theta)}}\]}
+
+\qbox{C6}{For what values of the angle $\alpha$ will the drop \textbf{certainly} not slide off the substrate? Express the answer in terms of $m$, $\sigma$, $g$, $L$, $\beta$ and $\theta$.}{0.40}
+For equilibrium, let us write the projection of Newton's second law onto the direction along the substrate:\[\sigma L\left(\cos\theta_2 - \cos\theta_1\right) = mg\sin\alpha\]
+
+We do not know the relation between $\theta_1$ and $\theta_2$, but we can make an estimate. Clearly, in the critical position at least one of the angles $\theta_1$ or $\theta_2$ differs from the equilibrium one by $\beta$. If we do not take into account the change of one of the angles, we obviously underestimate the critical $\alpha$, so that at this value the drop will not slide off the substrate. There are two possibilities: $\theta_1 = \theta,~\theta_2 = \theta - \beta$ and $\theta_1 = \theta + \beta,~\theta_2 = \theta$.
+
+\[\cos(\theta - \beta) - \cos\theta = \frac{mg}{\sigma L}\sin\alpha_1,\]\[\cos\theta - \cos(\theta + \beta) = \frac{mg}{\sigma L}\sin\alpha_2.\]Since both of these answers give a guaranteed estimate, we choose the larger of them.
+
+\ans{\[\alpha \leq \mathrm{MAX}\{\alpha_1, \alpha_2\}\]}
+
+\qbox{C7}{For what values of the angle $\alpha$ will the drop \textbf{certainly} slide off the substrate? Express the answer in terms of $m$, $\sigma$, $g$, $L$, $\beta$ and $\theta$.}{0.40}
+Reasoning similarly, we conclude that if the angle $\alpha$ is larger than the one at which equilibrium is reached when both angles $\theta$ have changed by $\beta$, the drop will slide off.
+
+\[\cos(\theta - \beta) - \cos(\theta + \beta) = \frac{mg}{\sigma L}\sin\alpha_3.\]
+
+\ans{\[\alpha \geq \alpha_3 = \arcsin\left[\frac{\sigma L}{mg}\left(\cos(\theta - \beta) - \cos(\theta + \beta)\right)\right],\] if the argument of $\arcsin$ is less than one; otherwise the drop will never slide off.}
+
+
+\end{document}

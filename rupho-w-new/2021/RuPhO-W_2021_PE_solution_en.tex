@@ -1,0 +1,203 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Two Diodes}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{A1}{Find the resistances of the resistors $R$.}{1.50}
+Since the diodes are identical and the capacitor is uncharged at the initial moment, equal currents $I_D$ flow through the diodes. From Kirchhoff's second rule
+
+\[U_D+2{I_D}R=\mathcal{E}\]
+
+\[(I_C-I_D)R=\mathcal{E}\]
+
+Whence
+
+\[R=\frac{3\mathcal{E}-U_D}{2I_C}=200~\Omega\]
+
+\qbox{A2}{Find the capacitance of the capacitor $C$.}{2.50}
+Starting from the moment $t=18~\text{s}$ [the voltmeter readings remain constant]. This means that the current flowing through the resistor and the diodes remains constant from then on. From Kirchhoff's first rule
+
+\[\mathcal{E}=\frac{q_C}{C}+(I_C-I_1){R}\]
+
+whence
+
+\[R\frac{dI_C}{dt}+\frac{I_C}{C}=0\]
+
+We plot on a separate sheet of graph paper the dependence of the ammeter readings on time for values of $t$ from $18~\text{s}$ to $25~\text{s}$ and draw a tangent to the graph at some point.
+
+\[RC=-\frac{I_C}{\frac{dI_C}{dt}}=20~\text{s}\]
+
+whence
+
+\[C=0.1~\text{F}\]
+
+\qbox{A3}{Obtain the dependence of the current in the diodes on the voltage across them over the widest possible range. Two columns of a table are accepted as the answer. You must mark these two columns with an asterisk on the answer sheet.}{4.00}
+Let $I_1$, $I_2$ and $U_1$, $U_2$ be the currents and voltages of the diodes $D_1$ and $D_2$ respectively. Then
+
+\[U_C+(I_C-I_1)R=\mathcal{E}\]
+
+\[U_2+(I_1+I_2)R=\mathcal{E}\]
+
+\[U_C+U_1=U_2\]
+
+We will calculate $I_1$, $I_2$ and $U_1$ by the following formulas:
+
+\[U_1=U_2-U_C\]
+
+\[I_1=I_C-\frac{\mathcal{E}-U_C}{R}\]
+
+\[I_2=\frac{\mathcal{E}-U_2}{R}-I_1=\frac{2\mathcal{E}-U_C-U_2}{R}-I_C\]
+
+To find $U_C(t)$, we plot the dependence of the ammeter readings on time from the initial moment up to the moment $18~\text{s}$. The results of the measurements and the values of $I_1$, $I_2$ and $U_1$ are given in the table below.
+
+\emph{(The table is not given in the source. The marking scheme for questions A1--A4 follows.)}
+
+\parthead{Marking scheme}
+
+{\small
+\noindent\begin{tabular}{|c|p{380pt}|c|}\hline
+\multicolumn{2}{|l|}{\textbf{A1}} & \textbf{1.50}\\ \hline
+1 & M1. An expression for the resistance in terms of the instrument readings at the initial moment is obtained: $R=\frac{3\mathcal{E}-U_D}{2I_C}$ & 1.00\\ \hline
+2 & M2. The graph $I_C(q_C)$ from $t=18~\text{s}$ to $t=25~\text{s}$ is plotted and the intercept is found. (Fewer points, since the uncertainty is large.) & 0.50\\ \hline
+3 & $R=(200\pm5)~\Omega$ & 0.50\\ \hline
+\multicolumn{2}{|l|}{\textbf{A2}} & \textbf{2.50}\\ \hline
+1 & M1. The relation $R\frac{dI_C}{dt}+\frac{I_C}{C}=0$, or an equivalent one for constant voltmeter readings, is obtained, and a way of using it is proposed. & 1.00\\ \hline
+2 & M2. The graph $I_C(q_C)$ from $t=18~\text{s}$ to $t=25~\text{s}$ is plotted and the intercept is found. (Fewer points, since the uncertainty is large.) & 0.50\\ \hline
+3 & The graph of the ammeter readings versus time for constant voltmeter readings, or an equivalent one, is plotted (or a correct analytical method of data processing is used). & 0.50\\ \hline
+4 & Axes not labelled & $-0.10$\\ \hline
+5 & Axes not numbered & $-0.10$\\ \hline
+6 & Units of the axes not given & $-0.10$\\ \hline
+7 & The graph does not occupy most of the sheet of graph paper & $-0.10$\\ \hline
+8 & $RC$ found: $RC=(20\pm2)~\text{s}$ & 0.50\\ \hline
+9 & Capacitance found: $C=(1\pm0.1)\cdot10^{-1}~\text{F}$ & 0.50\\ \hline
+\multicolumn{2}{|l|}{\textbf{A3}} & \textbf{4.00}\\ \hline
+1 & $U_1=U_2-U_C$ (or another correct way of finding $U_1$) & 0.10\\ \hline
+2 & $I_1=I_C-\frac{\mathcal{E}-U_C}{R}$ (or another correct way of finding $I_1$) & 0.20\\ \hline
+3 & $I_2=\frac{\mathcal{E}-U_2}{R}-I_1=\frac{2\mathcal{E}-U_C-U_2}{R}-I_C$ (or another correct way of finding $I_2$) & 0.20\\ \hline
+4 & The graph of the ammeter readings versus time from the initial moment to $t=18~\text{s}$ is plotted (or the change in charge is found by the formula $\Delta{q_C}=\frac{I_{max}+I_{min}}{2}\Delta{t}$) & 0.50\\ \hline
+5 & Axes not labelled & $-0.10$\\ \hline
+6 & Axes not numbered & $-0.10$\\ \hline
+7 & Units of the axes not given & $-0.10$\\ \hline
+8 & The graph does not occupy most of the sheet of graph paper & $-0.10$\\ \hline
+9 & Values of the capacitor charge $q_C$ at different moments found (no more than 15). Points count as correct if they deviate from the values in the solution by no more than 5\% & $15\times0.10$\\ \hline
+10 & Values of $U_1$ at different moments found (no more than 15); correct if within 10\% & $15\times0.02$\\ \hline
+11 & Values of $I_1$ at different moments found (no more than 15); correct if within 15\% & $15\times0.04$\\ \hline
+12 & Values of $I_2$ at different moments found (no more than 15); correct if within 15\% & $15\times0.04$\\ \hline
+\multicolumn{2}{|l|}{\textbf{A4}} & \textbf{2.00}\\ \hline
+1 & The graph contains pairs of points $(U_1;I_1)$ or $(U_2;I_2)$ credited in the previous question and not corresponding to the moment the switch is closed. (The following points can be obtained only if this item is not 0.) & 0.10\\ \hline
+2 & The I--V graph contains pairs of points $(U_1;I_1)$ and $(U_2;I_2)$ credited in the previous question & 0.20\\ \hline
+3 & Axes labelled & 0.10\\ \hline
+4 & Axes numbered & 0.20\\ \hline
+5 & Units of the axes given & 0.10\\ \hline
+6 & Correct scale chosen for the graph & 0.10\\ \hline
+7 & A smooth curve is drawn & 0.30\\ \hline
+8 & The smooth curve is drawn on the basis of the large values of $I$ & 0.30\\ \hline
+9 & The graph contains more than 10 points & 0.60\\ \hline
+\end{tabular}}
+
+\end{document}

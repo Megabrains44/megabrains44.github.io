@@ -1,0 +1,180 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+
+\vspace*{-26.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Dynamics of Quasiparticles}
+\end{center}
+\vspace{-0.4pt}
+
+Solids (for example, metals) are a crystal lattice of positively charged ions between which electrons move. The electrons interact with the crystal lattice and with each other, so an exact description of the properties of a solid requires solving an extremely complicated many-body problem. However, in some cases it turns out that the whole effect of the interaction reduces to the fact that, instead of electrons, weakly interacting particles propagate in the crystal, whose equations of motion differ significantly from those for free electrons. Such practically non-interacting particles are called quasiparticles. For simplicity they are usually also called electrons. The properties of quasiparticles are determined by the parameters of the crystal lattice and by the strength of the interaction between electrons and ions.
+
+For an electron (quasiparticle) the dependence of the energy on the momentum $\varepsilon(\vec p)$ can be very complicated. Then the relation between velocity and momentum is given by
+\[v_x=\frac{\partial\varepsilon}{\partial p_x},\qquad v_y=\frac{\partial\varepsilon}{\partial p_y},\qquad v_z=\frac{\partial\varepsilon}{\partial p_z}.\]
+The velocity is understood in the usual sense, as the time derivative of the corresponding coordinate.
+
+The expression for the force acting on an electron in external electric and magnetic fields is the same as for motion in vacuum, and the equations of motion have the form
+\[\frac{d\vec p}{dt}=\vec F.\]
+The charge of the electron is $-q$, $q>0$.
+
+In this problem you will consider some cases of motion of quasiparticles (electrons) with a given dependence $\varepsilon(\vec p)$. In Part \textbf{C} you will be able to study one more type of quasiparticles, phonons, which are oscillations of the crystal lattice.
+
+\par\vspace{2.00pt}\parthead{Part A. Bloch oscillations (2 points)}
+\par\vspace{1.70pt}\qbox{A1}{Let the dependence of the energy of an electron on its momentum have the form
+\[\varepsilon(p)=\varepsilon_0\left(3-\cos(ap_x)-\cos(ap_y)-\cos(ap_z)\right).\]
+Find its acceleration at the moment when the momentum is $p_x=\cfrac{\pi}{2a}$, $p_y=\cfrac{\pi}{3a}$, $p_z=0$, and the components of the force acting on the electron are $F_x$, $F_y$, $F_z$.}{0.7}
+\par\vspace{2.70pt}\qbox{A2}{Let the electron with $\varepsilon(\vec p)$ from \textbf{A1} move in a constant electric field of magnitude $E$ directed along the $x$ axis. The initial coordinates and momentum components are zero. The charge of the electron is $-q$. Find its law of motion $x(t)$.}{0.8}
+\par\vspace{1.10pt}\qbox{A3}{The concentration of free electrons in some substance is $n$, and the dependence $\varepsilon(p)$ is as in \textbf{A1}. At the initial moment a constant electric field $E$ directed along the $x$ axis is switched on. Find the dependence of the current density $j$ on time.}{0.5}
+
+\par\vspace{-5.50pt}\parthead{Part B. Motion in a magnetic field (4 points)}
+\noindent In this part we consider the motion of an electron in a constant magnetic field $\vec B$.
+
+\par\vspace{-3.90pt}\qbox{B1}{Let the dependence of the energy on the momentum $\varepsilon(\vec p)$ be arbitrary. Prove that the energy $\varepsilon$ and the projection of the momentum on the direction of the magnetic field are conserved.}{0.5}
+
+From now on we assume that the magnetic field of magnitude $B$ is directed along the $z$ axis, and the electron moves in the $xy$ plane.
+
+\newpage
+\vspace*{-14pt}
+\par\vspace{-2.70pt}\qbox{B2}{Let the dependence of the energy on the momentum have the form
+\[\varepsilon=\frac{p_x^2}{2m_x}+\frac{p_y^2}{2m_y}.\]
+The energy of the electron is $\varepsilon$. Find the frequency of the motion $\omega$. Sketch the trajectory of the particle in the $xy$ plane, indicating its characteristic dimensions and the direction of motion. Place the origin at the centre of symmetry of the trajectory.}{1.1}
+
+Now let, in addition to the magnetic field, an electric field $E$ directed along the $x$ axis act on the electron from \textbf{B2}. The initial values of the coordinate and momentum of the electron are zero.
+
+\par\vspace{1.00pt}\qbox{B3}{Find the hodograph of the momentum vector of the electron (the trajectory traced by the tip of the momentum vector if it is drawn from a fixed point). Sketch it in the $p_x$, $p_y$ plane. Indicate its characteristic dimensions.}{0.6}
+\par\vspace{12.00pt}\qbox{B4}{Find the law of motion $x(t)$, $y(t)$.}{0.4}
+
+The electric field is zero again. The dependence of the energy of the electron on its momentum has the form
+\[\varepsilon=\varepsilon_0\left(1-\cos(ap_x)\right)+\frac{p_y^2}{2m_y}.\]
+
+\par\vspace{3.40pt}\qbox{B5}{If the energy is greater than a certain minimum value, the trajectories in the plane become open, and the particle can go arbitrarily far in some direction. Find this minimum energy $\varepsilon_{min}$. For energy $\varepsilon>\varepsilon_{min}$ sketch the trajectory and indicate its characteristic geometric dimensions.}{1.4}
+
+The existence of open electron orbits significantly changes the properties of a material. In particular, such orbits determine the behaviour of the resistance in strong magnetic fields.
+
+\par\vspace{-11.10pt}\parthead{Part C. Phonon decay (4 points)}
+\noindent Another type of quasiparticles encountered in solid-state physics are phonons, which are oscillations of the crystal lattice. In their properties they are similar to photons; however, owing to the features of the lattice, the dependence of energy on momentum is nonlinear. Let the dependence of the energy of a phonon on its momentum have the form
+\[\varepsilon(p)=up+\alpha p^3.\]
+Here $u$ is the speed of sound in the crystal, and the constant $\alpha$ determines the magnitude of the dispersion. In this part we assume that the second term is much smaller than the first, $\alpha p^3\ll up$.
+\absfig{386pt}{543pt}{\includegraphics{figs/f1.pdf}}
+
+\noindent\begin{minipage}[t]{330pt}
+\hspace*{15pt}Unlike a photon, a phonon can decay into two phonons under certain conditions. Let us study this process. Let the momentum of the initial phonon be $p$, and let it decay into two phonons with momenta $q_1$ and $q_2$ moving at angles $\theta_1$, $\theta_2$ to the direction of the initial phonon.
+\end{minipage}
+
+\par\vspace{-4.10pt}\qbox{C1}{First neglect the dispersion and consider the case $\alpha=0$. At which angles $\theta_1$, $\theta_2$ is the decay possible?}{0.5}
+
+Below we consider the case $\alpha\ne0$. It turns out that for a small momentum $p$ of the initial phonon the angles $\theta_1$, $\theta_2$ are also small.
+
+\par\vspace{-5.10pt}\qbox{C2}{Express the magnitude of the momentum of the second phonon $q_2$ in terms of $p$, $q_1$, $\theta_1$. Obtain the expression in the limit of small $\theta_1$ to second order in $\theta_1$.}{0.5}
+\par\vspace{0.10pt}\qbox{C3}{The dependence of the momentum of the emitted phonon on the angle at small angles has the form
+\[q_1(\theta_1)=A+B\theta_1.\]
+Determine the constants $A$, $B$. Express them in terms of $p$, $u$, $\alpha$.}{1.2}
+
+\newpage
+\vspace*{-14pt}
+\par\vspace{-2.60pt}\qbox{C4}{For which sign of the constant $\alpha$ is the decay possible?}{0.3}
+\par\vspace{0.70pt}\qbox{C5}{Find the maximum angle $\theta_{max}$ at which a phonon can be emitted. Under what condition on $p$ can the momentum of the phonon be considered small?}{0.5}
+\par\vspace{0.00pt}\qbox{C6}{Express the angle $\theta_2$ at which the second phonon is emitted in terms of $\theta_1$, $p$, $u$, $\alpha$. Consider the angles small and take into account contributions of first order in $\theta_1$, $\theta_2$.}{1.0}
+
+\end{document}

@@ -1,0 +1,213 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont The Seven-Coloured Rainbow}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Rainbow (6.5 points)}
+\qbox{A1}{Sketch the path of a ray that undergoes one reflection inside the drop.}{0.5}
+\ans{%IMG
+\phimg[220pt]{sfigs/img1.png}}
+
+\qbox{A2}{Let $\alpha$ be the angle between the incident ray and the radius at the point where refraction occurs, and $\beta$ the angle of the ray with the radius after refraction. Express the angle $\varphi$ in terms of $\alpha$, $\beta$.}{1.2}
+On refraction and reflection the ray turns successively from its initial direction through the angles $\alpha - \beta$, $\pi - 2\beta$, $\alpha - \beta$, so that the angle $\varphi$ is
+
+\ans{$4\beta - 2\alpha$}
+
+\qbox{A3}{Obtain the dependence $\varphi(d)$ for $0\leq d\leq R$. Express the answer in terms of $d$, $R$, $n$.}{0.5}
+$\alpha$ and $d$ are related by geometry:\[\sin \alpha = \frac{d}{R},\]and $\alpha$ and $\beta$ are related by Snell's law:\[\sin \alpha = n \sin \beta.\]Hence
+
+\[\begin{cases}\alpha = \arcsin\left(\frac{d}{R}\right),\\ \beta = \arcsin\left(\frac{d}{nR}\right).\end{cases}\]
+
+\ans{\[\varphi = 4\arcsin\left(\frac{d}{nR}\right) - 2\arcsin\left(\frac{d}{R}\right)\]}
+
+\qbox{A4}{Calculate the derivative $\varphi'(d)$. Plot a qualitative graph of the dependence $\varphi(d)$.}{0.5}
+\ans{\[\varphi'\left(d\right) = \frac{4}{nR\sqrt{1 - \frac{d^2}{n^2R^2}}} - \frac{2}{R\sqrt{1- \frac{d^2}{R^2}}}\]}
+
+\ans{%IMG
+\phimg[320pt]{sfigs/img2.png}}
+
+\qbox{A5}{Consider a ray of finite width $b\ll R,d$, which corresponds to the interval of impact parameters from $d$ to $d+b$. Determine the width of the interval of angles $\Delta\varphi$ (i.e.\ its angular width) for this ray. Express the answer in terms of $\varphi'(d)$, $b$.}{0.2}
+The spread of impact parameters entails a spread of the angles at which the corresponding rays emerge. By the definition of the derivative,\[\varphi'(d) \approx \frac{\Delta \varphi}{\Delta d},\] so it is the derivative that relates these spreads.
+
+\ans{\[\Delta \varphi = \varphi'(d) b\]}
+
+\qbox{A6}{If the intensity of the incident ray is constant, the intensity of the ray coming out of the drop will be the greater, the smaller its angular width. Determine the value $d_0$ that corresponds to the maximum intensity of the outgoing ray. Express the answer in terms of $R$, $n$. The rainbow will be observed at this angle.\newline
+Note: the intensity of light is the energy passing through unit area per unit time. You will not need this to solve the problem.}{1.0}
+Since for each ray (of fixed width) the energy it carries per unit time is constant, its brightness increases as its cross-section decreases (i.e.\ for the minimum spread of angles $\varphi$). This case is reached when the derivative vanishes, $\varphi'(d_0) = 0,$ because then $\Delta \varphi \approx 0$.
+
+Let us find $d_0$ from the condition\[\varphi'\left(d_0\right) = \frac{4}{nR\sqrt{1 - \frac{d_0^2}{n^2R^2}}} - \frac{2}{R\sqrt{1- \frac{d_0^2}{R^2}}} = 0\]\[2\sqrt{1 - \frac{d_0^2}{R^2}} = \sqrt{n^2 - \frac{d_0^2}{R^2}}\]
+
+\ans{\[d_0 = R \sqrt{\frac{4 - n^2}{3}}\]}
+
+\qbox{A7}{Sketch the paths through the drop of 3 rays with impact parameters $d_0$, $d_0+b_1$, $d_0-b_2$, where $b_1$, $b_2$ are small positive quantities.}{0.5}
+\emph{(No solution is given in the source.)}
+
+\qbox{A8}{The Sun, the observer and the rainbow form a certain fixed geometric configuration. Draw it. Show the direction of the rays falling from the Sun, the region where the drops are, and the position of the points at which the rainbow is seen.}{0.5}
+%IMG
+\phimg[200pt]{sfigs/img3.png}
+
+\qbox{A9}{Calculate the half-angle of the rainbow cone as a function $\varphi_0(n)$, and also obtain a numerical answer for $n=n_\text{water}=4/3$. Express the answer in degrees and round to integers.}{0.5}
+\ans{\[\varphi_0 = \varphi(d_0) = 4\arcsin\left(\sqrt{\frac{4-n^2}{3 n^2}}\right) - 2\arcsin\left(\sqrt{\frac{4-n^2}{3}}\right)\]}
+
+\ans{For water \[\varphi_0 \approx 42^{\circ}\]}
+
+\qbox{A10}{At what maximum value $\psi$ of the angular height of the Sun above the horizon can a rainbow still be observed?}{0.5}
+If $\psi > \varphi_0$, no ray will reach the observer's eyes. For observation it is necessary and sufficient that the visible top of the rainbow lies ``above'' the surface of the ground.
+
+\ans{\[\psi = \varphi_0\]}
+
+\qbox{A11}{Below are several paintings by artists of different eras (see the sheets at the end of the problem). All of them show a rainbow. For each of them, indicate in the answer sheet (put a \checkmark\ in the appropriate column) whether the rainbow is depicted correctly or incorrectly.\newline
+Note: a wrong choice for any of the paintings reduces the points for the question. The total score for the question cannot be negative.}{0.6}
+In Somov's painting the shadows clearly fall in the right direction, and the rainbow is shown especially bright in the region where the raindrops accumulate. The configuration formed by the Sun, the observer and the rainbow is correct.
+
+In Vallotton's painting the end of the rainbow resting on the ground is shown especially bright. If it meets the ground at a right angle, the Sun must be at the horizon BEHIND the observer, whereas the glow behind the rainbow in the painting indicates the opposite. Moreover, the end of the rainbow could hardly look so bright, since this would require a high concentration of water vapour right above the surface of the ground.
+
+In Krymov's painting the shadows lead to the same conclusion as for Somov.
+
+\ans{1 --- correct, 2 --- incorrect, 3 --- correct.}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Camera obscura and dispersion (3.5 points)}
+\qbox{B1}{In the camera obscura model, using a ruler with divisions, determine the horizontal angle of view $\alpha$ of the lens that was used to take the following picture.}{1.5}
+Let us measure the linear horizontal diameter of the rainbow $l_1$ and the linear horizontal size of the photograph $l_2$. We obtain
+
+\[\begin{cases}l_1 = 10.2~\text{cm},\\ l_2 = 16.4~\text{cm}.\end{cases}\]
+
+From the geometry of the camera obscura model, for the angle of view $\alpha$ and the rainbow cone angle $2\varphi_0$ at camera focal length $f$ we have
+
+\[\begin{cases}\tan \frac{\alpha}{2} = \frac{l_2}{2}\frac{1}{f},\\ \tan \varphi_0 = \frac{l_1}{2}\frac{1}{f}.\end{cases}~~\Rightarrow~~\alpha = 2 \arctan\left(\frac{l_2}{l_1}\tan\varphi_0\right)\]
+
+\ans{\[\alpha \approx 111^{\circ}\]}
+
+\qbox{B2}{In the camera obscura model, using the picture given and a ruler with divisions, determine the dispersion coefficient for water. Take the red limit of visible light to be $\lambda_\text{r}=750$ nm and the violet limit $\lambda_\text{v}=380$ nm.}{2.0}
+Let us measure the linear width $\delta$ of the rainbow with a ruler:\[\delta = 0.2~\text{cm}.\]We already know the rainbow cone angle as a function of the refractive index:
+
+\[\varphi_0(n) = 4\arcsin\left(\sqrt{\frac{3}{4n^2 - 1}}\right) - 2\arcsin\left(\sqrt{\frac{3n^2}{4n^2 - 1}}\right).\]
+
+Differentiating the relation between the angular and linear size of the rainbow, we obtain
+
+\[d\tan \varphi_0 = \frac{d\varphi_0}{\cos^2 \varphi_0 } = \frac{d l_1}{2f}.\]Dividing by the same relation for the full width, taking into account $dl_1 = 2\delta$, we obtain
+
+\[\frac{d\varphi_0}{\cos^2 \varphi_0 \tan \varphi_0} = \frac{2 d\varphi_0}{\sin 2\varphi_0} = \frac{2\delta}{l_1}.\]Hence the angular width of the rainbow is\[d\varphi_0 = \frac{\delta }{ l_1} \sin 2 \varphi_0.\]
+
+On the other hand, it can be expressed via the derivative of the angle with respect to the refractive index:
+
+\[d\varphi_0 = \varphi'_0(n_0) \Delta n,\]where $n_0 = 4/3$ is the mean value of the refractive index.
+
+The numerical value of the required derivative is $\varphi'(n_0) \approx -2.54$.
+
+Then the difference of the refractive indices is
+
+\[\Delta n = \frac{\delta}{l_1 \varphi'_0(n_0)} \sin 2 \varphi_0\]Then the dispersion coefficient is
+
+\[D = \frac{\Delta n}{\lambda_{\text{r}} - \lambda_{\text{v}} } = \frac{\delta \sin 2 \varphi_0}{l_1 \varphi_0' (\lambda_{\text{r}} - \lambda_{\text{v}} )} \approx -2.1 \cdot 10^{4}~\text{m}^{-1}\]Note that $D$ is negative, since the outer part of the rainbow is red (i.e.\ a longer wavelength corresponds to a larger angular size), and the derivative of the angular size with respect to the refractive index is negative.
+
+\ans{\[D = -2.1 \cdot 10^4~\text{m}^{-1}\]}
+
+
+\end{document}

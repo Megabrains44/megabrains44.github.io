@@ -1,0 +1,152 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Wien Bridge}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Yin and Yang (6.0 points)}
+\qbox{A1}{Express the balance condition of the bridge as a relation \textbf{only} between the values of its elements. At what frequency $f_\text{bal}$ does balancing occur?}{2.0}
+\ans{\[\frac{C_1}{C_2}=\frac{R_4}{R_3}-\frac{R_2}{R_1},\qquad f_\text{bal}=\frac1{2\pi}\frac1{\sqrt{R_1R_2C_1C_2}}\]}
+
+\qbox{A2}{\textbf{Using the Wien bridge}, determine as accurately as possible the capacitances of the capacitors given to you. Estimate the uncertainty of the obtained answers.
+
+\vspace{4pt}
+\textbf{Note:} Since the ``ground'' of the generator and of the oscilloscope is common, if the instruments are connected to the circuit directly, one of the components of the Wien bridge will in fact be excluded from the circuit (its two terminals will be at the same potential). To solve this problem, a transformer must be used. One of its windings must be connected to the Wien bridge, and the data must be taken from the second winding with the oscilloscope.
+
+\vspace{4pt}
+\textbf{Note:} Insert the transformer only into the small breadboard, since its legs can damage the contacts of the large one!}{4.0}
+The resistor values are $1.00\pm0.01~\text{k}\Omega\times2$, $2.00\pm0.02~\text{k}\Omega$ and $22.0\pm0.5~\Omega$. For a more accurate determination of the capacitances it makes sense to increase the ratio $\frac{R_4}{R_3}$ and decrease $\frac{R_2}{R_1}$ $\implies$ $R_1=2~\text{k}\Omega$, $R_2=22~\Omega$, $R_3=1~\text{k}\Omega$. Then the uncertainty of the term $\frac{R_2}{R_1}$ can in practice be neglected.
+
+A Wien bridge assembled in this way allows one to measure the capacitances of capacitors $1$--$6$. To measure the capacitance of capacitor $7$, the remaining $1~\text{k}\Omega$ resistor can be connected in series with the rheostat. The results of the measurements are given in the table below.
+
+For a more accurate measurement of small capacitances, other bridge configurations can also be used, for example, $R_3=2~\text{k}\Omega$.
+
+\ans{\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+Capacitor No. & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\ \hline
+Capacitance $C$, nF & 102 & 148 & 208 & 302 & 424 & 664 & 954 \\ \hline
+Uncertainty $\Delta C$, nF & 3 & 4 & 6 & 11 & 14 & 19 & 26 \\ \hline
+\end{tabular}\end{center}}
+
+\parthead{Part B. Frequency filter (4.0 points)}
+\qbox{B1}{Find the transfer function $H(f)$ of the Wien bridge. At what frequency $f_0$ does this function have a singularity? To what value $H_\infty$ does the transfer function tend in the limits of high and low frequencies?}{2.0}
+\ans{\[H(f)=\frac13\frac{\left|1-\Omega^2\right|}{\sqrt{\left(1-\Omega^2\right)^2+9\Omega^2}},\quad\Omega=2\pi fR_1C_1,\qquad f_0=\frac1{2\pi R_1C_1},\quad H_\infty=\frac13\]}
+
+\qbox{B2}{Assemble a frequency filter from the equipment you have. Applying a sinusoidal signal to the input, find the minimum experimentally achievable value of the transfer function $H_{\text{exp}\,\text{min}}$.}{1.0}
+The only way to assemble the required bridge is to use $C_1=C_0$ and the rheostat as $R_3$ and $R_4$. Note that when the transfer function is minimized, the voltage on the oscilloscope oscillates at twice the input frequency. Thus the real transfer function of the Wien bridge is limited by nonlinear effects.
+
+\ans{\[H_{\text{exp}\,\text{min}}=0.02\ldots0.03\]}
+
+\qbox{B3}{Propose a method that allows one to filter out the constant component and the carrier harmonic of the diode signal, and find the relative amplitude $\cfrac{U_\text{high}}{U_\text{in}}$ of the higher harmonics. Estimate the uncertainty using the result of the previous question.
+
+\vspace{4pt}
+\textbf{Hint:} You may assume that the transfer function of the Wien bridge reaches a constant fast enough. Note that the transfer function of the transformer is not necessarily equal to 1!}{1.0}
+By tuning the generator to the frequency $f_0$, we can filter out the carrier harmonic. The constant component disappears, since a transformer is used to connect the oscilloscope.
+
+We measure the relative amplitude of the signal on the oscilloscope (the frequency of this signal should be $2f_0$): $\dfrac{U_\text{out}}{U_\text{in}}\sim0.08$. We measure the transfer function of the transformer at the frequency $f_0$ by connecting it directly to the source and obtain $H_\text{trans}\approx0.5$. By the condition of the problem, the transfer function of the Wien bridge is $1/3$. Then\[\frac{U_\text{high}}{U_\text{in}}=\frac3{H_\text{trans}}\frac{U_\text{out}}{U_\text{in}}\sim0.5,\quad\Delta\left(\frac{U_\text{high}}{U_\text{in}}\right)=\frac{3H_{\text{exp}\,\text{min}}}{H_\text{trans}}\sim0.1\]
+
+\ans{\[\frac{U_\text{high}}{U_\text{in}}=0.5\pm0.1\]}
+
+
+\end{document}

@@ -1,0 +1,214 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Don't Oversalt It}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{A1}{Measure with an ohmmeter the resistance of the limiting resistor $R_1$ (see the equipment). Its approximate value $10~\Omega$ is given above; however, use the more accurate value you obtain in your calculations.}{0.0}
+We measure with the multimeter in ohmmeter mode the resistance of the limiting resistor: $R_1 = 10.1~\Omega$.
+
+\qbox{A2}{Confirm experimentally the validity of the proposed model. For this, investigate the I--V curve of the solution for 5 different distances between the electrodes.}{1.0}
+We assemble the measuring circuit consisting of the battery, the control unit and the syringe with the salt solution connected in series. A voltmeter is connected to the electrodes of the syringe. A second voltmeter is connected in parallel to the reference resistance $R_1$ to measure the current in the circuit.
+
+The whole set of processes at the cathode and the anode is proposed to be represented as a series circuit consisting of the external voltage $U_0$ applied to it, the resistance of the bulk of the electrolyte $R$, the contact emf $U_\text{c}$ and the contact resistance $r_\text{c}$ (Fig.~1).
+
+It is assumed that $R$ is directly proportional to the resistivity of the electrolyte $\rho$ and to the distance between the electrodes $L$, and inversely proportional to the cross-sectional area of the electrolytic bath $S$.
+
+\phimg[225pt]{sfigs/img1.png}
+
+The theoretical I--V curve of the electrolytic bath in this model has the form
+
+\[I = (U - U_\text{c}) / ((\rho L/S) + r_\text{c} ) ~~~~~~~(1)\] where $I$ is the current in the circuit; for fixed $L$ it is a straight line crossing the voltage axis at the point $U = U_\text{c}$. The slope of this line is determined by the sum of the contact and bulk resistances $R_\text{sum}$: \[(\Delta U/\Delta I) = (\rho L/S) + r_\text{c}  = R_\text{sum} ~~~~~~~(2)\] According to $(2)$, in this model the dependence of the slope of the I--V curve of the electrolytic bath on the length of the bath $L$ should be linear. The graph of this dependence makes it possible, for known $S$, to determine $\rho$ and $r_\text{c}$.
+
+We record the current--voltage characteristic of the solution. The tables give the results of measuring the I--V curve of the solution for 5 different volumes of liquid in the syringe $V$ (and the corresponding distances $L$ between the electrodes).
+
+{\small\begin{center}\begin{tabular}{|c|c|c|c|c|}\hline
+$U_{10}$ , mV & $U$, mV & $I$, mA & $V$, mL & $L$, cm \\ \hline
+290 & 1740 & 28.7 & 4 & 1.3 \\ \hline
+320 & 1860 & 31.7 & & \\ \hline
+450 & 2060 & 44.6 & & \\ \hline
+650 & 2460 & 64.4 & & \\ \hline
+770 & 2670 & 76.2 & & \\ \hline
+990 & 3080 & 98.0 & & \\ \hline
+1080 & 3420 & 106.9 & & \\ \hline
+\end{tabular}\quad\begin{tabular}{|c|c|c|c|c|}\hline
+$U_{10}$ , mV & $U$, mV & $I$, mA & $V$, mL & $L$, cm \\ \hline
+870 & 3750 & 86.1 & 8 & 2.6 \\ \hline
+800 & 3570 & 79.2 & & \\ \hline
+740 & 3340 & 73.3 & & \\ \hline
+540 & 2920 & 53.5 & & \\ \hline
+392 & 2300 & 38.8 & & \\ \hline
+294 & 2040 & 29.1 & & \\ \hline
+269 & 1970 & 26.6 & & \\ \hline
+\end{tabular}\quad\begin{tabular}{|c|c|c|c|c|}\hline
+$U_{10}$ , mV & $U$, mV & $I$, mA & $V$, mL & $L$, cm \\ \hline
+254 & 2160 & 25.1 & 12 & 3.9 \\ \hline
+269 & 2230 & 26.6 & & \\ \hline
+330 & 2450 & 32.7 & & \\ \hline
+490 & 3100 & 48.5 & & \\ \hline
+610 & 3550 & 60.4 & & \\ \hline
+670 & 3790 & 66.3 & & \\ \hline
+730 & 3950 & 72.3 & & \\ \hline
+\end{tabular}\\[8pt]\begin{tabular}{|c|c|c|c|c|}\hline
+$U_{10}$ , mV & $U$, mV & $I$, mA & $V$, mL & $L$, cm \\ \hline
+574 & 4140 & 56.8 & 16 & 5.2 \\ \hline
+578 & 4010 & 57.2 & & \\ \hline
+520 & 3800 & 51.5 & & \\ \hline
+475 & 3400 & 47.0 & & \\ \hline
+425 & 3180 & 42.1 & & \\ \hline
+319 & 2650 & 31.6 & & \\ \hline
+266 & 2400 & 26.3 & & \\ \hline
+\end{tabular}\quad\begin{tabular}{|c|c|c|c|c|}\hline
+$U_{10}$ , mV & $U$, mV & $I$, mA & $V$, mL & $L$, cm \\ \hline
+213 & 2600 & 21.1 & 20 & 6.5 \\ \hline
+289 & 3070 & 28.6 & & \\ \hline
+360 & 3410 & 35.6 & & \\ \hline
+451 & 3950 & 44.7 & & \\ \hline
+501 & 4150 & 49.6 & & \\ \hline
+523 & 4250 & 51.8 & & \\ \hline
+\end{tabular}\end{center}}
+
+We plot the I--V curves for all experiments.
+
+\phimg[375pt]{sfigs/img2.png}
+
+\qbox{A3}{Estimate the contact potential difference $U_\text{c}$.}{0.3}
+From the graph we determine:
+
+1. From the point of intersection of the graphs with the voltage axis, the contact potential difference $U_\text{c} = 1.2~\text{V}$.
+
+2. From the slope (see formula $(2)$), the resistance of the bulk of the electrolyte together with the resistance of the contact regions, $R_\text{sum}$, for 5 values of $L$.
+
+\qbox{A4}{Determine the contact resistance $r_\text{c}$.}{0.5}
+The results of processing the experimental data for five values of $L$ are given in the table and in the figure.
+
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+No. & $L$, m & $1/R_{sum}$ , 1/$\Omega$ & $R_{sum}$ , $\Omega$ \\ \hline
+1 & 0.065 & 0.016 & 62.5 \\ \hline
+2 & 0.052 & 0.020 & 50.0 \\ \hline
+3 & 0.039 & 0.026 & 38.5 \\ \hline
+4 & 0.026 & 0.033 & 30.3 \\ \hline
+5 & 0.013 & 0.049 & 20.4 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[340pt]{sfigs/img3.png}
+
+From the graph we find $r_\text{c} = R_\text{sum}(0) = 9.2~\Omega$.
+
+\qbox{A5}{Calculate the conductivity $\sigma$ of the three-percent solution of sodium chloride in water.}{0.2}
+The cross-sectional area of the plunger is $S = 3.1\cdot10^{-4}~\text{m}^2$ (it can be found by measuring the diameter of the plunger or the ratio of volume to length). In the model used, $\Delta R_\text{sum}/\Delta L = \rho/S$. From the slope of the straight line of the graph $R_\text{sum}(L)$ we find the resistivity of the salt solution used, $\rho = 0.24~\Omega\cdot\text{m}$. That is, $\sigma = 1/\rho =  4.2 ~(\Omega\cdot\text{m})^{-1}$.
+
+\qbox{A6}{Calculate the mobility $\mu$ of the sodium and chlorine ions in this solution.}{0.5}
+The conductivity of the electrolyte is $\sigma = 1/\rho = q_1n_1\mu_1 + q_2n_2\mu_2$, where $q_1$ and $q_2$ are the magnitudes of the electric charges of the positive and negative ions respectively (for sodium and chlorine ions $q_1 =  q_2 = e$, where $e$ is the elementary charge), $n_1$ and $n_2$ are their concentrations (in our case they are the same and equal to $n$), and $\mu_1$ and $\mu_2$ are the mobilities of the negative and positive ions in the solution, which, according to the problem statement, are also equal to each other:
+
+$\mu_1 = \mu_2  = \mu$. Finally, \[\mu=\frac{\sigma}{2en}\]
+
+We calculate the concentration of sodium (or chlorine) ions in the three-percent solution of table salt NaCl: \[n =N/V=\frac{m_{\text{NaCl}}N_A\rho_{\text{sol}}}{M_{\text{NaCl}}m_{\text{sol}}}=0.03\frac{N_A\rho_{\text{sol}}}{M_{\text{NaCl}}}= 3.2\cdot10^{26} ~\text{m}^{-3}.\]
+
+We calculate the mobility: \[\mu = \frac{\sigma}{(2en)} = 4.0\cdot10^{-8}\frac{\text{m}^2}{\text{V}\cdot\text{s}},\] which agrees well with the literature data.
+
+\end{document}

@@ -1,0 +1,324 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Dynamics of a Relativistic Rocket}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Classical model of a relativistic rocket (2.8 points)}
+\qbox{A1}{What is the speed $v$ of the rocket at the moment when its mass decreases to the value $m$? Express the answer in terms of $m$, $M$, $c$ and $u$.}{0.70}
+We will solve this problem using the rapidity $\theta$, defined by the expression:
+
+\[\beta=\cfrac{v}{c}=\tanh\theta{.}\]Taking this into account, the Lorentz factor $\gamma$, as well as the energy $E$ and momentum $p$ of a particle of mass $m$, can be written as follows:
+
+\[\gamma=\cfrac{1}{\sqrt{1-\beta^2}}=\cosh\theta\qquad E=\gamma mc^2=mc^2\cosh\theta\qquad p=\gamma\beta mc=mc\sinh\theta{.}\]Let a particle move along the $x$ axis with velocity $v$, and let the velocity of the inertial reference frame $S'$ be directed along the $x$ axis and equal to $V$. Then the velocity of the particle $v_{\text{rel}}$ relative to the frame $S'$ is:
+
+\[v_{\text{rel}}=\cfrac{v-V}{1-\cfrac{vV}{c^2}}{.}\]Let $v_{\text{rel}}/c=\tanh\theta_{\text{rel}}$ and $V/c=\tanh\theta_V$. Then we have:
+
+\[\tanh\theta_{\text{rel}}=\cfrac{\tanh\theta-\tanh\theta_V}{1-\tanh\theta\tanh\theta_V}=\tanh(\theta-\theta_V){,}\]whence:
+
+\[\theta_{\text{rel}}+\theta_V=\theta{.}\]Thus, the rapidity of the particle $\theta$ in the laboratory frame is the sum of the rapidities $\theta_V$ and $\theta_{\text{rel}}$, characterizing the motion of the frame $S'$ and the motion of the particle relative to it, respectively. It also follows that the changes in the rapidity of the particle relative to all inertial frames moving along the $x$ axis must be the same. We will use this result below.
+
+Consider the motion of the rocket from the inertial frame co-moving with it, called the proper frame. For the change in the velocity of the rocket we have:
+
+\[dv_{\text{rel}}=c~d\tanh\theta_{\text{rel}}=\cfrac{c}{\cosh^2\theta_{\text{rel}}}~d\theta_{\text{rel}}{.}\]Since $\theta_{\text{rel}}=0$, we have:
+
+\[dv_{\text{rel}}=c~d\theta_{\text{rel}}=c~d\theta{,}\]where $\theta$ is the rapidity of the rocket in the laboratory frame.
+
+Consider the dynamics of the acceleration of the rocket in the proper frame. Let $dE_{\text{prop}}$ be the energy of the propellant ejected from the rocket, and $dE_{\text{r}}$ the change in the energy of the rocket. Then from the law of conservation of energy:
+
+\[dE_{\text{prop}}=-dE_{\text{r}}{.}\]For the rocket we have:
+
+\[E=\gamma_{\text{rel}} mc^2=mc^2\cosh\theta_{\text{rel}}\Rightarrow dE=c^2(\cosh\theta_{\text{rel}} dm+m\sinh_{\text{rel}}d\theta_{\text{rel}}){.}\] 
+
+Since $\theta_{\text{rel}}=0$:
+
+\[dE_{\text{r}}=c^2dm\Rightarrow dE_{\text{prop}}=-c^2dm{.}\]For the momentum of the propellant we have:
+
+\[dp_{\text{prop}}=\cfrac{udE_{\text{prop}}}{c^2}=-udm{.}\]Applying the law of conservation of momentum, we obtain:
+
+\[dp_{\text{r}}=dp_{\text{prop}}=-udm{.}\]where $dp_{\text{r}}$ is the change in the momentum of the rocket, for which we have:
+
+\[dp_{\text{r}}=d(\gamma_{\text{rel}} Mv_{\text{rel}})=d(mc\sinh\theta_{\text{rel}})=c(m\cosh\theta_{\text{rel}}d\theta_{\text{rel}}+\sinh\theta_{\text{rel}}~dM)=mcd\theta{.}\]Thus:
+
+\[mcd\theta=-udm{.}\]Integrating, we obtain:
+
+\[\theta=\cfrac{u}{c}\ln\cfrac{M}{m}{.}\]Finally:
+
+\ans{\[v=c\tanh\left(\cfrac{u}{c}\ln\cfrac{M}{m}\right)=c\cfrac{\left(\cfrac{M}{m}\right)^{2u/c}-1}{\left(\cfrac{M}{m}\right)^{2u/c}+1}{.}\]}
+
+\qbox{A2}{Determine the mass $m$ of the rocket at the moment the engine stops working. Express the answer in terms of $M$, $a$, $u$, $c$ and $\tau$.}{0.30}
+We use the result of the solution of question $\mathrm{A1}$:
+
+\[a=\cfrac{dv_{\text{rel}}}{d\tau}=c~\cfrac{d\theta}{d\tau}\Rightarrow \theta=\cfrac{a\tau}{c}{.}\]Since for $M(\theta)$ we have:
+
+\[m=Me^{-\theta c/u}{,}\]for $M(\tau)$ we find:
+
+\ans{\[m=Me^{-a\tau/c}{.}\]}
+
+\qbox{A3}{Find the displacement $S$ of the rocket by the moment the engine stops working. Express the answer in terms of $c$, $u$, $a$ and $\tau$.}{0.30}
+During the time $d\tau$ in the proper frame, a time $dt$ elapses in the laboratory frame, equal to:
+
+\[dt=\gamma d\tau=\cosh\theta d\tau{.}\]For the displacement of the rocket $dS$ during the time $dt$ we have:
+
+\[dS=vdt=c\tanh\theta\cosh\theta d\tau=c\sinh\theta d\tau{.}\]Since $d\tau=cd\theta/a$, we obtain:
+
+\[dS=\cfrac{c^2\sinh\theta d\theta}{a}\Rightarrow S(\theta)=\cfrac{c^2(\cosh\theta-1)}{a}{.}\]Substituting $\theta(\tau)$, we find:
+
+\ans{\[S=\cfrac{c^2\left(\cosh\cfrac{a\tau}{c}-1\right)}{a}\]}
+
+\qbox{A4}{Determine as accurately as possible the displacement $S$ of the rocket in the laboratory frame by the moment the engine stops working. Express the answer in terms of $c$ and $\tau_0$. Give the necessary numerical values in the table in the answer sheets. If necessary, you may use the graph paper in the answer sheets to plot graphs.}{1.50}
+For the displacement of the rocket $dS$ we have:
+
+\[dS=c\sinh\theta d\tau{.}\]Substituting $\theta(M)$, we obtain:
+
+\[dS=c\sinh\left(\cfrac{u}{c}\ln\cfrac{M}{m}\right)d\tau=c\tau_0\cdot \sinh\left(\cfrac{u}{c}\ln\cfrac{1}{y}\right)dx{.}\]For the displacement $S$ by the moment the engines stop working we obtain:
+
+\[S=c\tau_0\int\limits_{0}^{1}\sinh\left(\cfrac{u}{c}\ln\cfrac{1}{y}\right)dx{.}\]This integral is best calculated by first plotting the integrand as a function of $x$, although the trapezoidal rule will also do. We have:
+
+\[\int\limits_{0}^{1}\sinh\left(\cfrac{u}{c}\ln\cfrac{1}{y}\right)dx=0{.}146\pm 0{.}004{.}\]Thus:
+
+\ans{\[S=(0{.}146\pm 0{.}04)c\tau_0{.}\]}
+
+\parthead{Part B. Two-component jet (1.4 points)}
+\qbox{B1}{Let the mass of the rocket decrease to the value $m$. Find the masses $m_1$ and $m_2$ of propellants $1$ and $2$, respectively, ejected from the rocket. Express the answer in terms of $m$ and the known quantities.}{0.70}
+We use the law of conservation of energy in the reference frame co-moving with the rocket:
+
+\[dE_1+dE_2=\gamma_1c^2dm_1+\gamma_2c^2dm_2=-dE_{\text{r}}=-c^2dM{,}\]where $\gamma_1$ and $\gamma_2$ are the relativistic gamma factors corresponding to the speeds $u_1$ and $u_2$.
+
+Since $\gamma_1$ and $\gamma_2$ are constant:
+
+\[\gamma_1m_1+\gamma_2m_2=M-m{.}\]Taking into account that $m_2/m_1=\alpha$, we obtain:
+
+\[m_1=\cfrac{M-m}{\gamma_1+\alpha\gamma_2}\qquad m_2=\cfrac{\alpha(M-m)}{\gamma_1+\alpha\gamma_2}{,}\]or:
+
+\ans{\[m_1=\cfrac{M-m}{\cfrac{1}{\sqrt{1-u^2_1/c^2}}+\cfrac{\alpha}{\sqrt{1-u^2_2/c^2}}}\qquad m_2=\cfrac{\alpha(M-m)}{\cfrac{1}{\sqrt{1-u^2_1/c^2}}+\cfrac{\alpha}{\sqrt{1-u^2_2/c^2}}}\]}
+
+\qbox{B2}{Find the speed $v$ of the rocket at the moment when its mass has decreased to the value $m$. Express the answer in terms of $m$ and the known quantities.}{0.70}
+Let us write the equation of motion of the rocket:
+
+\[\cfrac{dp_{\text{r}}}{d\tau}=mc\cfrac{d\theta}{d\tau}=\cfrac{dp_{\text{prop}}}{d\tau}=\gamma_1u_1\cfrac{dm_1}{d\tau}+\gamma_2u_2\cfrac{dm_2}{d\tau}{.}\]Hence:
+
+\[d\theta=-\cfrac{dm}{m}\cfrac{\gamma_1u_1+\alpha\gamma_2u_2}{c(\gamma_1+\alpha\gamma_2)}\Rightarrow \theta=\cfrac{\gamma_1u_1+\alpha\gamma_2u_2}{c(\gamma_1+\alpha\gamma_2)}\ln\cfrac{M}{m}{.}\]Since $v=c\tanh\theta$, we obtain:
+
+\ans{\[v=c\tanh\left(\cfrac{\cfrac{u_1}{\sqrt{1-u^2_1/c^2}}+\cfrac{\alpha u_2}{\sqrt{1-u^2_2/c^2}}}{c\left(\cfrac{1}{\sqrt{1-u^2_1/c^2}}+\cfrac{\alpha}{\sqrt{1-u^2_2/c^2}}\right)}\ln\cfrac{M}{m}\right){.}\]}
+
+\parthead{Part C. Motion of a rocket in matter (1.8 points)}
+\qbox{C1}{Let the rocket engine be switched off, and the rocket move at speed $v$. At what rate $dm/d\tau$, by the rocket's clock, does its mass change? Express the answer in terms of $v$ and the known quantities.}{0.50}
+In the laboratory frame, the mass of matter entering the rocket per unit time is:
+
+\[\cfrac{dm_{\text{mat}}}{dt}=\rho Sv{.}\]Then in the reference frame co-moving with the rocket:
+
+\[\mu_{\text{mat}}=\cfrac{dm_{\text{mat}}}{d\tau}=\cfrac{dm_{\text{mat}}}{dt}\cfrac{dt}{d\tau}=\gamma\rho Sv{.}\]The energy of the matter $dE_{\text{mat}}$ that has entered the rocket is converted into the energy of the rocket $dE_{\text{r}}$, therefore:
+
+\[dE_{\text{r}}=c^2dm=dE_{\text{mat}}=\gamma c^2dm_{\text{mat}}=\gamma^2c^2\rho Svd\tau{.}\]Finally:
+
+\ans{\[\cfrac{dm}{d\tau}=\cfrac{\rho Sv}{1-v^2/c^2}{.}\]}
+
+\qbox{C2}{Let the rocket engine work in such a way that the mass of the rocket moving in vacuum changes at the rate $dm_0/d\tau$ by the rocket's clock at the moment of time $\tau$.
+
+At what rate $dm/d\tau$, by the rocket's clock, does its mass change at the moment of time $\tau$ if the rocket moves at speed $v$ and the rocket engine works in the same way as in motion in vacuum (i.e.\ at the moment $\tau$ the same mass of propellant per unit time is ejected from the rocket at the same speed)? Express the answer in terms of $dm_0/d\tau$, $v$ and the known quantities.}{0.50}
+We use the law of conservation of energy in the reference frame co-moving with the rocket:
+
+\[\cfrac{dE_{\text{r}}}{d\tau}=c^2\cfrac{dm}{d\tau}=\cfrac{dE_{\text{mat}}}{d\tau}-\cfrac{dE_{\text{prop}}}{d\tau}=\gamma^2\rho Sc^2v-\cfrac{dE_{\text{prop}}}{d\tau}{.}\]When the rocket is at rest:
+
+\[\cfrac{dE_{\text{prop}}}{d\tau}=-c^2\cfrac{dm_0}{d\tau}{.}\]Thus:
+
+\[\cfrac{dm}{d\tau}=\cfrac{dm_0}{d\tau}+\gamma^2\rho Sv{,}\]or:
+
+\ans{\[\cfrac{dm}{d\tau}=\cfrac{dm_0}{d\tau}+\cfrac{\rho Sv}{1-v^2/c^2}{.}\]}
+
+\qbox{C3}{Let the rocket engine be switched on, but work in an unknown way. An observer on the rocket found that at some moment of time the mass of the rocket was $m$, the rate of change of the rocket mass by the rocket's clock was $dm/d\tau$, and the rocket moved at speed $v$ relative to the laboratory frame. What free-fall acceleration $a$ did a passenger experience at the moment under consideration? Express the answer in terms of $v$, $m$, $dm/d\tau$ and the known quantities.}{0.80}
+In the reference frame co-moving with the rocket, the law of conservation of energy reads:
+
+\[dE_{\text{prop}}+dE_{\text{r}}=dE_{\text{mat}}\Rightarrow dE_{\text{prop}}=\gamma^2c^2\rho Svd\tau-c^2dm{.}\]We use the law of conservation of momentum:
+
+\[\cfrac{dp_{\text{r}}}{d\tau}=ma=\cfrac{dp_{\text{prop}}}{d\tau}-\cfrac{dp_{\text{mat}}}{d\tau}=\cfrac{u}{c^2}\cfrac{dE_{\text{prop}}}{d\tau}-\gamma v\cfrac{dm_{\text{mat}}}{d\tau}{.}\]Substituting the found quantities, we obtain:
+
+\ans{\[a=\cfrac{\gamma^2\rho Sv(u-v)}{m}-\cfrac{u}{m}\cfrac{dm}{d\tau}{.}\]}
+
+\parthead{Part D. A rocket using antimatter (1.5 points)}
+\qbox{D1}{Let a rocket of mass $m$ move at speed $v$. Determine the free-fall acceleration $a$ experienced by the passengers of the rocket. Express the answer in terms of $m$, $v$ and the known quantities.}{0.50}
+Taking into account that the masses of the annihilating matter and rocket fuel are equal, we can write:
+
+\[\cfrac{dm}{d\tau}=-\gamma\rho Sv{.}\]Then for the acceleration of the rocket, taking into account $u=c$, we obtain:
+
+\[a=\cfrac{\gamma\rho Sv}{m}(c(\gamma+1)-\gamma v){,}\]or:
+
+\ans{\[a=\cfrac{\rho Sv}{m\sqrt{1-v^2/c^2}}\left(c\left(1+\cfrac{1}{\sqrt{1-v^2/c^2}}\right)-\cfrac{v}{\sqrt{1-v^2/c^2}}\right){.}\]}
+
+\qbox{D2}{What speed $v$ will the rocket reach by the moment its mass has decreased to the value $m$? Express the answer in terms of $m$ and the known quantities.}{0.70}
+Let us change to rapidity:
+
+\[a=c\cfrac{d\theta}{d\tau}=\cfrac{\rho Sc^2\sinh\theta}{m}\left(1+\cosh\theta-\sinh\theta\right){.}\]Moreover:
+
+\[\cfrac{dm}{d\tau}=-\rho Sc\sinh\theta{.}\]Thus:
+
+\[\cfrac{d\theta}{1+\cosh\theta-\sinh\theta}=\cfrac{1}{1+e^{-\theta}}=-\cfrac{dm}{m}{.}\]Let us integrate the obtained expression:
+
+\[\int\limits_{0}^{\theta}\cfrac{d\theta}{1+e^{-\theta}}=\int\limits_0^{e^\theta}\cfrac{dx}{1+x}=\ln\cfrac{1+e^\theta}{2}=-\int\limits_{M}^m\cfrac{dm}{m}=\ln\cfrac{M}{m}{,}\]whence:
+
+\[e^\theta=\cfrac{2M}{m}-1{.}\]For the speed $v$ we have:
+
+\[v=c\tanh\theta=c~\cfrac{e^{2\theta}-1}{e^{2\theta}+1}{,}\]whence we find:
+
+\ans{\[v=c~\cfrac{\left(\cfrac{2M}{m}-1\right)^2-1}{\left(\cfrac{2M}{m}-1\right)^2+1}{.}\]}
+
+\qbox{D3}{Find the displacement $L$ of the rocket by the moment its speed reaches the value $v$. Express the answer in terms of $v$ and the known quantities.}{0.30}
+The change in the mass of the rocket is equal to the mass of the matter that has entered it:
+
+\[m_{\text{mat}}=(M-m)=\rho SL{.}\]Moreover:
+
+\[m=\cfrac{2M}{1+e^\theta}{.}\]Let us find $e^{\theta}(v)$:
+
+\[\cfrac{v}{c}=\cfrac{e^{2\theta}-1}{e^{2\theta}+1}\Rightarrow e^{\theta}=\sqrt{\cfrac{1+v/c}{1-v/c}}{.}\]Thus:
+
+\ans{\[L=\cfrac{M}{\rho S}\left(1-\cfrac{2}{1+\sqrt{\cfrac{1+v/c}{1-v/c}}}\right){.}\]}
+
+\parthead{Part E. Motion in matter of low density (2.5 points)}
+\qbox{E1}{Obtain the dependence $\delta{m}(\tau)$. Express the answer in terms of $\tau$ and the known quantities.}{0.50}
+The difference in masses is due to matter entering the rocket. Since the engine is set up for motion of the rocket in vacuum:
+
+\[\cfrac{dE_{\text{mat}}}{d\tau}=-c^2\cfrac{dm_0}{d\tau}{.}\]Then from the law of conservation of energy we have:
+
+\[\cfrac{dm}{d\tau}-\cfrac{dm_0}{d\tau}=\cfrac{d(\delta m)}{d\tau}=\gamma^2\rho Sv=\rho Sc\sinh\theta\cosh\theta{.}\]Note that the correction to the speed of the rocket caused by matter entering it is small. Then $\tau=c\theta/a$. Thus:
+
+\[\delta m(\theta)=\cfrac{\rho Sc^2}{a}\int\limits_0^\theta \sinh\theta\cosh\theta d\theta=\cfrac{\rho Sc^2\sinh^2\theta}{2a}{.}\]Substituting $\theta$, we obtain:
+
+\ans{\[\delta m(\tau)=\cfrac{\rho Sc^2\sinh^2\left(a\tau/c\right)}{2a}{.}\]}
+
+\qbox{E2}{By how much $\delta{m}_1$ do the masses of the rockets moving in vacuum and in matter differ by the moment the engines stop working? Express the answer in terms of $v_1$ and the known quantities.}{0.20}
+Since $v/c=\tanh\theta$:
+
+\[\delta m(v)=\cfrac{\rho Sv^2}{2a(1-v^2/c^2)}{.}\]Thus:
+
+\ans{\[\delta m_1=\cfrac{\rho Sv^2_1}{2a(1-v^2_1/c^2)}{.}\]}
+
+\qbox{E3}{Obtain the dependence $\delta{v}(\tau)$. Express the answer in terms of $\tau$ and the known quantities.}{1.50}
+The equation of motion of the rocket in vacuum reads:
+
+\[m_0a=-u\cfrac{dm_0}{d\tau}{.}\]The motion of the rocket in matter is described by:
+
+\[ma=\gamma^2\rho Sv(u-v)-u\cfrac{dm}{d\tau}{.}\]Let us rewrite the last relation taking into account the smallness of $\delta v/v_0$ and $\delta m/m_0$:
+
+\[a\delta m+m_0c\cfrac{d(\delta \theta)}{d\tau}=\gamma^2\rho Sv(u-v)-u\cfrac{d(\delta m)}{d\tau}{.}\]Substituting $m_0$, $\delta m$ and $d(\delta m)/d\tau$, we obtain:
+
+\[\cfrac{\rho Sc^2\sinh^2\theta}{2}+\cfrac{Mae^{-\theta c/u}}{c}\cfrac{d(\delta \theta)}{d\theta}=-\gamma^2\rho Sv^2=-\rho Sc^2\sinh^2\theta{.}\]Thus:
+
+\[\cfrac{d(\delta \theta)}{d\theta}=-\cfrac{3\rho Sc^2e^{\theta c/u}\sinh^2\theta}{2Ma}{.}\]Thus:
+
+\[\delta \theta=-\cfrac{3\rho Sc^2}{2Ma}\int\limits_0^\theta\sinh^2\theta e^{\theta c/u}d\theta=-\cfrac{3\rho Sc^3}{8Ma}\int\limits_0^\theta\left(e^{\theta(2+c/u)}-2e^{\theta c/u}+e^{\theta(c/u-2)}\right)d\theta=\]\[=--\cfrac{3\rho Sc^2}{8Ma}\left(\cfrac{e^{\theta(2+c/u)}-1}{2+c/u}-2~\cfrac{e^{\theta c/u}-1}{c/u}+\cfrac{e^{\theta(c/u-2)}-1}{c/u-2}\right){.}\]Moreover:
+
+\[\delta v=c\delta\tanh\theta=\cfrac{c\delta\theta}{\cosh^2\theta}{.}\]Thus:
+
+\ans{\[\delta v(\tau)=-\cfrac{3\rho Sc^3}{8Ma\cosh^2(a\tau/c)}\left(\cfrac{e^{(2+c/u)a\tau/c}-1}{2+c/u}-2~\cfrac{e^{a\tau/u}-1}{c/u}+\cfrac{e^{(c/u-2)a\tau/c}-1}{c/u-2}\right){.}\]}
+
+\qbox{E4}{By how much $\delta{v}_1$ do the speeds of the rockets moving in vacuum and in matter differ by the moment the engines stop working? Express the answer in terms of $v_1$ and the known quantities.}{0.30}
+Let us express $e^\theta$ in terms of the speed $v$:
+
+\[v/c=\tanh\theta=\cfrac{e^{2\theta}-1}{e^{2\theta}+1}\Rightarrow e^\theta=\sqrt{\cfrac{1+v/c}{1-v/c}}{.}\]Substituting into the expression for $\delta v(\theta)$, we obtain:
+
+\ans{\[\delta v_1=-\cfrac{\rho Sc^3(1-v^2_1/c^2)}{8Ma}\left(\cfrac{\left(\cfrac{1+v_1/c}{1-v_1/c}\right)^{1+c/(2u)}-1}{2+c/u}-2~\cfrac{\left(\cfrac{1+v_1/c}{1-v_1/c}\right)^{c/(2u)}-1}{c/u}+\cfrac{\left(\cfrac{1+v_1/c}{1-v_1/c}\right)^{c/(2u)-1}-1}{c/u-2}\right){.}\]}
+
+\end{document}

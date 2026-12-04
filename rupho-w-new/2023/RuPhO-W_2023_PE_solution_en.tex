@@ -1,0 +1,234 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Determination of the Refractive Index}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Spectral properties of the source (3.77 points)}
+\qbox{A1}{For each $x$ find $n$.}{0.41}
+\ans{See $\bf A6$.}
+
+\qbox{A2}{For each $x$ find $\lambda$.}{0.82}
+\ans{See $\bf A6$.}
+
+\qbox{A3}{For each $x$ find $\mathcal{J}_\lambda$ (in arbitrary units per nm). Since for each $x$ we have already calculated $\lambda$, we have obtained the dependence $\mathcal{J}_\lambda(\lambda)$.}{0.82}
+\ans{See $\bf A6$.}
+
+\qbox{A4}{Plot the graph of $\mathcal{J}_\lambda(\lambda)$.}{0.49}
+\ans{%IMG
+\phimg[440pt]{sfigs/img1.png}}
+
+\qbox{A6}{For each $x$ find the value of $\sigma$. Since for each $x$ we have found $\lambda$, we have also obtained the dependence $\lambda(\sigma)$.}{1.23}
+For each $x_i$ we find the value of the sum\[\Sigma_i=2\sum_{k=1}^{i-1}\mathcal J_{x_k}+\mathcal J_{x_i},\]and also the normalisation factor\[\Sigma=2\sum_i\mathcal J_{x_i}.\]Since $\lambda(x)$ is a decreasing function, $\sigma=0$ corresponds to the value $x=x_{\max}$; therefore $\sigma_i$ is calculated by the formula\[\sigma_i=1-\frac{\Sigma_i}{\Sigma}.\]
+
+\ans{\small\begin{center}\begin{tabular}{|c|c|c|c|c|c|}\hline
+$x$ & $\mathcal J_x$ & $n$ & $\lambda$, nm & $\mathcal J_\lambda$ & $\sigma$ \\ \hline
+0.1250 & 0 & 1.2862 & 766.8 & 0.000 & 1.0000 \\ \hline
+0.1275 & 4917 & 1.2938 & 747.7 & 0.6658 & 0.9684 \\ \hline
+0.1300 & 4024 & 1.3014 & 729.8 & 0.5789 & 0.9110 \\ \hline
+0.1325 & 2854 & 1.3091 & 712.9 & 0.4351 & 0.8669 \\ \hline
+0.1350 & 1805 & 1.3170 & 697.0 & 0.2909 & 0.8370 \\ \hline
+0.1375 & 1393 & 1.3249 & 681.9 & 0.2368 & 0.8165 \\ \hline
+0.1400 & 1322 & 1.3329 & 667.6 & 0.2366 & 0.7990 \\ \hline
+0.1425 & 1545 & 1.3411 & 653.9 & 0.2905 & 0.7807 \\ \hline
+0.1450 & 1701 & 1.3493 & 640.9 & 0.3354 & 0.7598 \\ \hline
+0.1475 & 1819 & 1.3576 & 628.6 & 0.3756 & 0.7372 \\ \hline
+0.1500 & 1870 & 1.3661 & 616.7 & 0.4037 & 0.2135 \\ \hline
+0.1525 & 1736 & 1.3746 & 605.4 & 0.3912 & 0.6904 \\ \hline
+0.1550 & 1529 & 1.3833 & 594.5 & 0.3592 & 0.6694 \\ \hline
+0.1575 & 1595 & 1.3920 & 584.1 & 0.3901 & 0.6494 \\ \hline
+0.1600 & 1875 & 1.4009 & 574.1 & 0.4768 & 0.6271 \\ \hline
+0.1625 & 2360 & 1.4099 & 564.4 & 0.6233 & 0.5999 \\ \hline
+0.1650 & 2775 & 1.4190 & 555.1 & 0.7604 & 0.5669 \\ \hline
+0.1675 & 3098 & 1.4283 & 546.2 & 0.8798 & 0.5292 \\ \hline
+0.1700 & 2918 & 1.4376 & 537.5 & 0.8580 & 0.4906 \\ \hline
+0.1725 & 2780 & 1.4471 & 529.1 & 0.8456 & 0.4511 \\ \hline
+0.1750 & 2375 & 1.4567 & 521.1 & 0.7465 & 0.4210 \\ \hline
+0.1775 & 2181 & 1.4664 & 513.2 & 0.7079 & 0.3917 \\ \hline
+0.1800 & 2281 & 1.4763 & 505.7 & 0.7638 & 0.3631 \\ \hline
+0.1825 & 2390 & 1.4863 & 498.3 & 0.8251 & 0.3331 \\ \hline
+0.1850 & 2506 & 1.4964 & 491.2 & 0.8912 & 0.3017 \\ \hline
+0.1875 & 2578 & 1.5067 & 484.2 & 0.9438 & 0.2690 \\ \hline
+0.1900 & 2428 & 1.5171 & 477.5 & 0.9144 & 0.2369 \\ \hline
+0.1925 & 2146 & 1.5277 & 471.0 & 0.8308 & 0.2075 \\ \hline
+0.1950 & 1823 & 1.5384 & 464.6 & 0.7251 & 0.1821 \\ \hline
+0.1975 & 1546 & 1.5493 & 458.4 & 0.6313 & 0.1604 \\ \hline
+0.2000 & 1428 & 1.5603 & 452.3 & 0.5984 & 0.1414 \\ \hline
+0.2025 & 1333 & 1.5714 & 446.4 & 0.5729 & 0.1236 \\ \hline
+0.2050 & 1342 & 1.5828 & 440.7 & 0.5911 & 0.1065 \\ \hline
+0.2075 & 1366 & 1.5942 & 435.1 & 0.6164 & 0.0891 \\ \hline
+0.2100 & 1326 & 1.6059 & 429.6 & 0.6127 & 0.0718 \\ \hline
+0.2125 & 1251 & 1.6177 & 424.3 & 0.5916 & 0.0553 \\ \hline
+0.2150 & 1169 & 1.6297 & 419.0 & 0.5654 & 0.0397 \\ \hline
+0.2175 & 986 & 1.6419 & 413.9 & 0.4876 & 0.0259 \\ \hline
+0.2200 & 822 & 1.6542 & 408.9 & 0.4155 & 0.0143 \\ \hline
+0.2225 & 702 & 1.6668 & 404.0 & 0.3625 & 0.0045 \\ \hline
+0.2250 & 0 & 1.6795 & 399.2 & 0.0000 & 0.000 \\ \hline
+\end{tabular}\end{center}}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Dependence of the refractive index on wavelength (6.23 points)}
+\qbox{B1}{For each $x$ find $n$.}{0.41}
+\ans{See $\bf B3$.}
+
+\qbox{B2}{For each $x$ find the value of $\sigma$.}{1.23}
+We proceed as in $\bf A6$.
+
+\ans{See $\bf B3$.}
+
+\qbox{B3}{Using linear interpolation, find which values of $\lambda$ correspond to the values of $\sigma$ obtained. Since the values of $n$ were calculated in \textbf{B1}, we obtain the required dependence $n(\lambda)$.}{4.1}
+\ans{\small\begin{center}\begin{tabular}{|c|c|c|c|c|}\hline
+$x'$ & $\mathcal J_{x'}$ & $n$ & $\sigma$ & $\lambda$ \\ \hline
+0.050 & 0 & 1.0961 & 1.0000 & 766.8 \\ \hline
+0.055 & 3746 & 1.1069 & 0.9752 & 751.8 \\ \hline
+0.060 & 3194 & 1.1179 & 0.9292 & 735.5 \\ \hline
+0.065 & 2647 & 1.1292 & 0.8905 & 722.0 \\ \hline
+0.070 & 2040 & 1.1407 & 0.8595 & 709.0 \\ \hline
+0.075 & 1419 & 1.1525 & 0.8365 & 696.7 \\ \hline
+0.080 & 1073 & 1.1645 & 0.8200 & 684.5 \\ \hline
+0.085 & 1111 & 1.1768 & 0.8056 & 672.9 \\ \hline
+0.090 & 1240 & 1.1894 & 0.7900 & 660.9 \\ \hline
+0.095 & 1365 & 1.2023 & 0.7727 & 649.0 \\ \hline
+0.100 & 1499 & 1.2155 & 0.7538 & 637.6 \\ \hline
+0.105 & 1609 & 1.2290 & 0.7332 & 626.5 \\ \hline
+0.110 & 1622 & 1.2428 & 0.7118 & 615.9 \\ \hline
+0.115 & 1572 & 1.2569 & 0.6906 & 605.5 \\ \hline
+0.120 & 1370 & 1.2714 & 0.6711 & 595.4 \\ \hline
+0.125 & 1450 & 1.2862 & 0.6524 & 585.7 \\ \hline
+0.130 & 1543 & 1.3014 & 0.6326 & 576.5 \\ \hline
+0.135 & 2023 & 1.3170 & 0.6090 & 567.6 \\ \hline
+0.140 & 2506 & 1.3329 & 0.5790 & 558.5 \\ \hline
+0.145 & 2893 & 1.3493 & 0.5432 & 549.5 \\ \hline
+0.150 & 2974 & 1.3661 & 0.5043 & 540.6 \\ \hline
+0.155 & 2620 & 1.3833 & 0.4673 & 532.2 \\ \hline
+0.160 & 2532 & 1.4009 & 0.4332 & 524.0 \\ \hline
+0.165 & 2168 & 1.4190 & 0.4020 & 516.0 \\ \hline
+0.170 & 2073 & 1.4376 & 0.3739 & 508.5 \\ \hline
+0.175 & 2274 & 1.4567 & 0.3451 & 501.2 \\ \hline
+0.180 & 2652 & 1.4763 & 0.3125 & 493.6 \\ \hline
+0.185 & 2744 & 1.4964 & 0.2767 & 485.9 \\ \hline
+0.190 & 2514 & 1.5171 & 0.2419 & 478.6 \\ \hline
+0.195 & 2427 & 1.5384 & 0.2092 & 471.3 \\ \hline
+0.200 & 1927 & 1.5603 & 0.1803 & 464.1 \\ \hline
+0.205 & 1570 & 1.5828 & 0.1572 & 457.3 \\ \hline
+0.210 & 1496 & 1.6059 & 0.1369 & 450.8 \\ \hline
+0.215 & 1551 & 1.6297 & 0.1167 & 444.1 \\ \hline
+0.220 & 1620 & 1.6542 & 0.0957 & 437.2 \\ \hline
+0.225 & 1589 & 1.6795 & 0.0744 & 430.4 \\ \hline
+0.230 & 1455 & 1.7055 & 0.0542 & 423.9 \\ \hline
+0.235 & 1339 & 1.7323 & 0.0357 & 417.6 \\ \hline
+0.240 & 1107 & 1.7600 & 0.0195 & 411.2 \\ \hline
+0.245 & 921 & 1.7885 & 0.0061 & 404.8 \\ \hline
+0.250 & 0 & 1.8179 & 0.0000 & 399.2 \\ \hline
+\end{tabular}\end{center}}
+
+\qbox{B4}{Plot the graph of $n(\lambda)$ on a convenient scale (the curve should occupy most of the graph along both axes; the axes need not start from zero).}{0.49}
+\ans{%IMG
+\phimg[440pt]{sfigs/img2.png}}
+
+\end{document}

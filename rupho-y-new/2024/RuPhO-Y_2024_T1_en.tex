@@ -1,0 +1,236 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Rotation of a Dumbbell in an Electrostatic Field}
+\end{center}
+\vspace{13.4pt}
+
+\noindent\begin{minipage}[t]{0.60\textwidth}
+\hspace*{15pt}This problem is devoted to the study of the dynamics of a system of conducting bodies placed in a uniform electrostatic field of strength $\vec{E}_0$.
+
+\hspace*{15pt}The system under consideration is an electrically neutral dumbbell consisting of two metal balls of radius $r$ with a distance $l\gg r$ between their centres. The balls are connected by a very thin cylindrical rod. The mass of each ball is $m$, and the mass of the rod can be neglected.
+
+\hspace*{15pt}Let us introduce the vector $\vec{l}$, denoting the radius vector of the second ball relative to the first (see the figure).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}\vspace{0pt}\centering
+\includegraphics[width=165pt]{figs/img1.png}
+\end{minipage}
+
+\parthead{Part A. Metal rod (2.0 points)}
+\noindent In this part of the problem the balls are connected by a metal rod.
+
+We will call the induced dipole moments of the balls and of the rod the dipole moments that an electrically neutral ball and rod, respectively, acquire when placed in an electrostatic field far from other bodies.
+
+In all questions of this problem, neglect the induced dipole moments of the balls and of the rod, and assume the charge distributions over the surfaces of the balls to be uniform.
+
+\qbox{A1}{Determine the dipole moment of the dumbbell $\vec{p}$. Express the answer in terms of $\vec{E}_0$, $r$, $\varepsilon_0$ and $\vec{l}$.}{0.50}
+
+\qbox{A2}{Determine the torque $\vec{M}$ acting on the dumbbell. Express the answer in terms of $\vec{E_0}$, $r$, $\varepsilon_0$, $\vec{l}$.}{0.20}
+
+\qbox{A3}{Find the equilibrium positions of the system. As the answer, give the values of the angles $\alpha_0$ between the rod and the direction of the electrostatic field strength $\vec{E}_0$.}{0.20}
+
+\qbox{A4}{Which of the equilibrium positions you found in question $\mathrm{A3}$ are stable and which are unstable? Justify your answer.
+
+Also find the periods of small oscillations near the positions of stable equilibrium. Express the answers in terms of $l$, $R$, $m$, $E_0$ and $\varepsilon_0$.}{0.50}
+
+\qbox{A5}{In the position of stable equilibrium, the rod is instantaneously given an angular velocity $\vec{\omega}_0$ perpendicular to the electric field. At what minimum initial angular velocity $\omega_{min}$ will the dumbbell be able to make a full revolution? Express the answer in terms of $l$, $r$, $m$, $E_0$ and $\varepsilon_0$.}{0.60}
+
+\parthead{Part B. Rotation with constant angular velocity (2.6 points)}
+\noindent\begin{minipage}[t]{0.70\textwidth}
+\hspace*{15pt}Let the system rotate about an axis perpendicular to the rod with constant angular velocity $\vec{\omega}$. The direction of the electrostatic field strength $\vec{E}_0$ makes an angle $\theta$ with the plane in which the rod moves (see the figure).
+
+\hspace*{15pt}The figure shows the position of the dumbbell at the moment when the rod lies in the plane containing the axis of rotation and the direction of the electrostatic field strength $\vec{E}_0$. Take the position corresponding to the figure as the moment of time $t=0$.
+
+\hspace*{15pt}In this part of the problem the rod is not metallic, but has a resistance $R$ between its ends.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.26\textwidth}\vspace{0pt}\centering
+\includegraphics[width=100pt]{figs/img2.png}
+\end{minipage}
+
+\qbox{B1}{Write down the equation that determines the current $I$ in the rod. Show that the current in our system is equal to the current in some $RLC$ circuit connected to a generator of alternating harmonic voltage $\mathcal{E}(t)$.
+
+Using the obtained equation, determine the parameters of the equivalent circuit: the time dependence of the EMF of the equivalent generator $\mathcal{E}_{eff}(t)$, the inductance $L_{eff}$, the capacitance $C_{eff}$ and the resistance $R_{eff}$. Express the answers in terms of $E_0$, $l$, $r$, $R$, $\varepsilon_0$, $\omega$, $\theta$ and $t$.}{0.90}
+
+From now on, in all questions of the problem, assume that only forced oscillations take place in the system.
+
+\qbox{B2}{Obtain the dependence on time $t$ of the projection $p_l(t)$ of the dipole moment of the dumbbell on the axis directed along the vector $\vec{l}$. Express the answer in terms of $E_0$, $l$, $r$, $R$, $\varepsilon_0$, $\omega$, $\theta$ and $t$.}{0.50}
+
+In all subsequent questions of the problem, if the rod has a resistance $R$, it is so small that the voltage across the resistor is much smaller than the effective amplitude $\mathcal{E}_0$ of the voltage from question \textbf{B1}.
+
+\qbox{B3}{Simplify your answer for $p_l(t)$ obtained in question \textbf{B2}, taking into account the smallness of the resistance $R$. The simplified answer should contain only quantities whose order of smallness in $R$ does not exceed the first. Express the answer in terms of $E_0$, $l$, $r$, $R$, $\varepsilon_0$, $\omega$, $\theta$ and $t$.}{0.20}
+
+Let us introduce a rectangular Cartesian coordinate system $xyz$ as shown in the figure. Here the $z$ axis is directed along the direction of the electrostatic field strength $\vec{E}_0$, and the $x$ axis lies in the plane of the figure.
+
+\phimg[180pt]{figs/img3.png}
+
+\qbox{B4}{Determine the long-time averages of the components of the dipole moment of the dumbbell $\langle p_x\rangle$, $\langle p_y\rangle$ and $\langle p_z\rangle$. Express the answers in terms of $E_0$, $l$, $r$, $R$, $\varepsilon_0$, $\omega$ and $\theta$.}{1.00}
+
+\parthead{Part C. Plane motion of the dumbbell (0.8 points)}
+\noindent In this part of the problem the resistance of the rod is $R$. In the position of stable equilibrium the rod is given a large angular velocity $\vec{\omega}_0$, perpendicular to the direction of the electrostatic field strength $\vec{E}_0$. Assume that $\omega_0\gg\omega_{min}$, where $\omega_{min}$ was determined by you in question \textbf{A5}.
+
+\qbox{C1}{Find the dependence of the angular velocity of the rod $\omega(t)$ on time $t$, assuming that $\omega(t)\gg\omega_{min}$ at any moment of time and $t\gg 2\pi/\omega_0$. Express the answer in terms of $\omega_0$, $E_0$, $l$, $r$, $R$, $\varepsilon_0$ and $t$.}{0.50}
+
+\qbox{C2}{Estimate the time $\tau$ after which the rod will stop making full revolutions. Express the answer in terms of $\omega_0$, $E_0$, $l$, $r$, $R$ and $\varepsilon_0$.}{0.30}
+
+\parthead{Part D. Precession of the rod (4.6 points)}
+\noindent\begin{minipage}[t]{0.60\textwidth}
+\hspace*{15pt}This part of the problem is devoted to the study of the dynamics of the spatial motion of the dumbbell in an electrostatic field.
+
+\hspace*{15pt}It turns out that for a very rapidly rotating dumbbell there is a regime of motion in which it, on average, undergoes regular precession about the $z$ axis.
+
+\hspace*{15pt}Regular precession means a regime of motion of the dumbbell in which the plane of rotation of the rod rotates about the $z$ axis with a constant average angular velocity $\Omega_z$, while the angle $\theta$ between the plane of motion of the rod and the direction of the electrostatic field strength $\vec{E}_0$ remains constant.
+
+\hspace*{15pt}In the regime corresponding to regular precession, the angular velocity vector of the dumbbell $\vec{\omega}$ is represented in the following form:
+\[\vec{\omega}=\vec{\omega}'+\vec{\Omega}{.}\]Here $\vec{\Omega}=\Omega_z\vec{e_z}$ is the vector of the average angular velocity of precession of the plane of motion of the rod, and $\vec{\omega}'$ is the angular velocity vector of the dumbbell in the reference frame rotating with the average angular velocity of precession of the plane of motion of the rod.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}\vspace{0pt}\centering
+\includegraphics[width=180pt]{figs/img4.png}
+\end{minipage}
+
+\vspace{6pt}
+In this part of the problem:
+\begin{itemize}
+\item Assume that at any moment the dumbbell rotates with an angular velocity $\omega'$ many times greater than $\omega_{min}$;
+\item Unless stated otherwise, assume that the angular velocity $\omega'$ is many times greater than the average angular velocity of precession $\Omega_z$.
+\item All components of the angular velocity vector of the rod (including $d\theta/dt=\dot\theta$) can be considered constant during the time in which the rod makes one revolution in its plane of rotation;
+\item Write all equations of motion of the rod in a form averaged over the time of one revolution of the rod in its plane of rotation.
+\end{itemize}
+
+In questions \textbf{D1} and \textbf{D2} let the rod be metallic.
+
+\qbox{D1}{Obtain an exact expression for the angular momentum $\vec{L}$ of the dumbbell in the regime of regular precession. Express the answer in terms of $m$, $l$, $\vec{\omega}'$ and $\vec{\Omega}$. Simplify your answer taking into account $\Omega_z\ll\omega'$.}{0.50}
+
+\qbox{D2}{Show that a regime of motion of the dumbbell is possible in which it, on average, undergoes regular precession about the $z$ axis. Give all the corresponding equations of motion on the basis of which you carry out the proof.
+
+Determine for this regime of motion the average angular velocity of precession of the plane of motion of the rod $\Omega_z$. Express the answer in terms of $E_0$, $\varepsilon_0$, $m$, $l$, $r$, $R$, $\omega'$ and $\theta$. Also express the answer in terms of $\omega_{min}$, $\omega'$ and $\theta$ and make sure that $\Omega_z\ll\omega'$.}{1.50}
+
+\noindent\begin{minipage}[t]{0.70\textwidth}
+\hspace*{15pt}Let at the initial moment of time the electrostatic field strength $\vec{E}_0$ make an angle $\theta_0$ with the rod (see the figure).
+
+\hspace*{15pt}The dumbbell is instantaneously given an angular velocity $\vec{\omega}_0$, whose magnitude is much greater than $\omega_{min}$, directed perpendicular to the rod as shown in the figure.
+
+\hspace*{15pt}Let us take into account the resistance of the rod $R$. Because $R$ is small, one can still assume that the voltage across the resistor is much smaller than the effective amplitude $\mathcal{E}$ of the voltage from question $\mathrm{B1}$.
+
+\hspace*{15pt}In a time of order $1/\omega_0$ the dumbbell passes into a regime of motion corresponding to slowly varying precession. The losses of kinetic energy of the dumbbell during the transition can be neglected.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.26\textwidth}\vspace{0pt}\centering
+\includegraphics[width=105pt]{figs/img5.png}
+\end{minipage}
+
+\vspace{6pt}
+In slowly varying precession the quantities $\Omega_z$ and $\theta$ change with time very slowly because $R$ is small.
+
+Since the angle $\theta$ begins to change, for this regime of motion of the dumbbell the angular velocity vector is written in the following form:
+\[\vec{\omega}=\vec{\omega}'+\Omega_z\vec{e}_z+\dot{\theta}\vec{e}_y{.}\]Here $\vec{\omega}'$ is still directed perpendicular to the plane of motion of the rod. In all subsequent questions assume that $\omega'\gg\dot\theta{,}\Omega$.
+
+\qbox{D3}{What is the steady-state angular velocity of rotation of the rod $\omega_\infty$ after a long period of time? Express the answer in terms of $\omega_0$ and $\theta_0$.}{0.50}
+
+\qbox{D4}{Obtain the dependence of the average angular velocity of precession $\Omega_z$ on the angle $\theta$. Express the answer in terms of $\omega_{min}$, $\omega_0$, $\theta_0$ and $\theta$.}{0.50}
+
+\qbox{D5}{Obtain the dependence of the quantity $\theta$ on time $t$ for $t\gg 2\pi/\omega_0$. Express the answer in terms of $\theta_0$, $E_0$, $m$, $r$, $R$, $\varepsilon_0$ and $t$.}{1.00}
+
+\qbox{D6}{Determine the maximum value of the quantity $\dot\theta$. Express the answer in terms of $\theta_0$, $E_0$, $m$, $r$, $R$ and $\varepsilon_0$. Make sure that $\dot\theta_{max}\ll\omega_0$.}{0.40}
+
+\qbox{D7}{Find the time dependence of the precession rate $\Omega(t)$. Express the answer in terms of $E_0$, $\omega_0$, $m$, $r$, $R$, $\varepsilon_0$, $\theta_0$ and $t$.}{0.20}
+
+\end{document}

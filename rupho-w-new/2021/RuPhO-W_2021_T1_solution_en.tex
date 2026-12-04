@@ -1,0 +1,243 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Hush, Mice\dots}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{A1}{Find the maximum possible initial distance $L_{max}$ between the mice and Leopold.}{5.00}
+\emph{Preface:} The last ``shoot-out'' between Leopold and the mice took place in 2002; since then the mice have not bothered the cat. Eighteen years later, in 2020, new underwater pebbles were found for the legendary slingshot, and the mice decided to relive the old days.
+
+\emph{Note:} no animals were harmed during the shoot-out.
+
+In Leopold's frame of reference the stone moves in a straight line with constant velocity $v_{rel}$. The distance from Leopold to the stone is minimal when the segment connecting them is perpendicular to the relative velocity vector (see the figure). From the similarity of triangles we determine the displacement of the stone relative to Leopold:
+
+\phimg[225pt]{sfigs/img1.jpg}
+
+\[S_{rel}=L \frac{v_1}{v_{rel}} =v_{rel}t\]
+
+whence
+
+\[L=\frac{v^2_{rel}t}{v_1}\]
+
+Let us find the maximum possible time after which the velocities of the stone and Leopold again become perpendicular. We construct the velocity triangles of the stone and Leopold for the closest approach, combining them into one quadrilateral. Note that this quadrilateral can be inscribed in a circle, since the sum of its opposite angles is $180^\circ$. The diameter of the circle is fixed and equal to $v_{rel}$. Since $L$ is maximal for the maximal value of $t$, the second diagonal of the quadrilateral, equal to $gt$, must also be maximal. This is achieved if $gt$ is a diameter of this circle. Thus,
+
+\phimg[225pt]{sfigs/img2.jpg}
+
+\[t_{max}=\frac{v_{rel}}{g}\]
+
+and finally:
+
+\[L_{max}=\frac{v^3_{rel}}{gv_1}=\frac{\left({v^2_1}+{v^2_2}\right)^\frac{3}{2}}{gv_1}\]
+
+\textbf{Second solution}
+
+Introduce a coordinate system as shown in the figure. Let the angle at which the stone is thrown to the horizontal be $\alpha$. Let us obtain the time dependences of the coordinates, the velocity components and the distance between the stone and Leopold (subscript $s$ for the stone, $c$ for Leopold).
+
+\phimg[225pt]{sfigs/img3.jpg}
+
+\[x_s=v_1t\cos\alpha;~y_s=v_1t \sin\alpha-\frac{gt^2}{2}\]
+
+\[v_{ys}=v_1\sin\alpha -gt;~v_{xs}=v_1\cos\alpha\]
+
+\[x_c=L\cos\alpha-v_2t\sin\alpha;~y_c=L\sin\alpha+v_2t\cos\alpha-\frac{gt^2}{2}\]
+
+\[v_{yc}=v_1\cos\alpha-gt;~v_{xc}=-v_1\sin\alpha\]
+
+Call the distance between Leopold and the stone $l$.
+
+\[l^2=(x_s-x_c )^2+(y_s-y_c )^2\]
+
+\[l^2=(L \cos\alpha -(v_1\cos\alpha +v_2\sin\alpha  )t)^2+(L \sin\alpha-(v_1\sin\alpha -v_2\cos\alpha  )t)^2\]
+
+\[l^2=L^2-2v_1Lt+(v^2_1+v^2_2 ) t^2\]
+
+The minimum value of $l$ is reached at the vertex of the parabola, at the moment
+
+\[\tau=Lv_1/(v^2_1+v^2_2 )\]
+
+To find the maximum possible value of $L$, one must find the maximum possible value of $\tau$.
+
+Let the velocity of the stone at the moment $\tau$ be directed at an angle $\beta$ to the horizontal. Since at this moment the velocities of Leopold and the stone are perpendicular, Leopold's velocity is directed at an angle $90^\circ-\beta$ to the horizontal. Hence for this moment we can write
+
+\[v_{ys}/v_{xs} =-v_{xc}/v_{yc}\]
+
+\[(v_1\sin\alpha -g\tau )(v_2\cos\alpha-g\tau)-v_1v_2\sin\alpha \cos\alpha =0\]
+
+From the last relation we find $\tau$:
+
+\[\tau=\frac{(v_1\sin\alpha +v_2\cos(\alpha))}{g}\]
+
+Combining the two ways of obtaining $\tau$, we get the dependence of the distance on the angle at which the stone is thrown:
+
+\[L=\frac{(v^2_1+v^2_2 )(v_1\sin\alpha+v_2\cos\alpha)}{gv_1}\]
+
+To find the maximum of $L$, one must find the maximum of the quantity $v'=(v_1\sin\alpha +v_2\cos\alpha )$:
+
+\[(v'-v_1\sin\alpha)^2=v^2_2(1-\sin^2\alpha )\]
+
+\[(v^2_1+v^2_2)\sin^2\alpha -2v' v_1\sin\alpha+{v^2}'-v^2_2=0\]
+
+Let us find the discriminant of the quadratic equation in $\sin\alpha$:
+
+\[D=4{v^2}' v^2_1-4(v^2_1+v^2_2 )({v^2}'-v^2_2 )\]
+
+\[D=4v^2_2 (v^2_1+v^2_2 )-{v^2}')\]
+
+The maximum value of $v'$ is reached when the discriminant is zero and equals
+
+\[v'=\sqrt{v^2_1+v^2_2 }\]
+
+Thus, the maximum possible value is
+
+\ans{\[L_{max}=\frac{(v^2_1+v^2_2 )^\frac{3}{2}}{gv_1}\]}
+
+\qbox{A2}{Find the values of the speeds $v_1$ and $v_2$. The free-fall acceleration is $g=9.8~\text{m}/{\text{s}^2}$.}{5.00}
+Note that the vector of the average velocity of the stone at the moment of the photograph equals $\frac{\vec{v}_{rel}}{2}$, and the vector of the average velocity of Leopold equals $-\frac{\vec{v}_{rel}}{2}$. This means that the displacements of the stone and of Leopold are equal in magnitude and opposite in direction. Let $D$ be the midpoint of segment $AC$. Then from the equality of the magnitudes of the displacements it follows that $BD=\frac{L}{2}$, and also that triangle $DCB$ is right-angled, with $\frac{v_2}{v_1}=\frac{CD}{BC}$. Measuring $BC$, $BD$ and $CD$, we obtain
+
+\phimg[225pt]{sfigs/img4.jpg}
+
+\[v_2=\frac{CD}{BC}v_1\] \[BD=\sqrt{BC^2+CD^2}=\frac{(v_1^2+v_2^2)^\frac{3}{2}}{2gv_1}=\frac{(BC^2+CD^2)^\frac{3}{2}}{BC^3}\frac{v_1^2}{2g}\]
+
+\ans{\[v_1=\sqrt{\frac{2gBC}{BC^2+CD^2}}BC=10.8~\text{m/s}\]
+
+\[v_2=\sqrt{\frac{2gBC}{BC^2+CD^2}}CD=2.7~\text{m/s}\]
+
+\phimg[225pt]{sfigs/img5.jpg}}
+
+\textbf{Second solution}
+
+The expression for $\sin\alpha$ from the solution of the previous question is
+
+\[\sin\alpha=\frac{v_1}{\sqrt{v^2_1+v^2_2}}\]
+
+Let us find the coordinates of the stone and the distance between it and Leopold at the moment $\tau$:
+
+\[x_s=v_1\tau\cos\alpha=\frac{v_1v_2}{g}\]
+
+\[y_s=v_1\tau\sin\alpha-\frac{g{\tau}^2}{2}=\frac{v^2_1}{g}-\frac{v^2_1+v^2_2}{2g}=\frac{v^2_1-v^2_2}{2g}\]
+
+\[l=\frac{(v^2_1+v^2_2 )v_2}{gv_1}\]
+
+Thus, the displacement of the stone is
+
+\[S_s=\frac{v^2_1+v^2_2}{2g}\]
+
+By measuring the displacement of the stone and also the distance between it and Leopold, we obtain a system of two equations with two unknowns.
+
+Let us express the initial speeds in terms of $l$ and $S_s$:
+
+\[\frac{S_s}{l}=\frac{v_1}{2v_2}\]
+
+\[v_2=\frac{l}{2S_s}v_1\]
+
+\[S_s=\frac{1+\frac{l^2}{4S_s^2}}{2g}v_1^2\]
+
+\[v_1=\sqrt{\frac{8gS_s}{l^2+4S_s^2}}S_s=10.8~\text{m/s}\]
+
+\[v_2=\sqrt{\frac{2gS_s}{l^2+4S_s^2}}l=2.7~\text{m/s}\]
+
+\end{document}

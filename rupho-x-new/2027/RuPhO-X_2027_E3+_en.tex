@@ -1,0 +1,224 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\setlist[enumerate]{leftmargin=27pt, labelsep=6pt, topsep=4pt, itemsep=1.5pt, parsep=0pt}
+
+\vspace*{-22.4pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Self-Oscillations in Chua's Circuit+}
+\end{center}
+\vspace{-4pt}
+
+\par\vspace{6.30pt}\parthead{Equipment}
+\noindent\absfig{51pt}{126pt}{\includegraphics[width=496pt]{figs/f1.jpg}}\par
+\vspace*{322pt}
+\begin{enumerate}
+\item Chua's diode with its power circuit on a breadboard\newline
+\textbf{DO NOT REMOVE THESE ELEMENTS FROM THE BREADBOARD!}
+\item Chua's circuit with a potentiometer
+\item Power supply for Chua's diode\newline
+\textbf{WITHOUT THE POWER CONNECTED, THE DIODE DOES NOT WORK CORRECTLY!}
+\item Voltage source
+\item Oscilloscope
+\item BNC--crocodile leads (2 pcs.)
+\item Red multimeter (operation in ohmmeter mode is not guaranteed)
+\item Black multimeter
+\item Screwdriver for the potentiometer
+\item Banana--crocodile leads (6 pcs.)
+\item Male--crocodile leads (4 pcs.)
+\item Male--male lead
+\item AC voltage generator
+\end{enumerate}
+
+\newpage
+\vspace*{-15.5pt}\parthead{Part A. Chua's diode (2.5 points)}
+\noindent\begin{minipage}[t]{252pt}
+\setlength{\parindent}{15pt}\noindent An \textbf{ideal} Chua's diode is a nonlinear element with negative resistance. Its current--voltage characteristic consists of three straight lines with slopes $-G_b$ and $-G_a$ and can be written as
+\[I=\begin{cases}EG_a-(U+E)\cdot G_b, & U<-E\\ -G_aU, & -E<U<E\\ -EG_a-(U-E)\cdot G_b, & U>E\end{cases}\]
+
+\vspace{14pt}
+\begin{minipage}[t]{212pt}\setlength{\parindent}{15pt}\indent At certain voltages $E_+$ and $-E_-$ across Chua's diode, the operational amplifiers of which it consists saturate, and the current--voltage graph goes over to straight lines with slopes $G_{c+}$ and $G_{c-}$.\end{minipage}
+\end{minipage}
+\absfig{330pt}{64pt}{\includegraphics[width=205pt]{figs/f2.png}}%
+\absfig{278pt}{226pt}{\includegraphics[width=257pt]{figs/f3.png}}\par
+\vspace*{150pt}
+
+\par\vspace{-4.30pt}\qbox{A0}{Write the number on the board in the answer sheets.\newline
+\textbf{If the invigilator sees that you have removed Chua's diode or its power circuit from the board, your work will be cancelled!}}{}
+\par\vspace{0.70pt}\qbox{A1}{In the voltage range $[-8.0,+8.0]$ V measure the dependence of the current $I$ through Chua's diode on the voltage $U$ applied to it. Take 7 measurements for each linear section.\newline
+The voltage across the diode is positive when the ``plus'' of the voltage is connected to the contact Nd on the diode.}{1.5}
+\par\vspace{-11.80pt}\qbox{A2}{Plot the current--voltage graph of Chua's diode. Using least squares, determine $E$, $E_+$, $E_-$, $G_a$, $G_b$, $G_{c+}$ and $G_{c-}$.}{1.0}
+
+\par\vspace{10.70pt}\parthead{Part B. Chua's circuit (7.5 points)}
+\noindent\begin{minipage}[t]{258pt}
+\setlength{\parindent}{15pt}\noindent From now on throughout the problem we assume Chua's diode to be ideal, i.e.\ we assume that the diode does \textbf{not} operate in the regime with the slopes $G_{c\pm}$ of the current--voltage graph.
+
+\indent Owing to the negative resistance of Chua's diode, it can be used to excite self-oscillations in the circuit proposed at sufficiently small values of $R$.
+\end{minipage}
+\absfig{330pt}{574pt}{\includegraphics[width=210pt]{figs/f4.png}}\par
+\vspace{6pt}
+
+At large resistances $R$ there are no oscillations in the circuit at all, and it operates in the constant-voltage regime $U_1=U_0$, $U_2=\dot I=0$. Throughout this part, \textbf{for theoretical calculations} assume $U_1>0$.
+
+\par\vspace{1.30pt}\qbox{B1}{Obtain a formula for the voltage $U_0$ as a function of $R$, $G_a$, $G_b$ and $E$.}{0.3}
+
+\newpage
+\noindent\begin{minipage}[t]{240pt}
+\setlength{\parindent}{15pt}\indent In the circuit proposed, a potentiometer of resistance $R_0$ is used as the resistor $R$. To calculate the value of $R$, the ohmmeter reading $r=R_0-R$ can be used.
+\end{minipage}
+\absfig{298pt}{56pt}{\includegraphics[width=242pt]{figs/f5.png}}\par
+\vspace*{70pt}
+
+\par\vspace{-8.90pt}\qbox{B2}{Measure the dependence of $U_0$ on $r$ in the range in which a constant solution exists. Take 12 measurements.}{0.6}
+\par\vspace{12.50pt}\qbox{B3}{Plot a linearised graph of the dependence obtained and determine $R_0$.}{0.5}
+
+For $R<R_H$ the stationary solution $U_1=U_0$, $U_2=\dot I=0$ loses its stability (a Hopf bifurcation occurs) and self-oscillations are excited. At $R\approx R_H$ the frequency of the self-oscillations is $f_H$.
+
+\par\vspace{0.40pt}\qbox{B4}{Measure as accurately as possible the resistance $R_H$ and the oscillation frequency $f_H$.}{0.6}
+
+\hspace*{15pt}Now let us carry out a theoretical analysis.
+
+\par\vspace{0.90pt}\qbox{B5}{Express $\dot U_1$, $\dot U_2$ and $\dot I$ in terms of $U_1$, $U_2$, $I$ and the circuit parameters: $R$, $C_1$, $C_2$, $L$, $E$ and $G_a$, $G_b$. Write the answer in the form:\newline
+$\left\{\begin{aligned}&\dot U_1=\\[-2pt]&\dot U_2=\\[-2pt]&\dot I=\end{aligned}\right.$}{0.8}
+
+In question \textbf{B1} we obtained a formula describing the stationary solution of the system we have written, $U_1=U_0$, $U_2=\dot I=0$. One can consider small oscillations about this state:
+\[U_1(t)=U_0+u\cdot e^{\lambda t},\quad U_2(t)=u\cdot Ae^{\lambda t},\quad I(t)=I_0+u\cdot Be^{\lambda t},\tag{1}\]
+where $u$ is a small quantity with the dimension of voltage, $A$ and $B$ are some constants, and $\lambda$ is the characteristic frequency.
+
+If the small oscillations (1) are substituted into the system of equations of question \textbf{B5}, a cubic equation for $\lambda$ is obtained:
+\[\lambda^3+p\lambda^2+q\lambda+r=0.\tag{3}\]
+
+\par\vspace{12.10pt}\qbox{B6}{Obtain expressions for the coefficients $p$, $q$, $r$.\newline
+\emph{Hint.} It is most convenient to find the coefficients via the determinant of a matrix.}{1.2}
+
+For $\mathrm{Re}\,\lambda<0$ the oscillations (1) are damped and converge to the stationary solution, so we do not observe them. For $\mathrm{Re}\,\lambda>0$ the stationary solution is unstable, and therefore self-oscillations are excited.
+
+The critical case $\mathrm{Re}\,\lambda=0$ corresponds to the bifurcation point. Then $R=R_H$, $\mathrm{Im}\,\lambda=\pm2\pi f_H$.
+
+\par\vspace{12.30pt}\qbox{B7}{Find the relation between $p$, $q$ and $r$ for which the cubic equation (3) has a purely imaginary root ($\lambda=\pm2\pi if_H$). Express $f_H$ in terms of $q$.}{0.4}
+\par\vspace{0.30pt}\qbox{B8}{Assuming $L=15$ mH to be known, calculate $C_1$ and $C_2$.}{0.6}
+
+\newpage
+\noindent When $R<R_H$ is decreased further, the system continues to exist in the oscillation regime, but their character and description become considerably more complicated; nevertheless, one can try to apply to them the formula for the dependence of the frequency $f(R)$ obtained for $f_H(R_H)$.
+
+\par\vspace{2.20pt}\qbox{B9}{Measure the dependence of the oscillation frequency $f$ in the circuit on the resistance $R$. Plot the graph of the dependence obtained and draw a conclusion about the applicability of the formula.\newline
+\emph{Note.} At sufficiently small $R$ the oscillations may become non-harmonic; ignore this fact when measuring the dependence.}{1.0}
+
+When $R$ is decreased further, at a certain $R=R_1$ an abrupt transition to another operating regime (also self-oscillations) with a considerably larger amplitude occurs. When the resistance is increased in this regime, the reverse transition to the initial regime occurs at a different resistance $R_2$, i.e.\ hysteresis is observed.
+
+\par\vspace{12.10pt}\qbox{B10}{Switch the oscilloscope to X-Y display mode and sketch the possible phase portraits of the self-oscillations in the coordinates $U_2$ versus $U_1$ at $R\approx R_H$.\newline
+Measure the values of $R_1$ and $R_2$. Sketch qualitatively the phase portrait $U_2$ versus $U_1$ in both operating regimes.}{0.6}
+
+At some $R$ between $R_H$ and $R_1$ there are chaotic oscillation regimes in the system --- the Chua scroll and the double Chua scroll. Such regimes are called strange (chaotic) attractors, and they are difficult to see in the proposed circuit, but if the capacitance of the coil is increased slightly (for example, by placing a screwdriver against it), they become stable.
+
+\noindent\absfig{86pt}{340pt}{\includegraphics[width=426pt]{figs/f6.png}}\par
+\vspace*{258pt}
+
+A strange attractor is a stable state of a system, like, for example, the lowest position of a pendulum (a stable fixed equilibrium position in phase space --- a point --- is called a regular attractor). Despite the apparent chaoticity, the motion along it is completely determined by the initial conditions and \textbf{is indeed stable}. That is, if a point is started not on the strange attractor but on a nearby trajectory, then with time it will approach it, although this is rather difficult to observe because of the apparent chaoticity. A strange attractor is a fractal; its trajectories are not closed and are infinite, but nevertheless occupy a finite area in phase space (see the picture on the right).
+
+Qualitatively, in X-Y mode the double scroll looks as shown in the picture on the right. The ordinary scroll, accordingly, consists only of oscillations in one half-plane relative to zero.
+
+\par\vspace{16.70pt}\qbox{B11}{Sketch the qualitative form of the signal of a single scroll in X-Y mode, and also the qualitative form of the signal in Y-T sweep mode for the single and double scrolls.}{0.9}
+
+\end{document}

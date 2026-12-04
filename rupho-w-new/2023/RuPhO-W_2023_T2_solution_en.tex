@@ -1,0 +1,203 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Light Rays in the Atmosphere}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Mirages (5.8 points).}
+\qbox{A1}{Write down Snell's law for the point $P$ located at the height $l\Delta h$. Taking the limit $\Delta h\to0$, $\Delta hl\to h$, $\theta_l\to\theta(h)$, $n_l\to n(h)$, obtain an expression for $\theta(h)$.}{0.40}
+Snell's law for the point $P$:\[n_l\cos\theta_l=n_{l+1}\cos\theta_{l+1}.\]Taking the limit, we obtain Snell's law for a continuous medium:\[n(h)\cos\theta(h)=n_S\cos\theta_S,\]whence we finally get:\[\theta(h)=\arccos\left(\frac{n_S\cos\theta_S}{n(h)}\right).\]
+
+\ans{\[n_l\cos\theta_l=n_{l+1}\cos\theta_{l+1}\]
+
+\[\theta(h)=\arccos\left(\frac{n_S\cos\theta_S}{n(h)}\right)\]}
+
+\qbox{A2}{Using this result, find how the refractive index $n(h)$ of the atmosphere depends on height. Express the answer in terms of $n_\mathrm S=n(0)$ and $n_\mathrm H=n(H)$.}{0.50}
+Let us express the air concentrations at the heights $h=0$ and $h=H$:\[N_S=\frac1\alpha\Big[n_S^2-1\Big],\quad N_H=\frac1\alpha\Big[n_H^2-1\Big].\]Substituting them into the law for the refractive index, we have:\[n(h)=\sqrt{n_S^2-\left(n_S^2-n_H^2\right)\frac hH}.\]
+
+\ans{\[n(h)=\sqrt{n_S^2-\left(n_S^2-n_H^2\right)\frac hH}\]}
+
+\qbox{A3}{Express the refractive index $n_\mathrm m\equiv n(h_\mathrm m)$ at the highest point of the trajectory of the ray in terms of $n_\mathrm S$ and $\theta_\mathrm S$.}{0.50}
+We write Snell's law, taking into account that at the top of the trajectory $\theta=0$:\[n_S\cos\theta_S=n_\mathrm m\cos0=n_\mathrm m.\]From this and from the results of the previous question we have:\[h_\mathrm m=\frac{n_S^2\sin^2\theta_S}{n_S^2-n_H^2}H.\]
+
+\ans{\[n_\mathrm m=n_S\cos\theta_S\]
+
+\[h_\mathrm m=\frac{n_S^2\sin^2\theta_S}{n_S^2-n_H^2}H\]}
+
+\qbox{A4}{Express $a_\mathrm m$ and $b$ in terms of $h_\mathrm m$, $n_\mathrm H$, $n_\mathrm S$ and $n_\mathrm m$.}{1.00}
+Direct substitution gives:\[\begin{gathered}\frac{\mathrm dh}{\mathrm dx}=\sqrt{\frac1{\cos^2\theta}-1}=\sqrt{\frac{n^2}{n_\mathrm m^2}-1}=\sqrt{\left(\frac{n_S^2}{n_\mathrm m^2}-1\right)\left(1-\frac{n_S^2-n_H^2}{n_S^2-n_\mathrm m^2}\frac hH\right)}=\\=\sqrt{\frac{n_S^2-n_H^2}{n_\mathrm m^2}\frac{h_\mathrm m}H\left(1-\frac{h}{h_\mathrm m}\right)}\implies a_\mathrm m=\frac{n_S^2-n_H^2}{n_\mathrm m^2},\quad b=h_\mathrm m.\end{gathered}\]
+
+\ans{\[a_\mathrm m=\frac{n_S^2-n_H^2}{n_\mathrm m^2}\]
+
+\[b=h_\mathrm m\]}
+
+\qbox{A5}{Express the coefficients $c$ and $d$ in terms of $a$ and $b$.}{0.50}
+Direct substitution gives:\[\begin{gathered}\frac{\mathrm d}{\mathrm dx}\Big[cx+dx^2\Big]=c+2dx=\sqrt{a\left(1-\frac{cx+dx^2}b\right)}\implies\\\implies c^2=a,\quad4cd=-\frac{ac}b\implies c=\sqrt a,\quad d=-\frac a{4b}.\end{gathered}\]
+
+\ans{\[c=\sqrt a\]
+
+\[d=-\frac a{4b}\]}
+
+\qbox{A6}{Express $h_\mathrm g$ as a function of the distance $L$ from the observer to the island. Is the most distant of the observed islands seen higher or lower than the others?}{1.60}
+It is easy to see that\[\begin{gathered}L=-\frac cd=\frac{4b}{\sqrt a}=4\sqrt{h_\mathrm m\left(\frac{n_S^2}{n_S^2-n_H^2}-h_\mathrm m\right)}\implies\\\implies h_\mathrm m^2-\frac{n_S^2}{n_S^2-n_H^2}h_\mathrm m+\frac{L^2}{16}=0\implies\\\implies h_\mathrm m=\frac H2\left[\frac{n_S^2}{n_S^2-n_H^2}\pm\sqrt{\left(\frac{n_S^2}{n_S^2-n_H^2}\right)^2-\frac{L^2}{4H^2}}\right].\end{gathered}\]Since $L\to0\ (h_\mathrm m\to0)$, the root with the ``$-$ sign must be chosen. From the geometric properties of the parabolic trajectory\[h_\mathrm g=4h_\mathrm m,\]therefore\[h_\mathrm g=2H\left[\frac{n_S^2}{n_S^2-n_H^2}-\sqrt{\left(\frac{n_S^2}{n_S^2-n_H^2}\right)^2-\frac{L^2}{4H^2}}\right].\]This formula makes it clear that the most distant of the islands will be seen higher than the others.
+
+\ans{The most distant island is seen higher than the others.
+
+\[h_\mathrm g=2H\left[\frac{n_S^2}{n_S^2-n_H^2}-\sqrt{\left(\frac{n_S^2}{n_S^2-n_H^2}\right)^2-\frac{L^2}{4H^2}}\right]\]}
+
+\qbox{A7}{Express in terms of $n_S$, $n_H$ and $H$ the maximum distance $L_{\max}$ to an island that the observer can still see. What is the angle $\theta_{S\max}$ in this case?}{0.80}
+Clearly, the maximum distance corresponds to the case $h_\mathrm m=H$, whence, substituting into one of the expressions of the previous question,\[L_{\max}=\frac{4Hn_H}{\sqrt{n_S^2-n_H^2}}.\]From Snell's law:\[\theta_{S\max}=\arccos\frac{n_H}{n_S}.\]
+
+\ans{\[L_{\max}=\frac{4Hn_H}{\sqrt{n_S^2-n_H^2}}\]
+
+\[\theta_{S\max}=\arccos\frac{n_H}{n_S}\]}
+
+\qbox{A8}{Calculate $L_{\max}$ and $\theta_\mathrm S$ to two significant figures.}{0.50}
+For normal conditions we find:\[\begin{gathered}\cfrac{p_0\alpha}{k_\mathrm B}=\cfrac{n_0^2-1}{T_0}\implies\\\implies n_S^2=1+\big(n_0^2-1\big)\frac{T_0}{T_S},\quad n_H^2=1+\big(n_0^2-1\big)\frac{T_0}{T_H}\implies\\\implies L_{\max}=14.4\ \text{km},\quad\theta_S=0.31^\circ.\end{gathered}\]
+
+\ans{\[L_{\max}=14.4\ \text{km}\]
+
+\[\theta_S=0.45^\circ\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Curvature of light rays (4.2 points).}
+\qbox{B1}{Find the dependence $N(h)$ if the concentration at the surface of the Earth is $N(0)=N_0$.}{0.80}
+Considering the balance of forces acting on a section of the atmosphere at heights from $h$ to $h+\mathrm dh$, we get:\[\cfrac{\mathrm dp}{\mathrm dh}=-\rho g.\]Since air can be considered an ideal gas, from the ideal gas law (Clapeyron--Mendeleev equation):\[\rho=\frac{mp}{k_\mathrm BT},\]whence\[\frac{\mathrm dp}{\mathrm dh}=-\cfrac{mg}{k_\mathrm BT}p\implies \cfrac{p(h)}{p(0)}=e^{-\frac{mgh}{k_\mathrm BT}}\implies N(h)=N_0e^{-\frac{mgh}{RT}}.\]
+
+\ans{\[N(h)=N_0e^{-\frac{mgh}{RT}}\]}
+
+\qbox{B2}{Express $\frac1R$ in terms of $\theta(h)$ and $\frac{\mathrm d\theta}{\mathrm dh}$.}{1.00}
+For an element of length of the ray trajectory $\mathrm dl$, on the one hand,\[\mathrm dl=\frac{\mathrm dh}{\sin\theta},\]and on the other hand,\[\mathrm dl=-R\ \mathrm d\theta,\]whence\[\frac1R=-\sin\theta\frac{\mathrm d\theta}{\mathrm dh}.\]
+
+\ans{\[\frac1R=-\sin\theta\frac{\mathrm d\theta}{\mathrm dh}\]}
+
+\qbox{B3}{Transform the expression obtained in $\bf B2$ using Snell's law from $\bf A1$ so that it contains only $n$, $n_S$ and $\theta_S$.}{0.50}
+From Snell's law\[\cos\theta=\cfrac{n_S\cos\theta_S}n,\]then\[\frac1R=-\sin\theta\frac{\mathrm d\theta}{\mathrm dh}=\frac{\mathrm d\big(\cos\theta\big)}{\mathrm dh}=n_S\cos\theta_S\frac{\mathrm d}{\mathrm dh}\bigg[\frac1n\bigg]=-\frac{n_S\cos\theta_S}{n^2}\frac{\mathrm dn}{\mathrm dh}.\]
+
+\ans{\[\frac1R=-\frac{n_S\cos\theta_S}{n^2}\frac{\mathrm dn}{\mathrm dh}\]}
+
+\qbox{B4}{Find the radius of curvature $R$ near the Earth's surface of the trajectory of a ray propagating at a small angle to the horizontal. Express the answer in terms of $m$, $g$, $n_\mathrm S$, $T$ and $k_\mathrm B$.}{0.90}
+We find directly:\[\begin{gathered}\frac1R=-\frac1{n_E}\frac{\mathrm dn}{\mathrm dh}=-\frac{n_E^2-1}{2n_E^2}\frac{\mathrm d}{\mathrm dh}\bigg[e^{-\frac{mgh}{k_\mathrm BT}}\left.\bigg]\right|_{h=0}=\Big(1-n_E^{-2}\Big)\frac{mg}{2k_\mathrm BT}\implies\\\implies R=\frac{2k_\mathrm BT}{\Big(1-n_E^{-2}\Big)mg}.\end{gathered}\]
+
+\ans{\[R=\frac{2k_\mathrm BT}{\Big(1-n_E^{-2}\Big)mg}\]}
+
+\qbox{B5}{Find numerically the radius of curvature $R_E^{lr}$ of the trajectory of a ray leaving horizontally from some point on the surface of the Earth. Does the height of the ray above the surface subsequently increase?}{0.50}
+Substituting the numerical values:\[R_E^{lr}=\frac{2k_\mathrm BT}{\Big(1-n_E^{-2}\Big)mg}=31.4\cdot10^3\ \text{km}.\]The height of the ray above the surface increases, since $R_E^{lr} > R_E$.
+
+\ans{The height of the ray above the surface increases.
+
+\[R_E^{lr}=31.4\cdot10^3\ \text{km}\]}
+
+\qbox{B6}{Find numerically the radius of curvature $R_V^{lr}$ of the trajectory of a ray leaving horizontally from some point directly above the surface of the planet. Does the height of the ray above the surface subsequently increase?}{0.50}
+Let us first find the refractive index $n_V$ at the surface of Venus:\[n_V^2=1+\frac{4\pi a_C^3p_V}{k_\mathrm BT_V}=1.0314,\]then by the formula already known\[R_V^{lr}=\frac{2k_\mathrm BT_V}{\Big(1-n_V^{-2}\Big)m_\mathrm Cg_V}=1.00\cdot10^3\ \text{km}.\]The height of the ray above the surface decreases, since $R_V^{lr} < R_V$.
+
+\ans{The height of the ray above the surface decreases.
+
+\[R_V^{lr}=1.00\cdot10^3\ \text{km}\]}
+
+\end{document}

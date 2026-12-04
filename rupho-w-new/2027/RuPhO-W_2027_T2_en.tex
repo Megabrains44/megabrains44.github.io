@@ -1,0 +1,172 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\setlist[itemize]{leftmargin=22pt, labelsep=6pt, topsep=2pt, itemsep=1pt, parsep=0pt}
+
+\vspace*{-22.4pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont The Seven-Coloured Rainbow}
+\end{center}
+\vspace{-6pt}
+
+The rainbow is a relatively frequent and fascinating atmospheric phenomenon. It has been studied since ancient times, yet for centuries the rainbow remained a mystery. In the 13th--14th centuries the Persian scientist al-Farisi and the European Theodoric of Freiberg independently showed, using glass spheres, that it arises from the refraction and reflection of light in water drops. In 1637 Descartes described mathematically the exact position of the rainbow in the sky. However, the nature of its colours was explained only by Newton in 1666: in experiments with prisms he proved that white light consists of all the colours of the rainbow, and the rainbow itself is the dispersion of light in raindrops.
+
+Now we will try, in an hour, to repeat this whole thorny 400-year path and understand the physics of this atmospheric phenomenon.
+
+Mathematical hints:
+\begin{itemize}
+\item \[(\arcsin x)'=\frac{1}{\sqrt{1-x^2}}.\]
+\item For a small change of the argument of some function $f(x)$, its change can be approximated as $f(x+a)-f(x)\approx f'(x)a$, where $a$ is small
+\end{itemize}
+
+\par\vspace{-8.20pt}\parthead{Part A. Rainbow (6.5 points)}
+\noindent We will think of the drops of water fog as idealised homogeneous spheres of small unknown radius $R$, consisting of pure water with refractive index $n$. The refractive index of atmospheric air is constant and equal to unity for any wavelength ($n_\text{air}=1$).
+
+Consider a sunray that has entered a spherical drop with impact parameter $d$. For clarity it is drawn in red in the figure, but in fact it is white and contains the whole spectrum visible to humans. Below we focus on the part of it that has been reflected once from the inner surface of the drop and then has come out at some acute angle $\varphi$ to the initial direction of the ray.
+
+\textbf{For now we assume the refractive index to be the same for all wavelengths, so the ray remains white all the time.}
+
+\noindent\absfig{180pt}{430pt}{\includegraphics[width=240pt]{figs/f1.png}}\par
+\vspace*{124pt}
+
+\par\vspace{-7.30pt}\qbox{A1}{Sketch the path of a ray that undergoes one reflection inside the drop.}{0.5}
+\par\vspace{0.30pt}\qbox{A2}{Let $\alpha$ be the angle between the incident ray and the radius at the point where refraction occurs, and $\beta$ the angle of the ray with the radius after refraction. Express the angle $\varphi$ in terms of $\alpha$, $\beta$.}{1.2}
+\par\vspace{0.70pt}\qbox{A3}{Obtain the dependence $\varphi(d)$ for $0\leq d\leq R$. Express the answer in terms of $d$, $R$, $n$.}{0.5}
+\par\vspace{1.10pt}\qbox{A4}{Calculate the derivative $\varphi'(d)$. Plot a qualitative graph of the dependence $\varphi(d)$.}{0.5}
+\par\vspace{1.10pt}\qbox{A5}{Consider a ray of finite width $b\ll R,d$, which corresponds to the interval of impact parameters from $d$ to $d+b$. Determine the width of the interval of angles $\Delta\varphi$ (i.e.\ its angular width) for this ray. Express the answer in terms of $\varphi'(d)$, $b$.}{0.2}
+
+\newpage
+\par\vspace{9.00pt}\qbox{A6}{If the intensity of the incident ray is constant, the intensity of the ray coming out of the drop will be the greater, the smaller its angular width. Determine the value $d_0$ that corresponds to the maximum intensity of the outgoing ray. Express the answer in terms of $R$, $n$. The rainbow will be observed at this angle.\newline
+Note: the intensity of light is the energy passing through unit area per unit time. You will not need this to solve the problem.}{1.0}
+\par\vspace{-0.70pt}\qbox{A7}{Sketch the paths through the drop of 3 rays with impact parameters $d_0$, $d_0+b_1$, $d_0-b_2$, where $b_1$, $b_2$ are small positive quantities.}{0.5}
+\par\vspace{-1.00pt}\qbox{A8}{The Sun, the observer and the rainbow form a certain fixed geometric configuration. Draw it. Show the direction of the rays falling from the Sun, the region where the drops are, and the position of the points at which the rainbow is seen.}{0.5}
+\par\vspace{-0.60pt}\qbox{A9}{Calculate the half-angle of the rainbow cone as a function $\varphi_0(n)$, and also obtain a numerical answer for $n=n_\text{water}=4/3$. Express the answer in degrees and round to integers.}{0.5}
+\par\vspace{-0.20pt}\qbox{A10}{At what maximum value $\psi$ of the angular height of the Sun above the horizon can a rainbow still be observed?}{0.5}
+\par\vspace{10.80pt}\qbox{A11}{Below are several paintings by artists of different eras (see the sheets at the end of the problem). All of them show a rainbow. For each of them, indicate in the answer sheet (put a \checkmark\ in the appropriate column) whether the rainbow is depicted correctly or incorrectly.\newline
+Note: a wrong choice for any of the paintings reduces the points for the question. The total score for the question cannot be negative.}{0.6}
+
+\par\vspace{3.50pt}\parthead{Part B. Camera obscura and dispersion (3.5 points)}
+\noindent A camera obscura is the simplest kind of device that makes it possible to obtain an optical image of objects.
+
+It is a light-tight box with a small hole in one of its walls and a screen on the opposite wall. Light rays pass through this hole and create an inverted image on the screen. The focal length of the camera is equal to the distance between the hole and the screen.
+
+\noindent\absfig{215pt}{488pt}{\includegraphics[width=167pt]{figs/f2.png}}\par
+\vspace*{136pt}
+
+\noindent Schematic of a camera obscura: 1 --- light-tight box, 2 --- small hole, 3 --- rainbow, 4 --- image of the rainbow
+
+\par\vspace{15.20pt}\qbox{B1}{In the camera obscura model, using a ruler with divisions, determine the horizontal angle of view $\alpha$ of the lens that was used to take the following picture.}{1.5}
+
+In general, the dependence of the refractive index on wavelength $n(\lambda)$ is a complicated function. However, in the visible range we describe this dependence approximately as
+\[n(\lambda)=n_0+D\left(\lambda-\lambda_0\right),\]
+where $n_0=1.3330$, $\lambda_0=589$ nm, and $D$ is the dispersion coefficient.
+
+\newpage
+\noindent\absfig{58pt}{57pt}{\includegraphics[width=482pt]{figs/f3.jpg}}\par
+\vspace*{326pt}
+\centerline{Rainbow seen from an aircraft}
+
+\par\vspace{7.70pt}\qbox{B2}{In the camera obscura model, using the picture given and a ruler with divisions, determine the dispersion coefficient for water. Take the red limit of visible light to be $\lambda_\text{r}=750$ nm and the violet limit $\lambda_\text{v}=380$ nm.}{2.0}
+
+\end{document}

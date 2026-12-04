@@ -1,0 +1,451 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Mechanical Black Box 2.0}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{01}{\begin{minipage}[t]{466pt}\textbf{Do not try to open the MBB! For opening the MBB you will be disqualified and your result for the round will be annulled!}\end{minipage}}{\llap{$-$20}.00}
+\qbox{02}{\begin{minipage}[t]{466pt}\textbf{Carefully make sure that your setup is reliable, especially its moving parts! Repairing an MBB may take up to 30 minutes!}\newline
+\textbf{Starting from the second one, each breakage of the MBB incurs a penalty of 1 point!}\end{minipage}}{\llap{$-$1}.00}
+\Needspace{10\baselineskip}
+\parthead{Part A. Relation between the mass and the position of the small mass (1.7 points)}
+\qbox{A0}{Write down the number of the mechanical black box you have been given.}{0.10}
+\emph{(No solution is given in the source.)}
+
+\qbox{A1}{Measure and write down the values of the mass $(M + m)$ and the length $L$ of the MBB.}{0.10}
+\ans{\[(M+m) = 199.2 ~ \text{g}\]\[L = 45.0 ~ \text{cm}\]}
+
+\qbox{A2}{Describe with the help of drawings a measurement method that makes it possible to obtain the product $m \cdot x_0$ of the mass of the small mass and its equilibrium coordinate.}{0.90}
+\ans{\[m\cdot {x_0} = (M+m) x_{cm}\]
+
+We find the coordinate of the centre of mass by placing the MBB on the edge of the table so that the MBB is just about to tip over. We make 2 measurements. In the first, we smoothly bring the MBB from the vertical position with the small mass at the bottom to the horizontal position; in the second, from the vertical position with the small mass at the top. This is necessary to average out the static friction force.
+
+\emph{Note.} An alternative way of eliminating the friction force is to tap the box or roll it along the table to bring the small mass to its equilibrium position.}
+
+\qbox{A3}{Determine experimentally the value of $m \cdot x_0$ and estimate its uncertainty.}{0.60}
+\ans{\[x_{cm1} = 2.1 ~ \text{cm}\]\[x_{cm2} = 1.9 ~ \text{cm}\]\[x_{cm} = \frac{x_{cm1} + x_{cm2}}{2} = 2.0 ~ \text{cm}\]\[m \cdot x_0 = (400 \pm 20) ~ \text{g}\cdot \text{cm}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Mass of the small mass (13.3 points)}
+\qbox{B0}{Measure and write down the exact masses of the anchors and the disc weight you have been given.}{0.10}
+\ans{\[m_0(100~\text{g}) = 100.75~\text{g}\]\[m_{\text{d}} = 99.89~\text{g}\]\[m_0(\text{disc}) = 40.78~\text{g}\]}
+
+\qbox{B1}{Sketch the typical form of the signal on the oscilloscope when the anchor passes through a photogate. Indicate between which points you will measure the time of passage of the anchor.}{0.60}
+%IMG
+\phimg[240pt]{sfigs/img1.png}
+
+\centerline{Typical oscilloscope signal.}
+
+%IMG
+\phimg[240pt]{sfigs/img2.png}
+
+\centerline{Typical oscilloscope signal (zoomed in).}
+
+\ans{We will measure the time between the midpoints of the sloping parts (the cursors are set at the measurement points). Since the weight is rather large, it gradually covers the gap between the LED and the photodiode, and at the moment when the intensity has dropped by a factor of 2, the weight covers half of the gap, i.e.\ the lower (upper) face of the weight is exactly between the LED and the photodiode.}
+
+\qbox{B2}{Measure the speed of the anchor $v$ for various values of its downward displacement $h$ in the range $[5; 90] ~ \text{cm}$ with a step of $5 ~ \text{cm}$. For each $h$ measure the speed at least 3 times.\newline
+\emph{\textbf{Attention!}} \textbf{After each change in the position of the photogates make sure that the anchor does not touch them during its motion!}}{2.00}
+\[d = 3.9~\text{cm}\]
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+$h,~\text{mm}$ & $\tau_1,~\text{ms}$ & $\tau_2,~\text{ms}$ & $\tau_3,~\text{ms}$ & $\tau,~\text{ms}$ & $v,~\text{m/s}$ & $v^2,~\text{m}^2/\text{s}^2$ \\ \hline
+30 & 560 & 576 & 564 & 567 & 0.069 & 0.0047 \\ \hline
+40 & 556 & 574 & 578 & 569 & 0.069 & 0.0047 \\ \hline
+60 & 426 & 436 & 438 & 433 & 0.090 & 0.0081 \\ \hline
+60 & 420 & 412 & 416 & 416 & 0.094 & 0.0088 \\ \hline
+90 & 348 & 358 & 342 & 349 & 0.112 & 0.0125 \\ \hline
+100 & 316 & 312 & 324 & 317 & 0.123 & 0.0151 \\ \hline
+120 & 310 & 306 & 306 & 307 & 0.127 & 0.0161 \\ \hline
+120 & 308 & 312 & 308 & 309 & 0.126 & 0.0159 \\ \hline
+150 & 278 & 288 & 278 & 281 & 0.139 & 0.0192 \\ \hline
+180 & 264 & 264 & 268 & 265 & 0.147 & 0.0216 \\ \hline
+190 & 262 & 264 & 262 & 263 & 0.148 & 0.0220 \\ \hline
+210 & 242 & 244 & 244 & 243 & 0.160 & 0.0257 \\ \hline
+240 & 234 & 234 & 234 & 234 & 0.167 & 0.0278 \\ \hline
+240 & 224 & 230 & 220 & 225 & 0.174 & 0.0301 \\ \hline
+270 & 226 & 234 & 232 & 231 & 0.169 & 0.0286 \\ \hline
+300 & 218 & 212 & 214 & 215 & 0.182 & 0.0330 \\ \hline
+330 & 206 & 214 & 210 & 210 & 0.186 & 0.0345 \\ \hline
+335 & 208 & 208 & 208 & 208 & 0.188 & 0.0352 \\ \hline
+360 & 214 & 208 & 212 & 211 & 0.185 & 0.0341 \\ \hline
+390 & 196 & 198 & 199 & 198 & 0.197 & 0.0389 \\ \hline
+390 & 198 & 200 & 202 & 200 & 0.195 & 0.0380 \\ \hline
+420 & 197 & 196 & 194 & 196 & 0.199 & 0.0397 \\ \hline
+450 & 189 & 193 & 190 & 191 & 0.205 & 0.0418 \\ \hline
+480 & 194 & 194 & 192 & 193 & 0.202 & 0.0407 \\ \hline
+485 & 182 & 184 & 178 & 181 & 0.215 & 0.0463 \\ \hline
+510 & 195 & 196 & 196 & 196 & 0.199 & 0.0397 \\ \hline
+540 & 191 & 194 & 188 & 191 & 0.204 & 0.0417 \\ \hline
+540 & 176 & 188 & 186 & 183 & 0.213 & 0.0453 \\ \hline
+570 & 190 & 192 & 191 & 191 & 0.204 & 0.0417 \\ \hline
+600 & 190 & 190 & 190 & 190 & 0.205 & 0.0421 \\ \hline
+630 & 187 & 190 & 189 & 189 & 0.207 & 0.0427 \\ \hline
+655 & 180 & 180 & 178 & 179 & 0.217 & 0.0473 \\ \hline
+660 & 178 & 179 & 180 & 179 & 0.218 & 0.0475 \\ \hline
+690 & 178 & 181 & 177 & 179 & 0.218 & 0.0476 \\ \hline
+700 & 170 & 170 & 170 & 170 & 0.229 & 0.0526 \\ \hline
+720 & 174 & 172 & 170 & 172 & 0.227 & 0.0514 \\ \hline
+750 & 172 & 171 & 170 & 171 & 0.228 & 0.0520 \\ \hline
+780 & 175 & 178 & 176 & 176 & 0.221 & 0.0489 \\ \hline
+795 & 178 & 188 & 172 & 179 & 0.217 & 0.0473 \\ \hline
+810 & 175 & 176 & 177 & 176 & 0.222 & 0.0491 \\ \hline
+840 & 177 & 175 & 178 & 177 & 0.221 & 0.0487 \\ \hline
+870 & 181 & 181 & 179 & 180 & 0.216 & 0.0468 \\ \hline
+900 & 177 & 179 & 178 & 178 & 0.219 & 0.0480 \\ \hline
+900 & 182 & 178 & 180 & 180 & 0.217 & 0.0469 \\ \hline
+\end{tabular}\end{center}
+
+\qbox{B3}{Show that $v^2 = \gamma_1 h$ in the range of slow rotation and $v^2 = \gamma_2 h + b$ in the range of fast rotation.}{0.60}
+\ans{The friction force is equivalent to increasing the moment of inertia of all the rotating parts by a factor of $\frac{1}{\alpha}$.
+
+Then we can write the energy conservation law:
+
+\[\frac{I\omega^2}{2\alpha} + \frac{m_0 v^2}{2} + const= m_0gh\]since $v = \omega R$
+
+\[v^2 + const = \gamma h\]For slow rotation $v(h\! =\! 0) = 0$, so $const = 0$.
+
+Then we can write for slow and fast rotation, respectively:
+
+\[v^2 = \gamma_1h\]\[v^2 = \gamma_2 h+ b\]}
+
+\qbox{B4}{Express the coefficients $\gamma_1$ and $\gamma_2$ in terms of $m$, $m_{0}$, $x_0$, $L$, $\delta$, $g$, $\alpha,$ $R$, $I_B$ and $I_1$.}{0.80}
+\[m_0\ddot{h} = m_0g - T\]\[I\dot{\omega} = \alpha TR\]Eliminating $T$ and substituting $\dot{h} = \omega R$, we get:
+
+\[\ddot{h} = \frac{\alpha m_0 g R^2}{I + \alpha m_0R^2}\]We use the equality $\gamma = \frac{d{v^2}}{d{h}} = 2\ddot{h}$:
+
+\[\gamma = \frac{2\alpha m_0 g R^2}{I + \alpha m_0R^2}\]Then, substituting the expression for the moment of inertia, we get:
+
+\[\gamma = \frac{2\alpha m_0 g R^2}{\alpha m_0R^2 + I_B + I_1 + mx^2}\]For the slow case $x = x_0$, for the fast case $x = \frac{L}{2}-\delta$:
+
+\ans{\[\gamma_1 = \frac{2\alpha m_0 g R^2}{\alpha m_0R^2 + I_B + I_1 + mx_0^2}\]\[\gamma_2 = \frac{2\alpha m_0 g R^2}{\alpha m_0R^2 + I_B + I_1 + m(\frac{L}{2} - \delta)^2}\]}
+
+\qbox{B5}{Plot a linearised graph of the dependence obtained in question \textbf{B2}. Indicate on the answer sheets the ranges of slow and fast rotation.}{1.20}
+%IMG
+\phimg[440pt]{sfigs/img3.png}
+
+Typical form of the graph:
+\begin{itemize}
+\item Slow rotation for $v < 0.17~\frac{\text{m}}{\text{s}}$
+\item Fast rotation for $v>0.20~\frac{\text{m}}{\text{s}}$
+\item In the part of the dependence where fast rotation is observed, oscillations are seen with a characteristic period in $h$ of about $15~\text{cm}$
+\end{itemize}
+
+\emph{Note.} The oscillations at the end of the graph arise from vibrations of the table, whose characteristic period coincides with the perimeter of the cylindrical stand.
+
+\qbox{B6}{Carry out similar measurements for the new anchor. Vary $h$ in the range $h\in[5;90]~\text{cm}$ with a step of $5~\text{cm}$. For each $h$ measure the speed at least 3 times.}{2.00}
+\[d = 4.5~\text{cm}\]
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+$h,~\text{mm}$ & $\tau_1,~\text{ms}$ & $\tau_2,~\text{ms}$ & $\tau_3,~\text{ms}$ & $\tau,~\text{ms}$ & $v,~\text{m/s}$ & $v^2,~\text{m}^2/\text{s}^2$ \\ \hline
+31 & 764 & 828 & 808 & 800 & 0.056 & 0.0032 \\ \hline
+50 & 936 & 944 & 944 & 941 & 0.048 & 0.0023 \\ \hline
+62 & 664 & 632 & 656 & 651 & 0.069 & 0.0048 \\ \hline
+75 & 736 & 720 & 744 & 733 & 0.061 & 0.0038 \\ \hline
+92 & 584 & 580 & 584 & 583 & 0.077 & 0.0060 \\ \hline
+100 & 636 & 648 & 648 & 644 & 0.070 & 0.0049 \\ \hline
+112 & 548 & 564 & 564 & 559 & 0.081 & 0.0065 \\ \hline
+125 & 584 & 572 & 568 & 575 & 0.078 & 0.0061 \\ \hline
+150 & 568 & 560 & 552 & 560 & 0.080 & 0.0065 \\ \hline
+150 & 516 & 492 & 512 & 507 & 0.089 & 0.0079 \\ \hline
+175 & 528 & 508 & 512 & 516 & 0.087 & 0.0076 \\ \hline
+180 & 472 & 472 & 460 & 468 & 0.096 & 0.0092 \\ \hline
+200 & 468 & 484 & 480 & 477 & 0.094 & 0.0089 \\ \hline
+211 & 436 & 448 & 448 & 444 & 0.101 & 0.0103 \\ \hline
+225 & 448 & 432 & 432 & 437 & 0.103 & 0.0106 \\ \hline
+245 & 412 & 404 & 408 & 408 & 0.110 & 0.0122 \\ \hline
+250 & 408 & 424 & 416 & 416 & 0.108 & 0.0117 \\ \hline
+280 & 390 & 400 & 392 & 394 & 0.114 & 0.0130 \\ \hline
+300 & 388 & 396 & 392 & 392 & 0.115 & 0.0132 \\ \hline
+336 & 380 & 380 & 392 & 384 & 0.117 & 0.0137 \\ \hline
+350 & 368 & 384 & 368 & 373 & 0.121 & 0.0145 \\ \hline
+400 & 348 & 352 & 352 & 351 & 0.128 & 0.0165 \\ \hline
+400 & 354 & 340 & 348 & 347 & 0.130 & 0.0168 \\ \hline
+446 & 348 & 334 & 352 & 345 & 0.131 & 0.0170 \\ \hline
+450 & 336 & 352 & 352 & 347 & 0.130 & 0.0169 \\ \hline
+500 & 332 & 328 & 328 & 329 & 0.137 & 0.0187 \\ \hline
+503 & 308 & 330 & 320 & 319 & 0.141 & 0.0199 \\ \hline
+535 & 320 & 316 & 310 & 315 & 0.143 & 0.0204 \\ \hline
+550 & 312 & 304 & 312 & 309 & 0.145 & 0.0212 \\ \hline
+585 & 314 & 312 & 308 & 311 & 0.145 & 0.0209 \\ \hline
+600 & 304 & 308 & 304 & 305 & 0.147 & 0.0217 \\ \hline
+650 & 310 & 306 & 300 & 305 & 0.147 & 0.0217 \\ \hline
+696 & 294 & 300 & 288 & 294 & 0.153 & 0.0234 \\ \hline
+700 & 298 & 298 & 296 & 297 & 0.151 & 0.0229 \\ \hline
+750 & 280 & 286 & 286 & 284 & 0.158 & 0.0251 \\ \hline
+790 & 280 & 286 & 282 & 283 & 0.159 & 0.0253 \\ \hline
+800 & 276 & 274 & 268 & 273 & 0.165 & 0.0272 \\ \hline
+850 & 280 & 276 & 274 & 277 & 0.163 & 0.0265 \\ \hline
+855 & 288 & 284 & 278 & 283 & 0.159 & 0.0252 \\ \hline
+900 & 276 & 270 & 272 & 273 & 0.165 & 0.0272 \\ \hline
+\end{tabular}\end{center}
+
+\qbox{B7}{Plot a linearised graph. Underline on the answer sheets the type of rotation that is better studied with the help of the dependence obtained.}{1.00}
+%IMG
+\phimg[440pt]{sfigs/img4.png}
+
+The whole dependence is in the slow-rotation range.
+
+\qbox{B8}{Carry out similar measurements for the last anchor. Vary $h$ in the range $h\in[5;90]~\text{cm}$ with a step of $5~\text{cm}$. For each $h$ measure the speed at least 3 times.}{2.00}
+\[d = 3.9~\text{cm}\]
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+$h,~\text{mm}$ & $\tau_1,~\text{ms}$ & $\tau_2,~\text{ms}$ & $\tau_3,~\text{ms}$ & $\tau,~\text{ms}$ & $v,~\text{m/s}$ & $v^2,~\text{m}^2/\text{s}^2$ \\ \hline
+30 & 406 & 404 & 416 & 409 & 0.095 & 0.0091 \\ \hline
+48 & 272 & 280 & 276 & 276 & 0.141 & 0.0200 \\ \hline
+60 & 312 & 318 & 320 & 317 & 0.123 & 0.0152 \\ \hline
+86 & 234 & 230 & 238 & 234 & 0.167 & 0.0278 \\ \hline
+90 & 242 & 246 & 250 & 246 & 0.159 & 0.0251 \\ \hline
+120 & 220 & 218 & 221 & 220 & 0.178 & 0.0315 \\ \hline
+147 & 198 & 194 & 200 & 197 & 0.198 & 0.0391 \\ \hline
+150 & 222 & 214 & 220 & 219 & 0.178 & 0.0318 \\ \hline
+180 & 204 & 203 & 206 & 204 & 0.191 & 0.0364 \\ \hline
+192 & 182 & 184 & 188 & 185 & 0.211 & 0.0446 \\ \hline
+210 & 182 & 180 & 180 & 181 & 0.216 & 0.0466 \\ \hline
+231 & 177 & 174 & 180 & 177 & 0.220 & 0.0485 \\ \hline
+240 & 179 & 178 & 176 & 178 & 0.220 & 0.0482 \\ \hline
+270 & 184 & 182 & 186 & 184 & 0.212 & 0.0449 \\ \hline
+284 & 174 & 168 & 165 & 169 & 0.231 & 0.0533 \\ \hline
+300 & 177 & 177 & 175 & 176 & 0.221 & 0.0489 \\ \hline
+320 & 170 & 169 & 169 & 169 & 0.230 & 0.0530 \\ \hline
+330 & 170 & 166 & 174 & 170 & 0.229 & 0.0526 \\ \hline
+353 & 161 & 159 & 166 & 162 & 0.241 & 0.0580 \\ \hline
+360 & 159 & 158 & 159 & 159 & 0.246 & 0.0604 \\ \hline
+390 & 165 & 164 & 166 & 165 & 0.236 & 0.0559 \\ \hline
+415 & 158 & 159 & 159 & 159 & 0.246 & 0.0604 \\ \hline
+415 & 156 & 162 & 150 & 156 & 0.250 & 0.0625 \\ \hline
+420 & 154 & 155 & 154 & 154 & 0.253 & 0.0639 \\ \hline
+450 & 153 & 150 & 149 & 151 & 0.259 & 0.0670 \\ \hline
+480 & 148 & 154 & 148 & 150 & 0.260 & 0.0676 \\ \hline
+510 & 150 & 146 & 146 & 147 & 0.265 & 0.0701 \\ \hline
+513 & 149 & 146 & 146 & 147 & 0.265 & 0.0704 \\ \hline
+540 & 136 & 140 & 137 & 138 & 0.283 & 0.0803 \\ \hline
+550 & 133 & 142 & 143 & 139 & 0.280 & 0.0783 \\ \hline
+570 & 140 & 138 & 134 & 137 & 0.284 & 0.0806 \\ \hline
+575 & 138 & 132 & 127 & 132 & 0.295 & 0.0869 \\ \hline
+600 & 139 & 142 & 142 & 141 & 0.277 & 0.0765 \\ \hline
+612 & 135 & 141 & 137 & 138 & 0.283 & 0.0803 \\ \hline
+630 & 136 & 138 & 138 & 137 & 0.284 & 0.0806 \\ \hline
+660 & 126 & 126 & 127 & 126 & 0.309 & 0.0953 \\ \hline
+690 & 134 & 124 & 130 & 129 & 0.302 & 0.0909 \\ \hline
+690 & 127 & 122 & 122 & 124 & 0.315 & 0.0995 \\ \hline
+720 & 130 & 131 & 127 & 129 & 0.302 & 0.0909 \\ \hline
+740 & 132 & 132 & 131 & 132 & 0.296 & 0.0877 \\ \hline
+750 & 119 & 120 & 121 & 120 & 0.325 & 0.1056 \\ \hline
+780 & 123 & 119 & 118 & 120 & 0.325 & 0.1056 \\ \hline
+800 & 117 & 114 & 115 & 115 & 0.338 & 0.1143 \\ \hline
+810 & 121 & 128 & 126 & 125 & 0.312 & 0.0973 \\ \hline
+840 & 121 & 120 & 120 & 120 & 0.324 & 0.1050 \\ \hline
+870 & 122 & 122 & 123 & 122 & 0.319 & 0.1016 \\ \hline
+871 & 116 & 116 & 117 & 116 & 0.335 & 0.1124 \\ \hline
+900 & 122 & 110 & 115 & 116 & 0.337 & 0.1137 \\ \hline
+\end{tabular}\end{center}
+
+\qbox{B9}{Plot a linearised graph. Circle on the answer sheets the type of rotation that is better studied with the help of the dependence obtained.}{1.00}
+%IMG
+\phimg[440pt]{sfigs/img5.png}
+
+Almost the whole dependence is in the fast-rotation range.
+
+\qbox{B10}{Using the results of questions \textbf{B4}, \textbf{B7}, \textbf{B9}, obtain an expression for the mass $m$ of the small mass. Express the answer in terms of $m_{01}$, the mass of the light anchor, $m_{02}$, the mass of the heavy anchor, $L$, $\delta$, $R$, $\alpha$, $m \cdot x_0$, $g$, $\gamma_1$, $\gamma_2$.}{0.80}
+\[x_0 = \frac{(mx_0)}{m}\]Let us rewrite the equations in the following form:
+
+\[\begin{cases}
+
+I_B +I_1 + m(\frac{L}{2}-\delta)^2 + \alpha m_{02}R^2 = 2\alpha R^2g\frac{ m_{02}}{\gamma_2} \\
+
+I_B +I_1 + mx_0^2 + \alpha m_{01}R^2 = 2\alpha R^2g\frac{ m_{01}}{\gamma_1} 
+
+\end{cases}\]
+
+Subtracting these equations:
+
+\[m\left(\left(\frac{L}{2} - \delta\right)^2 - \frac{(mx_0)^2}{m^2}\right) = 2\alpha R^2 \left(\frac{m_{02}g}{\gamma_2} - \frac{m_{01}g}{\gamma_1} +\frac{m_{01} - m_{02}}2\right)\]Solving the quadratic equation, we get the answer:
+
+\ans{\[m = \cfrac{\alpha R^2 \left(\frac{m_{02}g}{\gamma_2} - \frac{m_{01}g}{\gamma_1} +\frac{m_{01} - m_{02}}2\right) + \sqrt{\alpha^2 R^4 \left(\frac{m_{02}g}{\gamma_2} - \frac{m_{01}g}{\gamma_1} +\frac{m_{01} - m_{02}}2\right)^2+ \left(\frac{L}{2} - \delta\right)^2 (mx_0)^2}}{\left(\frac{L}{2} - \delta\right)^2}\]}
+
+\qbox{B11}{Calculate the values of $m$ and $x_0$ and estimate their uncertainties.}{1.20}
+\ans{\[m = (80 \pm 30)~\text{g}\]\[x_0 = (5 \pm 2)~\text{cm}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Spring constants (5.0 points)}
+\qbox{C0}{Measure and write down the distance $D$.}{0.10}
+\ans{\[D = (3.7 \pm 0.1)~\text{cm}\]}
+
+\qbox{C1}{Write down the expression for the effective spring constant $k$ of this system of springs in terms of $k_1$ and $k_2$.}{0.50}
+Consider the forces exerted on the small mass by the springs (the $x$ axis points towards $k_1$):
+
+\[F = k_1\left(\frac{L}{2}-x\right) - k_2\left(\frac{L}{2}+x\right)\]\[F = \frac{L}{2}\left(k_1-k_2\right) - x(k_1+k_2)\]It can be seen that on a displacement a force $\Delta F = (k_1 + k_2)\Delta x = k\Delta x$ acts on the small mass
+
+\ans{\[k = k_1 + k_2\]}
+
+\qbox{C2}{Measure the periods $T_1$ of oscillation of the MBB as a pendulum in the first position (on the left in the figure) and $T_2$ in the second position (on the right in the figure).\newline
+\emph{\textbf{Attention!}} Carry out the measurements with the \textbf{maximum} possible accuracy, since this is important for obtaining an accurate result.}{1.20}
+We measure the time of 150 oscillations twice for each position:
+
+$t_{11} = 189.08~\text{s}$
+
+$t_{12} = 189.35~\text{s}$
+
+$t_{21} = 182.96~\text{s}$
+
+$t_{22} = 183.10~\text{s}$
+
+Then the periods are:
+
+~
+
+\ans{\[T_1 = (1.261 \pm 0.001)~\text{s}\]
+
+\[T_2 = (1.220 \pm 0.001)~\text{s}\]}
+
+\qbox{C3}{Express the periods of oscillation $T_1$ and $T_2$ in terms of $M$, $m$, $L$, $D$, $x_0$, $\Delta x$, $g$, $I_0$ and $I_1$.}{0.80}
+Let us write down the torques acting on the pendulum:
+
+\[I\ddot{\varphi} = -\varphi\left(Mg\left(\frac{L}{2}+D\right)+mg\left(\frac{L}{2}+D\pm x_0+\Delta x\right)\right)\]The sign is chosen according to the orientation of the MBB. Then the periods of oscillation are:
+
+\ans{\[T_1 = 2\pi \sqrt{\frac{I_0+I_1+m\left(\frac{L}{2}+D+x_0+\Delta x\right)^2}{Mg\left(\frac{L}{2}+D\right)+mg\left(\frac{L}{2}+D+ x_0+\Delta x\right)}}\]\[T_2 = 2\pi \sqrt{\frac{I_0+I_1+m\left(\frac{L}{2}+D-x_0+\Delta x\right)^2}{Mg\left(\frac{L}{2}+D\right)+mg\left(\frac{L}{2}+D- x_0+\Delta x\right)}}\]}
+
+\qbox{C4}{Eliminating the moment of inertia $I_0$ from the expressions obtained in the previous question, obtain an expression for $\Delta x$. Calculate the numerical value of $\Delta x$ and estimate its uncertainty.}{1.40}
+Let us rewrite the equations in the following form:
+
+\[\begin{cases}
+
+I_0+I_1+m\left(\frac{L}{2}+D+x_0+\Delta x\right)^2 = \frac{T_1^2}{4\pi^2} \left(Mg\left(\frac{L}{2}+D\right)+mg\left(\frac{L}{2}+D+ x_0+\Delta x\right)\right)
+
+\\
+
+I_0+I_1+m\left(\frac{L}{2}+D-x_0+\Delta x\right)^2 = \frac{T_2^2}{4\pi^2} \left(Mg\left(\frac{L}{2}+D\right)+mg\left(\frac{L}{2}+D- x_0+\Delta x\right)\right)
+
+\end{cases}\]
+
+Subtracting these equations and expressing $\Delta x$:
+
+\ans{\[\Delta x= \cfrac{\frac{T_1^2-T_2^2}{4\pi^2}(M+m)(\frac{L}{2}+D)g + \frac{T_1^2+T_2^2}{4\pi^2}mgx_0-2mx_0(L+2D)}{4mx_0 - \frac{T_1^2-T_2^2}{4\pi^2}mg}\]In the calculation one must take into account that the mass $M$ has changed because of the attached nuts with loops by $2M_\text{n} = 94.22~\text{g}$
+
+\[\Delta x = (3.2 \pm 1.9)~\text{cm}\]}
+
+\qbox{C5}{Write down the expression for the effective spring constant $k$ in terms of $m$, $g$, $\Delta x$. Calculate the numerical value of $k$ and estimate its uncertainty.}{0.20}
+\ans{\[k = \frac{mg}{\Delta x}\]\[k = (24\pm18)~\frac{\text{N}}{\text{m}}\]}
+
+\qbox{C6}{Using the results of Parts \textbf{B} and \textbf{C}, calculate the values of $k_1$, $k_2$ and estimate their uncertainties.}{0.80}
+From \textbf{C1}:
+
+\[F(x=x_0)= 0 = \frac{L}{2}(2k_1 - k) - kx_0\]
+
+Expressing $k_1$:
+
+\[k_1 = k\left(\frac{1}{2}+\frac{x_0}{L}\right) = k\left(\frac{1}{2}+\frac{x_0}{L}\right)\]
+
+\[k_2 = k\left(\dfrac{1}{2} - \dfrac{x_0}{L}\right)\]
+
+~
+
+\ans{\[k_1 = (17 \pm 13)~\frac{\text{N}}{\text{m}}\]
+
+\[k_1 = (7 \pm 4)~\frac{\text{N}}{\text{m}}\]}
+
+\end{document}

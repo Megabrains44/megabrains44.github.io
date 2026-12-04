@@ -1,0 +1,239 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}\setlength{\parskip}{0pt}
+\setlist[enumerate]{leftmargin=25pt, labelsep=6pt, topsep=6pt, itemsep=4pt, parsep=0pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont The Phenomenon of Tidal Locking}
+\end{center}
+\vspace{-2pt}
+
+If an isolated spherical planet is covered with a thin layer of liquid, the shape of the liquid surface will tend to be spherical by virtue of the principle of minimum potential energy. If, however, there are other bodies near the planet, they will distort the shape of the liquid surface. This is due to tidal forces, which arise because different parts of the liquid are attracted to that body with different forces. Such forces cause the tides (high and low water) on the surfaces of planets, which is how they got their name.
+
+The problem considers the following system. Two homogeneous spherical bodies (planets) of masses $m$ (the small body) and $M$ (the large body, $M>m$) move in circular orbits around their common centre of mass. The distance between the centres of the bodies is $L$, the radius of the large body is $R$ ($L\gg R$), and the small body can be considered point-like. The surface of the large body is covered with a thin layer of liquid of density $\rho$, the shape of whose surface is the object of study.
+
+You are to determine the shape of the surface of the large body in synchronous rotation, when the angular velocity of the orbital motion of the bodies coincides with the angular velocity of rotation of the large body about its own axis. Next you are to describe the dynamics of tidal locking, that is, the process of transition to synchronous rotation.
+
+\par\vspace{15.50pt}\parthead{Part A. Synchronous rotation (2.7 points).}
+\noindent This part of the problem considers synchronous rotation. The large body rotates about its axis with an angular velocity equal to the angular velocity of the orbital motion of the bodies $\omega$.
+
+\par\vspace{-5.80pt}\qbox{A1}{Obtain an exact expression for the angular velocity of the orbital motion $\omega$. Express the answer in terms of $G$, $m$, $M$ and $L$.}{0.7}
+
+Let us pass to a non-inertial reference frame attached to the centre of the large body and rotating so that the centre of the small body is at rest in it. Recall the expression for the acceleration in a non-inertial reference frame with origin at a point $O$ moving with acceleration $\vec a_0$, whose coordinate axes rotate with angular velocity $\vec\omega$ and angular acceleration $\vec\varepsilon$:
+\[\vec a_\text{rel}=\vec a-\vec a_0+\omega^2\vec r_\perp-\left[\vec\varepsilon\times\vec r\right]-2\left[\vec\omega\times\vec v_\text{rel}\right].\]
+Here $\vec a$ is the acceleration in the inertial reference frame, $\vec r_\perp$ is the component of the radius vector of the particle perpendicular to the axis of rotation, and $\vec v_\text{rel}$ is the velocity of the particle relative to the non-inertial reference frame. In all questions of the problem, restrict yourself to only the first three terms:
+\[\vec a_\text{rel}\approx\vec a-\vec a_0+\omega^2\vec r_\perp.\]
+
+\absfig{459pt}{464pt}{\includegraphics{figs/f1.pdf}}%
+\noindent\begin{minipage}[t]{401pt}
+\setlength{\parindent}{15pt}\setlength{\parskip}{0pt}
+\noindent The problem is planar, so consider $\vec r_\perp=\vec r$ unless stated otherwise.
+
+Denote the centre of the large body by $O$. From now on, in all questions of the problem, unless stated otherwise, we study the shape of the surface of the large body in the cross-section perpendicular to the angular velocity of orbital rotation and containing the small body and the point $O$. Consider a point $P$ on the surface of the large body lying on the line that passes through point $O$ and makes an angle $\theta$ with the line joining the smaller body to point $O$. Denote the distance between points $O$ and $P$ by $r(\theta)$.
+\end{minipage}
+\vspace*{40pt}
+
+\par\vspace{37.30pt}\qbox{A2}{Obtain an exact expression for the difference of the potentials of the gravitational field of the small body $\Delta\varphi_\text{gr}=\varphi_{\text{gr}P}-\varphi_{\text{gr}O}$ at points $P$ and $O$. Express the answer in terms of $G$, $m$, $L$, $\theta$ and $r(\theta)$.}{0.2}
+
+\par\vspace{7.20pt}\qbox{A3}{Obtain an exact expression for the difference of the potentials of the inertial forces $\Delta\varphi_\text{in}=\varphi_{\text{in}P}-\varphi_{\text{in}O}$ at points $P$ and $O$. Express the answer in terms of $G$, $m$, $M$, $L$, $\theta$ and $r(\theta)$.}{0.5}
+
+Let us represent the shape of the surface in the form $r(\theta)=R+h(\theta)$, where $h(\theta)\ll R$, and $h(\pi/2)=0$.
+
+\newpage
+
+\par\vspace{9.00pt}\qbox{A4}{Obtain the dependence $h(\theta)$. Express the answer in terms of $m$, $M$, $R$, $L$ and $\theta$. Simplify your answer as much as possible. Sketch qualitatively the shape of the surface in the cross-section under consideration. In the same figure, draw the unperturbed shape of the surface.\newline
+\emph{Note:} use the following approximation:
+\[\frac{1}{\sqrt{1+a^2-2a\cos\theta}}\approx1+a\cos\theta+\frac{a^2(3\cos^2\theta-1)}{2}\]\vspace{-14pt}}{1.3}
+
+\par\vspace{0.50pt}\parthead{Part B. Oscillating surface (3.8 points).}
+\noindent We have considered the behaviour of the system in the steady state. Next we will study the transient processes that lead to the equalization of the angular velocities of the orbital motion and of the rotation of the large body about its own axis.
+
+\absfig{428pt}{205pt}{\includegraphics{figs/f2.pdf}}%
+\noindent\begin{minipage}[t]{344pt}
+\setlength{\parindent}{15pt}\setlength{\parskip}{0pt}
+In this part of the problem the angular velocity of rotation of the large body is $\Omega$ and is considered constant. Let us pass to a non-inertial reference frame attached to point $O$ and rotating with angular velocity $\Omega$. We will consider the same cross-section of the large body as in Part A. For this part of the problem we introduce the following notation:
+\[\omega_1=\omega-\Omega\]
+\noindent To solve the problem we will need the force component $F_\tau$ directed along the vector $\vec e_\theta$. It is determined by the inertial forces and the gravitational force of the small body, and depends on the angle $\theta$ and on time $t$. We will measure time $t$ from the moment shown in the figure.
+\end{minipage}
+\vspace*{30pt}
+
+\par\vspace{-0.90pt}\qbox{B1}{Show that the tangential component of the force $F_\tau(t,\theta)$ acting on a particle of mass $\Delta m$ located on the surface of the larger body at angle $\theta$ can be represented in the form:
+\[F_\tau(t,\theta)=\Delta m\alpha\sin(2\omega_1t-2\theta)\]
+Find $\alpha$. Express the answer in terms of $G$, $m$, $L$ and $r(\theta)$.\newline
+\emph{Note:} use the results obtained in solving question A4.}{0.5}
+
+From the law of change of angular momentum for an element of the liquid surface one can obtain that its equation of motion is equivalent to the equation of forced oscillations:
+\[\Delta mR^2\left(\ddot\theta+2\gamma\dot\theta+\omega_0^2(\theta-\theta_0)\right)=F_\tau(t,\theta)R,\]
+where $\gamma$ and $\omega_0$ are constants and $\theta_0$ is the equilibrium position of the liquid element. Assume that $\omega_0\gg\sqrt{Gm/L^3}$. In all questions assume that $\theta-\theta_0\ll1$, so the approximation $F(t,\theta)\approx F(t,\theta_0)$ holds.
+
+\par\vspace{22.60pt}\qbox{B2}{Show that the dependence $\theta(t,\theta_0)$ has the following form:
+\[\theta(t)=\theta_0+A\sin(2\omega_1t-2\theta_0-\varphi_0)\]
+Find $A$ and $\varphi_0$. Express the answers in terms of $G$, $m$, $L$, $\gamma$, $\omega_0$, $\omega$, $\Omega$ and $\theta_0$.}{0.8}
+
+Below, for convenience, we will use the angle $\varphi_1=2\theta_0+\varphi_0$ and write the expression for $\theta(t)$ in the following form:
+\[\theta(t,\theta_0)=\theta_0+A\sin(2\omega_1t-\varphi_1)\]
+\hspace*{15pt}To determine the dependence $h(t,\theta)$, we represent it in the following form:
+\[h(t,\theta)=h_0+h'(t,\theta)\qquad h'(t,\theta)\ll h_0\]
+
+\absfig{466pt}{713pt}{\includegraphics{figs/f3.pdf}}%
+\noindent\begin{minipage}[t]{401pt}
+\setlength{\parindent}{0pt}
+Consider a rectangular parallelepiped with sides $h$, $R\,d\theta_0$ and $dz$ corresponding to the angle $\theta_0$, where $dz$, $\theta_0$ and $d\theta_0$ are constants. The volume of water in this parallelepiped is:
+\[dV=hR\,d\theta_0\,dz.\]
+\end{minipage}
+
+\newpage
+
+\noindent This volume changes because liquid flows in and out through the faces $h\,dz$ of the parallelepiped with different velocities, which leads to a change in the height $h$. Assume that no liquid flows through the faces $hR\,d\theta_0$. The liquid is incompressible.
+
+\par\vspace{2.10pt}\qbox{B3}{Obtain an expression for the rate of growth of the height $\dot h'(t,\theta_0)$ at time $t$ at angle $\theta_0$. Express the answer in terms of $h_0$ and $\frac{d\dot\theta}{d\theta_0}$.}{0.4}
+
+\par\vspace{6.30pt}\qbox{B4}{Assuming that the amplitude of the oscillations of $h'$ is the same for all values of $\theta_0$, obtain the dependence $h(t)$. Express the answer in terms of $h_0$, $A$, $\omega_1$, $\varphi_1$ and $t$.}{0.3}
+
+\par\vspace{6.20pt}\qbox{B5}{For time $t$, determine the values of the angles $\theta_0$ corresponding to the maximum value of $h(t,\theta_0)$. Express the answers in terms of $\omega_1$, $t$ and $\varphi_0$.}{0.4}
+
+To find the torque acting on the large body, we will need to consider an arbitrary cross-section of the larger body. We will measure the angle $\beta$ from the axis of rotation of the larger body. Then the radius of the cross-section of the larger body in the perpendicular plane is $r=R\sin\beta$. Assume that to describe the dependences $\theta(t,\theta_0,\beta)$ and $h'(t,\theta_0,\beta)$ it is sufficient to replace the radius $R$ everywhere by the distance to the axis of rotation $R\sin\beta$.
+
+\par\vspace{-11.40pt}\qbox{B6}{Find the torque $M_z$ exerted by the small body on the surface of the large one about the $z$ axis. Express the answer in terms of $G$, $m$, $\rho$, $R$, $h_0$, $L$, $A$ and $\varphi_0$.}{1.4}
+
+\par\vspace{0.20pt}\parthead{Part C. Tidal locking in the Earth--Moon system (3.5 points).}
+\noindent Tidal locking is the name given to the equalization of the angular velocities of orbital motion and of rotation about one's own axis. In this part of the problem you are to determine the parameters $\omega_0$ and $\gamma$ for the model considered in Part B, and also to estimate the time over which tidal locking takes place in the Earth--Moon system.
+
+Consider the following data to be known:
+\begin{enumerate}
+\item mass of the Earth $M=5.97\cdot10^{24}~\text{kg}$;
+\item mass of the Moon $m=7.36\cdot10^{22}~\text{kg}$;
+\item radius of the Earth $R=6.38\cdot10^{6}~\text{m}$;
+\item density of water $\rho=1.00\cdot10^{3}~\text{kg/m}^3$;
+\item gravitational constant $G=6.67\cdot10^{-11}~\text{N}\cdot\text{m}^2/\text{kg}^2$;
+\item at present the distance between the Earth and the Moon is $L_0=3.84\cdot10^{8}~\text{m}$;
+\item at present the Earth rotates about its own axis with angular velocity $\Omega_0=7.27\cdot10^{-5}~\text{s}^{-1}$.
+\end{enumerate}
+
+\par\vspace{14.70pt}\qbox{C1}{Find the orbital angular velocity $\omega_\text{sync}$ and the distance $L_\text{sync}$ between the Earth and the Moon in synchronous rotation. Express the answers in terms of $m$, $M$, $R$, $G$, $L_0$, $\Omega_0$ and find their numerical values.\newline
+\emph{Note:} in synchronous rotation, the angular momentum of the Earth associated with its rotation about its axis can be neglected.}{0.8}
+
+\par\vspace{6.60pt}\qbox{C2}{The distance between the Earth and the Moon increases at a rate $\dot L_0=1~\text{cm/year}$. Find the magnitude of the average angular acceleration of the Earth $\dot\Omega_0$. Express the answer in terms of $m$, $M$, $R$, $G$, $L_0$, $\Omega_0$, $\dot L_0$ and find its numerical value.}{0.7}
+
+To describe the transient process, the numerical values of the parameters $\omega_0$ and $\gamma$ are needed. To determine them, consider the following to be known:
+\begin{enumerate}
+\item at present the position of the tide lags behind the Moon by an angle $\beta=3^\circ$ in the direction of its rotation relative to the Earth. The lag means that $\omega_0>2|\omega_1|$;
+\item at present the difference in height between high and low tide is $0.24~\text{m}$;
+\item the average depth of the world ocean is $h_0=3.74~\text{km}$.
+\end{enumerate}
+
+\newpage
+
+\par\vspace{9.00pt}\qbox{C3}{Find the numerical values of $\omega_0$ and $\gamma$.}{0.8}
+
+\par\vspace{6.40pt}\qbox{C4}{Within the described model, find the angular acceleration of the Earth $\dot\Omega_{0(\text{mod})}$ obtained from the results of question B6. Compare it with the value $\dot\Omega_0$ obtained in question C2 and draw a conclusion about the applicability of the model under consideration (consider the model applicable if $\Omega_0$ and $\Omega_{0(\text{mod})}$ differ by no more than a factor of 10).}{0.5}
+
+Tidal locking in the Earth--Moon system can be divided into two stages:
+\begin{enumerate}
+\item a relatively fast transition to orbital rotation with angular velocity $\omega_\text{sync}$, in which the distance from the Earth to the Moon practically coincides with the steady-state value $L=L_\text{sync}$;
+\item a long process of equalization of the angular velocities of the orbital motion and of the rotation of the Earth about its axis. The characteristic time of the second process $\tau_2$ can be considered the time of the transition process to tidal locking.
+\end{enumerate}
+
+\par\vspace{4.10pt}\qbox{C5}{Estimate the numerical value of $\tau_2$. Express the answer in years.}{0.7}
+
+\end{document}

@@ -1,0 +1,318 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\setlist[enumerate]{leftmargin=27pt, labelsep=6pt, topsep=4pt, itemsep=1pt, parsep=0pt}
+\setlist[itemize]{leftmargin=22pt, labelsep=6pt, topsep=4pt, itemsep=2pt, parsep=0pt}
+\newcommand{\figcap}[3]{\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=#1]{#2}\par\vspace{3pt}{\small #3\par}\end{minipage}\par\vspace{4pt}}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Mechanical Black Box 2.0}
+\end{center}
+\vspace{6pt}
+
+\phimg[360pt]{figs/img1.png}
+
+\noindent\emph{Equipment:}
+\begin{multicols}{2}
+\begin{enumerate}
+\item Mechanical black box
+\item Photogate (6 pcs.)
+\item Board for the photogates
+\item Female--female wires for the photogates
+\item Power supply for the photogates
+\item Oscilloscope
+\item BNC--banana cable
+\item Stand
+\item Clamp (7 pcs.)
+\item Boss head for fixing the clamp (7 pcs.)
+\item Fixed pulley with mount (2 pcs.) (one of the pulleys is fixed on the small table)
+\item Small table on an anti-vibration mat (rubber sheet).
+\item Spirit level
+\item Cylindrical stand for the black box (fixed on the small table)
+\item Thread (additional thread may be given on request)
+\item Scissors
+\item Anchor weight of mass $40~\text{g}$
+\item Anchor weight of mass $100~\text{g}$
+\item Slotted disc weight of mass $100~\text{g}$
+\item Masking tape
+\item Ruler $50~\text{cm}$
+\item Vernier caliper
+\item Tape measure
+\item Scales
+\item Nut with a loop (2 pcs.)
+\item Axis for oscillations
+\item G-clamp
+\item Stopwatch
+\end{enumerate}
+\end{multicols}
+
+\noindent\emph{Photogate and photodiode}
+
+\figcap{330pt}{figs/img2.png}{Pin layout on the photogate and the board}
+
+\figcap{230pt}{figs/img3.jpg}{Photogate diagram}
+
+\vspace{4pt}
+The photogate consists of an LED and a photodiode and has three pairs of output pins (see the photo). The pins of the photogate are connected with female--female wires to the corresponding pins on the board for the photogates. The oscilloscope is connected to the ``banana'' outputs of the photogate board, and the power supply is connected to the remaining output. With this connection the LED of the photogate shines bright red, and the oscilloscope records a signal proportional to the intensity of the radiation falling on the photodiode of the photogate.
+
+To carry out the experiment, connect the outputs of all the photogates in parallel and connect one of them to the photogate board as described above. In this configuration the oscilloscope signal is proportional to the total intensity of light on all the photodiodes.
+
+\emph{\textbf{Attention!}} \textbf{Check that the oscilloscope signal changes when the light between the LED and the photodiode is blocked on each of the photogates. If the change is less than 15 mV, contact the person on duty and show this explicitly.}
+
+\figcap{330pt}{figs/img4.png}{Diagram of the black box}
+
+The aim of this experiment is to determine the parameters of the mechanical black box you have been given. The mechanical black box (MBB) is a uniform cylindrical tube. Inside it there is a small mass attached to two springs, as shown in the figure above. Neglect the masses of the springs and their unstretched lengths throughout the experiment. The tube is closed at the ends by identical end caps.
+
+\textbf{There is friction between the small mass and the inner walls of the tube!}
+
+We will use the following notation:
+\begin{itemize}
+\item Mass of the small mass $m$
+\item Mass of the MBB without the small mass $M$
+\item Length of the aluminium tube $L$
+\item All lengths are measured from the edge of the aluminium tube
+\item Coordinate of the small mass relative to the geometric centre of the box $x$
+\item Equilibrium coordinate of the small mass $x_0$. We take the equilibrium position of the small mass to be its position when the MBB is horizontal and the friction force is zero
+\item Spring constants $k_1$ and $k_2$ ($k_1 > k_2$)
+\item Free-fall acceleration $g = 9.8~\text{m/s}^2$
+\end{itemize}
+
+\emph{\textbf{Attention!}}\textbf{ Do not shake or drop the MBB! The small mass may come off the springs! If your MBB looks broken, immediately inform the person in charge of the room!}
+
+\qbox{01}{\begin{minipage}[t]{466pt}\textbf{Do not try to open the MBB! For opening the MBB you will be disqualified and your result for the round will be annulled!}\end{minipage}}{\llap{$-$20}.00}
+
+\qbox{02}{\begin{minipage}[t]{466pt}\textbf{Carefully make sure that your setup is reliable, especially its moving parts! Repairing an MBB may take up to 30 minutes!}\newline
+\textbf{Starting from the second one, each breakage of the MBB incurs a penalty of 1 point!}\end{minipage}}{\llap{$-$1}.00}
+
+\parthead{Part A. Relation between the mass and the position of the small mass (1.7 points)}
+
+\qbox{A0}{Write down the number of the mechanical black box you have been given.}{0.10}
+
+\qbox{A1}{Measure and write down the values of the mass $(M + m)$ and the length $L$ of the MBB.}{0.10}
+
+\qbox{A2}{Describe with the help of drawings a measurement method that makes it possible to obtain the product $m \cdot x_0$ of the mass of the small mass and its equilibrium coordinate.}{0.90}
+
+\qbox{A3}{Determine experimentally the value of $m \cdot x_0$ and estimate its uncertainty.}{0.60}
+
+\parthead{Part B. Mass of the small mass (13.3 points)}
+
+To measure the mass of the small mass, assemble the following setup:
+\begin{enumerate}
+\item Make sure that the small table with the stand stands on the anti-vibration mat.
+\item Place the stand next to the table and fix the clamp with the pulley at its end as shown in the photo.
+\item Using masking tape, firmly fix the MBB on the cylindrical stand. \textbf{The geometric centre of the MBB must coincide with the axis of the stand!}
+\item Fix the thread on the stand and wind several turns of thread into the groove on the stand. \textbf{The thread must not slip on the stand!}
+\item Pass the free end of the thread through the system of pulleys and fix the anchor weight of mass $100~\text{g}$ on it. There must be enough thread for the anchor to touch the floor.
+\item Fix 6 clamps along the whole length of the stand.
+\item Connect the photogates IN PARALLEL. Each next photogate must be connected to the outputs of the previous one: the lowest, 6th, is connected to the 5th, \dots, the 2nd to the 1st. This ensures the parallel connection and correct operation of the circuit. \textbf{Avoid tightening the photogate in the clamp too strongly. Under too much pressure the photogate may break, and you will be disqualified from the round and your work will be annulled!}
+\item Connect the 1st photogate to the photogate board.
+\item Connect the oscilloscope and the power supply to the photogate board. If everything is connected correctly, the LED on each photogate should light up brightly.
+\end{enumerate}
+
+You should get the setup shown in the photo.
+
+Now for the adjustment. \textbf{Adjust the setup as precisely as possible, since the slightest deviation may seriously distort the mass you obtain!}
+\begin{enumerate}
+\item Using the spirit level, screw the legs of the small table so that it is horizontal and stands stably on all 4 legs. \textbf{Any small deviations from horizontality or instability may lead to large vibrations during the experiment!}
+\item Slowly rotating the MBB, move the anchor vertically. Make sure that the thread winds into the special groove. Position the photogates so that the anchor passes freely through them, interrupting the light going from the LED to the photodiode. \textbf{The anchor must not touch the photogates! Be careful: when the anchor is released, the MBB starts to rotate fast!}
+\item Switch on the oscilloscope. Using the single-measurement mode, make sure that the signal changes when the anchor passes through each of the photogates. The change of the signal must be at least $15~\text{mV}$. If the change of the signal is smaller than this value, move the photogate closer to the line of motion of the anchor. \textbf{Make sure that the anchor still does not touch the photogate!}
+\end{enumerate}
+
+\emph{\textbf{Attention!}}
+\begin{itemize}
+\item \textbf{Be extremely careful! During the motion the MBB will spin up to very high speeds! Careless handling of it may lead to injury or damage to the setup!}
+\item \textbf{At any moment there must be enough free space around the MBB for its rotation! Careless release of the weight or tensioning of the thread may cause it to spin up suddenly!}
+\item \textbf{The MBB must be firmly fixed with tape --- the MBB and the stand must move only as a single whole. Poor fixing may lead to terrible consequences!}
+\end{itemize}
+
+\figcap{230pt}{figs/img5.jpg}{Photo of the setup}
+
+\figcap{150pt}{figs/img6.jpg}{The installed photogates}
+
+\figcap{250pt}{figs/img7.jpg}{Fixing of the MBB and the thread in the groove on the stand}
+
+\figcap{330pt}{figs/img8.png}{Diagram of the setup}
+
+Now for the experiment. In this part we use the following notation: $d$ is the length of the anchor, $R$ is the radius of the stand, $h$ is the distance travelled by the anchor, $\omega$ is the angular velocity of rotation of the MBB, $v$ is the speed of the anchor.
+
+\qbox{B0}{Measure and write down the exact masses of the anchors and the disc weight you have been given.}{0.10}
+
+Fix as the anchor the weight of mass $m_0\approx100~\text{g}$. Make sure that when the anchor passes through each photogate, changes in the readings are recorded on the oscilloscope.
+
+\emph{\textbf{Note}}: To change the length of the anchor $d$ you may stick a strip of masking tape to it.
+
+\qbox{B1}{Sketch the typical form of the signal on the oscilloscope when the anchor passes through a photogate. Indicate between which points you will measure the time of passage of the anchor.}{0.60}
+
+\qbox{B2}{Measure the speed of the anchor $v$ for various values of its downward displacement $h$ in the range $[5; 90] ~ \text{cm}$ with a step of $5 ~ \text{cm}$. For each $h$ measure the speed at least 3 times.\newline
+\emph{\textbf{Attention!}} \textbf{After each change in the position of the photogates make sure that the anchor does not touch them during its motion!}}{2.00}
+
+Let us consider the theoretical description of the dependence obtained.
+
+Denote by $\delta$ the distance from the outer edge of the aluminium tube to the centre of mass of the small mass when it is pushed all the way to one of the ends. In all the following parts consider this distance known, $\delta = 60~\text{mm}$.
+
+When the MBB rotates slowly enough, the small mass does not move from its equilibrium position at rest because of the friction between it and the tube. When the MBB rotates fast enough, the small mass rests against the end cap and is located close to the end of the MBB (at the distance $\delta$) because the springs are weak. The transition from the slow regime to the fast one takes a short time and is described by complicated equations, so it will not be studied in this problem.
+
+The mass of the pulleys in this experiment can be neglected. For the further description it is necessary to take into account the friction in the pulleys (the pulleys create a friction torque against the rotation). The dry friction model applies to our system, so it is enough to introduce the coefficient $\alpha=0.8$, the ratio of the thread tensions after and before the system of pulleys.
+
+\phimg[300pt]{figs/img9.png}
+
+Denote: $I_1$ is the moment of inertia of the small mass inside the MBB about the centre of mass of the small mass, $I_B$ is the total moment of inertia of all the rotating bodies, except the small mass itself, about the axes of rotation.
+
+\qbox{B3}{Show that $v^2 = \gamma_1 h$ in the range of slow rotation and $v^2 = \gamma_2 h + b$ in the range of fast rotation.}{0.60}
+
+\qbox{B4}{Express the coefficients $\gamma_1$ and $\gamma_2$ in terms of $m$, $m_{0}$, $x_0$, $L$, $\delta$, $g$, $\alpha,$ $R$, $I_B$ and $I_1$.}{0.80}
+
+\qbox{B5}{Plot a linearised graph of the dependence obtained in question \textbf{B2}. Indicate on the answer sheets the ranges of slow and fast rotation.}{1.20}
+
+In what follows, assume that in the chosen ranges of slow and fast rotation the theory obtained in questions \textbf{B3--B4} is valid, and also that these ranges are the same for different anchor masses.
+
+Fix the anchor of mass $m_{01} \approx 40~\text{g}$ on the setup. The anchor has different dimensions, so make sure that the anchor does not touch the photogates during its motion.
+
+\qbox{B6}{Carry out similar measurements for the new anchor. Vary $h$ in the range $h\in[5;90]~\text{cm}$ with a step of $5~\text{cm}$. For each $h$ measure the speed at least 3 times.}{2.00}
+
+\qbox{B7}{Plot a linearised graph. Underline on the answer sheets the type of rotation that is better studied with the help of the dependence obtained.}{1.00}
+
+Take the anchor of mass about $100~\text{g}$ and add the disc weight of mass $100~\text{g}$ to it. We denote the mass of the resulting anchor by $m_{02} \approx 200~\text{g}$. Again make sure that the anchor passes freely through the photogates.
+
+\qbox{B8}{Carry out similar measurements for the last anchor. Vary $h$ in the range $h\in[5;90]~\text{cm}$ with a step of $5~\text{cm}$. For each $h$ measure the speed at least 3 times.}{2.00}
+
+\qbox{B9}{Plot a linearised graph. Circle on the answer sheets the type of rotation that is better studied with the help of the dependence obtained.}{1.00}
+
+\qbox{B10}{Using the results of questions \textbf{B4}, \textbf{B7}, \textbf{B9}, obtain an expression for the mass $m$ of the small mass. Express the answer in terms of $m_{01}$, the mass of the light anchor, $m_{02}$, the mass of the heavy anchor, $L$, $\delta$, $R$, $\alpha$, $m \cdot x_0$, $g$, $\gamma_1$, $\gamma_2$.}{0.80}
+
+\qbox{B11}{Calculate the values of $m$ and $x_0$ and estimate their uncertainties.}{1.20}
+
+\parthead{Part C. Spring constants (5.0 points)}
+
+\emph{\textbf{Attention!}}\textbf{ It is forbidden to unscrew the hexagonal nuts that are initially screwed on the ends of the MBB!}
+
+In this part we carry out two experiments, suspending the MBB as a rigid pendulum by different ends, as shown in the figure. Screw the nuts with loops onto both ends of the MBB and fix it as a rigid pendulum.
+
+\phimg[200pt]{figs/img10.png}
+
+\figcap{330pt}{figs/img11.jpg}{The MBB with the loops screwed on}
+
+Here $D$ is the distance from the axis of oscillation to the upper edge of the aluminium tube (see the figure above).
+
+Denote by $I_0$ the moment of inertia of the MBB without the small mass about the axis of oscillation.
+
+\qbox{C0}{Measure and write down the distance $D$.}{0.10}
+
+\qbox{C1}{Write down the expression for the effective spring constant $k$ of this system of springs in terms of $k_1$ and $k_2$.}{0.50}
+
+\qbox{C2}{Measure the periods $T_1$ of oscillation of the MBB as a pendulum in the first position (on the left in the figure) and $T_2$ in the second position (on the right in the figure).\newline
+\emph{\textbf{Attention!}} Carry out the measurements with the \textbf{maximum} possible accuracy, since this is important for obtaining an accurate result.}{1.20}
+
+Denote by $\Delta x = \left| x - x_0\right|$ the deviation of the centre of mass of the small mass from the equilibrium position with coordinate $x_0$.
+
+\qbox{C3}{Express the periods of oscillation $T_1$ and $T_2$ in terms of $M$, $m$, $L$, $D$, $x_0$, $\Delta x$, $g$, $I_0$ and $I_1$.}{0.80}
+
+\qbox{C4}{Eliminating the moment of inertia $I_0$ from the expressions obtained in the previous question, obtain an expression for $\Delta x$. Calculate the numerical value of $\Delta x$ and estimate its uncertainty.}{1.40}
+
+\qbox{C5}{Write down the expression for the effective spring constant $k$ in terms of $m$, $g$, $\Delta x$. Calculate the numerical value of $k$ and estimate its uncertainty.}{0.20}
+
+\qbox{C6}{Using the results of Parts \textbf{B} and \textbf{C}, calculate the values of $k_1$, $k_2$ and estimate their uncertainties.}{0.80}
+
+\end{document}

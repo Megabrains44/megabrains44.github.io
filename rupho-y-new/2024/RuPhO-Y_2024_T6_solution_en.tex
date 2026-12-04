@@ -1,0 +1,327 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Anti-Reflection Coating of Optics}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Fresnel formulas (3.2 points)}
+\qbox{A1}{Let a plane electromagnetic wave with electric field amplitude $E$ propagate in a substance with refractive index $n$. Express the amplitude $H$ of the magnetic field oscillations in this wave in terms of $E$, $n$, and the magnetic and electric constants $\mu_0$ and $\varepsilon_0$ respectively.}{0.3}
+In a plane electromagnetic wave the volume energy densities of the electric and magnetic fields are equal, therefore:
+\[w_M=\cfrac{\mu_0\mu H^2}{2}=w_E=\cfrac{\varepsilon_0\varepsilon E^2}{2}{.}\]For the phase velocity of the wave we have:
+\[v=\cfrac{c}{n}=\cfrac{1}{\sqrt{\mu_0\varepsilon_0\mu\varepsilon}}\Rightarrow n=\sqrt{\mu\varepsilon}{.}\]
+
+Since $\mu=1$, for $H$ we have:
+
+\ans{\[H=nE\sqrt{\cfrac{\varepsilon_0}{\mu_0}}{.}\]}
+
+\qbox{A2}{Which 4 boundary conditions on the electric and magnetic fields hold at the interface between the media? Write them on the answer sheets in any form convenient for you.}{0.4}
+From Gauss's theorem for the magnetic induction it follows that:
+
+\ans{\[B_{n1}=B_{n2}{.}\]}
+
+Since there are no free charges at the interface, from Gauss's theorem for the electric displacement vector it follows that:
+
+\ans{\[D_{n1}=D_{n2}{.}\]}
+
+From the circulation theorem for the electric field strength it follows that:
+
+\ans{\[E_{\tau 1}=E_{\tau 2}{.}\]}
+
+Since there are no external currents at the interface, from the circulation theorem for the magnetic field strength it follows that:
+
+\ans{\[H_{\tau 1}=H_{\tau 2}{.}\]}
+
+\qbox{A3}{All boundary conditions that hold at the interface between two media must be satisfied at each of its points at any moment of time. Based on this, prove the following equalities:
+\[
+\omega_r=\omega_t=\omega\qquad\theta_r=\theta\qquad n_2\sin\theta_t=n_1\sin\theta.
+\]\vspace{-14pt}}{0.4}
+Each of the fields in medium $1$ is the sum of the fields in the incident and reflected waves, and the field in medium $2$ is the field of the transmitted wave. Then each of the boundary conditions has the form:
+\[Ae^{i(\omega t-\vec{k}\vec{r})}+Be^{i(\omega_rt-\vec{k}_r\vec{r})}=Ce^{i(\omega_tt-\vec{k}_t\vec{r})}{.}\]These conditions must hold at any moment of time, which implies the relations:
+\[\omega_r=\omega_t=\omega{.}\]These conditions must also hold at any point of the interface. Let $x$ be the axis directed to the right in Fig.\,1 and Fig.\,2. Then, for the boundary conditions to hold at any point of the interface between the two media, the following relations must hold:
+\[k_{rx}=k_{tx}=k_x{.}\]The wave number is defined by the relation:
+\[k=\cfrac{\omega}{v}=\cfrac{\omega n}{c}{.}\]Hence we obtain:
+\[k_x=\cfrac{\omega n_1\sin\theta}{c}=k_{rx}=\cfrac{\omega n_1\sin\theta_r}{c}=k_{tx}=\cfrac{\omega n_2\sin\theta_t}{c}{.}\]This implies the relations:
+\[\theta=\theta_r\qquad n_1\sin\theta=n_2\sin\theta_t{.}\]
+
+\qbox{A4}{Obtain expressions for the complex reflection and transmission coefficients $r_s$ and $t_s$ respectively in the case of an $s$-polarized wave. Express the answers in terms of $n_1$, $n_2$, $\theta$ and $\theta_t$. The expressions for $r_s$ and $t_s$ are called the Fresnel formulas for an $s$-polarized wave.}{0.5}
+We write the boundary condition for the tangential component of the electric field strength:
+\[E_{\tau 1}=E_0(1+r_s)=E_{\tau 2}=E_0t_s\Rightarrow 1+r_s=t_s{.}\]We write the boundary condition for the tangential component of the magnetic field strength:
+\[H_{\tau 1}=n_1\sqrt{\varepsilon_0/\mu_0}(1-r_s)\cos\theta=H_{\tau 2}=n_2\sqrt{\varepsilon_0/\mu_0}t_s\cos\theta_t\Rightarrow n_1(1-r_s)\cos\theta=n_2t_s\cos\theta_t{.}\]Hence we find:
+
+\ans{\[r_s=\cfrac{n_1\cos\theta-n_2\cos\theta_t}{n_1\cos\theta+n_2\cos\theta_t}\qquad t_s=\cfrac{2n_1\cos\theta}{n_1\cos\theta+n_2\cos\theta_t}{.}\]}
+
+\qbox{A5}{Obtain expressions for the coefficients $r_p$ and $t_p$ in the case of a $p$-polarized wave. Express the answers in terms of $n_1$, $n_2$, $\theta$ and $\theta_t$. The expressions for $r_p$ and $t_p$ are called the Fresnel formulas for a $p$-polarized wave.}{0.5}
+We write the boundary condition for the tangential component of the electric field strength:
+\[E_{\tau 1}=E_0(1-r_p)\cos\theta=E_{\tau 2}=E_0t_p\cos\theta_t\Rightarrow (1-r_p)\cos\theta=t_p\cos\theta_t{.}\]We write the boundary condition for the tangential component of the magnetic field strength:
+\[H_{\tau 1}=n_1\sqrt{\varepsilon_0/\mu_0}(1+r_p)=H_{\tau 2}=n_2\sqrt{\varepsilon_0/\mu_0}t_p\Rightarrow n_1(1+r_p)=n_2t_p{.}\]Hence we find:
+\[r_p=\cfrac{n_2\cos\theta-n_1\cos\theta_t}{n_2\cos\theta+n_1\cos\theta_t}\qquad t_p=\cfrac{2n_1\cos\theta}{n_2\cos\theta+n_1\cos\theta_p}{.}\]
+
+\qbox{A6}{Determine $\cos\theta_t$. Express the answer in terms of $n_1$, $n_2$ and $\theta$.}{0.3}
+We introduce the $z$ axis directed vertically downward. Then at an arbitrary point of space:
+\[E_t\sim \exp\left(i\left(\omega t-\vec{k}_t\vec{r}\right)\right)=\exp\left(i\left(\omega t-k_{tx}x-k_{tz}z\right)\right){.}\]Consider the term $-ik_{tz}$:
+\[-ik_{tz}z=-ik_tz\cos\theta_t{.}\]For $\cos\theta_t$ we have:
+\[\cos\theta_t=\pm\sqrt{1-\cfrac{n^2_1\sin^2\theta}{n^2_2}}=\pm \cfrac{i\sqrt{n^2_1\sin^2\theta-n^2_2}}{n_2}{.}\]Decay of the wave amplitude corresponds to the sign $-$, therefore:
+
+\ans{\[\cos\theta_t=- \cfrac{i\sqrt{n^2_1\sin^2\theta-n^2_2}}{n_2}{.}\]}
+
+\qbox{A7}{The expressions for $r_s$ and $r_p$ can be represented in the following form:
+\[
+r_s=A_se^{i\delta_p}\qquad r_p=A_pe^{i\delta_p}.
+\]
+Determine $A_s$, $A_p$, $\delta_s$ and $\delta_p$. Express the answers in terms of $n_1$, $n_2$ and $\theta$.}{0.4}
+Taking into account the expression for $\cos\theta_t$ under total reflection, the expressions for $r_s$ and $r_p$ take the form:
+\[r_s=\cfrac{n_1\cos\theta+i\sqrt{n_1\sin^2\theta-n^2_2}}{n^2_1\cos\theta-i\sqrt{n^2_1\sin^2\theta-n^2_2}}\qquad r_p=\cfrac{n_2\cos\theta+\cfrac{in_1\sqrt{n^2_1\sin^2\theta-n^2_2}}{n_2}}{n_2\cos\theta-\cfrac{in_1\sqrt{n^2_1\sin^2\theta-n^2_2}}{n_2}}{.}\]The moduli of $r_s$ and $r_p$ are equal to unity because the moduli of the real and imaginary parts of the numerators and denominators are equal. Then their exponential form is as follows:
+\[r_s=\exp\left(2i\arctan\left(\cfrac{\sqrt{\sin^2\theta-(n_2/n_1)^2}}{\cos\theta}\right)\right){.}\]\[r_p=\exp\left(2i\arctan\left(\cfrac{(n_1/n_2)^2\sqrt{\sin^2\theta-(n_2/n_1)^2}}{\cos\theta}\right)\right){.}\]Thus:
+
+\ans{\[A_s=1\qquad A_p=1{.}\]\[\delta_s=2\arctan\left(\cfrac{\sqrt{\sin^2\theta-(n_2/n_1)^2}}{\cos\theta}\right)\qquad \delta_p=2\arctan\left(\cfrac{(n_1/n_2)^2\sqrt{\sin^2\theta-(n_2/n_1)^2}}{\cos\theta}\right){.}\]}
+
+\qbox{A8}{Determine $\delta$. Express the answer as a single inverse trigonometric function of $\theta$ and $n_{21}=n_2/n_1$.}{0.4}
+We use the formula for the tangent of a difference:
+\[\tan(\alpha-\beta)=\cfrac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}{.}\]Hence:
+\[\tan(\delta/2)=\cfrac{\tan(\delta_p/2)-\tan(\delta_s/2)}{1+\tan(\delta_p/2)\tan(\delta_s/2)}=\cfrac{\sqrt{\sin^2\theta-n^2_{21}}(n^{-2}_{21}-1)}{\cos\theta\left(1+\cfrac{(\sin^2\theta-n^2_{21})n^{-2}_{21}}{\cos^2\theta}\right)}{.}\]We transform the obtained expression:
+\[\tan(\delta/2)=\cfrac{\cos\theta\sqrt{\sin^2\theta-n^2_{21}}(n^{-2}_{21}-1)}{\sin^2\theta(n^{-2}_{21}-1)}=\cfrac{\cos\theta\sqrt{\sin^2\theta-n^2_{21}}}{\sin^2\theta}{.}\]Thus:
+
+\ans{\[\delta=2\arctan\left(\cfrac{\cos\theta\sqrt{\sin^2\theta-n^2_{21}}}{\sin^2\theta}\right){.}\]}
+
+\parthead{Part B. Fresnel and Mooney rhombs (1.5 points)}
+\qbox{B1}{For what values of the acute angle $\alpha$ of the Fresnel rhomb will the electromagnetic wave undergo total reflection from the faces $BC$ and $AD$ of the Fresnel rhomb? Express the answer in terms of $n$ and calculate it in degrees to four significant figures.}{0.1}
+The angle of incidence on the faces $BC$ and $AD$ is equal to $\alpha$, therefore the following condition must hold:
+\[n\sin\alpha\leq 1{.}\]Thus:
+
+\ans{\[\alpha\in[\arcsin(1/n){;}~\pi/2)=[41{.}47^{\circ}{;}~90^{\circ}){.}\]}
+
+\qbox{B2}{For what values of the angle $\alpha=\alpha'$ can circular polarization be obtained from linear polarization with the Fresnel rhomb? Express the answers in terms of $n$ and calculate them in degrees to four significant figures.}{0.4}
+At each total reflection a phase shift equal to $\pi/4$ arises between the $p$-polarization and the $s$-polarization, therefore:
+\[\tan(\delta/2)=\tan(\pi/8)=\sqrt{\cfrac{1-\cos\delta}{1+\cos\delta}}=\sqrt{\cfrac{\sqrt{2}-1}{\sqrt{2}+1}}=\sqrt{2}-1{.}\]Thus:
+\[\sqrt{2}-1=\cfrac{\cos\alpha'\sqrt{\sin^2\alpha'-(1/n)^2}}{\sin^2\alpha'}{.}\]Hence:
+\[\sin^4\alpha'(4-2\sqrt{2})-\sin^2\alpha'(1+(1/n)^2)+(1/n)^2=0\]Solving the quadratic equation, we obtain:
+\[\alpha'=\arcsin\sqrt{\cfrac{1+(1/n)^2\pm\sqrt{(1+(1/n)^2)^2-4(1/n)^2(4-2\sqrt{2})}}{8-4\sqrt{2}}}\approx 48{.}62^{\circ}{,}~54{.}62^{\circ}{.}\]Note that both angles satisfy the condition obtained in question $\mathrm{B1}$ and are suitable.
+
+\ans{\[\alpha'=\arcsin\sqrt{\cfrac{1+(1/n)^2\pm\sqrt{(1+(1/n)^2)^2-4(1/n)^2(4-2\sqrt{2})}}{8-4\sqrt{2}}}\approx 48{.}62^{\circ}{,}~54{.}62^{\circ}{.}\]}
+
+\qbox{B3}{Let a light beam be incident on the Fresnel rhomb over the whole area of the face $AB$. The angle $\alpha=\alpha'$. For what values of $BC/AB$ does the Fresnel rhomb convert the whole beam (all rays that entered the Fresnel rhomb through face $AB$ undergo two total reflections)? Calculate the answer to three significant figures.}{0.3}
+We use the unfolding method.
+
+The Fresnel rhomb converts the whole beam under the condition:
+\[BC\cos\alpha+AB\cos 2\alpha-AB=0\Rightarrow \cfrac{BC}{AB}=\cfrac{2\sin^2\alpha}{\cos\alpha}{.}\]Thus:
+
+\ans{\[\cfrac{BC}{AB}=\begin{cases} 1{.}70\quad \text{for}\quad \alpha'=48{.}62^{\circ}\\ 2{.}30\quad \text{for}\quad \alpha'=54{.}62^{\circ} \end{cases}\]}
+
+\phimg[375pt]{sfigs/img1.png}
+
+\qbox{B4}{For what values of the angle $\alpha$ of the Mooney rhomb will the electromagnetic wave undergo total reflection from the faces $BC$ and $CD$ of the Fresnel rhomb? Express the answer in terms of $n$ and calculate it in degrees to four significant figures.}{0.1}
+The angle of incidence on the faces $BC$ and $CD$ is equal to $\alpha$, therefore the following condition must hold:
+\[n\sin\alpha\leq 1{.}\]Thus:
+
+\ans{\[\alpha\in[\arcsin(1/n){;}~\pi/2)=[41{.}47^{\circ}{;}~90^{\circ}){.}\]}
+
+\qbox{B5}{For what values of the angle $\alpha=\alpha'$ can circular polarization be obtained from linear polarization with the Mooney rhomb? Express the answers in terms of $n$ and calculate them in degrees to four significant figures.}{0.3}
+Since the number of reflections equals two, the answer to this question coincides with the answer to question $\mathrm{B2}$:
+
+\ans{\[\alpha'=\arcsin\sqrt{\cfrac{1+(1/n)^2\pm\sqrt{(1+(1/n)^2)^2-4(1/n)^2(4-2\sqrt{2})}}{8-4\sqrt{2}}}\approx 48{.}62^{\circ}{,}~54{.}62^{\circ}{.}\]}
+
+\qbox{B6}{Let the angle $\alpha=\alpha'$. Determine the maximum possible value $\gamma$ of the ratio of the cross-sectional area of the beam incident on the face $AB$ to the area of the face $AB$, if the Mooney rhomb converts the whole beam (all rays that entered the Mooney rhomb through face $AB$ undergo two total reflections). Calculate the answer to three significant figures.}{0.3}
+The rays undergo two total reflections each provided that they first hit the face $BC$. Let $E$ be the point of the face $AB$ after passing through which a ray hits point $C$. Then the position of point $E$ is determined by the relation:
+\[BE/BC=BE/AB=\cos\alpha{.}\]For a fixed value of $\alpha$, the maximum ratio of the cross-sectional area of the beam to the area of the face $AB$ is equal to the ratio $BE/AB=\cos\alpha$.
+
+We have:
+
+\phimg[375pt]{sfigs/img2.png}
+
+\ans{\[\gamma_{max}=\begin{cases} 0{.}661\quad \text{for}\quad \alpha'=48{.}62^{\circ}\\ 0{.}579\quad \text{for}\quad \alpha'=54{.}62 \end{cases}\]}
+
+\parthead{Part C. Anti-reflection coating (3.6 points)}
+\qbox{C1}{Show that the following relations hold:
+\[
+r_1'=-r_1\qquad 1-r_1^2=t_1t_1'.
+\]\vspace{-14pt}}{0.3}
+Let $\psi$ be the angle of refraction of the incident wave. Then $\psi$ is equal to the angle of incidence of the wave with wave vector $\vec{k'}$ on the interface between the media with refractive indices $n_1$ and $n$, and the angle of refraction is equal to $\theta$.
+
+In the case of $s$-polarization we have:
+\[r_{1s}=\cfrac{n_1\cos\theta-n\cos\psi}{n_1\cos\theta+n\cos\psi}\qquad r'_{1s}=\cfrac{n\cos\psi-n_1\cos\theta}{n_1\cos\theta+n\cos\psi}{.}\]In the case of $p$-polarization we have:
+\[r_{1p}=\cfrac{n\cos\theta-n_1\cos\psi}{n\cos\theta+n_1\cos\psi}\qquad r'_{1p}=\cfrac{n_1\cos\psi-n\cos\theta}{n\cos\theta+n_1\cos\psi}{.}\]Thus, in both cases the equality $r'_1=-r_1$ holds.
+
+We determine $t'_1$ for both polarizations:
+\[t'_{1s}=\cfrac{2n\cos\psi}{n_1\cos\theta+n\cos\psi}\qquad t'_{1p}=\cfrac{2n\cos\psi}{n_1\cos\psi+n\cos\theta}{.}\]For $t_{1s}$ and $t_{1s}$ we have:
+\[t_{1s}=\cfrac{2n_1\cos\theta}{n_1\cos\theta+n\cos\psi}\qquad t_{1p}=\cfrac{2n_1\cos\theta}{n\cos\theta+n_1\cos\psi}{.}\]Hence:
+\[1-r^2_{1s}=\cfrac{4nn_1\cos\theta\cos\psi}{(n_1\cos\theta+n\cos\psi)^2}=\cfrac{2n_1\cos\theta}{n_1\cos\theta+n\cos\psi}\cdot\cfrac{2n\cos\psi}{n_1\cos\theta+n\cos\psi}=t_{1s}t'_{1s}{.}\]\[1-r^2_{1p}=\cfrac{4nn_1\cos\theta\cos\psi}{(n\cos\theta+n_1\cos\psi)^2}=\cfrac{2n_1\cos\theta}{n\cos\theta+n_1\cos\psi}\cdot\cfrac{2n\cos\psi}{n\cos\theta+n_1\cos\psi}=t_{1p}t'_{1p}{.}\]Thus, the equality $1-r^2_1=t_1t'_1$ holds.
+
+\qbox{C2}{Express $E_r$ and $E$ in terms of $E_1$, $E'$, $r_1$, $r_1'$, $t_1$ and $t_1'$.}{0.6}
+If the wave with electric field strength $E'$ were absent, the complex amplitudes $E^{(1)}_r$ and $E^{(1)}$ would be as follows:
+\[E^{(1)}_r=r_1E_1\qquad E^{(1)}=t_1E_1{.}\]If the wave with electric field strength $E_1$ were absent, the complex amplitudes $E^{(2)}_r$ and $E^{(2)}$ would be as follows:
+\[E^{(2)}_r=r'_1E'\qquad E^{(2)}=t'_1E'{.}\]The resulting complex amplitudes of the electric field strengths are found from the superposition principle:
+
+\ans{\[E_r=r_1E_1+t'_1E'\qquad E=t_1E_1+r'_1E'{.}\]}
+
+\qbox{C3}{Reasoning similarly to question \textbf{C2}, express $E'$ and $E_t$ in terms of $E$, $r_2$ and $t_2'$, $n_1$, $n_2$, $n$, $k$, $d$ and $\theta$. Take into account that the complex amplitudes of the electric fields at point $O'$ are shifted in phase relative to the corresponding complex amplitudes at point $O$.}{0.6}
+Since point $O'$ is displaced relative to point $O$, the complex amplitudes $E_{O'}$, $E'_{O'}$ and $E_{O't}$ of the electric field strengths in the waves with wave vectors $\vec{k'}$, $\vec{k}$ and $\vec{k}_t$ are shifted in phase relative to $E$, $E'$ and $E_t$.
+
+Considering the wave with wave vector $\vec{k}'$ as the reflected wave of the wave with wave vector $\vec{k}$, we obtain:
+\[r_2Ee^{-ikd\cos\psi}=E'e^{ikd\cos\psi}{.}\]Similarly, considering the wave with wave vector $\vec{k}_t$ as the transmitted wave of the wave with wave vector $\vec{k}$, we obtain:
+\[t_2Ee^{-ikd\cos\psi}=E_te^{-ik_td\cos\varphi}{,}\]where $\varphi$ is the angle of refraction of the wave with wave vector $\vec{k}$.
+
+We write the expressions for $\cos\varphi$ and $\cos\psi$:
+\[\cos\psi=\cfrac{\sqrt{n^2-n^2_1\sin^2\theta}}{n}\qquad \cos\varphi=\cfrac{\sqrt{n^2_2-n^2_1\sin^2\theta}}{n_2}{.}\]We also take into account the relation:
+\[k_t=\cfrac{kn_2}{n}{.}\]Finally:
+
+\ans{\[E'=r_2E\exp\left(-\cfrac{2ikd\sqrt{n^2-n^2_1\sin^2\theta}}{n}\right)\]\[E_t=t_2E\exp\left(\cfrac{ikd\left(\sqrt{n^2_2-n^2_1\sin^2\theta}-\sqrt{n^2-n^2_1\sin^2\theta}\right)}{n}\right){.}\]}
+
+\qbox{C4}{Using the results of questions \textbf{C1--C3}, determine the reflection coefficient $r=E_r/E_1$. Express the answer in terms of $r_1$, $r_2$, $n_1$, $n$, $k$, $d$ and $\theta$.}{0.6}
+For the time being we will write the expression for $E'$ in terms of $E$ in the following form:
+\[E'=r_2Ee^{-i\Delta}{.}\]We express $E$ in terms of $E_1$:
+\[E=t_1E_1+r'_1E'=t_1E_1+Er'_1r_2e^{-i\Delta}\Rightarrow E=\cfrac{t_1E_1}{1-r'_1r_2e^{-i\Delta}}=\cfrac{t_1E_1}{1+r_1r_2e^{-i\Delta}}{.}\]We use the expression for $E_r$:
+\[E_r=r_1E_1+t'_1E'=r_1E_1+\cfrac{E_1t_1t'_1r_2e^{-i\Delta}}{1+r_1r_2e^{-i\Delta}}=E_1\left(r_1+\cfrac{r_2(1-r^2_1)e^{-i\Delta}}{1+r_1r_2e^{-i\Delta}}\right){.}\]Thus:
+\[r=\cfrac{r_1+r_2e^{-i\Delta}}{1+r_1r_2e^{-i\Delta}}\]Substituting $\Delta$, we find:
+
+\ans{\[r=\cfrac{r_1+r_2\exp\left(-\cfrac{2ikd\sqrt{n^2-n^2_1\sin^2\theta}}{n}\right)}{1+r_1r_2\exp\left(-\cfrac{2ikd\sqrt{n^2-n^2_1\sin^2\theta}}{n}\right)}{.}\]}
+
+\qbox{C5}{For what value of the plate thickness $d$ can the reflection coefficient vanish? Express the answer in terms of $\lambda_1$, $n_1$ and $n$.}{0.7}
+At normal incidence the $s$-polarization and the $p$-polarization are equivalent to each other, so we will consider only the $s$-polarized wave.
+
+The reflection coefficients $r_1$ and $r_2$ are real, therefore for the reflection coefficient to vanish the quantity $e^{-i\Delta}$ must be real. This is possible when:
+\[2kd=\pi N\Rightarrow d=\cfrac{\lambda N}{4}{.}\]We relate the quantities $\lambda$ and $\lambda_1$:
+\[\lambda=vT=\cfrac{2\pi c}{\omega n}\Rightarrow \lambda_1n_1=\lambda n{.}\]
+
+\ans{Thus:
+\[d=\cfrac{\lambda_1n_1N}{4n}{.}\]}
+
+\qbox{C6}{For what values of the refractive index $n$ of the plate can the reflection coefficient vanish? Express the answer in terms of $n_1$ and $n_2$.}{0.8}
+We analyze the case of odd $N$:
+\[r_1-r_2=0\Rightarrow r_1=\cfrac{n_1-n}{n_1+n}=r_2=\cfrac{n-n_2}{n+n_2}{,}\]whence:
+\[n_1n+n_1n_2-n^2-n_2n=n_1n-n_1n_2+n^2-nn_2\Rightarrow n=\sqrt{n_1n_2}\]We analyze the case of even $N$:
+\[r_1+r_2=0\Rightarrow n_1n+n_1n_2-n^2-n_2n=-n_1n+n_1n_2-n^2+nn_2\Rightarrow n=0{.}\]Thus, only the case of odd $N$ is possible, and in fact the quantity $d$ can take only the following values:
+\[d=\cfrac{\lambda(1+2m)}{4}\sqrt{\cfrac{n_1}{n_2}}{.}\]Finally:
+
+\ans{\[n=\sqrt{n_1n_2}\]}
+
+\parthead{Part D. Optical tweezers (1.7 points)}
+\qbox{D1}{What is the refractive index $n'$ of the anti-reflection coating? Express the answer in terms of $n$.}{0.2}
+We use the result of question $\mathrm{C6}$:
+
+\ans{\[n'=\sqrt{n}{.}\]}
+
+\qbox{D2}{What is the focal length $f$ of the lens? Express the answer in terms of $R$ and $n$}{0.5}
+We derive the expression for the focal length of a biconvex lens with radii of curvature of the surfaces $R_1$ and $R_2$, made of a substance with refractive index $n$.
+
+We use the principle of tautochronism in the paraxial approximation:
+\[l_{\text{opt}}=nh+f=\cfrac{r^2}{2R_1}+n\left(h-\cfrac{r^2}{2R_1}-\cfrac{r^2}{2R_2}\right)+\cfrac{r^2}{2R_2}+f+\cfrac{r^2}{2f}{.}\]From the independence of $r$ we obtain:
+\[\cfrac{1}{f}=(n-1)\left(\cfrac{1}{R_1}+\cfrac{1}{R_2}\right){.}\]Since $R_1=R_2=R$:
+
+\phimg[375pt]{sfigs/img3.png}
+
+\ans{\[f=\cfrac{R}{2(n-1)}{.}\]}
+
+\qbox{D3}{Determine the force $F$ acting on the lens. Express the answer in terms of $I_0$, $r$, $R$, $n$ and $c$.}{1.0}
+The force acting on the lens arises from the rotation of the wavefront after passing through the lens.
+
+Let $p_{x0}$ and $p_x$ be the projections of the photon momentum on the $x$ axis before and after passing through the lens. Then the momentum $\Delta{p}_x$ transferred by a photon to the lens is:
+\[\Delta{p}_x=p_{x0}-p_x{.}\]Let the wave be incident on the lens at a distance $\rho$ from its axis. After passing through the lens the wavefront rotates by an angle $\varphi\approx \rho/f$, therefore we have:
+\[\Delta{p}_x(\rho)=p_{x0}(1-\cos\varphi)\approx\cfrac{p_{x0}\rho^2}{2f^2}{.}\]Let $n$ be the concentration of photons in the beam incident on the lens, and $E$ the energy of one photon. Then the force acting on a ring with inner and outer radii $\rho$ and $\rho+d\rho$ is:
+\[dF_x=n_0c\cdot 2\pi \rho d\rho\cdot \Delta{p}_x(\rho)=\cfrac{\pi n_0p_{x0}c}{f^2}\cdot \rho^3d\rho=\cfrac{\pi n_0E}{f^2}\cdot \rho^3d\rho{.}\]Since $I_0=n_0cE$:
+\[F_x=\cfrac{\pi I_0}{f^2c}\int\limits_{0}^r\rho^3d\rho=\cfrac{\pi I_0r^4}{4f^2c}{.}\]Substituting $f$, we obtain:
+
+\ans{\[F=\cfrac{\pi r^4I_0(n-1)^2}{R^2c}{.}\]}
+
+\end{document}

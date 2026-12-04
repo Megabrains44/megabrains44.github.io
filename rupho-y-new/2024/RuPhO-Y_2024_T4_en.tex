@@ -1,0 +1,199 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Thermodynamics of Ferroelectrics}
+\end{center}
+\vspace{13.4pt}
+
+\noindent\begin{minipage}[t]{0.58\textwidth}
+\hspace*{15pt}Ferroelectrics are substances which, at sufficiently low temperature, have a non-zero electric polarization at zero external electric field. In this respect ferroelectrics are analogous to ferromagnets, which have a non-zero magnetic moment without an applied magnetic field.
+
+\hspace*{15pt}This problem considers the thermodynamic properties of ferroelectrics, in particular the change of temperature when the electric field changes (the so-called electrocaloric effect). This effect makes it possible to use ferroelectric films for cooling a surface (see the figure).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}\centering
+\includegraphics[width=180pt]{figs/img1.png}
+\end{minipage}
+
+\vspace{6pt}
+The state of a ferroelectric is characterized by the polarization $\vec{P}$ (the dipole moment per unit volume of its substance), and also by the electric displacement vector $\vec{D}$ and the electric field strength $\vec{E}$. Throughout the problem we consider a flat sample of a ferroelectric whose polarization is uniform and always directed along one and the same axis, so instead of vectors we can use the scalar quantities $P$, $D$, $E$, their projections on this axis.
+
+Consider it known that the change in the volume density of electric energy (which includes the energy of the electric field and the energy of the polarized substance) has the form
+\[dw = E d D.\]We will consider a ferroelectric of constant volume $V$, so that it does no mechanical work. Then the change in its internal energy is given by the expression
+\[dU = \delta Q + V E dD,\]where $\delta Q$ is the heat supplied in the process.
+
+\vspace{4pt}
+\noindent\textbf{Mathematical supplement}
+
+Consider a function of two variables $f(x,y)$. A partial derivative of the function is the derivative of this function with respect to one of its arguments with the second argument fixed. In calculations in thermodynamics it is important to remember not only with respect to which variable the differentiation is carried out, but also which quantity remains constant. This quantity is denoted by a subscript. Thus the partial derivative of the function $f$ with respect to $x$ at fixed $y$ is denoted as
+\[\left( \frac{\partial f}{\partial x}\right)_y.\]
+
+The value of the derivative depends on which quantity remains constant. As an example, consider some amount of an ideal monatomic gas whose pressure is a function of volume and pressure. Then the derivatives of pressure with respect to volume at constant temperature and at constant entropy $S$ (i.e.\ in an adiabatic process) will differ:
+\[\left(\frac{ \partial p}{\partial V}\right)_T \neq \left(\frac{ \partial p}{\partial V}\right)_S .\]
+
+Let some quantity $z = z(x,y)$ be a function of two others. From this equation one can express the quantities $x = x(y,z)$ and $y = y(x,z)$. We will assume that such an expression is unique. Then the following relation between the partial derivatives holds:
+\[\left( \frac{\partial x}{\partial y}\right)_z \left( \frac{\partial y}{\partial z}\right)_x \left( \frac{\partial z}{\partial x}\right)_y = -1. \tag{1} \]
+
+Note also that when differentiating with the same variables fixed, the following equality holds:
+\[\left( \frac{\partial x}{\partial y}\right)_z = \frac{1}{\left( {\partial y}/{\partial x}\right)_z}.\]
+
+\parthead{Part A. Electrocaloric effect in ferroelectrics (5.5 points)}
+\noindent In this part the effect of the change of temperature of a ferroelectric under the action of an electric field is studied from purely thermodynamic considerations.
+
+\qbox{A1}{Consider one mole of an ideal gas. Taking its pressure $p$, volume $V$ and temperature $T$ as the three quantities $x$, $y$, $z$, check identity (1).}{0.50}
+
+From now on in this part we will consider a sample of a ferroelectric in the form of a thin plate placed between the plates of a parallel-plate capacitor. The volume of the ferroelectric $V$ can be considered constant, so its state is characterized by the polarization $P$ and the temperature $T$. The ferroelectric can be acted upon by supplying or removing heat or by applying a voltage (thereby creating an electric field).
+
+\phimg[110pt]{figs/img2.png}
+
+\qbox{A2}{Let a cycle be performed on the ferroelectric (see the figure) in the coordinates $E$, $P$. Determine the total amount of heat received by the ferroelectric per cycle. Express the answer in terms of $E_1$, $E_2$, $P_1$, $P_2$, $V$.}{0.70}
+
+\phimg[115pt]{figs/img3.png}
+
+\qbox{A3}{Now consider the cycle ABCD (see the figure), which has the form of an infinitesimal parallelogram. Indicate the direction of traversal of the cycle for which the amount of heat received by the ferroelectric per cycle is positive. Justify your answer.}{0.40}
+
+\vspace{6pt}
+The following parts of the problem are devoted to proving the identity
+\[ \left( \frac{\partial S}{\partial E} \right)_T = \left( \frac{\partial P}{\partial T}\right)_E, \tag{2} \]
+where $S$ is the entropy per unit volume of the ferroelectric. To do this, consider the cycle from question $A3$, regarding the sides of the parallelogram as infinitesimal segments of isotherms and adiabats. Which of the segments are isotherms and which are adiabats depends on the parameters of the substance. Since the slope of segment $BC$ is smaller than the slope of $AB$, $BC$ will be an isotherm provided that
+\[\left( \frac{\partial P}{\partial E}\right)_T < \left( \frac{\partial P}{\partial E}\right)_S.\]We will consider different cases. For definiteness, everywhere below we assume that $(\partial P/\partial T)_E < 0$.
+
+\qbox{A4}{Let $BC$ and $AD$ be isotherms, with the temperature of the ferroelectric on segment $BC$ equal to $T_1$, and on segment $AD$ equal to $T_2$, $|T_1 - T_2|\ll T_1$. Express the amount of heat $Q$ received by the ferroelectric over the whole cycle in terms of $V$, $(\partial P/\partial T)_E$ (the derivative of the polarization at constant electric field), $T_1$, $T_2$ and the difference of the electric fields at points $D$ and $A$: $d E = E_D- E_A \approx E_C - E_B$.}{0.50}
+
+\qbox{A5}{Under the conditions of the previous question, find the heat $Q_+$ supplied to the ferroelectric per cycle. Indicate on which of the isotherms heat is supplied, and on which it is removed. Express the answer in terms of $V$, $T_1$, $T_2$, $\Delta E$, $(\partial S/\partial E)_T$ (the derivative of the entropy with respect to the electric field at constant temperature).}{0.50}
+
+\qbox{A6}{Using the formula for the efficiency of the Carnot cycle, as well as the results of $A4$, $A5$, prove relation (2). Assume that the total amount of heat received by the ferroelectric per cycle is equal to the useful work.}{0.30}
+
+Now let the isotherms be the segments $AB$ (temperature $T_1$) and $CD$ (temperature $T_2$).
+
+\qbox{A7}{Express the amount of heat $Q$ received by the ferroelectric over the whole cycle in terms of the volume $V$, the change of the electric field on the isotherm $dE = E_B - E_A \approx E_C - E_D$, the temperatures $T_1$, $T_2$ and the partial derivatives $(\partial E/\partial T)_P$, $(\partial P/\partial E)_T$. Note: you may need to relate the change of the electric field on the isotherm to the change of polarization using a partial derivative at constant temperature.}{0.60}
+
+\qbox{A8}{Using identity (1) for the triple of variables $E$, $P$, $T$, express the heat $Q$ from the previous question in terms of $V$, $T_1$, $T_2$ $dE$ and $(\partial P/\partial T)_E$.}{0.50}
+
+\qbox{A9}{Write down the expression for the heat $Q_+$ supplied in the cycle. Express the answer in terms of $V$, $T_1$, $T_2$, $\Delta E$, $(\partial S/\partial E)_T$ (the derivative of the entropy with respect to the electric field at constant temperature).}{0.50}
+
+\qbox{A10}{Using the results of $A8$, $A9$ and the formula for the efficiency of the Carnot cycle, prove formula (2) for the case under consideration. The definition of useful work is the same as in $A6$.}{0.30}
+
+\qbox{A11}{Using formula (2) (it may be used without proof) and relation (1) for the triple of variables $S$, $T$, $E$, obtain the formula
+\[\left( \frac{\partial T}{\partial E}\right)_S  = - \frac{T}{C_E} \left(\frac{\partial P}{\partial T} \right)_E.\]Here $C_E$ is the heat capacity per unit volume of the ferroelectric at constant electric field
+\[C_E = \left( \frac{\delta Q}{dT}\right)_E.\]This formula shows that the temperature of a ferroelectric can be changed by adiabatically changing the electric field.}{0.70}
+
+\parthead{Part B. Microscopic model of a ferroelectric (4.5 points)}
+\noindent To achieve the strongest effect of changing the temperature of a ferroelectric, one needs to use a substance with a large value of the derivative $\left({\partial P}/{\partial T} \right)_E$. It turns out that this derivative is especially large near the phase transition point. While the temperature of the ferroelectric is above the phase transition temperature, its spontaneous polarization is zero, and when it is below, spontaneous polarization appears.
+
+Consider the following model of a ferroelectric. Let the ferroelectric contain ions of the crystal lattice that are in an effective potential
+\[U(x) = U_0 \left( \frac{a_2}{2} \left( \frac{x}{x_0}\right)^2  - \frac{a_4}{4} \left( \frac{x}{x_0}\right)^4 + \frac{a_6}{6} \left( \frac{x}{x_0}\right)^6\right)\]For simplicity a one-dimensional problem is considered, so the potential depends only on one coordinate of the ion, measured from its equilibrium position. Here $U_0$ is a characteristic energy, $x_0$ is a characteristic displacement of the ion, $a_4 > 0$, $a_6 > 0$ are dimensionless constants characterizing the shape of the potential, and the quantity $a_2 = \alpha (T  - T_c)/T_c$ ($\alpha$ is some coefficient) characterizes the change of the potential with temperature. Depending on the temperature, the potential can acquire additional equilibrium positions. The one actually realized is the stable equilibrium position corresponding to the lowest value of the potential. If the ion is in the equilibrium position with $x = 0$, its contribution to the electric dipole moment of the crystal is zero. If the ion is in an equilibrium position with non-zero $x$, the crystal acquires a spontaneous polarization.
+
+The concentration of ions in the crystal is $n$, and the charge of one ion is $q$. For convenience of calculation you may use the dimensionless variable $y = x/x_0$.
+
+\qbox{B1}{Find the equilibrium positions of the ion in the potential. Express the answer in terms of $x_0$, $a_2$, $a_4$, $a_6$. Find the number of equilibrium positions depending on the value of $a_2$ and indicate which of them are stable.}{1.40}
+
+\qbox{B2}{Determine numerically the value $a_{2c}$ starting from which the minimum possible value of the potential energy corresponds to a non-zero value of $x$. Describe the method used. Use the numerical values $a_4 = 1$, $a_6 = 1$.}{0.70}
+
+\qbox{B3}{Find the dependence of the spontaneous polarization of the ferroelectric $P$ on temperature. Express the answer in terms of $n$, $q$, $x_0$, $a_4$, $a_6$, $\alpha$ and the dimensionless temperature $t = (T- T_c)/T_c$. Assume that, as a result of the interaction, all ions are displaced in the same direction upon polarization.}{0.40}
+
+\qbox{B4}{Using the results of the previous questions, calculate the derivative of the polarization with respect to temperature at zero electric field $(\partial P/\partial T)_{E = 0}$. Express the answer in terms of $n$, $q$, $x_0$, $a_4$, $a_6$, $\alpha$, $t$ and $T_c$. Plot the graph of this derivative versus $t$ and indicate the characteristic points. When calculating the coordinates of the points, use the numerical data from $B2$. The influence on the ions of the ferroelectric's own electric field can be neglected.}{0.70}
+
+\qbox{B5}{Now let a weak external electric field $E$ be applied to the ferroelectric. Then the change in the polarization of the dielectric can be considered linear in the field. Write down the equation from which the equilibrium positions with the electric field switched on can be found. From this equation find the polarizability
+\[\alpha = \left(\frac{\partial P}{\partial E} \right)_{T, E = 0}.\]Express the answer in terms of $n$, $q$, $x_0$, $U_0$, $a_4$, $a_6$, $\alpha$, $t$ and the equilibrium position of the ion $x$ without the electric field. Plot the graph of the polarizability versus the dimensionless temperature $t$ and indicate the characteristic points. When calculating the coordinates of the points, use the numerical data from $B3$.}{1.30}
+
+\end{document}

@@ -1,0 +1,187 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+
+\vspace*{-22.4pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Bitter Magnet}
+\end{center}
+\vspace{8pt}
+
+A Bitter magnet is a type of electromagnet used to create stationary (not pulsed) very strong magnetic fields. It was invented by Francis Bitter in 1933. With such magnets a field with a magnetic induction exceeding 35 T was obtained in 2008, and over the last ten years the result has been improved to 41.5 T.
+
+A Bitter magnet is a stack of discs (inner radius $R_1$, outer radius $R_2$) with a small slit. A voltage $U$ is applied to the faces of the slit, each of which is an equipotential. The conductivity of the material of the disc is $\lambda$. The discs of thickness $h$ are placed practically close to each other (the thickness of the gap between them is $\delta h\ll h$).
+
+For calculations use $R_1=40.0$ mm, $R_2=400$ mm, $h=2.00$ mm. The conductivity of copper is $\lambda=57\cdot10^6~(\mathrm m\cdot\Omega)^{-1}$. The numerical value of the magnetic constant is $\mu_0=4\pi\cdot10^{-7}$ H/m.
+
+\noindent\absfig{62pt}{246pt}{\includegraphics[width=474pt]{figs/f1.png}}\par
+\vspace*{200pt}
+
+\par\vspace{54.70pt}\parthead{Part A. Magnetic field (1.6 points)}
+\noindent In this part of the problem we assume that the magnet is infinitely long.
+
+A constant voltage $U$ is applied to all the discs of the magnet. An electric current with volume density $j(r)$, depending only on the distance $r$ from the axis of the magnet, starts to flow in each disc.
+
+\par\vspace{0.90pt}\qbox{A1}{Find $j(r)$. Express the answer in terms of $r$, $U$ and $\lambda$.}{0.4}
+\par\vspace{0.60pt}\qbox{A2}{Find the total current $I$ flowing through a disc. Express the answer in terms of $U$, $R_1$, $R_2$, $h$ and $\lambda$.}{0.2}
+\par\vspace{0.20pt}\qbox{A3}{Determine the magnetic induction $B_0$ on the axis of the magnet. Express the answer in terms of $I$, $h$ and fundamental physical constants.}{0.4}
+
+In what follows, to calculate the mechanical stresses inside the magnet, we will need the value of the magnetic induction not only in the cavity of the magnet but also inside it (for $R_1\leqslant r\leqslant R_2$).
+
+\par\vspace{0.20pt}\qbox{A4}{Determine the magnetic induction $B(r)$ at a distance $r$ from the axis of the magnet. Consider all possible values of $r$. Express the answer in terms of $B_0$, $r$, $R_1$ and $R_2$.}{0.6}
+
+\newpage
+\vspace*{-17.5pt}\parthead{Part B. Mechanical strength (4.0 points)}
+\noindent\begin{minipage}[t]{345pt}
+Let us again consider the infinite magnet described in Part \textbf{A}. Let the total current through each disc be $I$, and the magnetic induction on the axis of the magnet be $B_0$ (see questions \textbf{A2} and \textbf{A3}). Let us single out a part of a disc of dimensions $r\mathrm d\varphi\cdot\mathrm dr$ and volume $\mathrm dV=h\cdot r\mathrm d\varphi\cdot\mathrm dr$. The Ampère force $f_r(r)\,\mathrm dV$ acts on it.
+\end{minipage}
+\absfig{408pt}{76pt}{\includegraphics[width=137pt]{figs/f2.png}}\par
+
+\par\vspace{3.30pt}\qbox{B1}{Find $f_r(r)$. Express the answer in terms of $I$, $r$, $h$, $R_1$, $R_2$ and fundamental physical constants.}{0.4}
+
+\noindent\begin{minipage}[t]{298pt}
+\setlength{\parindent}{15pt}\indent Under the action of the Ampère force the discs are deformed, so that mechanical stresses arise. For an estimate, we assume that in the radial direction the stress is $\sigma_r=0$. Under this assumption it turns out that the action of the Ampère force is compensated precisely by the tangential mechanical stress (see the figure).
+\end{minipage}
+\absfig{356pt}{182pt}{\includegraphics[width=184pt]{figs/f3.png}}\par
+\vspace*{56pt}
+
+\par\vspace{-0.30pt}\qbox{B2}{Express the tangential mechanical stress $\sigma_\tau(r)$ in terms of $f_r(r)$ and $r$.}{0.2}
+\par\vspace{0.70pt}\qbox{B3}{What is the maximum mechanical stress $\sigma_\text{max}$ in the disc? Express the answer in terms of $B_0$, $R_1$, $R_2$, $h$ and fundamental physical constants.}{0.4}
+\par\vspace{0.20pt}\qbox{B4}{What maximum magnetic induction $B_1$ can be created in the magnet under consideration if the yield strength of copper is 200 MPa? Write down the formula and the numerical value.}{0.3}
+
+Now consider a semi-infinite Bitter magnet. Let $Oz$ be the axis of symmetry of the magnet, the magnet being located in the half-space $z\leqslant0$, and its end face in the plane $z=0$.
+
+\par\vspace{0.70pt}\qbox{B5}{Find the projections of the magnetic induction $B_z$ at the end face of the Bitter magnet and of the magnetic induction $B_z+\mathrm dB_z$ at a small distance $\mathrm dz$ from the end face (on the axis of the magnet). Express the answer in terms of $B_0$, $R_1$, $R_2$, $h$ and $\mathrm dz$.\newline
+Here $B_0$, as before, denotes the magnetic field on the axis of the magnet far from the ends, where the magnet can be considered infinite in both directions (see question \textbf{A2}).}{0.9}
+\par\vspace{-11.20pt}\qbox{B6}{Write down an approximate equation relating $B_r$, $r$ and $B_z'(z)$ (the derivative of the magnetic induction on the axis) in an axisymmetric problem and express $B_r$ from it.}{0.5}
+
+Because of the radial component of the magnetic induction vector, a force appears that acts on the end disc of the Bitter magnet. To determine it, assume that the formula found in answering question \textbf{B6} is applicable over the whole end disc.
+
+\par\vspace{0.10pt}\qbox{B7}{Calculate the total force $F$ acting on the end disc of the Bitter magnet. Express the answer in terms of $B_0$, $R_1$, $R_2$, $h$ and fundamental physical constants. Where is this force directed?}{1.0}
+\par\vspace{0.30pt}\qbox{B8}{Determine the numerical value of the force $F$ for the magnetic induction $B_1$ found in answering question \textbf{B4}.}{0.3}
+
+\newpage
+\vspace*{-17.5pt}\parthead{Part C. Cooling of the magnet (4.4 points)}
+\noindent In this part we again consider the infinite magnet.
+
+Because of the heating effect of the current, the Bitter magnet heats up. Again consider a part of a disc of dimensions $r\mathrm d\varphi\cdot\mathrm dr$ and volume $\mathrm dV=h\cdot r\mathrm d\varphi\cdot\mathrm dr$. Let the power $p(r)\,\mathrm dV$ be released in it.
+
+\par\vspace{1.00pt}\qbox{C1}{Find $p(r)$. Express the answer in terms of $\lambda$, $U$ and $r$.}{0.4}
+
+Consider the scheme of cooling of the magnet. The magnet is washed on the inside and outside by a cooling liquid at the temperature $T_0$. Thanks to this, the temperatures of the surfaces of the magnet remain constant and equal to $T_0$. Let $\varkappa$ be the thermal conductivity of copper, and let the temperature $T(r)$ depend only on the distance from the axis of the magnet.
+
+\par\vspace{0.50pt}\qbox{C2}{To obtain the heat conduction equation in the case of a cylindrically symmetric problem, consider a cylinder of height $H$ and radius $r$. Determine the heat power $P$ passing outwards through its lateral surface. Express the answer in terms of $\varkappa$, $T'(r)$, $r$ and $H$.}{0.3}
+
+\noindent\absfig{182pt}{268pt}{\includegraphics[width=234pt]{figs/f4.png}}\par
+\vspace*{140pt}
+
+\par\vspace{-8.30pt}\qbox{C3}{Consider two close cylindrical surfaces (a distance $\mathrm dr$ apart). Using the heat balance equation for the layer between them, express $p(r)$ (the power released per unit volume) in terms of $\varkappa$, $T'(r)$, $T''(r)$ and $r$.}{0.5}
+\par\vspace{13.10pt}\qbox{C4}{Consider the temperature profile $T(r)=\alpha-\beta\ln^2(r/\gamma)$. Using the boundary conditions, determine $\gamma$. Express the answer in terms of $R_1$, $R_2$.}{0.4}
+\par\vspace{0.70pt}\qbox{C5}{Show that the temperature profile considered above is a solution of the heat conduction equation obtained in answering question \textbf{C3}. Express $\alpha$ and $\beta$ in terms of $\varkappa$, $\lambda$, $U$, $R_1$, $R_2$ and $T_0$.}{0.9}
+\par\vspace{0.20pt}\qbox{C6}{Obtain expressions for the distance $r_\text{max}$ from the axis at which the temperature of the magnet is maximal, and for this maximum value of the temperature $T_\text{max}$. Express the answers in terms of $\beta$, $T_0$, $R_1$ and $R_2$.}{0.4}
+\par\vspace{0.30pt}\qbox{C7}{What maximum magnetic induction $B_2$ can be created in the magnet under consideration if the permissible heating of copper is $T_\text{max}=300~^\circ$C? Write down the formula and the numerical value. The temperature of the water washing the magnet is $T_0=0~^\circ$C. The thermal conductivity of copper is $\varkappa=400$ W/(m$\cdot$K).}{0.6}
+\par\vspace{1.00pt}\qbox{C8}{Determine the heat power $P_0$ removed by the cooling liquid from the magnet when the field $B_2$ is created. Write down the formula and the numerical value. The length of the magnet is $L=1500$ mm.}{0.5}
+\par\vspace{0.30pt}\qbox{C9}{The cooling liquid (water) must heat up by at most $\Delta T=20~^\circ$C during operation of the magnet. What minimum volume of water $Q$ must be pumped through the magnet per unit time to create the field $B_2$? Write down the formula and the numerical value. The specific heat capacity of water is $c=4200$ J/(kg$\cdot$K), the density of water is $\rho=1000$ kg/m$^3$.}{0.4}
+
+\end{document}

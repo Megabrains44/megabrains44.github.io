@@ -1,0 +1,213 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\setlist[enumerate]{leftmargin=34pt, labelsep=6pt, topsep=4pt, itemsep=0pt, parsep=0pt, partopsep=0pt}
+
+\vspace*{-26.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Gyroscopic Forces and Parasitic Friction}
+\end{center}
+\vspace{-0.4pt}
+
+Gyroscopic forces are the cause of a number of interesting phenomena. For example, the Coriolis force leads to the erosion of river banks, the Lorentz force leads to the bending of particle trajectories, to the precession of atoms in a magnetic field, etc.
+
+Apart from gyroscopic forces, parasitic types of friction are also interesting to study: rolling friction and spinning friction, which arise when bodies roll and spin on a surface.
+
+This problem also studies how a magnetic field and parasitic friction affect mechanical motion.
+
+\par\vspace{1.80pt}\parthead{Part A. Interaction of a rotating ball with a magnetic field (1.5 points)}
+\noindent As is well known, the torque exerted on a current loop by a uniform magnetic field is not zero. Consider a ball of radius $r$ with a fixed centre, uniformly charged over its volume with charge $q$ and rotating with angular velocity $\vec\omega$ in a uniform magnetic field with induction $\vec B$. A rotating ball is equivalent to a set of circular currents.
+
+\par\vspace{6.10pt}\qbox{A1}{Consider a ring uniformly charged along its perimeter with charge $Q$ and rotating about its axis with angular velocity $\Omega$. Find the equivalent current $i$ in the ring.}{0.3}
+\par\vspace{0.30pt}\qbox{A2}{Determine the magnetic moment $\vec m$ of the ball. Express the answer in terms of $\vec\omega$, $q$ and $r$.}{1.0}
+\par\vspace{1.40pt}\qbox{A3}{Find the torque $\vec M$ of the forces acting on the ball about its centre. Express the answer in terms of $\vec\omega$, $\vec B$, $q$ and $r$.}{0.2}
+\noindent\absfig{385pt}{362pt}{\includegraphics{figs/f1.pdf}}\begin{minipage}[t]{332pt}
+\hspace*{15pt}All further questions study the motion of a uniform ball of radius $r$ and mass $m$, uniformly charged over its volume with a \textbf{positive} charge $q$. The ball moves without slipping on a plane inclined at an angle $\alpha$ to the horizontal; a uniform magnetic field $\vec B$ is directed along the plane. The free-fall acceleration is $\vec g$.
+
+\hspace*{15pt}The figure shows the coordinate system $xyz$ with unit vectors $\vec e_x$, $\vec e_y$, $\vec e_z$; $\vec e_y$ is horizontal, and the magnetic induction is $\vec B=\vec e_x\cdot B$.
+\end{minipage}
+
+\par\vspace{24.50pt}\parthead{Part B. Idealized motion (5.0 points)}
+\noindent We introduce the notation:
+\begin{enumerate}
+\item $\vec r$ --- the radius vector drawn from the centre of the ball to its point of contact with the plane;
+\item $\vec v_C$ --- the velocity of the centre of the ball;
+\item $\vec a_C$ --- the acceleration of the centre of the ball;
+\item $\vec\omega$ --- the angular velocity of the ball;
+\item $\dot{\vec\omega}$ --- the angular acceleration of the ball;
+\item $I$ --- the moment of inertia of the ball about an axis passing through a diameter;
+\item $\vec L_C$ --- the angular momentum of the ball about the centre of mass;
+\item $\vec F$ and $\vec N$ --- the friction and normal reaction forces, respectively, acting on the ball from the plane.
+\end{enumerate}
+\hspace*{15pt}At the moment $t=0$ the ball is at rest, and its centre is at the origin.
+
+\par\vspace{31.80pt}\qbox{B1}{Write the condition of no slipping of the ball on the plane in terms of $\vec v_C$, $\vec\omega$ and $\vec r$. Using the obtained expression, express the angular velocity components $\omega_x$ and $\omega_y$ in terms of $v_{Cx}$, $v_{Cy}$ and $r$. Differentiating the no-slip condition with respect to time, express $\vec a_C$ in terms of $\dot{\vec\omega}$ and $\vec r$.}{0.5}
+
+\newpage
+\vspace*{-14pt}
+Since the moment of inertia $I$ of the ball is the same for any axis passing through the centre, its angular momentum about the centre of mass is written as
+\[\vec L_C=I\vec\omega\]
+
+\par\vspace{3.50pt}\qbox{B2}{Using the equation of rotational dynamics about the centre of mass, express the angular acceleration of the ball $\dot{\vec\omega}$ in terms of $q$, $m$, $r$, $\vec\omega$, $\vec B$, $\vec r$ and $\vec F$.}{0.2}
+\par\vspace{-1.80pt}\qbox{B3}{Express the friction force $\vec F$ in terms of $m$, $q$, $\vec B$, $\vec\omega$, $\vec r$ and $\vec a_C$. \emph{Note:} Use the property of the vector triple product:\\[2pt]
+\centerline{$\left[\vec a\times\left[\vec b\times\vec c\right]\right]=\vec b\left(\vec a\cdot\vec c\right)-\vec c\left(\vec a\cdot\vec b\right)$}}{0.2}
+
+The equation of rotational dynamics shows that during the motion the ball starts to spin (to rotate about the $z$ axis, perpendicular to the plane).
+
+\par\vspace{-1.80pt}\qbox{B4}{Find the angular velocity component $\omega_z$ of the ball at the point with coordinate $x_C$ of its centre. Express the answer in terms of $q$, $m$, $B$, $r$ and $x_C$.}{0.8}
+
+Let us now analyse the trajectory of the centre of the ball. Below, in all questions the ball is initially at rest, and its centre is at the origin.
+
+\par\vspace{-6.20pt}\qbox{B5}{Prove that the trajectory of the centre of the ball is a straight line.}{0.4}
+\par\vspace{-0.30pt}\qbox{B6}{Find the acceleration component $a_{Cx}$ of the centre of the ball as a function of its coordinate $x_C$.}{0.5}
+\par\vspace{-0.50pt}\qbox{B7}{Find the coordinate $x_C$ of the centre of the ball as a function of time $t$. Express it in terms of $g$, $\alpha$, $q$, $m$, $B$ and $t$.}{0.7}
+
+Let us analyse the kinematics of this motion.
+
+\par\vspace{-6.10pt}\qbox{B8}{Describe the evolution of the angular velocity $\vec\omega$ of the ball. As the answer, give the hodograph of the angular velocity vector (in the coordinate system $xyz$), i.e.\ the curve described by the tip of the vector with its origin fixed. Indicate all characteristic values in the figure. Express them in terms of $m$, $g$, $q$, $B$, $\alpha$ and $r$.}{0.5}
+\par\vspace{-0.60pt}\qbox{B9}{Find the maximum speed $v_{max}$ among all elements of the ball at the moment when the speed of the centre reaches its maximum. Express the answer in terms of $m$, $g$, $q$, $B$ and $\alpha$.}{0.6}
+
+Let us turn to the necessary conditions for the ball to move without slipping.
+
+\par\vspace{-6.30pt}\qbox{B10}{For what minimum coefficient of friction $\mu_{min}$ between the ball and the plane is motion without slipping possible? Express the answer in terms of $g$, $\alpha$, $q$, $m$ and $B$.}{0.6}
+
+In reality, the motion of the ball is affected by two types of parasitic friction at once: rolling friction and spinning friction. In the next two parts the influences of these effects on the motion of the ball are studied independently.
+
+\par\vspace{-1.90pt}\parthead{Part C. Rolling friction (2.5 points)}
+\noindent\absfig{395pt}{634pt}{\includegraphics{figs/f2.pdf}}\begin{minipage}[t]{338pt}
+Rolling resistance of the ball is caused by the roughness of the surface. Rolling friction can be modelled as follows: the ball still moves on the surface without slipping, but the effective point of application of the normal reaction force acquires a lever arm $k$ relative to the point of contact of the ball with the plane (see the figure). The redistributed normal reaction force gives zero torque about the centre of the ball and, by its nature, does not affect the static or sliding friction force at all. The arm $k$ is always assumed to be small compared with $r$, so for the rolling friction force $\vec F_\text{roll}$ one can write:
+\end{minipage}
+\vspace{-4pt}\[\vec F_\text{roll}=-\vec e_{v_C}\cdot\frac{kN}{r}\]
+
+\newpage
+\vspace*{-14pt}
+\noindent where $\vec e_{v_C}$ is the unit vector directed along the velocity of the centre of the ball. We assume the coefficient $k$ to be constant and independent of the direction of the velocity of the centre.
+
+At the moment $t=0$ the ball is at rest, and its centre is at the origin.
+
+\par\vspace{-4.00pt}\qbox{C1}{Determine the distance $S_{i,i+1}$ between the positions of the centre of the ball at the moments of the $i$-th and $(i+1)$-th stops. Express the answer in terms of $i$, $g$, $k$, $\alpha$, $q$, $m$ and $B$.}{0.8}
+\par\vspace{0.10pt}\qbox{C2}{Determine the range of possible positions $x_{Cf}$ of the last stop of the centre of the ball. Express the answer in terms of $g$, $k$, $\alpha$, $q$, $m$ and $B$.}{0.2}
+
+From now on assume that $\tan\alpha\gg k/r$.
+
+\par\vspace{-4.70pt}\qbox{C3}{Find the time $\tau$ of motion of the ball. Express the answer in terms of $g$, $k$, $\alpha$, $q$, $m$ and $B$.}{0.5}
+\par\vspace{0.10pt}\qbox{C4}{What amount of heat $Q$ was released during the motion of the ball? Express the answer in terms of $g$, $k$, $\alpha$, $q$, $m$ and $B$.}{1.0}
+
+\par\vspace{-7.30pt}\parthead{Part D. Spinning friction (3.0 points)}
+\noindent\absfig{378pt}{288pt}{\includegraphics{figs/f3.pdf}}\begin{minipage}[t]{316pt}
+Spinning friction arises because the contact of the ball with the plane is not a point. We assume that the ball contacts the plane in a circular region of radius $r_0\ll r$, over whose area the normal reaction force $N$ is uniformly distributed. The coefficient of sliding friction of the ball on the surface is $\mu$.
+
+\hspace*{15pt}\emph{Note 1:} Generally speaking, the value of $r_0$ is determined by the normal reaction force $N$, but in solving the problem it is not necessary to find the relation between $r_0$ and $N$.
+\end{minipage}
+
+\noindent\emph{Note 2:} In this part of the problem, the absence of slipping means that the centre of the contact circle of the ball with the plane is always at rest. Assume that the static friction force is applied at the centre of the contact circle.
+
+At the moment $t=0$ the ball is at rest, and its centre is at the origin.
+
+\par\vspace{8.60pt}\qbox{D1}{Determine the magnitude of the spinning friction torque $M'$. Express the answer in terms of $\mu$, $m$, $g$, $\alpha$ and $r_0$.}{0.4}
+\par\vspace{0.80pt}\qbox{D2}{At what moment of time $t_1$ will the ball start to spin? Express the answer in terms of $\mu$, $r_0$, $m$, $q$, $B$, $r$ and $\alpha$.}{0.5}
+\par\vspace{0.60pt}\qbox{D3}{Sketch a qualitative graph of $\omega_z(t)$. Indicate on the graph all characteristic values, features and asymptotes. Express the characteristic values in terms of $m$, $g$, $\alpha$, $q$, $B$ and $r$.}{1.5}
+\par\vspace{0.10pt}\qbox{D4}{Sketch a qualitative graph of $x_C(t)$. Indicate on the graph all characteristic values, features and asymptotes. The characteristic values may be expressed in terms of variables you introduce.}{0.6}
+
+\end{document}

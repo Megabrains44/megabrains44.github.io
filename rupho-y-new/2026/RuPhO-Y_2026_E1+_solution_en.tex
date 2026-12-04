@@ -1,0 +1,438 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newfontfamily\lmr{Latin Modern Roman}
+\newcommand{\figB}{\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}[x=0.19549pt,y=-0.19549pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=260pt]{sfigs/img2.png}};
+\fill[white] (795,935) rectangle (883,993);
+\node[anchor=base west,rotate=0,inner sep=0pt,font=\lmr\fontsize{12.5}{15.0}\selectfont] at (800.0,970.0) {a.u.};
+\end{tikzpicture}}\par\vspace{4pt}}
+\newcommand{\figC}{\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}[x=0.19424pt,y=-0.19424pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=270pt]{sfigs/img3.png}};
+\fill[white] (797,897) rectangle (889,947);
+\node[anchor=base west,rotate=0,inner sep=0pt,font=\lmr\fontsize{11.3}{13.5}\selectfont] at (802.0,928.0) {a.u.};
+\end{tikzpicture}}\par\vspace{4pt}}
+\newcommand{\figD}{\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}[x=0.20000pt,y=-0.20000pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=360pt]{sfigs/img4.png}};
+\fill[white] (448,71) rectangle (1418,135);
+\node[anchor=base,rotate=0,inner sep=0pt,font=\lmr\fontsize{10.2}{12.2}\selectfont] at (920.0,118.0) {Graph of $(1-\text{\lmr cos}\,q)\cdot f^2$ versus $f^{-2}$};
+\fill[white] (1000,1147) rectangle (1061,1202);
+\node[anchor=base west,rotate=0,inner sep=0pt,font=\lmr\fontsize{7.4}{8.9}\selectfont] at (1006.0,1193.0) {s$^2$};
+\fill[white] (57,353) rectangle (119,435);
+\node[anchor=base west,rotate=90,inner sep=0pt,font=\lmr\fontsize{7.4}{8.9}\selectfont] at (103.0,430.0) {Hz$^2$};
+\end{tikzpicture}}\par\vspace{4pt}}
+\newcommand{\figE}{\par\vspace{4pt}\noindent\centerline{\begin{tikzpicture}[x=0.20000pt,y=-0.20000pt]
+\node[anchor=north west,inner sep=0pt] at (0,0) {\includegraphics[width=360pt]{sfigs/img6.png}};
+\fill[white] (611,71) rectangle (1253,135);
+\node[anchor=base,rotate=0,inner sep=0pt,font=\lmr\fontsize{10.2}{12.2}\selectfont] at (918.0,118.0) {Graph of $q$ versus $n$};
+\end{tikzpicture}}\par\vspace{4pt}}
+
+\renewcommand{\Re}{\mathrm{Re}}
+\renewcommand{\Im}{\mathrm{Im}}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Topological Insulator\\[3.6pt](extended training version)}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A}
+
+\qbox{A1}{Using Kirchhoff's rules, obtain a system of equations relating $V$, $u$ and $q$. Express the answer in terms of $V$, $u$, $q$, $L$, $C_1$, $C_2$ and $\omega$.}{0.4}
+
+We find the currents flowing in the units, knowing that at the point to the right of point $C$ the potential equals $u e^{iq}$.
+
+\begin{center}\phimg[300pt]{sfigs/img1.png}\end{center}
+
+Now we write Kirchhoff's first rule for the nodes with potentials $u$ and $V e^{iq}$, respectively:
+\[\begin{cases}
+(V-u) \cdot i \omega C_1 = (u-Ve^{iq}) \cdot i \omega C_2 + \dfrac{u}{i \omega L}, \\
+(u-Ve^{iq}) \cdot i \omega C_2 = e^{iq}(V-u) \cdot i \omega C_1 + \dfrac{Ve^{iq}}{i \omega L}.
+\end{cases}\]
+The system of equations obtained is sufficient to obtain an expression for $\cos q(\omega).$
+
+\qbox{A2}{From the system obtained, express $\cos q$ in terms of $\omega$, $L$, $C_1$ and $C_2$.}{0.8}
+
+\textbf{Method 1.} From both equations we express $\dfrac{u}{V}$ and equate them.
+
+From the 1st and 2nd equations, respectively, we obtain:
+\[\begin{cases} \dfrac{u}{V} = \dfrac{e^{iq} \cdot i \omega C_2+i \omega C_1}{i \omega \cdot \left(C_1+C_2-\dfrac{1}{\omega^2 L}, \right)}, \\ \dfrac{u}{V} = \dfrac{e^{iq} \cdot i \omega \cdot \left( C_1+C_2-\dfrac{1}{\omega^2 L} \right)}{e^{iq}\cdot i \omega C_1 + i \omega C_2}, \end{cases}\]
+whence, equating $\dfrac{u}{V}$ from the different equations and cancelling $i \omega$, we obtain an equation containing only the unknown $q$:
+\[\left( e^{iq}C_2 +C_1 \right)\left( e^{iq}C_1 +C_2 \right) = e^{iq} \left(C_1+C_2-\dfrac{1}{\omega^2L} \right)^2.\]
+
+Now we expand the brackets on the left and divide both sides of the equation by $e^{iq}:$
+\[C_1^2+C_2^2 + C_1C_2 \left( e^{iq} + e^{-iq}\right) = \left( C_1+C_2 - \dfrac{1}{\omega^2 L}\right)^2.\]
+
+Taking into account that $e^{iq}+e^{-iq} = 2 \cos(q),$ we obtain a relation for $\cos q$:
+\[\cos q = \dfrac{\left( C_1 + C_2 - \dfrac{1}{\omega^2 L} \right)^2-C_1^2-C_2^2}{2 \cdot C_1C_2}.\]
+
+\textbf{Method 2.} In fact, it is quicker to proceed slightly differently. We write the system of equations as linear in $V$ and $u$,
+\[\begin{cases} V\left(C_1+C_2 e^{iq}\right)+u\left(-C_1-C_2+\dfrac{1}{\omega^2 L}\right)=0,\\ V\left(-C_1-C_2+\dfrac{1}{\omega^2 L}\right)+u\left(C_1+C_2 e^{-iq}\right)=0. \end{cases}\]
+For the system to have a nontrivial solution (there are infinitely many of them), it is necessary and sufficient to set the main determinant of the system equal to zero. Thus,
+\[\left(C_1+C_2 e^{iq}\right)\left(C_1+C_2 e^{-iq}\right)=\left(C_1+C_2-\dfrac{1}{\omega^2 L}\right)^2.\]
+Finally,
+\[\cos q = \dfrac{\left( C_1 + C_2 - \dfrac{1}{\omega^2 L} \right)^2-C_1^2-C_2^2}{2 \cdot C_1C_2}.\]
+
+\qbox{A3}{Determine at which frequencies the wave vector $q$ has an imaginary part. Express the answer in terms of $L$, $C_1$ and $C_2$.}{0.6}
+
+\textbf{First method.} We rewrite the expression for $\cos{q}$:
+\[\cos{q}=1-\dfrac{C_1+C_2}{C_1C_2}\cdot \dfrac{1}{\omega^2 L}+\dfrac{1}{2C_1 C_2}\cdot \left(\dfrac{1}{\omega^2L}\right)^2\]
+We solve two quadratic inequalities:
+\begin{enumerate}
+\item \begin{align*}\cos{q}>1;\\ -\dfrac{C_1+C_2}{C_1C_2}\cdot \dfrac{1}{\omega^2 L}+\dfrac{1}{2C_1 C_2}\cdot \left(\dfrac{1}{\omega^2L}\right)^2>0;\\ \dfrac{1}{\omega^2 L}\left(\dfrac{1}{\omega^2 L}-2\left(C_1+C_2\right)\right)>0; \\ \dfrac{1}{\omega^2 L} \in \left(-\infty;0\right) \cup \left(2\left(C_1+C_2\right);+\infty\right); \\ \omega^2 L \in \left(0;\dfrac{1}{2\left(C_1+C_2\right)}\right)\end{align*}
+\item \begin{align*}\cos{q}<-1;\\ 2-\dfrac{C_1+C_2}{C_1 C_2} \cdot \dfrac{1}{\omega^2 L}+\dfrac{1}{2C_1C_2}\cdot\left(\dfrac{1}{\omega^2 L}\right)^2<0;\\ \left(\dfrac{1}{\omega^2 L}\right)^2-2\left(C_1 + C_2\right)\cdot\dfrac{1}{\omega^2 L}+4C_1C_2<0;\\ \left(\dfrac{1}{\omega^2 L}-2C_1\right)\left(\dfrac{1}{\omega^2 L}-2C_2\right)<0;\\ \dfrac{1}{\omega^2 L} \in \left(2C_1;2C_2\right);\\ \omega^2 L \in \left(\dfrac{1}{2C_1};\dfrac{1}{2C_2}\right)\end{align*}
+\end{enumerate}
+From the union of the system of inequalities we obtain the final answer
+\[\omega\in\left[0;\dfrac{1}{\sqrt{2\left(C_1+C_2\right)L}}\right)\cup\left(\dfrac{1}{\sqrt{2C_2L}};\dfrac{1}{\sqrt{2C_1L}}\right).\]
+
+\textbf{Second method.} We write the expression for $x=\cos q$:
+\[x=1-\dfrac{C_1+C_2}{C_1C_2}\cdot \dfrac{1}{\omega^2L}+\dfrac{1}{2C_1C_2}\cdot \dfrac{1}{\omega^4L^2}.\]
+We find that the dependence $x(\dfrac{1}{\omega^2L})$ is quadratic; we plot its qualitative graph, on which we mark the points of intersection with the lines $\cos{q}=1$ and $\cos{q}=-1$.
+
+\figB
+
+The graph obtained can be qualitatively redrawn in the axes $y=\cos{q}$, $x=\omega^2L$, preserving all extrema and transforming the $x$ axis.
+
+\figC
+
+We introduce notation corresponding to the $x$ coordinates of the points of intersection of the graph with the lines $\cos{q}=1$, $\cos{q}=1$. At the point of intersection of the graph with $\cos{q}=1$, $\omega=\omega_1$. At the points of intersection of the graph with $\cos{q}=-1$, $\omega=\omega_2$ and $\omega=\omega_3$. We set up and solve quadratic equations in $\dfrac{1}{\omega^2L}$:
+\begin{enumerate}
+\item \begin{align*}\cos{q}=1;\\ -\dfrac{C_1+C_2}{C_1C_2}\cdot \dfrac{1}{\omega^2 L}+\dfrac{1}{2C_1 C_2}\cdot \left(\dfrac{1}{\omega^2L}\right)^2=0;\\ \dfrac{1}{\omega^2 L}\left(\dfrac{1}{\omega^2 L}-2\left(C_1+C_2\right)\right)=0; \\ \dfrac{1}{\omega^2 L} = 2\left(C_1+C_2\right)~\text{or}~\dfrac{1}{\omega^2 L} = 0\end{align*}
+\item \begin{align*}\cos{q}=-1;\\ 2-\dfrac{C_1+C_2}{C_1 C_2} \cdot \dfrac{1}{\omega^2 L}+\dfrac{1}{2C_1C_2}\cdot\left(\dfrac{1}{\omega^2 L}\right)^2=0;\\ \left(\dfrac{1}{\omega^2 L}\right)^2-2\left(C_1 + C_2\right)\cdot\dfrac{1}{\omega^2 L}+4C_1C_2=0;\\ \left(\dfrac{1}{\omega^2 L}-2C_1\right)\left(\dfrac{1}{\omega^2 L}-2C_2\right)=0;\\ \dfrac{1}{\omega^2 L} = 2C_1~\text{or}~\dfrac{1}{\omega^2 L} = 2C_2\end{align*}
+\end{enumerate}
+Comparing the solutions of the equations with the graph, we obtain the answer
+\[\omega\in\left[0;\dfrac{1}{\sqrt{2\left(C_1+C_2\right)L}}\right)\cup\left(\dfrac{1}{\sqrt{2C_2L}};\dfrac{1}{\sqrt{2C_1L}}\right).\]
+
+\qbox{A4}{Measure the dependence of the real and imaginary components of the wave vector, $\Re(q)$ and $\Im(q)$, on the frequency $f$. Describe the measurement method. Carry out the measurements in the frequency range from $650~\mathrm{kHz}$ to $1300~\mathrm{kHz}$ in steps of $50~\mathrm{kHz}$. For each frequency $f$ you must obtain the values of both $\Re(q)$ and $\Im(q)$.}{1.5}
+
+We connect the generator to the circuit according to the instructions in the statement. Using two channels of the oscilloscope, we measure the doubled voltage amplitude on the generator $U_0$ and the doubled voltage amplitude on the first unit $U_1$.
+
+From the phase shift of the signals on the oscilloscope we measure $\Re{(q)}$:
+\[\Re{(q)}=2\pi f\Delta T\]
+From the ratio of the amplitudes of the signals we measure $\Im{(q)}$:
+\[\Im{(q)}=\ln{\dfrac{U_0}{U_1}}\]
+
+\emph{Note.} When measuring in the frequency range $f\in\left[770;890\right]~\mathrm{kHz}$, the circuit is in the conducting state (corresponding to the frequency range $f\in\left(\dfrac{1}{\sqrt{2\left(C_1+C_2\right)L}};\dfrac{1}{\sqrt{2C_2L}}\right)$), so the influence of the reflected wave may be noticed in the measurements. In the linearization these points will give outliers.
+
+\begin{center}\small\resizebox{\linewidth}{!}{\begin{tabular}{|c|c|c|c|c|c|c|c|c|}\hline
+$f,~\mathrm{kHz}$ & $\Delta T,~\mathrm{ns}$ & $U_0,~\mathrm{mV}$ & $U_1,~\mathrm{mV}$ & $\Re{(q)}$ & $\Im{(q)}$ & $f^{-2}$, $10^{-12}~\mathrm{s}^2$ & $\Re(\cos q)$ & $(1-\cos{q})\cdot f^2,~10^{12}\,\mathrm{Hz}^2$ \\ \hline
+650 & 0 & 57.6 & 8 & 0.00 & -1.97 & 2.37 & 3.67 & -1.13 \\ \hline
+700 & 32 & 128 & 34.4 & 0.14 & -1.31 & 2.04 & 1.98 & -0.48 \\ \hline
+750 & 216 & 284 & 408 & 1.02 & 0.36 & 1.78 & 0.56 & 0.25 \\ \hline
+800 & 452 & 616 & 416 & 2.27 & -0.39 & 1.56 & -0.70 & 1.09 \\ \hline
+850 & 396 & 328 & 172 & 2.11 & -0.65 & 1.38 & -0.63 & 1.18 \\ \hline
+900 & 480 & 304 & 212 & 2.71 & -0.36 & 1.23 & -0.97 & 1.60 \\ \hline
+950 & 516 & 252 & 134 & 3.08 & -0.63 & 1.11 & -1.21 & 1.99 \\ \hline
+1000 & 496 & 232 & 112 & 3.12 & -0.73 & 1.00 & -1.28 & 2.28 \\ \hline
+1050 & 484 & 232 & 110 & 3.19 & -0.75 & 0.91 & -1.29 & 2.53 \\ \hline
+1100 & 460 & 244 & 120 & 3.18 & -0.71 & 0.83 & -1.26 & 2.74 \\ \hline
+1150 & 436 & 268 & 142 & 3.15 & -0.64 & 0.76 & -1.21 & 2.92 \\ \hline
+1200 & 416 & 304 & 182 & 3.14 & -0.51 & 0.69 & -1.13 & 3.07 \\ \hline
+1250 & 396 & 368 & 264 & 3.11 & -0.33 & 0.64 & -1.06 & 3.21 \\ \hline
+1300 & 388 & 520 & 464 & 3.17 & -0.11 & 0.59 & -1.01 & 3.39 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{A5}{Linearize the dependence of $\Re(\cos{q})$ on the generator frequency $f$ and determine the coefficients of the linear dependence.}{1.0}
+
+Using the result of the previous questions,
+\[\cos{q}=1-\dfrac{C_1+C_2}{C_1C_2}\cdot \dfrac{1}{\omega^2L}+\dfrac{1}{2C_1C_2}\cdot \dfrac{1}{\omega^4L^2}.\]
+Transforming the expression, we obtain the linearization of $(1-\cos{q})\cdot\omega^2L$ versus $\dfrac{1}{\omega^2L}$:
+\[(1-\cos{q})\cdot\omega^2L=\dfrac{C_1+C_2}{C_1C_2}-\dfrac{1}{2C_1C_2}\cdot \dfrac{1}{\omega^2L}.\]
+We linearize the dependence and plot the graph.
+
+\figD
+
+The parameters of the linear dependence (the slope and the intercept, respectively):
+\[k=-2.58\cdot10^{24}~\mathrm{Hz}^4,\quad b=4.86\cdot10^{12}~\mathrm{Hz}^2.\]
+
+\qbox{A6}{Using the coefficients found in A5, determine the capacitances of the capacitors $C_1$ and $C_2$ ($C_1 < C_2$).}{0.7}
+
+According to the theory,
+\begin{align*}k=-\dfrac{(2\pi)^2}{2L^2}\cdot\dfrac{1}{C_1C_2},\quad b=\dfrac{(2\pi)^2}{L}\cdot\dfrac{C_1+C_2}{C_1C_2}. \end{align*}
+From this we obtain (using, for example, Vieta's theorem for the quadratic equation whose roots are the inverse capacitances)
+\begin{align*}C_1=0.43~\mathrm{nF},\\ C_2=0.89~\mathrm{nF}. \end{align*}
+
+\parthead{Part B}
+
+\qbox{B1}{Express the impedances $z_{r}$ and $z_{l}$ for the waves travelling to the right and to the left. Express the answer in terms of $C_1$, $C_2$, $L$, $q$ and $\omega$.}{0.8}
+
+We assign the currents and potentials in the circuit in the same way as in part A.
+
+\begin{center}\phimg[330pt]{sfigs/img5.png}\end{center}
+
+Then we write the wave impedance $z_r$ for the wave travelling to the right:
+\[z_r=\dfrac{V}{I}=\dfrac{V}{V-u}\cdot\dfrac{1}{i\omega C_1}.\]
+We substitute the relation for $\dfrac{u}{V}$ obtained in part A:
+\[z_r=\dfrac{1}{1-\dfrac{C_1+C_2 e^{iq}}{C_1+C_2-\dfrac{1}{\omega^2L}}}\cdot\dfrac{1}{i\omega C_1}=\dfrac{C_1+C_2-\dfrac{1}{\omega^2L}}{C_2(1-e^{iq})-\dfrac{1}{\omega^2L}}\cdot\dfrac{1}{i\omega C_1}.\]
+The expression for $z_l$ can be obtained using the replacement $q \rightarrow -q$:
+\[z_l=\dfrac{C_1+C_2-\dfrac{1}{\omega^2L}}{C_2(1-e^{-iq})-\dfrac{1}{\omega^2L}}\cdot\dfrac{1}{i\omega C_1}.\]
+
+\qbox{B2}{Write down the boundary condition relating the complex voltage amplitudes $V_r(0,t)$ and $V_l(0,t)$. In the answer, obtain an equation containing $V_r(0,t)$, $V_l(0,t)$, $z_{r}$, $z_{l}$, $q$ and $N$.}{0.6}
+
+We write the boundary condition for the current flowing out of the unit of the circuit with number $N$:
+\[I_r(N,t)+I_l(N,t)=0.\]
+We express the currents of each of the waves through the corresponding voltages on the zeroth unit:
+\begin{align*}\dfrac{V_r(0,t)e^{iqN}}{z_r}+\dfrac{V_l(0,t)e^{-iqN}}{z_l}=0,\\ V_l(0,t)=-\dfrac{z_l}{z_r}V_r(0,t)e^{2iqN}.\end{align*}
+
+\qbox{B3}{Obtain an expression for the magnitude of the total impedance $|z|$ of a circuit consisting of $N$ units. Express the answer in terms of $N$, $q$ and $|z_r|$.}{1.2}
+
+We write the expression for the total impedance of the circuit, substituting the voltage and current amplitudes as sums of the voltage and current amplitudes of the two waves:
+\[z=\dfrac{V_r(0,t)+V_l(0,t)}{I_r(0,t)+I_l(0,t)}=\dfrac{V_r(0,t)+V_l(0,t)}{\dfrac{V_r(0,t)}{z_r}+\dfrac{V_l(0,t)}{z_l}}.\]
+We substitute the relations obtained for the voltage amplitudes of the waves:
+\[z=\dfrac{1-\dfrac{z_l}{z_r}e^{2iqN}}{\dfrac{1}{z_r}+\dfrac{1}{z_l}\left(-\dfrac{z_l}{z_r}e^{2iqN}\right)}=\dfrac{z_r-z_le^{2iqN}}{1-e^{2iqN}}.\]
+We substitute the relation for the impedances and neglect $\dfrac{1}{\omega^2L}$:
+\[z=z_r\dfrac{1-\dfrac{C_2\left(1-e^{iq}\right)-\dfrac{1}{\omega^2L}}{C_2\left(1-e^{-iq}\right)-\dfrac{1}{\omega^2L}}\cdot e^{2iqN}}{1-e^{2iqN}}=z_r\dfrac{1-\dfrac{1-e^{iq}}{1-e^{-iq}}\cdot e^{2iqN}}{1-e^{2iqN}}=z_r\dfrac{1+e^{2iq\left(N+\frac{1}{2}\right)}}{1-e^{2iqN}}.\]
+We take the magnitude of the expression obtained:
+\[|z|=|z_r|\dfrac{\cos{\left(q\left(N+\frac{1}{2}\right)\right)}}{\sin{\left(qN\right)}}.\]
+
+\qbox{B4}{Using the results obtained in part A, write an equation for the frequencies at which the maximum of the impedance magnitude is reached. Express the answer in terms of $N$, $C_1$, $C_2$, $L$, $\omega$ and an integer parameter $m$.}{0.6}
+
+The maximum of the magnitude is reached at $qN=\pi \Delta n$. We obtain an expression for the frequencies at which the extrema of the impedance are reached:
+\[\arccos{\left(\dfrac{1}{2C_1C_2}\left(\dfrac{1}{\omega^2L}-\left(C_1+C_2\right)\right)^2-\left(C_1^2+C_2^2\right)\right)}=\dfrac{\pi \Delta n}{N}.\]
+
+\qbox{B5}{Measure the frequencies at which the maximum of the impedance magnitude is reached. The measurements should be carried out at frequencies $1400 ~\mathrm{kHz} < f < 6000~\mathrm{kHz}$, at which the LC circuit enters the conduction band.}{1.0}
+
+We connect to the board according to the statement and measure the frequencies at which the minimum of the voltage amplitude across the resistor is reached. We obtain the signal across the resistor using the \textbf{math} mode of the oscilloscope, subtracting the signal taken at the contacts \textbf{J2}-\textbf{GND} from the signal taken from the generator.
+
+\begin{center}\small\begin{tabular}{|c|c|c|}\hline
+$n$ & $f_{rez},~\mathrm{kHz}$ & $q$ \\ \hline
+1 & 1466 & 3.49 \\ \hline
+2 & 1590 & 3.70 \\ \hline
+3 & 1717 & 3.88 \\ \hline
+4 & 1920 & 4.10 \\ \hline
+5 & 2137 & 4.29 \\ \hline
+6 & 2489 & 4.52 \\ \hline
+7 & 2899 & 4.70 \\ \hline
+8 & 3579 & 4.90 \\ \hline
+9 & 4549 & 5.06 \\ \hline
+\end{tabular}\end{center}
+
+\qbox{B6}{Linearize the dependence measured in question B5 and plot the linearized graph, from which determine the number of units $N$ in the circuit.}{0.8}
+
+We plot the dependence of $q=2\pi-\arccos{\left(\dfrac{1}{2C_1C_2}\left(\dfrac{1}{\omega^2L}-\left(C_1+C_2\right)\right)^2-\left(C_1^2+C_2^2\right)\right)}$ on $n$.
+
+\figE
+
+The slope equals $k=0.198$, whence $N=15.9\approx 16$.
+
+\parthead{Part C}
+
+\qbox{C1}{Measure the dependence of the impedance on frequency for the capacitance ratio $C_1/C_2$. Carry out the measurements in the frequency range from $650~\mathrm{kHz}$ to $1300~\mathrm{kHz}$.}{2.0}
+
+We assemble the setup according to the statement. The first channel of the oscilloscope is connected to the generator, the second to the board. Using the \textbf{math} mode, we subtract one signal from the other, thus obtaining the voltage across the resistor. We measure the dependences $U_r(f)$ and $U(f)$ and calculate the impedance by the formula $Z=\dfrac{U}{U_r}r$.
+
+{\small
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$f,~\mathrm{kHz}$ & $U_r,~\mathrm{mV}$ & $U,~\mathrm{mV}$ & $Z,~\Omega$ \\ \hline
+600 & 728 & 848 & 233.0 \\ \hline
+650 & 704 & 864 & 245.5 \\ \hline
+700 & 656 & 872 & 265.9 \\ \hline
+750 & 552 & 920 & 333.3 \\ \hline
+800 & 436 & 936 & 429.4 \\ \hline
+850 & 504 & 896 & 355.6 \\ \hline
+900 & 528 & 912 & 345.5 \\ \hline
+950 & 432 & 960 & 444.4 \\ \hline
+1000 & 240 & 984 & 820.0 \\ \hline
+1050 & 80 & 1000 & 2500.0 \\ \hline
+1100 & 240 & 992 & 826.7 \\ \hline
+1150 & 392 & 976 & 498.0 \\ \hline
+1200 & 512 & 936 & 365.6 \\ \hline
+1250 & 600 & 904 & 301.3 \\ \hline
+1300 & 664 & 880 & 265.1 \\ \hline
+1350 & 680 & 864 & 254.1 \\ \hline
+1400 & 656 & 880 & 268.3 \\ \hline
+1040 & 80 & 1000 & 2500.0 \\ \hline
+1030 & 112 & 1000 & 1785.7 \\ \hline
+1035 & 96 & 1000 & 2083.3 \\ \hline
+1045 & 72 & 1000 & 2777.8 \\ \hline
+1055 & 96 & 1000 & 2083.3 \\ \hline
+1060 & 112 & 1010 & 1803.6 \\ \hline
+1065 & 128 & 1000 & 1562.5 \\ \hline
+1025 & 128 & 1000 & 1562.5 \\ \hline
+810 & 424 & 936 & 441.5 \\ \hline
+820 & 488 & 920 & 377.0 \\ \hline
+790 & 504 & 920 & 365.1 \\ \hline
+780 & 520 & 920 & 353.8 \\ \hline
+\end{tabular}\end{center}
+}
+
+\qbox{C2}{Measure the dependence of the impedance on frequency for the capacitance ratio $C_2/C_1$. Carry out the measurements in the frequency range from $650~\mathrm{kHz}$ to $1300~\mathrm{kHz}$.}{2.0}
+
+We assemble the setup according to the statement. The measurements are carried out as in question C1.
+
+{\small
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$f,~\mathrm{kHz}$ & $U_r,~\mathrm{mV}$ & $U,~\mathrm{mV}$ & $Z,~\Omega$ \\ \hline
+600 & 724 & 452 & 124.9 \\ \hline
+650 & 672 & 548 & 163.1 \\ \hline
+700 & 568 & 680 & 239.4 \\ \hline
+750 & 296 & 824 & 556.8 \\ \hline
+800 & 264 & 728 & 551.5 \\ \hline
+850 & 408 & 592 & 290.2 \\ \hline
+900 & 424 & 560 & 264.2 \\ \hline
+950 & 720 & 400 & 111.1 \\ \hline
+1000 & 780 & 178 & 45.6 \\ \hline
+1050 & 792 & 36.4 & 9.2 \\ \hline
+1100 & 784 & 112 & 28.6 \\ \hline
+1150 & 768 & 222 & 57.8 \\ \hline
+1200 & 752 & 336 & 89.4 \\ \hline
+1250 & 696 & 472 & 135.6 \\ \hline
+1300 & 592 & 628 & 212.2 \\ \hline
+1350 & 392 & 556 & 283.7 \\ \hline
+1400 & 272 & 768 & 564.7 \\ \hline
+1040 & 792 & 55.2 & 13.9 \\ \hline
+1030 & 784 & 84 & 21.4 \\ \hline
+1020 & 784 & 111 & 28.3 \\ \hline
+1010 & 792 & 142 & 35.9 \\ \hline
+1060 & 792 & 29.6 & 7.5 \\ \hline
+1070 & 792 & 44.8 & 11.3 \\ \hline
+1080 & 792 & 68.8 & 17.4 \\ \hline
+1090 & 792 & 88.8 & 22.4 \\ \hline
+1055 & 792 & 27.2 & 6.9 \\ \hline
+1065 & 792 & 36.8 & 9.3 \\ \hline
+1045 & 792 & 46.4 & 11.7 \\ \hline
+\end{tabular}\end{center}
+}
+
+\qbox{C3}{Plot the dependences obtained on one graph.}{1.5}
+
+\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=250pt]{sfigs/img7.png}\par\vspace{4pt}
+$Z(f)$: the points of the dependence from question C1 are marked in red, those from question C2 in blue\end{minipage}\par
+
+\parthead{Part D}
+
+\qbox{D1}{Write down the frequency $f_{rez}$ at which you will measure the lifetime of the pulse.}{0.5}
+
+\ans{$f_{rez}=1050~\mathrm{kHz}$}
+
+\qbox{D2}{Apply a pulse to chain $(a)$ with capacitance ratio $C_1/C_2$, measure the lifetime of the signal $t_a$ and determine its quality factor $Q_a$.}{2.0}
+
+We measure the dependence $U(n)$, where $U$ is the voltage of a decaying peak and $n$ is the number of the peak. Using the least-squares method we determine the logarithmic decrement, from which we find $t_a$ and $Q_a$.
+
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+$n$ & $U,~\mathrm{mV}$ & $\ln(U/1~\mathrm{mV})$ \\ \hline
+1 & 328 & 5.79 \\ \hline
+2 & 39 & 3.66 \\ \hline
+\end{tabular}\end{center}
+
+\ans{Using the least-squares method we find the logarithmic decrement $\delta_a=2.13$.
+
+\[Q_a=\dfrac{\pi}{\delta_a}=1.48\]
+
+\[t_a=\dfrac{1}{\beta}=\dfrac{T}{\delta}=0.45~\mu\mathrm{s}\]}
+
+\qbox{D3}{Apply a pulse to chain $(b)$ with capacitance ratio $C_2/C_1$, measure the lifetime of the signal $t_b$ and determine its quality factor $Q_b$.}{2.0}
+
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+$n$ & $U,~\mathrm{mV}$ & $\ln(U/1~\mathrm{mV})$ \\ \hline
+1 & 386 & 5.96 \\ \hline
+2 & 226 & 5.42 \\ \hline
+3 & 132 & 4.88 \\ \hline
+4 & 88 & 4.48 \\ \hline
+\end{tabular}\end{center}
+
+\ans{Using the least-squares method we find the logarithmic decrement $\delta_b=0.52$.
+
+\[Q_b=\dfrac{\pi}{\delta_a}=6.32\]
+
+\[t_b=\dfrac{1}{\beta}=\dfrac{T}{\delta}=1.82~\mu\mathrm{s}\]}
+
+\end{document}

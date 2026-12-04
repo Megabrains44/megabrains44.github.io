@@ -1,0 +1,245 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\setlist[itemize]{leftmargin=22pt, labelsep=6pt, topsep=4pt, itemsep=4pt, parsep=0pt, partopsep=0pt}
+
+\vspace*{-22.4pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Electrocardiography}
+\end{center}
+\vspace{12pt}
+
+Electrocardiography (ECG) is a key non-invasive method of diagnosing the cardiovascular system. The main purpose of the ECG is to record the electric potentials arising during the work of the myocardium, which makes it possible to:
+\begin{itemize}
+\item Assess the rate and regularity of heart contractions (detect arrhythmias and blocks).
+\item Determine the position of the electrical axis of the heart, which indicates hypertrophy or overload of parts of the myocardium.
+\item Diagnose ischaemic changes and damage to the myocardium (for example, in a heart attack) and assess the overall electrical activity of the heart.
+\end{itemize}
+
+To describe the ECG recording we will use the following model. The upper part of the human body is a ball of radius $R$ centred at the origin. The ball consists of a homogeneous conductor with conductivity $\lambda$ and permittivity $\varepsilon=50$ (since the human body is $50-60\%$ water); outside the ball there is vacuum.
+
+To describe the distribution of currents in the human body, we assume that at the centre of the heart, which is at the centre of the sphere, there is a current dipole (see Fig.\,1). A current dipole is a pair consisting of a source (a point in space from which current spreads uniformly in all directions) and a sink (a point in space into which current flows, also distributed uniformly over directions). The dipole can be realised by connecting two small conducting spheres (see Fig.\,2) with a thin insulated wire inside which a certain current is maintained. The current $I$ flowing out of the source is equal to the current flowing into the sink. The length of the vector $\vec l$ from the sink to the source is much smaller than the distance to the dipole. The dipole moment of the current dipole is $\vec p=I\vec l$. \textbf{Everywhere in the problem the dipole may be considered point-like, i.e.\ all distances are much larger than its size.}
+
+For the measurements, three point electrodes are attached to the surface of the sphere (see Fig.\,1) in the plane $Oxy$, at the points corresponding to the polar angles $\theta_A=0$, $\theta_B=2\pi/3$, $\theta_C=4\pi/3$. The current through the measuring electrodes is zero. The current dipole is located at the centre of the sphere, lies in the plane $Oxy$ and makes an angle $\alpha$ with the $x$ axis.
+
+\textbf{Throughout the problem the quasi-stationary approximation may be used, i.e.\ electrostatics applies when calculating the electric field, and magnetostatics when calculating the magnetic field.}
+
+\noindent\absfig{125pt}{512pt}{\includegraphics[width=320pt]{figs/f1.png}}\par
+\vspace{232.2pt}
+\noindent Fig.\,1. Upper hemisphere ($z\geq0$). The positions of the electrodes and the current dipole in the plane $Oxy$ are shown.
+
+\newpage
+\noindent\absfig{196pt}{52pt}{\includegraphics[width=206pt]{figs/f2.png}}\par
+\vspace*{222.9pt}
+\centerline{Fig.\,2. Visualisation of the current dipole model.}
+
+\par\vspace{17.50pt}\parthead{Part A. Appearance of the signal (3.4 points)}
+\noindent Let us find out how a source at the centre of a conducting ball creates an electric field and how it is converted into three recorded voltages. Let \textbf{the whole space} be filled with a medium of conductivity $\lambda$ and permittivity $\varepsilon=50$, and let a point source through which a current $I$ flows in be located at the origin. Assume that Ohm's law in differential form holds: $\vec j=\lambda\vec E$. In this part the electric potential $\varphi(r)$ may be determined up to a constant.
+
+\par\vspace{13.70pt}\qbox{A1}{Find the distribution of the electric field strength $\vec E_\infty(\vec r)$ and of the potential $\varphi_\infty(\vec r)$ in space. Express the answers in terms of $r$, $\vec r$, $\lambda$, $I$ and $\varepsilon$.}{0.4}
+
+Now let a point current dipole with dipole moment $\vec p$ be located at the origin.
+
+\par\vspace{1.40pt}\qbox{A2}{Find the spatial distribution of the field strength $\vec E_\infty(\vec r)$ and of the potential $\varphi_\infty(\vec r)$. Express the answers in terms of $r$, $\vec r$, $\lambda$, $\vec p$ and $\varepsilon$.}{0.8}
+
+Now let the current dipole $\vec p$ be at the centre of a ball of radius $R$ with conductivity $\lambda$ and permittivity $\varepsilon=50$; outside the ball there is vacuum. In this case the field \textbf{inside the ball} can be represented as the sum of two fields: the field $\vec E_1(\vec r)$ of some dipole placed at the origin, and a uniform field $\vec E_0$:
+\[\vec E_\text{in}(\vec r)=\vec E_1(\vec r)+\vec E_0.\]
+
+\par\vspace{7.80pt}\qbox{A3}{Determine the field $\vec E_\text{in}(\vec r)$ inside the ball. Express the answer in terms of $R$, $r$, $\vec r$, $\lambda$, $\vec p$ and $\varepsilon$.}{0.8}
+\par\vspace{1.10pt}\qbox{A4}{Determine the potential $\varphi_\text{in}(\vec r)$ inside the ball. Express the answer in terms of $R$, $r$, $\vec r$, $\lambda$, $\vec p$ and $\varepsilon$.}{0.5}
+
+\newpage
+\noindent\absfig{195pt}{55pt}{\includegraphics[width=215pt]{figs/f3.png}}\par
+\vspace*{186.9pt}
+\centerline{Fig.\,3. Top view of the plane $Oxy$ with the dipole and the electrodes.}
+
+\par\vspace{5.70pt}\qbox{A5}{Let $\vec p$ lie in the plane $Oxy$ and make an angle $\alpha$ with the $x$ axis. Calculate the potentials $\varphi_A$, $\varphi_B$, $\varphi_C$ at the three electrodes A, B and C (see Fig.\,3) up to a constant. Express the answers in terms of $R$, $\alpha$, $\lambda$, $p$ and $\varepsilon$.}{0.3}
+
+Let $\vec p$ rotate with a constant angular velocity, so that its magnitude $p=p_0$ is constant and the angle changes linearly with time, $\alpha=\omega t$.
+
+\par\vspace{0.20pt}\qbox{A6}{Find the voltages $U_1(t)=\varphi_A-\varphi_B$, $U_2(t)=\varphi_B-\varphi_C$ and $U_3(t)=\varphi_C-\varphi_A$. Represent each voltage in the form $U_i(t)=U_{0i}\cos(\omega t+\psi_i)$ and give the amplitudes $U_{0i}$ and the initial phases $\psi_i$. Express the answers in terms of $R$, $\lambda$, $p_0$ and $\varepsilon$.}{0.6}
+
+The three voltages $U_1(t)$, $U_2(t)$, $U_3(t)$ are the simulated ECG signals: from them one can determine the orientation and magnitude of $\vec p(t)$. This is what we shall do in Part \textbf{B}.
+
+\par\vspace{10.30pt}\parthead{Part B. Reading the signal (2.1 points)}
+\noindent So far we have solved the direct problem: how the source creates the signals. Now let us turn to the inverse problem --- reconstructing the characteristics of the heart from the recorded signals.
+
+In Part \textbf{A} we considered a dipole in which the current did not change.
+
+\textbf{Simplified model:}
+
+Now we assume that the direction of the vector $\vec l$ remains unchanged and only the current $I=I(t)$ changes. Then the current moment is expressed as
+\[\vec p(t)=I(t)\vec l.\]
+
+\noindent On a real ECG the recording of the signal looks different: it is periodic, each period corresponds to one heartbeat and contains several characteristic peaks. The peak \textbf{P} corresponds to the depolarisation of the atria, the group of peaks \textbf{Q}, \textbf{R} (the highest peak) and \textbf{S} to the fast depolarisation of the ventricles, and the peak \textbf{T} to the repolarisation of the ventricles. In the intervals between the peaks the signal is practically zero (diastole). The width of the peaks is defined as shown by the dashed lines in Fig.\,4.
+
+\newpage
+\noindent\absfig{166pt}{52pt}{\includegraphics[width=266pt]{figs/f4.png}}\par
+\vspace*{172pt}
+\centerline{Fig.\,4. One cycle of an electrocardiogram. A large grid cell is $0.2$ s $\times$ $0.5$ mV, a small one is $0.04$ s $\times$ $0.1$ mV.}
+
+\par\vspace{5.70pt}\qbox{B1}{Fig.\,5 shows a recording of several repeated contractions. Determine the heart rate (HR) $\zeta$ --- the number of heart contractions per unit time. Fig.\,5 is given on a separate sheet.}{0.3}
+\par\vspace{0.20pt}\qbox{B2}{From Fig.\,5 calculate the largest magnitude of the current moment $|\vec p|_\text{max}$ arising in the heart, taking $\lambda=0.20~(\Omega\cdot\mathrm m)^{-1}$, $R=15$ cm.}{1.0}
+
+Real ECGs are more complicated than described by the model above. In fact, different peaks correspond to different directions of the current dipole.
+
+\textbf{Generalised model:}
+
+Let us generalise the model by assigning their own constant vectors to individual peaks (the subscript corresponds to the name of the peak):
+\[\vec p(t)=I_P(t)\vec l_P+I_{QRS}(t)\vec l_{QRS}+I_T(t)\vec l_T.\]
+At any instant either all the currents are zero, or exactly one of the currents $I_P(t)$, $I_{QRS}(t)$ or $I_T(t)$ is nonzero.
+
+Analysing an ECG, a cardiologist compares the parameters read off with the picture of a healthy heart; a deviation indicates a pathology. Let us introduce the angles $\alpha_P$, $\alpha_{QRS}$, $\alpha_T$ between the corresponding vectors and the $x$ axis. We adopt the following (simplified) norms:
+
+\vspace{4pt}
+\noindent{\renewcommand{\arraystretch}{1.15}\begin{tabular}{|p{150pt}|p{140pt}|p{168pt}|}\hline
+Parameter & Norm & Deviation\\\hline
+HR & $60-100$ beats/min & $<60$ bradycardia, $>100$ tachycardia\\\hline
+Angles $\alpha_P$, $\alpha_{QRS}$, $\alpha_T$ & $-30^\circ\ldots+90^\circ$ & $<-30^\circ$ left axis deviation, $>+90^\circ$ right axis deviation\\\hline
+Angle between $\vec l_{QRS}$ and $\vec l_T$ & $\leq60^\circ$ & $>60^\circ$ repolarisation disorder\\\hline
+QRS width & $<0.12$ s & $\geq0.12$ s intraventricular block\\\hline
+\end{tabular}}
+
+\par\vspace{89.10pt}\qbox{B3}{For the recording in Fig.\,6 determine the parameters listed in the table and compare them with the norm. The number of deviations of the parameters in the recording is not known in advance; check all of them. There is a table in the answer sheets: in its second row you should write the numerical values of the quantities in the table header, and in the third row whether the number corresponds to the norm or is a pathology; if it is a pathology, state its type. Fig.\,6 is given on a separate sheet.}{0.8}
+
+\newpage
+\par\vspace{30.80pt}\parthead{Part C. Heart moment (2.5 points)}
+\noindent So far we have studied the source by analysing the electric field it creates. But a system of currents also generates a magnetic field, which can be yet another independent channel of information about the heart.
+
+The currents inside the ball of radius $R$ create a magnetic field outside. This field can be measured; magnetocardiography (MCG) is based on this.
+
+Here we use the current dipole model from the introduction (see Fig.\,2). The sink and the source are conducting spheres of small radius $r_s$ connected by a thin cylindrical conductor with cross-sectional radius $r_c$, whose axis coincides with $\vec l$. The lateral surface of the conductor is insulated, and inside it an ideal current source maintains a constant current $I$; we call this current the primary current, and the conduction currents in the ball the volume currents. The following inequalities hold:
+\[r_c\ll r_s\ll l\ll R.\]
+\noindent The origin, as before, coincides with the centre of the ball.
+
+The magnetic field of the currents in the ball is studied in the dipole approximation: far from the source, the field of a system of currents is determined by its magnetic moment
+\[\vec m=\frac12\int_\Omega\left[\vec r\times\vec j\right]\mathrm dV,\]
+where $\vec r$ is the radius vector drawn from the origin to the point with volume current density $\vec j$, and the integration is over the region $\Omega$ in which the currents flow.
+
+\par\vspace{15.90pt}\qbox{C1}{Let the sink be at the point with radius vector $\vec r_1$, and the source at the point with radius vector $\vec r_2$ (so that $\vec l=\vec r_2-\vec r_1$). Using the definition of the magnetic moment, find the magnetic moment $\vec m$ of the primary current. Consider the conductor to be infinitely thin, and $l\ll r_1,r_2$. Express the answer in terms of $\vec r_1$, $\vec p$.}{0.8}
+
+To a certain accuracy, we may assume that the magnetic field outside the ball is approximately equal to the field of the primary currents, and the field of the volume currents can be neglected.
+
+\par\vspace{0.00pt}\qbox{C2}{In reality, the current dipole modelling the heart may be displaced from the centre. Let it be oriented perpendicular to the radius $\vec r_1$ and displaced from the centre by a known distance $d=R/2$. Find the magnitude of its magnetic field outside the ball at the distance $z=2R$ from the centre, taking $p_0\approx10^{-5}$ A$\cdot$m, $R=15$ cm, and the magnetic constant $\mu_0=4\pi\cdot10^{-7}$ H/m. Do not take into account the contribution of the volume currents. A SQUID magnetometer can detect fields of the order of $10^{-14}$ T. Will it be able to detect the magnetic field of the current dipole outside the ball?}{0.4}
+
+In clinical practice, in severe forms of arrhythmia (for example, ventricular extrasystole), the source of excitation is located in an abnormal region of the myocardium specified by the radius vector $\vec r_0$. Doctors need to localise this focus as precisely as possible for surgical intervention.
+
+From the multichannel ECG data, the vector of the electric dipole moment $\vec p$ at the moment of abnormal excitation has been determined with high accuracy. Simultaneously, using a magnetic survey around the patient (MCG), the vector of the effective magnetic moment $\vec m$ of the patient has been fully measured.
+
+\par\vspace{0.20pt}\qbox{C3}{Prove that, using only the ECG data (the vector $\vec p$) and the MCG data (the vector $\vec m$), it is in principle impossible to determine the three-dimensional coordinates of the focus $\vec r_0$ unambiguously.}{0.7}
+\par\vspace{0.20pt}\qbox{C4}{To remove the ambiguity, anatomical constraints are used in cardiology: from MRI data it is known that the focus lies strictly on the surface of the left ventricle, which in our model can be described by a sphere of known radius $r_h$ ($r_h<R$) centred at the origin. Obtain an analytical expression for the radius vector of the focus $\vec r_0$. Express the answer in terms of $\vec m$, $\vec p$, $r_h$, $R$.}{0.6}
+
+\newpage
+\noindent\absfig{143pt}{57pt}{\includegraphics[width=312pt]{figs/f5.png}}\par
+\vspace*{\fill}
+\noindent Fig.\,5. Simplified model: all three signals correspond to the same function $I(t)$. A large grid cell is $0.2$ s $\times$ $0.5$ mV, a small one is $0.04$ s $\times$ $0.1$ mV.
+\vspace{2pt}
+
+\newpage
+\noindent\absfig{177pt}{57pt}{\includegraphics[width=244pt]{figs/f6.png}}\par
+\vspace*{\fill}
+\noindent Fig.\,6. Here the signals $U_1$, $U_2$, $U_3$ are shown from left to right. A small grid cell corresponds to $0.04$ s $\times$ $0.1$ mV, a large (bold) cell to $0.2$ s $\times$ $0.5$ mV.
+\vspace{2pt}
+
+\end{document}

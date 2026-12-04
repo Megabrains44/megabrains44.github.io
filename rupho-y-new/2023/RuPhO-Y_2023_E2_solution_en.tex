@@ -1,0 +1,212 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Thermal Expansion of a String}
+\end{center}
+\vspace{13.4pt}
+
+\noindent\emph{No written solution is published for this problem; below is the official marking scheme (pho.rs, ``Razballovka''), which contains the expected answers and the distribution of points.}
+
+\parthead{Part A. Measuring Young's modulus}
+\qbox{A1}{Let the vertical displacement of the point of the string above the cylinder be $\Delta h$. Using the notation of the figure above, obtain an approximate expression for the additional elongation of the string $\Delta L$, assuming
+\[\Delta h^2,\ (h_1-h_2)^2\ll a_1^2,\ a_2^2.\]}{0.5}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & $\displaystyle x_0(0) = \sqrt{(a_1+a_2)^2 + (h_1-h_2)^2} \approx a_1+a_2+\frac{(h_1-h_2)^2}{2(a_1+a_2)}$ & 0.10 \\ \hline
+2 & \[\begin{gathered}x_1(\Delta h) = a_1 + \frac{\left(\frac{a_1}{a_1+a_2}(h_1-h_2) - \Delta h\right)^2}{2a_1} \\
+x_2(\Delta h) = a_2 + \frac{\left(\frac{a_2}{a_1+a_2}(h_1-h_2) + \Delta h\right)^2}{2a_2}\end{gathered}\] & 2 $\times$ 0.10 \\ \hline
+3 & $\displaystyle x_0(\Delta h) = a_1+a_2+\frac{(h_1-h_2)^2}{2(a_1+a_2)} + \frac{a_1+a_2}{2a_1a_2} \Delta h^2$ & 0.10 \\ \hline
+4 & $\displaystyle \Delta L = \frac{a_1+a_2}{2a_1a_2} \Delta h^2$ & 0.10 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{A2}{Measure the diameter $d$ of the stretched string with the micrometer. Estimate the uncertainty of the obtained value.}{0.4}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & $d \in [0.35; 0.36] ~\text{mm}$ & 0.30 \\ \hline
+2 & Uncertainty of $d$ & 0.10 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{A3}{Measure the length $L_\text{w}$ of the working part of the string (between the left mount and the left bearing, according to the photograph of the equipment). Estimate the uncertainty of the obtained value.}{0.2}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & $L_\text{w} \in [52; 54] ~\text{cm}$ & 0.15 \\ \hline
+2 & Uncertainty of $L_\text{w}$ & 0.05 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{A4}{Obtain an expression for the frequency of the harmonic number $n$ of the string, expressing it in terms of $E$, $L'$, $l$, $L_\text{w}$, $d$, $\Lambda$, $n$.}{0.5}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & $\displaystyle c = \sqrt{\frac{T}{\Lambda}}$ & 0.15 \\ \hline
+2 & $T = ES \varepsilon$ \quad or \quad $T = \frac{E \pi d^2}{4}\left(\frac{L'}{l}-1\right)$ & 0.15 \\ \hline
+3 & $\displaystyle f_n = \frac{nd}{4L_\text{w}} \sqrt{\frac{E \pi}{\Lambda}\left(\frac{L'}{l}-1\right)}$ & 0.20 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{A5}{By changing the frequency of the generator signal, achieve resonance of the string at the first harmonic. Record the frequency found on the answer sheet. Estimate the uncertainty of the obtained value.}{0.3}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & $f_1 \in [190; 250] ~\text{Hz}$ & 0.20 \\ \hline
+2 & The value is given to within tenths of a Hz & 0.05 \\ \hline
+3 & Uncertainty of $f_1$ & 0.05 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{A6}{Rotating the screw, gradually stretch the string. Measure the frequency of the first harmonic for different positions of the screw (at least 8 points).}{1.2}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & Measurements (8 points) & 8 $\times$ 0.10 \\ \hline
+2 & There are points for $\geq 5$ turns & 0.40 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{A7}{Using the results of question \textbf{A4}, plot a linearized graph of the frequency $f$ of the first harmonic versus the additional elongation of the string $\Delta L$. Find Young's modulus $E$ of the string material and the relative elongation of the string in the initial state $\varepsilon_0=\frac{L-l}{l}$. Estimate the uncertainties of the obtained values.}{1.3}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & Graph: scale, axis labelling, all points plotted, straight line drawn. & 4 $\times$ 0.15 \\ \hline
+2 & $E \in [1.20; 2.40] \cdot 10^{11} ~\text{Pa}$ & 0.15 \\ \hline
+3 & $E \in [1.50; 2.10] \cdot 10^{11} ~\text{Pa}$ & 0.15 \\ \hline
+4 & Uncertainty of $E$ & 0.10 \\ \hline
+5 & $\varepsilon_0 \in [2; 4] \cdot 10^{-3}$\newline\emph{Points for this item can be obtained only if the answer for $E$ falls at least within the wide range.} & 0.20 \\ \hline
+6 & Uncertainty of $\varepsilon_0$ & 0.10 \\ \hline
+\end{tabular}}\end{center}
+
+\parthead{Part B. Thermal expansion}
+\qbox{B1}{Devise and describe a circuit that will allow you to measure the resistance of the string while a current passes through it.}{0.7}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & A correct circuit is described & 0.70 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{B2}{Gradually increasing the current through the string, measure the dependence of the frequency $f$ of the first harmonic on the resistance $R$ of the string (at least 10 points).}{2.5}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & Measurements (10 points) & 10 $\times$ 0.20 \\ \hline
+2 & There are points for a voltage across the string $\geq 2$ V & 0.50 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{B3}{Find $R_0$, the resistance of the string at room temperature. Estimate the uncertainty of the obtained value.}{0.5}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 (M1) & $R_0 \approx 1.4~\Omega$ obtained from the data at small voltages & 0.50 \\ \hline
+2 (M2) & $R_0 \approx 1.4~\Omega$ obtained with an ohmmeter & 0.20 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{B4}{Obtain the theoretical dependence $f(R)$.}{0.7}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & $\displaystyle f(\Delta T) = \frac{d_0(1+\alpha \Delta T)}{4L_\text{w}} \sqrt{\frac{E \pi}{\Lambda}\left(\frac{L}{l_0(1+\alpha \Delta T)}-1\right)}$ & 0.20 \\ \hline
+2 & $\displaystyle \Delta T = \frac{1}{\beta}\left(\frac{R}{R_0}-1\right)$ & 0.10 \\ \hline
+3 & \[f(R) = \frac{d_0 \left(1+ \frac{\alpha}{\beta}\left(\frac{R}{R_0}-1\right)\right)}{4L_\text{w}} \sqrt{\frac{E \pi}{\Lambda}\left(\frac{L}{l_0\left(1+ \frac{\alpha}{\beta}\left(\frac{R}{R_0}-1\right)\right)}-1\right)}\]\centerline{or}
+\[f(R) = \frac{d_0}{4L_\text{w}} \sqrt{\frac{E \pi}{\Lambda}\left(\frac{\alpha}{\beta} \left(\frac{R}{R_0}-1 \right) \left(\frac{L}{l_0}-2\right)+\left(\frac{L}{l_0}-1\right)\right)}\]\centerline{or}
+\[f(R) = \frac{d_0}{4L_\text{w}} \sqrt{\frac{E \pi}{\Lambda}\left(-\frac{\alpha}{\beta} \left(\frac{R}{R_0}-1 \right) +\left(\frac{L}{l_0}-1\right)\right)}\] & 0.40 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{B5}{Plot a linearized graph of $f$ versus $R$. From the graph determine the value of $\alpha$. Estimate the uncertainty of the obtained value.}{1.2}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & Correct linearization with correct coefficients
+\[\left( f^2 = -\frac{E \pi d_0^2}{16 \Lambda L_\text{w}^2 R_0}\frac{\alpha}{\beta}R+\text{const} \right)\] & 0.20 \\ \hline
+2 & Graph: scale, axis labelling, all points plotted, straight line drawn. & 4 $\times$ 0.15 \\ \hline
+3 & $\alpha \in [4.5; 5.5] \cdot 10^{-6} ~\text{K}^{-1}$ & 0.30 \\ \hline
+4 & Uncertainty of $\alpha$ & 0.10 \\ \hline
+\end{tabular}}\end{center}
+
+\end{document}

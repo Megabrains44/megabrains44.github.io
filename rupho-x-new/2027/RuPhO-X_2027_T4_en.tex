@@ -1,0 +1,254 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\setlist[enumerate]{leftmargin=27pt, labelsep=6pt, topsep=4pt, itemsep=1pt, parsep=0pt}
+\setlist[itemize]{leftmargin=22pt, labelsep=6pt, topsep=4pt, itemsep=1pt, parsep=0pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Contact Angle Hysteresis}
+\end{center}
+\vspace{6pt}
+
+It is usually assumed that for the equilibrium of a three-phase contact there is a unique possible contact angle. In reality, however, there are not only corrections to the equilibrium angle but also the effect of contact angle hysteresis, so that its value is not unique and depends on the history of the state of the system.
+
+The phenomenon of contact angle hysteresis was noticed as early as the 19th century, but it still has no consistent description. More than one theorist has taken up this problem, but no result has become established in science. Today you are to put this right.
+
+In nature this effect can be observed everywhere. The legendary ``lotus effect'' --- the phenomenon in which water rolls off leaves, carrying dirt away with it --- is possible precisely because of the small hysteresis on a microstructured surface. Conversely, large dew drops on the rough bark of a tree are held in place by high hysteresis and do not fall down.
+
+\textbf{THROUGHOUT THE PROBLEM DO NOT TAKE ATMOSPHERIC PRESSURE INTO ACCOUNT!}
+
+\textbf{IN PARTS A AND B NEGLECT THE GRAVITATIONAL FIELD!}
+
+\parthead{Part A. The Wenzel model and the Cassie model (2.3 points)}
+
+\noindent To describe the interaction of a liquid with a surface, the following parameters are introduced:
+\begin{itemize}
+\item $\sigma_0$ --- the surface tension at the liquid--gas interface;
+\item $\sigma_1$ --- the surface tension at the liquid--solid interface;
+\item $\sigma_2$ --- the surface tension at the solid--gas interface;
+\item $\theta$ --- the contact angle (wetting angle).
+\end{itemize}
+
+The contact angle $\theta$ is determined by the fact that on the line of the phase boundary the three phases are in mechanical equilibrium.
+
+\phimg[300pt]{figs/img1.png}
+
+\qbox{A1}{Prove that the change of the surface energy at the liquid--solid interface is given by
+\[\Delta U_S=-\sigma_0\cos\theta\,\Delta S,\]
+where $\Delta S$ is the change of the area of contact of the liquid with the solid.}{0.80}
+
+One of the possible causes of a correction to the equilibrium angle lies in the non-ideality of the substrate on which the drop rests. Because of roughness, water tends to ``cling'' to protrusions, so that the measured contact angle may differ significantly from the predicted one.
+
+For hydrophilic surfaces, i.e.\ those that the liquid wets well, the Wenzel model works. It postulates that the liquid fills all the roughness and irregularities without air pockets (L --- liquid, S --- solid).
+
+\phimg[220pt]{figs/img2.png}
+
+Although the surface of the substrate has irregularities, they are so small that, when observed from the side, the substrate appears horizontal.
+
+The contact angle measured when observing from the side will be called the measured angle and denoted by $\theta$. \textbf{It is also the angle of deviation from the horizontal of the tangent to the liquid that lies in a vertical plane and passes through the three-phase line.}
+
+Because of the roughness, the real surface area of the solid $S$ differs from its projection $S^{h}$ onto the horizontal plane. We introduce the roughness coefficient $r = S/S^{h} \geq 1$.
+
+\qbox{A2}{As is well known, equilibrium is reached when the potential energy is minimised. Assume that the boundary of the drop is extended and flat, and obtain the equilibrium measured contact angle $\theta_{W}$ for the Wenzel model. Express the answer in terms of $r$ and $\theta_{0}$, where $\theta_{0}$ is the equilibrium measured contact angle for an ideally smooth substrate.}{0.60}
+
+On hydrophobic surfaces, irregularities of small height (so that $r\approx1$) are not completely filled with the liquid, so that ``air pockets'' remain in some part of them. This wetting model is named after Cassie and Baxter.
+
+\phimg[200pt]{figs/img3.png}
+
+Instead of the roughness coefficient $r$ we introduce a new quantity $f$, which denotes the fraction of the area of the solid that is in direct contact with the liquid.
+
+\qbox{A3}{Express the equilibrium contact angle $\theta_{CB}$ in the Cassie--Baxter model. Express the answer in terms of $\theta_0$ and $f$.}{0.60}
+
+\qbox{A4}{Below are several examples from everyday experience that can be described using the effects considered. Match each example with the model that is better suited to describe it.
+\begin{enumerate}
+\item Lotus leaf
+\item Terry towel
+\item Goose feathers
+\end{enumerate}}{0.30}
+
+\parthead{Part B. Microscopic hysteresis (5.9 points)}
+
+\noindent\textbf{From now on, throughout the problem you will work only with the surface tension coefficient at the liquid--gas interface. Take exactly this quantity as the surface tension coefficient.}
+
+From the energy point of view, the potential energy has not one minimum but many local minima separated by barriers. The global minimum corresponds to the equilibrium angle, but the system can get ``stuck'' in any local minimum.
+
+\phimg[220pt]{figs/img4.png}
+
+Neither the Wenzel model nor the Cassie model by itself gives contact angle hysteresis; they only give a correction to the known law. In this part of the problem you are to study a model describing hysteresis.
+
+Consider the three-phase line (the perimeter of the drop) on a real surface. Even if the surface is periodic on average, locally the line moves not smoothly but in jumps:
+\begin{enumerate}
+\item The ``pinning'' stage --- the line is pinned at some defect. The measured contact angle can change (for example, grow when liquid is added), but \textbf{the line does not move}.
+\item The ``slipping'' stage --- when the measured angle reaches the critical value $\theta_{\max}$ (advancing angle), the line breaks away from the barrier.
+\item When receding --- similarly, but the line breaks away at a smaller measured angle $\theta_{\min}$ (receding angle).
+\end{enumerate}
+
+A long drop of water of mass $m$ rests on a horizontal substrate. The density of water is $\rho$, and the surface tension coefficient on an ideally smooth surface is $\sigma$. In this part assume that the real contact angle (\textbf{the angle between the tangent to the liquid that lies in a vertical plane and passes through the three-phase line, and the tangent to the surface of the irregularity}) remains constant and equal to $\varphi_0=\pi/3$.
+
+Here and below in the problem, for simplicity, we consider cylindrical drops, i.e.\ drops whose surface profile does not depend on displacement perpendicular to the plane of the figure, and this property holds \textbf{ALWAYS}. We assume the length of the drop in this direction to be known, \textbf{CONSTANT} and equal to $L$, which greatly exceeds the other characteristic distances of the problem, so that we neglect edge effects.
+
+The base of the drop is a rectangle, at the centre of which is the tip of a syringe needle.
+
+\phimg[260pt]{figs/img5.png}
+
+\qbox{B1}{Obtain the dependence of the mass $m$ of the drop on its half-width $r$ and on the measured angle $\theta$. The answer may also contain the quantities $\rho$ and $L$.}{0.70}
+
+For a simple description of hysteresis, consider a model of periodic and ordered sinusoidal irregularities of the substrate: the shape of its surface is described by the function $z_{\text{r}}(x,y) = A\sin\left(kx\right)$, where $A$ and $k^{-1}$ are \textbf{EXTREMELY} small compared with the dimensions of the drop. Assume that the centre of the drop is on the vertical $z$ axis, and any changes in the shape of the surface of the drop occur symmetrically about this axis.
+
+\qbox{B2}{Let initially the three-phase line have the maximum vertical coordinate. What is the measured angle $\theta$ in this position? Express the answer in terms of $\varphi_0$.}{0.20}
+
+\phimg[200pt]{figs/img6.jpg}
+
+The plunger of the syringe is pressed gently, so that water starts to enter the drop \textbf{SLOWLY (QUASI-STATICALLY)}. Its boundary hardly moves, but the measured angle $\theta$ changes noticeably.
+
+\emph{Note:} when water is added and pumped out, the length $L$ of the drop \textbf{DOES NOT CHANGE}!
+
+\qbox{B3}{Find the maximum difference $\alpha = \theta_{\max} - \varphi_0$ in the experiment described above. Express the answer in terms of $A$ and $k$. Everywhere below use the numerical relation $kA = \pi/3$.}{0.50}
+
+\qbox{B4}{Determine the maximum increase $\Delta m$ of the mass of water in the drop at which the boundary is still stationary. Express the answer in terms of $m$. Round the numerical coefficient to tenths.}{1.50}
+
+After the increase of the mass of water reached $\Delta m$, the mass of water in the drop was increased equally slowly by another $\Delta m$.
+
+\qbox{B5}{Determine the half-width $r'$ of the drop after the process described. Express the answer in terms of $m$, $\rho$ and $L$. Round the numerical coefficient to tenths.}{1.60}
+
+Then a mass $\Delta m$ of water was slowly and carefully pumped out of the drop. After all this, the drop was shaken slightly to establish equilibrium.
+
+\qbox{B6}{Plot the graph of the angle $\theta$ versus the pressure $p$ inside the drop during the process described. Mark on it the coordinates of all the characteristic points. Express the pressures in terms of $m$, $\sigma$, $L$ and $\rho$.}{1.40}
+
+\parthead{Part C. Hysteresis under shear (3.8 points)}
+
+\noindent A long drop of rectangular cross-section rests on a horizontal substrate, and the coordinate system $\mathrm{O}xyz$ is introduced at the top of the drop so that the $y$ axis points vertically downwards, the $x$ axis is tangent to the surface of the drop, and $z$ completes the right-handed triple. The gravitational field is uniform, directed along the $y$ axis and equal to $g$. The surface tension coefficient is $\sigma$, the contact angle is fixed and equal to $\theta$, the density of water is $\rho$, the mass of the drop is $m$, its length $L$, its maximum height $H$ and its half-width $R$. The quantities $H$ and $R$ are \textbf{unknown}.
+
+\phimg[260pt]{figs/img7.png}
+
+Let $\Delta p$ be the pressure jump on passing from the atmosphere into the drop through its top.
+
+\qbox{C1}{Obtain the dependence of the pressure $p(y)$ inside the drop on the coordinate $y$. Express the answer in terms of $\Delta p$, $\rho$, $g$ and $y$.}{0.50}
+
+\qbox{C2}{Determine the curvature $K(y) = \xi(y)$ at an arbitrary point of the surface. Express the answer in terms of $\sigma$, $\Delta p$, $\rho$, $g$ and $y$.\newline
+\emph{Hint:} the curvature of a curve is the reciprocal of its radius of curvature.}{0.30}
+
+It is known that the curvature of a plane curve that is the graph of a function $y(x)$ is expressed in terms of its derivatives as follows:
+\[K = \frac{y''}{\left(1 + (y')^2\right)^{\frac{3}{2}}}.\]
+Substituting this expression into the formula for the curvature found in \textbf{C2}, one can obtain a differential equation for $y(x)$ of the form $K = \xi(y)$. The following questions are devoted to its solution.
+
+The equation obtained in \textbf{C2} does not contain the variable $x$, and therefore allows the order to be reduced. Let us multiply this equation by the derivative $y'_x$. Then the left-hand side becomes the total derivative of some function of $y'_x$, and the right-hand side the total derivative of some function of $y$. Thus it can be integrated.
+
+\qbox{C3}{Obtain an equation relating $H$ and $\Delta p$ by integrating the equation from \textbf{C2}. The equation may also contain $\theta$, $g$ and $\sigma$.}{0.80}
+
+\qbox{C4}{Write down the projection of Newton's second law onto the vertical axis for the system consisting of the drop and its surface. The equation may contain $\sigma$, $\rho$, $R$, $g$, $m$, $\Delta p$, $L$, $H$ and $\theta$.}{0.60}
+
+\qbox{C5}{Using the results obtained in this part of the problem, determine the quantities $R$ and $H$. Express them in terms of $m$, $\Delta p$, $g$, $L$, $\rho$, $\sigma$ and $\theta$.}{0.80}
+
+The substrate is tilted at an angle $\alpha$ to the horizontal. Let the maximum deviation of the contact angle from the equilibrium one be known and equal to $\beta$.
+
+\phimg[220pt]{figs/img8.png}
+
+The relation between the contact angles $\theta_1$ and $\theta_2$ in this case is given by a rather complicated relation. However, even without it, meaningful estimates can be made.
+
+\qbox{C6}{For what values of the angle $\alpha$ will the drop \textbf{certainly} not slide off the substrate? Express the answer in terms of $m$, $\sigma$, $g$, $L$, $\beta$ and $\theta$.}{0.40}
+
+\qbox{C7}{For what values of the angle $\alpha$ will the drop \textbf{certainly} slide off the substrate? Express the answer in terms of $m$, $\sigma$, $g$, $L$, $\beta$ and $\theta$.}{0.40}
+
+\end{document}

@@ -1,0 +1,180 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-28.3pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Determination of the Refractive Index}
+\end{center}
+\vspace{-4pt}
+
+The refractive index of a material is a nonlinear quantity that depends on the wavelength of the incident radiation. This dependence can be a key property of a material in the manufacture of the simplest spectroscopic devices (for example, prisms). At the same time, the dependence of the refractive index on the wavelength can be detrimental in other optical devices, in particular where accurate focusing of rays is important. Recently, more and more new materials and substances have been appearing whose optical properties need to be investigated. In this problem we will try to determine the dependence of the refractive index of an unknown liquid on the wavelength, using a liquid for which this dependence is already known.
+
+The measurement scheme is shown in the figure below. A thin beam from a source falls on an air prism with thin walls and an apex angle $\alpha = 30^\circ$, immersed in the liquid under study. The beam falls perpendicularly on one of the faces of the prism at point $A$ and then leaves the prism at point $B$. Because of the dependence of the refractive index on the wavelength, the angles at which rays of different wavelengths leave the prism will differ. At a distance $L$ from point $B$ there is a screen perpendicular to $AO$. For convenience in what follows, we introduce the dimensionless quantity $x = \frac{y}{L}$. Many photosensitive elements are placed on the screen; they measure the intensity $\mathcal{J}_x(x)$ (the power incident per unit surface area per unit time) at the points where they are located.
+
+\absfig{171.5pt}{280.6pt}{\includegraphics[width=255.1pt]{figs/f1.png}}%
+\par\vspace*{190pt}
+
+\par\vspace{31.60pt}\parthead{Part A. Spectral properties of the source (3.77 points)}
+\noindent An ordinary light source (such as a desk lamp) is characterised by the fact that it emits light not of one wavelength (as a laser does) but of wavelengths in a certain range at once. To characterise its radiation, we introduce the concept of the spectral density $\mathcal{J}_\lambda(\lambda)$. We define it so that the power emitted by the source in the range of wavelengths from $\lambda$ to $\lambda+\Delta\lambda$ equals $\mathcal{J}_\lambda(\lambda)\Delta\lambda$, where $\Delta\lambda$ is a small quantity. In this part of the problem we investigate the spectral density of the source.
+
+Let us first find out at which point $x$ on the screen the ray passing through the prism should land, depending on the refractive index of the liquid. Applying Snell's law to the rays, we obtain the following formula for the dependence of $x$ on $n$:
+\[x = \tan\alpha\,\frac{\sqrt{n^2-\sin^2\alpha}-\cos\alpha}{\sqrt{n^2-\sin^2\alpha}+\sin\alpha\tan\alpha}. \tag{1}\]
+To recover the value of $n$ from a known value of $x$, formula (1) must be ``inverted''. As a result of simple calculations we obtain:
+\[n = \frac{\sqrt{1+x^2}}{1-x\cot\alpha}. \tag{2}\]
+The refractive index of most transparent materials in the visible range can be approximately described by the formula
+\[n(\lambda) = A + \frac{B}{\lambda^2}, \tag{3}\]
+where $A$ and $B$ are some constants.
+
+\newpage
+
+First, the measurements are carried out in a known liquid, for which these constants are $A = 1.14$ and $B = 8.6\cdot10^4~\text{nm}^2$. The table in the answer sheet gives the values of the intensity $\mathcal{J}_x$ in arbitrary units at the points with coordinate $x$.
+
+\par\vspace{1.80pt}\qbox{A1}{For each $x$ find $n$.}{0.41}
+
+\par\vspace{-0.30pt}\qbox{A2}{For each $x$ find $\lambda$.}{0.82}
+
+To obtain the formula for the spectral density $\mathcal{J}_\lambda$, more complicated calculations are needed. We restrict ourselves here only to the final formula for the spectral density:
+\[\mathcal{J}_\lambda = \frac{2B\sqrt{1+x^2}}{\lambda^3}\,\frac{(1-x\cot\alpha)^2}{x+\cot\alpha}\,\mathcal{J}_x. \tag{4}\]
+
+\par\vspace{3.30pt}\qbox{A3}{For each $x$ find $\mathcal{J}_\lambda$ (in arbitrary units per nm). Since for each $x$ we have already calculated $\lambda$, we have obtained the dependence $\mathcal{J}_\lambda(\lambda)$.}{0.82}
+
+\par\vspace{0.70pt}\qbox{A4}{Plot the graph of $\mathcal{J}_\lambda(\lambda)$.}{0.49}
+
+In what follows we will also need to calculate what fraction of the power of the source is emitted at wavelengths less than a certain value $\lambda$. We denote this quantity by $\sigma(\lambda)$. To find it, one has to calculate the area under the graph of $\mathcal{J}_x$. We will do this by the trapezoidal method.
+
+Let the values $f_i$ of a function $f(x)$ be known at the points $x_i$. Then the area under the graph of this function can be estimated as the sum of the areas of trapezoids constructed as shown in the figure below.
+
+\absfig{157.3pt}{383.3pt}{\includegraphics[width=283.5pt]{figs/f2.png}}%
+\par\vspace*{240pt}
+
+Since in our case the points $x_i$ are equally spaced, the formula for the total area $S_k$ under the graph between the points $x_0$ and $x_k$ has the form
+\[S_k \approx \left(\frac{f_0+f_k}{2}+\sum_{i=1}^{k-1}f_i\right)\Delta x, \tag{5}\]
+where $\Delta x = x_{i+1}-x_i$ is the distance between neighbouring points.
+
+\par\vspace{7.70pt}\qbox{A6}{For each $x$ find the value of $\sigma$. Since for each $x$ we have found $\lambda$, we have also obtained the dependence $\lambda(\sigma)$.}{1.23}
+
+\newpage
+\vspace*{-27.6pt}\parthead{Part B. Dependence of the refractive index on wavelength (6.23 points)}
+\noindent Now the liquid in which the prism is immersed is replaced by an unknown one, whose refractive index as a function of wavelength we want to find. The experimental scheme remains the same. The table in the answer sheet gives the values of the intensity $\mathcal{J}_x$ in arbitrary units at the points with coordinate $x$.
+
+\par\vspace{-5.80pt}\qbox{B1}{For each $x$ find $n$.}{0.41}
+
+\par\vspace{-0.30pt}\qbox{B2}{For each $x$ find the value of $\sigma$.}{1.23}
+
+In the previous part of the problem we obtained the dependence $\sigma(\lambda)$, which will now allow us to recover $n(\lambda)$ for the unknown liquid. However, the values of $\sigma$ obtained in the previous part do not coincide with the values obtained here. To find out which values of $\lambda$ correspond to the values of $\sigma$ obtained in the previous question, we resort to so-called linear interpolation of the dependence $\lambda(\sigma)$.
+
+The essence of linear interpolation is as follows. Let the values $\lambda_1$ and $\lambda_2$ of the function $\lambda(\sigma)$ be known at the points $\sigma_1$ and $\sigma_2$ respectively. If these points are close enough to each other, then with good accuracy the function between these two points can be approximated by a straight-line segment. This allows us to approximately recover the values of the function for $\sigma_1 < \sigma < \sigma_2$.
+
+Let us derive the formula determining $\lambda(\sigma)$. Since we approximate the function by a linear one, the required dependence can be written in the form
+\[\lambda = a\sigma + b. \tag{6}\]
+To find $a$ and $b$, note that this straight line must pass through the points $(\sigma_1,\lambda_1)$ and $(\sigma_2,\lambda_2)$. Substituting them into equation (6), we obtain the system of equations
+\[\begin{cases}\lambda_1 = a\sigma_1 + b,\\ \lambda_2 = a\sigma_2 + b.\end{cases} \tag{7}\]
+Solving this system, we finally obtain:
+\[\lambda = \frac{\lambda_2-\lambda_1}{\sigma_2-\sigma_1}\,\sigma + \frac{\lambda_1\sigma_2-\lambda_2\sigma_1}{\sigma_2-\sigma_1}. \tag{8}\]
+
+\par\vspace{9.80pt}\qbox{B3}{Using linear interpolation, find which values of $\lambda$ correspond to the values of $\sigma$ obtained. Since the values of $n$ were calculated in \textbf{B1}, we obtain the required dependence $n(\lambda)$.}{4.1}
+
+\par\vspace{0.70pt}\qbox{B4}{Plot the graph of $n(\lambda)$ on a convenient scale (the curve should occupy most of the graph along both axes; the axes need not start from zero).}{0.49}
+
+\end{document}

@@ -1,0 +1,452 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Electromagnetic Hydrodynamics}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Equations of EMHD (0.8 points)}
+\qbox{A1}{Let $\vec{v}$ be the velocity of the liquid at some point of space. What is the current density $\vec{j}$ at this point of space? Express the answer in terms of $\sigma$, $\vec{E}$, $\vec{B}$ and $\vec{v}$.}{0.30}
+A charge moving with velocity $\vec{u}$ is acted upon by the electromagnetic field with a force $\vec{F}_{EM}$ equal to:
+
+\[\vec{F}_{EM}=q\bigl(\vec{E}+\bigl[\vec{v}\times\vec{B}\bigr]\bigr){.}\]Since the velocity of the charge relative to the liquid is small:
+
+\[\vec{u}\approx\vec{v}{.}\]Thus:
+
+\[\vec{F}_{EM}\approx q\bigl(\vec{E}+\bigl[\vec{v}\times\vec{B}\bigr]\bigr){.}\]In the steady-state regime:
+
+\[\vec{F}_{EM}+\langle\vec{F}\rangle=0{,}\]where $\vec{F}$ is the force acting on the charge $q$ from the crystal lattice.
+
+Then for the current density $\vec{j}$ we find:
+
+\ans{\[\vec{j}=\sigma\bigl(\vec{E}+\bigl[\vec{v}\times\vec{B}\bigr]\bigr){.}\]}
+
+\qbox{A2}{Determine the force $\vec{f_B}$ acting on a unit volume of the liquid from the magnetic field. Express the answer in terms of $\sigma$, $\vec{E}$, $\vec{B}$ and $\vec{v}$.}{0.20}
+The Ampère force acting on an element of the conductor of volume $dV$ carrying current of density $\vec{j}$ is:
+
+\[d\vec{F_A}=\bigl[\vec{j}\times\vec{B}\bigr]dV{.}\]Thus:
+
+\[\vec{f_B}=\bigl[\vec{j}\times\vec{B}\bigr]{.}\]Substituting the expression for $\vec{j}$, we find:
+
+\ans{\[\vec{f_B}=\sigma\bigl(\bigl[\vec{E}\times\vec{B}\bigr]-\bigl[\vec{B}\times\bigl[\vec{v}\times\vec{B}\bigr]\bigr]\bigr)\]}
+
+\qbox{A3}{Show that if the volume density of free charge at any point of the liquid is zero, then the volume density of the total charge is also zero at any point of the liquid.}{0.30}
+The volume density of free charge $\rho_\text{free}$ is determined by the expression:
+
+\[\rho_\text{free}=\bigl(\nabla{,}\vec{D}\bigr){,}\]where $\vec{D}$ is the electric displacement vector.
+
+Thus:
+
+\[\bigl(\nabla{,}\vec{D}\bigr)=0{.}\]In a linear homogeneous dielectric the following relation holds:
+
+\[\vec{D}=\varepsilon_0\varepsilon\vec{E}{.}\]From the last relation it follows that:
+
+\[\bigl(\nabla{,}\vec{E}\bigr)=\cfrac{\bigl(\nabla{,}\vec{D}\bigr)}{\varepsilon_0\varepsilon}=0{.}\]On the other hand:
+
+\[\rho=\varepsilon_0\bigl(\nabla{,}\vec{E}\bigr)=0{,}\]which was to be shown.
+
+\parthead{Part B. Flow of a liquid in a parallel-plate capacitor (3.3 points)}
+\qbox{B1}{From general physical considerations, find the force $\vec{f_E}$ acting on a unit volume of the liquid from the electrostatic field. Justify your answer.}{0.30}
+It follows from the results of question $\mathrm{A3}$ that the volume density of polarization charges is zero at any point of the liquid. This means that the interaction of a volume of liquid with the electrostatic field is due only to the fact that the substance of the liquid is polarized.
+
+The force acting on a point dipole in a non-uniform electrostatic field is:
+
+\[\vec{F}=\bigl(\vec{p}{,}\nabla\bigr)\vec{E}{.}\]Since the electrostatic field strength inside the liquid is constant, the strength of the electrostatic field acting on a polarized volume of liquid is also constant. Hence, at every point of the liquid the force $\vec{f_E}$ is zero.
+
+\ans{\[\vec{f_E}=0{.}\]}
+
+\qbox{B2}{Show that the dependence of the velocity of the liquid on the coordinate $x$ can be represented in the form:
+\[v(x)=A\cosh\omega x+B\sinh\omega x+C{.}\]Determine $A$, $B$, $C$ and $\omega$. Express the answers in terms of $\sigma$, $\eta$, $U$, $B$ and $d$.}{1.00}
+For the force $\vec{f_B}$ we have:
+
+\[\vec{f_B}=\sigma\left(\bigl[\vec{E}\times\vec{B}\bigr]-\vec{v}B^2+\vec{B}\bigl(\vec{v}{,}\vec{B}\bigr)\right)=\sigma\left(\cfrac{UB}{d}-vB^2\right)\vec{e}_z{.}\]Let us single out a rectangular parallelepiped of length $l$ and height $dx$ and write the condition of its steady motion:
+
+\[dF_z=\eta lL\left(\cfrac{dv(x+dx)}{dx}-\cfrac{dv(x)}{dx}\right)+f_{Bz}lLdx=lLdz\left(\eta\cfrac{d^2v}{dx^2}+\cfrac{\sigma UB}{d}-\sigma B^2v\right)=0{,}\]whence:
+
+\[\cfrac{d^2v}{dx^2}=\cfrac{\sigma B^2v}{\eta}-\cfrac{\sigma UB}{\eta d}{.}\]Introducing the quantity $u=v-U/(Bd)$, we obtain:
+
+\[\cfrac{d^2u}{dx^2}=\cfrac{\sigma B^2u}{\eta}\Rightarrow u(x)=A\cosh\left(Bx\sqrt{\cfrac{\sigma}{\eta}}\right)+B\sinh\left(Bx\sqrt{\cfrac{\sigma}{\eta}}\right){.}\]Thus:
+
+\[v(x)=A\cosh\left(Bx\sqrt{\cfrac{\sigma}{\eta}}\right)+B\sinh\left(Bx\sqrt{\cfrac{\sigma}{\eta}}\right)+\cfrac{U}{Bd}{.}\]We have brought the dependence $v(x)$ to the form proposed in the problem statement.
+
+To determine the constants $A$ and $B$, we use the boundary conditions at the surfaces of the plates:
+
+\[v(\pm d/2)=0\Rightarrow B=0{,}{~}A=-\cfrac{U}{Bd\cosh\left(\cfrac{Bd}{2}\sqrt{\cfrac{\sigma}{\eta}}\right)}{.}\]Thus:
+
+\[v(x)=\cfrac{U}{Bd}\left(1-\cfrac{\cosh\left(Bx\sqrt{\cfrac{\sigma}{\eta}}\right)}{\cosh\left(\cfrac{Bd}{2}\sqrt{\cfrac{\sigma}{\eta}}\right)}\right){.}\]
+
+\ans{\[A=-\cfrac{U}{Bd\cosh\left(\cfrac{Bd}{2}\sqrt{\cfrac{\sigma}{\eta}}\right)}\qquad B=0\qquad C=\cfrac{U}{Bd}\qquad \omega=B\sqrt{\cfrac{\sigma}{\eta}}{.}\]}
+
+\qbox{B3}{Determine the maximum flow velocity of the liquid $v_{max}$. Express the answer in terms of $\sigma$, $\eta$, $U$, $B$ and $d$.}{0.20}
+Note that the maximum value of $v(x)$ is reached at $\cosh\omega x=1$, i.e.\ at $x=0$.
+
+For any value of $B$ we have:
+
+\ans{\[v(x)=\cfrac{U}{Bd}\left(1-\cfrac{1}{\cosh\left(\cfrac{Bd}{2}\sqrt{\cfrac{\sigma}{\eta}}\right)}\right){.}\]}
+
+\qbox{B4}{Obtain the dependence $v(x)$ for the case of a weak magnetic field ($Bd\ll\sqrt{\sigma/\eta}$). Determine the maximum value of the velocity $v_{max}$. Express the answers in terms of $\sigma$, $\eta$, $U$, $B$, $d$ and $x$.
+
+Sketch a qualitative graph of the obtained dependence $v(x)$. Mark all important points on the graph.}{0.40}
+For small values of $z$ the following approximation holds:
+
+\[\cosh z\approx 1+\cfrac{z^2}{2}{.}\]Thus:
+
+\[v(x)\approx\cfrac{U}{Bd}\left(1-\cfrac{1+\left(Bx\sqrt{\cfrac{\sigma}{\eta}}\right)^2/2}{1+\left(\cfrac{Bd}{2}\sqrt{\cfrac{\sigma}{\eta}}\right)^2/2}\right){,}\]whence:
+
+\ans{\[v(x)\approx \cfrac{\sigma UB}{2\eta d}\left(\cfrac{d^2}{4}-x^2\right)\]}
+
+For $v_{max}$ at $x=0$ we have:
+
+\ans{\[v_{max}\approx \cfrac{\sigma UBd}{8\eta}{.}\]}
+
+The graph of the dependence $v(x)$ is shown in the figure below:
+
+\ans{\phimg[300pt]{sfigs/img1.png}}
+
+\qbox{B5}{Determine the maximum value of the velocity of the liquid $v_{max}$ for the case of a strong magnetic field ($Bd\gg\sqrt{\sigma/\eta}$). Express the answer in terms of $\sigma$, $\eta$, $U$, $B$ and $d$.
+
+Sketch a qualitative graph of the dependence $v(x)$ for the case of a strong magnetic field. Mark all important points on the graph.}{0.30}
+Note that
+
+\[\cosh\left(\cfrac{Bd}{2}\sqrt{\cfrac{\sigma}{\eta}}\right)\gg 1{.}\]Thus:
+
+\ans{\[v_{max}\approx \cfrac{U}{Bd}{.}\]}
+
+Practically in the whole region the velocity of the liquid can be considered constant, since the function $\cosh x$ grows very rapidly for $x\gg 1$. The velocity of the liquid reaches practically its maximum value at distances from the plates that are small compared with $d/2$. Taking this into account, the qualitative graph of the dependence $v(x)$ is shown in the figure below:
+
+\ans{\phimg[300pt]{sfigs/img2.png}}
+
+\qbox{B6}{Obtain the mass flow rate of the liquid $Q$ through the cross-section $xy$ of the capacitor. Express the answer in terms of $\rho$, $\sigma$, $\eta$, $U$, $B$, $d$ and $L$.}{0.30}
+For the mass flow rate $Q$ through the axial cross-section we have:
+
+\[Q=\rho L\int\limits_{-d/2}^{d/2}v(x)dx=\cfrac{\rho UL}{Bd}\int\limits_{-d/2}^{d/2}\left(1-\cfrac{\cosh\left(Bx\sqrt{\cfrac{\sigma}{\eta}}\right)}{\cosh\left(\cfrac{Bd}{2}\sqrt{\cfrac{\sigma}{\eta}}\right)}\right)dx=\]\[=\cfrac{\rho UL}{Bd}\left(d-\cfrac{2}{B}\sqrt{\cfrac{\eta}{\sigma}}\cfrac{\sinh\left(\cfrac{Bd}{2}\sqrt{\cfrac{\sigma}{\eta}}\right)}{\cosh\left(\cfrac{Bd}{2}\sqrt{\cfrac{\sigma}{\eta}}\right)}\right){,}\]or:
+
+\ans{\[Q=\cfrac{\rho UL}{B}\left(1-\cfrac{\tanh\left(\cfrac{Bd}{2}\sqrt{\cfrac{\sigma}{\eta}}\right)}{\cfrac{Bd}{2}\sqrt{\cfrac{\sigma}{\eta}}}\right)\]}
+
+\qbox{B7}{Obtain approximations for $Q(B)$ in the cases of weak and strong magnetic fields ($Bd\ll\sqrt{\sigma/\eta}$ and $Bd\gg\sqrt{\sigma/\eta}$, respectively). Express the answers in terms of $\rho$, $\sigma$, $\eta$, $U$, $B$, $d$ and $L$.}{0.40}
+Consider the case of a weak magnetic field.
+
+Let us introduce the quantity $x$:
+
+\[x=\cfrac{Bd}{2}\sqrt{\cfrac{\sigma}{\eta}}{.}\]As $x\to 0$ the expansion of the function $\tanh x$ has the form:
+
+\[\tanh x\approx x-\cfrac{x^3}{3}{.}\]Then we have:
+
+\[1-\cfrac{\tanh x}{x}\approx\cfrac{x^2}{3}{.}\]Then in the case of a weak magnetic field the dependence $Q(B)$ has the form:
+
+\ans{\[Q(B)\approx \cfrac{\rho\sigma UBd^2L}{12\eta}\]}
+
+In the case of a strong magnetic field $\tanh x/x\to 0$ as $x\to\infty$.
+
+Thus, in the case of a strong magnetic field the dependence $Q(B)$ has the form:
+
+\ans{\[Q(B)\approx \cfrac{\rho UL}{B}{.}\]}
+
+\qbox{B8}{Sketch a qualitative graph of the dependence of the mass flow rate $Q$ on the magnetic induction $B$. Mark all important points on the graph.}{0.40}
+The qualitative graph of the dependence $Q(B)$ obtained in question $\mathrm{B5}$ is shown in the figure below.
+
+\ans{\phimg[200pt]{sfigs/img3.png}}
+
+\parthead{Part C. Liquid in a cylindrical capacitor in the absence of an electromagnetic field (1.5 points)}
+\qbox{C1}{Determine the projections on the $z$ axis of the torques $M_1$ and $M_2$ applied to the inner and outer plates, respectively, by external forces to maintain their steady motion. Express the answer in terms of $\eta$, $\omega_1$, $\omega_2$, $R_1$, $R_2$ and $h$.}{1.30}
+Consider a cylinder of radius $r$. In steady motion, the projection on the $z$ axis of the torque of the viscous friction forces acting on it from the outer layer of liquid does not depend on $r$. Here it is necessary to interpret correctly Newton's law of viscosity, which states that the shear stress in a viscous liquid is directly proportional to the rate of shear deformation:
+
+\[\tau_{xy}=\tau_{yx}=\eta\left(\cfrac{\partial v_x}{\partial y}+\cfrac{\partial v_y}{\partial x}\right){.}\]
+
+Let us introduce the coordinate system $OXY$ as shown in the figure. Then the projections $v_x$ and $v_y$ of the velocity of the point with coordinates $(x{,}y)$ are determined by the expressions:
+
+\[v_x=-\omega(r)y\qquad v_y=\omega(r)x{.}\]If we consider the point $A$ for which $x=r$ and $y=0$:
+
+\[\cfrac{\partial r}{\partial x}=1\qquad \cfrac{\partial r}{\partial y}=0{.}\]Then:
+
+\[\cfrac{\partial v_x}{\partial y}=-\omega(r)-y\cfrac{\partial \omega(r)}{\partial y}=-\omega(r)-y\cfrac{d\omega(r)}{dr}\cfrac{\partial r}{\partial y}=-\omega(r){.}\]\[\cfrac{\partial v_y}{\partial x}=\omega(r)+x\cfrac{\partial\omega(r)}{\partial x}=\omega(r)+x\cfrac{d\omega(r)}{dr}\cfrac{\partial r}{\partial x}=\omega(r)+r\cfrac{d\omega(r)}{dr}{.}\]Thus, for the shear stress $\tau_\varphi$ we obtain:
+
+\[\tau_\varphi=\eta r\cfrac{d\omega}{dr}{.}\]
+
+\phimg[170pt]{sfigs/img4.png}
+
+Let us write the expression for the torque of the viscous friction forces $M_z$ acting from the outer layer on the inner one:
+
+\[M_z=r\cdot 2\pi rh\tau_\varphi=2\pi\eta hr^3\cfrac{d\omega}{dr}=const\]Integrating from the surface of the inner cylinder, we obtain:
+
+\[\omega(r)-\omega_1=\cfrac{M_z}{2\pi\eta h}\int\limits_{R_1}^{r}\cfrac{dr}{r^3}=\cfrac{M_z}{4\pi\eta h}\left(\cfrac{1}{R^2_1}-\cfrac{1}{r^2}\right){.}\]From the condition $\omega(R_2)=\omega_2$ we obtain:
+
+\[\cfrac{M_z}{4\pi\eta h}=\cfrac{(\omega_2-\omega_1)R^2_1R^2_2}{R^2_2-R^2_1}{.}\]Here $M_2=M_z$ and $M_1=-M_z$, so we have:
+
+\ans{\[M_1=-\cfrac{4\pi\eta hR^2_1R^2_2(\omega_2-\omega_1)}{R^2_2-R^2_1}{,}\qquad M_2=\cfrac{4\pi\eta hR^2_1R^2_2(\omega_2-\omega_1)}{R^2_2-R^2_1}{.}\]}
+
+\emph{Note: }Note that this expression does not depend on the choice of reference frame. In a translationally moving reference frame this statement is obvious.
+
+If, however, we consider the motion of the liquid in a reference frame rotating with angular velocity $\vec{\Omega}$, whose origin moves with velocity $\vec{v}_0$, for the relative velocity we have:
+
+\[\vec{v}_\text{rel}=\vec{v}-\bigl[\vec{\Omega}\times\vec{r}_\text{rel}\bigr]-\vec{v}_0\]
+
+Then for $v_{\text{rel}(x)}$ and $v_{\text{rel}(y)}$ we have:
+
+\[v_{\text{rel}(x)}=v_x-\Omega_zy_\text{rel}+\Omega_yz_\text{rel}-v_{0x}{.}\]
+
+\[v_{\text{rel}(y)}=v_y+\Omega_zx_\text{rel}-\Omega_yz_\text{rel}-v_{0y}{.}\]
+
+Thus:
+
+\[\cfrac{\partial v_{\text{rel}(x)}}{\partial y_{\text{rel}}}+\cfrac{\partial v_{\text{rel}(y)}}{\partial x_\text{rel}}=\cfrac{\partial v_x}{\partial y_{\text{rel}}}+\cfrac{\partial v_y}{\partial x_\text{rel}}\]
+
+At a fixed moment of time $d\vec{r}=d\vec{r}_\text{rel}$, therefore:
+
+\[\cfrac{\partial v_{\text{rel}(x)}}{\partial y_{\text{rel}}}+\cfrac{\partial v_{\text{rel}(y)}}{\partial x_\text{rel}}=\cfrac{\partial v_x}{\partial y}+\cfrac{\partial v_y}{\partial x}{,}\]
+
+which was to be proved.
+
+In this problem it is most convenient to carry out the differentiation in the rotating reference frame in which the liquid element under consideration is at rest. In this reference frame only one of the components of the rate of shear deformation does not vanish, so we can write:
+
+\[M_z=rF_\tau=r\cdot 2\pi rh\cdot\eta\cdot\cfrac{dv_{\text{rel}(\tau)}}{dr}=const{,}\]
+
+where $v_\text{rel}$ is the relative velocity of the layers of liquid.
+
+If $\omega(r_0)$ is the angular velocity of rotation of the liquid at a distance $r_0$ from the axis of the cylinder, we have:
+
+\[v(r)=\omega(r)r\Rightarrow v_\text{rel}(r)=v(r)-\omega(r_0)r{.}\]
+
+Differentiating:
+
+\[\cfrac{dv_\text{rel}(r)}{dr}=\omega(r)+r\cfrac{d\omega(r)}{dr}-\omega(r_0){.}\]
+
+At $r=r_0$ we obtain:
+
+\[\cfrac{dv_\text{rel}}{dr}=r\cfrac{d\omega}{dr}{.}\]
+
+Thus:
+
+\[M_z=2\pi \eta hr^3\cfrac{d\omega}{dr}=const{.}\]
+
+\qbox{C2}{Obtain the dependence of the velocity of the liquid $v(r)$ on the distance $r$ to the axis of the cylinders. Express the answer in terms of $\omega_1$, $\omega_2$, $R_1$, $R_2$ and $r$.}{0.20}
+Substituting the expression for $M_z$ into the expression for $\omega(r)$, we obtain:
+
+\[\omega(r)=\cfrac{\omega_2R^2_2-\omega_1R^2_1}{R^2_2-R^2_1}-\cfrac{(\omega_2-\omega_1)R^2_1R^2_2}{(R^2_2-R^2_1)r^2}{.}\]Since $v(r)=\omega(r)r$, we have:
+
+\ans{\[v(r)=\cfrac{(\omega_2R^2_2-\omega_1R^2_1)r}{R^2_2-R^2_1}-\cfrac{(\omega_2-\omega_1)R^2_1R^2_2}{(R^2_2-R^2_1)r}{.}\]}
+
+\parthead{Part D. Equations of motion of the liquid in a cylindrical capacitor (0.9 points)}
+\qbox{D1}{Determine the electric field strength $\vec{E}(r)$ in the region between the cylinders at a distance $r$ from their axis. Express the answer in terms of $U$, $R_1$, $R_2$, $r$ and $\vec{e}_r$.}{0.30}
+The electrostatic field strength inside the liquid has the form:
+
+\[\vec{E}=\cfrac{A\vec{e}_r}{r}{.}\]Then for the voltage $U$ we have:
+
+\[U=A\int\limits_{R_1}^{R_2}\cfrac{dr}{r}=A\ln\cfrac{R_2}{R_1}{.}\]Thus:
+
+\ans{\[\vec{E}=\cfrac{U\vec{e}_r}{r\ln\cfrac{R_2}{R_1}}{.}\]}
+
+\qbox{D2}{Determine the force $\vec{f_B}$ acting on a unit volume of the liquid from the magnetic field. Express the answer in terms of $\sigma$, $U$, $r$, $B$, the velocity of the liquid $v(r)$, $\vec{e}_r$ and $\vec{e}_\varphi$.}{0.20}
+We use the expression obtained in question $\mathrm{A2}$:
+
+\[\vec{f_B}=\sigma\bigl(\bigl[\vec{E}\times\vec{B}\bigr]-\bigl[\vec{B}\times\bigl[\vec{v}\times\vec{B}\bigr]\bigr){.}\]Since $\vec{v}\perp\vec{B}$, we obtain:
+
+\[\vec{f_B}=\sigma\bigl(\bigl[\vec{E}\times\vec{B}\bigr]-B^2\vec{v}\bigr){.}\]Since $\vec{B}=-\vec{e}_zB$, we obtain:
+
+\ans{\[\vec{f_B}=\sigma\left(\cfrac{UB}{r\ln\cfrac{R_2}{R_1}}-B^2v_\varphi\right)\vec{e}_\varphi{.}\]}
+
+\qbox{D3}{From general physical considerations, indicate the direction of the force $\vec{f_E}$ acting on a unit volume of the liquid from the electrostatic field. As the answer, give the unit vector collinear with which this force is directed. Justify your answer.}{0.40}
+The force $\vec{f_E}$ acting on a unit volume of the liquid is determined by the expression:
+
+\[\vec{f_E}=\bigl(\vec{P}{,}\nabla\bigr)\vec{E}_{\text{rest}}{,}\]where $\vec{E}_{\text{rest}}$ is the strength of the electrostatic field acting on the selected volume of liquid. Here $\vec{E}_{\text{rest}}\sim\vec{E}$, so we can write:
+
+\[\vec{f_E}\sim\bigl(\vec{P}{,}\nabla\bigr)\vec{E}{.}\]Also $\vec{P}\sim\vec{E}$, so we can also write:
+
+\[\vec{f_E}\sim\bigl(\vec{E}{,}\nabla\bigr)\vec{E}{.}\]Since $\vec{E}\parallel\vec{e_r}$, we have:
+
+\[\vec{f}_E\sim E_r\cfrac{\partial \vec{E}}{\partial r}=E_r\cfrac{dE_r}{dr}\vec{e_r}{.}\]Thus:
+
+\ans{The vectors $\vec{f_E}$ and $\vec{e_r}$ are collinear.}
+
+\parthead{Part E. Flow at low velocities (2.0 points)}
+\qbox{E1}{Obtain the dependence of the velocity of the liquid $v(r)$ on the distance $r$ to the axis of the cylinders. Express the answer in terms of $\sigma$, $\eta$, $U$, $B$, $R_1$, $R_2$ and $r$.}{1.60}
+The restriction imposed on the velocities of the liquid allows us to write the expression for $\vec{f_B}$ as follows:
+
+\[\vec{f_B}\approx\sigma\bigl[\vec{E}\times\vec{B}\bigr]{.}\]Consider the equilibrium of the liquid between the inner capacitor plate and a cylinder of radius $r$. Let the liquid exert on the inner capacitor plate a torque about the $z$ axis equal to $M_1$. Then from the law of conservation of angular momentum about the $z$ axis we have:
+
+\[M(r)-M_1+M_{EM}(r)=0{,}\]where $M(r)$ and $M_{EM}(r)$ are the torques acting on the selected volume of liquid from the outer layer of liquid of radius $r$ and from the electromagnetic field, respectively.
+
+Here:
+
+\[M(r)=2\pi\eta hr^3\cfrac{d\omega}{dr}{.}\]Let us determine $M_{EM}$:
+
+\[M_{EM}(r)=\int_V(f_{B\varphi}+f_{E\varphi})rdV=\int_V\sigma EBrdV=\cfrac{2\pi h\sigma UB}{\ln\cfrac{R_2}{R_1}}\int\limits_{R_1}^{r}rdr=\cfrac{\pi h\sigma UB(r^2-R^2_1)}{\ln\cfrac{R_2}{R_1}}{.}\]Thus:
+
+\[2\pi\eta hr^3\cfrac{d\omega}{dr}=M_1-\cfrac{\pi\sigma UBh(r^2-R^2_1)}{\ln\cfrac{R_2}{R_1}}{.}\]Integrating from the inner capacitor plate, we obtain:
+
+\[\omega(r)=\int\limits_{R_1}^{r}\cfrac{M_1dr}{2\pi\eta hr^3}-\cfrac{\sigma UB}{2\eta\ln\cfrac{R_2}{R_1}}\int\limits_{R_1}^r\left(\cfrac{1}{r}-\cfrac{R^2_1}{r^3}\right)dr=\]\[=\cfrac{M_1}{4\pi\eta h}\left(\cfrac{1}{R^2_1}-\cfrac{1}{r^2}\right)-\cfrac{\sigma UB}{2\eta\ln\cfrac{R_2}{R_1}}\left(\ln\cfrac{r}{R_1}-\cfrac{R^2_1}{2}\left(\cfrac{1}{R^2_1}-\cfrac{1}{r^2}\right)\right){.}\]From the condition $\omega(R_2)=0$ we obtain:
+
+\[\cfrac{M_1}{4\pi\eta h}=\cfrac{R^2_1R^2_2}{R^2_2-R^2_1}\cfrac{\sigma UB}{2\eta\ln\cfrac{R_2}{R_1}}\left(\ln\cfrac{R_2}{R_1}-\cfrac{1}{2}\left(1-\cfrac{R^2_1}{R^2_2}\right)\right){.}\]Thus:
+
+\[\omega(r)=\cfrac{\sigma UB}{2\eta\ln\cfrac{R_2}{R_1}}\left(\left(\cfrac{R^2_1R^2_2}{R^2_2-R^2_1}\ln\cfrac{R_2}{R_1}-\cfrac{R^2_1}{2}+\cfrac{R^2_1}{2}\right)\left(\cfrac{1}{R^2_1}-\cfrac{1}{r^2}\right)-\ln\cfrac{r}{R_1}\right)=\]\[=\cfrac{\sigma UB}{2\eta\ln\cfrac{R_2}{R_1}}\left(\cfrac{R^2_1R^2_2}{R^2_2-R^2_1}\ln\cfrac{R_2}{R_1}\left(\cfrac{1}{R^2_1}-\cfrac{1}{r^2}\right)-\ln\cfrac{r}{R_1}\right){.}\]Since $v=\omega(r)r$, we obtain:
+
+\ans{\[v(r)=\cfrac{\sigma UB}{2\eta\ln\cfrac{R_2}{R_1}}\left(\cfrac{R^2_1R^2_2}{R^2_2-R^2_1}\ln\cfrac{R_2}{R_1}\left(\cfrac{r}{R^2_1}-\cfrac{1}{r}\right)-r\ln\cfrac{r}{R_1}\right){.}\]}
+
+\qbox{E2}{Let the radius of the inner plate be $R$, and the radius of the outer plate be several times (of order unity) larger. Estimate the maximum value of the magnetic induction $B_{max}$ at which the results you obtained can still be considered applicable. Express the answer in terms of $\sigma$, $\eta$, $U$ and $R$.}{0.40}
+The results will begin to be distorted when the quantities $vB_{max}$ and $E$ become comparable in magnitude, so we can write:
+
+\[E\approx vB_{max}{.}\]Inside the capacitor:
+
+\[E\sim\cfrac{U}{R}\qquad v\sim\cfrac{\sigma UBR}{\eta}{.}\]Substituting the quantities $E$ and $v$, we obtain:
+
+\[\cfrac{U}{R}\approx\cfrac{\sigma UB^2_{max}R}{\eta}{,}\]whence:
+
+\ans{\[B_{max}\approx\sqrt{\cfrac{\eta}{\sigma R^2}}{.}\]}
+
+\parthead{Part F. Flow in a very strong magnetic field (1.5 points)}
+\qbox{F1}{Obtain the dependence $v(r)$ in the case of a strong magnetic field far from the capacitor plates. Express the answer in terms of $\sigma$, $\eta$, $U$, $B$, $R_1$, $R_2$ and $r$.}{0.90}
+Consider the expression for the force $\vec{f_B}$:
+
+\[\vec{f}_B=\sigma(E-vB)B\vec{e_\varphi}{.}\]Because of the very large magnetic induction, the velocities of the liquid elements will be very small. This means that the force $f_B$ must also be small, since its torque balances the torque of the viscous friction forces acting on the liquid elements.
+
+Since $B$ is large, the force $f_B$ can be small only if the current density $j$ is small, and hence the quantity $(E-vB)$.
+
+Thus, far from the capacitor plates we can write:
+
+\[E(r)\approx v(r)B{.}\]Substituting $E(r)$, we obtain:
+
+\ans{\[v(r)\approx\cfrac{U}{rB\ln\cfrac{R_2}{R_1}}{.}\]}
+
+\qbox{F2}{Sketch a qualitative graph of the dependence $v(r)$ for all values of $r$ between the capacitor plates in the case of a strong magnetic field. It is not necessary to indicate characteristic values when sketching the graph.}{0.60}
+Near the capacitor plates the form of the dependence $v(r)$ should be similar to the one we obtained when solving Part $\mathrm{B}$. This means that near the capacitor plates the function $v(r)$ is concave (curving downward).
+
+Since far from the capacitor plates $v\sim 1/r$, the function $v(r)$ must have a maximum, and exactly one, after which it passes into a form resembling a hyperbola.
+
+The corresponding graph of the function $v(r)$ is shown in the figure below:
+
+\ans{\phimg[330pt]{sfigs/img5.png}}
+
+The graph shows the dependence of the velocity (in arbitrary units) on the dimensionless variable $x = r/R_1$. The approximate solution is shown in yellow.
+
+\emph{Note: }Let us obtain the exact equation describing the dependence $v( r )$.
+
+Consider the liquid located between cylinders of radii $r$ and $r+dr$. The condition of its steady motion is written as follows:
+
+\[dM_z=2\pi\eta hd\left(r^3\cfrac{d\omega}{dr}\right)+r\cdot 2\pi rdrh\cdot f_B=0{.}\]
+
+Since $\omega=v/r$:
+
+\[\cfrac{d\omega}{dr}=\cfrac{rv'-v}{r^2}{,}\]
+
+where $v'=dv/dr$.
+
+Thus:
+
+\[\cfrac{d}{dr}\left(r^2v'-rv\right)=-\cfrac{r^2f_B}{\eta}=-\cfrac{\sigma r^2EB}{\eta}+\cfrac{\sigma r^2B^2v}{\eta}=-\cfrac{\sigma UBr}{\eta\ln\cfrac{R_2}{R_1}}+\cfrac{\sigma B^2r^2v}{\eta}{.}\]
+
+Differentiating, we obtain:
+
+\[2rv'+r^2v''-rv'-v=-\cfrac{\sigma UBr}{\eta\ln\cfrac{R_2}{R_1}}+\cfrac{\sigma B^2r^2v}{\eta}{,}\]
+
+whence:
+
+\[v''+\cfrac{v'}{r}-\cfrac{v}{r^2}-\cfrac{\sigma B^2v}{\eta}=-\cfrac{\sigma UB}{\eta\ln\cfrac{R_2}{R_1}r}{.}\]
+
+An exact solution of this equation exists, although it is not expressed in terms of elementary functions.
+
+The approximate solution far from the capacitor plates follows directly from the obtained equation. In it, two terms have a huge factor containing $B$, while the other three terms on the left-hand side of the equation do not, which immediately leads to the relation:
+
+\[\cfrac{\sigma B^2v}{\eta}\approx\cfrac{\sigma UB}{\eta\ln\cfrac{R_2}{R_1}r}\Rightarrow v( r )\approx \cfrac{U}{rB\ln\cfrac{R_2}{R_1}}{.}\]
+
+\end{document}

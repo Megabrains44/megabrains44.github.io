@@ -1,0 +1,311 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Jumping Thomson Ring}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Force acting on the ring (1.9 points)}
+\qbox{A1}{Write the equation relating the current in the ring $I(t)$ and the magnetic field in the core $B_z(t)$.}{0.3}
+We write Faraday's law of electromagnetic induction:
+
+\[\mathcal{E}_{ind}=-\cfrac{d\Phi}{dt}\]For the chosen direction of the current in the ring (counterclockwise when viewed from above) the induced EMF is
+
+\[\mathcal{E}_{ind}=-\cfrac{\pi{d}^2}{4}\dot{B}_z\]Applying Kirchhoff's second rule to the chosen circuit, we obtain
+
+\[L\dot{I}+IR=-\cfrac{\pi{d}^2}{4}\dot{B}_z\]
+
+\qbox{A2}{Obtain the time dependence of the eddy current $I(t)$ for $B_z(t)=B_\text{m}\cos\omega t$.}{0.5}
+We represent the magnetic induction in complex form:
+
+\[B_z(t)=B_\mathrm me^{i\omega t}\]Then
+
+\[I(i\omega L+R)=-\cfrac{\pi{d}^2B_\mathrm m}{4}\cfrac{de^{i\omega t}}{dt}=\cfrac{\pi{d}^2\omega B_\mathrm me^{i(\omega t-\pi/2)}}{4}\]Since $R+i\omega L=\sqrt{R^2+\omega^2L^2}\cdot e^{i\arctan(\omega L/R)}$, for $I(t)$ we find
+
+\[I(t)=I_0\cos(\omega t-\phi)=\cfrac{\pi{d}^2\omega B_\mathrm m}{4\sqrt{R^2+\omega^2L^2}}Re\left(e^{i(\omega t-\pi/2-\arctan(\omega L/R))}\right)\]Hence
+
+\ans{\[I(t)=\cfrac{\pi{d}^2\omega B_\mathrm m}{4\sqrt{R^2+\omega^2L^2}}\cos\left(\omega t-\cfrac{\pi}{2}-\arctan\cfrac{\omega L}{R}\right)\]}
+
+\qbox{A3}{Using Gauss's theorem, find the radial field component $B_{0\rho}(z)$. Use this result in all subsequent questions.}{0.3}
+We apply Gauss's theorem for the magnetic flux to a cylindrical surface coaxial with the $z$ axis:
+
+\[\cfrac{\partial \Phi_\text{base}}{\partial z}+\cfrac{\partial \Phi_\text{side}}{\partial z}=0\]Since the dependence $B_z(\rho)$ inside the core can be neglected, the last equation can be written as
+
+\[\cfrac{\pi{d}^2}{4}\cfrac{\partial B_{0z}(z)}{\partial z}+\pi d\cdot B_{o\rho}(z)=0\]Hence
+
+\ans{\[B_{0\rho}=-\cfrac{d}{4}\cfrac{\partial B_{0z}(z)}{\partial z}\]}
+
+\qbox{A4}{Find the axial component of the force $F_z(z,t)$ acting on the ring as a function of $z$ and $t$.}{0.2}
+We find the projection of the Ampère force on the $z$ axis:
+
+\[F_z=-\pi{d}IB_\rho\]Then we have
+
+\ans{\[F_z=\cfrac{\pi^2d^4\omega B_{0z}(z)}{16\sqrt{R^2+\omega^2L^2}}\cfrac{\partial{B_{0z}(z)}}{\partial{z}}\cdot \cos(\omega t)\cos(\omega t-\phi),\quad\phi=\arctan\frac R{L\omega}\]}
+
+\qbox{A5}{Find $F_z(z)$.}{0.6}
+We use the product-to-sum formula for cosines:
+
+\[\cos\alpha\cos\beta=\cfrac{\cos(\alpha-\beta)+\cos(\alpha+\beta)}{2}\Rightarrow \cos(\omega t)\cos(\omega t-\phi)=\cfrac{\cos(\phi)+\cos(2\omega t-\phi)}{2}\]Time averaging gives
+
+\[\langle\cos(\omega t)\cos(\omega t-\phi)\rangle=\cfrac{\cos\phi}{2}=-\cfrac{\sin\left(\arctan\cfrac{\omega L}{R}\right)}{2}=-\cfrac{\omega L}{\sqrt{R^2+\omega^2L^2}}\]whence for the time-averaged force we find
+
+\ans{\[F_z(z)=-\cfrac{\pi^2d^4B_{0z}(z)}{32}\cfrac{\partial{B_{0z}(z)}}{\partial{z}}\cdot\cfrac{\omega^2L}{R^2+\omega^2L^2}\]}
+
+\parthead{Part B. Jumps and levitation (2.3 points)}
+\qbox{B1}{Find the expression for $F_z(z)$ in the geometry considered and the potential of this force $U_F(z)$ (take it to be zero at the top of the core).}{0.5}
+For the model described in the problem,
+
+\[\cfrac{\partial B_{0z}(z)}{\partial z}=-\cfrac{B_0}{H}=const\]Hence we obtain the expression for the force $F_z(z)$:
+
+\ans{\[F_z(z)=\cfrac{\pi^2d^4B^2_0}{32H}\cdot\cfrac{\omega^2L}{R^2+\omega^2L^2}\left(1-\cfrac{z}{H}\right)\]}
+
+For the potential, taking into account $U_F(H)=0$, we have
+
+\[U_F(z)=-\displaystyle\int\limits_H^zF_z(z)dz=-\cfrac{\pi^2d^4B^2_0}{32H}\cdot\cfrac{\omega^2L}{R^2+\omega^2L^2}\displaystyle\int\limits_H^z\left(1-\cfrac{z}{H}\right)dz=\cfrac{\pi^2d^4B^2_0}{32}\cdot\cfrac{\omega^2L}{R^2+\omega^2L^2}\displaystyle\int\limits_0^{1-z/H}tdt\]whence
+
+\ans{\[U_F(z)=\cfrac{\pi^2d^4B^2_0}{64}\cdot\cfrac{\omega^2L}{R^2+\omega^2L^2}\left(1-\cfrac{z}{H}\right)^2\]}
+
+\qbox{B2}{At what height $h$ will the ring hover in equilibrium if the field is ``switched on'' slowly? Express the answer in terms of $m$, $g$, $R$, $L$, $\omega$, $d$, $B_0$, $H$.}{0.5}
+When the current in the solenoid changes slowly, the ring stays near the equilibrium position all the time, so its levitation height is determined by the equilibrium condition
+
+\[F_z=mg\]Substituting the expression for $F_z(z)$ and taking into account that $z=h$ in equilibrium, we find
+
+\[h=H\left(1-\cfrac{32mgH(R^2+\omega^2L^2)}{\pi^2d^4B^2_0\omega^2L}\right)\]This answer applies if the quantity in brackets is positive; otherwise $h=0$. Thus finally
+
+\ans{\[h=\begin{cases} H\left(1-\cfrac{32mgH(R^2+\omega^2L^2)}{\pi^2d^4B^2_0\omega^2L}\right)\quad\text{for}\quad \cfrac{32mgH(R^2+\omega^2L^2)}{\pi^2d^4B^2_0\omega^2}<1\\ 0\quad\text{for}\quad \cfrac{32mgH(R^2+\omega^2L^2)}{\pi^2d^4B^2_0\omega^2}>1 \end{cases}\]}
+
+\qbox{B3}{To what height $h_\text{m}$ will the ring jump if the field is ``switched on'' quickly? Express the answer in terms of $m$, $g$, $R$, $L$, $\omega$, $d$, $B_0$, $H$.}{0.5}
+We obtain the dependence of the resultant of the Ampère force and gravity acting on the ring on its coordinate $z$:
+
+\[R_z=F_z-mg=\cfrac{\pi^2d^4B^2_0}{32H}\cdot\cfrac{\omega^2L}{R^2+\omega^2L^2}-mg-\cfrac{\pi^2d^4B^2_0z}{32H^2}\cdot\cfrac{\omega^2L}{R^2+\omega^2L^2}=A-kz\]This is a linear function whose zero corresponds to the value $z_0=h=A/k$ found in the previous question; if $A<0$, the ring will not jump either, i.e.\ $h_m=0$. If the potential energy of the ring in the field of all forces is taken to be zero at the equilibrium position, its dependence on $z$ is
+
+\[U(z)=\cfrac{k(z-z_0)^2}{2}\]The ring stops at the point where its potential energy is the same as in the initial position, whence
+
+\[z_\text{stop}=2z_0\Rightarrow h_m=2h=2H\left(1-\cfrac{32mgH(R^2+\omega^2L^2)}{\pi^2d^4B^2_0\omega^2L}\right)\]This answer applies only if $h_m<H$. Otherwise one must take into account that for $z>H$ the magnetic induction $B_z(z)=0$ and, consequently, $F_z=0$. 
+
+Taking the potential energy at the top of the core as zero, for the initial and final potential energies of the ring we obtain
+
+\[U_0=\cfrac{\pi^2d^4B^2_0}{64}\cdot\cfrac{\omega^2L}{R^2+\omega^2L^2}-mgH\qquad U_\text{f}=mg(h_m-H)\]Equating them, we find
+
+\[h_m=\cfrac{\pi^2d^4B^2_0}{64mg}\cdot\cfrac{\omega^2L}{R^2+\omega^2L^2}\]The final answer is
+
+\ans{\[h_\mathrm m=\begin{cases} 0\quad\text{for}\quad \cfrac{32mgH(R^2+\omega^2L^2)}{\pi^2d^4B^2_0\omega^2L}\geq 1\\ 2H\left(1-\cfrac{32mgH(R^2+\omega^2L^2)}{\pi^2d^4B^2_0\omega^2L}\right)\quad\text{for}\quad \cfrac{1}{2}\leq \cfrac{32mgH(R^2+\omega^2L^2)}{\pi^2d^4B^2_0\omega^2L}\leq 1\\ \cfrac{\pi^2d^4B^2_0}{64mg}\cdot\cfrac{\omega^2L}{R^2+\omega^2L^2}\quad\text{for}\quad \cfrac{32mgH(R^2+\omega^2L^2)}{\pi^2d^4B^2_0\omega^2L}\leq\cfrac{1}{2}  \end{cases}\]}
+
+\qbox{B4}{Find the height $h_\text{m}$ to which the ring jumps in the general case when the field is switched on quickly, if with slow switching-on it levitates at height $h$. Calculate $h_\text{m}$ for $h=18$ cm; 8 cm. Give the answers to two significant figures.}{0.8}
+We obtain the relation between $h_\mathrm m$ and $h$:
+
+~
+
+\begin{itemize}
+\item For $h=0$ the value of $h_\mathrm m$ is also zero.
+\item For $0<h\leq H/2$, $h_\mathrm m=2h$.
+\item Let $h\geq h/2$. Then the expression for $h_\mathrm m$ can be obtained from the equation
+
+~ ~\[\cfrac{32mgH(R^2+\omega^2L^2)}{\pi^2d^4B^2_0\omega^2}=1-\cfrac{h}{H}=\cfrac{H}{2h}\implies h_\mathrm m=\cfrac{H^2}{2(H-h)}\]
+\end{itemize}
+
+\ans{Finally, the dependence $h_\mathrm m(h)$ is
+
+\[h_\mathrm m=\begin{cases} 2h\quad\text{for}\quad 0\geq h\leq \cfrac{H}{2}\\ \cfrac{H^2}{2(H-h)}\quad\text{for}\quad h\geq\cfrac{H}{2} \end{cases}\]}
+
+Since $H=20~\text{cm}$, $h_1=18~\text{cm}>H/2$ and $h_2=8~\text{cm}<H/2$. Then from the obtained relation between $h_\mathrm m$ and $h$ we find
+
+\ans{\[h_\mathrm m(h_1)=\cfrac{H^2}{2(H-h_1)}=100~\text{cm}\qquad h_\mathrm m(h_2)=2h_2=16~\text{cm}\]}
+
+\parthead{Part C. Damping of oscillations (1.5 points)}
+\qbox{C1}{Find the additional mean Ampère force $F_z(v_z,z)$ arising from the motion of the ring.}{0.5}
+We express the additional increment of the flux derivative $\Delta \dot{\Phi}$ associated with the motion of the ring as
+
+\[\Delta \dot{\Phi} = \frac{\pi d^2}{4}\frac{\partial B}{\partial z}\frac{dz}{dt} =  \frac{\pi d^2}{4}\frac{\partial B}{\partial z} \dot{z}.\]This causes an additional current
+
+\[\Delta I = \frac{\pi d^2}{4R}\frac{\partial B}{\partial z} \dot{z}.\]The additional force is
+
+\[\Delta F = B_{\rho} \Delta I \pi d = -\frac{\pi^2 d^4}{16R}\left(\frac{\partial B}{\partial z}\right)^2 \dot{z}.\]Averaging $\frac{\partial B}{\partial z}$ over time, we obtain the expression for the force.
+
+\ans{\[F_z(v_z,z)=-\frac{\pi^2d^4B_0^2v_z}{32 RH^2}\]}
+
+\qbox{C2}{Find the damping decrement $\delta$. Express the answer in terms of $R$, $L$, $\omega$, $g$, $H$, $h_\text{m}$. Calculate $\delta$ to two significant figures.}{1.0}
+Since the additional force is proportional to the velocity, the motion of the ring is that of a simple damped oscillator. The damping decrement of such oscillations is\[\delta=\pi\frac{2\gamma}{\omega_0}.\]In terms of the quantities given in the problem we can write\[2\gamma=\frac{\pi^2d^4B_0^2}{32m RH^2},\quad\omega_0^2=\cfrac{\pi^2d^4B^2_0}{32mH^2}\cdot\cfrac{\omega^2L}{R^2+\omega^2L^2}\]Thus the damping decrement is\[\delta=\frac{\pi^2 d^2B_0}{HR\omega}\sqrt{\frac{R^2+\omega^2L^2}{32mL}}.\]Using the results of the previous part, we express the answer through the required quantities:\[\delta=\pi\frac{R^2+L^2\omega^2}{LR\omega^2}\sqrt\frac{2g}{2H-h_\mathrm m}=0.32\]
+
+\ans{\[\delta=\pi\frac{R^2+L^2\omega^2}{LR\omega^2}\sqrt\frac{2g}{2H-h_\mathrm m}=0.32\]
+
+\emph{Note:} As you can see, in fact we obtained $\delta\sim1$, i.e.\ strictly speaking this EMF cannot be neglected. However, taking it into account would make the calculations extremely complicated without changing the qualitative result.}
+
+\parthead{Part D. Several rings (1.8 points)}
+\qbox{D1}{Find the resistance $R_n$ of a stack of $n$ rings in contact. Find the specific force $F_n/nmg$ acting on each of the rings in the stack at $z=0$. At what height $h_n$ does the stack then levitate? The rings can be considered very thin, so the inductance of the stack of rings equals the inductance of one ring. Express the answers in terms of $n$, $H$, $R$, $L$, $\omega$.}{0.8}
+Since the current is such that the ring just starts to leave the support,
+
+\[\cfrac{32mgH(R^2+\omega^2L^2)}{\pi^2d^4B^2_0\omega^2L}=1\]Since $R\sim S^{-1}$, and for $n$ rings in contact the total cross-sectional area increases $n$ times,
+
+\[R_n=\cfrac{R}{n}\]Then for the force $F_n(z)$ we have
+
+\[F_n(z)=\cfrac{\pi^2d^4B^2_0}{32H}\cdot\cfrac{\omega^2L}{(R/n)^2+\omega^2L^2}\left(1-\cfrac{z}{H}\right)\]Hence
+
+\ans{\[\cfrac{F_n}{nmg}=\cfrac{R^2+\omega^2L^2}{R^2/n+n\omega^2L^2}\left(1-\cfrac{z}{H}\right)\]}
+
+The expression for $h_n$ is obtained from the equation
+
+\[\cfrac{F_n}{nmg}\left(1-\cfrac{h_n}{H}\right)=1\]whence
+
+\ans{\[h_n=H\left(1-\cfrac{R^2/n+n\omega^2L^2}{R^2+\omega^2L^2}\right)\]}
+
+\qbox{D2}{For what number of rings $n_\text{opt}$ is the specific force greatest? Calculate it for the ring considered in the problem.}{0.5}
+For any $z$ the specific force is greatest at the smallest value of the denominator. Its minimum possible value is determined by the equality
+
+\[\cfrac{R^2}{n}=n\omega^2L^2\Rightarrow n=\cfrac{R}{\omega L}\approx 3{.}18\]The integer $n$ giving the denominator closest to the minimum is either $\bigl[R/(\omega L)\bigr]$ or $\bigl[R/(\omega L)\bigr]+1$. We compare these two values:
+
+\[\cfrac{1}{3}+3\cdot\cfrac{\omega^2L^2}{R^2}=0{.}629\qquad \cfrac{1}{4}+4\cdot\cfrac{\omega^2L^2}{R^2}=0{.}645\]Thus
+
+\ans{\[n_{opt}=\biggl[\cfrac{R}{\omega L}\biggr]=3\]}
+
+\qbox{D3}{What is the maximum number of rings $n_\text{max}$ for which the stack will still levitate? Calculate it for the ring considered in the problem.}{0.5}
+The condition for levitation to be possible can be written as
+
+\[\cfrac{F_n}{nmg}\geq 1\]The maximum possible $n$ corresponds to $z=0$, therefore
+
+\[\cfrac{F_n(0)}{nmg}=\cfrac{R^2+\omega^2L^2}{R^2/n+n\omega^2L^2}\geq 1\Rightarrow n^2-n\left(1+\cfrac{R^2}{\omega^2L^2}\right)+\cfrac{R^2}{\omega^2L^2}\leq 0\]The maximum value of $n$ is the integer part of the larger root:
+
+\[n_{max}=\Biggl[\cfrac{1+R^2/(\omega^2L^2)+\left|1-R^2/(\omega^2L^2)\right|}{2}\Biggr]\]Since $R>\omega L$, we finally have
+
+\ans{\[n_{max}=\biggl[\cfrac{R^2}{\omega^2L^2}\biggr]=10\]}
+
+\parthead{Part E. A so-so engine (2.5 points)}
+\qbox{E1}{Find how the mean power $\overline{Ri^2}$ of the eddy currents arising in the coil depends on the coordinate $z$. Express the answer in terms of $z$, $H$, $R$, $L$, $\omega$, $g$ and $h$.}{0.7}
+For the mean power we have \[\langle P\rangle=R\langle I^2\rangle.\] The expression for $\langle I^2\rangle$ is obtained by averaging the squared cosine: \[\langle I^2\rangle=\cfrac{\pi^2d^4\omega^2B^2_z(z)}{32(R^2+\omega^2L^2)}.\] Using the expression for $h$ from question \textbf{B2}, we obtain the answer:
+
+\ans{\[R\overline{i^2}= \frac{gH^2mR}{L(H-h)}\left(1-\cfrac{z}{H}\right)^2\]}
+
+\qbox{E2}{Find \textbf{numerically} the total Joule losses $Q$ in the ring during its acceleration. Give the answer to two significant figures.}{1.3}
+The force acting on the ring depends linearly on $z$:
+
+\[F(z) = F_0 \left(1-\frac{z}{H}\right).\]From the condition $F(h) = mg$ we obtain $F_0 = 10 mg$. The equation of harmonic oscillations is
+
+\[m \ddot{z} =  F_0 \left(1-\frac{z}{H}\right)-mg = -\frac{F_0}{H} z + const.\]The angular frequency of the harmonic oscillations is
+
+\[\omega_0 = \sqrt{10\frac{g}{H}} \approx 22.14~\text{s}^{-1}.\]Using the initial conditions, we obtain $z(t)$:
+
+\[z(t) = h(1-\cos(\omega_0 t)).\]Let the ring leave the core at the moment $t_0$. Then
+
+\[z(t_0) = h(1-\cos(\omega_0 t_0)) = H;\qquad t_0 = \frac{1}{\omega_0} \arccos \left(\frac{h}{H}-1 \right) \approx 75.5~\text{ms}.\]The power of the losses as a function of time is obtained by substituting $z(t)$:
+
+\[P(t) = \frac{gH^2mR}{L(H-h)}\left(1-\frac{h}{H}\left(1-\cos(\omega_0 t)\right)\right)^2.\]Hence we obtain the expression for $Q$:
+
+\[Q = \frac{gH^2mR}{L(H-h)} \int\limits_0^{t_0} \left(1-\frac{h}{H}\left(1-\cos(\omega_0 t)\right)\right)^2 dt \approx 22.1~\text{J}\]
+
+\ans{\[Q \approx 22~\text{J}\]}
+
+\qbox{E3}{Find \textbf{numerically} the mechanical energy $E$ transferred to the ring during its acceleration. Give the answer to two significant figures.}{0.3}
+Using the results obtained in question \textbf{B3} for the case $h>H/2$, we obtain \[E=mgh_m= \cfrac{mgH^2}{2(H-h)}.\]
+
+\ans{\[E=\cfrac{mgH^2}{2(H-h)} \approx 0.29~\text{J}\]}
+
+\qbox{E4}{Find \textbf{numerically} the efficiency $\eta$ of Thomson's induction accelerator. Give the answer to two significant figures.}{0.2}
+The efficiency is
+
+\[\eta=\frac{E}{E+Q}.\]
+
+\ans{\[\eta \approx 1.3 \,\%\]}
+
+
+\end{document}

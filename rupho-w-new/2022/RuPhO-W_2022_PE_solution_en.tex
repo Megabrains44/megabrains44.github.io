@@ -1,0 +1,284 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont In the Footsteps of van der Waals}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Pressure with a constant correction (1.5 points)}
+\qbox{A1}{Write down the expression for finding the optimal value of $a_0$ in terms of sums (or means) of the quantities $T$, $V$ and their combinations.}{0.4}
+We will solve the problem formally: we express the temperature from the model function and write down the sum $S$ to be minimised.
+
+\[T=\frac{\left(p+a_{0}\right) V}{R}\]
+
+\[S=\sum_{n}\left(T_{i}-\frac{p V_i}{R}-\frac{a_{0} V_{i}}{R}\right)^{2}\]
+
+Differentiating:
+
+\[\frac{\partial S}{\partial a_{0}}=\sum_{n} 2\left(T_{i}-\frac{\left(p+a_{0}\right) V_{i}}{R}\right)\left(-\frac{V_{i}}{R}\right)=0\]
+
+We transform (cancelling the factor ``$-2$''):
+
+\[\frac{1}{R} \sum_{n} T_{i} V_{i}-\frac{p+a_{0}}{R^{2}} \sum_{n} V_{i}^{2}=0\]
+
+And further
+
+\[p+a_{0}=\frac{R \sum_{n} T_{i} V_{i}}{\sum_{n} V_{i}^{2}}\]
+
+Finally we obtain
+
+\[a_{0}=\frac{R \sum_{n} T_{i} V_{i}}{\sum_n V_{i}^{2}}-p=R \frac{\overline{T V}}{\overline{V^{2}}}-p\]
+
+\textit{Note:} The answer could have been written down almost immediately on realising that the model formula is a linear dependence with one parameter, the slope.
+
+\qbox{A2}{Calculate the values of the sums (or means) you need for the whole data set.}{0.3}
+$\sum_{n} T_{i} V_{i}=6.5903~\text{K}\cdot\text{m}^3, \overline{T V}=0.31382~\text{K}\cdot\text{m}^3$
+
+$\sum_n V_{i}^{2}=1.8935\cdot 10^{-5}~\text{m}^6, \overline{V^{2}}=9.0167\cdot10^{-7}~\text{m}^6$
+
+Here and below we keep more significant figures to reduce the rounding error of the final answer.
+
+\qbox{A3}{Calculate the value of $a_0$. Give it to three significant figures.}{0.4}
+$a_0=892~\text{kPa}$
+
+\qbox{A4}{For each value of the volume, calculate the value of the temperature obtained as a result of the fit. Plot the original experimental data and the fitted points on one graph. Mark the data of different series with different symbols. Label the series.}{0.4}
+%IMG
+\phimg[375pt]{sfigs/img1.png}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Let us try to take into account the attraction of molecules (1.5 points)}
+\qbox{B1}{Write down the expression for finding the optimal value of $a_1$ in terms of sums (or means) of the quantities $T$, $V$ and their combinations.}{0.4}
+Again we proceed formally:
+
+\[T=\frac{p V}{R}+\frac{a_{1}}{R}\]
+
+\[S=\sum_{n}\left(T_{i}-\frac{p V_{i}}{R}-\frac{a_{1}}{R}\right)^{2}\]
+
+\[\frac{\partial S}{\partial a_{1}}=\sum_{n} 2\left(T_{i}-\frac{p V_{i}}{R}-\frac{a_{1}}{R}\right)\left(-\frac{1}{R}\right)=0\]
+
+\[\sum_{n} T_{i}-\frac{p}{R} \sum_{n} V_{i}-\frac{a_{1}}{R} \sum_{n} 1=0\]
+
+Whence we obtain the final answer:
+
+\[a_{1}=\frac{R \sum_{n} T_{i}-p \sum_{n} V_{i}}{n}=R \overline{T}-p \overline{V}\]
+
+\qbox{B2}{Calculate the values of the sums (or means) you need for the whole data set.}{0.3}
+$\sum_{n} T_{i}=7009.2~\text{K}, \overline{T}=333.771~\text{K}$
+
+$\sum_{n} V_{i}=0.0189~\text{m}^3, \overline{V}=0.0009~\text{m}^3$
+
+\qbox{B3}{Calculate the value of $a_1$. Give it to three significant figures.}{0.4}
+$a_1=974~\text{Pa}\cdot\text{m}^3$
+
+\qbox{B4}{For each value of the volume, calculate the value of the temperature obtained as a result of the fit. Plot the original experimental data and the fitted points on one graph. Mark the data of different series with different symbols. Label the series.}{0.4}
+%IMG
+\phimg[375pt]{sfigs/img2.png}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Let us improve the pressure correction (1.5 points)}
+\qbox{C1}{Write down the expression for finding the optimal value of $a_2$ in terms of sums (or means) of the quantities $T$, $V$ and their combinations.}{0.4}
+Again we proceed formally:
+
+\[T=\frac{p V}{R}+\frac{a_{2}}{V R}\]
+
+\[S=\sum_{n}\left(T_{i}-\frac{p V_{i}}{R}-\frac{a_{2}}{V_{i} R}\right)^{2}\]
+
+\[\frac{\partial S}{\partial a_{2}}=\sum_{n} 2\left(T_{i}-\frac{p V_{i}}{R}-\frac{a_{2}}{V_{i} R}\right)\left(-\frac{1}{V_{i} R}\right)=0\]
+
+\[-\frac{1}{R} \sum_{n} \frac{T_{i}}{V_{i}}+\frac{p}{R^{2}} \sum_{n} 1+\frac{a_{2}}{R^{2}} \sum_{n} \frac{1}{V_{i}^{2}}=0\]
+
+Whence we finally obtain:
+
+\[a_{2}=\frac{R \sum_{n} \frac{T_{i}}{V_{i}}-p n}{\sum_{n} \frac{1}{V_{i}^{2}}}=\frac{R\overline{\left(\frac{T}{V}\right)}-p}{\overline{\left(\frac{1}{V^{2}}\right)}}\]
+
+\textit{Note:} Intuitively one could go the way of linearisation, $p V^{2}+a_{2}=R T V$, and by analogy with question B1 write $a_{2}=R \overline{T V}-p \overline{V^{2}}$. This is a wrong path and an incorrect solution. When calculated in this way, the estimate of $a_2$ is ``biased''. In the solution of question C3 we will calculate the values in both ways and make sure that using linearisation leads to a larger value of the sum of squared deviations.
+
+\qbox{C2}{Calculate the values of the sums (or means) you need for the whole data set.}{0.3}
+$\sum_{n} \frac{T_{i}}{V_{i}}=8489686~\text{K/m}^3, \overline{\left(\frac{T}{V}\right)}=404271~\text{K/m}^3$
+
+$\sum_{n} \frac{1}{V_{i}^{2}}= 39221160~\text{m}^{-6}, \overline{\left(\frac{1}{V^{2}}\right)}=1867674~\text{m}^{-6}$
+
+\qbox{C3}{Calculate the value of $a_2$. Give it to three significant figures.}{0.4}
+$a_2=0.728~\text{Pa}\cdot\text{m}^6$
+
+To calculate $a_2^*$ for the linearised dependence we have already calculated all the quantities (question A2). Therefore $a_2^*=0.805$. If we calculate $S(a_2^*)=8813~\text{K}^2$, it turns out to be larger than $S(a_2)=5478~\text{K}^2$.
+
+\qbox{C4}{For each value of the volume, calculate the value of the temperature obtained as a result of the fit. Plot the original experimental data and the fitted points on one graph. Mark the data of different series with different symbols. Label the series.}{0.4}
+%IMG
+\phimg[375pt]{sfigs/img3.png}
+
+\Needspace{10\baselineskip}
+\parthead{Part D. A more complicated model (5.5 points)}
+\qbox{D1}{Write down the expressions for finding the optimal values of $c$ and $d$ in terms of sums (or means) of the quantities $T$, $V$ and their combinations.}{1.5}
+Again we proceed formally:
+
+\[T=\frac{p V}{R}+\frac{C}{R V}+\frac{d}{R V^{2}}\]
+
+\[S=\sum_{n}\left(T_{i}-\frac{p V_{i}}{R}-\frac{c}{R V_{i}}-\frac{d}{R V_{i}^{2}}\right)^{2}\]
+
+Differentiating, we obtain the system of equations:
+
+\[\frac{\partial S}{\partial c}=\sum_{n} 2\left(T_{i}-\frac{p V_{i}}{R}-\frac{c}{R V_{i}}-\frac{d}{R V_{i}^{2}}\right)\left(-\frac{1}{R V_{i}}\right)=0\]
+
+\[\frac{\partial S}{\partial d}=\sum_{n} 2\left(T_{i}-\frac{p V_{i}}{R}-\frac{C}{R V_{i}}-\frac{d}{R V_{i}^{2}}\right)\left(-\frac{1}{R V_{i}^{2}}\right)=0\]
+
+We transform the system:
+
+\[R \sum_{n} \frac{T_{i}}{V_{i}}-p \sum_{n} 1-c \sum_{n} \frac{1}{V_{i}^{2}}-d \sum_{n} \frac{1}{V_{i}^{3}}=0\]
+
+\[R \sum_{n} \frac{T_{i}}{V_{i}^{2}}-p \sum_{n} \frac{1}{V_{i}}-c \sum_{n} \frac{1}{V_{i}^{3}}-d \sum_{n} \frac{1}{V_{i}^{4}}=0\]
+
+Let us change to mean values and bring the system to a convenient form:
+
+\[c \overline{V^{-2}}+d \overline{V^{-3}}=R \overline{T / V}-p\]
+
+\[c \overline{V^{-3}}+d \overline{V^{-4}}=R \overline{T / V^{2}}-p \overline{V^{-1}}\]
+
+Whence, solving the equations simultaneously, we obtain the answers:
+
+\[c=\frac{R\left(\overline{T / V^{2}}\,\overline{V^{-3}}-\overline{T / V}\,\overline{V^{-4}}\right)-p\left(\overline{V^{-1}}\,\overline{V^{-3}}-\overline{V^{-4}}\right)}{\left(\overline{V^{-3}}\right)^{2}-\overline{V^{-2}}\,\overline{V^{-4}}}\]
+
+\[d=\frac{R\left(\overline{T / V^{2}}\,\overline{V^{-2}}-\overline{T / V}\,\overline{V^{-3}}\right)-p\left(\overline{V^{-1}}\,\overline{V^{-2}}-\overline{V^{-3}}\right)}{\overline{V^{-2}}\,\overline{V^{-4}}-\left(\overline{V^{-3}}\right)^{2}}\]
+
+\textit{Note:} As in question C1, one could reduce the model function to a linear dependence, $c V+d=R T V^{2}-p V^{3}$, and determine the coefficients $c$ and $d$ by the formulas given in the introduction to the problem. This is a wrong path and an incorrect solution. When calculated in this way, the estimates of $c$ and $d$ are ``biased''.
+
+\qbox{D2}{Calculate the values of the sums (or means) you need for the whole data set.}{2.0}
+Two quantities, $\overline{T / V}$ and $\overline{V^{-2}}$, have been calculated in question C2.
+
+$\overline{V^{-1}}=1270.76~\text{m}^{-3}$
+
+$\overline{V^{-3}}=3.13694\cdot 10^9~\text{m}^{-9}$
+
+$\overline{V^{-4}}=5.85765\cdot 10^{12}~\text{m}^{-12}$
+
+$\overline{T / V^2}=0.568387\cdot 10^9~\text{K/m}^6$
+
+\qbox{D3}{Calculate the values of $c$ and $d$. Give them to three significant figures.}{1.0}
+$c=1.02~\text{Pa}\cdot\text{m}^6$
+
+$d=-1.73\cdot10^{-4}~\text{Pa}\cdot\text{m}^9$
+
+Biased values:
+
+$c^*=1.08~\text{Pa}\cdot\text{m}^6, d^*=-2.17\cdot10^{-4}~\text{Pa}\cdot\text{m}^9$
+
+\qbox{D4}{For each value of the volume, calculate the value of the temperature obtained as a result of the fit. Plot the original experimental data and the fitted points on one graph. Mark the data of different series with different symbols. Label the series.}{1.0}
+%IMG
+\phimg[375pt]{sfigs/img4.png}
+
+\Needspace{10\baselineskip}
+\parthead{Part E. The van der Waals equation of state (0 points)}
+\qbox{E1}{Calculate the values of $a$ and $b$. Give them to three significant figures. Estimate the scale of the work done by van der Waals.}{0.0}
+In this part of the problem one must similarly, formally, minimise the sum with respect to the parameters $a$ and $b$. The resulting system of equations for the parameters looks as follows:
+
+\[\begin{cases}\alpha_1 a + \alpha_2 b + \alpha_3 ab + \alpha_4 a^2 + \alpha_5 a^2b = c_1\\ \beta_1 a + \beta_2 b + \beta_3 ab + \beta_4 b^2 + \beta_5 ab^2 = c_2\end{cases}\]
+
+The coefficients $\alpha_i$ and $\beta_i$ are expressed entirely in terms of the mean quantities calculated in question D2, i.e.\ nothing additional would need to be calculated.
+
+Each of the equations is linear in one of the variables and quadratic in the other. Therefore the system can be reduced to an equation of the fifth degree in one of the variables. An equation of the fifth degree certainly has at least one real solution.
+
+\end{document}

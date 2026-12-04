@@ -1,0 +1,280 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Propagation of Detonation Waves}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Shock wave in a gas (3.0 points)}
+\qbox{A1}{Write the system of the laws of conservation of mass and momentum for a volume of gas passing through the wave front of the shock wave. Determine from it the speed $c$ of the wave front.}{1.0}
+We pass to the reference frame moving with the speed $c$ of the shock wave front. In this frame the gas with pressure $p_0$ and density $\rho_0$ runs onto the stationary front, and behind the front it moves with some speed $u$. We use this reference frame throughout the problem. 
+
+During the time $dt$ the mass $\rho_0 c\,dt$ enters through a unit area of the flow and the mass $\rho_1 u\,dt$ leaves, so the law of conservation of mass is
+
+\[\rho_0 c = \rho_1 u.\]The momentum is obtained by multiplying the mass by the corresponding velocity. The momentum of the gas changes on passing through the wave front owing to the pressure difference by $(p_0 - p_1) dt$, therefore
+
+\[(\rho_1 u^2 - \rho_0 c^2 )dt = (p_0 - p_1 )dt,\]and finally
+
+\[p_0 + \rho_0 c^2 = p_1 + \rho_1 u^2.\]We eliminate the speed $u$ using the law of conservation of mass:
+
+\[u = c \frac{\rho_0}{\rho_1}\]and obtain
+
+\[p_0 + \rho_0 c^2 = p_1 + \frac{\rho_0^2}{\rho_1} c^2,\]whence the speed of the wave is
+
+\[c = \sqrt{\frac{p_1 - p_0}{\rho_1 - \rho_0} \frac{\rho_1}{\rho_0}}.\]
+
+\ans{\[\rho_0 c = \rho_1 u, \quad p_0 + \rho_0 c^2 = p_1 + \frac{\rho_0^2}{\rho_1} c^2, \quad c = \sqrt{\frac{p_1 - p_0}{\rho_1 - \rho_0} \frac{\rho_1}{\rho_0}}.\]}
+
+\qbox{A2}{Write the law of conservation of energy for a volume element of gas passing through the wave front. Obtain from it an additional equation relating the parameters $p_0$, $\rho_0$, $p_1$, $\rho_1$, the speed $c$ of the wave front and the adiabatic index $\gamma$.}{1.0}
+Consider a mass $dm$ of gas crossing the boundary. Its kinetic energy changes by 
+
+\[\Delta E_{\text{k}} = \left( \frac{u^2}{2}  -\frac{c^2}{2}\right) dm,\]and its internal energy by 
+
+\[\Delta U =  C_V \frac{dm}{\mu} (T_1 - T_0 )= C_V \frac{dm}{R} \left( \frac{p_1}{\rho_1} - \frac{p_0}{\rho_0}\right).\]Here $C_V$ is the molar heat capacity of the gas at constant volume, and the temperature is expressed through the pressure using the ideal-gas equation of state.
+
+The work done on the gas is
+
+\[A =p_0 \frac{dm}{\rho_0} -p_1 \frac{dm}{\rho_1}.\]Therefore the law of conservation of energy is
+
+\begin{align*}
+A &= \Delta E_{\text{k}} + \Delta U, \\
+p_0 \frac{dm}{\rho_0} -p_1 \frac{dm}{\rho_1}& = \left( \frac{u^2}{2} -\frac{c^2}{2}\right) dm + C_V \frac{dm}{R} \left( \frac{p_1}{\rho_1} - \frac{p_0}{\rho_0}\right).
+\end{align*}
+
+We divide by the mass and move all terms referring to the gas before the wave front to one side:
+
+\[\frac{p_0}{\rho_0} + \frac{C_V}{R} \frac{p_0}{\rho_0} + \frac{c^2}{2} =  \frac{p_1}{\rho_1} + \frac{C_V}{R} \frac{p_1}{\rho_1} + \frac{u^2}{2}.\]This relation is Bernoulli's equation in which the internal energy of the gas is expressed through the pressure and density.
+
+Note that 
+
+\[\frac{C_V}{R} + 1 = \frac{C_P}{R} = \frac{C_P}{C_P-C_V} = \frac{\gamma}{\gamma - 1},\]and substitute the expression for the speed $u$ through the wave-front speed $c$ to obtain
+
+\ans{\[\frac{\gamma}{\gamma - 1} \frac{p_0}{\rho_0} + \frac{c^2}{2} =  \frac{\gamma}{\gamma - 1} \frac{p_1}{\rho_1} + \frac{\rho_0^2}{\rho_1^2}\frac{c^2}{2}\]}
+
+\qbox{A3}{Combining the results obtained in questions \textbf{A1} and \textbf{A2}, express the pressure ratio $p_1/p_0$ in terms of the adiabatic index $\gamma$ and the compression factor $k=\rho_1/\rho_0$. This relation is called the shock adiabat (Hugoniot) equation.}{0.5}
+We substitute the expression for the wave-front speed into the relation of the previous question:
+
+\[\frac{\gamma}{\gamma - 1}\left( \frac{p_1}{\rho_1}- \frac{p_0}{\rho_0}\right) = \frac{1}{2}\left(1-\frac{\rho_0^2}{\rho_1^2} \right) \frac{p_1- p_0}{\rho_1 - \rho_0}\frac{\rho_1}{\rho_0}.\]Simplifying the right-hand side,
+
+\[\frac{\gamma}{\gamma - 1}\left( \frac{p_1}{\rho_1}- \frac{p_0}{\rho_0}\right) = \frac{\rho_1 + \rho_0}{2\rho_0 \rho_1} (p_1 - p_0) ,\]we group the terms with $p_0$ and with $p_1$:
+
+\[p_1\left(\frac{\gamma}{\gamma - 1} \frac{1}{\rho_1} -\frac{\rho_1 + \rho_0}{2 \rho_0 \rho_1} \right) =  p_0\left(\frac{\gamma}{\gamma - 1} \frac{1}{\rho_0} - \frac{\rho_1 + \rho_0}{2 \rho_0 \rho_1} \right),\]whence the required ratio is
+
+\[\frac{p_1}{p_0}= \frac{\frac{\gamma}{\gamma - 1} \rho_1 - \frac{1}{2}(\rho_0 + \rho_1)}{\frac{\gamma}{\gamma - 1} \rho_0 - \frac{1}{2}(\rho_0 + \rho_1)} = \frac{2 \gamma k - (\gamma -1) (1 + k)}{2 \gamma - (\gamma - 1)(1 + k) }.\]
+
+\ans{\[\frac{p_1}{p_0} = \frac{(\gamma + 1)k  - (\gamma -1)}{\gamma + 1 - (\gamma - 1)k }.\]}
+
+\qbox{A4}{Determine the maximum possible value of the compression factor $k_{max}$. Express the answer in terms of $\gamma$. Calculate the answer for an ideal diatomic gas.}{0.5}
+The formula of the previous question shows that the pressure $p_1$ becomes infinite at $k = \dfrac{\gamma + 1}{\gamma -1}$. This is the maximum value of $k$. For a diatomic gas $\gamma = 7/5$, $k_{max} = 6$.
+
+\ans{\[k_{max} = \frac{\gamma + 1}{\gamma -1} = 6.\]}
+
+\parthead{Part B. Propagation of a detonation combustion wave (4.0 points)}
+\qbox{B1}{Write the law of conservation of energy for the detonation wave. Obtain from it an equation relating the parameters $p_0$, $\rho_0$, $p_1$, $\rho_1$, the speed $c$ of the wave front, the specific heat effect of the reaction $q$, and the adiabatic indices $\gamma_0$ and $\gamma_1$.}{0.6}
+The law of conservation of energy is analogous to question \textbf{A2}, but the released heat $q\,dm$ must be added to the work of the pressure forces, and one must take into account that the molar heat capacities of the initial gas and of the reaction products differ: 
+
+\[p_0 \frac{dm}{\rho_0} -p_1 \frac{dm}{\rho_1} + q dm = \left( \frac{u^2}{2}  -\frac{c^2}{2}\right) dm + C_{V1} \frac{dm}{R}  \frac{p_1}{\rho_1} - C_{V0} \frac{dm}{R} \frac{p_0}{\rho_0}.\]We express the heat capacities of the gases through the adiabatic indices and the gas speed $u$ through the wave-front speed, and regroup the terms as in Part \textbf{A}:
+
+\ans{\[\frac{\gamma_0}{\gamma_0 - 1} \frac{p_0}{\rho_0} + \frac{c^2}{2} + q = \frac{\gamma_1}{\gamma_1 -1} \frac{p_1}{\rho_1} + \frac{c^2}{2} \frac{\rho_0^2}{\rho_1^2}.\]}
+
+\qbox{B2}{The explicit dependence $p_1(v_1)_\text{det}$ for a strong detonation wave can be written in the form
+\[p_1=\frac{q}{v_0}\cdot A\]
+Determine $A$. Express the answer in terms of $\gamma_1$ and the ratio $v_1/v_0$. This relation is called the detonation adiabat equation.}{0.6}
+In the strong-wave approximation the wave-front speed is
+
+\[c^2 = \frac{p_1}{\rho_1 - \rho_0} \frac{\rho_1}{\rho_0} = p_1 \frac{v_0^2}{v_0 - v_1}.\]We substitute it into the law of conservation of energy, neglecting the term $\frac{p_0}{\rho_0}$:
+
+\[q + p_1 \frac{v_0^2}{2(v_0 - v_1)} = \frac{\gamma_1}{\gamma_1 -1}p_1 v_1 + \frac{v_1^2 }{v_0^2} p_1 \frac{v_0^2}{2(v_0 - v_1)} .\]Hence
+
+\[p_1 \left( \frac{\gamma_1}{\gamma_1 -1} v_1  + \frac{v_1^2 - v_0^2}{2 (v_0 - v_1)}\right) = q,\]\[p_1 = \frac{q}{\frac{\gamma_1}{\gamma_1 -1} v_1  -  \frac{1}{2} (v_0 + v_1)} = \frac{q}{v_0} \frac{2}{\frac{\gamma_1 + 1}{\gamma_1 -1} \frac{v_1}{v_0} - 1}\]
+
+\ans{\[A =  \frac{2}{\frac{\gamma_1 + 1}{\gamma_1 -1} \frac{v_1}{v_0} - 1}.\]}
+
+\qbox{B3}{On one graph sketch qualitatively the dependence $p_1(v_1)_\text{det}$ and the dependences $p_1(v_1)_\text{mom}$ for different values of the wave-front speed $c$.}{0.6}
+The graph of $p_1(v_1)_{\text{det}}$ is a hyperbola with an asymptote at $v_1 = v_0 \dfrac{\gamma_1 -1}{\gamma_1 + 1}$. The dependence of the pressure on the specific volume expressed through the wave speed has the form
+
+\[p_1(v_1)_{\text{mom}} = \frac{c^2}{v_0} \left( 1 - \frac{v_1}{v_0}\right),\]its graph is a straight line vanishing at $v_1 = v_0$.
+
+\ans{\phimg[180pt]{sfigs/img1.png}}
+
+\qbox{B4}{Determine the parameters $p_1$ and $v_1$ of the Chapman--Jouguet point. Express the answer in terms of $v_0$, $\gamma_1$, $q$.}{1.4}
+We equate the expressions for the pressure through the wave speed and from the adiabat equation: 
+
+\[\frac{c^2}{v_0} \left( 1 - \frac{v_1}{v_0}\right)= \frac{2q}{v_0} \frac{1}{\frac{\gamma_1 +1}{\gamma_1 - 1} \frac{v_1}{v_0} - 1},\]and obtain a quadratic equation for the ratio $v_1/v_0$:
+
+\[\left(1- \frac{v_1}{v_0} \right)\left( \frac{\gamma_1 +1}{\gamma_1 - 1} \frac{v_1}{v_0} - 1\right) = \frac{2q}{c^2}.\]This equation has a unique solution if the right-hand side equals the maximum value of the quadratic function on the left-hand side. This maximum is reached at 
+
+\[\frac{v_1}{v_0} = \frac{\gamma_1}{\gamma_1 + 1},\]and the corresponding value is
+
+\[\frac{2q}{c^2} = \frac{1}{\gamma_1^2 -1},\]whence the speed of the wave is 
+
+\[c = \sqrt{2q (\gamma_1^2 -1)}\]and the pressure is 
+
+\[p_1 = \frac{c^2}{v_0}\left( 1 - \frac{v_1}{v_0}\right) = \frac{2q (\gamma_1^2-1)}{v_0} \frac{1}{\gamma_1 + 1} = \frac{2q}{v_0} (\gamma_1 -1).\]
+
+\textbf{Second solution.} The equation has a unique solution if the curves $p_1(v_1)$ touch each other. We equate the expressions for the pressures and their derivatives with respect to $v_1$:
+
+\begin{align*}
+&\frac{c^2}{v_0} \left( 1 - \frac{v_1}{v_0}\right)= \frac{2q}{v_0} \frac{1}{\frac{\gamma_1 +1}{\gamma_1 - 1} \frac{v_1}{v_0} - 1},\\
+&\frac{c^2}{v_0^2} = \frac{2q}{v_0^2} \frac{\gamma_1 +1}{\gamma_1 -1}\frac{1}{\left(\frac{\gamma_1 +1}{\gamma_1 - 1} \frac{v_1}{v_0} - 1\right)^2}.
+\end{align*}
+
+We express the wave speed from the second equation and substitute it into the first:
+
+\[c^2  = 2q \frac{\gamma_1 +1}{\gamma_1 -1}\frac{1}{\left(\frac{\gamma_1 +1}{\gamma_1 - 1} \frac{v_1}{v_0} - 1\right)^2},\]\[\frac{\gamma_1 +1}{\gamma_1 -1}\frac{1 - \frac{v_1}{v_0}}{\left(\frac{\gamma_1 +1}{\gamma_1 - 1} \frac{v_1}{v_0} - 1\right)^2} = \frac{1}{\frac{\gamma_1 +1}{\gamma_1 - 1} \frac{v_1}{v_0} - 1},\]hence we obtain an equation for the ratio $v_1/ v_0$:
+
+\[\frac{\gamma_1 +1}{\gamma_1 -1}\left(1 - \frac{v_1}{v_0} \right) = \frac{\gamma_1 +1}{\gamma_1 - 1} \frac{v_1}{v_0} - 1,\]from which we find
+
+\[v_1 = v_0 \frac{\gamma_1}{\gamma_1 + 1}.\]Substituting this value into the expression for $c^2$, we obtain the answers for $c$ and then $p_1$.
+
+\ans{\[v_1 = \frac{\gamma_1}{\gamma_1 + 1} v_0, \quad p_1 =\frac{2q}{v_0} (\gamma_1 -1).\]}
+
+\qbox{B5}{Determine the speed $c$ of the wave front. Express the answer in terms of $q$ and $\gamma_1$.}{0.2}
+\ans{\[c = \sqrt{2q (\gamma_1^2 -1)}.\]}
+
+\qbox{B6}{Calculate the speed of the wave front for a detonation wave in a mixture of oxygen and hydrogen if, when it is heated to high temperatures, the following chemical reaction takes place:
+\[2\mathrm{H_2}+\mathrm{O_2}=\mathrm{H_2O}+\mathrm{H^+}+\mathrm{HO^-}.\]
+The real process of hydrogen combustion is a set of reactions in which oxygen and hydrogen atoms interact, so the reaction products must include the ions $\mathrm{H^+}$ and $\mathrm{HO^-}$ (this ion can be considered a diatomic molecule). In the mixture there is one mole of oxygen per 2 moles of hydrogen, in accordance with the reaction equation. For this reaction assume that $q\approx15$ MJ/kg per kilogram of hydrogen consumed.}{0.6}
+The reaction products are a mixture of monatomic, diatomic and polyatomic gases in equal proportions (by amount of substance), so the adiabatic index is (the indices 1, 2, 3 denote quantities referring to the monatomic, diatomic and polyatomic gas, respectively)
+
+\[\gamma_1 = \frac{C_{P1} + C_{P2} + C_{P3}}{C_{V1} + C_{V2} + C_{V3}} = \frac{10}{7}.\]Then the wave speed can be calculated by the formula of the previous question. One must take into account that the given amount of heat refers to a unit mass of hydrogen. According to the reaction equation, there are 8 kg of oxygen per 1 kg of hydrogen, so the value of $q$ to be used is 9 times smaller.
+
+\ans{\[c = \sqrt{2 q (\gamma_1^2 - 1)} \approx 1.86 \cdot 10^{3}~\frac{\text{m}}{\text{s}}.\]}
+
+\parthead{Part C. Light detonation (3.0 points)}
+\qbox{C1}{Obtain the equation of the light-detonation adiabat, analogous to question \textbf{B2}, i.e.\ find the pressure $p_1$ in the plasma after the passage of the wave front. Express the answer in terms of $v_0$, $v_1$, $\gamma_1$, $I_0$.}{1.2}
+We write the law of conservation of energy from question \textbf{B2}, replacing $q = I_0 v_0/c$ and expressing the wave speed $c$ through the pressure and specific volumes: 
+
+\[I_0 v_0 \frac{\sqrt{1- v_1/v_0}}{\sqrt{p_1 v_0}}+ p_1 \frac{v_0^2}{2(v_0 - v_1)} = \frac{\gamma_1}{\gamma_1 -1}p_1 v_1 + \frac{v_1^2 }{v_0^2} p_1 \frac{v_0^2}{2(v_0 - v_1)} .\]We transform this equation:
+
+\[I_0 \frac{\sqrt{v_0 -v_1}}{\sqrt{p_1}} =\frac{ p_1 v_0}{2} \left( \frac{\gamma_1 +1}{\gamma_1 - 1} \frac{v_1}{v_0} - 1\right) ,\]whence we obtain
+
+\ans{\[p_1 =\left( \frac{2I_0 \sqrt{v_0 -v_1}}{\frac{\gamma_1 +1}{\gamma_1 - 1} v_1 - v_0} \right)^{2/3}.\]}
+
+\qbox{C2}{Determine the parameters ($p_1$ and $v_1$) of the Chapman--Jouguet point for the light-detonation adiabat. Express the answer in terms of $v_0$, $\gamma_1$, $I_0$.}{1.4}
+Again we equate the pressures obtained from the light-detonation adiabat and from the wave speed:
+
+\[\left( \frac{2I_0 \sqrt{v_0 -v_1}}{\frac{\gamma_1 +1}{\gamma_1 - 1} v_1 - v_0} \right)^{2/3} = \frac{c^2}{v_0} \left(1  - \frac{v_1}{v_0} \right).\]We transform this equation:
+
+\[\left(1  - \frac{v_1}{v_0} \right)^{2/3} \left( \frac{\gamma_1 +1}{\gamma_1 - 1} v_1 - v_0 \right)^{2/3} =\frac{ (2 I_0 v_0)^{2/3} }{c^2}.\]Raising the equation to the power $3/2$, we again obtain a quadratic equation for $v_1/v_0$:
+
+\[\left(1- \frac{v_1}{v_0} \right)\left( \frac{\gamma_1 +1}{\gamma_1 - 1} \frac{v_1}{v_0} - 1\right) = \frac{2I_0 v_0}{c^3}.\]The left-hand side is the same as for the shock wave, so the maximum is reached at 
+
+\[v_1 = \frac{\gamma_1}{\gamma_1 + 1} v_0,\]and the wave speed can be found from the relation
+
+\[\frac{2 I_0 v_0}{c^3} = \frac{1}{\gamma_1^2 -1}, \quad c = \left(2 I_0 v_0 (\gamma_1^2 -1) \right)^{1/3}.\]Then the pressure is
+
+\[p_1 = \frac{\left(2 I_0 v_0 (\gamma_1^2 -1) \right)^{2/3}}{v_0} \frac{1}{\gamma_1+ 1} = \left( \frac{4 I_0^2}{v_0}\frac{(\gamma_1 -1)^2}{\gamma_1 + 1}\right)^{1/3}.\]For comparison we also plot on one graph the light-detonation adiabat and the dependences $p_1(v_1)$ at constant wave speed.
+
+\phimg[250pt]{sfigs/img2.png}
+
+\ans{\[v_1 = \frac{\gamma_1}{\gamma_1 + 1} v_0, \;  p_1 =  \left( \frac{4 I_0^2}{v_0}\frac{(\gamma_1 -1)^2}{\gamma_1 + 1}\right)^{1/3}.\]}
+
+\qbox{C3}{Determine the speed $c$ of the wave front of the light-detonation wave. Express the answer in terms of $\gamma_1$, $I_0$, $\rho_0$. Calculate its numerical value.}{0.4}
+We use the formula for the wave-front speed from the previous question and substitute the intensity $I_0 = P/\pi r^2 \sim 10^{15}~\text{W}/\text{m}^2$ and $v_0 = 1/\rho_0$.
+
+\ans{\[c =  \left(2 I_0 v_0 (\gamma_1^2 -1) \right)^{1/3} \approx 100 ~\frac{\text{km}}{\text{s}}\]}
+
+
+\end{document}

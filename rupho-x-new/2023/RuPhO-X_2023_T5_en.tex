@@ -1,0 +1,164 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}\setlength{\parskip}{0pt}
+
+\vspace*{-26pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Three-Phase Current}
+\end{center}
+\vspace{6pt}
+
+\par\vspace{1.10pt}\parthead{Part A. Three-phase current circuits (3 points)}
+\noindent Along with ordinary alternating current, which is a single sinusoidal oscillation, engineering often uses so-called polyphase (and in particular three-phase) current. Such a current is a superposition of several oscillations of the same frequency shifted in phase relative to each other. The use of three-phase current makes it possible to transmit energy over long distances with smaller losses. In addition, three-phase current is more convenient for powering electric motors. By combining oscillations shifted in phase, one can achieve a power in the load (for example, in a motor or a heater) that is constant in time.
+
+A three-phase current generator can be modelled as three alternating-current generators of the same frequency whose voltages are shifted in phase relative to each other by a third of a period. The wires connected to the terminals of the generators ($a$, $b$, $c$) are called line wires, and the wire connected to the centre of the star ($O$) is called the zero (or neutral) wire. The voltage between two terminals of the generators to which the line wires are connected is called the line voltage. The voltages between the centre of the star and the three terminals are called the phase voltages; they are
+\[\mathcal E_a=\mathcal E_0\cos\omega t,\ \mathcal E_b=\mathcal E_0\cos\left(\omega t-\frac{2\pi}{3}\right),\ \mathcal E_c=\mathcal E_0\cos\left(\omega t-\frac{4\pi}{3}\right).\]
+As the load for the generator we will use 3 elements $Z_a$, $Z_b$, $Z_c$ connected in a star. They are connected to the generator by wires, each of which has resistance $r$. The internal resistance of the generators need not be taken into account.
+
+\absfig{160pt}{348pt}{\includegraphics{figs/f1.pdf}}%
+\vspace*{212pt}
+
+\par\vspace{14.60pt}\qbox{A1}{The line voltage between terminals $a$ and $b$ can be represented in the form $\mathcal E_{ab}=\mathcal E_0'\cos\left(\omega t-\Delta\varphi\right)$, $\mathcal E_0'>0$. Find $\mathcal E_0'$ and $\Delta\varphi$. Express the answer in terms of $\mathcal E_0$.}{0.6}
+
+The resistance of each of the connecting wires between the generator and the load is $r=5~\text{k}\Omega$, the voltage amplitude of each of the generators is $\mathcal E_0=310~\text{V}$, and the frequency of the voltage is $f=50~\text{Hz}$.
+
+\par\vspace{0.50pt}\qbox{A2}{Let each of the load elements ($Z_a$, $Z_b$, $Z_c$) be a resistor $R=9~\text{k}\Omega$ and a capacitor $C=2\cdot10^{-7}~\text{F}$ connected in series. Find the current amplitudes through the line wire $I_a$ and the zero wire $I_0$ (formula and numerical value).}{1.0}
+
+\par\vspace{18.00pt}\qbox{A3}{Find the efficiency $\eta$ of the circuit from question A2 (formula and numerical value). Consider the efficiency to be the ratio of the average power dissipated in the load to the average power dissipated in the whole circuit.}{0.4}
+
+\newpage
+
+\par\vspace{9.00pt}\qbox{A4}{Now let the load be asymmetric: elements $Z_b$ and $Z_c$ are resistors of resistance $R$, and element $Z_a$ is a capacitor of capacitance $C_1=10^{-9}~\text{F}$. Find the numerical value of the efficiency of the circuit $\eta_1$ in this case. An analytical expression for $\eta_1$ is not required. Use the numerical data from question A2.}{1.0}
+
+\par\vspace{12.20pt}\parthead{Part B. Induction motor (6 points)}
+\noindent\absfig{405.35pt}{164.3pt}{\includegraphics[width=141.74pt,height=107.19pt]{figs/f4.jpg}}%
+\begin{minipage}[t]{344.4pt}
+\setlength{\parindent}{15pt}
+\noindent In this part we will study one of the most common designs of an alternating-current motor. The motor consists of two parts: a fixed stator and a rotor that can rotate. The stator is located around the rotor and contains several current-carrying coils that create an alternating magnetic field. This field creates induced currents in the rotor, on which a torque acts. This torque makes the rotor rotate.
+
+We will use the following model of the motor. The stator consists of three square frames of side $a$. The frames are rotated by $120^\circ$ relative to each other, and a three-phase voltage is applied to them, so that the currents in the frames have the form:
+\end{minipage}
+\[I_1=I_0\cos\omega t,\ I_2=I_0\cos\left(\omega t-\frac{2\pi}{3}\right),\ I_3=I_0\cos\left(\omega t-\frac{4\pi}{3}\right).\]
+In the centre of the squares there is a small rectangular frame of area $S$ (the linear dimensions of the frame are much smaller than the side of the square $a$), which can rotate freely about the horizontal axis $z$ passing through the centres of all the frames.
+
+The mutual arrangement of the frames, the directions of the currents in them and the directions of the coordinate axes are shown in the figure. The second figure shows the cross-section of the frames by the $xy$ plane as it looks when viewed from the positive $z$ side. Positive signs of the currents (for example $+I_1$) correspond to currents flowing towards us.
+
+\absfig{58pt}{415pt}{\includegraphics{figs/f2.pdf}}\absfig{338pt}{474pt}{\includegraphics{figs/f3.pdf}}%
+\vspace*{250pt}
+
+\par\vspace{21.40pt}\qbox{B1}{Let a current $I_0$ flow at a given moment in one of the square frames of side $a$. Find the magnetic field $B_0$ at the centre of the square created by this frame alone.}{0.6}
+
+\newpage
+
+\par\vspace{10.20pt}\qbox{B2}{Now consider the field created by all three frames, with the currents given in the introduction. Prove that in this case the magnetic field rotates with constant angular velocity in the $xy$ plane, that is, its magnitude is constant and equal to $B_1$, and its angle with the $x$ axis is $\psi=\omega t+\psi_0$ (so that $B_x=B_1\cos\psi$, $B_y=B_1\sin\psi$). Find $B_1$ and $\psi_0$. Express the answer in terms of $B_0$.}{1.5}
+
+\par\vspace{5.90pt}\qbox{B3}{The small frame in the centre is rotated so that its normal makes an angle $\alpha$ with the $x$ axis. Find the magnetic flux through it at time $t$. Express the answer in terms of $B_1$, $S$, $\alpha$, $\omega$.}{0.4}
+
+\par\vspace{5.80pt}\qbox{B4}{Let the inductance of the frame be $L_2$ and its resistance $R_2$. The frame rotates with constant angular velocity $\omega_1$, so that $\alpha=\omega_1t$ ($0<\omega_1<\omega$). In the steady state the current in the frame depends on time as
+\[I(t)=A\cos\left(\omega_2t-\varphi_2\right).\]
+Find $A$, $\omega_2$ and $\varphi_2$. Express the answer in terms of the parameters of the frame, $B_1$, $\omega$, $\omega_1$.}{1.0}
+
+\par\vspace{14.30pt}\qbox{B5}{To ensure more uniform rotation of the rotor, instead of one frame we will use three frames rotated by $120^\circ$ relative to each other about the $z$ axis (that is, if the position of one frame is given by the angle $\alpha$, the positions of the other frames are given by the angles $\alpha_2=\alpha+2\pi/3$, $\alpha_3=\alpha+4\pi/3$). The frames are insulated from each other, and their mutual inductance can be neglected. Prove that the projection onto the $z$ axis of the torque acting on the structure of three frames is constant. Find its value $M_z$. Express the answer in terms of the parameters of the frame, $B_1$, $\omega$, $\omega_1$.}{1.5}
+
+\par\vspace{5.80pt}\qbox{B6}{Sketch a qualitative graph of the dependence $M_z(\omega_1)$ in the frequency range $0<\omega_1<\omega$. Indicate the coordinates of the characteristic points. Assume that $R_2/L_2<\omega$.}{1.0}
+
+\end{document}

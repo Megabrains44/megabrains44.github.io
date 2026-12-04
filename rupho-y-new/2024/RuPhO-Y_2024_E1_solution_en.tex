@@ -1,0 +1,394 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Skin Effect}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{--}{At any moment an invigilator in the room may come up to you and check whether the Hall sensor is switched on. If you are not making measurements at that moment, the invigilator has the right to put a special mark on your answer sheets. For each mark you receive a penalty of 1 point. The number of marks is not limited.}{}
+
+\parthead{Part A. Measuring the conductivity from the ratio of fields (3.0 points)}
+\qbox{A0}{Knowing that the conductivity of the tube material is of the order of $\sigma\sim 5 \cdot 10^{7}~\mathrm{S}$ (siemens, SI unit), estimate the frequency $f_0$ at which the characteristic thickness of the skin layer equals $h\sim1~\mathrm{mm}$.}{0.20}
+\ans{\[f_0=\frac{1}{\pi\mu_0\sigma h^2}\sim8~\mathrm{kHz}\]}
+
+\qbox{A1}{In the case of a large skin depth ($ah/\delta^2\ll1$), obtain a simplified formula for the square of the modulus of the ratio of the fields inside the coil without the tube and with it. Propose a linearization that allows the conductivity of the tube material to be found from the ratio of the fields, if its thickness is known.}{0.50}
+\ans{The square of the ratio of the field amplitudes:\[\left[\frac{H_0}{H_1}\right]^2=\left|\cosh\alpha h+\frac12\alpha a\sinh\alpha h\right|^2\approx\left|1+\frac12\alpha^2ah\right|^2=\left|1+i\pi f\sigma\mu_0 ah\right|^2=1+\pi^2f^2\sigma^2\mu_0^2a^2h^2.\]Thus, a convenient linearization is $\left[\frac{H_0}{H_1}\right]^2\left(f^2\right)$; its slope is $k=\pi^2\mu_0^2a^2h^2\sigma^2$.}
+
+\qbox{A2}{Propose a setup that allows the ratio of amplitudes $H_0/H_1$ at a known frequency $f$ to be determined by simultaneously measuring no more than two quantities with the oscilloscope. Give the calculation formulas.
+
+\emph{Note:} Drawings, diagrams and formulas are accepted as the answer.}{0.50}
+\ans{\phimg[375pt]{sfigs/img1.png}}
+
+\qbox{A3}{Take the experimental points of the dependence $\left[H_0/H_1\right](f)$.}{1.00}
+Taking into account the value $f_0\sim5~\mathrm{kHz}$, we will measure the ratio of the fields at frequencies from $100~\mathrm{Hz}$ to $1200~\mathrm{Hz}$. We enter the points in the table:
+
+{\small\resizebox{\linewidth}{!}{\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}\hline
+$f$, Hz & $U_0$, mV & $U_{\mathrm{tube}}$, mV & $\left(\cfrac{U_0}{U_{\mathrm{tube}}}\right)^2$ & $f^2$, Hz$^2$ & $f$, Hz & $U_0$, mV & $U_{\mathrm{tube}}$, mV & $\left(\cfrac{U_0}{U_{\mathrm{tube}}}\right)^2$ & $f^2$, Hz$^2$ \\ \hline
+100 & 216 & 210 & 1.06 & 10000 & 1000 & 186 & 166 & 1.26 & 1000000 \\ \hline
+200 & 212 & 208 & 1.04 & 40000 & 1100 & 181 & 162 & 1.25 & 1210000 \\ \hline
+300 & 210 & 202 & 1.08 & 90000 & 1200 & 179 & 154 & 1.35 & 1440000 \\ \hline
+400 & 209 & 198 & 1.11 & 160000 & 1300 & 174 & 148 & 1.38 & 1690000 \\ \hline
+500 & 206 & 196 & 1.10 & 250000 & 1400 & 169 & 140 & 1.46 & 1960000 \\ \hline
+600 & 203 & 190 & 1.14 & 360000 & 1500 & 161 & 134 & 1.44 & 2250000 \\ \hline
+700 & 200 & 186 & 1.16 & 490000 & 1600 & 159 & 128 & 1.54 & 2560000 \\ \hline
+800 & 193 & 176 & 1.20 & 640000 & 1700 & 154 & 124 & 1.54 & 2890000 \\ \hline
+900 & 190 & 170 & 1.25 & 810000 & 1800 & 152 & 122 & 1.55 & 3240000 \\ \hline
+\end{tabular}}}
+
+{\small\resizebox{\linewidth}{!}{\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}\hline
+$f$, Hz & $U_0$, mV & $U_{\mathrm{tube}}$, mV & $\left(\cfrac{U_0}{U_{\mathrm{tube}}}\right)^2$ & $f^2$, Hz$^2$ & $f$, Hz & $U_0$, mV & $U_{\mathrm{tube}}$, mV & $\left(\cfrac{U_0}{U_{\mathrm{tube}}}\right)^2$ & $f^2$, Hz$^2$ \\ \hline
+1900 & 148 & 118 & 1.57 & 3610000 & 3600 & 108 & 71 & 2.31 & 12960000 \\ \hline
+2000 & 146 & 112 & 1.70 & 4000000 & 3800 & 104 & 68 & 2.34 & 14440000 \\ \hline
+2200 & 140 & 106 & 1.74 & 4840000 & 4000 & 102 & 62 & 2.71 & 16000000 \\ \hline
+2400 & 136 & 98 & 1.93 & 5760000 & 4200 & 100 & 59 & 2.87 & 17640000 \\ \hline
+2600 & 128 & 92 & 1.94 & 6760000 & 4400 & 94 & 57 & 2.72 & 19360000 \\ \hline
+2800 & 124 & 84 & 2.18 & 7840000 & 4600 & 92 & 55 & 2.80 & 21160000 \\ \hline
+3000 & 120 & 81 & 2.19 & 9000000 & 5000 & 88 & 50 & 3.10 & 25000000 \\ \hline
+3200 & 116 & 76 & 2.33 & 10240000 & 5500 & 87 & 47 & 3.43 & 30250000 \\ \hline
+3400 & 112 & 73 & 2.35 & 11560000 & 6000 & 84 & 44 & 3.64 & 36000000 \\ \hline
+\end{tabular}}}
+
+\qbox{A4}{Linearize the dependence and plot the graph. From it determine the conductivity $\sigma$ of the material under study. Estimate graphically the uncertainty of the result obtained.}{0.80}
+We recalculate the points and enter them in the table above. We plot the graph:
+
+\ans{\phimg[375pt]{sfigs/img2.png}}
+
+\phimg[375pt]{sfigs/img3.png}
+
+The slope of the graph is $k=(4.87 \pm 0.6)\cdot10^{-7}~\mathrm{Hz}^{-2}$
+
+\ans{\[ \sigma=\cfrac{\sqrt k}{\pi\mu_0 ah}=(44.0\pm 2.8)~\mathrm{MS}\]}
+
+\qbox{A5}{Find at what frequency $f_{cr,A}$ the experimental value of $[H_0/H_1]^2$ first becomes $1.5$ times smaller than the theoretical one. Find theoretically the skin depth $\delta_{cr,A}$ at this frequency. Determine the ratio $\delta_{cr,A}/h$. It is a universal quantity and will be needed in Part \textbf{E}.}{1.80}
+\parthead{Part B. Measuring the conductivity from the phase difference (3.0 points)}
+\qbox{B1}{By simplifying the expression for the ratio of the complex amplitudes of the field inside and outside the tube, obtain an expression for the tangent of the phase difference $\tan\psi$ between the fields inside and outside the tube in the case $h\ll\delta\ll a$.}{0.50}
+Using the formula $\cfrac{H_0}{H_1} = 1 + i \pi \sigma \mu_0 ahf$ obtained earlier in A1, we get
+\[\tan \psi = \cfrac{\mathrm{Im}\left(\cfrac{H_0}{H_1}\right)}{\mathrm{Re}\left(\cfrac{H_0}{H_1}\right)}=\pi \sigma \mu_0 ahf\]
+
+\qbox{B2}{Propose a setup that allows the tangent of the phase difference $\tan\psi$ between the current in the coil and the field inside the tube at a known frequency $f$ to be determined by simultaneously measuring no more than two quantities with the oscilloscope. Give the calculation formulas.
+
+\emph{Note:} Drawings, diagrams and formulas are accepted as the answer.}{0.50}
+We connect the generator to the coil, one of the oscilloscope channels to the Hall sensor, and the second channel to the $1~\Omega$ resistor built into the coil. The required phase difference can now be measured with the oscilloscope.
+
+In this part there are several instructions on setting up the equipment:
+
+\begin{itemize}
+\item Averaging of the oscilloscope readings over 16 to 128 measurements should be used.
+\item The oscilloscope Trigger should be set in the mode without averaging so that the sine wave is stable. In the averaging mode an incorrect trigger setting a) may be unnoticeable, b) may lead to distortion of the amplitude and phase of the signal.
+\item The Earth's magnetic field and other stray pickups may add a constant offset to the sinusoidal signal taken from the Hall sensor. At high frequencies this becomes noticeable and distorts the phase-shift measurements. To avoid this, the AC mode should be used for the oscilloscope channel connected to the Hall sensor, which removes the constant contribution to the signal.
+\item To measure the phase shift, it is most accurate to use the cursors at the largest scale that still shows a stable signal.
+\end{itemize}
+
+\phimg[375pt]{sfigs/img4.png}
+
+\qbox{B3}{Take the dependence of the tangent of the phase shift on frequency $\tan\psi(f)$.}{1.00}
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$f,~\mathrm{Hz}$ & $T_{1/2},~\mu\mathrm{s}$ & $\Delta t_{shift},~\mu\mathrm{s}$ & $\tan \psi$ \\ \hline
+400 & 2500 & 116 & 0.147 \\ \hline
+500 & 1000 & 110 & 0.360 \\ \hline
+1000 & 500 & 96.8 & 0.696 \\ \hline
+1500 & 332 & 89.6 & 1.133 \\ \hline
+1800 & 278 & 84.8 & 1.423 \\ \hline
+1900 & 264 & 82.4 & 1.493 \\ \hline
+2000 & 250 & 80 & 1.576 \\ \hline
+2200 & 228 & 76.8 & 1.777 \\ \hline
+2400 & 212 & 73.6 & 1.920 \\ \hline
+2600 & 192 & 70.4 & 2.246 \\ \hline
+2800 & 178 & 68 & 2.573 \\ \hline
+3000 & 166 & 64.8 & 2.788 \\ \hline
+3500 & 144 & 58.8 & 3.376 \\ \hline
+4000 & 126 & 54.8 & 4.823 \\ \hline
+4500 & 111 & 50 & 6.372 \\ \hline
+5000 & 100 & 46.4 & 8.804 \\ \hline
+6000 & 83 & 39.6 & 13.881 \\ \hline
+6500 & 77.6 & 35.6 & 7.676 \\ \hline
+7000 & 72 & 34.6 & 16.350 \\ \hline
+8000 & 62.5 & 29.4 & 10.723 \\ \hline
+9000 & 56 & 25 & 5.886 \\ \hline
+10000 & 50 & 18 & 2.125 \\ \hline
+\end{tabular}\end{center}
+
+\qbox{B4}{Plot the graph of this dependence for the linear section. From it determine the conductivity of the tube material $\sigma$. Estimate graphically the uncertainty of your result.}{0.50}
+\phimg[375pt]{sfigs/img5.jpg}
+
+Denoting the slope of the obtained graph by $k = (0.964 \pm 0.02)\cdot 10^{-3}~\mathrm{Hz}^{-1}$, we get $\sigma = \cfrac{k}{\pi \mu_0 ah}$
+\[\sigma = (59.2\pm1.2)~\mathrm{MS}\]
+
+\qbox{B5}{Find at what frequency $f_{cr,B}$ the experimental value of $\tan\psi$ first becomes $2$ times larger than the theoretical one. Find theoretically the skin depth $\delta_{cr,B}$ at this frequency. Determine the ratio $\delta_{cr}/h$. It is a universal quantity and will be needed in Part \textbf{E}.}{0.50}
+To be convincing, we plot the graph $\cfrac{\tan\psi}{f}(f)$. As $f \rightarrow 0$ it tends to a constant equal to the slope of the straight line drawn through the theoretical dependence $\tan\psi (f)$. Then it is easy to find from the graph $f_{cr} \approx 4500~\mathrm{Hz}$
+
+\phimg[375pt]{sfigs/img6.jpg}
+
+\ans{\[f_{cr} \approx 4500~\mathrm{Hz}\]\[\delta_{cr} = 0.98~\mathrm{mm}\]\[\cfrac{\delta_{cr}}{h} \approx 1.5\]}
+
+\parthead{Part C. Measuring the conductivity from the inductance of the coil (4.0 points)}
+\qbox{C1}{Measure as accurately as possible the resistances between the terminals $r_{12}$, $r_{23}$ and $r_{13}$.}{0.30}
+Taking into account the resistance of the multimeter, we obtain
+
+\ans{\[r_{12} = 11.2~\Omega\]\[r_{23} = 1.1~\Omega\]\[r_{13} = 12.2~\Omega\]}
+
+\qbox{C2}{Determine the contact resistance $r_c$, as well as the real resistances of the coil $R$ and of the resistor $r$.}{0.50}
+\[r_{12} = R + 2r_{c}\]\[r_{23} = r + 2r_{c}\]\[r_{13} = R + r + 2r_{c}\]Whence we obtain
+
+\ans{\[r_{c} = \cfrac{r_{12}+r_{23}-r_{13}}{2} = 0.05~\Omega\]\[R = 11.1~\Omega\]\[r = 1.0~\Omega\]}
+
+\qbox{C3}{Propose a setup that allows the inductance of the coil $L$ at a known frequency $f$ to be determined by simultaneously measuring no more than two quantities with the oscilloscope. Give the calculation formulas.
+
+\emph{Note:} Drawings, diagrams and formulas are accepted as the answer.}{0.70}
+We place the tube in the coil and use the oscilloscope to take the frequency dependence of the voltage $u$ across the built-in $1~\Omega$ resistor and of the total voltage $V$ across the coil + resistor. Here $u = Ir$, $V = I |Z|=I\sqrt{(R+r)^2+\omega^2L^2}$, whence
+\[\cfrac{V}{u} = \sqrt{\left(1+\cfrac{R}{r}\right)^2+\cfrac{\omega^2L^2}{r^2}}\]\[L(f) = \cfrac{r}{2\pi f}\sqrt{\left(\cfrac{V}{u}\right)^2-\left(1+\cfrac{R}{r}\right)^2}\]
+
+\phimg[375pt]{sfigs/img7.png}
+
+\qbox{C4}{Having taken the necessary experimental points, obtain the dependence $L(f)$. Determine $L_{\min}$ and $L_{\max}$. By linearizing this dependence and plotting the graph, find the conductivity of copper. Estimate graphically the uncertainty of the result obtained.}{2.50}
+\begin{center}\begin{tabular}{|c|c|c|c|c|}\hline
+$f,~\mathrm{Hz}$ & $u,~\mathrm{V}$ & $V,~\mathrm{V}$ & $L,~\mathrm{mH}$ & $\sqrt{\cfrac{L_{max}-L}{L-L_{min}}}$ \\ \hline
+10 & 0.318 & 3.84 & 19.99 & 0.00 \\ \hline
+50 & 0.319 & 3.92 & 8.28 & 1.83 \\ \hline
+100 & 0.317 & 4.08 & 7.36 & 2.20 \\ \hline
+200 & 0.312 & 4.48 & 6.26 & 3.03 \\ \hline
+400 & 0.306 & 5.92 & 6.03 & 3.32 \\ \hline
+600 & 0.298 & 7.44 & 5.81 & 3.70 \\ \hline
+800 & 0.284 & 8.96 & 5.80 & 3.70 \\ \hline
+1000 & 0.272 & 10.2 & 5.65 & 4.02 \\ \hline
+1200 & 0.260 & 11.4 & 5.59 & 4.18 \\ \hline
+1400 & 0.247 & 12.4 & 5.54 & 4.32 \\ \hline
+1600 & 0.234 & 13.2 & 5.48 & 4.51 \\ \hline
+1800 & 0.224 & 14.0 & 5.42 & 4.72 \\ \hline
+2000 & 0.212 & 14.6 & 5.40 & 4.82 \\ \hline
+2200 & 0.202 & 15.1 & 5.34 & 5.07 \\ \hline
+2400 & 0.194 & 15.6 & 5.27 & 5.40 \\ \hline
+2600 & 0.184 & 15.8 & 5.20 & 5.82 \\ \hline
+2800 & 0.176 & 16.2 & 5.19 & 5.95 \\ \hline
+3000 & 0.169 & 16.6 & 5.17 & 6.06 \\ \hline
+4000 & 0.139 & 17.8 & 5.07 & 7.00 \\ \hline
+5000 & 0.117 & 18.6 & 5.05 & 7.34 \\ \hline
+6000 & 0.101 & 19.0 & 4.98 & 8.43 \\ \hline
+7000 & 0.088 & 19.0 & 4.90 & 113.65 \\ \hline
+8000 & 0.080 & 19.2 & 4.77 & - \\ \hline
+\end{tabular}\end{center}
+
+\phimg[375pt]{sfigs/img8.jpg}
+
+From the linearized graph $\sqrt{\cfrac{L_{max}-L}{L-L_{min}}}(f)$ we obtain the slope $k = \pi ah \mu_0 \sigma = (0.965 \pm 0.03)\cdot 10^{-3}~\mathrm{Hz}^{-1}$, whence $\sigma = \cfrac{k}{\pi ah \mu_0} = 59.2~\mathrm{MS}$
+\[L_{min} = 4.77~\mathrm{mH}\]\[L_{max} = 19.99~\mathrm{mH}\]\[\sigma = (59.2 \pm 1.8)~\mathrm{MS}\]
+
+\parthead{Part D. Parasitic measurements (6.0 points)}
+\qbox{D1}{Propose a setup that allows the resistance to be measured taking into account the above data.
+
+\emph{Hint:} Since the resistance depends on frequency, measuring the width of the resonance peak may in general be difficult.
+
+\emph{Note:} Drawings, diagrams and formulas are accepted as the answer.}{0.50}
+We estimate the characteristic impedances of the available elements at $f \sim 10^6~\mathrm{Hz}$
+\[|Z_L| = 2\pi fL \approx 60~\Omega\]\[|Z_C| = \cfrac{1}{2\pi fC} \sim 1~\mathrm{k}\Omega\]The resistance of the generator is $R_{gen} \approx 50~\Omega$, so connecting it into the circuit in series or in parallel with the coil will have a considerable influence on the impedance of the system. Connecting the generator in parallel with the capacitor will effectively disconnect the capacitor from the circuit, because $R_{gen} \ll |Z_C|$. Therefore the generator must be connected in parallel with the tube, which has a resistance smaller than $R_{gen}$.
+
+Assuming that the oscilloscope has a parasitic capacitance comparable to the average capacitance of the capacitors provided $(\sim 100~\mathrm{pF})$, in the limit of high quality factor (that is, small resistances $\sim 1~\Omega -10~\Omega$) we obtain that connecting the oscilloscope in parallel with the tube will not affect the characteristics of the circuit, again because $R_{gen} \ll |Z_C|$.
+
+Finally, note that connecting the oscilloscope in parallel with the coil is not advisable, since it would complicate the calculations. By connecting the oscilloscope in parallel with the capacitor, it is easy to take into account the constant correction $C_{osc}$ to the capacitance of the system
+\[C_{eq} = C + C_{osc}\]
+
+\qbox{D2}{The real capacitances of the capacitors differ slightly from the values marked on them. Measure them with the multimeter provided and write the real values $C_{real}$ of the capacitance in the table on the answer sheet.}{0.50}
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}\hline
+$C,~\mathrm{pF}$ & 47 & 68 & 100 & 220 & 330 & 470 & 680 & 1000 & 1500 & 2200 \\ \hline
+$C_{real},~\mathrm{pF}$ & 47 & 59 & 96 & 229 & 313 & 451 & 731 & 1260 & 2260 & 3040 \\ \hline
+\end{tabular}\end{center}
+
+\qbox{D3}{Find the quality factor $Q$ and the resonance frequency $f_{res}$ for all ratings of the capacitors used.}{2.00}
+Denote the voltage across the tube by $V_R$ and across the capacitor by $V_C$. By finding the maximum of $V_C$, one can measure the resonance frequency $f_{res}$ for each capacitor rating.
+
+In the formula for the quality factor $Q$ we eliminate the unknown capacitance $C$, taking into account that $f_{res} = \cfrac{1}{2\pi \sqrt{LC}}$, and obtain
+\[Q = \cfrac{2\pi f_{res}L}{R}\]
+
+The usual way of finding the quality factor from the width of the resonance curve is not applicable in this case, since because of the skin effect the resistance of the circuit $R$ depends directly on $f$. However, at the resonance frequency we have
+\[V_R = I R\]\[V_C = \cfrac{I}{2\pi f_{res}C}=2\pi I f_{res}L\]\[Q = \cfrac{V_C}{V_R}\]\[R = \cfrac{2\pi f_{res}L}{Q}\]
+
+\phimg[300pt]{sfigs/img9.png}
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|}\hline
+$C,~\mathrm{pF}$ & $f_{res},~\mathrm{MHz}$ & $C_{eq},~\mathrm{pF}$ & $V_C,~\mathrm{V}$ & $V_R,~\mathrm{V}$ & $Q$ & $R,~\Omega$ \\ \hline
+2 & 3.68 & 187 & 25.4 & 8.92 & 2.85 & 81.2 \\ \hline
+5 & 3.63 & 192 & 25.3 & 8.84 & 2.86 & 79.7 \\ \hline
+10 & 3.6 & 195 & 25 & 8.72 & 2.87 & 78.9 \\ \hline
+22 & 3.5 & 207 & 24.6 & 8.56 & 2.87 & 76.5 \\ \hline
+31 & 3.43 & 215 & 24.4 & 8.4 & 2.90 & 74.2 \\ \hline
+34 & 3.4 & 219 & 24.2 & 8.4 & 2.88 & 74.2 \\ \hline
+47 & 3.33 & 228 & 20.8 & 7.88 & 2.64 & 79.3 \\ \hline
+50 & 3.33 & 228 & 21.4 & 8.32 & 2.57 & 81.3 \\ \hline
+57 & 3.28 & 235 & 20.8 & 8.16 & 2.55 & 80.9 \\ \hline
+59 & 3.26 & 238 & 20.8 & 7.76 & 2.68 & 76.4 \\ \hline
+96 & 3.01 & 280 & 21.8 & 7.16 & 3.04 & 62.1 \\ \hline
+105 & 2.96 & 289 & 21.8 & 7.42 & 2.94 & 63.3 \\ \hline
+229 & 2.53 & 396 & 14.7 & 6.28 & 2.34 & 67.9 \\ \hline
+231 & 2.52 & 399 & 14.9 & 6.58 & 2.26 & 69.9 \\ \hline
+313 & 2.32 & 471 & 12.9 & 5.88 & 2.19 & 66.4 \\ \hline
+322 & 2.3 & 479 & 12.9 & 6.08 & 2.12 & 68.1 \\ \hline
+451 & 2.04 & 609 & 11.4 & 5.28 & 2.16 & 59.4 \\ \hline
+506 & 1.95 & 666 & 10.9 & 5.24 & 2.08 & 58.9 \\ \hline
+731 & 1.73 & 846 & 8.16 & 4.56 & 1.79 & 60.7 \\ \hline
+1260 & 1.34 & 1411 & 6.88 & 3.52 & 1.95 & 43.1 \\ \hline
+2140 & 1.05 & 2298 & 4.34 & 3.01 & 1.44 & 45.8 \\ \hline
+2260 & 1.03 & 2388 & 4.14 & 2.96 & 1.40 & 46.3 \\ \hline
+3040 & 0.87 & 3347 & 4.18 & 2.56 & 1.63 & 33.5 \\ \hline
+3240 & 0.85 & 3506 & 4.16 & 2.5 & 1.66 & 32.1 \\ \hline
+\end{tabular}\end{center}
+
+\qbox{D4}{From the measured resonance frequency calculate the equivalent capacitance $C_{eq}$ included in the circuit. By linearizing the dependence $C_{eq}(C_{real})$ and plotting the graph, find the ``parasitic capacitance'' of the oscilloscope $C_{osc}$.}{1.00}
+\[C_{eq} = \cfrac{1}{4\pi^2 f_{res}^2 L}\]\[C_{eq} = C_{real} + C_{osc}\]
+
+\phimg[375pt]{sfigs/img10.jpg}
+
+\ans{\[C_{osc} = (168\pm30)~\mathrm{pF}\]}
+
+\qbox{D5}{Propose a linearization that allows the conductivity to be found. Plot the graph and find the value of $\sigma$. Estimate graphically the uncertainty of the result obtained.}{1.50}
+\[R = \cfrac{1}{\sigma}\cfrac{l}{2\pi a \delta} = \cfrac{l}{2a}\sqrt{\cfrac{\mu_0f}{\pi \sigma}}\]Linearization $R(\sqrt{f})$
+
+\phimg[375pt]{sfigs/img11.jpg}
+
+Denoting the slope of this linearization by $k = 0.0429~\Omega/\sqrt{\mathrm{Hz}}$, we obtain $\sigma = \cfrac{\mu_0 l^2}{4\pi a^2 k^2} \approx 0.01~\mathrm{S}$. The uncertainty of $\sigma$ is comparable to $\sigma$ itself, so this is no more than an estimate.
+
+\ans{\[\sigma = 0.01~\mathrm{S}\]}
+
+\qbox{D6}{Indicate a possible reason for this result. Justify your answer with quantitative estimates.}{0.50}
+A possible reason for such an unrealistic value of $\sigma$ is the manifestation of the skin effect not only in the tube but also in all the wires of the system. To confirm this assumption, we estimate the average value of $\cfrac{L}{a}$ for all the wires present.
+\[\cfrac{L}{a} = 2k\sqrt{\cfrac{\pi \sigma}{\mu_0}} \sim 10^6\]where $k$ is the proportionality coefficient in the dependence $R(\sqrt{f})$. Such a value is indeed possible, for example, with a total wire length $L \sim 10~\mathrm{m}$ and an average radius $a \sim 0.01~\mathrm{mm}$.
+
+\parthead{Part E. Black tube (4.0 points)}
+\qbox{E1}{Using the method described in Part \textbf{A}, determine the thickness of the tube and its conductivity. Take the value of $\delta_{cr}/h$ from \textbf{A}. Estimate graphically the uncertainty of your result.}{1.80}
+\qbox{E2}{Using the method described in Part \textbf{B}, determine the thickness of the tube and its conductivity. Take the value of $\delta_{cr}/h$ from \textbf{B5}. Estimate graphically the uncertainty of your result.}{1.80}
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$f,~\mathrm{Hz}$ & $T_{1/2},~\mu\mathrm{s}$ & $\Delta t_{shift},~\mu\mathrm{s}$ & $\tan \psi$ \\ \hline
+500 & 1000 & 94 & 0.30 \\ \hline
+1000 & 500 & 92.8 & 0.66 \\ \hline
+1500 & 335 & 79.2 & 0.92 \\ \hline
+2000 & 250 & 73.6 & 1.33 \\ \hline
+2500 & 200 & 68 & 1.82 \\ \hline
+3000 & 167 & 61.6 & 2.29 \\ \hline
+3200 & 156 & 59.6 & 2.57 \\ \hline
+3500 & 144 & 56.8 & 2.90 \\ \hline
+3700 & 135 & 54.4 & 3.18 \\ \hline
+4000 & 125 & 52 & 3.70 \\ \hline
+4300 & 116 & 50.4 & 4.79 \\ \hline
+4500 & 111 & 49.2 & 5.55 \\ \hline
+5000 & 100 & 46 & 7.92 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[375pt]{sfigs/img12.jpg}
+
+The slope of the obtained linear section is $k = \pi \mu_0 \sigma ah = (0.739 \pm 0.03) \cdot 10^{-3}~\mathrm{Hz}^{-1}$
+
+\phimg[375pt]{sfigs/img13.jpg}
+
+From the graph $\cfrac{\tan \psi}{f}(f)$ we find $f_{cr} = (4300 \pm 100)~\mathrm{Hz}$. Denoting $\alpha \equiv \cfrac{\delta_{cr}}{h} = 1.5$
+\[k = \pi \mu_0 \sigma a \delta_{cr}/\alpha=\sqrt{\cfrac{\pi \mu_0\sigma}{f_{cr}}}\cfrac{a}{\alpha}\]\[\sigma = \cfrac{f_{cr}}{\pi \mu_0}\left(\cfrac{k\alpha}{a}\right)^2\]
+\[h = \cfrac{a}{kf_{cr} \alpha^2 }\]
+
+\ans{\[\sigma = (37.2\pm3.9)~\mathrm{MS}\]\[h = (0.84\pm0.05)~\mathrm{mm}\]}
+
+\qbox{E3}{Determine the material of the tube. Using its tabulated value of $\sigma$, refine the result for the thickness of the tube.}{0.40}
+With good accuracy the $\sigma$ found coincides with $\sigma_{Al}$, so we can conclude that the tube is made of aluminium. We refine the thickness of the tube:
+\[h_{ex} = \cfrac{k}{\pi \mu_0\sigma a} = 0.89~\mathrm{mm}\]
+
+\ans{\[h_{ex} = (0.89\pm0.04)~\mathrm{mm}\]}
+
+\end{document}

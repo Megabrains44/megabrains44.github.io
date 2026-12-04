@@ -1,0 +1,418 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\setlist[enumerate]{leftmargin=27pt, labelsep=6pt, topsep=4pt, itemsep=1pt, parsep=0pt}
+\setlist[itemize]{leftmargin=22pt, labelsep=6pt, topsep=4pt, itemsep=2pt, parsep=0pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Fluorescence}
+\end{center}
+\vspace{6pt}
+
+\noindent\emph{Equipment (electrical):}
+\begin{enumerate}
+\item Photosensitive CCD array connected to the computer (only the program for the CCD array is used).
+\item Magnetic screen
+\item USB flash drive
+\item USB lamp
+\end{enumerate}
+
+\phimg[250pt]{figs/img1.png}
+
+\noindent\emph{Equipment (optical):}
+\begin{enumerate}
+\item Power supply for the cable and adapter for the ribbon cable. \textbf{Do not change the voltage of $15~\text{V}$.}
+\item Ribbon cable
+\item Continuous-spectrum LED, LED-CON.
+\item Three-colour LED, LED-RGB (the colours are switched with the switch on the adapter).
+\item Three black lenses $L_1$ with optical power $+6~\text{dpt}$.
+\item One white lens $L_2$ with optical power $+16~\text{dpt}$.
+\item Lens $L_3$ on a rod with unknown optical power (lens $L_3$ can be fixed directly in the stand).
+\item Diffraction grating with period $d_0=2.0~\mu\text{m}$.
+\item Optical table.
+\item Stand for the illuminator and the cuvettes.
+\item Spacer (needed for Part \textbf{C})
+\item Stand for lens $L_3$ and the laser.
+\item Ruler
+\item Slit
+\end{enumerate}
+
+\phimg[330pt]{figs/img2.png}
+
+\noindent\emph{Equipment (chemical):}
+\begin{enumerate}
+\item Cuvettes with lids (10 pcs.)
+\item Sample jars with water (2 pcs.)
+\item 0.5 ml syringe with needle
+\item Two 3 ml syringes with needles
+\item Lasers (red, green and blue)
+\item Batteries for the lasers (6 pcs.)
+\item Holder for the laser button
+\item Rhodamine B solution with molar concentration $c_0=200~\mu\text{M}$
+\item Tweezers
+\end{enumerate}
+
+\phimg[230pt]{figs/img3.png}
+
+\textbf{ATTENTION. ALL EXPERIMENTAL DATA MUST BE SAVED ON THE FLASH DRIVE IN THE FOLDER WITH YOUR SURNAME. INCORRECTLY SAVED FILES ARE NOT GRADED.}
+
+If you want to save some additional data, save them in the folder Add. Such files will be ignored unless a description of them is given in your work. You may not create any new folders or delete existing ones on the flash drive.
+
+When files are saved with the program spectrometer.bat, the extension .csv is set automatically.
+
+\vspace{6pt}
+The study of the electromagnetic properties of substances is a foundation of modern science, since photons are the ``cheapest'' particle that can be sent to interact with the sample under study. In this problem we consider such research techniques as \emph{absorption spectroscopy} and \emph{fluorescence microscopy}.
+
+Light, as an electromagnetic wave, interacts with charged particles: the electrons and nuclei in molecules. From the point of view of classical mechanics, the total energy of such a system is a parameter that determines (of course, not completely) the motion of the system, and this parameter can change continuously.
+
+However, a different, quantum treatment agrees with experiment. In it the total energy of the system can take only a certain \emph{discrete spectrum} of values. Each energy corresponds to some \emph{quantum state} of the system. The energy spectrum is bounded from below, i.e.\ there is a minimum possible value of the energy of the system. The state corresponding to it is called the \textbf{ground state}. States with higher energy are called \textbf{excited}.
+
+To represent the energy spectrum of a molecule visually, the \emph{Jablonski diagram} is used.
+
+\phimg[150pt]{figs/img4.png}
+
+In it the energy of the molecule is plotted vertically, and the energy levels are shown as horizontal lines.
+
+In this problem we consider the interaction of light with Rhodamine B, which we will call $\rm RhB$. The energy $E$ of the $\rm RhB$ molecule has contributions from the energy of motion of the electrons $E_e$ and the energy of vibrations of the atoms $E_a$, the vibrational energy of the atoms being much smaller than the energy of motion of the electrons. The motion of the electrons and the vibrations of the atoms can be considered independently.
+
+Denote by $S_0$ the ground state of the molecule, i.e.\ the state in which the energies of electron motion and atomic vibrations are minimal. Since the total energy can be defined up to a constant, we set the energy of this state equal to zero. Denote by $S_1$ the state of the molecule in which the electrons are in the first excited state and the vibrational energy of the atoms is also minimal. The corresponding levels are shown in bold on the Jablonski diagram. Above each of the electronic levels $S_0$, $S_1$ lies a group of levels corresponding to excited vibrational states of the atoms. The number of the vibrational level is denoted by the letter $\nu$.
+
+Summing up all of the above, the energy of the molecule is the sum of the energy of motion of the electrons and the energy of vibrations of the atoms. For example, the energy $E_{S_1,\nu=1}$ of the state $S_1,\nu=1$ of the molecule is the sum of the electron energy $E_{S_1}$ and the vibrational energy of the atoms $E_{\nu=1}$:
+\[E_{S_1,\nu=1} = E_{S_1} + E_{\nu=1}\]
+
+\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=330pt]{figs/img5.png}\par\vspace{3pt}{\small All possible photon absorption processes when the molecule is in the state $S_0,\nu=0$ (left) and in the state $S_0,\nu=2$ (right).\par}\end{minipage}\par
+
+\vspace{4pt}
+The energy of a photon of frequency $\omega$ is $\hbar \omega$, where $\hbar$ is Planck's constant. If the molecule is in the state $S_0,\nu=0$ and the energy of the photon incident on the molecule coincides with the energy difference between some level and the state $S_0,\nu=0$, this photon can be absorbed by the molecule and excite the motion of the electrons and the vibrations of the atoms. In the figure above, coloured arrows show the possible absorption processes for molecules in the states $S_0,\nu=0$ and $S_0,\nu=2$.
+
+According to the model of the interaction of light with matter presented, the substance interacts with photons only when the expression
+\[\hbar \omega = E_1 - E_2 \tag{1}\]
+is satisfied strictly and absolutely exactly.
+
+In reality there are many factors, related to a finer treatment of the mechanism of interaction of light with matter, that allow the absorption of photons for which (1) is not satisfied exactly, and the graph of the probability $p(\omega)$ of absorption of a photon of frequency $\omega$ is a set of peaks of finite width. The maxima of these peaks correspond to expression (1). The width of the peaks is characterised by the parameter $\rm FWHM$, the full width at half maximum.
+
+\phimg[220pt]{figs/img6.png}
+
+\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=330pt]{figs/img7.png}\par\vspace{3pt}{\small Example of the dependence of spectral broadening on temperature. Y.~Wang et al.\ 2021\par}\end{minipage}\par
+
+\vspace{4pt}
+The states $S_{2,3,\dots}$ etc.\ will not be considered in this problem.
+
+The energies of interaction and motion in atoms are conveniently measured in electronvolts (eV). $1~\text{eV}$ is equal to the energy acquired by an electron moving between two points of space with a potential difference of $1~\text{V}$.
+
+In the problem concentrations are measured in units of $\text{M}$, $\text{M} = 1~\text{mol/l}$.
+
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$\hbar, ~\text{J} \cdot \text{s}$ & $c,~\text{m/s}$ & $e,~\text{C}$ & $N_A,~1/\text{mol}$ \\ \hline
+$1.05 \cdot 10^{-34}$ & $3.00 \cdot 10^8$ & $1.60 \cdot 10^{-19}$ & $6.02 \cdot 10^{23}$ \\ \hline
+\end{tabular}\end{center}
+
+\parthead{Part A. Absorption spectrum (0.6 points)}
+
+For a better understanding of the theory described, consider the perylene molecule, which does not take part in this experiment.
+
+The figure below shows the dependence of the probability $p$ of absorption of a photon on its energy $\hbar \omega$ when it hits a perylene molecule in the ground state. The graph shows broadened absorption lines corresponding to the transitions indicated on it.
+
+The probabilities of different transitions differ, which leads to different heights of the absorption peaks.
+
+\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=300pt]{figs/img8.png}\par\vspace{3pt}{\small Absorption spectrum of the ground state of perylene in the visible range. Berlman, 1971\par}\end{minipage}\par
+
+\qbox{A1}{Draw a qualitative Jablonski diagram of perylene. Give the values of the energies of the states. Take the energy of the ground state to be zero.}{0.30}
+
+The energy of light in the optical range is almost always much larger than the energy of the vibrational states of a molecule. Therefore, to study purely vibrational states, absorption spectra are measured in the infrared range of wavelengths.
+
+\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=300pt]{figs/img9.png}\par\vspace{3pt}{\small Absorption spectrum of the ground state of perylene in the infrared range. E.~Maltseva et al.\ 2016\par}\end{minipage}\par
+
+\qbox{A2}{State the state to which the transition corresponding to the absorption maximum in the graph above leads.}{0.30}
+
+\parthead{Part B. Absorption spectroscopy (8.5 points)}
+
+\qbox{B1}{Determine the focal length of lens $L_3$.}{0.20}
+
+\qbox{B2}{Prepare an $\rm RhB$ solution with concentration $c=50~\mu\text{M}$. From the appearance of the solution, state qualitatively light of which colour is absorbed in it most strongly.}{0.20}
+
+\phimg[400pt]{figs/img10.png}
+
+We will use the following optical scheme to measure the spectrum of the light coming from a source. The slit $S$ makes it possible to separate the positioning of the image on the CCD array from the positioning of the source, since the CCD array shows the spectrum of the light that has arisen in the slit.
+
+Let us find the optimal position of the CCD array in our optical scheme. For this we use the RGB-LED as a light source with known spectral characteristics. The wavelength $\lambda_\mathrm{max}$ corresponding to the maximum intensity of the light emitted by the RGB-LED in each of its operating modes is given in the table below.
+
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+Colour & Blue & Green & Red \\ \hline
+$\lambda_\mathrm{max},~\text{nm}$ & $460$ & $520$ & $620$ \\ \hline
+\end{tabular}\end{center}
+
+\qbox{B3}{Adjust the positions of all the lenses and the CCD array so that the first diffraction order of visible light falls on the CCD array (we are interested only in those positions of the RGB-LED for which its image in the system $L_3+L_2$ is focused on the slit).\newline
+\textbf{The RGB-LED must stand so that the ribbon cable is connected to its lower part.}\newline
+After the final adjustment of the positions of all the lenses, measure the emission spectrum $I(\lambda)$ of each of the LEDs. \textbf{Before any measurement check that the image of the source is focused on the slit (you may move the source).} \textbf{Do not move the lenses and the slit until the end of Part A, otherwise you will have to do this question again!}\newline
+Save the results of the direct measurements as the files ``R.csv'', ``G.csv'', ``B.csv'' in the folder ``B3'' on the flash drive.}{0.30}
+
+\qbox{B4}{For each colour of the RGB-LED give the pixel number $N_\mathrm{max}$ corresponding to the emission of the LED with the greatest intensity.}{0.30}
+
+The CCD array is a sequence of pixels located at the divisions of a ``ruler'' with step $\Delta x$.
+
+\phimg[220pt]{figs/img11.png}
+
+\qbox{B5}{A wavelength $\lambda$ can be assigned to the pixel number $N$ by the formula
+\[ \lambda = \mathrm{slope} \cdot N + \mathrm{shift}. \]
+Give the values of $\mathrm{slope}$ and $\mathrm{shift}$ that follow from the calibration made in the previous questions.}{0.20}
+
+In the spectrometer program you may apply a linear transformation to the horizontal axis for clarity. When a file is saved, only the pixel number is saved, so for any spectra state the calibration that corresponds to them. Record all the calibrations used in the table of the answer sheets for question \textbf{B5} and refer to them by their names.
+
+\qbox{B6}{Find the value of the step between the pixels $\Delta x$.}{0.40}
+
+Now the spectral microscope is ready for work.
+
+\qbox{B7}{Place a cuvette with water on the stand and focus the light of LED-CON on the slit. Draw qualitatively the emission spectrum $I_0(\lambda)$ of the LED-CON. Mark the characteristic wavelengths on the spectrum.\newline
+Save the results of the direct measurements as the file ``LED-CON.csv'' in the folder ``B7''. State the sensitivity in your work.}{0.10}
+
+When rhodamine is added to water, its refractive index changes insignificantly, so the transmission of light through rhodamine solutions can be studied simply by changing the cuvettes on the stand.
+
+\qbox{B8}{Obtain the spectrum $I(\lambda)$ of the light of the LED-CON after passing through the $\rm RhB$ solution with concentration $c=50~\mu\text{M}$.\newline
+Save the results of the direct measurements as the file ``T-50.csv'' in the folder ``B8''. State the sensitivity.}{0.40}
+
+\qbox{B9}{Draw qualitatively $I(\lambda)/I_0(\lambda)$. Give the wavelength $\lambda_\mathrm{RhB,max}$ at which the absorption of light by the rhodamine solution with concentration $c=50~\mu\text{M}$ is maximal.}{0.30}
+
+\qbox{B10}{Repeat the measurements of questions \textbf{B7} and \textbf{B8} for the solution with $c=50~\mu\text{M}$ for 6 other $\rm RhB$ concentrations in the range $[1,100]~\mu\text{M}$.\newline
+Save the results of the direct measurements as the files ``T-$c$.csv'' in the folder ``B10'', where $c$ is the rhodamine concentration in $\mu\text{M}$. State the sensitivity for each file.\newline
+\emph{Note:} the spectrum of the source and the background may change if you take measurements for a long time, so make only trial measurements while preparing the solutions. Then make the final measurements with pure water ($c=0~\mu\text{M}$) and all 7 prepared solutions.}{2.00}
+
+To describe the absorption of light in a medium quantitatively, the absorption cross-section of the molecules $\sigma(\lambda)$ is introduced. The absorption cross-section has the dimension of area. If a photon hits the absorption cross-section, it is absorbed; if it does not, it flies past.
+
+\phimg[180pt]{figs/img12.png}
+
+\qbox{B11}{Let monochromatic light of wavelength $\lambda$ fall on a layer of transparent liquid in which light-absorbing particles are dissolved. The molar concentration of the particles is $c$, and the thickness of the liquid layer is $L$.\newline
+Determine the ratio $I/I_0$ of the intensity $I$ of the light transmitted through the solution to the intensity $I_0$ of the light incident on it. Express the answer in terms of $\sigma$, $c$ and $L$.}{0.30}
+
+The spectrally complex light of the LED-CON can be represented as a superposition of independent monochromatic waves, each of which interacts with the solution with its own $\sigma(\lambda)$.
+
+\qbox{B12}{Plot the graph of $\ln(I_0/I)$ at $\lambda=\lambda_\mathrm{RhB,max}$ versus $c$.}{0.90}
+
+If the $\rm RhB$ solution has a high concentration, some of the molecules stick together into dimers $\rm RhB_2$, which also interact with light. This case is conveniently described as follows: the solution contains particles of two types, which convert into each other according to the reaction
+\[ \rm  2RhB \rightleftharpoons RhB_2 \]
+
+In this case the concentration $c$ that you used in question \textbf{A12} is not the true concentration of rhodamine monomers $\rm RhB$. The concentration $c$ corresponds to the concentration of $\rm RhB$ monomers that there would be if all the dimers in the real solution broke up into monomers.
+
+The ratio $c_\text{m}/c$, where $c_\text{m}$ is the real concentration of monomers in the solution, depends on $c$ in a non-linear way.
+
+\qbox{B13}{Let monochromatic light of wavelength $\lambda$ fall on a layer of transparent liquid in which rhodamine is dissolved so that the concentration of monomers is $c_\text{m}$ and the concentration of dimers is $c_\text{d}$. The thickness of the liquid layer is $L$. The absorption cross-section of rhodamine monomers is $\sigma_\text{m}$, and that of rhodamine dimers is $\sigma_\text{d}$.\newline
+Determine the ratio $I/I_0$ of the intensity $I$ of the light transmitted through the solution to the intensity $I_0$ of the light incident on it. Express the answer in terms of $\sigma_\text{m,d}$, $c_\text{m,d}$ and $L$.}{0.30}
+
+\qbox{B14}{From the form of the graph of $\ln I_0/I$, state the concentrations at which $c_\text{m} \simeq c$.}{0.20}
+
+\qbox{B15}{Obtain the formula for converting wavelengths into eV in the form
+\[ \frac{E}{\text{eV}} = A  \cdot \left( \frac{\lambda}{\text{nm}} \right)^\gamma\]}{0.10}
+
+\qbox{B16}{Plot the graph of $\sigma_\text{m}(E)$ for rhodamine monomers $\rm RhB$, where $E$ is the energy of the photon interacting with rhodamine.}{1.50}
+
+\qbox{B17}{Draw the Jablonski diagram of rhodamine. Give the values of the energies of the states. Take the energy of the ground state to be zero.}{0.30}
+
+Below is the absorption spectrum of infrared photons in rhodamine, i.e.\ the graph of the probability of absorption of a photon versus its energy.
+
+\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=300pt]{figs/img13.png}\par\vspace{3pt}{\small Absorption spectrum of the ground state of rhodamine in the infrared range. Zhou J. et al.\ 2019.\par}\end{minipage}\par
+
+\qbox{B18}{State the state to which the transition corresponding to the absorption maximum in the graph above leads.}{0.30}
+
+\parthead{Part C. Fluorescence microscope (10.9 points)}
+
+Along with the absorption of light by matter, emission of light is possible if the molecule is in an excited state. Again $\Delta E = \hbar \omega$, only now $\omega$ is the frequency of the emitted photon. This process is called \emph{spontaneous emission}.
+
+\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=330pt]{figs/img14.png}\par\vspace{3pt}{\small All possible photon emission processes when the molecule is in the state $S_1,\nu=0$ (left) and in the state $S_1,\nu=1$ (right).\par}\end{minipage}\par
+
+\vspace{4pt}
+In fact, the emission of photons from the states $S_{1,\nu \neq 0}$ is not observed in experiment. This is explained by non-radiative relaxation associated with the generation of mechanical waves of almost optical frequency (phonons) in the liquid surrounding the molecule.
+
+\vspace{4pt}
+The simplest way to bring a molecule into an excited state $S_{1,\nu}$ is to illuminate it with laser radiation with photon energy $\hbar \omega_0 > E_{S_1}$. In this case a process consisting of three stages takes place:
+\begin{enumerate}
+\item Absorption of the exciting photon with energy $\hbar \omega_0 > E_{S_1}$.
+\item Non-radiative relaxation from the levels $E_{S_1,\nu \neq 0}$ to $E_{S_1,0}$.
+\item Emission of a photon with energy $\hbar \omega < E_{S_1}$.
+\end{enumerate}
+
+In the emission the molecule \textbf{does not necessarily} go to the level $E_{S_0,\nu=0}$. If it goes to a vibrational sublevel, the molecule relaxes non-radiatively to the ground state by the same mechanism as described above.
+
+The whole process described is called fluorescence. Considering the processes of fluorescence and optical absorption together gives a much more complete picture of the Jablonski diagram of a molecule.
+
+\phimg[180pt]{figs/img15.png}
+
+The interpretation of the absorption peaks of perylene given at the very beginning of Part A can be proved by comparing the absorption and emission spectra.
+
+\phimg[300pt]{figs/img16.png}
+
+We will use laser beams to excite fluorescence. Their wavelengths are:
+
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+Colour & Blue & Green & Red \\ \hline
+$\lambda, ~\text{nm}$ & 405 & 532 & 650 \\ \hline
+\end{tabular}\end{center}
+
+Further on you may need the \emph{spacer}, a small plastic plate. It is intended for adjusting the height at which the illuminator is mounted in the holder. You can insert it into the holder for the illuminator as shown in the figure, and then insert the required illuminator into the same guides.
+
+\phimg[160pt]{figs/img17.png}
+
+\qbox{C1}{Shine each of the lasers on a cuvette with a rhodamine solution. Describe the optical phenomena observed (absorption and emission) and explain them using the Jablonski diagram you obtained at the end of the previous part.}{0.30}
+
+For perylene the largest absorption and emission correspond to the transition between the states with $\nu=0$; however, for most fluorescent molecules it is precisely this transition that has a small probability, and the absorption maximum corresponds to the transition $S_{0,\nu=0} \to S_{1,\nu=1}$. At the same time the emission maximum corresponds to the transition $S_{1,\nu=0} \to S_{0,\nu=0}$. As a result, the absorption and emission maxima do not coincide and are shifted relative to each other. This shift is called the \textbf{Stokes shift}.
+
+\vspace{4pt}
+The presence of the Stokes shift in rhodamine shows that the Jablonski diagram we obtained in the previous part may turn out to be slightly wrong, since we could have misidentified the transitions.
+
+\phimg[400pt]{figs/img18.png}
+
+In this part we modify the optical scheme to collect a larger light intensity on the CCD array. When changing the scheme, do not change the positions of the lenses inside the spectrometer.
+
+Adjust the positions of lenses $L_2$ and $L_1$ using the inverted RGB-LED.
+
+\qbox{C2}{Measure again the emission spectrum $I(\lambda)$ of each of the LED-RGB LEDs. \textbf{Before any measurement check that the image of the source is focused on the slit (you may move the source).} \textbf{Do not move the lenses and the slit until the end of Part B, otherwise you will have to do this question again!}\newline
+Save the results of the direct measurements as the files ``R.csv'', ``G.csv'', ``B.csv'' in the folder ``C2'' on the flash drive.}{0.30}
+
+For the further measurements use only the violet and green lasers, which shine vertically into an open cuvette.
+
+When monochromatic radiation with sufficient photon energy enters a fluorescent medium, it is gradually absorbed as it passes through the solution and brings the molecules into the excited state.
+
+Rhodamine molecules stay in the excited state $S_{1,\nu=0}$ on average for a time $\tau_0\approx 1.2~\text{ns}$, which is called the lifetime of the excited state.
+
+\qbox{C3}{Let a rhodamine molecule in the laser beam be hit on average by one photon during a time $\tau$. Express $\tau$ in terms of the absorption cross-section of the molecule $\sigma$, the intensity of the laser radiation $I_0$ and the frequency $\omega_0$ of the laser radiation.}{0.20}
+
+\qbox{C4}{Estimate the intensity $I_0$ of the light at the focus of lens $L_3$ if the light of the blue laser falls on it. The power of the laser radiation is $P_0=5~\text{mW}$, the beam diameter is $d_0=2~\text{mm}$. Also estimate the value of $\tau$.}{0.90}
+
+\qbox{C5}{What is the power $P$ of the fluorescent emission of a unit volume of the rhodamine solution in a laser beam with intensity $I_0$ and frequency $\omega_0$? Consider the absorption cross-section $\sigma$, the lifetime of the excited state $\tau_0 \ll \tau$ and the molar concentration of rhodamine $c$ to be known. Also assume that the fluorescence occurs in a narrow range of frequencies close to $\omega$.\newline
+If you have not done this question, take it as known that $P \propto I_0 c$.}{0.40}
+
+Let us obtain the fluorescence emission spectra with the microscope-spectrometer. For this one has to choose \textbf{VERY} carefully the position of the focused vertical laser beam so that the fluorescence occurs at the focus of the objective lens $L_2$.
+
+\phimg[400pt]{figs/img19.png}
+
+\qbox{C6}{Obtain the fluorescence spectrum of rhodamine excited by the violet laser in a solution with concentration $100~\mu\text{M}$.\newline
+Draw a qualitative graph of the fluorescence spectrum $I_{405}(\lambda)$. Give the wavelength $\lambda_{405,\mathrm{max}}$ at which the fluorescence emission is maximal.\newline
+Save the results of the direct measurements as the file ``405.csv'' in the folder ``C6'' on the flash drive.\newline
+\textbf{Do not change any elements of the setup except the cuvettes during the following questions.}}{0.50}
+
+\qbox{C7}{Remove most of the rhodamine solution from the cuvette with the $3~\text{ml}$ syringe. Record the volume $V_0$ of the solution in the syringe.\newline
+Adding the solution to the cuvette little by little, study the dependence of the fluorescence intensity $I_{405}(\lambda = \lambda_{405,\mathrm{max}})$ on the volume of liquid $V$ in the syringe.\newline
+Save the results of the direct measurements as the files ``405-$V$.csv'' in the folder ``C7'' on the flash drive, where $V$ is the volume of liquid in the syringe.}{2.30}
+
+\qbox{C8}{Plot a linearised graph of $I$ versus $V$. Determine the absorption cross-section $\sigma_{405}$ of rhodamine molecules at the wavelength of the blue laser.}{1.50}
+
+\qbox{C9}{For four other rhodamine concentrations $c$ measure the fluorescence spectrum $I_{405}(\lambda)$.\newline
+Save the results of the direct measurements as the file ``405-$c$.csv'' in the folder ``C9'' on the flash drive, where $c$ is the rhodamine concentration in $\mu\text{M}$. State the sensitivity for each file.}{2.00}
+
+\qbox{C10}{Plot a linearised graph of $I_{405}(\lambda_{405,\mathrm{max}})$ versus $c$.}{1.20}
+
+\qbox{C11}{Obtain the fluorescence spectrum of rhodamine excited by the green laser.\newline
+Draw a qualitative graph of the fluorescence spectrum $I_{532}(\lambda)$.\newline
+Save the results of the direct measurements as the file ``532.csv'' in the folder ``C11'' on the flash drive.}{0.20}
+
+To compare the absorption spectra measured in Part A and in Part B, we compare two dependences:
+\begin{itemize}
+\item The normalised absorption spectrum: $A(E) = \sigma_\text{m}(E)/\sigma_\text{m}(E_\mathrm{max})$, where $E_\mathrm{max}$ is the energy of the photons most strongly absorbed by rhodamine
+\item The normalised fluorescence spectrum: $F(E) = I_{405}(E)/I_{405}(E_{405,\mathrm{max}})$, where $E_{405,\mathrm{max}}$ is the energy of the photons whose emission in fluorescence is strongest.
+\end{itemize}
+
+\qbox{C12}{Draw the graphs of $A(E)$ and $F(E)$ on one qualitative plot. Give the characteristic energies of all the features.}{0.80}
+
+\qbox{C13}{Draw a qualitative Jablonski diagram of rhodamine. Give the values of the energies of the states. Take the energy of the ground state to be zero.}{0.50}
+
+\end{document}

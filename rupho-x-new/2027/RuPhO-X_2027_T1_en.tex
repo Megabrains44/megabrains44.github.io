@@ -1,0 +1,232 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\setlist[itemize]{leftmargin=22pt, labelsep=6pt, topsep=4pt, itemsep=4pt, parsep=0pt, partopsep=0pt}
+
+\vspace*{-22.4pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Curved Moon Paths}
+\end{center}
+\vspace{4pt}
+
+The law of reflection of light is often stated as follows: ``the angle of incidence equals the angle of reflection''. It should be noted, however, that in reality this law describes well only a small class of well-reflecting surfaces. Let us try to analyse what the image looks like in various systems that reflect light chaotically.
+
+\textbf{While solving the problem you may need the following facts:}
+\begin{itemize}
+\item The angular field of view of the camera is rather small, so for estimates on all photographs you may use the small-angle approximation and assume that the distance measured on the picture is proportional to the angular distance between the corresponding points.
+\item The unit vector specifying the direction from point A to point B is given by
+\[\vec e=\frac{\overrightarrow{\mathrm{AB}}}{\left|\overrightarrow{\mathrm{AB}}\right|}.\]
+\item Trigonometric formulas:
+\begin{gather*}
+\sin^2\alpha+\cos^2\alpha=1;\\
+\sin(\alpha\pm\beta)=\sin\alpha\cos\beta\pm\sin\beta\cos\alpha;\\
+\cos(\alpha\pm\beta)=\cos\alpha\cos\beta\mp\sin\alpha\sin\beta;\\
+\sin(\alpha+\pi)=-\sin\alpha;\\
+\cos(\alpha+\pi)=-\cos\alpha.
+\end{gather*}
+\item The Pythagorean theorem (if the vector $\overrightarrow{\mathrm{AB}}$ is written in a rectangular Cartesian coordinate system):
+\[\overrightarrow{\mathrm{AB}}=\begin{pmatrix}x\\y\\z\end{pmatrix}\Rightarrow\left|\overrightarrow{\mathrm{AB}}\right|=\sqrt{x^2+y^2+z^2}.\]
+\item In all questions, including the estimation questions, you may use only the quantities given in the problem and the distances measured on the given photographs.
+\item If necessary, you may use a pen with white ink to draw on the dark area of a photograph.
+\end{itemize}
+
+\noindent\textbf{Note that after reading the WHOLE problem its different questions can be solved independently. They may NOT be arranged in order of increasing difficulty. Some questions of this problem have several methods of solution, so do not hesitate to use your imagination and show everything you are capable of.}
+
+\par\vspace{97.80pt}\parthead{Part A. Wave optics (2.0 points)}
+\noindent A simple example of distorted reflection is a moon path on water. Because of the oscillations of the water surface, at each point the normal to the surface changes chaotically near the vertical, so at each point of the water surface the reflected rays can go in different directions. We see as bright all the parts of the surface from which light can reach our eyes, so the waves noticeably blur the image.
+
+\par\vspace{10.80pt}\qbox{A1}{\textbf{Estimate} the length of the moon path seen by a person standing right at the water when the height of the Moon (its angular size is about $0.5^\circ$) above the horizon is $10^\circ$ (the height is measured to the centre of the Moon), and the water surface is tilted by the waves by at most $3^\circ$ in any direction. Assume that the height of the eyes above the water level is about $1.8$~m and that the size of individual waves on the water is rather small.}{0.5}
+
+\newpage
+\noindent Now consider a photograph of a sunset by a river. It was taken with an approximately horizontal camera at a height of about $2$~m above the water. It is known that the tallest building in the picture is about $200$~m high and the distance from the place where the photograph was taken to it is about $1.5$~km.
+
+\noindent\absfig{108pt}{106pt}{\includegraphics[width=382pt]{figs/f1.jpg}}
+\vspace{436pt}
+
+\par\vspace{6.10pt}\qbox{A2}{\textbf{Estimate} the height of the waves on the water. Assume that in any vertical cross-section the water surface with weak waves can be approximately regarded as sinusoidal. Use the separate sheet with the photograph for constructions and measurements.\newline
+\emph{Note:} the height of a wave is the height between the highest and the lowest points of the wave.}{1.5}
+
+\par\vspace{10.40pt}\parthead{Part B. Microwave optics (1.5 points)}
+\noindent If the water is viewed from a large distance, individual waves are practically invisible, and at each point we actually see the result of reflection from some rather large region containing many irregularities. This example lets us understand qualitatively how reflection from microscopic structures invisible to the eye can be described. In this part we consider such a model of a partially matte surface.
+
+Consider a plane ``mirror'' each point of which scatters rays so that the maximum angle between the direction of ideal reflection and the direction of the scattered rays is $\alpha\ll1$. A camera photographs this mirror through a square luminous frame of side $a$ from a distance $L\gg a$. The camera is at the centre of the frame. The planes of the frame and of the mirror are parallel.
+
+\newpage
+\noindent\absfig{145pt}{60pt}{\includegraphics[width=310pt]{figs/f2.png}}
+\vspace{246pt}
+
+\par\vspace{3.70pt}\qbox{B1}{Draw the qualitative appearance of the image of the frame in the picture.}{1.0}
+\par\vspace{-1.70pt}\qbox{B2}{For what values of $L$ can one see that the light is emitted by a frame rather than by a solid source?}{0.5}
+
+\par\vspace{7.90pt}\parthead{Part C. Wave optics with a preferred direction (2.5 points)}
+\noindent Up to now we have considered chaotic real waves. Let us now consider scattering by irregularities with a preferred direction. It should be noted that such a pattern of irregularities on a microscopic scale can occur on various flat metal surfaces owing to the specifics of their manufacture. The resulting images of light sources can then have bizarre shapes, very different from ordinary reflection with chaotic scattering.
+
+\noindent\absfig{193pt}{491pt}{\includegraphics[width=212pt]{figs/f3.jpg}}
+
+\newpage
+\noindent As an example, we can take waves that have a fixed direction. Considering them, one can understand qualitatively how such an interesting effect arises.
+
+We introduce coordinate axes as shown in the figure: the $x$ and $y$ axes lie in the horizontal plane, and the $z$ axis points upwards. The origin is on the surface of the waves.
+
+\noindent\absfig{95pt}{130pt}{\includegraphics[width=405pt]{figs/f4.png}}
+\vspace{186pt}
+
+Denote by $\vec e_y$ the unit vector directed along the $y$ axis, which corresponds to the direction of constant height of the wave surface. Denote by $\vec e_i$ and $\vec e_f$ the unit vectors specifying the directions of the incident and reflected rays, respectively.
+
+\par\vspace{8.90pt}\qbox{C1}{Show that the following condition holds: $(\vec e_y,\vec e_i)=(\vec e_y,\vec e_f)$.\newline
+\emph{Note:} even if you have not managed to prove this relation, you may use it in all subsequent questions.}{0.5}
+
+\textbf{From now on neglect the size of the waves, i.e.\ assume that they are small and visually indistinguishable. In this approximation we may assume that each point of the surface scatters in all allowed directions. Then the bright region is determined only by the condition of the question above.}
+
+\par\vspace{12.30pt}\qbox{C2}{Let the incident rays come from a distant source and have a fixed direction $\vec e_i$. For definiteness, assume that $(\vec e_y,\vec e_i)>0$. The observer is at the point $(X,Y,Z)$. Neglecting the size of the waves, determine the locus of the points of the surface at which a reflection will be observed. That is, find the function $y(x)$ for these points, considering the quantities $X$, $Y$, $Z$ and $k=(\vec e_y,\vec e_i)>0$ to be known. What is this locus called?}{1.0}
+
+\par\vspace{10.30pt}\qbox{C3}{Find the locus as in the previous question if the light source is a point source located at $(X_0,Y_0,Z_0)$ and it is known that $X=Y=0$, $X_0=Y_0=Z_0=2Z=2l$. Draw it qualitatively.}{1.0}
+
+\textbf{The scattering law obtained in this part works even for microscopic irregularities, when the wave nature of light becomes important. Therefore everywhere below assume that $(\vec e,\vec e_i)=(\vec e,\vec e_f)$ holds, where $\vec e$ is the local direction of the irregularities (the height of the surface does not change along it).}
+
+\par\vspace{22.30pt}\parthead{Part D. Take a closer look at rubbish bins, they are not so simple\ldots\ (3.5 points)}
+\noindent In the previous part of the problem we considered irregularities with a fixed preferred direction. However, objects with circular irregularities are often encountered. For example, when axisymmetric parts are turned on a lathe, the workpiece rotates and the stationary cutter removes chips, leaving approximately circular irregularities. Characteristic circular scratches can also remain after grinding rotating parts.
+
+Consider as an example a rubbish bin whose lid has the structure of irregularities described above.
+
+\newpage
+\noindent\absfig{193pt}{57pt}{\includegraphics[width=212pt]{figs/f5.jpg}}
+\vspace{280pt}
+
+\par\vspace{5.30pt}\qbox{D1}{Using the photograph, \textbf{estimate} the size of the lamp that illuminates the room where the picture was taken. Assume that the lamp is approximately above the rubbish bin at a height of about $2$~m; the lid of the bin is circular. Use the separate sheet with the photograph for constructions and measurements.\newline
+\emph{Note:} you may assume that the lamp is spherical, and its size means its diameter.}{1.5}
+\par\vspace{-2.70pt}\qbox{D2}{Find the equation of the bright region in polar coordinates in the form $f(r,\varphi)=0$ or $f_1(r,\varphi)=f_2(r,\varphi)$: the origin is at the centre of the circular structure lying in the $xy$ plane, and the point $(r\cos\varphi,r\sin\varphi,0)$ corresponds to the polar coordinates $(r,\varphi)$. The source is a point source located at $(R_1\sin\theta_1\cos\varphi_1,R_1\sin\theta_1\sin\varphi_1,R_1\cos\theta_1)$, and the observer is at $(R_2\sin\theta_2\cos\varphi_2,R_2\sin\theta_2\sin\varphi_2,R_2\cos\theta_2)$.}{1.0}
+
+The solution of the equation obtained can give various bizarre shapes of bright regions. As an example, below is a photograph of the bottom of a kettle, which has the corresponding type of irregularities.
+
+\noindent\absfig{157pt}{524pt}{\includegraphics[width=284pt]{figs/f6.jpg}}
+
+\newpage
+\par\vspace{9.00pt}\qbox{D3}{Draw the qualitative appearance of this region in the case $R_1=R_2$, $\theta_1=\theta_2\neq0$, $\varphi_1=\varphi_2+\pi$.}{1.0}
+
+\par\vspace{10.30pt}\parthead{Part E. Numismatic optics (2.5 points)}
+\noindent In the previous part we considered circular irregularities, often observed in everyday life. But there are also objects with radial structures. Let us turn to numismatics (numismatics is a historical discipline that studies the history of coin minting and coin circulation). In coin collecting, coins with a high degree of preservation are especially valued, i.e.\ coins that have come down to our days in the same condition in which they were produced at the mint. An experienced numismatist can easily recognise such specimens by their mint lustre: like the structure studied in the previous part, a bright region in the form of some curve forms on the coins. For example, the photograph below shows a coin from the reign of Nicholas II of the Grand Duchy of Finland, which was an autonomous part of the Russian Empire. In the picture one can see the diffuse reflection of a point light source from the table and a bright arc on the coin.
+
+\noindent\absfig{157pt}{255pt}{\includegraphics[width=284pt]{figs/f7.jpg}}
+\vspace{338pt}
+
+Let us find out what this behaviour of the reflected light may be related to.
+
+It is known that the picture was taken from a great height (noticeably greater than the distance between the coin and the light source) by a camera pointed vertically downwards at the centre of the coin.
+
+\par\vspace{8.10pt}\qbox{E1}{Draw qualitatively what the photograph would look like if instead of the coin a disc with circular irregularities lay on the table. Mark in the drawing the positions of the reflections of the source from the table and from the disc and the bright region on it.}{0.7}
+
+As can be seen, the bright region on the coin has a different origin. Only a small fraction of collectors know why exactly this effect is observed. Visually, no irregularities can be seen on the surface of coins since the end of the 19th century, which makes it difficult to understand what is happening. However, the picture becomes clearer if we turn to coins of the 18th century. In those times minting was not so developed, and all the characteristic irregularities arising during minting are visible to the naked eye. As an example, consider a 5-kopeck coin from the reign of Catherine II.
+
+\newpage
+\noindent\absfig{156pt}{57pt}{\includegraphics[width=286pt]{figs/f8.jpg}}
+\vspace{290pt}
+
+Radial stripes can be seen on the surface of the coin. At the moment of the die strike, the metal of the blank flows in the radial direction, forming this special structure of irregularities. Therefore, for example, mint lustre is not observed on counterfeit coins made by casting: in this case there is no strike that would produce such microscopic irregularities on the surface of the coin. On newer coins these stripes cannot be observed without a microscope, but it is precisely they that explain the appearance of the characteristic bright region.
+
+\par\vspace{13.30pt}\qbox{E2}{Find the equation of the bright region in polar coordinates in the form $f(r,\varphi)=0$ or $f_1(r,\varphi)=f_2(r,\varphi)$: the origin is at the centre of the radial structure lying in the $xy$ plane, and the point $(r\cos\varphi,r\sin\varphi,0)$ corresponds to the polar coordinates $(r,\varphi)$. The source is a point source located at $(R_1\sin\theta_1\cos\varphi_1,R_1\sin\theta_1\sin\varphi_1,R_1\cos\theta_1)$, and the observer is at $(R_2\sin\theta_2\cos\varphi_2,R_2\sin\theta_2\sin\varphi_2,R_2\cos\theta_2)$.}{1.0}
+
+\par\vspace{0.50pt}\qbox{E3}{What is the shape of the bright region in the first photograph of this part? Draw what this photograph would look like if the radius of the coin were unlimited and the whole bright region were visible, not only the part limited by the area of the coin.}{0.8}
+
+\end{document}

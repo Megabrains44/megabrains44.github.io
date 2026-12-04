@@ -1,0 +1,423 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont The Phenomenon of Tidal Locking}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Synchronous rotation (2.7 points).}
+\qbox{A1}{Obtain an exact expression for the angular velocity of the orbital motion $\omega$. Express the answer in terms of $G$, $m$, $M$ and $L$.}{0.7}
+Let $\vec{e}_1$ be the unit vector directed from the centre of the larger body towards the smaller body. The accelerations of the bodies due to gravity are:
+
+\[\vec{a}_m=-\cfrac{GM}{L^2}\vec{e}_1\quad \vec{a}_M=\cfrac{Gm}{L^2}\vec{e}_1; \quad {\vec{a}_M-\vec{a}_m=\cfrac{G(M+m)}{L^3}\vec{e}_1}.\]
+
+On the other hand:
+
+\[\vec{a}_M-\vec{a}_m=\omega^2L\vec{e}_1,\]
+
+whence finally:
+
+\ans{\[\omega=\sqrt{\cfrac{G(M+m)}{L^3}}\]}
+
+\qbox{A2}{Obtain an exact expression for the difference of the potentials of the gravitational field of the small body $\Delta\varphi_\text{gr}=\varphi_{\text{gr}P}-\varphi_{\text{gr}O}$ at points $P$ and $O$. Express the answer in terms of $G$, $m$, $L$, $\theta$ and $r(\theta)$.}{0.2}
+The potential of the field of the small body at a point at distance $L_m$ from it is:
+
+\[\varphi_\text{gr}=-\cfrac{Gm}{L_m}\]
+
+We find the distance from the small body to point $A$ by the law of cosines:
+
+\[L^2_m=L^2+r^2(\theta)-2Lr(\theta)\cos\theta\]
+
+Finally we have:
+
+\ans{\[\Delta \varphi_{\text{gr}}=Gm\left(\cfrac{1}{L}-\cfrac{1}{\sqrt{L^2+r^2-2rL\cos\theta}}\right)\]}
+
+\qbox{A3}{Obtain an exact expression for the difference of the potentials of the inertial forces $\Delta\varphi_\text{in}=\varphi_{\text{in}P}-\varphi_{\text{in}O}$ at points $P$ and $O$. Express the answer in terms of $G$, $m$, $M$, $L$, $\theta$ and $r(\theta)$.}{0.5}
+Since the liquid is at rest and the larger body rotates with constant angular velocity, the contribution to the potential difference comes from the fields of the inertial forces $-\Delta{m}\vec{a}_0$ and $\Delta{m}\omega^2\vec{r}_\perp$ acting on a particle of mass $\Delta{m}$.
+
+For the potential difference between points $A$ and $O$ we have:
+
+\[\varphi_{\text{in}A}-\varphi_{\text{in}O}=-\int\limits_{O}^{A}(\omega^2\vec{r}_\perp-\vec{a}_0)\cdot d\vec{r}\]
+
+Taking into account that $\vec{a}_0=Gm\vec{e}_1/L^2$ and $\vec{r}_\perp=\vec{r}$:
+
+\[\varphi_{\text{in}A}-\varphi_{\text{in}O}=-\int\limits_{O}^{A}(\omega^2\vec{r}-\cfrac{Gm}{L^2}\vec{e}_1)\cdot d\vec{r}=\cfrac{Gmr\cos\theta}{L^2}-\cfrac{\omega^2r^2}{2}\]
+
+Finally:
+
+\ans{\[\Delta\varphi_{\text{in}}=\cfrac{Gmr\cos\theta}{L^2}-\cfrac{G(M+m)r^2}{2L^3}\]}
+
+\qbox{A4}{Obtain the dependence $h(\theta)$. Express the answer in terms of $m$, $M$, $R$, $L$ and $\theta$. Simplify your answer as much as possible. Sketch qualitatively the shape of the surface in the cross-section under consideration. In the same figure, draw the unperturbed shape of the surface.\newline
+\emph{Note:} use the following approximation:
+\[\frac{1}{\sqrt{1+a^2-2a\cos\theta}}\approx1+a\cos\theta+\frac{a^2(3\cos^2\theta-1)}{2}\]\vspace{-14pt}}{1.3}
+In equilibrium the surface of the larger body is equipotential. Since the perturbations of the surface are small, we will assume that the potential of the gravitational field of the larger body at the surface is:
+
+\[\varphi_M=-\cfrac{GM}{r(\theta)}\]
+
+Since the surface is equipotential:
+
+\[\varphi_A=Gm\left(\cfrac{1}{L}-\cfrac{1}{\sqrt{L^2+r^2-2rL\cos\theta}}\right)+\cfrac{Gmr\cos\theta}{L^2}-\cfrac{G(M+m)r^2}{2L^3}-\cfrac{GM}{r(\theta)}+C_1=C_2\]
+
+where $C_1$ and $C_2$ are some constants.
+
+Expanding the expression under the root:
+
+\[\cfrac{1}{\sqrt{L^2+r^2-2rL\cos\theta}}\approx{\cfrac{1}{L}\left(1+a\cos\theta+\cfrac{a^2(3\cos^2\theta-1)}{2}\right)};\quad a=\cfrac{r}{L}.\]
+
+Thus we have:
+
+\[-\cfrac{GM}{r}-\cfrac{G(M+3m\cos^2\theta)r^2}{2L^3}=const\]
+
+Note that the terms proportional to $\cos \theta$ have cancelled completely. This is why the potential of the small body had to be expanded to second order.
+
+Next we substitute $r=R+h$ and expand the potential of the large body to first order. In the potential of the small body we can immediately set $r = R$, since it is itself a small quantity owing to the condition $R \ll L$. We obtain
+
+\[-\cfrac{GM}{R}+\cfrac{GMh}{R^2}-\cfrac{G(M+3m\cos^2\theta)R^2}{2L^3}=const.\]
+
+We keep only the variable terms:
+
+\[h\cfrac{GM}{R^2}-\cfrac{3GmR^2\cos^2\theta}{2L^3}=const\]
+
+Since $h(\pi/2)=0$, the last constant is zero. Then we have:
+
+\ans{\[h(\theta)=\cfrac{3mR^4\cos^2\theta}{2Md^3}\]}
+
+\ans{%IMG
+\phimg[232pt]{sfigs/img1.png}
+
+Qualitative shape of the surface}
+
+\parthead{Part B. Oscillating surface (3.8 points).}
+\qbox{B1}{Show that the tangential component of the force $F_\tau(t,\theta)$ acting on a particle of mass $\Delta m$ located on the surface of the larger body at angle $\theta$ can be represented in the form:
+\[F_\tau(t,\theta)=\Delta m\alpha\sin(2\omega_1t-2\theta)\]
+Find $\alpha$. Express the answer in terms of $G$, $m$, $L$ and $r(\theta)$.\newline
+\emph{Note:} use the results obtained in solving question A4.}{0.5}
+In question $\mathrm{A4}$ we obtained an approximate expression for the potential of the inertial forces and the gravitational field of the smaller body:
+
+\[\varphi_\text{ext}=-\cfrac{G(M+3m\cos^2\theta)r^2}{2L^3}\]
+
+Then for the force component $F_\tau$ we obtain:
+
+\[F_\tau=-\cfrac{\Delta{m}}{r}\cfrac{\partial{\varphi_\text{ext}}}{\partial{\theta}}=-\cfrac{3Gm\Delta{m}r\sin2\theta}{2L^3}\]
+
+Note that this force component arises because of the non-uniformity of the gravitational field of the smaller body.
+
+Since $\omega\neq{\Omega}$, at an arbitrary time $t$ the parameter $\theta$ is:
+
+\[\theta=\theta_0-\omega_1 t, \quad \omega_1 = \omega - \Omega.\]
+
+We also take into account that, to the required accuracy, $r \approx R$. Then finally we have:
+
+\[F_\tau(t{,}\theta_0)=\cfrac{3Gm\Delta{m}R}{2L^3}\sin\left(2\omega_1 t-2\theta_0\right)\]
+
+\ans{\[\alpha = \frac{3 GmR}{2 L^3}.\]}
+
+\qbox{B2}{Show that the dependence $\theta(t,\theta_0)$ has the following form:
+\[\theta(t)=\theta_0+A\sin(2\omega_1t-2\theta_0-\varphi_0)\]
+Find $A$ and $\varphi_0$. Express the answers in terms of $G$, $m$, $L$, $\gamma$, $\omega_0$, $\omega$, $\Omega$ and $\theta_0$.}{0.8}
+We substitute $F_\tau(t{,}\theta)$ into the equation of motion:
+
+\[\Delta{m}r^2\left(\ddot{\theta}+2\gamma\dot{\theta}+\omega^2_0(\theta-\theta_0)\right)=rF_\tau(t{,}\theta)=\Delta{m}r^2\cdot\cfrac{3Gm}{2L^3}\sin\left(2\omega_1 t-2\theta\right)\]
+
+Since $\omega^2_0\gg{Gm/L^3}$, we can assume that $F_\tau(t{,}\theta)\approx{F_\tau(t{,}\theta_0)}$. Then:
+
+\[\ddot{\theta}+2\gamma\dot{\theta}+\omega^2_0(\theta-\theta_0)=\cfrac{3Gm}{2L^3}\sin\left(2\omega_1 t-2\theta_0\right)\]
+
+We seek the solution of the equation in the form $\theta(t) =\theta_0 + Re\left(\hat{A}e^{2i(\omega-\Omega)t}\right)$:
+
+\[\left(\omega^2_0-4\omega_1^2+4i\omega_1\gamma\right)\hat{A}=\cfrac{3Gm}{2L^3}e^{-i(2\theta_0+\pi/2)}\]
+
+We represent $\hat{A}$ in exponential form $\hat{A}=Ae^{-i\varphi_0}$, where:
+
+\ans{\[A=\cfrac{3Gm}{2L^3\sqrt{(\omega^2_0-4\omega_1^2)^2+16\gamma^2\omega_1^2)}};\qquad \varphi_0=\arctan\cfrac{4\omega_1\gamma}{\omega^2_0-4\omega_1^2}.\]}
+
+\qbox{B3}{Obtain an expression for the rate of growth of the height $\dot h'(t,\theta_0)$ at time $t$ at angle $\theta_0$. Express the answer in terms of $h_0$ and $\frac{d\dot\theta}{d\theta_0}$.}{0.4}
+The volume of liquid flowing in through one of the faces $hdz$ during time $dt$ is equal to the product of the flow velocity $\dot{\theta} R$, the area $hdz$ and the time interval $dt$:
+
+\[dV_1 = \dot{\theta} R h dz dt \approx \dot{\theta} R h_0 dz dt.\]
+
+Here we take into account that the height of the water surface changes little, and this has practically no effect on the flow of water.
+
+The flow velocities corresponding to the angles $\theta_0$ and $\theta_0 + d \theta_0$ differ somewhat, so the difference between the inflowing and outflowing volumes of water is
+
+\[dV = \dot{\theta}(\theta_0) R h_0 dz dt -\dot{\theta}(\theta_0+ d\theta_0) R h_0 dz dt = -Rh_0 \frac{\partial \dot{\theta}}{\partial \theta_0}d\theta_0 dz dt.\]
+
+Because of this, the height of the liquid surface changes:
+
+\[dV = Rd\theta_0 dz dh = R d\theta_0 dz \dot{h} dt = -Rh_0 \frac{\partial \dot{\theta}}{\partial \theta_0}d\theta_0 dz.\]
+
+Hence $\dot{h} =  - h_0\dfrac{\partial \dot{\theta}}{\partial \theta_0}$, and since $h_0 = const$
+
+\ans{\[\dot{h'}(t{,}\theta)=-h_0\cfrac{\partial\dot{\theta}(t{,}\theta)}{\partial{\theta}_0}.\]}
+
+\qbox{B4}{Assuming that the amplitude of the oscillations of $h'$ is the same for all values of $\theta_0$, obtain the dependence $h(t)$. Express the answer in terms of $h_0$, $A$, $\omega_1$, $\varphi_1$ and $t$.}{0.3}
+From the results of question $\mathrm{B2}$ we obtain:
+
+\[\theta=\theta_0 + A\sin(2\omega_1t-\varphi_1), \quad {\dot\theta=2\omega_1A\cos(2\omega_1t-\varphi_1)}.\]
+
+Then we find
+
+\[{\cfrac{\partial\dot\theta(t,\theta_0)}{\partial\theta_0}=4\omega_1A\sin(2\omega_1t-\varphi_1)},\]
+
+whence:
+
+\[\dot{h'}=-4h_0\omega_1A\sin(2\omega_1t-\varphi_1)\]
+
+Integrating, we find:
+
+\ans{\[h(t)=h_0(1+2A\cos(2\omega_1t-\varphi_1))\]}
+
+\qbox{B5}{For time $t$, determine the values of the angles $\theta_0$ corresponding to the maximum value of $h(t,\theta_0)$. Express the answers in terms of $\omega_1$, $t$ and $\varphi_0$.}{0.4}
+At the points of maximum the cosine is equal to one, therefore:
+
+\[2\omega_1t-\varphi_1=0{;}\,2\pi.\]
+
+Substituting $\varphi_1$, we find:
+
+\ans{\[\theta_{1.2}=\omega_1t-\cfrac{\varphi_0}{2}{;}\,\pi+\omega_1t-\cfrac{\varphi_0}{2}.\]}
+
+\qbox{B6}{Find the torque $M_z$ exerted by the small body on the surface of the large one about the $z$ axis. Express the answer in terms of $G$, $m$, $\rho$, $R$, $h_0$, $L$, $A$ and $\varphi_0$.}{1.4}
+The lever arm of the force corresponding to the angle $\beta$ is $R\sin\beta$. Then for the element of torque $dM_z$ we have:
+
+\[dM_z=R\sin\beta dF_\tau(t{,}\theta{,}\beta)\]
+
+For $dF_\tau$ we also have:
+
+\[dF_\tau=\cfrac{3GmR\sin\beta}{2L^3} \Delta m \sin(2\omega_1t-2\theta).\]
+
+The mass of the volume under consideration is 
+
+\[\Delta m = \rho dV = \rho h(t,\, \theta,\, \beta) dS = \rho h(t,\, \theta,\, \beta) R^2 \sin \beta d\beta d\theta.\]
+
+Then we obtain:
+
+\[dF_\tau=\cfrac{3GmR\sin\beta}{2L^3}  \sin(2\omega_1t-2\theta) \rho h(t,\, \theta,\, \beta) R^2 \sin \beta d\beta d\theta.\]
+
+For $h(t{,}\theta{,}\beta)$ we have:
+
+\[h(t,\,\theta,\,\beta)=h_0(1+2A\cos(2\omega_1t-\varphi_1))\]
+
+since $A$ does not depend on the distance to the $z$ axis.
+
+We represent the expression for $M_z$ as an integral:
+
+\[M_z=\cfrac{3Gm\rho R^4h_0}{2L^3}\int\limits_0^{\pi}\sin^3\beta d\beta\int\limits_0^{2\pi}(1+2A\cos(2\omega_1t-\varphi_1))\sin(2\omega_1t-2\theta)d\theta\]
+
+For the integral over $\beta$ we have:
+
+\[\int\limits_0^{\pi}\sin^3\beta d\beta=\int\limits_{-1}^{1}(1-\cos^2\beta)d\cos\beta=\cos\beta-\cfrac{\cos^3\beta}{3}\bigg|_{-1}^{1}=\cfrac{4}{3}\]
+
+Therefore:
+
+\[M_z=\cfrac{2Gm\rho R^4h_0}{L^3}\int\limits_0^{2\pi}(1+2A\cos(2\omega_1t-\varphi_1))\sin(2\omega_1t-2\theta)d\theta\]
+
+The second integral is taken over a period, so for the function $\sin(2\omega_1t-2\theta)$ it is zero.
+
+Let us turn to the last integral:
+
+\[\int\limits_0^{2\pi}\cos(2\omega_1t-\varphi_1)\sin(2\omega_1t-2\theta)d\theta=\int\limits_0^{2\pi}\cos(2\omega_1t-2\theta-\varphi_0)\sin(2\omega_1t-2\theta)d\theta\]
+
+We use the trigonometric formula:
+
+\[\sin\alpha\cos\beta=\cfrac{\sin(\alpha+\beta)+\sin(\alpha-\beta)}{2}\]
+
+We obtain:
+
+\[M_z=\cfrac{2Gm\rho R^4h_0A}{L^3}\int\limits_0^{2\pi}[\sin(4\omega_1t-4\theta-\varphi_0)+\sin\varphi_0]d\theta\]
+
+Finally:
+
+\ans{\[M_z=\cfrac{4\pi Gm\rho R^4h_0A\sin\varphi_0}{L^3}\]}
+
+\parthead{Part C. Tidal locking in the Earth--Moon system (3.5 points).}
+\qbox{C1}{Find the orbital angular velocity $\omega_\text{sync}$ and the distance $L_\text{sync}$ between the Earth and the Moon in synchronous rotation. Express the answers in terms of $m$, $M$, $R$, $G$, $L_0$, $\Omega_0$ and find their numerical values.\newline
+\emph{Note:} in synchronous rotation, the angular momentum of the Earth associated with its rotation about its axis can be neglected.}{0.8}
+We use the law of conservation of angular momentum, which we denote by $K$:
+
+\[K=I\Omega_0+\cfrac{mML^2_0\omega_0}{M+m}=const\]
+
+where $I=2MR^2/5$ is the moment of inertia of the Earth about a diameter.
+
+In the steady state $\Omega=\omega=\omega_\text{sync}$, therefore:
+
+\[K=\omega_\text{sync}\left(I+\cfrac{mML^2_\text{sync}}{m+M}\right)\]
+
+Since in synchronous rotation the Earth can be considered a point mass:
+
+\[K\approx{\cfrac{mML^2_\text{sync}\omega_\text{sync}}{m+M}}\]
+
+Using the relation
+
+\[\omega^2=\cfrac{G(M+m)}{L^3}\]
+
+we obtain:
+
+\[K\approx\cfrac{G^{2/3}Mm}{(m+M)^{1/3}\omega^{1/3}_\text{sync}}\]
+
+whence finally:
+
+\ans{\[\omega_\text{sync}\approx\cfrac{G^2m^3M^3}{(M+m)\left(\cfrac{2MR^2\Omega_0}{5}+\cfrac{mM}{m+M}\sqrt{G(M+m)L_0}\right)^3}\approx{1.376\cdot{10^{-6}}~\text{s}^{-1}}\]
+
+\[L_\text{sync}=\cfrac{(m+M)\left(\cfrac{2MR^2\Omega_0}{5}+\cfrac{mM}{m+M}\sqrt{G(M+m)L_0}\right)^2}{Gm^2M^2}\approx 5.971\cdot{10^8}~\text{m}\]}
+
+\qbox{C2}{The distance between the Earth and the Moon increases at a rate $\dot L_0=1~\text{cm/year}$. Find the magnitude of the average angular acceleration of the Earth $\dot\Omega_0$. Express the answer in terms of $m$, $M$, $R$, $G$, $L_0$, $\Omega_0$, $\dot L_0$ and find its numerical value.}{0.7}
+Using the relation between $\omega$ and $L$, the angular momentum of the system $K$ is reduced to the form:
+
+\[K=I\Omega+\cfrac{mML^2}{m+M}\sqrt{\cfrac{G(m+M)}{L^3}}\]
+
+Differentiating, we find:
+
+\[I\dot{\Omega}+\cfrac{mM}{2(m+M))}\sqrt{\cfrac{G(m+M)}{L}}\dot{L}=0\]
+
+whence:
+
+\ans{\[\dot{\Omega}_0=-\cfrac{5m\dot{L}_0}{4(m+M)R^2}\sqrt{\cfrac{G(m+M)}{L_0}}\approx-1.22\cdot{10^{-22}}~\text{s}^{-1}\]}
+
+\qbox{C3}{Find the numerical values of $\omega_0$ and $\gamma$.}{0.8}
+In question $\mathrm{B5}$ it was obtained that the position of the tide lags behind the Moon by an angle $\varphi_0/2$ in the direction of rotation of the Moon relative to the Earth. Then we have:
+
+\[2\beta=\arctan\cfrac{-4\omega_1\gamma}{\omega^2_0-4\omega^2_1}=-\varphi_0\]
+
+Also, for the difference in height between high and low tide we have:
+
+\[\Delta{h}=h_\text{high}-h_\text{low}=4Ah_0\]
+
+or, after substituting the expression for $A$:
+
+\[\Delta{h}=\cfrac{6Gmh_0}{L^3_0\sqrt{(\omega^2_0-4\omega^2_1)^2+16\omega^2_1\gamma^2}}=\cfrac{6Gmh_0\cos 2\beta}{L^3_0(\omega^2_0-4\omega^2_1)}\]
+
+We find:
+
+\ans{\[\omega_0=\sqrt{4\omega^2_1+\cfrac{6Gmh_0\cos 2\beta}{L^3_0\Delta{h}}}\approx 1.664\cdot{10^{-4}}~\text{s}^{-1}\qquad \gamma=\cfrac{3Gmh_0\sin 2\beta}{2(-\omega_1)L^3_0\Delta{h}}\approx 3.025\cdot{10^{-6}}~\text{s}^{-1}\]}
+
+\qbox{C4}{Within the described model, find the angular acceleration of the Earth $\dot\Omega_{0(\text{mod})}$ obtained from the results of question B6. Compare it with the value $\dot\Omega_0$ obtained in question C2 and draw a conclusion about the applicability of the model under consideration (consider the model applicable if $\Omega_0$ and $\Omega_{0(\text{mod})}$ differ by no more than a factor of 10).}{0.5}
+From the equation of rotational dynamics about the centre of mass we obtain:
+
+\[I\dot{\Omega}=M_z=\cfrac{4\pi Gm\rho R^4h_0A\sin\varphi_0}{L^3}\]
+
+Next note that $h_0A=\Delta{h}/4$ and $\varphi_0=-2\theta$. Then we have:
+
+\ans{\[\dot{\Omega}_{0\text{(mod)}}=-\cfrac{5\pi Gm\rho{R}^2\Delta{h}\sin 2\theta}{2ML^3_0}=-1.16\cdot{10^{-22}}~\text{s}^{-1}\]
+
+The model under consideration gives a value of the right order and is applicable.}
+
+\qbox{C5}{Estimate the numerical value of $\tau_2$. Express the answer in years.}{0.7}
+After the transition to synchronous rotation we can assume that:
+
+\[\omega=const\quad L=const\quad \omega^2_0\gg\omega^2_1\]
+
+Therefore:
+
+\[I\dot{\Omega}=M_z=\cfrac{4\pi Gm\rho R^4h_0A\sin\varphi_0}{L^3}\approx\cfrac{4\pi Gm\rho{R}^4h_0}{L^3_\text{sync}}\cdot{\cfrac{3Gm}{2L^3_\text{sync}\omega^2_0}}\cdot\cfrac{4(\omega_\text{sync}-\Omega)\gamma}{\omega^2_0}\]
+
+whence:
+
+\[d\tau_2=-\cfrac{d\Omega}{\Omega-\omega_\text{sync}}\cdot{\cfrac{ML^6_\text{sync}\omega^4_0}{120\pi G^2m^2\rho{R}^2h_0\gamma}}\]
+
+whence:
+
+\ans{\[\tau_2\approx\cfrac{ML^6_\text{sync}\omega^4_0}{120\pi G^2m^2\rho{R}^2h_0\gamma}\approx 3.14\cdot{10^{12}}~\text{years}\]}
+
+
+\end{document}

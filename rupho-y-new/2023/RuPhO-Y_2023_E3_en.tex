@@ -1,0 +1,289 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\setlist[enumerate]{leftmargin=27pt, labelsep=6pt, topsep=4pt, itemsep=1pt, parsep=0pt}
+\setlist[itemize]{leftmargin=22pt, labelsep=6pt, topsep=4pt, itemsep=1pt, parsep=0pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Laser Module}
+\end{center}
+\vspace{6pt}
+
+This experiment is devoted to the study of the radiation of a laser, one of the main inventions of the 20th century, which is used today in practically all areas of life, from physics to medicine. The main feature of a laser is that it emits monochromatic and highly polarized light, which makes it possible to create a very powerful narrowly directed flux of radiation. In our experiment we study characteristics of the radiation, such as its power and degree of polarization, as functions of the current flowing through the laser.
+
+\vspace{4pt}
+\noindent\textbf{Equipment:}
+\begin{enumerate}
+\item Optical bench
+\item Movable stands
+\item Steel screen
+\item Magnetic holders
+\item Laser module. \textbf{Do not exceed 23 mA!}
+\item Laser holder
+\item 1 $\Omega$ resistor
+\item Connecting wires
+\item Multimeter (may be used only in voltmeter mode)
+\item Polarizer holders (2 pcs)
+\item Polarizers (2 pcs)
+\item DC current source
+\item CCD line sensor (linear array of photodiodes)
+\item Laptop
+\item Masking tape
+\end{enumerate}
+
+\phimg[400pt]{figs/img1.png}
+
+\Needspace{22\baselineskip}
+\vspace{2pt}
+\noindent\textbf{Working with the program}
+
+\phimg[480pt]{figs/img2.png}
+
+This program reads the intensity of the light falling on the sensitive elements of the sensor (the CCD array) and performs certain operations on the data obtained.
+
+\emph{Main elements of the program:}
+\begin{enumerate}
+\item Plot area
+\item Main axes
+\item Intensity plot
+\item Field for selecting the port in use
+\item Sensor sensitivity
+\item Widget for setting the positions of the summation boundaries. From top to bottom: ``slider'' of the left boundary, ``slider'' of the right boundary, ``slider'' of the lower boundary, text field for the lower boundary
+\item Left summation boundary
+\item Right summation boundary
+\item Lower summation boundary
+\item Averaging bar
+\item Plotting widget
+\item Save and load widget
+\item Total intensity
+\end{enumerate}
+
+\emph{Procedure for starting work with the program:} connect the reading device to the computer with the cable. Select COM3 in the ``Port in use'' panel (4). The green message ``Port active'' should appear below it. If this does not happen, call an invigilator and report the problem.
+
+\emph{Reading data:} To read new data, press the ``Get data'' button located in the data acquisition widget (11). You can choose the degree of averaging (10). The number you choose in this widget shows how many measurements are made before they are averaged. Averaging helps to avoid artifacts and noise. To read signals of very different intensities, you can change the sensitivity (5). The number entered must be a divisor of 50000.
+
+\emph{Working with the plot, calculating the intensity:} In this experiment you will need to measure the \emph{relative} intensity of the radiation. For this purpose the program has a module that calculates the ``area'' under the intensity distribution plot. The result is shown in the lower right widget (13).
+
+\textbf{ATTENTION!}
+
+\textbf{To obtain the absolute intensity, divide the relative intensity by the value of the sensitivity.}
+
+To calculate the area under the plot in a certain range, you can adjust the left (7), right (8) and lower (9) integration boundaries. There are three ways to adjust the boundaries:
+\begin{enumerate}
+\item \emph{``Dragging''.} You can drag the boundary lines with the computer mouse. When the cursor is in the ``activation zone'' for dragging, the boundary becomes thicker and changes its colour to yellow (the left boundary in the picture is in exactly this state). The boundary moves while the LMB (left mouse button) is held down in the ``activation zone''; while moving, the colour of the boundary changes to green. When the LMB is released, the motion stops.
+\item \emph{Using the ``slider''.} You can also move the boundaries by changing the positions of the sliders in widget (6). The numerical values correspond to the coordinates on the plot.
+\item \emph{Text field (lower boundary only).} At the bottom of widget (6) there is a text field that allows the value of the lower boundary to be set more precisely.
+\end{enumerate}
+
+\emph{Saving and loading data:} To save and load previously saved data, use widget (12). Data are saved to a file with the extension .dat.
+
+\emph{Artifacts:} vertical stripes can sometimes be seen on the plots. This happens when your signal is very low. It can be fixed by turning on averaging over several measurements (10).
+
+When the intensity of the light falling on the pixels of the sensor is high enough, they become ``saturated''. ``Saturated'' pixels do not correctly show the intensity of the light falling on them: their readings are about 2000 arbitrary units on the vertical axis. Saturation can be recognized by a characteristic change in the shape of the peak. Below are an example of the ``correct'' shape of a peak and several ``incorrect'' ones.
+
+\phimg[340pt]{figs/img3.png}
+
+The following notation is used in this problem:
+\begin{itemize}
+\item $J$ --- the current flowing through the laser;
+\item $I$ --- the total absolute intensity of the light falling on the sensor (see the figure of the setup in Part \textbf{A}), measured in arbitrary units;
+\item $P$ --- the power of the light emitted by the laser.
+\end{itemize}
+
+\parthead{Part A. Polarizer (2.3 points)}
+
+In the first part of the problem you are asked to study how the intensity of the light passing through a polarizer depends on the rotation angle of the polarizer.
+
+\emph{Note:} assume that the rotation angle is 0 if the zero division of the polarizer is at the lowest point.
+
+\Needspace{16\baselineskip}
+Assemble the following setup:
+
+\phimg[400pt]{figs/img4.png}
+
+Set the voltage of the source so that the current $J$ through the laser is $\sim 10~\mathrm{mA}$.
+
+\qbox{A1}{Write down the value of $J$ that you use.}{}
+
+\qbox{A2}{Measure the dependence of the intensity $I$ of the laser light on the rotation angle $\theta_1$ of the polarizer in the range from $0^{\circ}$ to $180^{\circ}$ (at least 20 points).}{1.20}
+
+\qbox{A3}{Suggest a linearization of the dependence obtained.}{0.40}
+
+\qbox{A4}{Plot the graph of the linearized dependence.}{0.60}
+
+\qbox{A5}{Determine the rotation angles of the polarizer $\theta_\mathrm{max}$ and $\theta_\mathrm{min}$ at which the intensity of the light passing through it is maximal and minimal, respectively.}{0.10}
+
+\parthead{Part B. Crossed polarizers (1.8 points)}
+
+Place the second polarizer between the one already installed and the screen.
+
+Set the angle $\theta_\mathrm{max}$ on the first polarizer.
+
+\qbox{B1}{Measure the dependence of the intensity of the light passing through the crossed polarizers on the rotation angle $\theta_2$ of the second polarizer in the range from $0^{\circ}$ to $180^{\circ}$ (at least 20 points).}{1.20}
+
+\qbox{B2}{Plot the graph of the dependence obtained.}{0.60}
+
+\parthead{Part C. Degree of polarization of the laser (5.0 points)}
+
+As was established earlier, the light emitted by the laser consists of 2 components: linearly polarized, $I_\text{lin}$, and natural (unpolarized), $I_\text{unpol}$. The degree of polarization $\beta$ of the laser is defined by the formula
+\[\beta = \frac{I_\text{lin}}{I_\text{lin}+I_\text{unpol}}=\frac{I_\mathrm{max}-I_\mathrm{min}}{I_\mathrm{max}+I_\mathrm{min}},\]
+where $I_\mathrm{max}$ and $I_\mathrm{min}$ are the maximum and minimum intensities recorded when the polarizer is rotated. In this part of the experiment you are to study the dependence of the degree of polarization on the current $J$ flowing through the laser.
+
+\textbf{ATTENTION!}
+
+To avoid ``going off scale'', you are advised to align your setup so that the centre of the laser spot is below the line of pixels of the sensor. To make sure the alignment is correct, check that with this position of the laser, at the maximum allowed current and the minimum value of the sensitivity, you can measure $I_\mathrm{min}$ without ``saturation''.
+
+\phimg[360pt]{figs/img5.png}
+
+At large values of $J$ the detector you use will ``go off scale'' if $I_\mathrm{max}$ is measured directly. Therefore you need to suggest a method that does not require measuring the maximum intensity directly.
+
+\qbox{C1}{Suggest a method of determining $\beta$ at large $J$.}{0.50}
+
+\qbox{C2}{Take the data necessary for analysing the dependence of $\beta$ on $J$ (at least 25 points).}{2.50}
+
+\qbox{C3}{Calculate $\beta$ for the values of $J$ used.}{1.00}
+
+\qbox{C4}{Plot the graph of $\beta$ versus $J$.}{1.00}
+
+\parthead{Part D. Quantum efficiency (2.9 points)}
+
+Another important characteristic of a laser is the power of its radiation. In this part of the problem you are required to study how this power $P$ depends on the current $J$ flowing through the laser.
+
+\emph{Note:} In fact a real polarizer absorbs some of the energy of the light even with the ``allowed'' polarization, but in this part of the problem you may \textbf{neglect} this effect.
+
+Let $I_\text{tot}$ be the intensity of the light that would fall on the sensor in the absence of the polarizer.
+
+\qbox{D1}{Express $I_\text{tot}$ in terms of $I_\mathrm{min}$ and $\beta$.}{0.60}
+
+The measurements of the previous part allowed small changes in the position of the laser spot on the sensor, since only the ratio of $I_\mathrm{max}$ and $I_\mathrm{min}$ mattered; now, however, such changes may lead to significant errors in the results. Therefore in this part you are required to measure the dependence of $I_\mathrm{min}$ on the current $J$, trying not to allow any displacement of the elements of the setup.
+
+Define $i(J) = \dfrac{I_\text{tot}(J)}{I_\text{tot}(10~\mathrm{mA})}$.
+
+In the rest of the problem you may assume that at $J = 10~\mathrm{mA}$ the power of the light emitted by the laser is $P(10~\mathrm{mA}) = 5~\mathrm{mW}$.
+
+\qbox{D2}{Measure $I_\mathrm{min}(10~\mathrm{mA})$ and determine $I_\text{tot}(10~\mathrm{mA})$.}{0.05}
+
+\qbox{D3}{Measure the dependence of $I_\mathrm{min}$ on $J$ (at least 25 points).}{0.75}
+
+\qbox{D4}{Plot the graph of $i$ versus $J$.}{0.50}
+
+Let $n_e$ electrons pass through the laser per unit time, while the laser emits $n_{\gamma}$ photons per unit time. Let a small increase $\mathrm dn_e$ in $n_e$ lead to a small increase $\mathrm dn_{\gamma}$ in $n_{\gamma}$. The \emph{differential quantum efficiency} is the quantity $\eta$ defined by the formula
+\[\eta = \frac{\mathrm dn_{\gamma}}{\mathrm dn_{e}}.\]
+The energy of one photon is given by
+\[E = h \nu,\]
+where $\nu$ is the frequency of the emitted light and $h$ is Planck's constant.
+
+Use the following values in your calculations:
+\begin{itemize}
+\item $h = 6.626 \cdot 10^{-34}~\mathrm{J \cdot s}$;
+\item wavelength of the laser used $\lambda = 630~\mathrm{nm}$;
+\item speed of light $c = 3 \cdot 10^8~\mathrm{m/s}$;
+\item electron charge $e = 1.6 \cdot 10^{-19}~\mathrm{C}$
+\end{itemize}
+
+\qbox{D5}{Obtain an expression for the differential quantum efficiency $\eta$. Consider the dependence $P(J)$ of the laser power on the current through it, as well as the constants given above, to be known.}{0.50}
+
+\qbox{D6}{Determine numerically the maximum value of $\eta$ for the laser you use.}{0.50}
+
+\end{document}

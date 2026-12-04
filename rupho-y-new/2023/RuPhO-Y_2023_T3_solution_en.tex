@@ -1,0 +1,440 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Gyroscopic Forces and Parasitic Friction}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Interaction of a rotating ball with a magnetic field (1.5 points)}
+\qbox{A1}{Consider a ring uniformly charged along its perimeter with charge $Q$ and rotating about its axis with angular velocity $\Omega$. Find the equivalent current $i$ in the ring.}{0.3}
+\textbf{First solution:} During one revolution $T=2\pi/\Omega$ every elementary charge passes through a given point of the ring, whence \[i=\cfrac{Q}{T}\]
+
+\textbf{Second solution:} The result can also be obtained from the expression \[i=\lambda v\] where $v=\Omega R$ is the speed of the elements of the ring. Both expressions lead to the answer:
+
+\ans{\[i=\cfrac{\Omega Q}{2\pi}\]}
+
+\qbox{A2}{Determine the magnetic moment $\vec m$ of the ball. Express the answer in terms of $\vec\omega$, $q$ and $r$.}{1.0}
+\textbf{First solution:} The magnetic moment of a system is defined by
+
+\[\vec{m}=\int \cfrac{\bigl[\vec{r}\times\vec{v}\bigr]dq}{2}\]
+
+where $dq$ is an elementary charge, and $\vec{r}$ and $\vec{v}$ are its radius vector and velocity, respectively.
+
+Note that the angular momentum of a mechanical system is defined by
+
+\[\vec{L}=\int \bigl[\vec{r}\times\vec{v}\bigr] dM\]
+
+where $dM$ is an elementary mass, and $\vec{r}$ and $\vec{v}$ are its radius vector and velocity, respectively.
+
+If the distributions of charge and mass are similar, we arrive at the relation
+
+\[\vec{m}=\cfrac{\vec{L}q}{2M}=\cfrac{Iq\vec{\omega}}{2M}\]
+
+where $I=2Mr^2/5$ is the moment of inertia of a uniform ball about a diameter.
+
+\textbf{Second solution:} consider a disc of radius $R$ and thickness $h$ with charge density $\rho$ rotating with angular velocity $\vec{\omega}$ about its axis. We single out a ring of radius $r$ and width $dr$. Then for the magnetic moment of the ring we obtain
+
+\[d\vec{m}_\text{disc}=\vec{n}S\cdot\cfrac{\omega dQ}{2\pi}\]
+
+where $S=\pi{r}^2$ is the area of the ring. We transform:
+
+\[d\vec{m}_{\text{disc}}=\vec{\omega}\cdot\cfrac{2\pi{r}^3drh\rho}{2}\Rightarrow{\vec{m}_\text{disc}=\cfrac{\pi{R}^4h\rho\vec{\omega}}{2}}\]
+
+Let us turn to the ball. We characterize $h$ and $R$ by the angle $\theta$ with the symmetry axis of the ball. Then
+
+\[R=r\sin\theta\qquad h=-r\cos\theta\]
+
+Then for an element of the magnetic moment of the ball we have
+
+\[d\vec{m}=\cfrac{\pi{r}^5\rho\vec{\omega}}{4}\sin^5\theta d\theta\Rightarrow{\vec{m}=\cfrac{\pi{r}^5\rho\vec{\omega}}{4}\int\limits_0^{\pi}\sin^5\theta d\theta}=\cfrac{\pi{r}^5\rho\vec{\omega}}{4}\int\limits_{-1}^{1}(1-2t^2+t^4)dt=\cfrac{4\pi{r}^5\rho\vec{\omega}}{15}\]
+
+To answer the question it remains to substitute $\rho=3q/4\pi{r}^3$.
+
+\textbf{Third solution:} consider a thin spherical shell of radius $R$ and thickness $dR$ rotating with angular velocity $\vec{\omega}$. We single out a ring bounded by the angles $\theta$ and $\theta+d\theta$ of the spherical coordinate system. The magnetic moment of this ring is
+
+\[d\vec{m}_\text{sph}=\cfrac{dQ\vec{\omega}}{2\pi}\cdot \pi{R}^2\sin^2\theta=\vec{\omega}\cdot\cfrac{2\pi\rho R^2dR\sin\theta d\theta}{2\pi}\cdot\pi{R}^2\sin^2\theta=\pi\rho{R}^4dR\vec{\omega}\cdot\sin^3\theta d\theta\]
+
+We integrate the obtained expression:
+
+\[\vec{m}_\text{sph}=\pi\rho{R}^4dR\vec{\omega}\int\limits_0^{\pi}\sin^3\theta d\theta=\pi\rho{R}^4dR\vec{\omega}\int\limits_{-1}^{1}(1-t^2)dt=\cfrac{4\pi\rho R^4dR\vec{\omega}}{3}\]
+
+The magnetic moment of the ball is obtained by integrating the magnetic moment over the spheres:
+
+\[\vec{m}=\cfrac{4\pi\rho\vec{\omega}}{3}\int\limits_{0}^rR^4dR=\cfrac{4\pi\rho{r}^5\vec{\omega}}{15}\]
+
+To answer the question it remains to substitute $\rho=3q/4\pi{r}^3$.
+
+Finally:
+
+\ans{\[\vec{m}=\cfrac{qr^2\vec{\omega}}{5}\]}
+
+\qbox{A3}{Find the torque $\vec M$ of the forces acting on the ball about its centre. Express the answer in terms of $\vec\omega$, $\vec B$, $q$ and $r$.}{0.2}
+The torque $\vec{M}$ acting on a current loop in a uniform magnetic field is
+
+\[\vec{M}=\bigl[\vec{m}\times\vec{B}\bigr]\]whence
+
+\ans{\[\vec{M}=\cfrac{qr^2\bigl[\vec{\omega}\times\vec{B}\bigr]}{5}\]}
+
+\parthead{Part B. Idealized motion (5.0 points)}
+\qbox{B1}{Write the condition of no slipping of the ball on the plane in terms of $\vec v_C$, $\vec\omega$ and $\vec r$. Using the obtained expression, express the angular velocity components $\omega_x$ and $\omega_y$ in terms of $v_{Cx}$, $v_{Cy}$ and $r$. Differentiating the no-slip condition with respect to time, express $\vec a_C$ in terms of $\dot{\vec\omega}$ and $\vec r$.}{0.5}
+If a rigid body rotates with angular velocity $\vec{\omega}$ and the velocity of a point $A$ is $\vec{v}_A$, then the velocity of a point $B$ is given by
+
+\[\vec{v}_B=\vec{v}_A+\bigl[\vec{\omega}\times\overrightarrow{AB}\bigr]\]Hence we obtain the no-slip condition:
+
+\ans{\[\vec{v}_C+\bigl[\vec{\omega}\times\vec{r}\bigr]=0\]}
+
+Projecting this equation on the $x$ and $y$ axes:
+
+\[v_{Cx}-\omega_yr=0\qquad v_{Cy}+\omega_xr=0\]Hence
+
+\ans{\[\omega_x=-\cfrac{v_{Cy}}{r}\qquad \omega_y=\cfrac{v_{Cx}}{r}\]}
+
+The vector $\vec{r}$ remains constant, since the ball moves on a plane. Then, differentiating, we obtain
+
+\ans{\[\vec{a}_C=-\bigr[\dot{\vec{\omega}}\times\vec{r}\bigr]\]}
+
+\qbox{B2}{Using the equation of rotational dynamics about the centre of mass, express the angular acceleration of the ball $\dot{\vec\omega}$ in terms of $q$, $m$, $r$, $\vec\omega$, $\vec B$, $\vec r$ and $\vec F$.}{0.2}
+We write the equation of rotational dynamics about the centre of mass:
+
+\[\cfrac{d\vec{L}_C}{dt}=\vec{M}_C\]For the torque about the centre of mass we have
+
+\[\vec{M}_C=\bigl[\vec{r}\times\vec{F}\bigr]+\cfrac{qR^2\bigl[\vec{\omega}\times\vec{B}\bigr]}{5}\]and for the time derivative of the angular momentum
+
+\[\cfrac{d\vec{L}_C}{dt}=I\dot{\vec{\omega}}\]whence
+
+\ans{\[\dot{\vec{\omega}}=\cfrac{5\bigl[\vec{r}\times\vec{F}\bigr]}{2mr^2}+\cfrac{q\bigl[\vec{\omega}\times\vec{B}\bigr]}{2m}\]}
+
+\qbox{B3}{Express the friction force $\vec F$ in terms of $m$, $q$, $\vec B$, $\vec\omega$, $\vec r$ and $\vec a_C$. \emph{Note:} Use the property of the vector triple product:\\[2pt]
+\centerline{$\left[\vec a\times\left[\vec b\times\vec c\right]\right]=\vec b\left(\vec a\cdot\vec c\right)-\vec c\left(\vec a\cdot\vec b\right)$}}{0.2}
+Consider the vector product with $\vec{r}$ of the terms of the equation obtained in question \textbf{B3}:
+
+\[I\bigl[\vec{r}\times\dot{\vec{\omega}}\bigr]=\bigl[\vec{r}\times\bigl[\vec{r}\times\vec{F}\bigr]\bigr]+\cfrac{qr^2\bigl[\vec{r}\times\bigl[\vec{\omega}\times\vec{B}\bigr]\bigr]}{5}\]Taking into account that $\vec{a}_C=\bigl[\vec{r}\times\dot{\vec{\omega}}\bigr]$ and using the property of the vector triple product with $\vec{r}\perp\vec{F}$, $\vec{r}\perp\vec{B}$, we obtain
+
+\[I\vec{a}_C=-r^2\vec{F}-\cfrac{qr^2\vec{B}\bigl({~}\vec{r}\cdot\vec{\omega}{~}\bigr)}{5}\]whence
+
+\ans{\[\vec{F}=-\cfrac{2m\vec{a}_C}{5}-\cfrac{q\vec{B}\bigl({~}\vec{r}\cdot\vec{\omega}{~}\bigr)}{5}\]}
+
+\qbox{B4}{Find the angular velocity component $\omega_z$ of the ball at the point with coordinate $x_C$ of its centre. Express the answer in terms of $q$, $m$, $B$, $r$ and $x_C$.}{0.8}
+Since the vectors $\vec{r}$ and $\vec{e}_z$ are collinear, the equation of rotational dynamics projected on the $z$ axis is
+
+\[I\dot{\omega}_z=\cfrac{qr^2\bigl[\vec{\omega}\times\vec{B}\bigr]_z}{5}=-\cfrac{qr^2B\omega_y}{5}\Rightarrow{\dot{\omega}_z=-\cfrac{qB\omega_y}{2m}}\]On the other hand, $\omega_yr=v_x$, whence
+
+\[\dot{\omega}_z=-\cfrac{qBv_x}{2mr}\]and finally
+
+\ans{\[\omega_z=-\cfrac{qBx_C}{2mr}\]}
+
+\qbox{B5}{Prove that the trajectory of the centre of the ball is a straight line.}{0.4}
+We write the equation of motion of the centre of mass:
+
+\[m\vec{a}_C=m\vec{g}+\vec{N}+\vec{F}+q\bigl[\vec{v}_C\times\vec{B}\bigr]\]Substituting the expression for $\vec{F}$ obtained in question \textbf{B3}, we obtain
+
+\[m\vec{a}_C=m\vec{g}+\vec{N}+q\bigl[\vec{v}_C\times\vec{B}\bigr]-\cfrac{2m\vec{a}_C}{5}-\cfrac{q\vec{B}\bigl({~}\vec{r}\cdot\vec{\omega}{~}\bigr)}{5}\]whence
+
+\[\vec{a}_C=\cfrac{5\vec{g}}{7}+\cfrac{5\vec{N}}{7m}+\cfrac{5q\bigl[\vec{v}_C\times\vec{B}\bigr]}{7m}-\cfrac{q\vec{B}\bigl({~}\vec{r}\cdot\vec{\omega}{~}\bigr)}{7m}\]Note that all forces lie in the $xz$ plane; therefore, since the ball was initially at rest, the motion is one-dimensional.
+
+\qbox{B6}{Find the acceleration component $a_{Cx}$ of the centre of the ball as a function of its coordinate $x_C$.}{0.5}
+Projecting the acceleration of the centre of the ball on the $x$ axis:
+
+\[a_{Cx}=\cfrac{5g\sin\alpha}{7}+\cfrac{qBr\omega_z}{7m}\]Substituting the expression for $\omega_z$, we obtain
+
+\ans{\[a_{Cx}=\cfrac{5g\sin\alpha}{7}-\cfrac{q^2B^2x}{14m^2}\]}
+
+\qbox{B7}{Find the coordinate $x_C$ of the centre of the ball as a function of time $t$. Express it in terms of $g$, $\alpha$, $q$, $m$, $B$ and $t$.}{0.7}
+Introducing the variable $x'=x-10g\sin\alpha\left(\cfrac{m}{qB}\right)^2$, we obtain
+
+\[\ddot{x}'=-\left(\cfrac{qB}{m}\right)^2\cfrac{x'}{14}\]This is the equation of harmonic oscillations with angular frequency $\omega_0=qB/m\sqrt{14}$.
+
+Then the general solution for $x(t)$ is
+
+\[x(t)=10g\sin\alpha\left(\cfrac{m}{qB}\right)^2+A\cos(\omega_0t+\varphi_0)\]Taking the initial conditions into account:
+
+\[\begin{cases} x(0)=0\\ \dot{x}(0)=0 \end{cases} \Rightarrow \begin{cases} \varphi_0=\pi\\ A=10g\sin\alpha\left(\cfrac{m}{qB}\right)^2 \end{cases}\]For $x(t)$ we have
+
+\ans{\[x(t)=10g\sin\alpha\left(\cfrac{m}{qB}\right)^2\left(1-\cos\left(\cfrac{qBt}{m\sqrt{14}}\right)\right)\]}
+
+\qbox{B8}{Describe the evolution of the angular velocity $\vec\omega$ of the ball. As the answer, give the hodograph of the angular velocity vector (in the coordinate system $xyz$), i.e.\ the curve described by the tip of the vector with its origin fixed. Indicate all characteristic values in the figure. Express them in terms of $m$, $g$, $q$, $B$, $\alpha$ and $r$.}{0.5}
+The angular velocity vector of the ball always lies in the $yz$ plane.
+
+For $\omega_z$ we have
+
+\[\omega_z(t)=-\cfrac{qBx(t)}{2mr}=-\cfrac{5mg\sin\alpha}{qBr}\left(1-\cos\left(\cfrac{qBt}{m\sqrt{14}}\right)\right)\]For $\omega_y$ we have
+
+\[\omega_y(t)=\cfrac{v_{Cx}(t)}{r}=\cfrac{5mg\sin\alpha}{qBr}\sqrt{\cfrac{2}{7}}\sin\left(\cfrac{qBt}{m\sqrt{14}}\right)\]Hence
+
+\[\sin^2\left(\cfrac{qBt}{m\sqrt{14}}\right)+\cos^2\left(\cfrac{qBt}{m\sqrt{14}}\right)=\left(\cfrac{\omega_y}{\cfrac{5mg\sin\alpha}{qBr}\sqrt{\cfrac{2}{7}}}\right)^2+\left(1+\cfrac{\omega_z}{\cfrac{5mg\sin\alpha}{qBr}}\right)^2=1\]The obtained relations show that the hodograph of the angular velocity vector is an ellipse with semi-axes $\omega_{0z}$ and $\omega_{0y}$ equal to
+
+\[\omega_{0z}=\cfrac{5mg\sin\alpha}{qBr}\qquad \omega_{0y}=\cfrac{5mg\sin\alpha}{qBr}\sqrt{\cfrac{2}{7}}\]
+
+\ans{\phimg[130pt]{sfigs/img1.png}}
+
+\qbox{B9}{Find the maximum speed $v_{max}$ among all elements of the ball at the moment when the speed of the centre reaches its maximum. Express the answer in terms of $m$, $g$, $q$, $B$ and $\alpha$.}{0.6}
+Let $\omega$ be the magnitude of the angular velocity, which makes an angle $\varphi$ with the plane. The maximum speed is that of the point whose distance from the instantaneous axis of rotation of the ball is greatest. It suffices to consider only the cross-section in the $yz$ plane. The figure shows that the maximum speed of an element of the ball is reached on the perpendicular to the instantaneous axis of rotation passing through the centre, and equals
+
+\[v_{max}=\omega r(1+\cos\varphi)\] 
+
+\phimg[170pt]{sfigs/img2.png}
+
+For the components of the angular velocity we have
+
+\[\omega_y=\omega\cos\varphi\qquad \omega_z=-\omega\sin\varphi\]From the equation of the ellipse we obtain
+
+\[\cfrac{\omega^2\cos^2\varphi}{\omega^2_{0y}}+\cfrac{(\omega_{0z}-\omega\sin\varphi)^2}{\omega^2_{0z}}=1\Rightarrow{\omega=\cfrac{2\omega_{0z}\sin\varphi}{\sin^2\varphi+\cfrac{\omega^2_{0z}\cos^2\varphi}{\omega^2_{0y}}}}\]Hence for the maximum speed we have
+
+\[v_{max}=\cfrac{2\omega_{0z}r\sin\varphi(1+\cos\varphi)}{\sin^2\varphi+\cfrac{\omega^2_{0z}\cos^2\varphi}{\omega^2_{0y}}}=\cfrac{2\omega_{0z}r\tan\varphi(1+\sqrt{1+\tan^2\varphi})}{\tan^2\varphi+\cfrac{\omega^2_{0z}}{\omega^2_{0y}}}\]At the moment considered $\tan\varphi=\omega_{0z}/\omega_{0y}$, therefore
+
+\[v_{max}=\omega_{0y}r\left(1+\sqrt{1+\cfrac{\omega^2_{0z}}{\omega^2_{0y}}}\right)\]Substituting $\omega_{0y}$ and $\omega_{0z}$, we find
+
+\ans{\[v_{max}=\cfrac{5mg\sin\alpha(3+\sqrt{2})}{qB\sqrt{7}}\]}
+
+\qbox{B10}{For what minimum coefficient of friction $\mu_{min}$ between the ball and the plane is motion without slipping possible? Express the answer in terms of $g$, $\alpha$, $q$, $m$ and $B$.}{0.6}
+We have shown that the motion is one-dimensional, so the Lorentz force is zero at every moment. Then the normal reaction force of the plane $N$ at every moment equals 
+
+\[N=mg\cos\alpha\]We determine the friction force $F_x$ from the equation of motion of the centre of mass:
+
+\[F_x=ma_{Cx}-mg\sin\alpha=mg\sin\alpha\left(\cfrac{5}{7}\cos\left(\cfrac{qBt}{m\sqrt{14}}\right)-1\right)\geq{-\cfrac{12mg\sin\alpha}{7}}\]whence the friction force $F_x$ always lies in the range
+
+\[-\cfrac{2mg\sin\alpha}{7}\geq{F_x}\geq{-\cfrac{12mg\sin\alpha}{7}}\]The minimum possible friction coefficient is given by
+
+\[\mu_{min}=\cfrac{|F_x|_{max}}{N}\]whence
+
+\ans{\[\mu_{min}=\cfrac{12\tan\alpha}{7}\]}
+
+\parthead{Part C. Rolling friction (2.5 points)}
+\qbox{C1}{Determine the distance $S_{i,i+1}$ between the positions of the centre of the ball at the moments of the $i$-th and $(i+1)$-th stops. Express the answer in terms of $i$, $g$, $k$, $\alpha$, $q$, $m$ and $B$.}{0.8}
+Since rolling only redistributes the normal reaction force, the equation of rotational dynamics about the centre of mass remains valid, while the equation of motion of the centre of mass must be modified:
+
+\[m\vec{a}_C=m\vec{g}+\vec{N}+\vec{F}+q\bigl[\vec{v}_C\times\vec{B}\bigr]+\vec{F}_\text{roll}\]where 
+
+\[\vec{F}_\text{roll}=\mp\vec{e}_x\cdot\cfrac{Nk}{r}\]where the sign $-$ corresponds to the motion of the centre of the ball along the $x$ axis, and the sign $+$ to motion in the opposite direction.
+
+Then the equation of motion projected on the $x$ axis is
+
+\[a_{Cx}=\cfrac{5g\sin\alpha}{7}\mp\cfrac{5kg\cos\alpha}{r}-\cfrac{q^2B^2x}{14m^2}\]
+
+The phase diagram of each half-oscillation is an ellipse shifted from the position $x_0$ by $\pm{\Delta{x}}$, where
+
+\[x_0=10g\sin\alpha\left(\cfrac{m}{qB}\right)^2\]\[\Delta{x}=10g\sin\alpha\left(\cfrac{m}{qB}\right)^2\cfrac{k}{r\tan\alpha}\] 
+
+\phimg[330pt]{sfigs/img3.png}
+
+The phase diagram shows that if $a_i$ is the amplitude of the half-oscillation number $i$, then the amplitude $a_{i+1}$ of the half-oscillation number $i+1$ is given by
+
+\[a_{i+1}=a_i-2\Delta{x}\]Taking into account the expression for $a_1$,
+
+\[a_1=x_0-\Delta{x}\]we have
+
+\[a_{i+1}=x_0-(1+2i)\Delta{x}\]Then for $S_{i,i+1}$ we have
+
+\[S_{i,i+1}=2a_{i+1}\]or
+
+\ans{\[S_{i,i+1}=2\cdot 10g\sin\alpha\left(\cfrac{m}{qB}\right)^2\left(1-\cfrac{k(1+2i)}{r\tan\alpha}\right)\]}
+
+\qbox{C2}{Determine the range of possible positions $x_{Cf}$ of the last stop of the centre of the ball. Express the answer in terms of $g$, $k$, $\alpha$, $q$, $m$ and $B$.}{0.2}
+The rolling stops if at the stopping point 
+
+\[|F_\text{roll}|\leq kmg\cos\alpha/r\]This corresponds to the following coordinates $x$:
+
+\ans{\[x\in\biggl[10g\sin\alpha\left(\cfrac{m}{qB}\right)^2\left(1-\cfrac{k}{r\tan\alpha}\right){;}10g\sin\alpha\left(\cfrac{m}{qB}\right)^2\left(1+\cfrac{k}{r\tan\alpha}\right)\biggr]\]}
+
+\qbox{C3}{Find the time $\tau$ of motion of the ball. Express the answer in terms of $g$, $k$, $\alpha$, $q$, $m$ and $B$.}{0.5}
+The oscillations continue until the next stopping point falls within the range $x_\text{stop}\in\bigl[-\Delta{x};\Delta{x}\bigr]$, which gives the number $N$ of oscillations:
+
+\[N=\Biggl[\cfrac{a_1}{2\Delta{x}}\Biggr]+1\]Since $\tan\alpha\gg{k/r}$, to good accuracy
+
+\[N=\cfrac{r\tan\alpha}{2k}\]For the time of motion we have
+
+\[t=\cfrac{\pi N}{\omega_0}\]or
+
+\ans{\[t=\cfrac{\pi mr\tan\alpha}{kqB}\sqrt{\cfrac{7}{2}}\]}
+
+\qbox{C4}{What amount of heat $Q$ was released during the motion of the ball? Express the answer in terms of $g$, $k$, $\alpha$, $q$, $m$ and $B$.}{1.0}
+\textbf{First solution:} We use the law of conservation of energy:
+
+\[Q=-\Delta{W}_p-E_k\]
+
+where $\Delta{W}_p$ is the change of the potential energy of the system and $E_k$ is its kinetic energy.
+
+For $\Delta{W}_p$ we have
+
+\[\Delta{W}_p=-mg\sin\alpha x_0=-10mg^2\sin^2\alpha\left(\cfrac{m}{qB}\right)^2\]
+
+To find the kinetic energy we determine the final spinning angular velocity of the ball:
+
+\[E_k=\cfrac{I\omega^2_z}{2}=\cfrac{Iq^2B^2x^2_0}{8m^2r^2}=\cfrac{q^2B^2}{20m}\cdot 100g^2\sin^2\alpha\left(\cfrac{m}{qB}\right)^4=5mg^2\sin^2\alpha\left(\cfrac{m}{qB}\right)^2\]
+
+\textbf{Second solution:} we calculate the work of the rolling friction force explicitly. For it we have
+
+\[A_i=-\cfrac{kN}{r}\cdot{2A_i}=-\cfrac{2kmg\cos\alpha}{r}\cdot{a_i}\]
+
+After substituting $a_i$ we obtain the expression for the work:
+
+\[A=-\cfrac{20mg^2\sin\alpha\cos\alpha k}{r}\left(\cfrac{m}{qB}\right)^2\sum\limits_{i=1}^N \left(1+\cfrac{k}{r\tan\alpha}-\cfrac{2ik}{r\tan\alpha}\right)\]
+
+Summing, we obtain
+
+\[A=-\cfrac{20mg^2\sin\alpha\cos\alpha k}{r}\left(\cfrac{m}{qB}\right)^2\left(\left(1+\cfrac{k}{r\tan\alpha}\right)N-\cfrac{N(N+1)k}{r\tan\alpha}\right)\]
+
+Substituting $N$ and taking into account the smallness, we obtain
+
+\[A=-\cfrac{20mg^2\sin\alpha\cos\alpha k}{r}\left(\cfrac{m}{qB}\right)^2\left(\cfrac{r\tan\alpha}{2k}-\cfrac{r\tan\alpha}{4k}\right)=-5mg^2\sin^2\alpha\left(\cfrac{m}{qB}\right)^2\]
+
+The amount of heat is $Q=-A$, whence
+
+\ans{\[Q=5mg^2\sin^2\alpha\left(\cfrac{m}{qB}\right)^2\]}
+
+\parthead{Part D. Spinning friction (3.0 points)}
+\qbox{D1}{Determine the magnitude of the spinning friction torque $M'$. Express the answer in terms of $\mu$, $m$, $g$, $\alpha$ and $r_0$.}{0.4}
+The reaction force $N$ is uniformly distributed over the area of the circle of radius $r_0$, therefore
+
+\[\cfrac{dN}{dS}=\cfrac{mg\cos\alpha}{\pi{r}^2_0}\]Then for the friction torque we have
+
+\[dM'=\cfrac{\mu dN}{dS}\cdot{2\pi{r}dr}\cdot{r}\Rightarrow{M'=\cfrac{\mu dN}{dS}\cdot{\cfrac{2\pi{r}^3_0}{3}}}\]whence
+
+\ans{\[M'=\cfrac{2\mu mgr_0\cos\alpha}{3}\]}
+
+\qbox{D2}{At what moment of time $t_1$ will the ball start to spin? Express the answer in terms of $\mu$, $r_0$, $m$, $q$, $B$, $r$ and $\alpha$.}{0.5}
+Since the arising spinning friction torque is directed along the $z$ axis, the expression for the friction force $\vec{F}$ and, consequently, the equation of motion of the centre of mass remain valid:
+
+\[a_{Cx}=\cfrac{5g\sin\alpha}{7}+\cfrac{qBr\omega_z}{7m}\]The equation of rotational dynamics must be modified:
+
+\[I\dot{\omega}_z=M_\text{fr}-\cfrac{qr^2B\omega_y}{5}\]where $M_\text{fr}$ is the arising spinning friction torque.
+
+Until the speed of the centre of the ball reaches the value
+
+\[v_0=\cfrac{2M'mr}{IqB}=\cfrac{10\mu mgr_0\cos\alpha}{3qBr}\]the ball moves with constant acceleration and does not spin. 
+
+Then the expression for the time $t_1$ is
+
+\[t_1=\cfrac{7v_0}{5g\sin\alpha}\]or
+
+\ans{\[t_1=\cfrac{14\mu mr_0}{3qBr\tan\alpha}\]}
+
+\qbox{D3}{Sketch a qualitative graph of $\omega_z(t)$. Indicate on the graph all characteristic values, features and asymptotes. Express the characteristic values in terms of $m$, $g$, $\alpha$, $q$, $B$ and $r$.}{1.5}
+To analyse the subsequent motion we differentiate the expression for the acceleration $a_{Cx}$:
+
+\[\dot{a}_{Cx}=\ddot{v}_{Cx}=\cfrac{qBr\dot{\omega}_z}{7m}=\cfrac{qBr}{7m}\left(\cfrac{M'}{I}-\cfrac{qBv_x}{2mr}\right)\]Introducing the quantity $v_1=v_{Cx}-v_0$, we obtain
+
+\[\ddot{v}_1=-\left(\cfrac{qB}{m}\right)^2\cfrac{v_1}{14}\Rightarrow{v_1(t_1)=A\sin(\omega_0\tau+\varphi_0)}\]where $\tau=t-t_1$ is the time elapsed since the spinning started. Using the initial conditions:
+
+\[\begin{cases} v_1(0)=A\sin\varphi_0=0\\ \dot{v}_1(0)=\omega_0A\cos\varphi_0=\cfrac{5g\sin\alpha}{7} \end{cases} \Rightarrow v_{Cx}(\tau)=v_0+\cfrac{5g\sin\alpha\sin\omega_0\tau}{7\omega_0}\]Substituting into the equation of rotational dynamics about the $z$ axis:
+
+\[\dot{\omega}_z=-\cfrac{qB}{2mr}\cdot{\cfrac{5g\sin\alpha\sin\omega_0\tau}{7\omega_0}}\Rightarrow{\omega_z(\tau)=-\cfrac{qB}{2mr}\cdot{\cfrac{5g\sin\alpha(1-\cos\omega_0\tau)}{7\omega^2_0}}}\]In the original terms:
+
+\[\omega_z(\tau)=-\cfrac{5mg\sin\alpha}{qBr}\left(1-\cos\left(\cfrac{qB\tau}{m\sqrt{14}}\right)\right)\]The obtained expression shows that at the moments when the spinning stops, the ball repeats it again according to the same law, since both the speed of the centre and the spinning angular velocity change with the same period. This can be interpreted as continuous spinning.
+
+Then the graph has the form shown in the figure below:
+
+\ans{\phimg[360pt]{sfigs/img4.png}}
+
+\qbox{D4}{Sketch a qualitative graph of $x_C(t)$. Indicate on the graph all characteristic values, features and asymptotes. The characteristic values may be expressed in terms of variables you introduce.}{0.6}
+We have already mentioned that before slipping starts, during the time $t_1$ the ball moves with constant acceleration and covers the distance
+
+\[x_1=\cfrac{7v^2_0}{10g\sin\alpha}=\cfrac{70\mu^2m^2gr^2_0\cos^2\alpha}{9q^2B^2r^2\sin\alpha}\]We determine the dependence $x(\tau)$:
+
+\[x(\tau)=x_1+\int\limits_0^{\tau}\left(v_0+\cfrac{5g\sin\alpha\sin\omega_0\tau}{7\omega_0}\right)d\tau=x_1+v_0\tau+\cfrac{5g\sin\alpha(1-\cos\omega_0\tau)}{7\omega^2_0}\]We show this on a graph:
+
+\ans{\phimg[330pt]{sfigs/img5.png}}
+
+
+\end{document}

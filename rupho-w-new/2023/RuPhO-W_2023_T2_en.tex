@@ -1,0 +1,197 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Light Rays in the Atmosphere}
+\end{center}
+\vspace{13.4pt}
+
+In everyday life it seems to us that light rays in the atmosphere around us travel in straight lines. However, this is not so, and the effects of the bending of rays are unnoticeable only because the refractive index of air is practically indistinguishable from unity. On large scales and when certain atmospheric phenomena arise, it can no longer be neglected. In the Earth's atmosphere an example of such phenomena is a mirage, and in the atmospheres of other planets, for example Venus, a practically unlimited distance to the horizon. In this problem we will consider each of these phenomena in detail.
+
+\parthead{Part A. Mirages (5.8 points).}
+
+Mirages arise when there is a large temperature difference between the surface of the Earth and the atmosphere. One of their many examples is the Kuril Islands, whose mirages can be observed in spring in the Kunashir Strait in Japan because of the cooling of the air above the sea.
+
+The atmosphere can be considered an ideal gas consisting of identical molecules of mass $m$. It is known that for most gases, including the gas of the atmosphere, the following formula applies for the refractive index $n$ of atmospheric air:
+\[n^2-1=\alpha N,\]
+where $N$ is the concentration of molecules and $\alpha$ is a coefficient depending on the nature of the gas.
+
+When solving the problem, assume that the surface of the water is horizontal. The temperature of the atmosphere $T$ increases with the height $h$ above sea level, and the refractive index of air also changes. Neglect the influence of gravity, taking the atmospheric pressure to be $p_0=1~\text{atm}$ regardless of height. The refractive index of the atmosphere under normal conditions ($T_0=273~\text{K}$, $p_0=1~\text{atm}$) equals $n=1.00028$. Assume that the temperature and the refractive index depend only on $h$. Consider Snell's law for rays emitted at an angle $\theta_S$ from the surface of the Earth.
+
+Divide the atmosphere into thin layers of thickness $\Delta h$, as shown in Figure 1. Assume that the refractive index of the atmosphere at heights from $\Delta h(l-1)$ to $\Delta hl$ is constant and equal to $n_l$, and the angle between the light ray and the horizontal at this height is $\theta_l$, where $l=1,2,3,\ldots$. The refractive index of the atmosphere at the surface is $n_1=n_S$.
+
+\phimg[400pt]{figs/img1.png}
+
+\qbox{A1}{Write down Snell's law for the point $P$ located at the height $l\Delta h$. Taking the limit $\Delta h\to0$, $\Delta hl\to h$, $\theta_l\to\theta(h)$, $n_l\to n(h)$, obtain an expression for $\theta(h)$.}{0.40}
+
+Suppose that the temperature $T(h)$ increases linearly with $h$ in the range $0\leq h\leq H$ and is constant for $h > H$:
+\[T(h)=\begin{cases}T_S+(T_\mathrm H-T_\mathrm S)\frac hH&0\leq h\leq H\\T_\mathrm H&H < h\end{cases},\]
+where $T_\mathrm S=T(0) < T_\mathrm H=T(H)$.
+
+Taking into account that $\frac{T_H-T_S}{T_S}\ll1$, the dependence of the concentration $N(h)$ at the height $h$ ($0 < h < H$) can then also be considered linear with good accuracy, i.e.:
+\[\frac{N(h)}{N_\mathrm S}=1-\frac{N_\mathrm S-N_\mathrm H}{N_\mathrm S}\frac hH,\]
+where $N_\mathrm S=N(0)$, $N_\mathrm H=N(H)$.
+
+\qbox{A2}{Using this result, find how the refractive index $n(h)$ of the atmosphere depends on height. Express the answer in terms of $n_\mathrm S=n(0)$ and $n_\mathrm H=n(H)$.}{0.50}
+
+Consider the trajectory of a ray emitted at an angle $\theta_\mathrm S$ to the horizontal. Assume that on reaching the highest point of the trajectory $h_\mathrm m(\le H)$ the ray begins to move back down. Direct the $x$ axis horizontally in the plane of propagation of the ray; then its trajectory $h(x)$ must satisfy the differential equation
+\[\frac{\mathrm dh}{\mathrm dx}=\tan\theta=\pm\sqrt{\frac1{\cos^2\theta}-1},\]
+where the sign $+$ corresponds to the rise of the ray and $-$ to its descent.
+
+\qbox{A3}{Express the refractive index $n_\mathrm m\equiv n(h_\mathrm m)$ at the highest point of the trajectory of the ray in terms of $n_\mathrm S$ and $\theta_\mathrm S$.}{0.50}
+
+Taking into account what has been said above, the equation determining the trajectory of the ray can be written in the form
+\[\frac{\mathrm dh}{\mathrm dx}=\sqrt{a\left(1-\frac hb\right)},\quad a=a_\mathrm m\frac{h_\mathrm m}H.\]
+
+\qbox{A4}{Express $a_\mathrm m$ and $b$ in terms of $h_\mathrm m$, $n_\mathrm H$, $n_\mathrm S$ and $n_\mathrm m$.}{1.00}
+
+It is known that the solution of this equation for a ray passing through the origin $(x,h)=(0,0)$ is a parabola
+\[h=cx+dx^2.\]
+
+\qbox{A5}{Express the coefficients $c$ and $d$ in terms of $a$ and $b$.}{0.50}
+
+Let the numerical values be $T_\mathrm S=275~\text{K}$, $T_\mathrm H=290~\text{K}$, $H=20~\text{m}$. An observer is on the Japanese shore ($h=0$) and observes the Kuril Islands above the surface of the water.
+
+Let the distance to the islands be $L$. The observer sees them at the same angle at which he would see the islands if they were at the same distance at a height $h_\mathrm g$ above the surface of the water.
+
+\qbox{A6}{Express $h_\mathrm g$ as a function of the distance $L$ from the observer to the island. Is the most distant of the observed islands seen higher or lower than the others?}{1.60}
+
+\qbox{A7}{Express in terms of $n_S$, $n_H$ and $H$ the maximum distance $L_{\max}$ to an island that the observer can still see. What is the angle $\theta_{S\max}$ in this case?}{0.80}
+
+\qbox{A8}{Calculate $L_{\max}$ and $\theta_\mathrm S$ to two significant figures.}{0.50}
+
+\parthead{Part B. Curvature of light rays (4.2 points).}
+
+In Part $\bf A$ the refractive index of the atmosphere was calculated without taking into account the influence of gravity and taking into account the change of temperature only near the surface of the Earth. As the height above the surface increases, the temperature of course decreases, but it is gravity that has the greatest influence on the concentration of the atmosphere. Therefore, from now on, for simplicity, we will consider the temperature of the atmosphere $T$ to be constant everywhere and consider the change of the refractive index due only to gravity. The free-fall acceleration is $g$.
+
+Consider the balance of forces acting on a section of the atmosphere in the range of heights from $h$ to $h+\mathrm dh$, as shown in Figure 2. Denote the concentration of air molecules by $N(h)$.
+
+\phimg[150pt]{figs/img2.png}
+
+\qbox{B1}{Find the dependence $N(h)$ if the concentration at the surface of the Earth is $N(0)=N_0$.}{0.80}
+
+As in Part $\bf A$, we assume that the refractive index at the height $h$ equals $n(h)$, and denote by $\theta(h)$ the angle to the horizontal at which the ray moves at the height $h$. The curvature of the Earth's surface can be neglected.
+
+The trajectory of a ray in the atmosphere is a curve that at each point can be approximated by an arc of a circle of radius $R$. This value $R$ is called the radius of curvature of the trajectory of the ray at this point (see Figure 3).
+
+\phimg[260pt]{figs/img3.png}
+
+\qbox{B2}{Express $\frac1R$ in terms of $\theta(h)$ and $\frac{\mathrm d\theta}{\mathrm dh}$.}{1.00}
+
+\qbox{B3}{Transform the expression obtained in $\bf B2$ using Snell's law from $\bf A1$ so that it contains only $n$, $n_S$ and $\theta_S$.}{0.50}
+
+\qbox{B4}{Find the radius of curvature $R$ near the Earth's surface of the trajectory of a ray propagating at a small angle to the horizontal. Express the answer in terms of $m$, $g$, $n_\mathrm S$, $T$ and $k_\mathrm B$.}{0.90}
+
+Now let us take into account the curvature of the Earth. Its radius is $R_\mathrm E=6.4\cdot10^3~\text{km}$. The other numerical values are $m=29\cdot1.66\cdot10^{-27}~\text{kg}$, $T=300~\text{K}$, $k_\mathrm B=1.38\cdot10^{-23}~\frac{\text{J}}{\text{K}}$, $g=9.8~\frac{\text{m}}{\text{s}^2}$.
+
+\qbox{B5}{Find numerically the radius of curvature $R_E^{lr}$ of the trajectory of a ray leaving horizontally from some point on the surface of the Earth. Does the height of the ray above the surface subsequently increase?}{0.50}
+
+The atmosphere of Venus consists of $\mathrm{CO_2}$, which can be considered ideal and to which all the results obtained above can be applied. The atmospheric pressure at the surface of Venus is $p_\mathrm V=93~\text{atm}$ ($1~\text{atm}=1.0\cdot10^5~\text{Pa}$), and the temperature is $T_\mathrm V=740~\text{K}$. The radius of Venus is $R_\mathrm V=6.0\cdot10^3~\text{km}$, the free-fall acceleration at its surface is $g_\mathrm V=8.9~\frac{\text{m}}{\text{s}^2}$, and the mass of a $\mathrm{CO_2}$ molecule is $m_\mathrm C=44\cdot1.66\cdot10^{-27}~\text{kg}$. For the refractive index on Venus the equation
+\[n^2=1+\alpha_VN\]
+holds with the coefficient $\alpha_\mathrm V=4\pi a_\mathrm C^3$, where $a_\mathrm C=1.4\cdot10^{-10}~\text{m}$ is the effective size of a $\mathrm{CO_2}$ molecule.
+
+\qbox{B6}{Find numerically the radius of curvature $R_V^{lr}$ of the trajectory of a ray leaving horizontally from some point directly above the surface of the planet. Does the height of the ray above the surface subsequently increase?}{0.50}
+
+\end{document}

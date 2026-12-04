@@ -1,0 +1,366 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Curved Moon Paths}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Wave optics (2.0 points)}
+\qbox{A1}{\textbf{Estimate} the length of the moon path seen by a person standing right at the water when the height of the Moon (its angular size is about $0.5^\circ$) above the horizon is $10^\circ$ (the height is measured to the centre of the Moon), and the water surface is tilted by the waves by at most $3^\circ$ in any direction. Assume that the height of the eyes above the water level is about $1.8$~m and that the size of individual waves on the water is rather small.}{0.5}
+First let us determine what angle with the horizon the rays reflected from the water surface can make.
+
+\phimg[300pt]{sfigs/img1.png}
+
+It can be seen that the angle of the reflected ray with the horizon is $\beta = \alpha + 2\varphi$. Here $\alpha$ can vary from $9.75^\circ$ to $10.25^\circ$, and $\varphi$ from $-3^\circ$ to $3^\circ$. Thus the minimum and maximum values of $\beta$ are $\beta_\text{min} = 3.75^\circ$ and $\beta_\text{max} = 16.25^\circ$, respectively.
+
+\phimg[300pt]{sfigs/img2.png}
+
+For the estimate we take $h \approx 1.8$~m.
+\[L = \frac{h}{\tan \beta_\text{min}} - \frac{h}{\tan\beta_\text{max}} \approx 20\text{ m}\]
+
+\ans{\[L \approx 20\text{ m}\]}
+
+\qbox{A2}{\textbf{Estimate} the height of the waves on the water. Assume that in any vertical cross-section the water surface with weak waves can be approximately regarded as sinusoidal. Use the separate sheet with the photograph for constructions and measurements.\newline
+\emph{Note:} the height of a wave is the height between the highest and the lowest points of the wave.}{1.5}
+Note that the photograph shows regions with dark (reflections of the buildings) and bright (reflection of the sky) parts. As in the case of the moon path, this effect is caused by the varying slope of the water surface. Let us find the angular size of such a region in the small-angle approximation.
+
+\phimg[330pt]{sfigs/img3.png}
+
+Let the height of the building be $H$, the height of the observer above the water $h$, and the maximum angle of deviation of the water surface from the horizontal $\beta$. Denote the distance between the building and the observer by $L$, and the corresponding coordinates of the beginning and the end of the ``moon path'' by $x_1$ and $x_2$, respectively. The required angular size is $\gamma$. In the small-angle approximation, let us express $H$ and $h$ in terms of the angles $\alpha_1$ and $\alpha_2$:
+\[H = \alpha_1 x_1 = \alpha_2 x_2;\]
+\[h = \left(L-x_1\right) \left(\alpha_1-2\beta\right) =\left(L - x_2\right)\left(\alpha_2+2\beta\right).\]
+The expression for $\gamma$ in terms of the other angles:
+\[\gamma = 4\beta + \alpha_2 - \alpha_1.\]
+Let us expand the brackets in the equation for $h$ and use the equation for $H$:
+\[L\alpha_1 - 2\beta L - x_1\alpha_1 + 2\beta x_1 = L\alpha_2 + 2\beta L - x_2\alpha_2 - 2\beta x_2.\]
+\[\alpha_2 - \alpha_1 = 2\beta \frac{x_1+x_2}{L} - 4\beta\]
+Substituting into the expression for $\gamma$:
+\[\gamma = 2\beta \frac{x_1+x_2}{L}.\]
+Let us estimate this quantity. Note that $h$ is of the order of a couple of metres, which is much less than the typical height of multi-storey buildings, so:
+
+$x_1, x_2 \approx \frac{H}{H+h} L \approx L \Rightarrow \gamma \approx 4\beta.$
+
+Note that the small-angle approximation is applicable here, since the typical angular size of the largest building is $2/15$, and for this value the error of the small-angle approximation is already rather small.
+
+\phimg[300pt]{sfigs/img4.png}
+
+To measure the angles we use the tallest building in the photograph. Denote by A and B the image of its top point and the approximate place of its reflection. The perpendicular bisector of the segment AB gives the level of the horizon. The segment AB corresponds to an angle equal to $4/15$.
+
+Consider one of the ``moon paths''. For example, take the neighbouring building. In general any part of the water can be chosen, but in the case of long regions of varying colour it is difficult to make sure that the change of colour corresponds to the same point of one of the buildings (it is possible that the shore starts to block the extreme rays). Denote by C and D the extreme points of this ``moon path''.
+
+Let us estimate $\gamma$:
+\[\gamma \approx 4\beta \approx \frac{\text{CD}}{\text{AB}}\cdot \frac{4}{15} \approx 0.027.\]
+Let us estimate the length of this ``moon path'':
+\[l \approx \frac{2\text{ m}}{\frac{\text{OC}}{\text{AB}}\cdot \frac{4}{15}} - \frac{2\text{ m}}{\frac{\text{OD}}{\text{AB}}\cdot \frac{4}{15}} \approx 4.1 \text{ m}.\]
+Let us estimate the wavelength. To do this, let us understand which parts of the wave the points $C$ and $D$ correspond to. This is shown in the figure below.
+
+\phimg[300pt]{sfigs/img5.png}
+
+It turns out that $l \approx 3\lambda /2$, i.e.\ $\lambda \approx 2.7\text{ m}$. Let the amplitude of the sinusoid be $A$; then the height of the waves is $2A$. Here
+\[\beta \approx \frac{\gamma}{4} \approx \frac{2\pi}{\lambda} A.\]
+The required quantity:
+\[2A = \frac{\lambda \gamma}{4\pi} \approx 6\text{ mm}.\]
+
+\ans{The height of the waves is 6 mm, i.e.\ of the order of a centimetre.}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Microwave optics (1.5 points)}
+\qbox{B1}{Draw the qualitative appearance of the image of the frame in the picture.}{1.0}
+First let us find out what the image of a point in a rough mirror looks like. Let us draw the case of ideal reflection.
+
+\phimg[250pt]{sfigs/img6.png}
+
+K is the position of the camera, and A is some point of the frame. Then B is the point where the reflection of this point is seen. Let us unfold the picture and understand how a ray can go taking the roughness into account.
+
+\phimg[330pt]{sfigs/img7.png}
+
+A$'$ is the point of the frame reflected in the mirror. Then the line A$'$K corresponds to ideal reflection. Consider an arbitrary ray entering the camera. Taking the deviations into account, let the ray be reflected from the point C. Let this ray, without deviations from ideal reflection, cross the plane of the camera at the point D. From similarity we get
+\[\text{DK} = 2\text{BC}.\]
+Then, taking into account $\alpha \ll 1$ and $a\ll L$, we get that the angle of deviation of the ray is
+\[\varphi \approx \frac{2\text{BC}}{L}.\]
+By the condition $\alpha \geqslant \varphi$, therefore
+\[\text{BC} \leqslant \frac{L\alpha}{2}.\]
+Thus the image of each point is a circle of radius $r = L\alpha/2$. That is, the image of the frame is a square of side $a/2$, each point of which is blurred into a circle of radius $r$.
+
+\ans{\phimg[220pt]{sfigs/img8.png}
+
+\centerline{Image in the case $r < a/4$}}
+
+\ans{\phimg[220pt]{sfigs/img9.png}
+
+\centerline{Image in the case $r \geqslant a/4$}}
+
+\qbox{B2}{For what values of $L$ can one see that the light is emitted by a frame rather than by a solid source?}{0.5}
+It can be seen that the frame is not solid in the case $r < a/4$, i.e.
+\[\frac{L\alpha}{2} < a/4.\]
+
+\ans{\[L < \frac{a}{2\alpha}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Wave optics with a preferred direction (2.5 points)}
+\qbox{C1}{Show that the following condition holds: $(\vec e_y,\vec e_i)=(\vec e_y,\vec e_f)$.\newline
+\emph{Note:} even if you have not managed to prove this relation, you may use it in all subsequent questions.}{0.5}
+Consider reflection from a region with the normal to the surface $\vec n$.
+
+\phimg[200pt]{sfigs/img10.png}
+
+\ans{The relation between the initial and final directions of the ray:
+\[\vec e_f = \vec e_i - 2\left(\vec n,\vec e_i\right)\vec n.\]
+The height of the surface does not change along $\vec e_y$, therefore . Let us take the scalar product of the equation above with $\vec e_y$, taking this fact into account:
+\[\left(\vec e_y, \vec e_i\right)=\left(\vec e_y, \vec e_f\right).\]}
+
+\qbox{C2}{Let the incident rays come from a distant source and have a fixed direction $\vec e_i$. For definiteness, assume that $(\vec e_y,\vec e_i)>0$. The observer is at the point $(X,Y,Z)$. Neglecting the size of the waves, determine the locus of the points of the surface at which a reflection will be observed. That is, find the function $y(x)$ for these points, considering the quantities $X$, $Y$, $Z$ and $k=(\vec e_y,\vec e_i)>0$ to be known. What is this locus called?}{1.0}
+Note that the angle between $\vec e_f$ and $\vec e_y$ is equal to the angle between $\vec e_i$ and $\vec e_y$. That is, the possible directions of $\vec e_f$ form a cone around $\vec e_y$.
+
+\phimg[300pt]{sfigs/img11.png}
+
+The required locus is formed by the intersection of such a cone with its vertex at the position of the observer and the water surface. Thus it is a hyperbola, since the axis of the cone is parallel to the plane of the water.
+
+\ans{The required locus is a hyperbola.}
+
+Now let us find $y(x)$ for this hyperbola.
+
+\phimg[280pt]{sfigs/img12.png}
+
+Note that
+\[\vec e_f = \frac{ \overrightarrow{\text{BA}}}{\left|\overrightarrow{\text{BA}}\right|}.\]
+Then
+\[\left(\vec e_f, \vec e_y\right) = \frac{Y-y}{\sqrt{\left(X-x\right)^2+\left(Y-y\right)^2+Z^2}} = \left(\vec e_i, \vec e_y\right) = k > 0.\]
+\[\left(Y-y\right)^2\left(1-k^2\right) = k^2\left(\left(X-x\right)^2+Z^2\right)\]
+$k>0 \Rightarrow Y-y>0$, therefore
+\[Y-y = \frac{k}{\sqrt{1-k^2}}\sqrt{\left(X-x\right)^2+Z^2}.\]
+
+\ans{\[y = Y-\frac{k}{\sqrt{1-k^2}}\sqrt{\left(X-x\right)^2+Z^2}\]}
+
+\qbox{C3}{Find the locus as in the previous question if the light source is a point source located at $(X_0,Y_0,Z_0)$ and it is known that $X=Y=0$, $X_0=Y_0=Z_0=2Z=2l$. Draw it qualitatively.}{1.0}
+Let us find $y$ for fixed $x$.
+
+\phimg[300pt]{sfigs/img13.png}
+
+A is the position of the observer, C is that of the source, A$'$ and C$'$ are their projections onto the line $x = \text{const}$, respectively, and B is the point of reflection of the ray. From the condition $\left(\vec e_y, \vec e_i\right)=\left(\vec e_y, \vec e_f\right)$ it follows that $\angle \text{ABA}' = \angle \text{CBC}'$, therefore $\triangle \text{ABA}' \sim \triangle \text{CBC}'$. From similarity we get
+\[\frac{\text{AA}'}{\text{A}'\text{B}} = \frac{\text{CC}'}{\text{C}'\text{B}}.\]
+\[\frac{\sqrt{\left(X-x\right)^2+Z^2}}{y-Y}=\frac{\sqrt{\left(X_0-x\right)^2+Z_0^2}}{Y_0-y}\]
+\[\frac{\sqrt{x^2+l^2}}{y} = \frac{\sqrt{4l^2+\left(2l-x\right)^2}}{2l-y}\]
+\[\frac{2l}{y} - 1=\frac{\sqrt{4l^2+\left(2l-x\right)^2}}{\sqrt{x^2+l^2}}\]
+
+\ans{\[y = \frac{2l}{1+\dfrac{\sqrt{4l^2+\left(2l-x\right)^2}}{\sqrt{x^2+l^2}}}\]}
+
+\ans{\phimg[300pt]{sfigs/img14.png}
+
+\centerline{Qualitative appearance of the image.}}
+
+\Needspace{10\baselineskip}
+\parthead{Part D. Take a closer look at rubbish bins, they are not so simple\ldots\ (3.5 points)}
+\qbox{D1}{Using the photograph, \textbf{estimate} the size of the lamp that illuminates the room where the picture was taken. Assume that the lamp is approximately above the rubbish bin at a height of about $2$~m; the lid of the bin is circular. Use the separate sheet with the photograph for constructions and measurements.\newline
+\emph{Note:} you may assume that the lamp is spherical, and its size means its diameter.}{1.5}
+Consider what happens in the region near the centre of the lid. Locally the bright region looks like two bright angular sectors.
+
+\par\vspace{4pt}\centerline{\includegraphics[height=140pt]{sfigs/img15.png}}\par\vspace{4pt}
+
+When considering a small region near the centre of the lid, we may assume that $\vec e_f \approx \text{const}$. For the initial direction of the rays, $\vec e_i = \vec e_{i0}+\vec \delta$, where $\vec e_{i0}$ is the direction from the centre of the lamp, and $\vec \delta$ is a small deviation due to the nonzero size of the lamp. Let us find the opening angle $\varphi$ of the bright region.
+
+\par\vspace{4pt}\centerline{\includegraphics[height=120pt]{sfigs/img16.png}}\par\vspace{4pt}
+
+The equation determining the bright region:
+\[\left(\vec e_{i0} + \vec \delta,\vec e_\varphi \right) = \left(\vec e_f,\vec e_\varphi \right).\]
+The lamp is above the rubbish bin, so we may assume $\left(\vec e_{i0},\vec e_\varphi \right) = 0$. Note that in this case $\left(\vec e_{f},\vec e_\varphi \right)$ is a small quantity of the order of $\varphi$.
+
+\par\vspace{4pt}\centerline{\includegraphics[height=150pt]{sfigs/img17.png}}\par\vspace{4pt}
+
+Note that
+\[\left(\vec e_{f},\vec e_\varphi \right) \approx \sin\theta\, \varphi;\quad \left(\vec \delta,\vec e_\varphi \right) \approx\frac{d}{2H}.\]
+It should be noted that if the direction of the rays from the centre of the lamp is slightly shifted from the vertical, this will simply shift the range of $\varphi$ a little, but the opening angle of the bright region will not change.
+
+Let us find $d$:
+\[\frac{d}{2H} \approx \sin\theta\, \varphi.\]
+\[d \approx 2H\sin\theta\,\varphi\]
+
+\phimg[220pt]{sfigs/img18.png}
+
+Note that $\theta$ can be estimated from the photograph:
+\[\cos\theta \approx \frac{D_2}{D_1} \Rightarrow \sin\theta \approx \sqrt{1 - \left(\frac{D_2}{D_1}\right)^2} \approx 0.5.\]
+Let us find $\varphi$:
+\[2\varphi \approx \frac{l}{D_1/2} \Rightarrow \varphi \approx \frac{l}{D_1} \approx 0.1.\]
+It remains to substitute $H \approx 2\text{ m}$ and obtain the answer.
+
+\ans{\[d \approx 0.2\text{ m}\]}
+
+\qbox{D2}{Find the equation of the bright region in polar coordinates in the form $f(r,\varphi)=0$ or $f_1(r,\varphi)=f_2(r,\varphi)$: the origin is at the centre of the circular structure lying in the $xy$ plane, and the point $(r\cos\varphi,r\sin\varphi,0)$ corresponds to the polar coordinates $(r,\varphi)$. The source is a point source located at $(R_1\sin\theta_1\cos\varphi_1,R_1\sin\theta_1\sin\varphi_1,R_1\cos\theta_1)$, and the observer is at $(R_2\sin\theta_2\cos\varphi_2,R_2\sin\theta_2\sin\varphi_2,R_2\cos\theta_2)$.}{1.0}
+Consider an arbitrary point C of the bright region. Denote by A and B the positions of the source and the observer, respectively.
+
+\phimg[260pt]{sfigs/img19.png}
+
+The direction vector of the irregularities:
+\[\vec e = \begin{pmatrix} -\sin\varphi \\ \cos\varphi \\ 0 \end{pmatrix}.\]
+The radius vectors of the points A, B, C:
+\[\overrightarrow{\text{OC}} = \begin{pmatrix} r\cos\varphi \\ r\sin\varphi \\ 0 \end{pmatrix};\quad \overrightarrow{\text{OA}} = \begin{pmatrix} R_1\sin\theta_1\cos\varphi_1 \\ R_1\sin\theta_1\sin\varphi_1 \\ R_1\cos\theta_1 \end{pmatrix};\quad \overrightarrow{\text{OB}} = \begin{pmatrix} R_2\sin\theta_2\cos\varphi_2 \\ R_2\sin\theta_2\sin\varphi_2 \\ R_2\cos\theta_2 \end{pmatrix}.\]
+Then
+\[\overrightarrow{\text{AC}} = \begin{pmatrix} r\cos\varphi-R_1\sin\theta_1\cos\varphi_1 \\ r\sin\varphi-R_1\sin\theta_1\sin\varphi_1 \\ -R_1\cos\theta_1 \end{pmatrix};\quad \overrightarrow{\text{CB}} = \begin{pmatrix} R_2\sin\theta_2\cos\varphi_2 -r\cos\varphi \\ R_2\sin\theta_2\sin\varphi_2-r\sin\varphi \\ R_2\cos\theta_2 \end{pmatrix}.\]
+Here
+\[\vec e_i= \frac{ \overrightarrow{\text{AC}}}{\left|\overrightarrow{\text{AC}}\right|};\quad \vec e_f= \frac{ \overrightarrow{\text{CB}}}{\left|\overrightarrow{\text{CB}}\right|}.\]
+Let us substitute the expressions obtained into the equation $\left(\vec e, \vec e_i\right)-\left(\vec e, \vec e_f\right) = 0$.
+
+\ans{\[\frac{R_1 \sin\theta_1\sin\left(\varphi -\varphi_1\right)}{\sqrt{r^2+R_1^2-2rR_1\sin\theta_1\cos\left(\varphi_1-\varphi\right)}} - \frac{R_2 \sin\theta_2\sin\left(\varphi_2 -\varphi\right)}{\sqrt{r^2+R_2^2-2rR_2\sin\theta_2\cos\left(\varphi_2-\varphi\right)}} = 0\]}
+
+\qbox{D3}{Draw the qualitative appearance of this region in the case $R_1=R_2$, $\theta_1=\theta_2\neq0$, $\varphi_1=\varphi_2+\pi$.}{1.0}
+Let us substitute $R_1 = R_2 = R$, $\theta_1=\theta_2=\theta$, $\varphi_1 = \varphi_2+\pi$ into the equation obtained above.
+\[\frac{\sin\left(\varphi_2-\varphi\right)}{\sqrt{r^2+R^2+2rR\sin\theta\cos\left(\varphi_2-\varphi\right)}}=\frac{\sin\left(\varphi_2-\varphi\right)}{\sqrt{r^2+R^2-2rR\sin\theta\cos\left(\varphi_2-\varphi\right)}}\]
+This equality holds in two cases:
+\[\sin\left(\varphi_2-\varphi\right) = 0 \quad \text{or}\quad \cos\left(\varphi_2-\varphi\right) = 0.\]
+This corresponds to two perpendicular lines with the directions $\varphi_2$ and $\varphi_2+\pi/2$.
+
+\ans{\phimg[240pt]{sfigs/img20.png}}
+
+Below is a real example of such an image, obtained on the bottom of a kettle that has the corresponding type of irregularities.
+
+\ans{\phimg[220pt]{sfigs/img21.jpg}}
+
+\Needspace{10\baselineskip}
+\parthead{Part E. Numismatic optics (2.5 points)}
+\qbox{E1}{Draw qualitatively what the photograph would look like if instead of the coin a disc with circular irregularities lay on the table. Mark in the drawing the positions of the reflections of the source from the table and from the disc and the bright region on it.}{0.7}
+The picture was taken from a great height by a camera pointing downwards $\Rightarrow$ the reflected rays are perpendicular to the disc $\Rightarrow$ the incident rays must be perpendicular to the irregularities. If the incident rays are perpendicular to the circular irregularities, then their projections onto the plane of the disc must also be perpendicular to them, i.e.\ the projections of the incident rays onto the plane of the disc are directed radially. Thus the bright region is the diameter of the disc lying on the line joining its centre and the projection of the source onto its plane.
+
+It should be noted that the reflection of the source almost coincides with its projection onto the plane of the disc, since the camera is high up.
+
+\ans{\phimg[200pt]{sfigs/img22.png}}
+
+\qbox{E2}{Find the equation of the bright region in polar coordinates in the form $f(r,\varphi)=0$ or $f_1(r,\varphi)=f_2(r,\varphi)$: the origin is at the centre of the radial structure lying in the $xy$ plane, and the point $(r\cos\varphi,r\sin\varphi,0)$ corresponds to the polar coordinates $(r,\varphi)$. The source is a point source located at $(R_1\sin\theta_1\cos\varphi_1,R_1\sin\theta_1\sin\varphi_1,R_1\cos\theta_1)$, and the observer is at $(R_2\sin\theta_2\cos\varphi_2,R_2\sin\theta_2\sin\varphi_2,R_2\cos\theta_2)$.}{1.0}
+We solve this as in question \textbf{D2.}
+
+Consider an arbitrary point C of the bright region. Denote by A and B the positions of the source and the observer, respectively.
+
+\phimg[260pt]{sfigs/img23.png}
+
+The direction vector of the irregularities:
+\[\vec e = \begin{pmatrix} \cos\varphi \\ \sin\varphi \\ 0 \end{pmatrix}.\]
+The radius vectors of the points A, B, C:
+\[\overrightarrow{\text{OC}} = \begin{pmatrix} r\cos\varphi \\ r\sin\varphi \\ 0 \end{pmatrix};\quad \overrightarrow{\text{OA}} = \begin{pmatrix} R_1\sin\theta_1\cos\varphi_1 \\ R_1\sin\theta_1\sin\varphi_1 \\ R_1\cos\theta_1 \end{pmatrix};\quad \overrightarrow{\text{OB}} = \begin{pmatrix} R_2\sin\theta_2\cos\varphi_2 \\ R_2\sin\theta_2\sin\varphi_2 \\ R_2\cos\theta_2 \end{pmatrix}.\]
+Then
+\[\overrightarrow{\text{AC}} = \begin{pmatrix} r\cos\varphi-R_1\sin\theta_1\cos\varphi_1 \\ r\sin\varphi-R_1\sin\theta_1\sin\varphi_1 \\ -R_1\cos\theta_1 \end{pmatrix};\quad \overrightarrow{\text{CB}} = \begin{pmatrix} R_2\sin\theta_2\cos\varphi_2 -r\cos\varphi \\ R_2\sin\theta_2\sin\varphi_2-r\sin\varphi \\ R_2\cos\theta_2 \end{pmatrix}.\]
+Here
+\[\vec e_i= \frac{ \overrightarrow{\text{AC}}}{\left|\overrightarrow{\text{AC}}\right|};\quad \vec e_f= \frac{ \overrightarrow{\text{CB}}}{\left|\overrightarrow{\text{CB}}\right|}.\]
+Let us substitute the expressions obtained into the equation $\left(\vec e, \vec e_i\right)-\left(\vec e, \vec e_f\right) = 0$.
+
+\ans{\[\frac{r - R_1 \sin\theta_1\cos\left(\varphi -\varphi_1\right)}{\sqrt{r^2+R_1^2-2rR_1\sin\theta_1\cos\left(\varphi_1-\varphi\right)}} - \frac{R_2 \sin\theta_2\cos\left(\varphi -\varphi_2\right)-r}{\sqrt{r^2+R_2^2-2rR_2\sin\theta_2\cos\left(\varphi_2-\varphi\right)}} = 0\]}
+
+\qbox{E3}{What is the shape of the bright region in the first photograph of this part? Draw what this photograph would look like if the radius of the coin were unlimited and the whole bright region were visible, not only the part limited by the area of the coin.}{0.8}
+\textbf{Method 1}
+
+The camera is high up and pointing downwards, so the reflected rays are perpendicular to the plane of the coin. Thus the reflected rays must be perpendicular to the irregularities, so the projections of the incident rays are also perpendicular to the irregularities, i.e.\ perpendicular to the radial direction. This result is shown in the figure below.
+
+\phimg[220pt]{sfigs/img24.png}
+
+A is the point of reflection of the ray, O is the centre of the coin, S is the projection of the light source. Note that A lies on the circle with diameter OS. Thus the photograph would show a circle with diameter OS.
+
+\textbf{Method 2}
+
+In the equation of the bright region obtained earlier, we use the fact that $\theta_2 = 0$ and $R_2 \gg r$. Then the equation reduces to
+\[r - R_1 \sin\theta_1\cos\left(\varphi -\varphi_1\right) = 0.\]
+This also corresponds to the circle with diameter OS.
+
+\ans{\phimg[200pt]{sfigs/img25.png}}
+
+\end{document}

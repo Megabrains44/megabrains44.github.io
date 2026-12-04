@@ -1,0 +1,226 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\setlist[itemize]{leftmargin=22pt, labelsep=6pt, topsep=4pt, itemsep=3pt, parsep=0pt, partopsep=0pt}
+
+\vspace*{-22.4pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Columbus's Problem}
+\end{center}
+\vspace{4pt}
+
+If a hard-boiled egg is spun fast enough on a table with its axis of symmetry horizontal, this axis rises from the horizontal position to the vertical one. Conversely, if an oblate spheroid is spun fast enough with its axis of symmetry vertical, its centre rises and its axis of symmetry rotates in the horizontal plane. In both cases the centre of mass of the body rises. In this problem you are to explain this paradoxical effect.
+
+\noindent\absfig{170pt}{168pt}{\includegraphics[width=295pt]{figs/f1.png}}
+\vspace{252pt}
+
+Consider the problem of the rotation of a rigid body with an axis of symmetry. Assume that the body touches the horizontal surface all the time. Below, use the following notation:
+\begin{itemize}
+\item $O$ --- the centre of mass of the body;
+\item $\vec\omega$ --- the angular velocity of the body in the laboratory frame;
+\item The coordinate system $Oxyz$ rotates about the vertical axis $z$ with the angular velocity of the vertical precession of the body (see the figure).
+\item The coordinate system $O123$ is chosen at each instant so that its axes coincide with the principal axes of inertia of the body, the axis 3 coincides with the axis of symmetry, and the axis 2 coincides with the $y$ axis at each instant (see the figure).
+\item The unit vectors of both coordinate systems $\vec e_x,\vec e_y,\vec e_z$ and $\vec e_1,\vec e_2,\vec e_3$ form right-handed triples;
+\item $\theta$ --- the angle between the axis 3 and the $z$ axis;
+\item $\omega'$ --- the angular velocity of rotation of the body about the axis of symmetry 3;
+\item $\vec\Omega=\Omega\vec e_z$ --- the angular velocity of precession of the body about the vertical axis. For definiteness, assume $\Omega>0$ at every instant;
+\item $\vec L$ --- the angular momentum of the body \textbf{about the centre of mass}.
+\end{itemize}
+
+\noindent In this problem you are to obtain a differential equation for the angle $\theta(t)$ and solve it, describing the effect we are interested in.
+
+\par\vspace{37.30pt}\parthead{Part A. Basic equations of motion (2.9 points)}
+\noindent The rotation of the body can be represented as a superposition of three rotations: rotation about the axis of symmetry, rotation about the $z$ axis (precession) and change of the angle $\theta$. Thus the total angular velocity of the body $\vec\omega$ is
+\[\vec\omega=\omega'\vec e_3+\dot\theta\vec e_y+\Omega\vec e_z.\]
+
+\newpage
+\par\vspace{3.00pt}\qbox{A1}{Determine the projections of the vector $\vec\omega$ onto the axes of the two coordinate systems: $Oxyz$ and $O123$. Express the answer in terms of $\omega'$, $\Omega$, $\theta$ and $\dot\theta$.}{0.6}
+
+From now on consider the principal moments of inertia of the body $I_{11}=I_{22}=I_1$, $I_{33}=I_3$ to be known.
+
+\par\vspace{-2.60pt}\qbox{A2}{Determine the projections of the vector $\vec L$ onto the axes of the two coordinate systems: $Oxyz$ and $O123$. Express the answer in terms of $I_1$, $I_3$, $\omega'$, $\Omega$, $\theta$ and $\dot\theta$.}{0.6}
+
+The friction force acting on the body is rather small, and the initial velocity of the centre of mass is zero, so we will assume that the velocity of the centre of mass of the body is vertical:
+\[\vec v_O=v\vec e_z.\]
+
+\par\vspace{10.70pt}\qbox{A3}{Determine the velocity $v$ of the centre of mass of the body. Express the answer in terms of $\dot\theta$ and $\dfrac{\mathrm dh}{\mathrm d\theta}$.}{0.2}
+
+Let $P$ be the point of the body touching the table at the given instant, $\vec R$ the radius vector of the point $P$ relative to the origin $O$, $\vec v_P$ the velocity of the point $P$, and $h(\theta)$ the height of the centre of mass $O$ above the table, which depends on the angle $\theta$ (see the figure).
+
+\par\vspace{2.80pt}\qbox{A4}{Show that the vector $\vec R$ has the form
+\[\vec R=\frac{\mathrm dh}{\mathrm d\theta}\vec e_x-h(\theta)\vec e_z.\]
+\textbf{If you have not managed to do this question, you may use the expression for $\vec R$ without proof.}}{1.0}
+
+\par\vspace{9.30pt}\qbox{A5}{Determine the projections of the vector $\vec v_P$ onto the axes of the coordinate system $Oxyz$. Express the answer in terms of $\omega'$, $\Omega$, $\theta$, $\dot\theta$, $h(\theta)$ and $\dfrac{\mathrm dh}{\mathrm d\theta}$.}{0.5}
+
+\par\vspace{10.10pt}\parthead{Part B. Gyroscopic balance condition and Jellett's constant (3.8 points)}
+\noindent Let us represent the angular momentum of the body $\vec L$, the friction force $\vec F$, the velocity of the contact point $\vec v_P$ and the normal reaction force of the support $\vec N$ as follows:
+\begin{gather*}
+\vec L=L_x\vec e_x+L_y\vec e_y+L_z\vec e_z;\\[8pt]
+\vec F=F_x\vec e_x+F_y\vec e_y;\\[8pt]
+\vec v_P=v_{Px}\vec e_x+v_{Py}\vec e_y;\\[8pt]
+\vec N=N\vec e_z.
+\end{gather*}
+
+\par\vspace{49.30pt}\qbox{B1}{Determine the projections of the vector $\dot{\vec L}$ onto the axes of the rotating coordinate system $Oxyz$. Express the answer in terms of $L_x$, $L_y$, $L_z$, $\dot L_x$, $\dot L_y$, $\dot L_z$ and $\Omega$.}{0.5}
+
+\par\vspace{-0.90pt}\qbox{B2}{Write down the basic equation of the dynamics of rotational motion about the centre of mass in projections onto the axes of the coordinate system $Oxyz$. Give three equations as the answer. Express the answer in terms of $L_x$, $L_y$, $L_z$, $\dot L_x$, $\dot L_y$, $\dot L_z$, $\Omega$, $N$, $F_x$, $F_y$, $h(\theta)$ and $\dfrac{\mathrm dh}{\mathrm d\theta}$.}{0.7}
+
+\newpage
+\noindent Because of the fast rotation we will assume that the projection of the velocity of the contact point $P$ onto the $x$ axis can be neglected. Then this velocity is directed along the $y$ axis, i.e.\ $\vec v_P=v_P\vec e_y$, and the sliding friction force has the form $\vec F=F\vec e_y$. The contribution of the moment of the force $N$ to the basic equation of the dynamics of rotational motion can be neglected. In addition, the body rotates fast enough, and the following inequalities hold:
+\[|\dot\theta|\ll\Omega;\qquad I_1|\ddot\theta|\ll|I_3-I_1|\Omega^2.\]
+
+\par\vspace{-8.10pt}\qbox{B3}{Taking into account the approximations described above, simplify the basic equation of the dynamics of rotational motion in projection onto the $y$ axis and express from it the angular velocity $\omega'$ of rotation of the body about the axis of symmetry. Express the answer in terms of $I_1$, $I_3$, $\Omega$ and $\theta$.\newline
+The expression you have obtained is called \emph{the gyroscopic balance condition}.}{0.5}
+
+From now on the gyroscopic balance condition holds throughout the problem. It allows the expressions for the projections of the angular momentum and of the velocity of the point $P$ to be simplified considerably.
+
+\par\vspace{-2.40pt}\qbox{B4}{Determine the projections $L_x$ and $L_z$ of the angular momentum onto the $x$ and $z$ axes, respectively. Express the answers in terms of $I_1$ and $\Omega$.}{0.6}
+
+\par\vspace{-4.20pt}\qbox{B5}{Using the expressions obtained for the projections of the angular momentum, simplify the basic equation of the dynamics of rotational motion in projections onto the $x$ and $z$ axes. Give two equations as the answer. Express the answer in terms of $I_1$, $\Omega$, $F$, $\dfrac{\mathrm dh}{\mathrm d\theta}$, $h$, $\dot\Omega$ and $\dot\theta$.}{0.4}
+
+\par\vspace{1.30pt}\qbox{B6}{Show that the quantity $J=-\left(\vec L\cdot\vec R\right)$ is equal to
+\[J=I_1\Omega h.\]
+\textbf{If you have not managed to do this question, you may use the expression for $J$ without proof.}}{0.4}
+
+\par\vspace{15.60pt}\qbox{B7}{Using the equations obtained in question \textbf{B5}, show that the quantity $J$ remains constant. It is called \emph{Jellett's constant}.\newline
+\textbf{If you do not manage to solve this question, you may use this fact without proof in what follows.}}{0.7}
+
+\par\vspace{19.00pt}\parthead{Part C. The body stood up (3.3 points)}
+
+\par\vspace{2.00pt}\qbox{C1}{Show that the time derivative of the angle $\theta$ has the form
+\[\dot\theta=-\frac{Fh^2(\theta)}{J}.\]}{0.5}
+
+Let us approximate the egg by a homogeneous ellipsoid of mass $M$ with semi-axes $a$ and $b$ ($a$ is the major semi-axis, directed along the axis of symmetry).
+
+Then the principal moments of inertia of the body and the dependence $h(\theta)$ are given by
+\begin{gather*}
+I_1=\frac{M(a^2+b^2)}{5};\qquad I_3=\frac{2Mb^2}{5};\\
+h(\theta)=\sqrt{a^2\cos^2\theta+b^2\sin^2\theta}.
+\end{gather*}
+
+From now on assume that the friction between the egg and the table is dry. The coefficient of friction between the table and the egg is $\mu$.
+
+Also assume the rotation not to be too fast, so take the normal reaction force from the table to be $N\approx Mg$; the gyroscopic balance equation still holds.
+
+\newpage
+\par\vspace{3.00pt}\qbox{C2}{Determine the friction force $F$. Express the answer in terms of $\mu$, $M$, $g$, $v_P$ and $|v_P|$.}{0.1}
+
+\par\vspace{0.60pt}\qbox{C3}{Show that the velocity of the point $P$ can be written as
+\[v_P=-K\frac{\sin2\theta}{h^2(\theta)},\]
+and obtain an expression for $K$. Express the answer in terms of $a$, $b$, $M$ and $J$.}{1.0}
+
+\par\vspace{5.20pt}\qbox{C4}{Obtain the dependence of $\tan\theta$ on time $t$. Express the answer in terms of $M$, $g$, $a$, $b$, $\mu$, $J$ and the constant of integration $t_0$.\newline
+\emph{Note:} The substitution $\xi=\tan\theta$ may be useful for evaluating the integral obtained.}{0.6}
+
+\par\vspace{2.80pt}\qbox{C5}{Let the egg be horizontal at the instant $t=0$, i.e.\ $\theta(0)=\dfrac{\pi}{2}$. Determine the time $\Delta t$ after the start of the motion after which its axis of symmetry becomes vertical. Express the answer in terms of $M$, $g$, $a$, $b$, $\mu$ and $J$.}{0.3}
+
+\par\vspace{-1.00pt}\qbox{C6}{Will the centre of mass of a go stone rise if it is spun about its vertical axis of symmetry?\newline
+A go stone is an oblate ellipsoid with $a<b$.}{0.2}
+
+The experimenter Gluck cooked an egg for breakfast; its mass is $M=60$~g and its semi-axes are $a=2.5$~cm and $b=2.0$~cm. At the instant $t=0$ the egg was placed on the table with its axis of symmetry horizontal and spun with the angular velocity $\Omega_0=125$~rad/s. Consider it known that $\omega'(t=0)=0$, i.e.\ the egg is not spun about its own axis. Take the coefficient of friction between the egg and the table to be $\mu=0.1$. The acceleration of free fall is $g=9.8~\mathrm{m/s^2}$.
+
+\par\vspace{12.60pt}\qbox{C7}{Determine the time $\Delta t$ after the start of the motion after which the axis of symmetry of the egg becomes vertical.}{0.6}
+
+\end{document}

@@ -1,0 +1,353 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Electrode--Electrolyte Interface}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Preliminary measurements.}
+\qbox{A1}{Measure the inner diameter of the syringe $D_0$ and the distance $L_0$ between the $0$ ml and $20$ ml marks.}{0.02}
+\ans{$L_0 = 65~\text{mm}$}
+
+\ans{$D_{0}$ can be determined by dividing $20~\text{ml}$ by $L_0$
+
+$D_{0}= 20~\text{mm}$}
+
+\qbox{A2}{Measure the resistance $R$ corresponding to the syringe positions $V=2,4,\ldots,20$ ml.}{0.4}
+\qbox{A3}{Plot the graph of $R$ versus $V$. Draw the best-fit straight line $R=R_1+\alpha_1V$. Calculate the values of the parameters $R_1$ and $\alpha_1$.}{0.4}
+\phimg[375pt]{sfigs/img1.png}
+
+\ans{$R_1 = 4.3~\Omega$}
+
+\ans{$\alpha_1 = 1.15 ~ \frac{\Omega}{\text{cm}^3}$}
+
+\parthead{Part B. Bulk effects.}
+\qbox{B1}{For each of the prepared solutions, carry out a series of 4 measurements of $R$ versus $V$.}{0.8}
+\phimg[375pt]{sfigs/img2.png}
+
+\qbox{B2}{Using the least-squares method, calculate the parameters $R_1$ and $\alpha_1$ for each of the solutions by analogy with question \textbf{A3}. Present the results in a table.}{0.12}
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|}\hline
+c & 0.07 & 0.1 & 0.13 & 0.16 & 0.19 \\ \hline
+$\alpha_1,~\frac{\Omega}{\text{cm}^3}$ & 1.15 & 0.80 & 0.66 & 0.58 & 0.56 \\ \hline
+$R_1,~\Omega$ & 4.3 & 5.0 & 4.9 & 4.5 & 3.7 \\ \hline
+\end{tabular}\end{center}
+
+\qbox{B3}{A constant external field $E$ is created in the medium. What is the steady-state velocity $v_\text{st}$ of the particle? Express the answer in terms of $E$, $k$, $q$.}{0.06}
+We write Newton's second law:
+
+\[ Eq = kv_\text{st} \]
+
+\ans{\[ v_\text{st} = \frac{Eq}{k} \]}
+
+\qbox{B4}{What is the steady-state current $I$ if a potential difference $U$ is applied to the electrodes? Neglect any surface effects (for example, the contact potential difference and the contact resistance). Express the answer in terms of $n$, $S$, $L$, $e$, $k_{\mathrm{Na}^+}$, $k_{\mathrm{Cl}^-}$ and $U$.}{0.15}
+By definition $I = \frac{dq}{dt}$; a flow of cross-sectional area $S$ of particles with charge $q$ moving with constant velocity $v$ produces the current
+
+\[ I = \frac{dq}{dt}= nvSq  \tag{1}\]
+
+In our case the current is the sum of two flows of ions. The ion concentrations are equal by the condition of electroneutrality:
+
+\[ I = nSe \frac{Ee}{k_{\rm Na^+}} + nSe \frac{Ee}{k_{\rm Cl^-}}.\]
+
+The field $E$ is expressed through the potential difference as $U/L$.
+
+\ans{\[ I = \frac{nSe^2U}{L} \left( \frac{1}{k_{\rm Na^+}}+\frac{1}{k_{\rm Cl^-}} \right)\]}
+
+\qbox{B5}{Let a potential difference $U(t)=U\cos\omega t$ be applied to the bases. How will the current $I(t)$ depend on time? Again neglect any surface effects. Express the answer in terms of $n,S,L,e,\omega,m_{\mathrm{Na}^+},m_{\mathrm{Cl}^-},k_{\mathrm{Na}^+},k_{\mathrm{Cl}^-},U$ and $t$.}{0.65}
+We solve the problem by the method of complex amplitudes:
+
+\[ U \cos \omega t = \mathfrak{Re} \, U e^{i \omega t}. \] 
+
+Then the complex electric field $E$ inside the medium is
+
+\[ \tilde{E} = \frac{U}{L} e^{i \omega t}. \]
+
+We write Newton's second law for a particle in the alternating field $Ee^{i\omega t}$:
+
+\[ m\dot{v} + kv = Eq e^{i \omega t}.\]
+
+The eigensolutions decay exponentially, so we are interested only in the particular solution of the form $v=\tilde{B} e^{i \omega t}$:
+
+\[ i\omega m \tilde{B} + k\tilde{B} = Eq \quad \Rightarrow \quad \tilde{B} = \frac{Eq}{i \omega m + k} = \frac{Eq}{k} \frac{1}{1 + i\omega\frac{m}{k}} = \frac{Eq}{k} \frac{1}{\sqrt{1+\frac{\omega^2 m^2}{k^2} }}e^{-i\arctan \frac{\omega m}{k}}.\]
+
+We calculate the complex current $\tilde{I}$ using equation (1):
+
+\[ \tilde{I} = \frac{nSe^2 U}{Lk_{\rm Na^+}} \frac{1}{\sqrt{1+\frac{\omega^2 m_{\rm Na^+}^2}{k_{\rm Na^+}^2} }} e^{-i\arctan \frac{\omega m_{\rm Na^+}}{k_{\rm Na^+}} +i \omega t} + \frac{nSe^2 U}{Lk_{\rm Cl^-}} \frac{1}{\sqrt{1+\frac{\omega^2 m_{\rm Cl^-}^2}{k_{\rm Cl^-}^2} }} e^{-i\arctan \frac{\omega m_{\rm Cl^-}}{k_{\rm Cl^-}}+i \omega t}\]
+
+We pass from the complex current by taking the real part.
+
+\ans{\[ I = \frac{nSe^2 U}{Lk_{\rm Na^+}} \frac{1}{\sqrt{1+\frac{\omega^2 m_{\rm Na^+}^2}{k_{\rm Na^+}^2} }} \cos \left( -\arctan \frac{\omega m_{\rm Na^+}}{k_{\rm Na^+}} +\omega t \right) +
+ \frac{nSe^2 U}{Lk_{\rm Cl^-}} \frac{1}{\sqrt{1+\frac{\omega^2 m_{\rm Cl^-}^2}{k_{\rm Cl^-}^2} }} \cos \left( -\arctan \frac{\omega m_{\rm Cl^-}}{k_{\rm Cl^-}} +\omega t \right) \]}
+
+\qbox{B6}{Now take the surface effects into account in the form of a resistor $R_\text{s}$ connected in series with the solution. Write the formula for the impedance $\tilde{Z}(\omega)$ of the system consisting of the $\mathrm{NaCl}$ solution and the vessel. Express the answer in terms of $n,S,L,e,m_{\mathrm{Na}^+},m_{\mathrm{Cl}^-},\omega,k_{\mathrm{Na}^+},k_{\mathrm{Cl}^-}$ and $R_\text{s}$.}{0.25}
+The impedance of one kind of ions obviously follows from the equations already obtained:
+
+\[ \tilde{Z} = \frac{Lk}{nSq^2}  \left( 1+  i \omega \frac{m}{k} \right),\]
+
+the currents add up at equal voltages, so the impedances of $\rm Na^+$ and $\rm Cl^-$ are ``connected in parallel, and the resistor $R_\text{s}$ is connected in series with them.
+
+\ans{\[ \tilde{Z}(\omega) = R_\text{s} + \frac{\frac{k_{\rm Na^+}L}{nSe^2} \left(1 +  \frac{i \omega m_{\rm Na^+}}{k_{\rm Na^+}} \right) \cdot \frac{k_{\rm Cl^-}L}{nSe^2} \left(1 +  \frac{i \omega m_{\rm Cl^-}}{k_{\rm Cl^-}} \right)}
+ {\frac{k_{\rm Na^+}L}{nSe^2} \left(1 +  \frac{i \omega m_{\rm Na^+}}{k_{\rm Na^+}} \right) + \frac{k_{\rm Cl^-}L}{nSe^2} \left(1 +  \frac{i \omega m_{\rm Cl^-}}{k_{\rm Cl^-}} \right)}\]}
+
+\qbox{B7}{What is the theoretical impedance $\tilde{Z}$ of the system if the phase difference between the voltage is negligibly small? Express the answer in terms of $n,S,L,e,k_{\mathrm{Na}^+},k_{\mathrm{Cl}^-}$ and $R_\text{s}$.}{0.1}
+If the phase difference is negligibly small, the imaginary parts can be neglected, and the behaviour of the system corresponds to its behaviour at constant voltage.
+
+\ans{\[ \tilde{Z} = R_\text{s} + \frac{L}{nSe^2} \frac{k_{\rm Na^+} \cdot k_{\rm Cl^-}}{k_{\rm Na^+} + k_{\rm Cl^-}} \]}
+
+\qbox{B8}{Using the linearized graph of $\alpha_1$ versus $c$, obtain the value of $\alpha$.}{0.4}
+\phimg[375pt]{sfigs/img3.png}
+
+\ans{\[ \alpha_1 = \frac{dZ}{dL} \cdot \frac{1}{S} \propto \frac{k}{n} \propto n^{\alpha -1} \]
+
+From the graph, $\alpha_1 = 0.3$.}
+
+\qbox{B9}{Obtain the theoretical dependence $|\tilde{Z}|^2(\omega)$ in the approximation $\omega m_{\mathrm{Na}^+}\gg k_{\mathrm{Na}^+}$, $\omega m_{\mathrm{Cl}^-}\gg k_{\mathrm{Cl}^-}$. Express the answer in terms of $n,S,L,e,m_{\mathrm{Na}^+},m_{\mathrm{Cl}^-},\omega,k_{\mathrm{Na}^+},k_{\mathrm{Cl}^-}$ and $R_\text{s}$.}{0.4}
+We simplify the formula for the impedance from \textbf{B6}:
+
+\[ \tilde{Z} = R_\text{s} + \frac{L}{nSe^2} \frac{(k_{\rm Na^+} + i \omega m_{\rm Na^+})(k_{\rm Cl^-} + i \omega m_{\rm Cl^-})}{(k_{\rm Na^+} + k_{\rm Cl^-}) + i \omega (m_{\rm Na^+}+m_{\rm Cl^-})} \]
+
+The first approximation is made when multiplying out:
+
+\[ \tilde{Z} = R_\text{s} + \frac{L}{nSe^2} \frac{
+ -\omega^2 m_{\rm Na^+} m_{\rm Cl^-}+ i \omega( m_{\rm Na^+}k_{\rm Cl^-} +m_{\rm Cl^-}k_{\rm Na^+})
+ }{(k_{\rm Na^+} + k_{\rm Cl^-}) + i \omega (m_{\rm Na^+}+m_{\rm Cl^-})} \]
+
+We multiply the numerator and the denominator by the complex conjugate of the denominator and again neglect small terms:
+
+\[ \begin{gathered}\tilde{Z} = R_\text{s} + \frac{L}{nSe^2}\,\frac{1}{\omega ^2(m_{\rm Na^+}+m_{\rm Cl^-})^2}\Bigl(
+ - \omega^2 m_{\rm Na^+} m_{\rm Cl^-} (k_{\rm Na^+} + k_{\rm Cl^-})+ i\omega^3 m_{\rm Na^+}  m_{\rm Cl^-} (  m_{\rm Na^+} + m_{\rm Cl^-}) \\ + \omega^2 ( m_{\rm Na^+}k_{\rm Cl^-} +m_{\rm Cl^-}k_{\rm Na^+}) (m_{\rm Na^+} + m_{\rm Cl^-})\Bigr)\end{gathered}\]
+
+\ans{\[ |\tilde{Z}|^2 = \left( R_\text{s} + \frac{L}{nSe^2} \frac{m_{\rm Na^+}^2 k_{\rm Cl^-} + m_{\rm Cl^+}^2 k_{\rm Na^+} }{(m_{\rm Na^+} + m_{\rm Cl^-})^2} \right)^2 + \omega^2 \left( \frac{L}{nSe^2} \frac{m_{\rm Na^+} m_{\rm Cl^-}}{m_{\rm Na^+} + m_{\rm Cl^-}} \right)^2 \]}
+
+\qbox{B10}{For the solution with salt concentration $c\approx0.20$, measure the impedance modulus $|Z|$ as a function of the frequency $f$. The series must consist of at least 7 different values of $f$ in the range $500~\text{kHz}\le f\le10~\text{MHz}$.}{0.35}
+\qbox{B11}{Plot the linearized graph of $|Z|$ versus $f$. From the graph determine the experimental value $\mu_\text{eff}=\frac{\mu_\mathrm{Na}\cdot\mu_\mathrm{Cl}}{\mu_\mathrm{Na}+\mu_\mathrm{Cl}}$.}{0.5}
+According to the last theoretical question, the graph of $|\tilde{Z}|^2$ versus $f^2$ is linear.
+
+\phimg[375pt]{sfigs/img4.png}
+
+\ans{From the graph the slope equals $61\cdot 10^{-12}~\frac{\Omega^2}{\text{Hz}^2}$, and from theory it equals $\left( \frac{2\pi L m_\text{eff}}{nSe^2}\right)^2$.
+
+$\mu_\text{eff} = 170 \cdot 10^{5}~\frac{\text{kg}}{\text{mol}}$}
+
+\qbox{B12}{Determine $N$ from your experimental data.}{0.15}
+We write the formula based on the model described in the problem:
+
+\[ \mu_\text{eff} = \frac{(\mu_{\rm Na}+ N \mu_{\rm H_2 O})\cdot (\mu_{\rm Cl}+ N \mu_{\rm H_2 O})}{\mu_{\rm Na}+ N \mu_{\rm H_2 O} + \mu_{\rm Cl}+ N \mu_{\rm H_2 O}}\]
+
+We transform it into a quadratic equation in $N$:
+
+\[ N^2 + N \left( \frac{\mu_{\rm Na}+\mu_{\rm Cl}- 2 \mu_\text{eff} }{\mu_{\rm H_2O}} \right) + \frac{\mu_{\rm Na}\mu_{\rm Cl} - \mu_\text{eff} (\mu_{\rm Na} + \mu_{\rm Cl})}{\mu_{\rm H_2O}^2}=0\]
+
+Since $\mu_\text{eff}$ is very large, in fact $N=\frac{2\mu_\text{eff}}{\mu_{\rm H_2O}}=1.8\cdot 10^{7}$.
+
+One can conclude that the measured inductance is in no way related to the theoretically considered effect. Meanwhile, the inductance of a current loop of radius $10~\text{cm}$ can be estimated as $10^{-6}~\text{H}$, which is of the same order as the square root of the slope.
+
+\ans{\[ N=1.8\cdot 10^{7} \]}
+
+\parthead{Part C. Surface effects.}
+\qbox{C1}{In the frequency range $5~\text{Hz}\le f\le1~\text{kHz}$, measure the impedance modulus of the syringe $|\tilde{Z}|$ and the time $\Delta t$ by which the current peak leads the voltage peak. Make at least 15 measurements.}{1.5}
+\qbox{C2}{Based on your data, plot the Nyquist diagram $\Im\tilde{Z}_\text{s}$ versus $\Re\tilde{Z}_\text{s}$ for the surface effects. Indicate on the diagram with an arrow the direction of transition from point to point corresponding to increasing $\omega$.}{0.6}
+\phimg[375pt]{sfigs/img5.png}
+
+\qbox{C3}{Sketch qualitatively the Nyquist diagram for a parallel-plate capacitor.}{0.1}
+\ans{\phimg[200pt]{sfigs/img6.png}}
+
+\qbox{C4}{Write the expressions for $C_l$ and $R_l$ in terms of $r$, $\sigma$, $\rho$ and $\xi$.}{0.2}
+\ans{The capacitance $C_l$ is the capacitance of a unit length of the surface of the cylinder, therefore \[C_l=2\pi r \sigma.\]
+
+The resistance $R_l$ is the resistance of a unit length of the water around one cylinder, therefore $R_l = \rho / S_1$, where $S_1$ is the area of water belonging to one cylinder, therefore
+
+\[ R_l = \frac{\rho}{\frac{1}{\xi}-\pi r^2}. \]}
+
+\qbox{C5}{Write the complex current $\tilde{I}(x)$ in terms of the derivative of the complex potential $\frac{d\tilde{\varphi}(x)}{dx}$ and $R_l$.}{0.1}
+We write the voltage drop across a unit length of the conductor:
+
+\[ -R_ldx \, \tilde{I}  = \tilde{\varphi}(x+dx) - \tilde{\varphi}(x)  \]
+
+\ans{\[ \tilde{I}(x) = -\frac{1}{R_l}\frac{d\tilde{\varphi}(x)}{dx} \]}
+
+\qbox{C6}{Relate the derivative of the complex current $\frac{d\tilde{I}(x)}{dx}$ and the complex potential $\tilde{\varphi}(x)$ through $C_l$.}{0.1}
+The current through a unit length of the capacitor:
+
+\[ \frac{\tilde{I}(x+dx) - \tilde{I}(x)}{i\omega C_l dx} = -\tilde{\varphi} (x) \]
+
+\ans{\[ \frac{d \tilde{I}(x)}{d x} = -i \omega C_l \tilde{\varphi}(x) \]}
+
+\qbox{C7}{Show that $\tilde{I}(0)=0$.}{0.2}
+If the current were non-zero, it would flow through an infinitesimally small capacitance, so $\varphi(0) \to \infty$.
+
+\qbox{C8}{Solve the system of differential equations obtained in questions \textbf{C5} and \textbf{C6} and obtain the impedance $\tilde{Z}_\text{cyl}(\omega)$ of one cylinder and the electrolyte surrounding it. Neglect the capacitance of the base of the cylinder and the capacitance of the flat surface on which the cylinders stand. Express the answer in terms of $C_l,R_l,l$ and $\omega$.}{1.25}
+We obtain a differential equation for $\tilde{\varphi}(x)$:
+
+\[ \tilde{\varphi}'' - i \omega C_l R_l \tilde{\varphi} = 0 \]
+
+This is a homogeneous linear second-order differential equation. We find the eigenvalues:
+
+\[ \lambda^2 = i \omega C_l R_l. \]
+
+\[ \lambda_1 = e^{\frac{i \frac{\pi}{2}}{2}} \sqrt{\omega C_l R_l} = (1+i) \sqrt{\frac{\omega R_l C_l}{2}} \]
+
+\[ \lambda_2 = e^{\frac{i \frac{\pi}{2}+2\pi i}{2}} \sqrt{\omega C_l R_l} = -(1+i) \sqrt{\frac{\omega R_l C_l}{2}} \]
+
+Let us denote $\sqrt{\frac{\omega C_l R_l}{2}}$ by $\zeta$. Then
+
+\[ \tilde{\varphi}(x) = A e^{i \zeta x} e^{\zeta x} + B e^{-i \zeta x} e^{-\zeta x}.\]
+
+Boundary conditions: $\tilde{\varphi}(l)=Ue^{i \omega t}$, $\tilde{\varphi}'(0) = 0$.
+
+\[ \tilde{\varphi}'(0) = A(1+i) \zeta - B(1+i)\zeta = 0 \quad \Rightarrow \quad B = A,\]
+
+\[ \tilde{\varphi}(l) = A \left( e^{i \zeta l} e^{\zeta l} + e^{-i \zeta l} e^{-\zeta l} \right) = 2A \cosh(\zeta l + i \zeta l) = U e^{i \omega t} \]
+
+As a result, the solution for the potential is
+
+\[ \tilde{\varphi}(x) = U e^{i \omega t} \frac{ \cosh(\zeta x+i \zeta x)}{\cosh(\zeta l+ i \zeta l)}\]
+
+We find the current $\tilde{I}(l)$:
+
+\[ \tilde{I}(l) = -\frac{1}{R_l} \tilde{\varphi}'(l) = -U e^{i \omega t} \frac{\zeta (1+i)}{R_l} \tanh(\zeta l+ i \zeta l), \]
+
+and then the impedance (the minus sign arises from matching the positive direction of the current and the decrease of the impedance):
+
+\[\tilde{Z}_\text{cyl} = \frac{\tilde{\varphi}(l)}{-\tilde{I}(l)}= \frac{R_l}{\zeta (1+i) \tanh (\zeta l + i \zeta l) } = \sqrt{\frac{R_l}{2\omega C_l}} \frac{1-i}{\tanh \left( (1+i) \sqrt{\frac{\omega C_l R_l}{2}} l \right)} \]
+
+We expand $\tanh$:
+
+\[\tilde{Z}_\text{cyl} = \sqrt{\frac{R_l}{\omega C_l}} \frac{1 - i\tanh \sqrt{\frac{\omega C_l R_l}{2}} l \cdot \tan \sqrt{\frac{\omega C_l R_l}{2}} l}{\tanh \sqrt{\frac{\omega C_l R_l}{2}} l - i\tan \sqrt{\frac{\omega C_l R_l}{2}} l}  e^{-i\pi/4}. \]
+
+\ans{\[\tilde{Z}_\text{cyl} = \sqrt{\frac{R_l}{\omega C_l}} \frac{1 + i\tanh \sqrt{\frac{\omega C_l R_l}{2}} l \cdot \tan \sqrt{\frac{\omega C_l R_l}{2}} l}
+ {\tanh \sqrt{\frac{\omega C_l R_l}{2}} l + i\tan \sqrt{\frac{\omega C_l R_l}{2}} l}  e^{-i\pi/4}. \]}
+
+\qbox{C9}{Obtain the impedance $\tilde{Z}_\text{cyl}(\omega)$ in the approximation $\sqrt{\omega C_lR_ll^2}\gg1$. Express the answer in terms of $C_l,R_l,l$ and $\omega$. The following theoretical questions are also solved in this approximation.}{0.2}
+We multiply the numerator and the denominator by $\cosh \zeta l \cdot \cos \zeta l$:
+
+\[\tilde{Z}_\text{cyl} = \sqrt{\frac{R_l}{\omega C_l}}
+ \frac{\cosh \zeta l \cos \zeta l + i \sin \zeta l \sinh \zeta l}
+ {\cos \zeta l \sinh \zeta l + i \cosh \zeta l \sin \zeta l}
+  e^{-i\pi/4}, \]
+
+for $\zeta l \gg 1$ the hyperbolic functions $\sinh \zeta l$ and $\cosh \zeta l$ are equal to the exponential $\frac{e^{\zeta l}}{2}$, therefore
+
+\[ \tilde{Z}_\text{cyl} \simeq \sqrt{\frac{R_l}{\omega C_l}} \frac{\cos \zeta l e^{\zeta l} + i \sin \zeta l e^{\zeta l}}{\cos \zeta l e^{\zeta l} + i \sin \zeta l e^{\zeta l}}e^{-i\pi/4} =  \sqrt{\frac{R_l}{\omega C_l}}e^{-i\pi/4} \]
+
+\ans{\[ \tilde{Z}_\text{cyl} =  \sqrt{\frac{R_l}{\omega C_l}}e^{-i\pi/4} \]}
+
+\qbox{C10}{What is the impedance $\tilde{Z}_\text{s}(\omega)$ of one surface of the cylinder in contact with the electrolyte? The area of the surface is $S$. Express the answer in terms of $r,\sigma,\rho,\xi,S$ and $\omega$.\\
+Sketch qualitatively the Nyquist diagram of $\tilde{Z}_\text{s}(\omega)$. The theoretical and experimental Nyquist diagrams should coincide in shape, but some of their characteristics may differ slightly.}{0.2}
+We combine the results of the previous questions.
+
+\[ \tilde{Z}_\text{s} = \frac{1}{\xi S}
+ \sqrt{
+ \frac{\rho}{2\pi r \sigma \omega \left(\frac{1}{\xi} - \pi r^2 \right)}
+ } e^{-i\pi/4}\]
+
+\phimg[200pt]{sfigs/img7.png}
+
+\qbox{C11}{Plot the linearized graph of $|\tilde{Z}_\text{s}|$ versus $\omega$.}{0.7}
+\phimg[375pt]{sfigs/img8.png}
+
+\qbox{C12}{Determine $\sigma$.}{0.1}
+\ans{$\sigma_0 = 6.9~\frac{\mu\text{F}}{\text{cm}^2}$}
+
+
+\end{document}

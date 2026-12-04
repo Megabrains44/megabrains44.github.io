@@ -1,0 +1,287 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\newcommand{\F}[4]{\absfig{#1pt}{#2pt}{\includegraphics[width=#4pt]{figs/#3}}}
+\newcommand{\G}[3]{\absfig{#1pt}{#2pt}{\includegraphics{figs/#3}}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+
+\vspace*{-22.4pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Electrode--Electrolyte Interface}
+\end{center}
+\vspace{-4.5pt}
+
+Electrolytes are substances that conduct electric current owing to their dissociation into ions. Their electrical conductivity is due to the mobility of positively and negatively charged ions. A system consisting of a container with an electrolyte and a solid membrane immersed in it is called an electrode--electrolyte interface. Such a system has unique electrical properties that are widely used in the creation of lithium-ion batteries and ionistors (supercapacitors). In this problem we will consider the basic properties of the electrode--electrolyte interface. The electrolyte will be a solution of table salt $\mathrm{NaCl}$ in water. Throughout the problem we will treat this solution as a suspension of $\mathrm{Na}^+$ and $\mathrm{Cl}^-$ ions in a liquid dielectric. The membrane in this problem is the surface of the steel plunger and of the nozzle of the syringe; throughout the problem the steel will be considered an ideal conductor whose conductivity is much greater than the conductivity of the electrolyte. The following constants may be useful for solving the problem:
+
+\vspace{5pt}
+\hspace*{15pt}{\renewcommand{\arraystretch}{1.03}\begin{tabular}{|p{142.8pt}|p{142.8pt}|}\hline
+Elementary charge & $e=1.602\cdot10^{-19}$ C \\ \hline
+Avogadro's number & $N_A=6.02\cdot10^{23}$ \\ \hline
+Molar mass of $\mathrm{Na}$ & $\mu_\mathrm{Na}=23.0$ g/mol \\ \hline
+Molar mass of $\mathrm{Cl}$ & $\mu_\mathrm{Cl}=35.4$ g/mol \\ \hline
+Molar mass of $\mathrm{H}$ & $\mu_\mathrm{H}=1.0$ g/mol \\ \hline
+Molar mass of $\mathrm{O}$ & $\mu_\mathrm{O}=16.0$ g/mol \\ \hline
+\end{tabular}}
+
+\vspace{4pt}
+\emph{Attention!} No error estimation is required in this problem.\\
+\emph{Attention!} Use the individual lamp to illuminate your workplace.\\
+\emph{Equipment:}
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=4pt, itemsep=4.0pt, parsep=0pt]
+\item Steel syringe.
+\item Two crocodile--crocodile leads.
+\item Generator with a generator lead.
+\item Oscilloscope with two oscilloscope leads.
+\item Three plastic containers.
+\item Disposable spoon
+\item Plastic syringe for preparing solutions
+\item Resistor $R_0=22.0$ $\Omega$.
+\item $1$ L of water for preparing solutions (\textbf{not} drinking water); the bottles are marked with a blue cross.
+\item $150$ g of salt in a container
+\item Scales.
+\item Ruler (from the equipment of problem E2).
+\end{enumerate}\F{115}{541}{f1.jpg}{368}
+
+\newpage
+\vspace*{-22pt}
+\par\vspace{0.00pt}\parthead{Part A. Preliminary measurements.}
+\par\vspace{-4.00pt}\qbox{A1}{Measure the inner diameter of the syringe $D_0$ and the distance $L_0$ between the $0$ ml and $20$ ml marks.}{0.02}
+
+Throughout the problem we will denote the concentration of the salt solution in water by the dimensionless quantity $c=\cfrac{m_\text{salt}}{m_\text{water}}$, where $m_\text{water}$ is the mass of the pure water initially taken, and $m_\text{salt}$ is the mass of the salt powder added to the pure water to obtain the solution.
+
+Prepare a salt solution with concentration $c\approx0.07$ and draw it into the syringe; to avoid the formation of extra bubbles inside the syringe, move the plunger slowly. During the measurements keep the syringe in a fixed position (e.g.\ standing on the foot of the plunger) so that the configuration of the bubbles, which form one way or another, is the same.\F{136}{215}{f2.jpg}{326}
+
+\vspace{266pt}
+\noindent Bubbles in the solution inside the syringe, which formed because the plunger was moved too fast.\F{136}{508}{f3.jpg}{326}
+
+\vspace{277pt}
+\centerline{Solution inside the syringe without bubbles.}
+
+\newpage
+\vspace*{-8pt}
+Throughout the problem we will study the electrical properties of the electrolyte solution inside the syringe, so the circuit shown in the figure should be used. \emph{Attention!} The oscilloscope leads and the generator leads must \textbf{not} under any circumstances directly touch the glass syringe if you have already drawn water into it.\G{142}{110}{f4.pdf}
+
+\vspace{112pt}
+Use the generator in the mode $V_\text{pp}=1.00$ V, where $V_\text{pp}$ is the peak-to-peak voltage difference (twice the signal amplitude). Be sure not to forget to switch on the signal at the generator output:
+\begin{itemize}[topsep=6pt, itemsep=4pt, parsep=0pt, partopsep=0pt]
+\item Generator AKIP-3408 -- the \guillemotleft Output\guillemotright\ button
+\item Generator AKIP-3407 -- the \guillemotleft Output\guillemotright\ button
+\item Generator UTG2025 -- the \guillemotleft CH1\guillemotright\ or \guillemotleft CH2\guillemotright\ button, depending on which channel you are using.
+\item Generator UTG9020 -- switched on automatically.
+\end{itemize}
+
+\noindent The current in our system may be considerably noisy (this is the so-called electrochemical noise, which is symmetric in the positive and negative directions), so \textbf{any} voltage amplitudes should be measured manually in the Cursor mode rather than relying on the Measure module. To measure the voltage across the syringe, you \textbf{must} obtain it as a signal using the Math module in subtraction mode. To work with the Math module:
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=6pt, itemsep=4pt, parsep=0pt]
+\item Press the \guillemotleft Math\guillemotright\ button.
+\item Press the \guillemotleft Math\guillemotright\ button a second time or press the button corresponding to \guillemotleft AdvOper\guillemotright.
+\item For the Math channel to be equal to CH1-CH2, the settings must be as follows:
+\end{enumerate}
+\begin{itemize}[topsep=6pt, itemsep=4pt, parsep=0pt, partopsep=0pt]
+\item \guillemotleft Formula\guillemotright\ --- \guillemotleft A-B\guillemotright
+\item \guillemotleft Operate\guillemotright\ --- \guillemotleft On\guillemotright
+\item \guillemotleft Source A\guillemotright\ --- \guillemotleft CH1\guillemotright
+\item \guillemotleft Source B\guillemotright\ --- \guillemotleft CH2\guillemotright
+\end{itemize}
+
+\noindent When everything is set up and you are in another window, for example Cursor, to change the scale of the Math channel perform steps 1 and 2, and then adjust the scale with the same knob that changes the scale of the ordinary channels (Vertical Scale). Check that for channels CH1 and CH2 the \guillemotleft Probe\guillemotright\ setting corresponds to the probe mode in which the probe is used. If it does not, set it accordingly.\F{186}{555}{f5.jpg}{226}
+
+\vspace{214pt}
+\noindent Oscilloscope probe (do not use it to output the signal from the generator). The probe mode switch is highlighted in red. The ``Ground'' contact is highlighted in green. The ``Signal'' contact is highlighted in blue.
+
+\newpage
+\vspace*{-14pt}
+At a frequency $f\approx50$ kHz the phase difference between the current through the syringe and the voltage across it is practically zero. This means that at this frequency the electrolyte solution inside the syringe behaves as a resistance $R$. One should expect this resistance to change when the length $L$ of the electrolyte inside the syringe changes.
+
+\par\vspace{5.90pt}\qbox{A2}{Measure the resistance $R$ corresponding to the syringe positions $V=2,4,\ldots,20$ ml.}{0.4}
+\par\vspace{6.00pt}\qbox{A3}{Plot the graph of $R$ versus $V$. Draw the best-fit straight line $R=R_1+\alpha_1V$. Calculate the values of the parameters $R_1$ and $\alpha_1$.}{0.4}
+
+\par\vspace{0.10pt}\parthead{Part B. Bulk effects.}
+\noindent Prepare 4 different salt solutions with concentrations $0.07\le c\le0.20$. When changing the concentration of the solution inside the syringe, be sure to rinse it with clean water.
+
+\par\vspace{-5.60pt}\qbox{B1}{For each of the prepared solutions, carry out a series of 4 measurements of $R$ versus $V$.}{0.8}
+\par\vspace{5.80pt}\qbox{B2}{Using the least-squares method, calculate the parameters $R_1$ and $\alpha_1$ for each of the solutions by analogy with question \textbf{A3}. Present the results in a table.}{0.12}
+
+The theoretical description of the obtained results follows from the standard problem of conduction of the second kind: consider the action of an electric field on a charged particle in a viscous medium. Let the mass of the particle be $m$ and its charge $q$; if the particle moves, a viscous friction force $F=-kv$ acts on it.
+
+\par\vspace{0.30pt}\qbox{B3}{A constant external field $E$ is created in the medium. What is the steady-state velocity $v_\text{st}$ of the particle? Express the answer in terms of $E$, $k$, $q$.}{0.06}
+
+The viscosity coefficient $k$, with which we model the motion of the ions in the solution, is related not only to the viscosity but also to the electrical properties of water, and depends on the ion concentration:
+\[k\propto n^\alpha,\]
+\noindent where $\alpha$ is an unknown exponent, the same for $\mathrm{Na}^+$ and $\mathrm{Cl}^-$ ions.
+
+Let an electrically neutral solution of table salt be inside a cylindrical vessel with conducting bases (electrodes) and non-conducting walls. The area of the bases is $S$, and the distance between them is $L$. We assume that $\mathrm{Na}^+$ and $\mathrm{Cl}^-$ ions can appear and disappear in any quantity as a result of chemical reactions with the electrodes. The charges of the ions are equal in magnitude to the elementary charge $e=1.602\cdot10^{-19}$ C.\G{150}{532}{f6.pdf}
+
+\vspace{186pt}
+Let $n$ denote the concentration of sodium ions, and $k_{\mathrm{Na}^+}$ and $k_{\mathrm{Cl}^-}$ the viscosity coefficients for the sodium and chlorine ions respectively.
+
+\par\vspace{0.40pt}\qbox{B4}{What is the steady-state current $I$ if a potential difference $U$ is applied to the electrodes? Neglect any surface effects (for example, the contact potential difference and the contact resistance). Express the answer in terms of $n$, $S$, $L$, $e$, $k_{\mathrm{Na}^+}$, $k_{\mathrm{Cl}^-}$ and $U$.}{0.15}
+
+\newpage
+\vspace*{-14pt}
+In practice, the study of direct current involves the following difficulty: because of chemical reactions, the bases of the cylinder are gradually destroyed or covered with a film. Therefore it is much more convenient to study the conductivity with alternating current. Let us carry out a theoretical analysis within our model.
+
+\par\vspace{15.70pt}\qbox{B5}{Let a potential difference $U(t)=U\cos\omega t$ be applied to the bases. How will the current $I(t)$ depend on time? Again neglect any surface effects. Express the answer in terms of $n,S,L,e,\omega,m_{\mathrm{Na}^+},m_{\mathrm{Cl}^-},k_{\mathrm{Na}^+},k_{\mathrm{Cl}^-},U$ and $t$.}{0.65}
+\par\vspace{17.40pt}\qbox{B6}{Now take the surface effects into account in the form of a resistor $R_\text{s}$ connected in series with the solution. Write the formula for the impedance $\tilde{Z}(\omega)$ of the system consisting of the $\mathrm{NaCl}$ solution and the vessel. Express the answer in terms of $n,S,L,e,m_{\mathrm{Na}^+},m_{\mathrm{Cl}^-},\omega,k_{\mathrm{Na}^+},k_{\mathrm{Cl}^-}$ and $R_\text{s}$.}{0.25}
+\par\vspace{4.10pt}\qbox{B7}{What is the theoretical impedance $\tilde{Z}$ of the system if the phase difference between the voltage is negligibly small? Express the answer in terms of $n,S,L,e,k_{\mathrm{Na}^+},k_{\mathrm{Cl}^-}$ and $R_\text{s}$.}{0.1}
+
+The measurements made in questions \textbf{A2} and \textbf{B1} obviously correspond to the case considered in \textbf{B8}.
+
+\par\vspace{9.30pt}\qbox{B8}{Using the linearized graph of $\alpha_1$ versus $c$, obtain the value of $\alpha$.}{0.4}
+\par\vspace{6.00pt}\qbox{B9}{Obtain the theoretical dependence $|\tilde{Z}|^2(\omega)$ in the approximation $\omega m_{\mathrm{Na}^+}\gg k_{\mathrm{Na}^+}$, $\omega m_{\mathrm{Cl}^-}\gg k_{\mathrm{Cl}^-}$. Express the answer in terms of $n,S,L,e,m_{\mathrm{Na}^+},m_{\mathrm{Cl}^-},\omega,k_{\mathrm{Na}^+},k_{\mathrm{Cl}^-}$ and $R_\text{s}$.}{0.4}
+\par\vspace{5.40pt}\qbox{B10}{For the solution with salt concentration $c\approx0.20$, measure the impedance modulus $|Z|$ as a function of the frequency $f$. The series must consist of at least 7 different values of $f$ in the range $500~\text{kHz}\le f\le10~\text{MHz}$.}{0.35}
+\par\vspace{5.50pt}\qbox{B11}{Plot the linearized graph of $|Z|$ versus $f$. From the graph determine the experimental value $\mu_\text{eff}=\frac{\mu_\mathrm{Na}\cdot\mu_\mathrm{Cl}}{\mu_\mathrm{Na}+\mu_\mathrm{Cl}}$.}{0.5}
+
+The value of $\mu_\text{eff}$ obtained in the experiment differs considerably from the theoretical value. This difference can be explained by the fact that water molecules, which possess a dipole moment, are attracted to the ions (solvate them) and move together with them. Let $N$ denote the number of water molecules moving together with an ion of either kind.
+
+In this case, instead of $\mu_\mathrm{Na}$ one should use $\mu_\mathrm{Na}+N\mu_{H_2O}$ in the calculation, and instead of $\mu_\mathrm{Cl}$ one should use $\mu_\mathrm{Cl}+N\mu_{H_2O}$
+
+\par\vspace{13.70pt}\qbox{B12}{Determine $N$ from your experimental data.}{0.15}
+
+\par\vspace{0.00pt}\parthead{Part C. Surface effects.}
+\noindent The syringe with the electrolyte also has a capacitance that cannot be predicted within the theory of bulk effects. This capacitance begins to manifest itself at low frequencies of the signal applied to the ends of the syringe.
+
+The capacitance of the electrode surface--electrolyte system is due to the fact that the ions (like any charged particles) are attracted to the surface of the metal and form the so-called electric double layer. Thus a unit area of contact between the metal and the electrolyte has the capacitance $\sigma=\frac{dC}{dS}$, where $C$ is the capacitance of a surface of area $S$.
+
+Fill the syringe with a solution of salt concentration $c\approx0.20$.
+
+\par\vspace{7.40pt}\qbox{C1}{In the frequency range $5~\text{Hz}\le f\le1~\text{kHz}$, measure the impedance modulus of the syringe $|\tilde{Z}|$ and the time $\Delta t$ by which the current peak leads the voltage peak. Make at least 15 measurements.}{1.5}
+
+For the analysis of an electric circuit the so-called Nyquist diagram is useful: the dependence of $\Im\tilde{Z}$ on $\Re\tilde{Z}$.
+
+In our case we may assume that the bulk effects reduce to a resistor of resistance $R_2$, and the surface effects are obtained from the measurements as follows: $\tilde{Z}_\text{s}=\tilde{Z}-R_2$.
+
+\newpage
+\vspace*{-16.4pt}
+\par\vspace{0.00pt}\qbox{C2}{Based on your data, plot the Nyquist diagram $\Im\tilde{Z}_\text{s}$ versus $\Re\tilde{Z}_\text{s}$ for the surface effects. Indicate on the diagram with an arrow the direction of transition from point to point corresponding to increasing $\omega$.}{0.6}
+\par\vspace{15.90pt}\qbox{C3}{Sketch qualitatively the Nyquist diagram for a parallel-plate capacitor.}{0.1}
+
+The model described above for the formation of the capacitance $C$ at the contact surface between the electrolyte and the metal, in the case where this surface is flat, should reduce to the surface effects having a Nyquist diagram like that of a capacitor, but the experiment contradicts this thesis. While analysing a similar problem, the Danish chemist Robert de Levie proposed a model of a rough metal surface, which proved very fruitful for describing the electrical properties of electrode--electrolyte interfaces.\G{150}{215}{f7.pdf}
+
+\vspace{206pt}
+Let us represent the surface of the conductor as a plane on which cylinders of height $l$ and radius $r$ stand. The density of the cylinders can be described by the surface density $\xi=\frac{dN}{dS}$, where $N$ is the number of cylinders on the area $S$.
+
+In this case each cylinder has an area $1/\xi$ of electrolyte around it. Each unit of height of the cylinder has a certain capacitance $C_l$, and each unit of height of the electrolyte belonging to one cylinder has a certain resistance $R_l$. For brevity, let $\rho$ denote the resistivity of the electrolyte.
+
+\par\vspace{13.60pt}\qbox{C4}{Write the expressions for $C_l$ and $R_l$ in terms of $r$, $\sigma$, $\rho$ and $\xi$.}{0.2}\G{158}{528}{f8.pdf}
+
+\par\vspace{194.80pt}\qbox{C5}{Write the complex current $\tilde{I}(x)$ in terms of the derivative of the complex potential $\frac{d\tilde{\varphi}(x)}{dx}$ and $R_l$.}{0.1}
+
+\newpage
+\vspace*{-14pt}
+\par\vspace{6.00pt}\qbox{C6}{Relate the derivative of the complex current $\frac{d\tilde{I}(x)}{dx}$ and the complex potential $\tilde{\varphi}(x)$ through $C_l$.}{0.1}
+
+{\leftskip=10pt
+\emph{Note 1:} to find the two numbers $a$ such that $a^2=\sqrt{i}$, one can use Euler's formula. \emph{Note 2:} $\cos x=\cosh ix$, $i\sin x=\sinh ix$, $i\tan x=\tanh ix$, $\tanh(x\pm y)=\cfrac{\tanh x\pm\tanh y}{1\pm\tanh x\tanh y}$.\par}
+
+\par\vspace{6.10pt}\qbox{C7}{Show that $\tilde{I}(0)=0$.}{0.2}
+\par\vspace{7.10pt}\qbox{C8}{Solve the system of differential equations obtained in questions \textbf{C5} and \textbf{C6} and obtain the impedance $\tilde{Z}_\text{cyl}(\omega)$ of one cylinder and the electrolyte surrounding it. Neglect the capacitance of the base of the cylinder and the capacitance of the flat surface on which the cylinders stand. Express the answer in terms of $C_l,R_l,l$ and $\omega$.}{1.25}
+\par\vspace{6.50pt}\qbox{C9}{Obtain the impedance $\tilde{Z}_\text{cyl}(\omega)$ in the approximation $\sqrt{\omega C_lR_ll^2}\gg1$. Express the answer in terms of $C_l,R_l,l$ and $\omega$. The following theoretical questions are also solved in this approximation.}{0.2}
+\par\vspace{6.70pt}\qbox{C10}{What is the impedance $\tilde{Z}_\text{s}(\omega)$ of one surface of the cylinder in contact with the electrolyte? The area of the surface is $S$. Express the answer in terms of $r,\sigma,\rho,\xi,S$ and $\omega$.\\
+Sketch qualitatively the Nyquist diagram of $\tilde{Z}_\text{s}(\omega)$. The theoretical and experimental Nyquist diagrams should coincide in shape, but some of their characteristics may differ slightly.}{0.2}
+\par\vspace{6.70pt}\qbox{C11}{Plot the linearized graph of $|\tilde{Z}_\text{s}|$ versus $\omega$.}{0.7}
+
+{\leftskip=10pt
+\hspace*{15pt}Assume that $\xi=40~\frac{1}{\text{mm}^2}$, $r=0.6~\mu\text{m}$. Consider the contact area of the syringe nozzle with the electrolyte to be $5.5$ times smaller than the inner cross-sectional area of the syringe.\par}
+
+\par\vspace{6.20pt}\qbox{C12}{Determine $\sigma$.}{0.1}
+
+\end{document}

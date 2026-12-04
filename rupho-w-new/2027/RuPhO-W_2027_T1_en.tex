@@ -1,0 +1,189 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{5pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlist[itemize]{leftmargin=22pt, labelsep=6pt, topsep=2pt, itemsep=0pt, parsep=0pt}
+
+\vspace*{-22.4pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Engine Cycles}
+\end{center}
+\vspace{-8pt}
+
+This problem is devoted to the study of real internal combustion engines. Throughout the problem consider the working substance of the engine to be an ideal gas with adiabatic index $\gamma$. Consider all thermodynamic processes to be quasi-static.
+
+\par\vspace{-9.60pt}\parthead{Part A. Slow rotation (3.5 points)}
+\noindent The \textbf{Otto cycle} is the ideal thermodynamic cycle of a piston internal combustion engine with isochoric heat supply. It is named after the German engineer Nikolaus Otto, who in 1876 built the first working piston \textbf{internal combustion engine} operating on this thermodynamic cycle.
+
+\noindent\absfig{150pt}{186pt}{\includegraphics[width=300pt]{figs/f1.png}}\par
+\vspace*{208pt}
+
+The ideal Otto cycle consists of four processes:
+\begin{itemize}
+\item 1--2 adiabatic compression of the working substance;
+\item 2--3 isochoric supply of heat $Q_\text{in}$ to the working substance due to fuel combustion. In this section the engine fuel burns in the chamber;
+\item 3--4 adiabatic expansion of the working substance;
+\item 4--1 isochoric cooling of the working substance. On cooling, heat $Q_\text{out}$ is removed from the working substance.
+\end{itemize}
+\noindent\textbf{Throughout the problem assume that the amount of fuel and combustion products is negligible compared with the amount of air. Therefore the working substance throughout the cycle can be considered to be only an ideal gas with a constant amount of substance!} At the point number $i$ the pressure, volume and temperature are denoted by $p_i$, $V_i$ and $T_i$, respectively. An important physical characteristic of the Otto cycle is the \textbf{compression ratio} --- the ratio of the maximum and minimum volumes of the working substance in the cycle, $n=\dfrac{V_\text{max}}{V_\text{min}}$. In practice this quantity is limited, since on compression the temperature in the combustion chamber rises sharply. Exceeding a certain permissible temperature in the chamber leads to detonation.
+
+\par\vspace{13.60pt}\qbox{A1}{Determine the gas temperature $T_2$ immediately after the end of compression. Express the answer in terms of $T_1$, $\gamma$ and $n$.}{0.5}
+\par\vspace{-11.80pt}\qbox{A2}{Determine the work $A'_{12}$ done \textbf{on the gas} in the adiabatic compression. Express the answer in terms of $p_2$, $V_2$, $\gamma$ and $n$.}{0.8}
+\par\vspace{0.10pt}\qbox{A3}{Determine the gas pressure $p_3$ immediately after the combustion of the fuel in the chamber. Express the answer in terms of $p_2$, $V_2$, $\gamma$, $n$ and $Q_\text{in}$.}{0.7}
+\par\vspace{0.60pt}\qbox{A4}{Determine the efficiency $\eta$ of this cycle. Express the answer in terms of $\gamma$ and $n$. Calculate the numerical value for $\gamma=1.4$, $n=9$.}{1.5}
+
+\newpage
+\noindent\absfig{185pt}{52pt}{\includegraphics[width=230pt]{figs/f2.png}}\par
+
+\newpage
+\noindent\absfig{190pt}{52pt}{\includegraphics[width=214pt]{figs/f3.png}}\par
+\vspace*{346pt}
+
+\par\vspace{6.00pt}\parthead{Part B. Fast rotation (6.5 points)}
+\noindent In fact the combustion of the fuel takes a finite time. This limits the maximum power that the engine can deliver. This part of the problem is devoted to the study of this maximum power. Below is a model of the engine under study.
+
+A two-stroke petrol internal combustion engine operates on a cycle with heat supply at constant volume (the Otto cycle). However, unlike the ideal cycle, the fuel does not burn instantaneously. Parameters of the engine:
+\begin{itemize}
+\item Radius of the crankshaft: $R=50$ mm;
+\item Length of the connecting rod: $L=150$ mm;
+\item Diameter of the cylinder: $D=80$ mm;
+\item Minimum volume of the working substance in the cycle: $V_\text{min}=100$ cm$^3$;
+\item The working substance is a diatomic ideal gas.
+\end{itemize}
+\noindent The crankshaft (1) rotates with a constant angular velocity. One end of the connecting rod (2) is attached to its end. The other end of the connecting rod is attached to the piston (3). This end of the connecting rod moves only along the axis of symmetry of the cylinder. The fixed end of the crankshaft is located on the same axis. The total heat released in the combustion process per cycle is $Q_\text{in}$. By the moment the crankshaft has turned through the angle $\theta$, the heat of combustion $Q=\xi(\theta)Q_\text{in}$ has been released, where
+\[\xi(\theta)=\begin{cases}0, & \theta<0;\\ \theta/\theta_0, & 0^\circ\leqslant\theta<\theta_0;\\ 1, & \theta\geqslant\theta_0.\end{cases}\]
+
+\noindent The figure below shows two cycles on one diagram: the first is the ideal Otto cycle described in Part \textbf{A} of the problem. The second is the cycle taking into account the non-instantaneous combustion of the fuel, considered in this part of the problem. Here the section $3'4'$ corresponds to an adiabatic process, and $4'1$ to an isochoric one.
+
+\newpage
+\noindent\absfig{150pt}{53pt}{\includegraphics[width=300pt]{figs/f1.png}}\par
+\vspace*{196pt}
+
+\par\vspace{19.00pt}\qbox{B1}{Obtain the dependence $x(\theta)$ of the displacement of the piston from its highest position, where $\theta$ is the angle of rotation of the crankshaft measured from the vertical. Express the answer in terms of $R$, $L$ and $\theta$.}{1.0}
+\par\vspace{0.20pt}\qbox{B2}{Express the volume of the cylinder $V(\theta)$ in terms of $V_\text{min}$, $D$ and $x(\theta)$. For $\theta\ll1$ the dependence of the volume of the working substance on the angle $\theta$ can be approximately written as $V\approx V_\text{min}+\beta\theta^2$. Determine $\beta$. Express the answer in terms of $D$, $R$ and $L$. Use the following approximations:
+\[\cos\varphi\approx1-\varphi^2/2,\quad\sin\varphi\approx\varphi\]
+for $\varphi\ll1$. Also use the approximation $(1+x)^\alpha\approx1+\alpha x$ for $x\ll1$.}{0.8}
+\par\vspace{-3.40pt}\qbox{B3}{Suppose that in the section of fuel combustion the volume of the working substance has changed by $\mathrm dV$. Obtain an equation relating $\mathrm dV$, the small change of the pressure under the piston $\mathrm dp$, $V$, $p$, $Q_\text{in}$, $\theta_0$, $\beta$, $\gamma$ and $V_\text{min}$.}{1.0}
+\par\vspace{0.20pt}\qbox{B4}{Show that the relation of the previous question implies
+\[\mathrm d(pV^\gamma)=A\frac{V^{\gamma-1}\mathrm dV}{\sqrt{V-V_\text{min}}}.\]
+Determine $A$. Express the answer in terms of $Q_\text{in}$, $\theta_0$, $\beta$ and $\gamma$.}{0.8}
+
+Integrating the expression obtained, we obtain the dependence of the pressure on the volume in the form
+\[p=\frac{A}{V^\gamma}\int\limits_{V_\text{min}}^{V}\frac{V^{\gamma-1}\mathrm dV}{\sqrt{V-V_\text{min}}}+\frac{p_2V_\text{min}^\gamma}{V^\gamma}.\]
+The table below gives the values of the function
+\[f(V)=\frac{1}{V^\gamma}\int\limits_{V_\text{min}}^{V}\frac{V^{\gamma-1}\mathrm dV}{\sqrt{V-V_\text{min}}}\]
+for several values of the final volume.
+
+\vspace{6pt}
+\noindent{\renewcommand{\arraystretch}{1.4}\begin{tabular}{|p{68pt}|p{41pt}|p{41pt}|p{41pt}|p{41pt}|p{41pt}|p{41pt}|p{41pt}|}\hline
+$V$, $10^{-4}\cdot$m$^3$ & 1 & 1.05 & 1.1 & 1.15 & 1.20 & 1.25 & 1.30\\\hline
+$f(V)$, m$^{-3/2}$ & 0 & 42.0 & 56.1 & 64.9 & 71.1 & 75.5 & 78.8\\\hline
+\end{tabular}}
+
+\newpage
+\par\vspace{10.20pt}\qbox{B5}{Let the heat supplied be $Q_\text{in}=1.3$ kJ, $p_1=10^5$ Pa, $\theta_0=20^\circ$. Determine numerically the pressure of the gas at the end of the heat supply $p'_3$. Assume that combustion takes place for $0\leqslant\theta\leqslant\theta_0$, and also $\theta_0\ll1$.}{0.5}
+\par\vspace{0.60pt}\qbox{B6}{Determine the heat $Q_-$ removed from the gas in the cycle. Express the answer in terms of $V_\text{min}$, $p'_3$, $p_1$, $R$, $D$, $\gamma$, $\beta$ and $\theta_0\ll1$.}{1.0}
+\par\vspace{0.10pt}\qbox{B7}{Determine numerically the efficiency $\eta_{Otto}$ of the ideal Otto cycle described at the beginning of Part \textbf{B}.}{0.5}
+\par\vspace{0.10pt}\qbox{B8}{Determine numerically the efficiency $\eta'$ of the cycle considered. Calculate the difference $\Delta\eta=\eta_{Otto}-\eta'$ between the efficiencies of the ideal Otto cycle and the real cycle considered in Part \textbf{B}.}{0.9}
+
+\end{document}

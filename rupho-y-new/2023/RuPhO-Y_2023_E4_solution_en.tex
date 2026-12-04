@@ -1,0 +1,216 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Intensities in Diffraction}
+\end{center}
+\vspace{13.4pt}
+
+\noindent\emph{No written solution is published for this problem; below is the official marking scheme (pho.rs, ``Razballovka''), which contains the expected answers and the distribution of points.}
+
+\parthead{Part A. Diffraction grating (2.8 points)}
+\qbox{A1}{Express the angle $\varphi$ of the direction to the maximum of order $m$ in terms of the laser wavelength $\lambda$, $m$ and the grating period $d$.}{0.20}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & $\displaystyle \varphi = \arcsin \left( \frac{m\lambda}{d} \right) \approx \frac{m \lambda}{d}$ & 0.20 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{A2}{Express the intensity $I_m$ of the maximum of order $m$ in terms of the amplitude $I_0$ of the zeroth maximum, $d$ and the size $b$ of the grating aperture.}{0.70}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & The correct formula for the intensity from a single slit, $I \sim \operatorname{sinc}^2 (k b \sin \varphi/2)$, is used or derived & 0.30 \\ \hline
+2 & $\displaystyle I_m=E_0^2 N^2\left(\cfrac{\sin{\pi bm/d}}{\pi bm/d}\right)^2= I_0\left(\cfrac{\sin{\pi bm/d}}{\pi bm/d}\right)^2$ & 0.40 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{A3}{Obtain the diffraction pattern. \textbf{Save the file with the measured data to the folder with your surname. Give the name of the file in the answer sheet. Name the file ``A3''.}}{0.20}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & The image is obtained & 0.20 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{A4}{Determine the grating period $d$ as accurately as possible.}{0.80}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & Values of the coordinates of the maxima & 7 $\times$ 0.05 \\ \hline
+2 & Processing (graph or least squares) & 0.15 \\ \hline
+3 & $d \in [55, \, 70]~\mu\text{m}$ & 0.30 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{A5}{Determine the ratio the slit width $b$ as accurately as possible.}{0.90}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & Idea of solving the equation numerically & 0.20 \\ \hline
+2 & The value of $b$ is calculated numerically for 5 points & 5 $\times$ 0.10 \\ \hline
+3 & $b \in [6, \, 10]~\mu\text{m}$ & 0.20 \\ \hline
+\end{tabular}}\end{center}
+
+\parthead{Part B. Fraunhofer diffraction by a slit (1.4 points)}
+\qbox{B1}{Assemble the proposed setup. Obtain the diffraction pattern. Write down the distance $l$. \textbf{Save the file with the measured data to the folder with your surname. Give the name of the file in the answer sheet. Name the file ``B1''.}}{0.40}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & The image is obtained & 0.20 \\ \hline
+2 & No saturation & 0.20 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{B2}{Using the data obtained, determine the slit width $b$. Give the theoretical formulas needed for the calculation.}{1.00}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & The formula for the intensity in diffraction by a slit is used & 0.20 \\ \hline
+2 & Idea of using the width of the central maximum, the distances between maxima, etc. & 0.20 \\ \hline
+3 & Formula for the width of the maximum, $\Delta y = 2 \lambda l/b$, or a similar formula needed for the method used & 0.20 \\ \hline
+4 & Value of the slit width (depends on the setup) & 0.40 \\ \hline
+\end{tabular}}\end{center}
+
+\parthead{Part C. Fresnel diffraction (3.8 points)}
+\qbox{C1}{Write down the exact expression for the phase difference $\delta(x, y)$. Express the answer in terms of $x$, $y$, $a$, $l$, $\lambda$.}{0.20}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & $\displaystyle \delta = \frac{2\pi}{\lambda} \left(\sqrt{a^2+ x^2 } + \sqrt{l^2+(x-y)^2} \right)$ & 0.20 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{C2}{One may assume that $x, y \ll a, l$ and keep terms up to second order in $x, y$ in all expressions. Show that the phase difference can be written as
+\[\delta = \delta_0 + \frac{(x- x_1)^2}{L_0^2},\]
+where
+\[x_1 = x_{10} + \alpha y, \quad \alpha = \frac{a}{a+l}, \quad L_0^2 = \frac{a l \lambda}{\pi (a + l)}.\]
+The values of the constants $\delta_0$, $x_{10}$ are not needed; you need not find them.}{0.60}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & Correct expansion up to second order & 0.20 \\ \hline
+2 & The coefficient of $x^2$ is obtained & 0.20 \\ \hline
+3 & The perfect square is completed and the value of $\alpha$ is obtained & 0.20 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{C3}{Determine the focal length $F$ of the lens provided.}{0.30}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & A method of determining $F$ is described & 0.10 \\ \hline
+2 & $F \in [6,\, 7.5]~\text{cm}$ & 0.20 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{C4}{Moving the slit step by step towards the point source, obtain three diffraction patterns at the following positions of the slit:
+\begin{enumerate}
+\item when a minimum starts to form in the centre;
+\item when there is a deep dip in intensity in the centre ($I_{min}/I_{max}$ is minimal);
+\item when the central maximum and two minima on either side of it are visible.
+\end{enumerate}
+Write down the geometric parameters of the setup at which these images were obtained. \textbf{Save the files with the measured data to the folder with your surname. Give the names of the files in the answer sheets. Name the files ``C4.1'', ``C4.2'' and ``C4.3'', respectively.}}{1.20}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & Graph 1: qualitatively correct pattern & 0.20 \\ \hline
+2 & Graph 1: no significant defects (saturation, etc.) & 0.20 \\ \hline
+3 & Graph 2: qualitatively correct pattern & 0.20 \\ \hline
+4 & Graph 1: no significant defects (saturation, etc.) & 0.20 \\ \hline
+5 & Graph 3: qualitatively correct pattern & 0.20 \\ \hline
+6 & Graph 1: no significant defects (saturation, etc.) & 0.20 \\ \hline
+\end{tabular}}\end{center}
+
+\qbox{C5}{Using the program, choose the parameters of the theoretical dependence so that it matches the central part of the experimental graph as closely as possible (far from the central region deviations from the theory are possible because of the non-uniform intensity distribution over the slit and experimental errors). Give the parameters obtained in the answer sheets. Because of errors in the measurement of $L_0$ and $\alpha$, you may need to adjust their values. Note that the value of the function does not change if $\alpha$, $L_0$ and $d$ are simultaneously changed by the same factor.}{1.50}
+\begin{center}{\renewcommand{\arraystretch}{1.3}\begin{tabular}{|c|p{360pt}|c|}\hline
+\textbf{No.} & \textbf{Criterion} & \textbf{Points} \\ \hline
+1 & Parameters of the first graph & 5 $\times$ 0.10 \\ \hline
+2 & Parameters of the second graph & 5 $\times$ 0.10 \\ \hline
+3 & Parameters of the third graph & 5 $\times$ 0.10 \\ \hline
+\end{tabular}}\end{center}
+
+\end{document}

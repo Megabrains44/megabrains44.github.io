@@ -1,0 +1,309 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Bitter Magnet}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Magnetic field (1.6 points)}
+\qbox{A1}{Find $j(r)$. Express the answer in terms of $r$, $U$ and $\lambda$.}{0.4}
+The electric field lines in the bulk of the disc are arcs of circles, therefore\[E(r)=\frac{U}{2\pi r}.\]
+
+Let us write Ohm's law in differential form:
+
+\[j(r) = \lambda E(r) = \dfrac{\lambda U}{2 \pi r}.\]
+
+\ans{\[j(r) = \dfrac{\lambda U}{2 \pi r}.\]}
+
+\qbox{A2}{Find the total current $I$ flowing through a disc. Express the answer in terms of $U$, $R_1$, $R_2$, $h$ and $\lambda$.}{0.2}
+Let us write the expression for the total current $I$ flowing through the disc:
+
+\[I=\int_{R_1}^{R_2} j(r) h{\rm d}r = \frac{\lambda U h}{2\pi} \ln\left(\frac{R_2}{R_1}\right).\]
+
+\ans{\[I= \frac{\lambda U h}{2\pi} \ln\left(\frac{R_2}{R_1}\right).\]}
+
+\qbox{A3}{Determine the magnetic induction $B_0$ on the axis of the magnet. Express the answer in terms of $I$, $h$ and fundamental physical constants.}{0.4}
+The field in the cavity of the magnet can be represented as a superposition of the fields created by solenoids with linear current density $j(r)\, dr$; then the magnetic field on the axis is
+
+\[B_0 = \mu_0 \int_{R_1}^{R_2} j(r) \mathrm d r = \dfrac{\mu_0 I}{h}.\]
+
+\ans{\[B_0 = \dfrac{\mu_0 I}{h}.\]}
+
+\qbox{A4}{Determine the magnetic induction $B(r)$ at a distance $r$ from the axis of the magnet. Consider all possible values of $r$. Express the answer in terms of $B_0$, $r$, $R_1$ and $R_2$.}{0.6}
+For $r < R_1$ the magnetic induction is constant and equal to $B_0$. For $r> R_2$ the magnetic field is zero. In the case $R_1 \leqslant r \leqslant R_2$ a nonzero contribution to the magnetic induction is made only by those solenoids that are at a distance greater than $r$. Then the magnetic induction in this case is
+
+\[B(r) = \mu_0 \int_{r}^{R_2}j(r) \mathrm d r = \mu_0 \int_{r}^{R_2} \dfrac{I}{h r \ln{(R_2/R_1)}} \mathrm d r = B_0 \cdot \dfrac{\ln{(R_2/r)}}{\ln{(R_2/R_1)}}.\]The final dependence of the magnetic induction $B(r)$ is
+
+\[B(r) = \begin{cases} B_0, & r < R_1;\\ B_0 \cdot \frac{\ln(R_2/r)}{\ln{(R_2/R_1)}}, & R_1\leqslant r \leqslant R_2;\\ 0, &r>R_2. \end{cases}\]
+
+\ans{\[B(r) = \begin{cases} B_0, & r < R_1;\\ B_0 \cdot \frac{\ln(R_2/r)}{\ln{(R_2/R_1)}}, & R_1\leqslant r \leqslant R_2;\\ 0, &r>R_2. \end{cases}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Mechanical strength (4.0 points)}
+\qbox{B1}{Find $f_r(r)$. Express the answer in terms of $I$, $r$, $h$, $R_1$, $R_2$ and fundamental physical constants.}{0.4}
+The Ampère force acting on the selected part of the disc is
+
+\[F_A = B(r) \cdot r\mathrm d \varphi \cdot \mathrm dI =B(r) \cdot r \mathrm d \varphi \cdot j(r)h \mathrm d r.\]Then the force per unit volume is
+
+\[f_r(r) = j(r) B(r) = \dfrac{I}{h r \ln{(R_2/R_1)}} \cdot \dfrac{\mu_0 I}{h} \cdot \dfrac{\ln{(R_2/r)}}{\ln{(R_2/R_1)}} = \dfrac{\mu_0 I^2\ln{(R_2/r)}}{h^2 r \ln^2{(R_2/R_1)}}.\]
+
+\ans{\[f_r(r) =\dfrac{\mu_0 I^2\ln{(R_2/r)}}{h^2 r \ln^2{(R_2/R_1)}}.\]}
+
+\qbox{B2}{Express the tangential mechanical stress $\sigma_\tau(r)$ in terms of $f_r(r)$ and $r$.}{0.2}
+Writing the equilibrium condition for the selected part in projection onto the radial direction, we obtain
+
+\[\sigma_\tau(r) = f_r(r) \cdot r.\]
+
+\ans{\[\sigma_\tau(r) = f_r(r) \cdot r.\]}
+
+\qbox{B3}{What is the maximum mechanical stress $\sigma_\text{max}$ in the disc? Express the answer in terms of $B_0$, $R_1$, $R_2$, $h$ and fundamental physical constants.}{0.4}
+The dependence $\sigma_\tau(r)$ has the form
+
+\[\sigma_\tau(r) = \dfrac{\mu_0 I^2\ln{(R_2/r)}}{h^2\ln^2{(R_2/R_1)}}.\]This function takes its maximum value at $r = R_1$, therefore
+
+\[\sigma_{\max} = \dfrac{\mu_0 I^2}{h^2\ln^2{(R_2/R_1)}} =  \dfrac{B_0^2}{\mu_0\ln{(R_2/R_1)}}.\]
+
+\ans{\[\sigma_{\max} = \dfrac{B_0^2}{\mu_0\ln{(R_2/R_1)}}.\]}
+
+\qbox{B4}{What maximum magnetic induction $B_1$ can be created in the magnet under consideration if the yield strength of copper is 200 MPa? Write down the formula and the numerical value.}{0.3}
+The magnetic induction on the axis of the magnet is
+
+\[B_1 = \sqrt{\mu_0 \sigma_{\max} \ln{(R_2/R_1)}} \approx 24~\text{T}.\]
+
+\ans{\[B_1 = \sqrt{\mu_0 \sigma_{\max} \ln{(R_2/R_1)}} \approx 24~\text{T}.\]}
+
+\qbox{B5}{Find the projections of the magnetic induction $B_z$ at the end face of the Bitter magnet and of the magnetic induction $B_z+\mathrm dB_z$ at a small distance $\mathrm dz$ from the end face (on the axis of the magnet). Express the answer in terms of $B_0$, $R_1$, $R_2$, $h$ and $\mathrm dz$.\newline
+Here $B_0$, as before, denotes the magnetic field on the axis of the magnet far from the ends, where the magnet can be considered infinite in both directions (see question \textbf{A2}).}{0.9}
+By symmetry it is clear that
+
+\[B_z = \dfrac{B_0}{2}.\]To find the magnetic induction at a distance $\mathrm d z$ from the end face of the magnet, let us represent the field as a superposition of the field of a semi-infinite magnet and a disc of thickness $\mathrm d z$. The change of the magnetic induction is due to the absence of this disc. Then
+
+\[\mathrm d B_z = - \int^{R_2}_{R_1} \dfrac{\mu_0}{4\pi} \cdot \dfrac{2\pi r j(r) \mathrm d z}{r^2} \mathrm d r = -\dfrac{\mu_0 I \mathrm d z}{2h \ln{(R_2/R_1)}} \int^{R_2}_{R_1}\dfrac{\mathrm d r}{r^2} = \dfrac{B_0 \mathrm d z}{2 \ln{(R_2/R_1)}} \left( \dfrac{1}{R_2} - \dfrac{1}{R_1}\right).\]
+
+\ans{\[B_z = \dfrac{B_0}{2};\]\[B_z +\mathrm d B_z  = \dfrac{B_0}{2} + \dfrac{B_0 \mathrm d z}{2 \ln{(R_2/R_1)}} \left( \dfrac{1}{R_2} - \dfrac{1}{R_1}\right).\]}
+
+\qbox{B6}{Write down an approximate equation relating $B_r$, $r$ and $B_z'(z)$ (the derivative of the magnetic induction on the axis) in an axisymmetric problem and express $B_r$ from it.}{0.5}
+Let us write Gauss's theorem for the magnetic field:
+
+\[\Phi = 2\pi r \mathrm d z \cdot B_r + \pi r^2 \cdot \mathrm d B_z = 0.\]Let us express the radial projection of the magnetic field $B_r$:
+
+\[B_r(r) = -\dfrac{rB_z'(z)}{2}.\]
+
+\ans{\[B_r(r) = -\dfrac{rB_z'(z)}{2}.\]}
+
+\qbox{B7}{Calculate the total force $F$ acting on the end disc of the Bitter magnet. Express the answer in terms of $B_0$, $R_1$, $R_2$, $h$ and fundamental physical constants. Where is this force directed?}{1.0}
+The Ampère force acting on the selected part of the disc is
+
+\[\mathrm dF=B_r(r) \cdot 2\pi r \cdot j(r) h \mathrm d r.\]Then the total force acting on the end disc of the magnet is
+
+\[F = \int_{R_1}^{R_2} B_r(r) \cdot 2\pi r \cdot j(r) h \mathrm d r = - \dfrac{\pi I B_z'}{\ln{(R_2/R_1)}}\int_{R_1}^{R_2}r\mathrm d r = \dfrac{\pi I B_0 (R_2^2 - R_1^2)}{4\ln^2{(R_2/R_1)}} = \dfrac{\pi B_0^2 h (R_2-R_1)^2(R_2+R_1)}{4 \mu_0 R_1R_2 \ln^2{(R_2/R_1)}}.\]The radial projection of the magnetic induction is positive, so the disc and the magnet attract each other.
+
+\ans{\[F = \dfrac{\pi B_0^2 h (R_2-R_1)^2(R_2+R_1)}{4 \mu_0 R_1R_2 \ln^2{(R_2/R_1)}}.\]}
+
+\qbox{B8}{Determine the numerical value of the force $F$ for the magnetic induction $B_1$ found in answering question \textbf{B4}.}{0.3}
+The numerical value of the force $F$:
+
+\[F \approx 0.49 ~\text{MN}.\]
+
+\ans{\[F \approx 0.49 ~\text{MN}.\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Cooling of the magnet (4.4 points)}
+\qbox{C1}{Find $p(r)$. Express the answer in terms of $\lambda$, $U$ and $r$.}{0.4}
+The power released in the selected part of the disc is
+
+\[\mathrm d P = \mathrm d U \cdot \mathrm d I = E(r) \cdot r\mathrm d \varphi \cdot \mathrm d I = \dfrac{U}{2\pi r} \cdot r\mathrm d \varphi \cdot j(r) h \mathrm d r.\]Hence $p(r)$ is
+
+\[p(r) =E(r) \cdot j(r) = \dfrac{\lambda U^2}{4\pi^2 r^2}.\]
+
+\ans{\[p(r) = \dfrac{\lambda U^2}{4\pi^2 r^2}.\]}
+
+\qbox{C2}{To obtain the heat conduction equation in the case of a cylindrically symmetric problem, consider a cylinder of height $H$ and radius $r$. Determine the heat power $P$ passing outwards through its lateral surface. Express the answer in terms of $\varkappa$, $T'(r)$, $r$ and $H$.}{0.3}
+The heat power passing through the lateral boundary is
+
+\[P = - \varkappa \cdot 2\pi r H \cdot T'(r).\]
+
+\ans{\[P = - \varkappa \cdot 2\pi r H \cdot T'(r).\]}
+
+\qbox{C3}{Consider two close cylindrical surfaces (a distance $\mathrm dr$ apart). Using the heat balance equation for the layer between them, express $p(r)$ (the power released per unit volume) in terms of $\varkappa$, $T'(r)$, $T''(r)$ and $r$.}{0.5}
+Let us write the heat balance equation for the selected cylindrical layer:
+
+\[p(r) \cdot H \cdot 2\pi r \mathrm d r = P(r+\mathrm d r) - P(r).\]Transforming,
+
+\[p(r) \cdot 2\pi r H = \dfrac{\mathrm d P}{\mathrm d r}.\]Differentiating the expression of the previous question, we express $p(r)$:
+
+\[p(r) = -\dfrac{\varkappa}{r}(T''(r)\cdot r + T'(r)).\]
+
+\ans{\[p(r) = -\dfrac{\varkappa}{r}(T''(r)\cdot r + T'(r)).\]}
+
+\qbox{C4}{Consider the temperature profile $T(r)=\alpha-\beta\ln^2(r/\gamma)$. Using the boundary conditions, determine $\gamma$. Express the answer in terms of $R_1$, $R_2$.}{0.4}
+Let us write the boundary conditions:
+
+\[T(R_1) = T(R_2) = T_0.\]Substituting $r=R_1$ and $r=R_2$ into the dependence given in the problem:
+
+\[T_0 = \alpha - \beta \ln^2{\left(\dfrac{R_1}{\gamma}\right)} = \alpha - \beta \ln^2{\left(\dfrac{R_2}{\gamma}\right)}.\]Then from the equality
+
+\[\ln^2{\left(\dfrac{R_1}{\gamma}\right)} = \ln^2{\left(\dfrac{R_2}{\gamma}\right)}\]it follows that
+
+\[\gamma = \sqrt{R_1R_2}.\]
+
+\ans{\[\gamma = \sqrt{R_1R_2}.\]}
+
+\qbox{C5}{Show that the temperature profile considered above is a solution of the heat conduction equation obtained in answering question \textbf{C3}. Express $\alpha$ and $\beta$ in terms of $\varkappa$, $\lambda$, $U$, $R_1$, $R_2$ and $T_0$.}{0.9}
+Let us express $T'(r)$ and $T''(r)$ for this temperature profile:
+
+\[T'(r) = -\dfrac{2\beta}{r}\ln{\left(\dfrac{r}{\sqrt{R_1R_2}}\right)};\]\[T''(r) = -\dfrac{2\beta}{r} + \dfrac{2\beta}{r}\ln{\left(\dfrac{r}{\sqrt{R_1R_2}}\right)}.\]Substituting these expressions into the heat balance equation obtained:
+
+\[p(r) = \dfrac{\lambda U^2}{4\pi^2 r^2} = -\dfrac{\varkappa}{r} (T''(r) \cdot r + T'(r)) = \dfrac{2\beta\varkappa}{r^2}.\]Let us express $\beta$:
+
+\[\beta = \dfrac{\lambda U^2}{8\pi^2 \varkappa}.\]It can be seen that $\beta$ does not depend on $r$ and is a constant, i.e.\ the temperature distribution has exactly this profile.
+
+Now let us find $\alpha$:
+
+\[\alpha = T_0 + \beta \ln^2\left(\sqrt{\dfrac{R_2}{R_1}}\right) = T_0 +\dfrac{\beta}{4}\ln^2{\left(\dfrac{R_2}{R_1}\right)} = T_0 + \dfrac{\lambda U^2}{32\pi^2 \varkappa}\ln^2{\left(\dfrac{R_2}{R_1}\right)}.\]
+
+\ans{\[\alpha = T_0 + \dfrac{\lambda U^2}{32\pi^2 \varkappa}\ln^2{\left(\dfrac{R_2}{R_1}\right)};\]\[\beta = \dfrac{\lambda U^2}{8\pi^2 \varkappa}.\]}
+
+\qbox{C6}{Obtain expressions for the distance $r_\text{max}$ from the axis at which the temperature of the magnet is maximal, and for this maximum value of the temperature $T_\text{max}$. Express the answers in terms of $\beta$, $T_0$, $R_1$ and $R_2$.}{0.4}
+The dependence $T(r)$ has the form
+
+\[T(r) = T_0 + \dfrac{\beta}{4}\left( \ln^2{\left(\dfrac{R_2}{R_1}\right)} -  \ln^2{\left(\dfrac{r^2}{R_1R_2}\right)} \right).\]It can be seen that the temperature is maximal at the point\[r_{\max} = \sqrt{R_1R_2}.\] 
+
+This maximum temperature is
+
+\[T_{\max} = T_0 + \dfrac{\beta}{4}\ln^2{\left(\dfrac{R_2}{R_1}\right)}.\]
+
+\ans{\[r_{\max} = \sqrt{R_1R_2};\]\[T_{\max} = T_0 + \dfrac{\beta}{4}\ln^2{\left(\dfrac{R_2}{R_1}\right)}.\]}
+
+\qbox{C7}{What maximum magnetic induction $B_2$ can be created in the magnet under consideration if the permissible heating of copper is $T_\text{max}=300~^\circ$C? Write down the formula and the numerical value. The temperature of the water washing the magnet is $T_0=0~^\circ$C. The thermal conductivity of copper is $\varkappa=400$ W/(m$\cdot$K).}{0.6}
+Substituting $\beta$ into the expression for $T_{\max}$:
+
+\[T_{\max} = T_0 + \dfrac{\lambda U^2}{32\pi^2 \varkappa}\ln^2{\left(\dfrac{R_2}{R_1}\right)}.\]Let us find the voltage that must be applied to the magnet for it to heat up to the temperature $T_{\max}$:
+
+\[U = \sqrt{\dfrac{32\pi^2\varkappa(T_{\max}-T_0)}{\lambda \ln^2{(R_2/R_1)}}}.\]Then the magnetic induction on the axis is
+
+\[B_2 = \dfrac{\mu_0 \lambda U}{2\pi}\ln{\left(\dfrac{R_2}{R_1}\right)} = \sqrt{8\mu_0^2\lambda \varkappa (T_{\max}-T_0)} \approx 9.3~\text{T}.\]Remarkably, the magnitude of the magnetic induction depends only on the material of which the magnet is made, and not on its geometric dimensions.
+
+\ans{\[B_2 = \sqrt{8\mu_0^2\lambda \varkappa (T_{\max}-T_0)} \approx 9.3~\text{T}.\]}
+
+\qbox{C8}{Determine the heat power $P_0$ removed by the cooling liquid from the magnet when the field $B_2$ is created. Write down the formula and the numerical value. The length of the magnet is $L=1500$ mm.}{0.5}
+The heat power removed by the liquid from the magnet is
+
+\[P_0 = I U = \dfrac{\lambda U^2L}{2\pi}\ln{\left(\dfrac{R_2}{R_1}\right)} = \dfrac{16\pi \varkappa L (T_{\max} - T_0)}{\ln{(R_2/R_1)}} \approx 3.9~\text{MW}.\]
+
+\ans{\[P_0 = \dfrac{16\pi \varkappa L (T_{\max} - T_0)}{\ln{(R_2/R_1)}} \approx 3.9~\text{MW}.\]}
+
+\qbox{C9}{The cooling liquid (water) must heat up by at most $\Delta T=20~^\circ$C during operation of the magnet. What minimum volume of water $Q$ must be pumped through the magnet per unit time to create the field $B_2$? Write down the formula and the numerical value. The specific heat capacity of water is $c=4200$ J/(kg$\cdot$K), the density of water is $\rho=1000$ kg/m$^3$.}{0.4}
+Let us write the heat balance condition:
+
+\[P_0 = c \rho \Delta T Q.\]Then the volume flow rate of water is
+
+\[Q = \dfrac{P_0}{c\rho\Delta T} = \dfrac{16\pi \varkappa L (T_{\max} - T_0)}{c\rho\Delta T \ln{(R_2/R_1)}} \approx 46~\text{l/s}.\]
+
+\ans{\[Q = \dfrac{16\pi \varkappa L (T_{\max} - T_0)}{c \rho \Delta T \ln{(R_2/R_1)}} \approx 46~\text{l/s}.\]}
+
+
+\end{document}

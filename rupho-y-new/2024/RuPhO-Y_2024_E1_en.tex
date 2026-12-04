@@ -1,0 +1,307 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Skin Effect}
+\end{center}
+\vspace{13.4pt}
+
+\noindent\textbf{Introduction}
+
+The skin effect is the effect of the decrease of the amplitude of high-frequency electromagnetic waves as they penetrate deeper into a conducting medium. Because of it, a high-frequency alternating current flows mainly along the surface of a conductor.
+
+The skin effect leads to screening of the field and the current if the thickness of the conductor turns out to be noticeably larger than the characteristic thickness over which the skin effect manifests itself (in other words, the thickness of the skin layer). This can be useful: for example, a Tesla ball does not give an electric shock when touched, because the high-frequency current flows only through a thin layer of skin near the surface.
+
+\noindent\begin{minipage}{\linewidth}\phimg[170pt]{figs/img1.jpg}
+\centerline{Tesla ball.}\end{minipage}
+
+In electrical engineering, on the contrary, the skin effect appears as an obstacle, since at high frequencies it considerably increases the resistance of contacts.
+
+This problem is devoted to the study of the skin effect in metals.
+
+\vspace{6pt}
+\noindent\textbf{Theoretical introduction}
+
+\noindent\begin{minipage}[t]{0.62\linewidth}
+\setlength{\parindent}{15pt}\setlength{\parskip}{4pt}
+As is well known, a varying electromagnetic field is described by the system of Maxwell's equations. If an alternating voltage is applied to a conductor, an alternating current arises in it, which leads to the appearance of an alternating magnetic field.
+
+Consider a conductor in the shape of a hollow thin-walled cylinder with inner radius $a$ and wall thickness $h$. Let a ring current depending harmonically on time with angular frequency $\omega$ flow along the cylinder (in other words, at each point of the cylinder the current density is perpendicular to the radius drawn to this point). In this case, in the steady state, the electric and magnetic field strengths also depend harmonically on time.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}
+\vspace{0pt}\centering\includegraphics[width=\linewidth]{figs/img2.png}
+\end{minipage}
+
+\vspace{4pt}
+Consider the component of the magnetic field strength $\vec{H}$ directed along the axis of the cylinder. Let its \textbf{complex} amplitude near the conductor on its outer side be $H_0$, and on its inner side $H_1$. Then the solution of Maxwell's equations for this system gives the following relation between them:
+\[H_1=\frac{H_{0}}{\cosh(\alpha h)+\frac{1}{2}\alpha a\sinh(\alpha h)},\]
+where $\alpha = \cfrac{1+i}{\delta}$, $\delta = \sqrt{\cfrac{2}{\omega \sigma \mu \mu_0}}$, $\sigma$ is the conductivity of the conductor material, and $\mu$ is its magnetic permeability. The quantity $\delta$ is called the \textbf{skin depth}, since as the field penetrates into the conductor it is noticeably attenuated already at distances from the edge of the order of $\delta$.
+
+The materials used in this problem have $\mu \approx 1$, so from now on the simplified formula for the penetration depth can be used:
+\[\delta = \sqrt{\cfrac{2}{\omega \sigma \mu_0}}.\]
+
+\Needspace{14\baselineskip}
+\noindent\textbf{Equipment}
+
+\phimg[375pt]{figs/img3.jpg}
+
+\begin{enumerate}[leftmargin=27pt, itemsep=1pt, topsep=4pt]
+\item Generator.
+\item Oscilloscope.
+\item Coil for creating the magnetic field in the samples (inside: the coil $+$ a resistor with resistance $r\sim1~\Omega$).
+\item Stand.
+\item Hall sensor.
+\item Piece of copper tube. Tube parameters: length $l=10~\mathrm{cm}$, diameter $2a=12.7~\mathrm{mm}$, thickness $h=0.65~\mathrm{mm}$.
+\item ``Black box''. Parameters: length $l'=10~\mathrm{cm}$, diameter $2a'=12~\mathrm{mm}$.
+\item Coil with inductance $10~\mu\mathrm{H}$.
+\item Set of capacitors with capacitances $47, 68, 100, 220, 330, 470, 680, 1000,1500,2200~\mathrm{pF}$.
+\item Breadboard.
+\item Multimeter.
+\item Connecting wires: BNC--banana $\times3$;
+\item banana--alligator clip $\times 2$;
+\item banana--banana $\times 2$;
+\item BNC--alligator clip;
+\item alligator clip--alligator clip $\times 2$.
+\item Personal set of jumpers (not shown in the photograph).
+\end{enumerate}
+
+\noindent\begin{minipage}{\linewidth}\phimg[375pt]{figs/img4.jpg}
+\centerline{Coil for creating the magnetic field in the samples: internal structure.}\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}\phimg[260pt]{figs/img5.jpg}
+\centerline{Correct mounting of the sample and the coil on the stand.}\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}\phimg[375pt]{figs/img6.jpg}
+\centerline{Capacitors.}\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}\phimg[180pt]{figs/img7.jpg}
+\centerline{Measuring capacitance with the multimeter.}\end{minipage}
+
+\vspace{6pt}
+\noindent\textbf{Notes on the equipment}
+
+\begin{itemize}
+\item The stand is intended for centring the sample relative to the axis of the coil. The heights of the slots differ by $\sim0.5~\mathrm{mm}$, since the diameters of the samples differ slightly. \textbf{The stands are very fragile, be careful when handling them!}
+\item Many of the effects studied in the problem are rather subtle. Use the multimeter provided only for measuring resistances and capacitances!
+\item When using the oscilloscope for measurements it is recommended to use the cursors. The oscilloscope readings may be noisy; it is recommended to use averaging over $\ge16$ measurements. Pay attention to the trigger setting! In averaging mode situations are possible where a wrong setting is not noticeable!
+\item The battery in the Hall sensor discharges rather quickly! Switch it off if you are not making measurements!
+\end{itemize}
+
+\qbox{--}{At any moment an invigilator in the room may come up to you and check whether the Hall sensor is switched on. If you are not making measurements at that moment, the invigilator has the right to put a special mark on your answer sheets. For each mark you receive a penalty of 1 point. The number of marks is not limited.}{}
+
+\parthead{Part A. Measuring the conductivity from the ratio of fields (3.0 points)}
+\noindent One of the possible ways of studying the skin effect in the tube is to measure the ratio of the maximum magnetic fields in the coil when there is no tube in it and when there is one.
+
+\qbox{A0}{Knowing that the conductivity of the tube material is of the order of $\sigma\sim 5 \cdot 10^{7}~\mathrm{S}$ (siemens, SI unit), estimate the frequency $f_0$ at which the characteristic thickness of the skin layer equals $h\sim1~\mathrm{mm}$.}{0.20}
+
+If the skin depth is noticeably larger than the wall thickness of the tube, the formula for the ratio of the complex amplitudes simplifies considerably, which makes it possible to find the conductivity of the material under study.
+
+\qbox{A1}{In the case of a large skin depth ($ah/\delta^2\ll1$), obtain a simplified formula for the square of the modulus of the ratio of the fields inside the coil without the tube and with it. Propose a linearization that allows the conductivity of the tube material to be found from the ratio of the fields, if its thickness is known.}{0.50}
+
+\qbox{A2}{Propose a setup that allows the ratio of amplitudes $H_0/H_1$ at a known frequency $f$ to be determined by simultaneously measuring no more than two quantities with the oscilloscope. Give the calculation formulas.
+
+\emph{Note:} Drawings, diagrams and formulas are accepted as the answer.}{0.50}
+
+\qbox{A3}{Take the experimental points of the dependence $\left[H_0/H_1\right](f)$.}{1.00}
+
+\qbox{A4}{Linearize the dependence and plot the graph. From it determine the conductivity $\sigma$ of the material under study. Estimate graphically the uncertainty of the result obtained.}{0.80}
+
+\qbox{A5}{Find at what frequency $f_{cr,A}$ the experimental value of $[H_0/H_1]^2$ first becomes $1.5$ times smaller than the theoretical one. Find theoretically the skin depth $\delta_{cr,A}$ at this frequency. Determine the ratio $\delta_{cr,A}/h$. It is a universal quantity and will be needed in Part \textbf{E}.}{1.80}
+
+\parthead{Part B. Measuring the conductivity from the phase difference (3.0 points)}
+\noindent The main problem of measuring the ratio of fields is the high sensitivity of the real field distribution and of the Hall sensor readings to its position in the coil.
+
+Measuring the phase difference between the current in the coil and the field inside the tube is free of these drawbacks.
+
+Part \textbf{B} of this problem is devoted to determining the parameters of the material under study from the behaviour of the phase of the field.
+
+\qbox{B1}{By simplifying the expression for the ratio of the complex amplitudes of the field inside and outside the tube, obtain an expression for the tangent of the phase difference $\tan\psi$ between the fields inside and outside the tube in the case $h\ll\delta\ll a$.}{0.50}
+
+\qbox{B2}{Propose a setup that allows the tangent of the phase difference $\tan\psi$ between the current in the coil and the field inside the tube at a known frequency $f$ to be determined by simultaneously measuring no more than two quantities with the oscilloscope. Give the calculation formulas.
+
+\emph{Note:} Drawings, diagrams and formulas are accepted as the answer.}{0.50}
+
+\qbox{B3}{Take the dependence of the tangent of the phase shift on frequency $\tan\psi(f)$.}{1.00}
+
+\qbox{B4}{Plot the graph of this dependence for the linear section. From it determine the conductivity of the tube material $\sigma$. Estimate graphically the uncertainty of your result.}{0.50}
+
+\qbox{B5}{Find at what frequency $f_{cr,B}$ the experimental value of $\tan\psi$ first becomes $2$ times larger than the theoretical one. Find theoretically the skin depth $\delta_{cr,B}$ at this frequency. Determine the ratio $\delta_{cr}/h$. It is a universal quantity and will be needed in Part \textbf{E}.}{0.50}
+
+\parthead{Part C. Measuring the conductivity from the inductance of the coil (4.0 points)}
+\noindent Since the field inside the tube is weakened due to the skin effect, the total flux through the coil in the presence of the tube will be smaller than in its absence. Thus, the inductance of the coil with the tube inside will fall with frequency due to the skin effect. Theoretically it is not difficult to show that the inductance $L$ is related to the frequency $f$ by the formula:\[\frac{L_{\max}-L}{L-L_{\min}}=[\pi ah\mu_0\sigma f]^2,\]$L_{\max}$ is the largest inductance of the coil (reached as $f\to0$), and $L_{\min}$ is the smallest inductance of the coil (reached as $f\to\infty$).
+
+\textbf{Attention!} You may skip questions \textbf{C1} and \textbf{C2} or not take them into account in further work; however, this may reduce the accuracy of your results.
+
+The resistance of the resistor is very small, but it may differ slightly from the nominal value, so to solve this part of the problem successfully this resistance must be measured as accurately as possible.
+
+\qbox{C1}{Measure as accurately as possible the resistances between the terminals $r_{12}$, $r_{23}$ and $r_{13}$.}{0.30}
+
+\noindent\begin{minipage}[t]{0.52\linewidth}
+\setlength{\parindent}{15pt}
+Most likely you obtained $r_{12}+r_{23} > r_{13}$. The reason for this behaviour is the resistance of the contacts. For simplicity, we will assume the resistance of all contacts to be the same and equal to $r_c$ [see the figure].
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\linewidth}
+\vspace{0pt}\centering\includegraphics[width=\linewidth]{figs/img8.png}
+
+{\fontsize{9}{11}\selectfont Internal structure of the coil taking into account the resistance of the contacts.}
+\end{minipage}
+
+\qbox{C2}{Determine the contact resistance $r_c$, as well as the real resistances of the coil $R$ and of the resistor $r$.}{0.50}
+
+\qbox{C3}{Propose a setup that allows the inductance of the coil $L$ at a known frequency $f$ to be determined by simultaneously measuring no more than two quantities with the oscilloscope. Give the calculation formulas.
+
+\emph{Note:} Drawings, diagrams and formulas are accepted as the answer.}{0.70}
+
+\qbox{C4}{Having taken the necessary experimental points, obtain the dependence $L(f)$. Determine $L_{\min}$ and $L_{\max}$. By linearizing this dependence and plotting the graph, find the conductivity of copper. Estimate graphically the uncertainty of the result obtained.}{2.50}
+
+\parthead{Part D. Parasitic measurements (6.0 points)}
+\noindent Finally, the skin effect can be studied through its influence on the resistance of a sample. If the oscillation frequency is so high that the skin depth turns out to be noticeably smaller than the thickness of the sample, the current will flow only in a narrow region of thickness $\delta$ near the surface, and the resistance of the sample is expressed as:\[R=\frac1\sigma\frac{l}{P\delta},\]where $P$ is the \textbf{perimeter} of the sample, $l$ its length, and $\sigma$ the conductivity.
+
+In this part we will try to measure the resistance of the samples taking the skin effect into account. Since a really measurable resistance arises in the sample only at rather high frequencies, it is not possible to measure it directly. A possible solution is to use an oscillating circuit made of the $10~\mu\mathrm{H}$ coil, one of the capacitors and the sample as the resistor. The resistance can be measured from its quality factor.
+
+But even this method is not free of problems, in particular:
+
+\begin{itemize}
+\item The generator has its own resistance (much larger than the resistances being measured) --- it must not be connected into the circuit in series!
+\item The oscilloscope has its own capacitance (comparable to the capacitances of the capacitors used). It must be taken into account where it can affect the impedance in the limit of high quality factor.
+\end{itemize}
+
+\qbox{D1}{Propose a setup that allows the resistance to be measured taking into account the above data.
+
+\emph{Hint:} Since the resistance depends on frequency, measuring the width of the resonance peak may in general be difficult.
+
+\emph{Note:} Drawings, diagrams and formulas are accepted as the answer.}{0.50}
+
+\qbox{D2}{The real capacitances of the capacitors differ slightly from the values marked on them. Measure them with the multimeter provided and write the real values $C_{real}$ of the capacitance in the table on the answer sheet.}{0.50}
+
+\qbox{D3}{Find the quality factor $Q$ and the resonance frequency $f_{res}$ for all ratings of the capacitors used.}{2.00}
+
+\qbox{D4}{From the measured resonance frequency calculate the equivalent capacitance $C_{eq}$ included in the circuit. By linearizing the dependence $C_{eq}(C_{real})$ and plotting the graph, find the ``parasitic capacitance'' of the oscilloscope $C_{osc}$.}{1.00}
+
+\qbox{D5}{Propose a linearization that allows the conductivity to be found. Plot the graph and find the value of $\sigma$. Estimate graphically the uncertainty of the result obtained.}{1.50}
+
+\textbf{With a correct setup of the experiment in this part, the linearized dependence does indeed turn out to be linear; however, the value of $\sigma$ turns out to be noticeably smaller than the results of the previous parts.}
+
+\qbox{D6}{Indicate a possible reason for this result. Justify your answer with quantitative estimates.}{0.50}
+
+\Needspace{12\baselineskip}
+\parthead{Part E. Black tube (4.0 points)}
+\noindent Just like the rotating magnets from 2T, the skin effect can be used for contactless determination of the parameters of a conducting material, such as the \textbf{conductivity} and the \textbf{thickness}. As the black box you are given a painted tube in heat-shrink tubing.
+
+This part of the problem is devoted to determining the conductivity of the material and the wall thickness of the tube.
+
+\qbox{E1}{Using the method described in Part \textbf{A}, determine the thickness of the tube and its conductivity. Take the value of $\delta_{cr}/h$ from \textbf{A}. Estimate graphically the uncertainty of your result.}{1.80}
+
+\qbox{E2}{Using the method described in Part \textbf{B}, determine the thickness of the tube and its conductivity. Take the value of $\delta_{cr}/h$ from \textbf{B5}. Estimate graphically the uncertainty of your result.}{1.80}
+
+Which of the methods, in your opinion, is more accurate?
+
+The table below lists the materials from which the tube may be made:
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|}\hline
+Material & Silver & Aluminium & Tungsten & Zinc & Nickel \\ \hline
+$\sigma,~10^7~\mathrm{S}$ & $6.30$ & $3.50$ & $1.79$ & $1.69$ & $1.43$ \\ \hline
+\end{tabular}\end{center}
+
+\qbox{E3}{Determine the material of the tube. Using its tabulated value of $\sigma$, refine the result for the thickness of the tube.}{0.40}
+
+\end{document}

@@ -1,0 +1,346 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Thermodynamics of Ferroelectrics}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Electrocaloric effect in ferroelectrics (5.5 points)}
+\qbox{A1}{Consider one mole of an ideal gas. Taking its pressure $p$, volume $V$ and temperature $T$ as the three quantities $x$, $y$, $z$, check identity (1).}{0.50}
+Let us write the equation of state of an ideal gas:
+
+\[PV = RT.\]Expressing each of the parameters from it and differentiating, we obtain
+
+\[P = \frac{RT}{V}, \quad \left( \frac{\partial P}{\partial V}\right)_T = - \frac{R T}{V^2},\]\[V = \frac{RT}{P}, \quad \left( \frac{\partial V}{\partial T}\right)_P = \frac{R}{P},\]\[T = \frac{PV}{R}, \quad \left( \frac{\partial T}{\partial P}\right)_V = \frac{V}{R}.\]Multiplying the derivatives, we obtain
+
+\[\left( \frac{\partial P}{\partial V}\right)_T  \left( \frac{\partial V}{\partial T}\right)_P \left( \frac{\partial T}{\partial P}\right)_V = - \frac{RT}{V^2} \frac{R}{P} \frac{V}{R} = - \frac{RT }{PV } = -1.\]Similarly, one can calculate the other triple of derivatives
+
+\[\left( \frac{\partial P}{\partial T}\right)_V = \frac{R}{V}, \quad   \left( \frac{\partial V}{\partial P}\right)_T= - \frac{RT }{P^2}, \quad   \left( \frac{\partial T}{\partial V}\right)_P  = \frac{P}{R}.\]Their product is
+
+\[\left( \frac{\partial P}{\partial T}\right)_V  \left( \frac{\partial V}{\partial P}\right)_T  \left( \frac{\partial T}{\partial V}\right)_P = \frac{R}{V} \left( - \frac{RT}{P^2}\right) \frac{P}{R} = - \frac{RT}{PV} = -1.\]The second identity did not actually need checking, since the derivatives in it are the reciprocals of the derivatives in the first identity (for example, $(\partial P/\partial T)_V = 1/(\partial T/\partial P)_V$), so their product is $1/(-1) = -1$.
+
+\ans{\[\left( \frac{\partial P}{\partial V}\right)_T  \left( \frac{\partial V}{\partial T}\right)_P \left( \frac{\partial T}{\partial P}\right)_V =  \left( \frac{\partial P}{\partial T}\right)_V  \left( \frac{\partial V}{\partial P}\right)_T  \left( \frac{\partial T}{\partial V}\right)_P = -1\]}
+
+Let us also give a proof of formula (1) in the general case. To do this, consider the function $z = z(x, y)$. We will calculate the derivative $(\partial x/\partial y)_z$ at constant $z$. From the condition that $z$ is constant we obtain
+
+\[dz = \left( \frac{\partial z}{\partial x}\right)_y dx + \left( \frac{\partial z}{\partial y}\right)_x dy = 0.\]From this relation we find
+
+\[\frac{dx}{dy} = \left(\frac{\partial x}{\partial y} \right)_z = - \frac{(\partial z/\partial x)_y}{(\partial z/\partial y)_x}.\]Note that if we considered the derivatives simply as ratios of infinitesimal quantities, there would be no minus sign on the right-hand side of this equality. However, such an approach does not work, since the increments in calculating the derivatives are taken with different parameters fixed; in other words, $\Delta z$ in the numerator and in the denominator are different quantities and cannot be cancelled. Collecting all factors on one side, we finally obtain
+
+\[\left(\frac{\partial x}{\partial y} \right)_z  \left( \frac{\partial z}{\partial y}\right)_x \left( \frac{\partial z}{\partial x}\right)_y^{-1} =  \left(\frac{\partial x}{\partial y} \right)_z  \left( \frac{\partial z}{\partial y}\right)_x \left(\frac{\partial x}{\partial z}\right)_y = -1.\]
+
+\qbox{A2}{Let a cycle be performed on the ferroelectric (see the figure) in the coordinates $E$, $P$. Determine the total amount of heat received by the ferroelectric per cycle. Express the answer in terms of $E_1$, $E_2$, $P_1$, $P_2$, $V$.}{0.70}
+Let us integrate the first law of thermodynamics over the cycle:
+
+\[\oint dU = \oint \delta Q + V \oint E d D = 0,\]since the change in the internal energy of the ferroelectric per cycle is zero.
+
+Then the total heat supplied in the cycle is
+
+\[Q = \oint \delta Q = - V \oint E dD.\]Since $D = \varepsilon_0 E + P$, this integral reduces to
+
+\[Q = - V \varepsilon_0 \oint EdE  - V \oint E dP = - V \oint E dP.\]Here the integral of the electric field reduces to the change of $E^2$ over the period and is therefore zero. Writing the integrand as $d(EP) - PdE$, and taking into account that the change of the product $EP$ per cycle is also zero, we obtain
+
+\[Q = V \oint P dE.\]Both of the last formulas are suitable for calculating the heat. It follows from them that it equals the area of the graph representing the cycle in the coordinates $E$, $P$. If we use the last expression, only the horizontal segments contribute to the integral:
+
+\[Q =V  P_2 (E_2 - E_1) - V P_1 (E_2 - E_1) = V (P_2 - P_1)(E_2  - E_1).\]
+
+\ans{\[Q   = V (P_2 - P_1)(E_2  - E_1)\]}
+
+\qbox{A3}{Now consider the cycle ABCD (see the figure), which has the form of an infinitesimal parallelogram. Indicate the direction of traversal of the cycle for which the amount of heat received by the ferroelectric per cycle is positive. Justify your answer.}{0.40}
+According to the results of the previous question, the work equals the area of the parallelogram $ABCD$ up to sign. Let us write the integral for the amount of heat in the form
+
+\[Q = V \oint P dE.\]The integral $\int P dE$ over some segment is positive if the integration is carried out in the direction of increasing electric field (if $P > 0$). Therefore, for the integral to be positive, the segment with larger $P$ must be traversed in the positive direction, and the one with smaller $P$ in the negative direction. Therefore the cycle must be traversed clockwise, that is, in the direction $ABCD$.
+
+\ans{Direction of traversal: $ABCD$}
+
+\qbox{A4}{Let $BC$ and $AD$ be isotherms, with the temperature of the ferroelectric on segment $BC$ equal to $T_1$, and on segment $AD$ equal to $T_2$, $|T_1 - T_2|\ll T_1$. Express the amount of heat $Q$ received by the ferroelectric over the whole cycle in terms of $V$, $(\partial P/\partial T)_E$ (the derivative of the polarization at constant electric field), $T_1$, $T_2$ and the difference of the electric fields at points $D$ and $A$: $d E = E_D- E_A \approx E_C - E_B$.}{0.50}
+The required amount of heat equals the area of the parallelogram $ABCD$ multiplied by the volume of the ferroelectric. Let us draw vertical lines through points $A$ and $D$ of the cycle and extend them to intersect side $BC$ of the parallelogram. Then the areas of triangles $AB'B$ and $DC'C$ are equal, so instead of calculating the area of the original parallelogram we can find the area of $AB'C'D$. It equals the product of the length of side $AB'$ and the height perpendicular to it, which equals the difference $dE$ of the electric fields at points $D$ and $A$. The length of side $AB'$ is the difference of polarizations on the two isotherms at constant electric field $E =E_A$:
+
+\[P_B' - P_A =  \left( \frac{\partial P}{\partial E}\right)_T (T_1 - T_2).\]Therefore, finally, for the heat we obtain
+
+\[Q  =  V \left( \frac{\partial P}{\partial T}\right)_E (T_1 - T_2) dE.\]
+
+\phimg[190pt]{sfigs/img3.png}
+
+\ans{\[Q  =  V\left( \frac{\partial P}{\partial T}\right)_E (T_1 - T_2) dE\]}
+
+\qbox{A5}{Under the conditions of the previous question, find the heat $Q_+$ supplied to the ferroelectric per cycle. Indicate on which of the isotherms heat is supplied, and on which it is removed. Express the answer in terms of $V$, $T_1$, $T_2$, $\Delta E$, $(\partial S/\partial E)_T$ (the derivative of the entropy with respect to the electric field at constant temperature).}{0.50}
+Since the change in the entropy of the ferroelectric per cycle must be zero, the following equality holds:
+
+\[\frac{Q_+}{T_+} + \frac{Q_-}{T_-} = 0,\]where $T_+$ is the temperature of the isotherm on which heat is supplied, $T_-$ that on which heat is removed, and $Q_-$ the removed heat. Since the total heat supplied per cycle $Q = Q_+ + Q_- >0$, $Q_+ > |Q_-|$. It follows that $T_+ > T_-$. Since on the isotherm with temperature $T_1$ the polarization values are larger, and the derivative of polarization with respect to temperature (at constant electric field) is negative, we obtain $T_1 < T_2$, and hence heat is supplied on the isotherm $DA$. Since the supplied heat is related to the change in entropy per unit volume by $Q_+ = V T_2 dS$, we obtain
+
+\[Q_+ =- V \left( \frac{\partial S}{\partial E}\right)_T T_2 dE.\]The minus sign is due to the fact that the electric field decreases on the segment under consideration.
+
+\ans{\[Q_+ =- V\left( \frac{\partial S}{\partial E}\right)_T T_2 dE\]}
+
+\qbox{A6}{Using the formula for the efficiency of the Carnot cycle, as well as the results of $A4$, $A5$, prove relation (2). Assume that the total amount of heat received by the ferroelectric per cycle is equal to the useful work.}{0.30}
+The efficiency is by definition
+
+\[\eta = \frac{Q}{Q_+}.\]On the other hand, for the Carnot cycle it equals
+
+\[\eta = \frac{T_2 - T_1}{T_2}.\]Equating these expressions, we obtain
+
+\[Q = \frac{T_2 - T_1}{T_2} Q_+,\]whence
+
+\[V\left( \frac{\partial P}{\partial E}\right)_T (T_1 - T_2) dE = -V \left( \frac{\partial S}{\partial E}\right)_T T_2 dE \frac{T_2 - T_1}{T_2}.\]Cancelling the factor $dE$ and the temperature difference, we obtain the required relation
+
+\[\left( \frac{\partial P}{\partial T}\right)_E = \left( \frac{\partial S}{\partial E}\right)_T\]Note that instead of referring to the formula for the efficiency of the Carnot cycle, one could use the fact that the change in entropy per cycle is zero, written in the solution of the previous question:
+
+\[\frac{Q_+}{T_2} + \frac{Q_-}{T_1} = 0, \quad Q_- = - \frac{T_1}{T_2} Q_+,\]whence
+
+\[Q = Q_+ + Q_- = Q_+ \left( 1 - \frac{T_1}{T_2}\right).\]
+
+\ans{\[\left( \frac{\partial P}{\partial T}\right)_E = \left( \frac{\partial S}{\partial E}\right)_T.\]}
+
+\qbox{A7}{Express the amount of heat $Q$ received by the ferroelectric over the whole cycle in terms of the volume $V$, the change of the electric field on the isotherm $dE = E_B - E_A \approx E_C - E_D$, the temperatures $T_1$, $T_2$ and the partial derivatives $(\partial E/\partial T)_P$, $(\partial P/\partial E)_T$. Note: you may need to relate the change of the electric field on the isotherm to the change of polarization using a partial derivative at constant temperature.}{0.60}
+As in question $A4$, let us draw horizontal lines through points $A$ and $B$. Then the supplied heat equals the area of the parallelogram $ABC'D'$ multiplied by the volume $V$ (since the areas of triangles $BCC'$ and $ADD'$ are equal). This area in turn equals the product of the length of segment $AD'$ and the height perpendicular to it, which equals the difference of polarizations at points $A$ and $B$,
+
+\[P_B - P_A = \left( \frac{\partial P}{\partial E}\right)_T dE.\]The length of segment $AD'$ equals
+
+\[\left(\frac{\partial E}{\partial T} \right) _P(T_2 - T_1).\]Finally we obtain
+
+\[Q = V\left( \frac{\partial P}{\partial E}\right)_T \left(\frac{\partial E}{\partial T} \right) _P(T_2 - T_1)dE.\]
+
+\phimg[190pt]{sfigs/img4.png}
+
+\ans{\[Q = V \left( \frac{\partial P}{\partial E}\right)_T \left(\frac{\partial E}{\partial T} \right) _P(T_2 - T_1)dE\]}
+
+\qbox{A8}{Using identity (1) for the triple of variables $E$, $P$, $T$, express the heat $Q$ from the previous question in terms of $V$, $T_1$, $T_2$ $dE$ and $(\partial P/\partial T)_E$.}{0.50}
+Let us write the identity in the required coordinates
+
+\[\left( \frac{\partial P}{\partial E}\right)_T \left(\frac{\partial E}{\partial T} \right) _P \left( \frac{\partial  T}{\partial P}\right)_E = -1,\]whence
+
+\[\left( \frac{\partial P}{\partial E}\right)_T \left(\frac{\partial E}{\partial T} \right) _P = - \left(\frac{\partial  P}{\partial T}\right)_E.\]
+
+\ans{\[Q = -V \left(\frac{\partial  P}{\partial T}\right)_E (T_2 - T_1)dE\]}
+
+\qbox{A9}{Write down the expression for the heat $Q_+$ supplied in the cycle. Express the answer in terms of $V$, $T_1$, $T_2$, $\Delta E$, $(\partial S/\partial E)_T$ (the derivative of the entropy with respect to the electric field at constant temperature).}{0.50}
+As in question $A5$, heat is supplied on the segment with the higher temperature. Drawing a vertical line $E = const$, as in question $A5$ we find that the temperature $T_1$ corresponds to a larger polarization than the temperature $T_2$, and hence $T_2 > T_1$. So heat is supplied on the isotherm with temperature $T_2$, and the supplied heat is
+
+\[Q_+ =- T_2 \left(\frac{\partial S}{\partial E} \right)_T dE.\]If instead $T_1$ is the higher temperature (this case corresponds to the other sign of the derivative $(\partial P/\partial T)_E$, so it did not need to be considered), the supplied heat is
+
+\[Q_+ = T_1 \left(\frac{\partial S}{\partial E} \right)_T dE.\]
+
+The difference in signs is due to the fact that the electric field increases on segment $AB$ and decreases on segment $CD$.
+
+\ans{\[Q_+ =-V T_2 \left(\frac{\partial S}{\partial E} \right)_T dE\]}
+
+\qbox{A10}{Using the results of $A8$, $A9$ and the formula for the efficiency of the Carnot cycle, prove formula (2) for the case under consideration. The definition of useful work is the same as in $A6$.}{0.30}
+In the case $T_2 > T_1$ it follows from the formula for the efficiency of the Carnot cycle that
+
+\[Q_+ \left( 1- \frac{T_1}{T_2}\right) = Q,\]whence we obtain
+
+\[- V T_2 \left(\frac{\partial S}{\partial E} \right)_T dE  \left( 1- \frac{T_1}{T_2}\right) =  - V \left(\frac{\partial  P}{\partial T}\right)_E (T_2 - T_1)dE,\]from which formula (2) follows.
+
+If instead $T_2 < T_1$,
+
+\[Q_+ \left( 1- \frac{T_2}{T_1}\right) = Q,\]
+
+whence
+
+\[V T_1 \left(\frac{\partial S}{\partial E} \right)_T dE \left( 1- \frac{T_2}{T_1}\right) = - V \left(\frac{\partial  P}{\partial T}\right)_E (T_2 - T_1)dE,\]from which the required relation also follows.
+
+\ans{\[\left( \frac{\partial P}{\partial T}\right)_E = \left( \frac{\partial S}{\partial E}\right)_T.\]}
+
+Note that this formula can also be obtained without resorting to Carnot cycles. To do this, let us write the first law of thermodynamics, expressing the supplied amount of heat through the change in entropy:
+
+\[dU = V T  dS + V EdD.\]The factor $V$ in the first term is due to the fact that $S$ denotes the entropy per unit volume of the ferroelectric.
+
+We are not interested in the energy of the electric field, so let us consider separately the quantity
+
+\[U_1 = U -V\frac{\varepsilon_0 E^2}{2},\]for which at constant volume we obtain
+
+\[dU_1 = dU -V \varepsilon_0 E dE = VT  dS + V E d(D - \varepsilon_0 E) = V T dS  + V E dP.\]Now let us introduce the Gibbs free energy, which in this case is defined as
+
+\[G = U_1 - VTS - VEP.\]Its differential is
+
+\[dG = V T  dS + VEdP - V(dT) S - VTdS - V(dE)P - V E dP = -VS dT - V P dE.\]It follows from this formula that the temperature and polarization of the substance can be expressed as partial derivatives of the free energy:
+
+\[V S = - \left( \frac{\partial G}{\partial T}\right)_E, \quad VP = - \left( \frac{\partial G}{\partial E}\right)_T.\]Let us now use the fact that mixed derivatives do not depend on the order of differentiation:
+
+\[\frac{\partial }{\partial E} \left( \frac{\partial G}{\partial T}\right)_E = \frac{\partial}{\partial T}  \left( \frac{\partial G}{\partial E}\right)_T = \frac{\partial ^2 G}{\partial T \partial E}.\]Here, in calculating the derivative with respect to one of the arguments, the other is assumed constant.
+
+From this identity it immediately follows that
+
+\[- V \left( \frac{\partial S}{\partial E}\right)_T =  - V \left(\frac{\partial P}{\partial T} \right)_E,\]that is, formula (2).
+
+\qbox{A11}{Using formula (2) (it may be used without proof) and relation (1) for the triple of variables $S$, $T$, $E$, obtain the formula
+\[\left( \frac{\partial T}{\partial E}\right)_S  = - \frac{T}{C_E} \left(\frac{\partial P}{\partial T} \right)_E.\]Here $C_E$ is the heat capacity per unit volume of the ferroelectric at constant electric field
+\[C_E = \left( \frac{\delta Q}{dT}\right)_E.\]This formula shows that the temperature of a ferroelectric can be changed by adiabatically changing the electric field.}{0.70}
+Let us write the relation for the required variables:
+
+\[\left( \frac{\partial T}{\partial E}\right)_S \left( \frac{\partial E}{\partial S}\right)_T \left( \frac{\partial S}{\partial T}\right) _E = -1.\]Let us rewrite it in the form
+
+\[\left( \frac{\partial T}{\partial E}\right)_S = - \left( \frac{\partial S}{\partial E}\right)_T \left( \frac{\partial S}{\partial T}\right) _E ^{-1}\]Expressing the supplied heat through the entropy, $\delta Q = T dS$, we obtain the formula for the heat capacity
+
+\[C_E = T \left( \frac{\partial S}{\partial T}\right)_E.\]Expressing the derivative of the entropy with respect to the electric field through the derivative of the polarization by formula (2), we finally obtain
+
+\ans{\[\left( \frac{\partial T}{\partial E}\right)_S  = - \frac{T}{C_E} \left(\frac{\partial P}{\partial T} \right)_E\]}
+
+\parthead{Part B. Microscopic model of a ferroelectric (4.5 points)}
+\qbox{B1}{Find the equilibrium positions of the ion in the potential. Express the answer in terms of $x_0$, $a_2$, $a_4$, $a_6$. Find the number of equilibrium positions depending on the value of $a_2$ and indicate which of them are stable.}{1.40}
+In the equilibrium position the force acting on the ion must be zero:
+
+\[F = - \frac{\partial U}{\partial x},\]whence (here $y = x/x_0$)
+
+\[\frac{U_0}{x_0}\left(a_2 y - a_4 y^3 + a_6 y^5 \right) = 0.\]This equation always has the solution $y = 0$; the other equilibrium positions can be found from the biquadratic equation
+
+\[a_6 y^4 - a_4 y^2 + a_2 = 0,\]whose roots are
+
+\[y^2  = \frac{1}{2 a_6} \left( a_4 \pm \sqrt{a_4^2 - 4 a_6 a_2}\right).\]Only real solutions are physically meaningful, so the discriminant of the equation must be positive, i.e.\ these solutions can exist only for
+
+\[a_2 < \frac{a_4^2}{4 a_6}.\]The quantity $y^2$ is also positive, so we are interested only in the positive roots of the quadratic equation. For $a_2 > 0$ both roots are positive, so the biquadratic equation has 4 real roots (i.e.\ 4 more equilibrium positions). If $a_2 < 0$, the smaller of the values of $y^2$ is negative and has no physical meaning. Therefore in this case only the equilibrium positions corresponding to the larger root exist.
+
+In total, in the general case there are 5 equilibrium positions:
+
+\[x_1 = 0 \quad \text{(always exists)};\]\[x_{2, 3} = \pm x_0 \sqrt{\frac{1}{2 a_6}  \left( a_4 + \sqrt{a_4^2 - 4 a_6 a_2}\right)} \quad \text{ exist for } a_2 < \frac{a_4^2}{4 a_6};\]\[x_{4,5} = \pm x_0 \sqrt{\frac{1}{2 a_6}  \left( a_4 - \sqrt{a_4^2 - 4 a_6 a_2}\right)} \quad \text{ exist for } 0 < a_2 < \frac{a_4^2}{4 a_6}.\]The stability of an equilibrium position is determined by whether it corresponds to a maximum or a minimum of the potential. Therefore the position $x_1$ is stable for $a_2 > 0$, the positions $x_{2,3}$ are stable in the whole region where they exist, and the equilibrium positions $x_{4,5}$ are unstable. In determining the maxima and minima one can use the fact that if a polynomial has no multiple roots, its maxima and minima alternate.
+
+\ans{$x_1 = 0$ always exists and is stable for $a_2 > 0$; $x_{2, 3} = \pm x_0 \sqrt{\frac{1}{2 a_6}  \left( a_4 + \sqrt{a_4^2 - 4 a_6 a_2}\right)} $ exist and are stable for $a_2 < \frac{a_4^2}{4 a_6}$; $x_{4,5} = \pm x_0 \sqrt{\frac{1}{2 a_6}  \left( a_4 - \sqrt{a_4^2 - 4 a_6 a_2}\right)}$ exist for $0< a_2 < \frac{a_4^2}{4 a_6}$ and are unstable. For $a_2 > a_4^2/(4a_6)$ there is one equilibrium position, for $0< a_2 < a_4^2/(4a_6)$ there are 5 equilibrium positions, and for $a_2 < 0$ there are 3 equilibrium positions.}
+
+\qbox{B2}{Determine numerically the value $a_{2c}$ starting from which the minimum possible value of the potential energy corresponds to a non-zero value of $x$. Describe the method used. Use the numerical values $a_4 = 1$, $a_6 = 1$.}{0.70}
+Equilibrium positions differing only in the sign of the displacement correspond to the same energy, so they can be considered together. For $a_2 < a_4^2/(4 a_6)$ there are 3 stable equilibrium positions. The energy of the state with $x = x_1$ is zero; it must be compared with the energy of the state $x = x_2$. For a given $a_2$ one can calculate the value of $x_2$ and the corresponding energy. The critical value $a_{2c}$ corresponds to the point for which $U(x_2)  =0$. It can be found, for example, by the bisection method. The corresponding value is $a_{2c} \approx 0.1875$. It turns out that there is also an exact analytical answer, $a_{2c} =3/16$.
+
+\ans{\[a_{2c} =  \frac{3}{16} \approx 0.1875\]}
+
+\qbox{B3}{Find the dependence of the spontaneous polarization of the ferroelectric $P$ on temperature. Express the answer in terms of $n$, $q$, $x_0$, $a_4$, $a_6$, $\alpha$ and the dimensionless temperature $t = (T- T_c)/T_c$. Assume that, as a result of the interaction, all ions are displaced in the same direction upon polarization.}{0.40}
+The spontaneous polarization is expressed through the displacement of the ions as
+
+\[P = n q x.\]For $a > a_{2c}$ (i.e.\ for $t > a_{2c}/\alpha$) the only equilibrium position is $x = 0$, so $P = 0$. For $a< a_{2c}$
+
+\[P = \pm n q x_0 \sqrt{\frac{1}{2 a_6}  \left( a_4 + \sqrt{a_4^2 - 4 a_6 \alpha t}\right)}\]
+
+\ans{\[P = \pm n q x_0 \sqrt{\frac{1}{2 a_6}  \left( a_4 + \sqrt{a_4^2 - 4 a_6 \alpha t}\right)} \; (\alpha t < a_{2c});\quad P = 0 \; (\alpha t > a_{2c})\]}
+
+\qbox{B4}{Using the results of the previous questions, calculate the derivative of the polarization with respect to temperature at zero electric field $(\partial P/\partial T)_{E = 0}$. Express the answer in terms of $n$, $q$, $x_0$, $a_4$, $a_6$, $\alpha$, $t$ and $T_c$. Plot the graph of this derivative versus $t$ and indicate the characteristic points. When calculating the coordinates of the points, use the numerical data from $B2$. The influence on the ions of the ferroelectric's own electric field can be neglected.}{0.70}
+Differentiating the expression obtained in the previous question, we obtain
+
+\[\left( \frac{\partial P}{\partial T}\right)_E = \pm \frac{nq x_0}{T_c \sqrt{2 a_6}} \frac{-a_6 \alpha}{\sqrt{a_4 + \sqrt{a_4^2 - 4 a_6 \alpha t}}\sqrt{a_4^2 - 4 a_6 \alpha t}}\]The expression is applicable for $\alpha t < a_c$; otherwise the derivative is identically zero. The graph of the modulus of this derivative is a function with a monotonically increasing modulus. The modulus of the derivative is maximal at the phase transition point. If the equilibrium position is chosen so that $P>0$, the derivative is negative, and the maximum value is
+
+\[\left( \frac{\partial P}{\partial T}\right)_E = \frac{2}{\sqrt{3}}\frac{n q x_0 \alpha}{T_c}.\]
+
+\ans{\phimg[320pt]{sfigs/img5.png}}
+
+\qbox{B5}{Now let a weak external electric field $E$ be applied to the ferroelectric. Then the change in the polarization of the dielectric can be considered linear in the field. Write down the equation from which the equilibrium positions with the electric field switched on can be found. From this equation find the polarizability
+\[\alpha = \left(\frac{\partial P}{\partial E} \right)_{T, E = 0}.\]Express the answer in terms of $n$, $q$, $x_0$, $U_0$, $a_4$, $a_6$, $\alpha$, $t$ and the equilibrium position of the ion $x$ without the electric field. Plot the graph of the polarizability versus the dimensionless temperature $t$ and indicate the characteristic points. When calculating the coordinates of the points, use the numerical data from $B3$.}{1.30}
+The total force acting on the ion from the electric field and from the potential must be zero:
+
+\[qE - \frac{\partial U}{\partial x} = 0,\]whence the equilibrium condition is
+
+\[\frac{U_0}{x_0}\left(a_2 y - a_4 y^3 + a_6 y^5 \right)  = q E .\]By hypothesis the right-hand side is small, and the solution differs little from the solution at zero field. If the initial equilibrium coordinate is zero, the nonlinear terms can be neglected, and we obtain
+
+\[y = \frac{q  x_0 }{U_0 a_2} E.\]Let the solution of the equation without the electric field be $y = y_0$, and after the field is switched on $y = y_0 + \delta y$. Expanding the equation to first order in $\delta y$, we obtain
+
+\[(a_2 y_0 - a_4 y_0^3 + a_6 y_0^5) + (a_2 - 3 a_4 y_0^2 + 5 a_6 y_0^4)\delta y = \frac{q x_0}{U_0} E.\]The first term is zero, since $y_0$ is a solution of the equation without the electric field; finally we obtain
+
+\[\delta y = \frac{1}{a_2 - 3 a_4 y_0^2 + 5 a_6 y_0 ^4}  \frac{q x_0}{U_0} E.\]The polarizability is related to $y$ by
+
+\[P = nq x = nq x_0 y,\]therefore
+
+\[\frac{\partial P}{\partial E} = n q x_0 \frac{\partial y}{\partial E}  = \frac{1}{\alpha t - 3 a_4 (x^2/x_0^2)+ 5 a_6 (x^4/x_0^4)} \frac{n q^2 x_0^2}{U_0}.\]If the temperature is above the critical one, the equilibrium value is $x = 0$, and if below, the value of $x$ is described by the formula from $B1$. At the critical temperature the derivative has a jump:
+
+\[\left.\frac{\partial P}{\partial E} \right| _{\alpha t > a_c} = \frac{16}{3} \frac{n q^2 x_0^2}{U_0}, \quad \left.\frac{\partial P}{\partial E} \right| _{\alpha t < a_c} = \frac{4}{3}  \frac{n q^2 x_0^2}{U_0}.\]For the given numerical parameters the derivative decreases as the temperature moves away from the critical one. At equal distances, the derivative is larger at temperatures above the critical one.
+
+\ans{\phimg[320pt]{sfigs/img6.png}}
+
+\end{document}

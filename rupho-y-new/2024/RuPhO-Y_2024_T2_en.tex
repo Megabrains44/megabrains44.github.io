@@ -1,0 +1,259 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Electromagnetic Hydrodynamics}
+\end{center}
+\vspace{13.4pt}
+
+\noindent The interaction of an electromagnetic field with non-magnetic liquids in the case of high conductivity of the liquid has been well studied within magnetohydrodynamics (MHD). In this case electrical effects can be neglected compared with magnetic ones. The effects studied within MHD have long found wide technical application and are still used today. For example, MHD devices are used in watercraft and in designs for metallurgical stirring.
+
+Less studied is the opposite case of the interaction of an electromagnetic field with non-magnetic liquids in the case of low conductivity of the liquid. In this case magnetic effects can be neglected compared with electrical ones.
+
+This field of science is called electrohydrodynamics (EHD) and has been actively developing for about the last 70 years. It has found wide technical application in the modern world. Inkjet printers are built on its basis, and it is also used in ionizers and for the manufacture of thin polymer threads and capillaries.
+
+From the scientific point of view, the most interesting case for research is that of intermediate values of conductivity, when both electrical and magnetic effects arising from the motion of a liquid in an electromagnetic field must be taken into account. This branch of science is called electromagnetic hydrodynamics (EMHD).
+
+In this problem you are invited to study the dynamics of the motion of a liquid inside a parallel-plate and a cylindrical capacitor placed in a uniform magnetic field.
+
+The exact solution of EMHD problems is very complicated. In this problem we adopt the following model:
+\begin{itemize}
+\item All external electromagnetic fields are stationary;
+\item All motions considered are stationary;
+\item The magnetic field created by the currents flowing in the liquid can be neglected, i.e.\ the magnetic field at all points of space is equal to the external magnetic field $\vec{B}\bigl(\vec{r}\bigr)$;
+\item The external magnetic field $\vec{B}\bigl(\vec{r}\bigr)$ is created by currents flowing outside the liquid;
+\item At all points of the liquid the volume density of free charge is zero.
+\end{itemize}
+
+Consider all the following quantities known and constant:
+\begin{itemize}
+\item The density of the liquid $\rho$;
+\item The conductivity of the liquid $\sigma$;
+\item The dynamic viscosity of the liquid $\eta$;
+\item The magnetic permeability of the liquid $\mu\approx 1$.
+\end{itemize}
+
+To solve the problem you will need the correct formulation of Newton's law of viscosity.
+
+Consider the face $AB$ of an infinitesimal rectangular parallelepiped of liquid lying in the $yz$ plane of a rectangular coordinate system $xyz$. The shear stress $\tau_{xy}$ acting on the face of the parallelepiped under consideration is the ratio of the force acting on this section of the parallelepiped in the direction of the $y$ axis to the area of the face under consideration. Here the first index denotes the direction of the normal to the surface of the face, and the second index the direction in which the shear stress acts.
+
+It follows from the law of conservation of angular momentum for matter that the shear stress $\tau_{yx}$ acting on the face $BC$ of this parallelepiped, lying in the $xz$ plane, in the direction of the $x$ axis, is equal to $\tau_{xy}$:
+\[\tau_{xy}=\tau_{yx}{.}\]Here the directions of the coordinate axes $x$ and $y$ are determined by the directions of the outward normals to the faces $AB$ and $BC$ of the parallelepiped.
+
+At the same time, the corresponding shear stresses acting on the opposite faces $CD$ and $AD$ of the parallelepiped must be directed oppositely, since for them the directions of the normals are opposite.
+
+\phimg[250pt]{figs/img1.png}
+
+Newton's law of viscosity states that the shear stress $\tau_{xy}=\tau_{yx}$ is proportional to the rate of shear deformation, which is expressed by the following formula:
+\[\tau_{xy}=\tau_{yx}=\eta\left(\cfrac{\partial v_x}{\partial y}+\cfrac{\partial v_y}{\partial x}\right){.}\]Here the partial derivatives are calculated at the same moment of time.
+
+This expression is applicable in any reference frame, provided that the velocity projections $v_x$ and $v_y$ and the coordinates $(x,y)$ are calculated relative to the chosen reference frame.
+
+\parthead{Part A. Equations of EMHD (0.8 points)}
+\noindent The key relation in EMHD is the relation between the current density $\vec{j}\bigl(\vec{r}\bigr)$ and the conductivity $\sigma$, the electric field strength $\vec{E}\bigl(\vec{r}\bigr)$, the magnetic induction $\vec{B}\bigl(\vec{r}\bigr)$, and also the velocity of the liquid $\vec{v}\bigl(\vec{r}\bigr)$.
+
+You know Ohm's law in differential form:
+\[\vec{j}=\sigma\vec{E}{.}\]This law is applicable only to stationary conductors. If the conductor moves in a magnetic field, this equation becomes inapplicable, and the equation describing the distribution of currents in the conductor must take into account the interaction of the charges moving in the conductor with the magnetic field.
+
+In the general case, the current density in a conductor is determined by the expression:
+\[\vec{j}=\sigma\Biggl\langle\cfrac{\vec{F}}{q}\Biggr\rangle{,}\]where $\vec{F}$ is the force acting on a charge $q$ from the electromagnetic field. This force must be balanced by the force acting on the charge $q$ from the material of the conductor. Here the averaging is carried out over all charges participating in the ordered motion.
+
+Consider it known that the velocities of the charges relative to the conductors are extremely small.
+
+\qbox{A1}{Let $\vec{v}$ be the velocity of the liquid at some point of space. What is the current density $\vec{j}$ at this point of space? Express the answer in terms of $\sigma$, $\vec{E}$, $\vec{B}$ and $\vec{v}$.}{0.30}
+
+\qbox{A2}{Determine the force $\vec{f_B}$ acting on a unit volume of the liquid from the magnetic field. Express the answer in terms of $\sigma$, $\vec{E}$, $\vec{B}$ and $\vec{v}$.}{0.20}
+
+\qbox{A3}{Show that if the volume density of free charge at any point of the liquid is zero, then the volume density of the total charge is also zero at any point of the liquid.}{0.30}
+
+\parthead{Part B. Flow of a liquid in a parallel-plate capacitor (3.3 points)}
+\noindent Consider a parallel-plate capacitor with distance $d$ between the plates, connected to a source of constant voltage $U$. The width of the capacitor plates is $L\gg d$, and their length is also many times greater than the distance $d$ between the plates.
+
+Let us introduce the coordinate system $xyz$ as shown in the figure. The $x$ axis is directed perpendicular to the plates, and its origin is located midway between the plates. The $y$ axis is directed along the side $L$ of the capacitor plates, and the $z$ axis completes $xyz$ to a right-handed triple.
+
+The system is placed in a uniform magnetic field with induction $\vec{B}=B\vec{e}_y$.
+
+A conducting liquid of density $\rho$, conductivity $\sigma$ and dynamic viscosity $\eta$ flows steadily in the space between the plates.
+
+\phimg[240pt]{figs/img2.png}
+
+In solving this part of the problem use the following model:
+\begin{itemize}
+\item The electrostatic field strength $\vec{E}$ can be considered uniform in the whole region between the capacitor plates;
+\item The velocity $v$ of the liquid at each point of the space between the plates is directed along the $z$ axis;
+\item Because $L\gg d$, the capacitor can be considered infinitely wide;
+\item Assume the pressure of the liquid to be the same at every point of the space between the plates and equal to the pressure at the inlet and outlet of the space between the plates.
+\end{itemize}
+
+\qbox{B1}{From general physical considerations, find the force $\vec{f_E}$ acting on a unit volume of the liquid from the electrostatic field. Justify your answer.}{0.30}
+
+\qbox{B2}{Show that the dependence of the velocity of the liquid on the coordinate $x$ can be represented in the form:
+\[v(x)=A\cosh\omega x+B\sinh\omega x+C{.}\]Determine $A$, $B$, $C$ and $\omega$. Express the answers in terms of $\sigma$, $\eta$, $U$, $B$ and $d$.}{1.00}
+
+\qbox{B3}{Determine the maximum flow velocity of the liquid $v_{max}$. Express the answer in terms of $\sigma$, $\eta$, $U$, $B$ and $d$.}{0.20}
+
+\qbox{B4}{Obtain the dependence $v(x)$ for the case of a weak magnetic field ($Bd\ll\sqrt{\sigma/\eta}$). Determine the maximum value of the velocity $v_{max}$. Express the answers in terms of $\sigma$, $\eta$, $U$, $B$, $d$ and $x$.
+
+Sketch a qualitative graph of the obtained dependence $v(x)$. Mark all important points on the graph.}{0.40}
+
+\qbox{B5}{Determine the maximum value of the velocity of the liquid $v_{max}$ for the case of a strong magnetic field ($Bd\gg\sqrt{\sigma/\eta}$). Express the answer in terms of $\sigma$, $\eta$, $U$, $B$ and $d$.
+
+Sketch a qualitative graph of the dependence $v(x)$ for the case of a strong magnetic field. Mark all important points on the graph.}{0.30}
+
+\qbox{B6}{Obtain the mass flow rate of the liquid $Q$ through the cross-section $xy$ of the capacitor. Express the answer in terms of $\rho$, $\sigma$, $\eta$, $U$, $B$, $d$ and $L$.}{0.30}
+
+\qbox{B7}{Obtain approximations for $Q(B)$ in the cases of weak and strong magnetic fields ($Bd\ll\sqrt{\sigma/\eta}$ and $Bd\gg\sqrt{\sigma/\eta}$, respectively). Express the answers in terms of $\rho$, $\sigma$, $\eta$, $U$, $B$, $d$ and $L$.}{0.40}
+
+\qbox{B8}{Sketch a qualitative graph of the dependence of the mass flow rate $Q$ on the magnetic induction $B$. Mark all important points on the graph.}{0.40}
+
+In all the remaining parts of the problem, a capacitor consisting of two very long coaxial cylindrical plates is considered. The radius of the inner plate is $R_1$, and the radius of the outer one is $R_2$. The heights of the cylinders are equal to $h\gg R_1{,}R_2$. The bases of the plates coincide. The space between the plates is filled with a conducting liquid of density $\rho$, conductivity $\sigma$ and dynamic viscosity $\eta$.
+
+Denote by $r$ the distance from the axis of the cylinders to an arbitrary point in the liquid. Let us also introduce the $z$ axis, directed along the axis of the cylinders.
+
+\phimg[125pt]{figs/img3.png}
+
+\parthead{Part C. Liquid in a cylindrical capacitor in the absence of an electromagnetic field (1.5 points)}
+\noindent To begin with, consider the motion of the liquid in the absence of an electromagnetic field.
+
+Let the inner and outer plates rotate with constant angular velocities whose projections on the $z$ axis are $\omega_1$ and $\omega_2$, respectively.
+
+In the steady-state regime the trajectories of the liquid elements are circles perpendicular to the $z$ axis, with their centres on it.
+
+\phimg[115pt]{figs/img4.png}
+
+\qbox{C1}{Determine the projections on the $z$ axis of the torques $M_1$ and $M_2$ applied to the inner and outer plates, respectively, by external forces to maintain their steady motion. Express the answer in terms of $\eta$, $\omega_1$, $\omega_2$, $R_1$, $R_2$ and $h$.}{1.30}
+
+\qbox{C2}{Obtain the dependence of the velocity of the liquid $v(r)$ on the distance $r$ to the axis of the cylinders. Express the answer in terms of $\omega_1$, $\omega_2$, $R_1$, $R_2$ and $r$.}{0.20}
+
+\parthead{Part D. Equations of motion of the liquid in a cylindrical capacitor (0.9 points)}
+\noindent Now consider the motion of the liquid in the capacitor in the presence of an electromagnetic field. The capacitor is connected to a source of constant voltage $U$, with the potential of the inner plate higher than the potential of the outer one. The system is placed in a uniform magnetic field with induction $\vec{B}$ directed opposite to the $z$ axis (i.e.\ $\vec{B}=-\vec{e}_zB$). Both capacitor plates are fixed and cannot rotate.
+
+In solving the problem use a cylindrical coordinate system with unit vectors $\vec{e}_r$, $\vec{e}_\varphi$ and $\vec{e}_z$ forming a right-handed triple.
+
+In the steady-state regime the trajectories of the liquid elements are circles perpendicular to the $z$ axis, with their centres on it.
+
+The description of this part of the problem is also the description for Parts $\mathrm{E}$ and $\mathrm{F}$.
+
+\phimg[95pt]{figs/img5.png}
+
+\qbox{D1}{Determine the electric field strength $\vec{E}(r)$ in the region between the cylinders at a distance $r$ from their axis. Express the answer in terms of $U$, $R_1$, $R_2$, $r$ and $\vec{e}_r$.}{0.30}
+
+\qbox{D2}{Determine the force $\vec{f_B}$ acting on a unit volume of the liquid from the magnetic field. Express the answer in terms of $\sigma$, $U$, $r$, $B$, the velocity of the liquid $v(r)$, $\vec{e}_r$ and $\vec{e}_\varphi$.}{0.20}
+
+\qbox{D3}{From general physical considerations, indicate the direction of the force $\vec{f_E}$ acting on a unit volume of the liquid from the electrostatic field. As the answer, give the unit vector collinear with which this force is directed. Justify your answer.}{0.40}
+
+\parthead{Part E. Flow at low velocities (2.0 points)}
+\noindent To begin with, consider the case of liquid flow at low velocities $v$, satisfying the strong inequality:
+\[v\ll \cfrac{E}{B}{.}\]This kind of motion is realized in weak magnetic fields.
+
+\qbox{E1}{Obtain the dependence of the velocity of the liquid $v(r)$ on the distance $r$ to the axis of the cylinders. Express the answer in terms of $\sigma$, $\eta$, $U$, $B$, $R_1$, $R_2$ and $r$.}{1.60}
+
+\qbox{E2}{Let the radius of the inner plate be $R$, and the radius of the outer plate be several times (of order unity) larger. Estimate the maximum value of the magnetic induction $B_{max}$ at which the results you obtained can still be considered applicable. Express the answer in terms of $\sigma$, $\eta$, $U$ and $R$.}{0.40}
+
+\parthead{Part F. Flow in a very strong magnetic field (1.5 points)}
+\noindent Let the radii of the plates again be $R_1$ and $R_2$, and the ratio between them can be arbitrary. In this part of the problem the magnetic induction of the field in which the capacitor is placed takes very large values.
+
+\qbox{F1}{Obtain the dependence $v(r)$ in the case of a strong magnetic field far from the capacitor plates. Express the answer in terms of $\sigma$, $\eta$, $U$, $B$, $R_1$, $R_2$ and $r$.}{0.90}
+
+\qbox{F2}{Sketch a qualitative graph of the dependence $v(r)$ for all values of $r$ between the capacitor plates in the case of a strong magnetic field. It is not necessary to indicate characteristic values when sketching the graph.}{0.60}
+
+\end{document}

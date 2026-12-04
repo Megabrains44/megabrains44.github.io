@@ -1,0 +1,303 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Fluorescence}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Absorption spectrum (0.6 points)}
+\qbox{A1}{Draw a qualitative Jablonski diagram of perylene. Give the values of the energies of the states. Take the energy of the ground state to be zero.}{0.30}
+%IMG
+\phimg[340pt]{sfigs/img1.png}
+
+\qbox{A2}{State the state to which the transition corresponding to the absorption maximum in the graph above leads.}{0.30}
+Note that the energy difference between the states $S_1, \nu = 3$ and $S_1, \nu = 0$, $E_{\nu=3} \approx 0.38$~eV, coincides with the absorption peak in the second graph. Hence, the absorption of a photon with energy $E_{\nu = 3}$ corresponds to the transition to $S_0, \nu = 3$
+
+\ans{\[S_0, \nu = 3\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Absorption spectroscopy (8.5 points)}
+\qbox{B1}{Determine the focal length of lens $L_3$.}{0.20}
+Assemble the system source (LED)--lens--screen so that the image of the source is focused on the screen, and measure the distances between the source and the lens, $a = 50.0$~cm, and between the lens and the screen, $b = 39.0$~cm. Then the focal length of the lens is $f = \frac{ab}{a+b}$.
+
+\ans{\[f = 21.9 ~ \text{cm}\]}
+
+\qbox{B2}{Prepare an $\rm RhB$ solution with concentration $c=50~\mu\text{M}$. From the appearance of the solution, state qualitatively light of which colour is absorbed in it most strongly.}{0.20}
+From its appearance the solution is pink, which is a mixture of red and blue, so green is absorbed most strongly. This is also easy to see by looking at the RGB LED through the solution
+
+\ans{Green light}
+
+\qbox{B3}{Adjust the positions of all the lenses and the CCD array so that the first diffraction order of visible light falls on the CCD array (we are interested only in those positions of the RGB-LED for which its image in the system $L_3+L_2$ is focused on the slit).\newline
+\textbf{The RGB-LED must stand so that the ribbon cable is connected to its lower part.}\newline
+After the final adjustment of the positions of all the lenses, measure the emission spectrum $I(\lambda)$ of each of the LEDs. \textbf{Before any measurement check that the image of the source is focused on the slit (you may move the source).} \textbf{Do not move the lenses and the slit until the end of Part A, otherwise you will have to do this question again!}\newline
+Save the results of the direct measurements as the files ``R.csv'', ``G.csv'', ``B.csv'' in the folder ``B3'' on the flash drive.}{0.30}
+%IMG
+\phimg[375pt]{sfigs/img2.png}
+
+\qbox{B4}{For each colour of the RGB-LED give the pixel number $N_\mathrm{max}$ corresponding to the emission of the LED with the greatest intensity.}{0.30}
+\ans{\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+Colour & Blue & Green & Red \\ \hline
+$N$ & 2651 & 2161 & 957 \\ \hline
+\end{tabular}\end{center}}
+
+\qbox{B5}{A wavelength $\lambda$ can be assigned to the pixel number $N$ by the formula
+\[ \lambda = \mathrm{slope} \cdot N + \mathrm{shift}. \]
+Give the values of $\mathrm{slope}$ and $\mathrm{shift}$ that follow from the calibration made in the previous questions.}{0.20}
+Using the least-squares method we find \textbf{slope} and \textbf{shift}
+
+\ans{\[\text{slope} = -0.089 ~ \text{nm}\]\[\text{shift} = 703 ~ \text{nm}\]}
+
+\qbox{B6}{Find the value of the step between the pixels $\Delta x$.}{0.40}
+The displacement of the 1st diffraction maximum depends on the wavelength according to
+
+\[x = \frac{\lambda f}{d_0} \quad \Rightarrow \quad  (N-N_0) \Delta x = \frac{\lambda f}{d_0},\]therefore $\Delta x = \mathrm{slope} \cdot f / d_0$
+
+\ans{\[\Delta x = 7.4~\mu\text{m}\]}
+
+\qbox{B7}{Place a cuvette with water on the stand and focus the light of LED-CON on the slit. Draw qualitatively the emission spectrum $I_0(\lambda)$ of the LED-CON. Mark the characteristic wavelengths on the spectrum.\newline
+Save the results of the direct measurements as the file ``LED-CON.csv'' in the folder ``B7''. State the sensitivity in your work.}{0.10}
+\ans{%IMG
+\phimg[375pt]{sfigs/img3.png}}
+
+\qbox{B8}{Obtain the spectrum $I(\lambda)$ of the light of the LED-CON after passing through the $\rm RhB$ solution with concentration $c=50~\mu\text{M}$.\newline
+Save the results of the direct measurements as the file ``T-50.csv'' in the folder ``B8''. State the sensitivity.}{0.40}
+\ans{%IMG
+\phimg[375pt]{sfigs/img4.png}}
+
+\qbox{B9}{Draw qualitatively $I(\lambda)/I_0(\lambda)$. Give the wavelength $\lambda_\mathrm{RhB,max}$ at which the absorption of light by the rhodamine solution with concentration $c=50~\mu\text{M}$ is maximal.}{0.30}
+\ans{%IMG
+\phimg[375pt]{sfigs/img5.png}}
+
+\ans{\[ \lambda_{\rm Rh B,max}=543~\text{nm}\]}
+
+\qbox{B10}{Repeat the measurements of questions \textbf{B7} and \textbf{B8} for the solution with $c=50~\mu\text{M}$ for 6 other $\rm RhB$ concentrations in the range $[1,100]~\mu\text{M}$.\newline
+Save the results of the direct measurements as the files ``T-$c$.csv'' in the folder ``B10'', where $c$ is the rhodamine concentration in $\mu\text{M}$. State the sensitivity for each file.\newline
+\emph{Note:} the spectrum of the source and the background may change if you take measurements for a long time, so make only trial measurements while preparing the solutions. Then make the final measurements with pure water ($c=0~\mu\text{M}$) and all 7 prepared solutions.}{2.00}
+\ans{%IMG
+\phimg[375pt]{sfigs/img6.png}}
+
+\qbox{B11}{Let monochromatic light of wavelength $\lambda$ fall on a layer of transparent liquid in which light-absorbing particles are dissolved. The molar concentration of the particles is $c$, and the thickness of the liquid layer is $L$.\newline
+Determine the ratio $I/I_0$ of the intensity $I$ of the light transmitted through the solution to the intensity $I_0$ of the light incident on it. Express the answer in terms of $\sigma$, $c$ and $L$.}{0.30}
+\ans{Let us write down the absorption in a layer of thickness $dL$
+
+\[ dI = - I\sigma c N_A L \]Integration gives
+
+\[ I/I_0 = e^{-\sigma c N_A L}\]}
+
+\qbox{B12}{Plot the graph of $\ln(I_0/I)$ at $\lambda=\lambda_\mathrm{RhB,max}$ versus $c$.}{0.90}
+\ans{%IMG
+\phimg[375pt]{sfigs/img7.png}}
+
+\qbox{B13}{Let monochromatic light of wavelength $\lambda$ fall on a layer of transparent liquid in which rhodamine is dissolved so that the concentration of monomers is $c_\text{m}$ and the concentration of dimers is $c_\text{d}$. The thickness of the liquid layer is $L$. The absorption cross-section of rhodamine monomers is $\sigma_\text{m}$, and that of rhodamine dimers is $\sigma_\text{d}$.\newline
+Determine the ratio $I/I_0$ of the intensity $I$ of the light transmitted through the solution to the intensity $I_0$ of the light incident on it. Express the answer in terms of $\sigma_\text{m,d}$, $c_\text{m,d}$ and $L$.}{0.30}
+\ans{\[ I/I_0 = e^{-(\sigma_\text{m} c_\text{m} + \sigma_\text{d} c_\text{d}) N_A L}\]}
+
+\qbox{B14}{From the form of the graph of $\ln I_0/I$, state the concentrations at which $c_\text{m} \simeq c$.}{0.20}
+\ans{\[ c < 30~\mu\text{M}\]}
+
+\qbox{B15}{Obtain the formula for converting wavelengths into eV in the form
+\[ \frac{E}{\text{eV}} = A  \cdot \left( \frac{\lambda}{\text{nm}} \right)^\gamma\]}{0.10}
+\ans{\[ \frac{E}{\text{eV}} = \frac{1240~\text{nm}}{\lambda}\]}
+
+\qbox{B16}{Plot the graph of $\sigma_\text{m}(E)$ for rhodamine monomers $\rm RhB$, where $E$ is the energy of the photon interacting with rhodamine.}{1.50}
+The length of the cuvette is $L=1.0~\text{cm}$
+
+%IMG
+\phimg[375pt]{sfigs/img8.png}
+
+\qbox{B17}{Draw the Jablonski diagram of rhodamine. Give the values of the energies of the states. Take the energy of the ground state to be zero.}{0.30}
+%IMG
+\phimg[370pt]{sfigs/img9.png}
+
+\qbox{B18}{State the state to which the transition corresponding to the absorption maximum in the graph above leads.}{0.30}
+\ans{$S_0, \nu=1$}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Fluorescence microscope (10.9 points)}
+\qbox{C1}{Shine each of the lasers on a cuvette with a rhodamine solution. Describe the optical phenomena observed (absorption and emission) and explain them using the Jablonski diagram you obtained at the end of the previous part.}{0.30}
+\ans{\begin{center}\begin{tabular}{|c|c|c|p{220pt}|}\hline
+Laser & Absorption & Emission & ~ \\ \hline
+$620~\text{nm}$ & no & no & The photon energy is less than $E_{S_1}$ \\ \hline
+$532~\text{nm}$ & yes, strong & yes & The photon energy is close to the energy $E_{S_1}$, and therefore there is strong absorption. At the same time the energy is greater than $E_{S_1}$, so there is fluorescence from the excited state \\ \hline
+$405~\text{nm}$ & yes, weak & yes & The photon energy is greater than the energy $E_{S_1}$, i.e.\ there is weak absorption into high vibrational levels. At the same time the energy is greater than $E_{S_1}$, so there is fluorescence from the excited state \\ \hline
+\end{tabular}\end{center}}
+
+\qbox{C2}{Measure again the emission spectrum $I(\lambda)$ of each of the LED-RGB LEDs. \textbf{Before any measurement check that the image of the source is focused on the slit (you may move the source).} \textbf{Do not move the lenses and the slit until the end of Part B, otherwise you will have to do this question again!}\newline
+Save the results of the direct measurements as the files ``R.csv'', ``G.csv'', ``B.csv'' in the folder ``C2'' on the flash drive.}{0.30}
+\ans{%IMG
+\phimg[375pt]{sfigs/img10.png}}
+
+\qbox{C3}{Let a rhodamine molecule in the laser beam be hit on average by one photon during a time $\tau$. Express $\tau$ in terms of the absorption cross-section of the molecule $\sigma$, the intensity of the laser radiation $I_0$ and the frequency $\omega_0$ of the laser radiation.}{0.20}
+The energy flux $I_0$ is made up of a flux of photons with the same energy $\hbar \omega_0$. In other words, the number of photons passing through unit area per unit time is $Z=I_0 / (\hbar \omega_0)$.
+
+Then the mean time $\tau$ between photon hits on the molecule is
+
+\[ \tau = \frac{1}{\sigma Z} = \frac{\hbar \omega_0}{\sigma I_0}\]
+
+\qbox{C4}{Estimate the intensity $I_0$ of the light at the focus of lens $L_3$ if the light of the blue laser falls on it. The power of the laser radiation is $P_0=5~\text{mW}$, the beam diameter is $d_0=2~\text{mm}$. Also estimate the value of $\tau$.}{0.90}
+\ans{The laser beam of diameter $d_0$ is focused into a spot of diameter $d_f = \lambda f/d_0=45~\mu\text{m}$. Then $I_0 = 4P_0/(\pi d_0^2)=3~\text{MW/m}^2$
+
+From the graph of B16 we take for the estimate the value $\sigma_{405} \approx 1 \cdot 10^{-21}~\text{m}^2$ (only as an estimate, since the LED-CON emits almost nothing in this wavelength range). Then, using the formula from the previous question, we get $\tau = 16~\text{ms}$.}
+
+\qbox{C5}{What is the power $P$ of the fluorescent emission of a unit volume of the rhodamine solution in a laser beam with intensity $I_0$ and frequency $\omega_0$? Consider the absorption cross-section $\sigma$, the lifetime of the excited state $\tau_0 \ll \tau$ and the molar concentration of rhodamine $c$ to be known. Also assume that the fluorescence occurs in a narrow range of frequencies close to $\omega$.\newline
+If you have not done this question, take it as known that $P \propto I_0 c$.}{0.40}
+\ans{The total time of a fluorescence cycle is $\tau + \tau_0 \simeq \tau$. Since during this time a photon with energy $\hbar \omega$ leaves the molecule, a single molecule emits
+
+\[ P_1 = \frac{\hbar \omega}{\tau} = \frac{\omega}{\omega_0} \sigma I_0\]and
+
+\[P = P_1 c N_A = \frac{\omega}{\omega_0}I_0 \cdot \sigma c N_A\]}
+
+\qbox{C6}{Obtain the fluorescence spectrum of rhodamine excited by the violet laser in a solution with concentration $100~\mu\text{M}$.\newline
+Draw a qualitative graph of the fluorescence spectrum $I_{405}(\lambda)$. Give the wavelength $\lambda_{405,\mathrm{max}}$ at which the fluorescence emission is maximal.\newline
+Save the results of the direct measurements as the file ``405.csv'' in the folder ``C6'' on the flash drive.\newline
+\textbf{Do not change any elements of the setup except the cuvettes during the following questions.}}{0.50}
+\ans{%IMG
+\phimg[375pt]{sfigs/img11.png}}
+
+\[ \lambda_{405,\rm max} = 578~\text{nm}\]
+
+\qbox{C7}{Remove most of the rhodamine solution from the cuvette with the $3~\text{ml}$ syringe. Record the volume $V_0$ of the solution in the syringe.\newline
+Adding the solution to the cuvette little by little, study the dependence of the fluorescence intensity $I_{405}(\lambda = \lambda_{405,\mathrm{max}})$ on the volume of liquid $V$ in the syringe.\newline
+Save the results of the direct measurements as the files ``405-$V$.csv'' in the folder ``C7'' on the flash drive, where $V$ is the volume of liquid in the syringe.}{2.30}
+%IMG
+\phimg[375pt]{sfigs/img12.png}
+
+\qbox{C8}{Plot a linearised graph of $I$ versus $V$. Determine the absorption cross-section $\sigma_{405}$ of rhodamine molecules at the wavelength of the blue laser.}{1.50}
+As we have seen, the fluorescence intensity is proportional to the power of the exciting radiation, so the fluorescence intensity decreases exponentially with height inside the solution.
+
+\[I_{405}(z) = I_{405} \cdot e^{-\sigma_{405} \cdot c N_A z}\]Therefore, by changing the volume of solution in the cuvette, we change the fluorescence intensity at the height from which the signal for the CCD array is collected. The cross-sectional area of the cuvette is $S = 4.0~\text{ml}/4.0~\text{cm} = 1.0~\text{cm}^2$, so the dependence of $\ln I_{405}$ on $V$ is linear with slope $\sigma_{405} c N_A/S$.
+
+When the level of the solution is below the level from which the signal is collected, the fluorescence intensity is zero, so the linearisation works only for volumes above a certain value.
+
+%IMG
+\phimg[375pt]{sfigs/img13.png}
+
+\ans{\[ \sigma_{405} = 0.50 \cdot 10^{-21}~\text{m}^2\]}
+
+\qbox{C9}{For four other rhodamine concentrations $c$ measure the fluorescence spectrum $I_{405}(\lambda)$.\newline
+Save the results of the direct measurements as the file ``405-$c$.csv'' in the folder ``C9'' on the flash drive, where $c$ is the rhodamine concentration in $\mu\text{M}$. State the sensitivity for each file.}{2.00}
+%IMG
+\phimg[375pt]{sfigs/img14.png}
+
+\qbox{C10}{Plot a linearised graph of $I_{405}(\lambda_{405,\mathrm{max}})$ versus $c$.}{1.20}
+%IMG
+\phimg[375pt]{sfigs/img15.png}
+
+\qbox{C11}{Obtain the fluorescence spectrum of rhodamine excited by the green laser.\newline
+Draw a qualitative graph of the fluorescence spectrum $I_{532}(\lambda)$.\newline
+Save the results of the direct measurements as the file ``532.csv'' in the folder ``C11'' on the flash drive.}{0.20}
+%IMG
+\phimg[375pt]{sfigs/img16.png}
+
+\qbox{C12}{Draw the graphs of $A(E)$ and $F(E)$ on one qualitative plot. Give the characteristic energies of all the features.}{0.80}
+%IMG
+\phimg[375pt]{sfigs/img17.png}
+
+\qbox{C13}{Draw a qualitative Jablonski diagram of rhodamine. Give the values of the energies of the states. Take the energy of the ground state to be zero.}{0.50}
+%IMG
+\phimg[363pt]{sfigs/img18.png}
+
+\end{document}

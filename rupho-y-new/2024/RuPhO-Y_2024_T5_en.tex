@@ -1,0 +1,217 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Acoustic Tweezers}
+\end{center}
+\vspace{13.4pt}
+
+\noindent\textbf{Theoretical introduction}
+
+\textbf{Acoustic levitation} is a phenomenon in which small bodies can levitate in a strong standing sound wave. Acoustic levitation can be used to create \textbf{acoustic tweezers}, which allow small objects to be moved without contact and very precisely. Because of its properties, acoustic tweezers have found wide application, for example, in biomedicine for manipulating structures on the scale of cells.
+
+This problem considers the physics of acoustic levitation and its possible applications.
+
+\parthead{Part A. Wave relations (1.7 points)}
+\noindent Consider a plane monochromatic longitudinal sound wave in an ideal gas, propagating along the $x$ axis. The wave is given by the displacement $u(x,t)$ of the elements of the gaseous medium from the equilibrium position:\[u(x,t)=\operatorname{Re}\left(u_me^{i(\omega t-kx)}\right),\]where $u_m$ is the complex amplitude of the displacement, $\omega$ is the angular frequency of the wave, $k$ is the wave number, and $x$ is the \textbf{equilibrium coordinate} of the medium element (the coordinate that this element of the gaseous medium would have in the equilibrium position). Let the equilibrium pressure of the gas be $p_0$ and its density $\rho_0$. The adiabatic index of the gas is $\gamma$. Then the deviation of the pressure from the equilibrium value is given by the expression:\[\delta p(x,t)=p(x,t)-p_0=\operatorname{Re}\left(p_me^{i(\omega t-kx)}\right),\]where $p_m$ is the complex amplitude of the pressure oscillations.
+
+\qbox{A1}{Express $p_m$ in terms of $u_m$, $k$, $\gamma$ and $p_0$.}{0.30}
+
+\qbox{A2}{Express the speed of sound $c$ in the gas in terms of $\gamma$, $\rho_0$ and $p_0$.}{0.30}
+
+\qbox{A3}{Express $p_m$ in terms of $\omega$, $c$, $\rho_0$ and $u_m$.}{0.30}
+
+\qbox{A4}{Obtain an expression for the average energy flux density $\mathcal J$ in such a wave. Express the answer in terms of $\rho_0$, $c$, $\omega$ and $u_m$.}{0.50}
+
+Let us now consider a monochromatic standing wave in a gas. Similarly, we will describe it by the displacement as\[u(x,t)=2u_m\cos(kx)\cos(\omega t).\]
+
+\qbox{A5}{Write down the expression for the pressure $\delta p(x,t)$ in such a standing wave. Express the answer in terms of $\omega$, $c$, $\rho_0$, $u_m$, $x$ and $t$.}{0.30}
+
+\parthead{Part B. Acoustic force (2.0 points)}
+\noindent When a particle of matter is in an external standing sound wave, an additional force acts on it, called the \textbf{acoustic force}. Deriving the expression for this force requires taking into account higher-order corrections in the wave.
+
+When considering waves, two approaches are possible: the Euler approach and the Lagrange approach. In the Euler approach, the dependence of the wave parameters at a point with a fixed coordinate in space is analysed, and in the Lagrange approach at the point where a fixed element of the medium is located. In waves of small amplitude there is no difference between these approaches, but sometimes (for example, in this problem) it matters. For example, if one needs to find the correction to the wave pressure at some fixed point of space, one must take into account the displacement of the particles of matter at the given moment of time.
+
+All equations in the previous part were written from the point of view of the Lagrange approach, but the average pressure at a fixed point of space is obtained from the Euler approach. Consider the same standing wave as in Part \textbf{A}. Let us fix the point $x_0$ in space.
+
+\qbox{B1}{Write down an approximate expression for the pressure $\delta p_{Euler}(x_0,t)$ in the standing wave under consideration in the case $\left|\cfrac{\partial u}{\partial x}\right|\ll1$. Express the answer in terms of $c$, $\omega$, $\rho_0$, $u_m$, $t$ and $x_0$.}{0.80}
+
+\qbox{B2}{Obtain an expression for the average pressure $\overline{\delta p}(x_0)$ of the standing wave at a fixed point of space. Express the answer in terms of $\omega$, $c$, $\rho_0$, $u_m$ and $x_0$.}{0.40}
+
+Now let a spherical particle be placed in the wave. The particle is incompressible, its density is much greater than the density of the surrounding substance (i.e.\ it can be considered stationary), and its radius $a$ is much smaller than the characteristic wavelength. For now we will assume that the presence of the particle does not affect the wave.
+
+The difference in average pressure at different points of the particle leads to an average force acting on it.
+
+\qbox{B3}{Write down the expression for the force $F(x_0)$ acting on the particle. (The obtained expression is the acoustic force.) Write down the expression for the potential of this force. Express the answer in terms of $\omega$, $c$, $\rho_0$, $u_m$, $x_0$ and $a$.}{0.80}
+
+\parthead{Part C. Levitation in a standing wave (2.0 points)}
+\noindent If the acoustic force acting on a particle in a standing wave turns out to be greater than gravity, the particle will be able to levitate. In this part of the problem let us try to estimate under what conditions acoustic levitation can arise in a demonstration setup.
+
+Consider a standing wave that is a superposition of two travelling plane waves propagating vertically. Mathematically the wave is described in exactly the same way as in the previous parts.
+
+\qbox{C1}{Find the minimum $|u_m|_{cr}$ at which levitation of a particle in the wave is possible. The answer may contain $a$, $\rho_0$, $\gamma$, $p_0$, the sound frequency $f_0$, the density of the particle $\rho$ and the free-fall acceleration $g$.}{0.50}
+
+The most popular demonstration of acoustic tweezers uses polystyrene foam balls of density $\rho=50~\mathrm{kg/m^3}$ and diameter $2a=1~\mathrm{cm}$. The sound has a frequency $f_0=10~\mathrm{kHz}$. Air under normal conditions has density $\rho_0=1.29~\mathrm{kg/m^3}$ and pressure $p_0=101~\mathrm{kPa}$; its adiabatic index is $\gamma=1.4$.
+
+\phimg[320pt]{figs/img1.jpg}
+
+\qbox{C2}{Find $|u_m|_{cr}$ numerically for the parameters of the setup.}{0.50}
+
+Although in problems waves are described by the amplitude of the pressure or of the displacement of the gas molecules, in everyday life the loudness of sound is given in decibels. \textbf{In a monochromatic sound wave} the decibel is defined through the logarithm of the intensity:\[D~[\mathrm{dB}]=10\operatorname{log}_{10}\cfrac{\mathcal J}{\mathcal J_0},\]where $J_0=10^{-12}~\mathrm{W/m^2}$ is the intensity of a sound wave of loudness $0~\mathrm{dB}$.
+
+\qbox{C3}{What loudness $D$ in decibels corresponds to the answer of the previous question? Give a numerical answer.}{1.00}
+
+\parthead{Part D. What about viscosity? (0.8 points)}
+\noindent In the derivation in Part \textbf{A} the action of viscosity is completely neglected, although in general it cannot be neglected.
+
+An honest derivation of the contribution of viscosity would be too long for this problem, so let us try to make an estimate. Directly at the surface of the particle the macroscopic velocity of the gas must be zero. Far from the particle it depends on time as $v\cos(2\pi f_0t)$. It can be shown that the main change in velocity occurs in a thin region near the surface, called the \textbf{viscous boundary layer}.
+
+\qbox{D1}{From dimensional considerations, obtain an expression for the characteristic thickness of the boundary layer $\delta$ up to a numerical coefficient, which is subsequently taken equal to one. Express the answer in terms of $\eta$, $\rho_0$ and $f_0$.}{0.30}
+
+In fact, the viscosity correction must take into account that the matter in the boundary layer is practically not carried along by the wave, which increases the effective mass of the particle when moving in the field of the acoustic potential energy.
+
+\qbox{D2}{For the setup described in the previous part, find the ratio of the mass of air in the boundary layer $m_{visc}$ to the mass of the ball $m_0$.}{0.50}
+
+The viscosity of air is $\eta=1.8\cdot10^{-5}~\mathrm{Pa\cdot s}$.
+
+\parthead{Part E. Acoustic force and resonators. Theory (1.7 points)}
+\noindent\begin{minipage}[t]{0.60\textwidth}
+\hspace*{15pt}The phenomena described in this problem are applicable not only for creating acoustic tweezers and interesting demonstrations. The action of the acoustic force makes it possible to study acoustic resonators without contact, which is especially relevant for resonators with very high quality factor: they are too sensitive to direct interference!
+
+\hspace*{15pt}The resonator is a narrow water-filled cell of small thickness $w=380~\mathrm{\mu m}$, height $h=160~\mathrm{\mu m}$ and large length $l=40~\mathrm{mm}$. Let us introduce the $x$ axis along the side $w$ with its origin in the middle of the resonator. The standing wave in such a resonator is excited along the $x$ axis. We will assume that only the fundamental mode of oscillation is excited.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\textwidth}\vspace{0pt}\centering
+\includegraphics[width=180pt]{figs/img2.png}
+\end{minipage}
+
+\vspace{6pt}
+Researchers are usually interested in what average energy density in the resonator they can obtain at a given voltage amplitude on the piezoelements exciting the standing wave. (A piezoelement is a special device that converts the voltage applied to it into a mechanical displacement.) In order not to interfere with the operation of the resonator directly, the researchers place glass beads of small radius $a=10~\mathrm{\mu m}$ in it and observe their displacement under the action of the acoustic force. This allows them to calculate the energy density of the sound waves inside.
+
+The characteristic dependence of the position of the beads on time inside the resonator is shown in the figure.
+
+For simplicity we will assume that the assumptions of high density and incompressibility of the beads still hold (this is not quite so, but qualitatively it has little effect on the answer).
+
+Moreover, given the small size of the beads, they can be considered practically inertialess, i.e.\ one can assume that the acoustic force at any moment of time is balanced by the viscous friction force acting on the bead. This force is given by Stokes' formula $F_{drag}=6\pi\eta av$, where $v$ is the speed of the bead and $\eta\approx0.9~\mathrm{mPa\cdot s}$ is the viscosity of water. Thus, a bead placed at the point with coordinate $x_0$ will, over time, move to the region of lowest potential energy.
+
+\qbox{E1}{Express the average sound energy density $\mathcal W$ in the resonator in terms of $\rho_0$, $\omega$ and $u_m$.}{0.30}
+
+\qbox{E2}{Obtain the dependence of the position of the bead on time $x(t)$, if at the initial moment of time $x(t=0)=x_0$. Express the answer in terms of $x_0$, $t$, $w$, $a$, $c$, $\mathcal W$, $\eta$ and the oscillation frequency $f_0$.}{1.00}
+
+\qbox{E3}{Express the average energy density $\mathcal W$ of the sound wave in the resonator in terms of the initial ($x_0$) and final ($x$) coordinates of the bead, the time of its motion $t$ and the known quantities ($w$, $a$, $f_0$, $\eta$, $c$).}{0.40}
+
+\parthead{Part F. Acoustic force and resonators. Experiment (1.8 points)}
+\noindent The average energy density of the sound wave in the resonator theoretically depends on the voltage on the piezoelements as a power law $\mathcal W=A U_{pp}^2$, where $U_{pp}$ is the voltage amplitude on the piezoelements.
+
+\qbox{F1}{What is the operating frequency $f_0$ of the resonator? The operating frequency is the \textbf{minimum} frequency at which a standing wave can be excited in the resonator.}{0.30}
+
+The speed of sound in water is $c=1.5~\mathrm{km/s}$.
+
+The table below gives the positions of the bead $t_0=10~\mathrm{min}$ after being released at the point $x_0=150~\mathrm{\mu m}$.
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+$U_{pp},~\mathrm V$ & $5$ & $10$ & $12$ & $15$ & $18$ & $20$ & $22$ \\ \hline
+$x,~\mathrm{\mu m}$ & $144$ & $124$ & $110$ & $74$ & $54$ & $34$ & $18$ \\ \hline
+\end{tabular}\end{center}
+
+\qbox{F2}{Find $A$. Calculate the quality factor of the resonator $Q$, if at the operating frequency the impedance of the piezoelements is $Z=(4+3i)\cdot32~\mathrm{k}\Omega$.}{1.50}
+
+\end{document}

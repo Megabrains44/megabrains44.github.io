@@ -1,0 +1,564 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Diffraction of Ultrasonic Waves}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Determining the wavelength and the speed of sound (1.1 points)}
+\qbox{A1}{Determine the frequency $f$ at which the amplitude of the voltage on the receiver $A_{out}$ is maximal.}{0.15}
+We apply the voltage from the generator to the transmitter. Using the BNC tee, we also connect the first channel of the oscilloscope to the generator. This is needed not only to monitor the amplitude of the voltage on the transmitter, but also to set the oscilloscope trigger level using the stable signal from the first channel.
+
+By changing the generator frequency and analysing the signal at the microphone, we find $f$.
+
+\ans{\[f = (40.4 \pm 0.1)~\mathrm{kHz}\]}
+
+\qbox{A2}{Devise and describe a method that allows the wavelength at the frequency found earlier to be determined. Using it, determine the wavelength $\lambda$.}{0.70}
+We study the phase shift between the transmitter and the receiver. We will measure the coordinates (relative to the initial position of the receiver) of the points at which the phase shift relative to the initial position is $2 \pi m$.
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+$m$ & 0 & 4 & 8 & 12 & 16 & 20 & 24 \\ \hline
+$x$, cm & 3.3 & 6.6 & 10.2 & 13.1 & 16.7 & 20.2 & 24.0 \\ \hline
+\end{tabular}\end{center}
+
+Averaging by the least-squares method, we obtain $\lambda$.
+
+\ans{\[\lambda = (0.86 \pm 0.02)~\mathrm{cm}\]}
+
+\qbox{A3}{From the results of the previous measurements, determine the speed of sound $v_{s}$ in air. Compare the value found with the theoretical one.
+
+\emph{Note.} Consider the propagation of sound to be an adiabatic process. The molar mass of air is $\mu = 29~\mathrm{g/mol}$.}{0.25}
+We obtain the speed of sound from the formula $v_{s} = \lambda f$.
+
+\ans{\[v_{s} = (347 \pm 8)~\mathrm{m/s}\]}
+
+We use the formula for adiabatic propagation of sound:
+\[v_{s}^{th} = \sqrt{\gamma \frac{RT}{\mu}}.\]For air $\gamma = 7/5$; we estimate the room temperature as $T \approx 300~\mathrm{K}$. Then we obtain
+\[v_{s}^{th} \approx 347~\mathrm{m/s},\] which coincides with the value found experimentally.
+
+\parthead{Part B. Young's double-slit interference (3.3 points)}
+\qbox{B1}{In the horizontal plane containing the receiver, determine experimentally the points of the wavefront containing the initial position of the receiver. Mark them on the graph paper and draw a smoothing curve.}{0.70}
+We set the plate in the holder. We set the transmitter and the receiver at the height of the centre of the plate, placing them on the lifting tables and fixing them with masking tape. We move the receiver, finding and marking on the graph paper the points at which the phase of the wave coincides with the phase at the initial position.
+
+\ans{\phimg[375pt]{sfigs/img1.jpg}}
+
+\qbox{B2}{Repeat the previous question for an initial distance between the slot and the receiver of $10~\mathrm{cm}$.}{0.50}
+See the previous question.
+
+\qbox{B3}{Draw a conclusion: at which of the distances used can the slot be considered a point source of waves with better accuracy?}{0.20}
+Clearly, the picture obtained for the distance $10~\mathrm{cm}$ is more similar to the front of a point source, since it is described with good accuracy by an arc of a circle.
+
+\ans{\[10~\mathrm{cm}\]}
+
+\qbox{B4}{Take the dependence $A(y)$ of the signal amplitude at the receiver on the distance between the receiver and the MA (at least 25 points). Plot its graph.
+
+\emph{Note.} You should find at least one minimum of the signal.}{1.30}
+We choose the distance from the plate to the receiver to be $10~\mathrm{cm}$. We measure $A(y)$. From the results we plot the graph.
+
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$y$, mm & $A$, mV~ & $y$, mm & $A$, mV~ \\ \hline
+-35 & 6.72 & 2 & 7.84 \\ \hline
+-30 & 5.20 & 3 & 6.80 \\ \hline
+-25 & 2.88 & 5 & 6.56 \\ \hline
+-23 & 1.44 & 7 & 5.52 \\ \hline
+-22 & 1.20 & 10 & 3.76 \\ \hline
+-21 & 1.52 & 12 & 2.48 \\ \hline
+-20 & 2.64 & 13 & 2.48 \\ \hline
+-17 & 4.16 & 15 & 2.00 \\ \hline
+-15 & 5.76 & 17 & 2.32 \\ \hline
+-13 & 6.88 & 19 & 3.10 \\ \hline
+-10 & 8.32 & 20 & 4.00 \\ \hline
+-7 & 8.56 & 25 & 5.92 \\ \hline
+-5 & 9.04 & 30 & 6.48 \\ \hline
+-3 & 8.64 & 35 & 5.76 \\ \hline
+~ & ~ & 40 & 4.64 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[375pt]{sfigs/img2.png}
+
+\qbox{B5}{Using the results of question \textbf{B4}, calculate the wavelength $\lambda$. Give all the theoretical derivations used in the calculations. Compare the value obtained with the one found in Part \textbf{A}.}{0.60}
+We calculate theoretically the positions of the minima of the measured dependence. We express the path difference for two rays coming from different slits to the receiver located at coordinate $y$. Denote the distance between the plate and the receiver by $L$, and the distance between the slits by $d$. Then the paths of the rays are
+\[l_1 = \sqrt{L^2 + (d/2+y)^2}, \qquad l_2 = \sqrt{L^2 + (d/2-y)^2}.\]
+
+The condition for the amplitude minimum:
+\[l_1 - l_2 = \frac{\lambda}{2}.\]
+
+Then the wavelength can be expressed in terms of the coordinate of the first minimum $y_0$ as follows ($y_0$ is taken positive):
+\[\lambda = 2\left(\sqrt{L^2 + (d/2+y_0)^2} - \sqrt{L^2 + (d/2-y_0)^2}\right).\]
+
+\emph{\textbf{Note.}} It is also possible to use the approximation $d, y \ll L$: \[l_1 \approx L + \frac{(d/2+y)^2}{2L}, \qquad l_2\approx L + \frac{(d/2-y)^2}{2L}.\] In this case the formula simplifies to the following: \[\lambda = \frac{2yd}{L}.\]
+
+According to the graphs, the coordinates of the first intensity minima are
+\[y_1 = -(22 \pm 1)~\mathrm{mm} \qquad y_2 = (15 \pm 1)~\mathrm{mm}\]
+
+Note that the principal intensity maximum is slightly shifted relative to the coordinate $y = 0$, so we calculate $y_0$ as
+\[y_0 = \frac{y_2 - y_1}{2} = (18.5 \pm 0.8)~\mathrm{mm}.\]
+
+We measure the distance between the slits with a ruler: \[d = (3.0 \pm 0.1)~\mathrm{cm}.\] We measure the distance $L$ on the graph paper:
+\[L = (11.5 \pm 0.1)~\mathrm{cm}.\]
+
+Substituting this value into the expression for the wavelength, we obtain the answer. The answer obtained using the simplified formula differs from the first one by no more than $3\%$.
+
+\ans{\[\lambda = (0.94 \pm 0.06)~\mathrm{cm}\]}
+
+In this question the value of $\lambda$ turned out to be larger than that obtained in Part \textbf{A}; however, $\lambda$ from Part \textbf{A} agrees exactly with the theoretical value of the speed of sound in air, so we may assume that the method of determining the wavelength from the intensity minima is less accurate.
+
+\parthead{Part C. Multi-slit plate (2.3 points)}
+\qbox{C1}{Take the dependence $b(a)$ for at least 5 different values of $a$. Plot a linearized graph of the dependence and determine $f$ from it.}{0.90}
+We set the plate in the holder and place the transmitter and the receiver on the MA. By changing the position of the transmitter, we use the receiver to find the point of maximum intensity of the radiation that has passed through the plate. After taking the points, we plot the graph $ab(a+b)$. According to the theory, it will be linear with a slope equal to $f$.
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|}\hline
+$a$, cm & 20.1 & 23.6 & 26.3 & 29.1 & 33.4 \\ \hline
+$b$, cm & 58.6 & 42.5 & 34.5 & 30.7 & 27.9 \\ \hline
+$ab, \mathrm{cm}^2$ & 1178 & 1003 & 907 & 893 & 932 \\ \hline
+$(a+b)$, cm & 78.7 & 66.1 & 60.8 & 59.8 & 61.3 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[375pt]{sfigs/img3.png}
+
+By the least-squares method we determine $f$.
+
+\ans{\[f = (14.9 \pm 0.5)~\mathrm{cm}\]}
+
+The design focal length of the plate is $15~\mathrm{cm}$.
+
+\qbox{C2}{In the horizontal plane containing the receiver, determine experimentally the points of the wavefront containing the initial position of the receiver. Mark them on the graph paper and draw a smoothing curve.}{0.60}
+We carry out the measurements in the same way as in \textbf{B1}. The wavefront with the plate is marked in black, and without the plate in red.
+
+\ans{\phimg[375pt]{sfigs/img4.jpg}}
+
+\qbox{C3}{In the horizontal plane containing the receiver, determine experimentally the points of the wavefront containing the initial position of the receiver. Mark them on the graph paper and draw a smoothing curve.}{0.60}
+See the previous question.
+
+\qbox{C4}{Draw a conclusion: can the sound front that has passed through the plate be considered plane, and the source point-like? Justify your answer.}{0.20}
+It follows from the figure that the front with the plate can be considered plane, since the distance between the projections of any two points of the front onto the horizontal plane does not exceed $\lambda$.
+
+The front of the source without the lens has an almost constant curvature, so it can be considered spherical, and the source, accordingly, point-like.
+
+\parthead{Part D. Zone plates (6.9 points)}
+\qbox{D1}{For the situation described, obtain an expression for the outer radius $r(m)$ of the $m$-th Fresnel zone ($m = 1, 2, ...$) in the paraxial approximation. Express the answer in terms of $m$, $a$, $b$ and $\lambda$.}{0.40}
+Consider the part of the radiation passing at a distance $r$ from the normal dropped from the source onto the screen, through a thin ring of thickness $dr$. Owing to the paraxial approximation we take $r \ll a, b$. The total path from the transmitter to the receiver for such ``rays'' is
+\[l = \sqrt{a^2+r^2}+\sqrt{b^2+r^2} \approx a+b + \frac{r^2}{2}\left(\frac{1}{a}+\frac{1}{b}\right),\]and the relative phase shift, accordingly,
+\[\Delta \varphi = \pi \frac{r^2}{\lambda}\left(\frac{1}{a}+\frac{1}{b}\right) = \beta \pi r^2.\]Since $r \ll a, b$, the difference in the amplitudes of the signals passing through different rings can be neglected. Then the total complex amplitude of the signal arriving at the receiver from the ring considered is
+\[C \cdot 2 \pi r dr e^{i\beta \pi r^2} = \frac{C \pi}{i\beta} \cdot d(e^{i\beta \pi r^2} ),\]where $C = const.$
+
+The outer boundary of the Fresnel zone with number $m$ corresponds to a total phase shift of $\pi m$:
+\[\beta \pi \cdot r(m)^2 = \pi m \quad \Rightarrow \quad r(m) = \sqrt{\frac{m}{\beta}}.\] Substituting $\beta$, we obtain the answer.
+
+\ans{\[r(m) = \sqrt{\frac{m\lambda}{\frac{1}{a} + \frac{1}{b}}}\]}
+
+\qbox{D2}{Show that the following relation holds for the plate:
+\[\frac{1}{a}+\frac{1}{b} = \frac{1}{f}\]where $f$ is a parameter of the plate called the focal length. Express $f$ in terms of $m$, $r(m)$, $\lambda$.}{0.20}
+For the plate $r(m) = const.$, whence it follows that
+\[\frac{1}{a} + \frac{1}{b} = \frac{m\lambda}{r^2(m)} = \frac{1}{f}.\]Expressing $f$, we obtain the answer.
+
+\ans{\[f = \frac{r^2(m)}{m\lambda}\]}
+
+\qbox{D3}{For each of the plates take the dependence $b(a)$ for at least 5 different values of $a$. Plot linearized graphs of the dependence on one sheet of graph paper and determine $f$ for each plate from them.}{1.50}
+We carry out measurements similar to question \textbf{C1}. We denote the focal lengths of the red, white and blue plates by $f_r$, $f_w$ and $f_b$ respectively.
+
+Red plate:
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|}\hline
+$a$, cm & 35 & 30 & 25 & 20 & 15 \\ \hline
+$b$, cm & 10.5 & 11.3 & 12.2 & 14.1 & 17.1 \\ \hline
+$ab, \mathrm{cm}^2$ & 368 & 339 & 305 & 282 & 257 \\ \hline
+$(a+b)$, cm & 45.5 & 41.3 & 37.2 & 34.1 & 32.0 \\ \hline
+\end{tabular}\end{center}
+
+White plate:
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|}\hline
+$a$, cm & 40 & 35 & 30 & 25 & 20 \\ \hline
+$b$, cm & 15.5 & 16.7 & 18.2 & 20.3 & 24.7 \\ \hline
+$ab, \mathrm{cm}^2$ & 620 & 585 & 546 & 508 & 494 \\ \hline
+$(a+b)$, cm & 55.5 & 51.7 & 48.2 & 45.3 & 44.7 \\ \hline
+\end{tabular}\end{center}
+
+Blue plate:
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|}\hline
+$a$, cm & 35 & 30 & 28 & 25 & 23 \\ \hline
+$b$, cm & 25.3 & 27.7 & 30.2 & 35.1 & 39.2 \\ \hline
+$ab, \mathrm{cm}^2$ & 886 & 831 & 846 & 878 & 902 \\ \hline
+$(a+b)$, cm & 60.3 & 57.7 & 58.2 & 60.1 & 62.2 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[375pt]{sfigs/img5.png}
+
+In the graph shown, the red points correspond to the red lens, the blue ones to the blue lens, and the grey ones to the white lens.
+
+By the least-squares method we obtain the answers.
+
+\ans{\[\begin{gathered}f_r =  (8.2 \pm 0.3)~\mathrm{cm} \\ f_w = (11.2 \pm 0.5)~\mathrm{cm} \\ f_b =  (14.6 \pm 0.7)~\mathrm{cm}\end{gathered}\]}
+
+\qbox{D4}{For each plate measure $r(m)$ directly for all $m$ and, on their basis, calculate $f$ using the results of question \textbf{D2}. Which method of determining $f$ is more accurate?
+
+\emph{Note.} If you need to plot several graphs in this question, plot them on one sheet of graph paper.}{0.80}
+Red plate:
+
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+$m$ & $r(m)$, cm & $r^2(m), \mathrm{cm}^2$ \\ \hline
+1 & 2.30 & 5.3 \\ \hline
+2 & 3.25 & 10.6 \\ \hline
+3 & 4.15 & 17.2 \\ \hline
+4 & 4.75 & 22.6 \\ \hline
+5 & 5.55 & 30.8 \\ \hline
+6 & 6.05 & 36.6 \\ \hline
+7 & 6.70 & 44.9 \\ \hline
+8 & 7.30 & 53.3 \\ \hline
+9 & 7.80 & 60.8 \\ \hline
+10 & 8.25 & 68.1 \\ \hline
+11 & 8.80 & 77.4 \\ \hline
+\end{tabular}\end{center}
+
+Blue plate:
+
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+$m$ & $r(m)$, cm & $r^2(m), \mathrm{cm}^2$ \\ \hline
+1 & 3.60 & 13.0 \\ \hline
+2 & 5.05 & 25.5 \\ \hline
+3 & 6.35 & 40.3 \\ \hline
+4 & 7.25 & 52.6 \\ \hline
+5 & 8.30 & 68.9 \\ \hline
+6 & 8.95 & 80.1 \\ \hline
+\end{tabular}\end{center}
+
+White plate:
+
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+$m$ & $r(m)$, cm & $r^2(m), \mathrm{cm}^2$ \\ \hline
+1 & 2.90 & 8.4 \\ \hline
+2 & 4.15 & 17.2 \\ \hline
+3 & 5.25 & 27.6 \\ \hline
+4 & 6.10 & 37.2 \\ \hline
+5 & 6.90 & 47.6 \\ \hline
+6 & 7.55 & 57.0 \\ \hline
+7 & 8.30 & 68.9 \\ \hline
+8 & 8.95 & 80.1 \\ \hline
+\end{tabular}\end{center}
+
+We plot the dependences $(r^2(m))(m)$ and determine the focal lengths from the slopes. In the graph shown, the red points correspond to the red lens, the blue ones to the blue lens, and the grey ones to the white lens.
+
+\phimg[375pt]{sfigs/img6.png}
+
+The slope of the graph $k$ and the focal length are related by $k=f\lambda$.
+\[\begin{gathered}k_{r} = (7.2 \pm 0.2)~\mathrm{cm}^2 \\ k_{w} = (10.2 \pm 0.2)~\mathrm{cm}^2 \\ k_{b} = (13.7 \pm 0.2)~\mathrm{cm}^2\end{gathered}\]
+
+\ans{\[\begin{gathered}f_{r} = (8.4 \pm 0.3)~\mathrm{cm}  \\ f_{w} = (11.9 \pm 0.5)~\mathrm{cm} \\ f_{b} = (15.9 \pm 0.6)~\mathrm{cm}\end{gathered}\]}
+
+\qbox{D5}{Take the dependence $\Delta\varphi(y)$ (at least 20 points). Then remove the lens and, without changing the position of the transmitter, take the analogous dependence $\Delta\varphi_{0}(y)$ (at least 20 points). Plot these dependences on one graph.}{1.50}
+We take the required dependences and plot them on one graph.
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|}\hline
+$y,~\mathrm{cm}$ & $\Delta\varphi,^\circ$ & $\Delta\varphi,~2\pi$ & $\Delta\varphi_0,^\circ$ & $\Delta\varphi_0,~2\pi$ \\ \hline
+0.0 & 0 & 0 & 0 & 0 \\ \hline
+0.5 & 6 & 0.02 & 0 & 0 \\ \hline
+1.0 & 15 & 0.04 & 12 & 0.03 \\ \hline
+1.5 & 75 & 0.21 & 46 & 0.13 \\ \hline
+2.0 & 75 & 0.21 & 78 & 0.22 \\ \hline
+2.5 & 105 & 0.29 & 111 & 0.31 \\ \hline
+3.0 & 153 & 0.43 & 162 & 0.45 \\ \hline
+3.5 & 195 & 0.54 & 210 & 0.58 \\ \hline
+4.0 & 279 & 0.78 & 276 & 0.77 \\ \hline
+4.5 & 414 & 1.15 & 366 & 1.02 \\ \hline
+5.0 & 483 & 1.34 & 441 & 1.23 \\ \hline
+5.5 & 519 & 1.44 & 540 & 1.50 \\ \hline
+6.0 & 687 & 1.91 & 642 & 1.78 \\ \hline
+6.5 & 825 & 2.29 & 741 & 2.06 \\ \hline
+7.0 & 915 & 2.54 & 840 & 2.33 \\ \hline
+7.5 & 1019 & 2.83 & 946 & 2.63 \\ \hline
+8.0 & 1134 & 3.15 & 1076 & 2.99 \\ \hline
+8.5 & 1233 & 3.43 & 1191 & 3.31 \\ \hline
+9.0 & 1359 & 3.78 & 1316 & 3.66 \\ \hline
+9.5 & 1509 & 4.19 & 1476 & 4.10 \\ \hline
+10.0 & 1649 & 4.58 & 1596 & 4.43 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[300pt]{sfigs/img7.png}
+
+In the graph shown, the blue points correspond to the measurements without the lens, and the red ones to those with the lens.
+
+\qbox{D6}{Repeat the actions of question \textbf{D5} for distances between the plate and the receiver of $15~\mathrm{cm}$ and $25~\mathrm{cm}$.}{2.20}
+We carry out the measurements in the same way as in the previous question.
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|}\hline
+$y,~\mathrm{cm}$ & $\Delta\varphi,^\circ$ & $\Delta\varphi,~2\pi$ & $\Delta\varphi_0,^\circ$ & $\Delta\varphi_0,~2\pi$ \\ \hline
+0.0 & 0 & 0 & 0 & 0 \\ \hline
+0.5 & -6 & -0.02 & 0 & 0 \\ \hline
+1.0 & -12 & -0.03 & 6 & 0.02 \\ \hline
+1.5 & -12 & -0.03 & 12 & 0.03 \\ \hline
+2.0 & 6 & 0.02 & 18 & 0.05 \\ \hline
+2.5 & 18 & 0.05 & 24 & 0.07 \\ \hline
+3.0 & 30 & 0.08 & 51 & 0.14 \\ \hline
+3.5 & 24 & 0.07 & 81 & 0.23 \\ \hline
+4.0 & 60 & 0.17 & 116 & 0.32 \\ \hline
+4.5 & 75 & 0.21 & 171 & 0.48 \\ \hline
+5.0 & 114 & 0.32 & 206 & 0.57 \\ \hline
+5.5 & 156 & 0.43 & 276 & 0.77 \\ \hline
+6.0 & 340 & 0.94 & 330 & 0.92 \\ \hline
+6.5 & 395 & 1.10 & 372 & 1.03 \\ \hline
+7.0 & 430 & 1.19 & 450 & 1.25 \\ \hline
+7.5 & 460 & 1.28 & 492 & 1.37 \\ \hline
+8.0 & 520 & 1.44 & 561 & 1.56 \\ \hline
+8.5 & 620 & 1.72 & 660 & 1.83 \\ \hline
+9.0 & 726 & 2.02 & 726 & 2.02 \\ \hline
+9.5 & 830 & 2.31 & 816 & 2.27 \\ \hline
+10.0 & 885 & 2.46 & 886 & 2.46 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[300pt]{sfigs/img8.png}
+
+In the graph shown, the blue points correspond to the measurements without the lens, and the red ones to those with the lens.
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|}\hline
+$y,~\mathrm{cm}$ & $\Delta\varphi,^\circ$ & $\Delta\varphi,~2\pi$ & $\Delta\varphi_0,^\circ$ & $\Delta\varphi_0,~2\pi$ \\ \hline
+0.0 & 0 & 0 & 0 & 0 \\ \hline
+0.5 & -6 & -0.02 & 0 & 0 \\ \hline
+1.0 & -12 & -0.03 & 6 & 0.02 \\ \hline
+1.5 & -12 & -0.03 & 14 & 0.04 \\ \hline
+2.0 & -21 & -0.06 & 24 & 0.07 \\ \hline
+2.5 & -21 & -0.06 & 34 & 0.09 \\ \hline
+3.0 & -12 & -0.03 & 54 & 0.15 \\ \hline
+3.5 & 0 & 0 & 64 & 0.18 \\ \hline
+4.0 & 9 & 0.03 & 99 & 0.28 \\ \hline
+4.5 & 24 & 0.07 & 114 & 0.32 \\ \hline
+5.0 & 36 & 0.10 & 124 & 0.34 \\ \hline
+5.5 & 69 & 0.19 & 159 & 0.44 \\ \hline
+6.0 & 114 & 0.32 & 184 & 0.51 \\ \hline
+6.5 & 134 & 0.37 & 204 & 0.57 \\ \hline
+7.0 & 204 & 0.57 & 254 & 0.71 \\ \hline
+7.5 & 294 & 0.82 & 294 & 0.82 \\ \hline
+8.0 & 334 & 0.93 & 344 & 0.96 \\ \hline
+8.5 & 384 & 1.07 & 384 & 1.07 \\ \hline
+9.0 & 424 & 1.18 & 434 & 1.21 \\ \hline
+9.5 & 464 & 1.29 & 489 & 1.36 \\ \hline
+10.0 & 564 & 1.57 & 544 & 1.51 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[300pt]{sfigs/img9.png}
+
+In the graph shown, the blue points correspond to the measurements without the lens, and the red ones to those with the lens.
+
+Note that the graphs obtained with the plate have characteristic phase ``jumps''.
+
+\qbox{D7}{At which of the distances studied can the wavefront be considered plane with the best accuracy in the region $|y|<5~\mathrm{cm}$?}{0.30}
+It follows from the previous questions that the front at a distance of $25~\mathrm{cm}$ is best described by the plane approximation.
+
+\ans{\[25~\mathrm{cm}\]}
+
+\parthead{Part E. Bragg diffraction (4.2 points)}
+\qbox{E1}{Obtain an expression relating $\theta$, $\lambda$ and $d$ at the angles $\theta$ corresponding to the principal maxima of the intensity of the scattered wave.
+
+\emph{Note.} Consider the phase shift on reflection of the wave from different scattering centres.}{0.60}
+It is easy to see that the path difference of rays 1 and 2 is zero, and that of rays 1 and 3 is $2 d \cos \theta$. The principal maximum is reached if all secondary sources radiate in phase. This corresponds to the relation
+\[2 d \cos \theta = m \lambda,\]where $m = 1, 2, ...$
+
+Note that the number of principal maxima is determined by the maximum $m$ for which
+\[\frac{m \lambda}{2d} \leq 1,\]since $\cos \theta \leq 1$.
+
+\phimg[225pt]{sfigs/img10.jpg}
+
+\ans{\[2 d \cos \theta = m \lambda\]}
+
+\qbox{E2}{Measure the dependence of the signal amplitude at the receiver on the angle $\theta$ in the range from $20^\circ$ to $70^\circ$. Plot its graph. Indicate the positions of the maxima due to Bragg reflection and explain their number.}{1.30}
+We take the dependence of the signal amplitude at the receiver on the angle $\theta$. We measure the neighbourhoods of the maxima especially carefully.
+
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$\theta, ^\circ$ & $V$, mV & $\theta, ^\circ$ & $V$, mV \\ \hline
+20 & 11.5 & 33 & 19.6 \\ \hline
+25 & 10.7 & 32 & 22.5 \\ \hline
+30 & 16.2 & 31 & 13.1 \\ \hline
+35 & 19.0 & 29 & 10.0 \\ \hline
+40 & 7.0 & 27 & 9.0 \\ \hline
+45 & 3.0 & 43 & 6.0 \\ \hline
+50 & 6.0 & 47 & 4.5 \\ \hline
+55 & 1.5 & 48 & 6.0 \\ \hline
+60 & 3.0 & 49 & 5.0 \\ \hline
+65 & 11.0 & 52 & 4.0 \\ \hline
+70 & 5.5 & 63 & 7.5 \\ \hline
+37 & 3.5 & 64 & 11.0 \\ \hline
+36 & 10.1 & 66 & 10.5 \\ \hline
+35 & 15.0 & 67 & 6.0 \\ \hline
+34 & 21.0 & 68 & 6.0 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[375pt]{sfigs/img11.png}
+
+Two principal amplitude maxima are observed on the graph, at the angles
+\[\theta_1 = 33^\circ \pm 1^\circ, \qquad \theta_2 = 66^\circ \pm 1^\circ,\]
+the first of which corresponds to $m_1 = 2$, and the second to $m_2 = 1$.
+
+Two maxima are observed, since for $m \geq 3$
+\[\frac{m \lambda}{2d} > 1.\]
+
+\qbox{E3}{Using the expression from question \textbf{E1}, calculate the lattice pitch $d$.}{0.20}
+We calculate $d$ using $\theta_1$ and $\theta_2$. Applying the formula from \textbf{E1}, we obtain
+\[d_1 = (1.03 \pm 0.02)~\mathrm{cm}, \qquad d_2 = (1.06 \pm 0.04)~\mathrm{cm}.\]
+
+Averaging, we obtain the answer for $d$.
+
+\ans{\[d = (1.05 \pm 0.03)~\mathrm{cm}\]}
+
+\qbox{E4}{Obtain for this case an expression relating $\theta$, $\lambda$ and $d$ at the angles $\theta$ corresponding to the principal maxima of the intensity of the scattered wave.}{0.60}
+It is easy to show that the path difference of rays 1 and 3 is zero. It follows from the geometry that the path difference of rays 1 and 2 is $\sqrt{2}d \cos \theta$. The condition of the principal maximum:
+\[\sqrt{2}d \cos \theta = m \lambda.\]In this case the number of maxima is given by the inequality
+\[\frac{m \lambda}{\sqrt{2}d} \leq 1.\]
+
+\phimg[225pt]{sfigs/img12.png}
+
+\ans{\[\sqrt{2}d \cos \theta = m \lambda\]}
+
+\qbox{E5}{Measure the dependence of the signal amplitude at the receiver on the angle $\theta$ in the range from $20^\circ$ to $70^\circ$. Plot its graph. Indicate the positions of the maxima due to Bragg reflection and explain their number.}{1.30}
+We carry out the measurements in the same way as in question \textbf{E2}.
+
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$\theta, ^\circ$ & $V$, mV & $\theta, ^\circ$ & $V$, mV \\ \hline
+70 & 6.5 & 20 & 6.1 \\ \hline
+65 & 4.5 & 56 & 12.8 \\ \hline
+60 & 3.7 & 54 & 19.0 \\ \hline
+55 & 18.8 & 53 & 22.8 \\ \hline
+50 & 11.5 & 52 & 19.4 \\ \hline
+45 & 5.4 & 51 & 16.4 \\ \hline
+40 & 5.0 & 48 & 7.0 \\ \hline
+35 & 5.5 & 58 & 10.0 \\ \hline
+30 & 5.5 & 59 & 8.0 \\ \hline
+25 & 5.5 & 56 & 15.0 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[375pt]{sfigs/img13.png}
+
+Only one intensity maximum is observed on the graph, at the angle
+\[\theta_0 = 53^\circ \pm 1^\circ,\]corresponding to $m_0 = 1$.
+
+One maximum is observed, since for $m \geq 2$
+\[\frac{m \lambda}{\sqrt{2}d} > 1.\]
+
+\qbox{E6}{Using the expression from question \textbf{E4}, calculate the lattice pitch $d$.}{0.20}
+Applying the formula from \textbf{E4}, we obtain the answer for $d$.
+
+\ans{\[d = (1.01 \pm 0.03)~\mathrm{cm}\]}
+
+\parthead{Part F. Non-periodic focusing structure (2.2 points)}
+\qbox{F1}{Obtain the equation of the curve in the coordinates $Oxy$ containing such points. In the answer use $m$, $f$ and $\lambda$.}{0.90}
+By the condition, the focus is at the point $(0, 0)$. We write the focusing condition:
+\[l_2 - l_1 = m\lambda\]where $l_1 = f-x$ and $l_2 = \sqrt{(f-x)^2+y^2}$. From this we obtain the expression for the curve:
+\[y^2 = m^2\lambda^2 + 2m\lambda (f-x)\]This equation defines a family of parabolas.
+
+\phimg[375pt]{sfigs/img14.png}
+
+\ans{\[y^2 = m^2\lambda^2 + 2m\lambda (f-x)\]}
+
+\qbox{F2}{Determine experimentally the focal length of the structure $f$. Describe how you detect the maximum of the signal. Sketch qualitatively the dependence of the signal amplitude on the coordinate $x$ near the focus ($x \in [f-3~\mathrm{cm}, f+3~\mathrm{cm}]$).}{1.30}
+In this question, precise alignment of the setup plays a large role, since the intensity maximum is rather weakly pronounced.
+
+We place the structure as indicated in the problem. We place the receiver at a distance of $20~\mathrm{cm}$ from the structure. We slowly move it towards the structure and watch the voltage amplitude on the oscilloscope. Note that in this configuration a standing wave inevitably arises, so the focusing point should be sought as the point at which the amplitude of the standing wave has a local maximum. By this method we obtain the answer for $f$.
+
+\ans{\[f = (6.2 \pm 0.5)~\mathrm{cm}\]}
+
+The dependence of the signal amplitude on the coordinate $x$ near the focus has the character shown in the figure below.
+
+\ans{\phimg[375pt]{sfigs/img15.png}}
+
+\end{document}

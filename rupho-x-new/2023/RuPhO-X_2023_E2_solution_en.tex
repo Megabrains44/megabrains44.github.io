@@ -1,0 +1,319 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Sharp Optics}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Introduction.}
+\qbox{A1}{Measure the focal lengths $f$ and $F$ by obtaining the image $A'$ on the screen. For the measurement use $H\approx1.20$ m. On the answer sheet, mark with a cross the correspondence between the colour of the lens and the names $L_f$ and $L_F$.}{0.2}
+We use the thin lens formula
+
+\[ \frac{1}{a} + \frac{1}{H-a} = \frac{1}{f} \]
+
+For each lens we make two measurements.
+
+White lens:
+
+Near focusing:
+
+$H =124.2 ~\text{cm}, \quad a = 7.3 ~\text{cm}  \quad \Rightarrow \quad f = 6.9 ~\text{cm}$
+
+Far focusing:
+
+$H =124.2 ~\text{cm}, \quad  a = 116.5 ~\text{cm}  \quad \Rightarrow \quad  f = 7.2 ~\text{cm}$
+
+Blue lens:
+
+Near focusing:
+
+$H =124.5 ~\text{cm}, \quad a = 18.0 ~\text{cm} \quad \Rightarrow \quad F = 15.4 ~\text{cm}$
+
+Far focusing:
+
+$H =124.2 ~\text{cm}, \quad a = 103.2 ~\text{cm} \quad \Rightarrow \quad F = 17.4 ~\text{cm}$
+
+\parthead{Part B. Inaccuracies of near focusing}
+\qbox{B1}{Set the lens so that $a=a_0+F/2$. In the following questions we will study the characteristic size of such images, so choose which linear size, the height $h$ or the width $w$ of the blurred image, you will measure in the subsequent questions. Justify your choice and mark it with a cross on the answer sheet. This size will be denoted by $p$.}{0.2}
+The blurring of the edge of the spot is related to the linear size of the source, so we will measure the width.
+
+\qbox{B2}{Cover the part of the lens facing the screen with a diaphragm of diameter $D$. For all diaphragms measure the image size $p$.}{0.45}
+\qbox{B3}{Plot the graph of the dependence $p(D)$.}{0.4}
+\phimg[375pt]{sfigs/img1.png}
+
+The graph shows a weak nonlinearity near the edges of the lens: it is convex upward.
+
+\qbox{B4}{With the same arrangement of the objects, remove the diaphragm from the lens and measure the size $p_0$ of the image on the screen. Determine the diameter $D_0$ of the open part of the lens from $p_0$, and compare the result with direct measurements.}{0.1}
+Coefficients of the linear dependence: $p = -0.17~\text{cm} + 1.3 \cdot D$. Here $p_0=7.0~\text{cm}$.
+
+From this dependence $D_0 = 5.5~\text{cm}$. From direct measurements $D_0=5.2~\text{cm}$.
+
+\qbox{B5}{For 11 different values of $a$ in the range $[a_0-F/3,a_0+F/2]$, measure the size $p$ of the image on the screen.}{0.55}
+\ans{\phimg[375pt]{sfigs/img2.png}}
+
+\qbox{B6}{Plot the linearized graph of the dependence of $p$ on $a$. From the graph find the focal length $F$ and compare it with the value obtained earlier. Assume that the filament coil has dimensions $0.10~\text{cm}\times0.30~\text{cm}$.}{1.3}
+From the thin lens formula
+
+\[ \frac{1}{b} + \frac{1}{a} = \frac{1}{F} \quad \Rightarrow \quad b = \frac{Fa}{a-F},\]
+
+and the size $w'$ of the image $A'$ equals $W_A \frac{b}{a}$ and does not depend on the focusing on the screen.
+
+For $a > a_0$ the boundary of the image on the screen is determined by the ray passing through the opposite edge of the lens. From geometry:
+
+\[ \frac{w - w'}{H-a-b} = \frac{D+w'}{b} \]
+
+After transformations we obtain:
+
+\[ w = W_A \frac{H-a}{a} + D \frac{a^2-aH+FH}{aF} \]
+
+\phimg[300pt]{sfigs/img3.png}
+
+The case $a>a_0$
+
+For $a > a_0$ the boundary of the image on the screen is determined by the ray passing through the near edge of the lens. From geometry:
+
+\[ \frac{w - w'}{a+b-H} = \frac{D-w'}{b} \]
+
+After transformations we obtain:
+
+\[ w = W_A \frac{H-a}{a} - D \frac{a^2-aH+FH}{aF} \]
+
+\phimg[300pt]{sfigs/img4.png}
+
+Linearization:
+
+\[ (aH-a^2) = \pm \frac{F}{D} \left( wa - W_A (H-a) \right) + FH \]
+
+\phimg[375pt]{sfigs/img5.png}
+
+Coordinates: $X_1=wa-W_A(H-a)$, $Y_1=aH - a^2$.
+
+\ans{$F$ can be obtained from the graph in four ways.
+
+For the red line, the intercept equal to $FH$ gives $F=17.0~\text{cm}$, and the slope equal to $F/D$ gives $F=15.7~\text{cm}$.
+
+For the blue line, the intercept equal to $FH$ gives $F=17.3~\text{cm}$, and the slope equal to $-F/D$ gives $F=17.2~\text{cm}$.}
+
+\qbox{B7}{Position the lens so that $a=a_0+2F/5$. Draw the boundary of the image on graph paper. Mark the centre of the image, the horizontal axis $x_S$ and the vertical axis $y_S$.}{0.3}
+\phimg[300pt]{sfigs/img6.png}
+
+\qbox{B8}{Calculate the position of the boundary $\Gamma$ of the image relative to its centre at 11 points lying in the region $x_S>0$, $y_S>0$. Plot these points on the same sheet of graph paper on which the image is drawn.}{0.8}
+\phimg[300pt]{sfigs/img7.png}
+
+The green rectangle is the outline of the coil that could be observed with a very small diaphragm.
+The grey contours show the outline of the spot from the point source (lower estimate) and the outline from the rectangular source.
+The red dots are the points lying midway between these curves; these points are the theoretical boundary.
+
+\parthead{Part C. Chromatic aberration.}
+\qbox{C1}{On the answer sheets, put a cross next to the true statements.}{0.06}
+\ans{\begin{center}\begin{tabular}{|c|p{230pt}|c|}\hline
+$L_F$ & Blue boundary for $a < a_0$, red for $a > a_0$ & ~ \\ \hline
+$L_F$ & Red boundary for $a < a_0$, blue for $a > a_0$ & $\times$ \\ \hline
+$L_f$ & Blue boundary for $a < a_0$, red for $a > a_0$ & ~ \\ \hline
+$L_f$ & Red boundary for $a < a_0$, blue for $a > a_0$ & $\times$ \\ \hline
+\end{tabular}\end{center}}
+
+\qbox{C2}{On the answer sheets, put a cross next to the true statements about $n_\text{b}$ and $n_\text{r}$. Justify your choice.}{0.5}
+As the experiment shows, for $a > a_0$ the boundaries of the image are blue; it follows that blue rays are focused closer ($b_b < b_r$), hence
+
+\[ \frac{1}{b_b} > \frac{1}{b_r} \quad \Rightarrow \quad \frac{1}{F_b} > \frac{1}{F_r}, \]
+
+from which the answer follows by the lensmaker's formula:
+
+\[ \frac{1}{F} = (n-1) \left( \frac{1}{R_1} + \frac{1}{R_2} \right) \]
+
+\ans{\begin{center}\begin{tabular}{|c|c|c|}\hline
+$L_F$ & $n_\text{b} > n_\text{r}$ & $\times$ \\ \hline
+$L_F$ & $n_\text{r} > n_\text{b}$ & ~ \\ \hline
+$L_f$ & $n_\text{b} > n_\text{r}$ & $\times$ \\ \hline
+$L_f$ & $n_\text{r} > n_\text{b}$ & ~ \\ \hline
+\end{tabular}\end{center}}
+
+\parthead{Part D. Magnification.}
+\qbox{D1}{For 7 different values of $H$, measure the size $p$ of the image under near-focusing conditions.}{0.7}
+\ans{\phimg[375pt]{sfigs/img8.png}}
+
+\qbox{D2}{Linearize the dependence of $p$ on $H$ and plot its graph. Calculate the parameters of the source $W_A$ and $H_A$, making additional measurements if necessary.}{0.55}
+\phimg[260pt]{sfigs/img9.png}
+
+The height $h$ of the focused image is expressed through the height of the coil $H_A$:
+
+\[ \frac{H_A}{a} = \frac{w}{H-a}. \]
+
+We find $a$ from the thin lens formula:
+
+\[ \frac{1}{a} + \frac{1}{H-a} = \frac{1}{F} \quad \Rightarrow \quad a^2-aH+FH=0 \]
+
+Of the two roots we are interested in the smaller one, $a = \frac{1}{2} \left(H- \sqrt{H^2-4FH} \right)$.
+
+In this case the dependence of $h$ on $X_2$ turns out to be linear with slope $H_A$, where
+
+\[ X_2= \frac{H+\sqrt{H^2-4FH}}{H-\sqrt{H^2-4FH}}\]
+
+\phimg[260pt]{sfigs/img10.png}
+
+The coordinate $X_2=\frac{H+\sqrt{H^2-4FH}}{H-\sqrt{H^2-4FH}}$.
+
+\ans{From the slope of the graph, $H_A=0.37~\text{cm}$.
+
+We measure the ratio $\frac{H_A}{W_A}$ from the magnified image: $\frac{H_A}{W_A} = \frac{3.1~\text{cm}}{1.0~\text{cm}}$, so $W_A=0.12~\text{cm}$.}
+
+\qbox{D3}{Count the number of turns $N_A$ in the coil of the source.}{0.1}
+\ans{We look at the image on the screen magnified by the lens; we also use a diaphragm to reduce the blurring due to aberrations.
+
+\[N_A = 18\]}
+
+\parthead{Part E. Kepler telescope.}
+\qbox{E1}{For various fixed values of $a$, find the distances $l$ corresponding to a sharp image. Measure the height $h$ of the sharp image. If several sharp images are obtained at several different values of $l$, choose the image with the larger $h$. The dependence of $h$ on $a$ has a characteristic point; describe it and measure its vicinity especially carefully. Make at least 15 measurements in total.}{0.85}
+\ans{\phimg[375pt]{sfigs/img11.png}}
+
+\qbox{E2}{Obtain the theoretical formula for the dependence of $h$ on $a$. Plot the linearized graph and show that the theoretical formula is valid.}{1.74}
+\phimg[260pt]{sfigs/img12.png}
+
+The thin lens formulas:
+
+\[ \frac{1}{a} + \frac{1}{b} = \frac{1}{F} \quad \Rightarrow \quad  b =\frac{aF}{a-F},\]
+
+\[ \frac{1}{x} + \frac{1}{L_1-x} = \frac{1}{f}, \quad L_1=H-a-b \]
+
+We obtain an equation for $x$ from the second thin lens formula:
+
+\[x^2 - xL_1 - fL_1 =0,\quad \mathcal{D}=L_1^2-4fL_1,\quad x_{1,2} = L_1\frac{1\pm \sqrt{1-
+ \frac{4f}{L_1}} }{2}.\]
+
+For smaller $x$ the image is larger, so we choose the root with the minus sign.
+
+Now we express the height $h$ of the image $A''$; let the height of $A'$ be $h'$. From similar triangles:
+
+\[ \frac{H_A}{a} = \frac{h'}{b}, \quad \frac{h'}{x}=\frac{h}{L_1-x}.\]
+
+As a result,
+
+\[h = \frac{L_1-x}{x} \frac{b}{a} H_A = \frac{1+ \sqrt{1-
+ \frac{4f}{L_1}}}{1- \sqrt{1-\frac{4f}{L_1}}}\frac{F}{a-F} H_A,\]
+
+where $L_1 = H-a-\frac{aF}{a-F}$.
+
+Thus the linearization is $h$ versus $X_3$, where
+
+\[ X_3 =  \frac{1+ \sqrt{1- \frac{4f}{H-a-\frac{aF}{a-F}}}}{1- \sqrt{1-\frac{4f}{H-a-\frac{aF}{a-F}}}}\frac{F}{a-F}.\]
+
+\phimg[375pt]{sfigs/img13.png}
+
+\ans{The slope of the graph is $k=0.35~\text{cm}$, which fully agrees with $H_A$ obtained in the other questions.}
+
+\qbox{E3}{Adjust the Kepler telescope so that the distance between the lens $L_f$ and the ruler is $H\approx1.20$ m and you can clearly see a magnified image of the ruler through the telescope. Make the necessary measurements and calculate the experimental value of the magnification $\Gamma_K$ of the Kepler telescope in this system.}{0.8}
+The magnification of the Kepler telescope can be estimated by comparing the visible image of the ruler with another known size. For example, one can stick two strips of masking tape on the plastic rim of the lens. The photograph shows the process of such measurements.
+
+\phimg[280pt]{sfigs/img14.jpg}
+
+\ans{From a distance $L_\Gamma=33~\text{cm}$ we see that a slit of width $h_\Gamma=21~\text{mm}$ corresponds to $H_\Gamma=23~\text{mm}$ on the ruler. The distance between the ruler and the lens is $H=118~\text{cm}$. Hence the magnification $\Gamma$ can be found as
+
+\[ \Gamma = \frac{h_\Gamma}{L_\Gamma} \cdot \frac{H+L_\Gamma}{H_\Gamma} = 4.2 \]}
+
+\qbox{E4}{Observe the distortion of the image of the ruler near the edges of the field of view of the telescope. Draw the image of the ruler seen through the Kepler telescope. Show both the chromatic and the spherical aberrations in your drawing.}{0.4}
+\ans{\phimg[280pt]{sfigs/img15.jpg}}
+
+
+\end{document}

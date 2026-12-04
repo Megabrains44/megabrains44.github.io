@@ -1,0 +1,193 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+
+\vspace*{-26.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Measuring the Radius of a Star}
+\end{center}
+\vspace{-0.4pt}
+
+Measuring the radii of stars is a difficult task because of the large distances to them. Inhomogeneities in the atmosphere blur the image, making it difficult to determine their real size. One possible method of measuring the radii of stars is the use of an interferometer. This method was proposed by Michelson and Pease in 1921 to measure the diameter of Betelgeuse. The figure below shows the scheme of the interferometer used to measure the radius of a star.
+\absfig{52pt}{150pt}{\includegraphics{figs/f1.pdf}}
+
+\vspace{262pt}
+\centerline{Fig.\,1. Paths of the light rays coming from the star.}
+
+\vspace{6pt}
+After reflection from the mirror M1, ray 1 hits the beam splitter HM, which reflects 50\% of the light intensity and transmits the remaining 50\%. The reflected ray hits the mirror M3, after reflection from which it passes through HM and falls on the screen. At the same time ray 2 is reflected from the mirror M2. After reflection from HM, it also hits the screen. Assume that the mirrors M1, M2, M3 reflect all the light incident on them, adding $\pi$ radians to its phase. The wavelength of the light used is $\lambda$.
+
+\par\vspace{18.20pt}\parthead{Part A. Rays parallel to the $z$ axis (1.6 points)}
+\par\vspace{1.60pt}\qbox{A1}{Consider the case when rays 1 and 2 are parallel to the $z$ axis, and the mirror M3 is parallel to the $xy$ plane. Find the optical path difference $\Delta_{12}$ between rays 1 and 2 if they both fall on the screen at the point $O$.}{0.2}
+\par\vspace{0.30pt}\qbox{A2}{Consider the case when the mirror M3 is tilted by an angle $\alpha$ from the $xy$ plane by rotation about the $x$ axis (see Fig.\,1). If ray 1' falls on the screen at the point $O$, find the optical path difference $\Delta_{1'2}$ between rays 1' and 2. Show that to first order the path difference does not depend on $\alpha$, and simplify your answer for $\alpha\ll1$.}{1.4}
+
+\par\vspace{4.70pt}\parthead{Part B. Rays at an angle $\theta$ in the $yz$ plane (4.7 points)}
+\noindent Now let the rays fall on the interferometer at an angle $\theta\ll1$ to the $z$ axis in the $yz$ plane, as shown in the figure below. As in \textbf{A2}, the mirror M3 is tilted by the angle $\alpha$. \emph{Note:} From now on, in all questions of the problem work only in the linear approximation when calculating optical paths, i.e.\ neglect terms containing factors $\alpha^2$, $\theta^2$, $\alpha\theta$, etc.
+
+\par\vspace{-5.30pt}\qbox{B1}{Let rays 1 and 2 fall at fixed points of the mirrors M1 and M2, respectively. Show on the answer sheets that to first order the optical paths of rays 1 and 2 from the points of reflection at the mirrors M1 and M2, respectively, to the screen do not depend on the angles $\theta$ and $\alpha$.}{0.8}
+
+\newpage
+\noindent\absfig{52pt}{50pt}{\includegraphics{figs/f2.pdf}}\par
+\vspace{280pt}
+\centerline{Fig.\,2. Rays travelling at an angle $\theta$ in the $yz$ plane and falling on the screen at the point $O$.}
+
+\par\vspace{7.70pt}\qbox{B2}{Let the angles $\alpha$ and $\theta$ be fixed, while the points where rays 1 and 2 hit the mirrors M1 and M2, respectively, may vary. Show on the answer sheets that the optical paths of rays 1 and 2 from the dashed line corresponding to the coordinate $z_\text{d}=L_3+L_4$ (meaning the points of intersection of the dashed line with the trajectories of rays 1 and 2 before they hit the mirrors M1 and M2, respectively) to the screen do not depend, to first order, on the angles $\theta$ and $\alpha$.}{0.8}
+
+If rays 1 and 2 fall on the screen at the point $O$, the phase difference between them can be written as
+\[\delta_{12}=\frac{2\pi}{\lambda}b\theta+\delta_O.\]
+
+\par\vspace{3.00pt}\qbox{B3}{Express $b$ and $\delta_O$ in terms of $\lambda$, $L_1$, $L_2$, $L_3$, $L_4$.}{1.0}
+
+If ray 1', reflected from the mirror M1, and ray 2', reflected from the mirror M2, fall at the same point of the screen with coordinate $y$, the phase difference between them can be written as
+\[\delta_{1'2'}=\frac{2\pi}{\lambda}b\theta+\delta_y.\]
+
+\par\vspace{3.00pt}\qbox{B4}{Show on the answer sheets that
+\[\delta_y=\delta_O-\frac{2\pi}{\lambda}\cdot2\alpha y\]
+\emph{Note:} From now on, in all questions of the problem you may use the statements of questions \textbf{B1}--\textbf{B4} even if you have not proved them.}{0.6}
+\par\vspace{-5.40pt}\qbox{B5}{Thus an interference pattern appears on the screen. Find the distance $y_1$ to the interference maximum nearest to the point $O$. Find also the distance $\Delta y_m$ between two adjacent interference maxima. Give numerical answers for $L_1=0.50$ m, $L_2=1.50$ m, $L_3=0.50$ m, $L_4=1.00$ m, $\alpha=10^{-4}$, $\theta=10^{-5}$, $\lambda=500$ nm.}{0.6}
+
+\newpage
+\vspace*{-14pt}
+\par\vspace{-2.60pt}\qbox{B6}{Find how the intensity $I(y)$ on the screen depends on the coordinate $y$ if its maximum value is $I_0$, substituting the numerical values from the previous question. Take into account the effect of the beam splitter on the intensity of the transmitted light.}{0.9}
+
+\par\vspace{1.60pt}\parthead{Part C. Quite arbitrary rays (1.0 points)}
+\noindent Now let rays 1'' and 2'' fall on the interferometer at an angle $\theta_x\ll1$ to the $yz$ plane and at an angle $\theta_y\ll1$ to the $xz$ plane (see Fig.\,3).
+\absfig{150pt}{160pt}{\includegraphics{figs/f3.pdf}}
+
+\vspace{150pt}
+\centerline{Fig.\,3}
+
+\par\vspace{7.20pt}\qbox{C1}{Express the wave vector $\vec k$ of the incident rays in terms of $\theta_x$, $\theta_y$, the magnitude of the wave vector $k=2\pi/\lambda$ and the unit vectors of the coordinate axes.}{0.4}
+
+So, let ray 1'' reflected from the mirror M1 and ray 2'' reflected from the mirror M2 fall at the same point of the screen on the $y$ axis at a distance $y$ from the point $O$.
+
+\par\vspace{-8.50pt}\qbox{C2}{Express the phase difference between rays 1'' and 2'' in terms of $\lambda$, $L_1$, $L_2$, $L_3$, $L_4$, $\theta_x$, $\theta_y$, $\alpha$, $y$.}{0.6}
+
+\par\vspace{2.60pt}\parthead{Part D. Measuring the radius (2.7 points)}
+\noindent\absfig{150pt}{470pt}{\includegraphics{figs/f4.pdf}}\par
+\vspace{268pt}
+\centerline{Fig.\,4. Left: side view of the star and the observer; right: view of the disc of the star from the observation point.}
+
+\vspace{6pt}
+Consider a star with angular radius $\theta_R$, which we need to determine. For simplicity, assume that the star radiates as a uniform disc, i.e.\ the intensity of the light coming from the solid angle $d\Omega=d\theta_xd\theta_y$ is $\mathcal{J}d\Omega$, where $\mathcal{J}$ is a constant for any direction within the disc of the star. Let the interferometer (more precisely, the $z$ axis) be pointed exactly at the centre of the star. For $\alpha>0$ an interference pattern is observed on the screen. Denote the minimum and maximum intensities on the screen along the $y$ axis by $I_{y(min)}$ and $I_{y(max)}$, respectively. We define the \emph{visibility} $V$ of the interference pattern as
+\[V=\frac{I_{y(max)}-I_{y(min)}}{I_{y(max)}+I_{y(min)}}.\]
+
+\par\vspace{-0.20pt}\qbox{D1}{Write $V$ as an integral over one variable. It is not necessary to perform the integration explicitly. \emph{Hint:} the integral of some function $f(\theta_y)$ depending only on $\theta_y$ over the surface of a disc of radius $\theta_R$ can be written as
+\[I=\int\limits_{-\theta_R}^{\theta_R}d\theta_y\int\limits_{-\sqrt{\theta_R^2-\theta_y^2}}^{\sqrt{\theta_R^2-\theta_y^2}}d\theta_x\,f(\theta_y)=\int\limits_{-\theta_R}^{\theta_R}d\theta_y\cdot2\sqrt{\theta_R^2-\theta_y^2}\,f(\theta_y).\]}{1.8}
+
+The interferometer is used to observe Betelgeuse. If M1 and M2 are moved symmetrically away from the centre of HM so that $L_1^*=L_1+d/2$, $L_2^*=L_2+d/2$, the visibility $V$ vanishes at $d=0.97$ m, 3.12 m, \ldots\ (system parameters as in \textbf{B3}). Here $L_1$, $L_2$ are not given numerically, and $\lambda=500$ nm.
+
+\par\vspace{-2.60pt}\qbox{D2}{Find the angular radius $\theta_R$ of Betelgeuse. Find its radius $R$ if the distance to it is $h=6.079\cdot10^{15}$ km. \emph{Hint:} The first two zeros of the integral
+\[F_n=\int_0^1\left(1-w^2\right)^n\cos(\eta w)\,dw\]
+as functions of $\eta$ are given in the table below.}{0.9}
+
+\vspace{10pt}
+\hspace*{159pt}{\renewcommand{\arraystretch}{1.75}\begin{tabular}{|p{37pt}|p{37pt}|p{37pt}|}\hline
+$n$ & $\eta_1$ & $\eta_2$\\\hline
+0.5 & 3.832 & 7.016\\\hline
+0 & 4.493 & 7.725\\\hline
+1.5 & 5.136 & 8.417\\\hline
+\end{tabular}}
+
+\end{document}

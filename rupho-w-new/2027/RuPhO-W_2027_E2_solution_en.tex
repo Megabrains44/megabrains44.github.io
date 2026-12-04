@@ -1,0 +1,224 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Current--Voltage Characteristic of a Lamp}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Current--voltage characteristic (4.0 points)}
+\qbox{A0}{Give the number on the zip bag with the set of equipment.}{0.1}
+\emph{(No solution is given in the source.)}
+
+\qbox{A1}{Suggest a circuit and a method for measuring the current--voltage characteristic of the lamp that make it possible to cover the range $[0;2]$ V. Explain your answer with figures, formulas and diagrams. A text description will not be graded.}{0.5}
+Assemble the electric circuit shown in the figure. For different positions of the potentiometer, record the readings of the ammeter and the voltmeter.
+
+%IMG
+\phimg[225pt]{sfigs/img1.png}
+
+\qbox{A2}{Measure the current--voltage characteristic of the lamp in the range $[0;2]$ V. Measure at least 20 points. Plot the graph on the graph paper in the answer sheets.}{3.4}
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$U,~\text{mV}$ & $I,~\text{mA}$ & $U,~\text{mV}$ & $I,~\text{mA}$ \\ \hline
+46 & 12.94 & 1060 & 58.8 \\ \hline
+107 & 25.5 & 1175 & 61.8 \\ \hline
+19 & 5.6 & 1268 & 64 \\ \hline
+74 & 19.8 & 1410 & 67.4 \\ \hline
+150 & 31 & 1526 & 70.1 \\ \hline
+235 & 36.4 & 1616 & 72.1 \\ \hline
+324 & 39.2 & 1783 & 75.7 \\ \hline
+370 & 40.4 & 1899 & 78.1 \\ \hline
+450 & 42.3 & 2040 & 81.1 \\ \hline
+545 & 44.8 & 2130 & 83 \\ \hline
+623 & 46.9 & 2250 & 85.2 \\ \hline
+729 & 49.9 & 2310 & 86.4 \\ \hline
+814 & 52.3 & 2350 & 87.2 \\ \hline
+921 & 55.2 & 2450 & 88.5 \\ \hline
+\end{tabular}\end{center}
+
+Let us estimate the measurement uncertainty. We assume that the uncertainty of each value is 3 units of the multimeter scale.
+
+\[\Delta U = 30~\text{mV}\]\[\Delta I = 0.3~\text{mA}\]The error bars will be small.
+
+%IMG
+\phimg[300pt]{sfigs/img2.png}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Resistance versus temperature (3.5 points)}
+\qbox{B1}{Find the resistance of the lamp at room temperature $R_0$. Estimate the uncertainty.}{0.4}
+Let us draw the tangent to the current--voltage graph at the origin.
+
+%IMG
+\phimg[300pt]{sfigs/img3.png}
+
+Let us find its slope:
+
+\[k=\dfrac{1}{R_0}=0.27~\Omega^{-1}\]Let us estimate the uncertainty of the slope. To do this, we ``rock'' the tangent drawn to the graph. The tangents corresponding to the maximum slope $k_{max}$ and the minimum slope $k_{min}$ are shown on the graph by blue dashed lines.
+
+\[k_{max}=0.28~\Omega^{-1},~k_{min}=0.24~\Omega^{-1}\]\[\Delta k=\dfrac{k_{max}-k_{min}}{2}=0.02~\Omega^{-1}\]Let us determine the uncertainty of the resistance $R_0$:
+
+\[\Delta R_0=R_0\cdot\dfrac{\Delta k}{k}=0.3~\Omega\]
+
+\ans{\[R_0=(3.7\pm0.3)~\Omega\]}
+
+\qbox{B2}{Plot the graph of the static resistance of the lamp versus its temperature in the range $[T_0;T_\text{ref}]$.\newline
+\emph{Note:} the static resistance $R$ is the ratio of the voltage across an element to the current through it: $R=U/I$.}{2.1}
+From the current--voltage graph we determine $I_{ref}=81\pm2~\text{mA}$; the uncertainty is set by the scale of the graph on the graph paper. Then the uncertainty of $U_{ref}$ is $\Delta U_{ref}=50~\text{mV}$. We assume that the lamp temperature given in the problem is known with high accuracy, as a tabulated value. Let us convert to temperatures using the formula
+
+\[T=\left(\dfrac{UI}{U_{ref}I_{ref}}\right)^{\frac{1}{4}}\cdot T_{ref}\]
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|}\hline
+$U,~\text{mV}$ & $I,~\text{mA}$ & $T,~\text{K}$ & $R,~\Omega$ & $\Delta R,~\Omega$ & $\Delta T,~\text{K}$ \\ \hline
+46 & 12.94 & 566 & 3.6 & 2.4 & 103 \\ \hline
+107 & 25.5 & 829 & 4.2 & 1.2 & 71 \\ \hline
+19 & 5.6 & 368 & 3.4 & 5.6 & 155 \\ \hline
+74 & 19.8 & 709 & 3.7 & 1.6 & 83 \\ \hline
+150 & 31 & 947 & 4.8 & 1.0 & 61 \\ \hline
+235 & 36.4 & 1103 & 6.5 & 0.9 & 51 \\ \hline
+324 & 39.2 & 1217 & 8.3 & 0.8 & 46 \\ \hline
+370 & 40.4 & 1268 & 9.2 & 0.8 & 44 \\ \hline
+450 & 42.3 & 1347 & 10.6 & 0.8 & 42 \\ \hline
+545 & 44.8 & 1433 & 12.2 & 0.8 & 40 \\ \hline
+623 & 46.9 & 1499 & 13.3 & 0.8 & 39 \\ \hline
+729 & 49.9 & 1583 & 14.6 & 0.7 & 38 \\ \hline
+814 & 52.3 & 1647 & 15.6 & 0.7 & 38 \\ \hline
+921 & 55.2 & 1721 & 16.7 & 0.7 & 38 \\ \hline
+1060 & 58.8 & 1811 & 18.0 & 0.6 & 38 \\ \hline
+1175 & 61.8 & 1882 & 19.0 & 0.6 & 38 \\ \hline
+1268 & 64 & 1935 & 19.8 & 0.6 & 38 \\ \hline
+1410 & 67.4 & 2013 & 20.9 & 0.6 & 38 \\ \hline
+1526 & 70.1 & 2073 & 21.8 & 0.6 & 38 \\ \hline
+1616 & 72.1 & 2118 & 22.4 & 0.5 & 38 \\ \hline
+1783 & 75.7 & 2197 & 23.6 & 0.5 & 39 \\ \hline
+1899 & 78.1 & 2250 & 24.3 & 0.5 & 39 \\ \hline
+2040 & 81.1 & 2312 & 25.2 & 0.5 & 39 \\ \hline
+2130 & 83 & 2351 & 25.7 & 0.5 & 40 \\ \hline
+2250 & 85.2 & 2399 & 26.4 & 0.5 & 40 \\ \hline
+2310 & 86.4 & 2423 & 26.7 & 0.5 & 40 \\ \hline
+2350 & 87.2 & 2439 & 26.9 & 0.5 & 40 \\ \hline
+2450 & 88.5 & 2474 & 27.7 & 0.5 & 40 \\ \hline
+\end{tabular}\end{center}
+
+Let us determine the uncertainties of the calculated resistance $R$ and temperature $T$.
+
+\[\Delta R=R\cdot\left(\dfrac{\Delta I}{I}+\dfrac{\Delta U}{U}\right)\]\[\Delta T=T\cdot\left(\dfrac{1}{4}\left(\dfrac{\Delta U}{U}+\dfrac{\Delta I}{I}+\dfrac{\Delta U_{ref}}{U_{ref}}+\dfrac{I_{ref}}{I_{ref}}\right)+\dfrac{\Delta T_{ref}}{T_{ref}}\right)\]Let us put the error bars on the graph.
+
+%IMG
+\phimg[300pt]{sfigs/img4.png}
+
+\qbox{B3}{Find $\beta$ for the linear part of the graph plotted in Part \textbf{B2}. Estimate the uncertainty.}{1.0}
+Let us draw a straight line on the linear part of the graph of $R(T)$. We also draw two dashed lines corresponding to the maximum and minimum slopes.
+
+Let us determine its slope:
+
+\[k=\beta R_0=0.015~\Omega/\text{K}\]Let us determine the uncertainty of the slope:
+
+\[k_{max}=0.016~\Omega/\text{K},~k_{min}=0.014~\Omega/\text{K}\]\[\Delta k=\dfrac{k_{max}-k_{min}}{2}=0.001~\Omega/\text{K}\]Let us determine the uncertainty of $\beta$:
+
+\[\Delta \beta=\beta\cdot\left(\dfrac{\Delta R_0}{R_0}+\dfrac{\Delta k}{k}\right)\]Expressing $\beta$ and substituting the room-temperature resistance $R_0$, we obtain
+
+\ans{\[\beta=(4.1\pm0.6)\cdot10^{-3}~\text{K}^{-1}\]}
+
+
+\end{document}

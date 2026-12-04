@@ -1,0 +1,168 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\setlist[itemize]{leftmargin=22pt, labelsep=6pt, topsep=4pt, itemsep=2pt, parsep=0pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Thermistor}
+\end{center}
+\vspace{6pt}
+
+\parthead{Introduction}
+\noindent\emph{Thermistors} are resistors that can noticeably change their resistance with temperature. Since practically all resistive materials have this property, the name thermistor is usually given to elements that undergo a significant or atypical change of resistance in a specific narrow temperature range. The two main types of thermistors are:
+\begin{itemize}
+\item Thermistors with a positive temperature coefficient of resistance (TCR), the so-called \emph{posistors} (PTC thermistors). They are usually used in electric circuits as fuses, i.e.\ they limit the total current. For example, an ordinary incandescent lamp behaves as a posistor.
+\item Thermistors with a negative TCR, the so-called \emph{NTC thermistors}. They are also used as limiters, but of \emph{inrush currents}, i.e.\ where large currents at start-up can lead to burning out of circuit elements. This can happen in powerful lighting systems or when charging large capacitors, which is what we consider in the first part of the problem.
+\end{itemize}
+
+\parthead{Part A. Charging a capacitor (4.2 points)}
+\noindent For most power supplies to work correctly, a mechanism is needed that allows a large capacitor to be charged regularly without damaging the contacts and tracks of the board, since at the initial moment the current through an almost discharged capacitor is so high that it can melt them. NTC thermistors are usually used for this: initially they are at room temperature and have a fairly large resistance, thereby limiting the current. During the characteristic charging time of the capacitor the thermistor heats up, and therefore, by the moment when the current no longer needs to be limited, its resistance has dropped several times, ensuring quick completion of the charging.
+
+The thermistor is connected in series with a capacitor of some capacitance $C$ to a DC source with some EMF $U$. The resistance of the thermistor was measured beforehand at room temperature $T_0=298$ K and was found to be $R_0=37.3~\Omega$. To check the operation of the circuit during a test charging of the capacitor, the dependence on time $t$ of the deviation $\tau$ of the thermistor temperature from room temperature was recorded. The graph $\tau(t)$ is given in good quality on a separate page.
+
+To describe the temperature evolution of the thermistor, we introduce its heat capacity $c$ and contact thermal conductance $\kappa$.
+
+\vspace{6pt}
+\centerline{\includegraphics[width=170pt]{figs/f1.png}}
+
+\qbox{A1}{Write the equation for the time derivative $\dot\tau$ of the temperature of the thermistor. Express your answer in terms of the voltage $U_R$ across the thermistor, the capacitance $C$ of the capacitor and the coefficients $c$ and $\kappa$ introduced above. Rewrite the same equation in terms of $U_R$, $c$, $\kappa$ and the resistance of the thermistor $R(\tau)$.}{0.2}
+\qbox{A2}{Let $c=a_1U^2$ and $\kappa=a_2U^2$. From the asymptotics of the curve $\tau(t)$ at small and large $t$, find the values of the coefficients $a_1$ and $a_2$.}{0.6}
+\qbox{A3}{Express in terms of $\kappa$ and $\tau$ the amount of heat released in the thermistor over the whole time, and relate it to the change of the energy of the capacitor $W_C$. Hence find the capacitance $C$ of the capacitor and its numerical value.}{0.6}
+\qbox{A4}{Write the expression for the power $P$ released in the thermistor. Express the answer in terms of $U$, $R_0$, $\tau$ and the numerical coefficients introduced in \textbf{A2}.}{0.2}
+\qbox{A5}{Hence find the expression for the voltage $U_R$ across the resistor. Express the answer in terms of $U$, $\tau$ and the numerical coefficients introduced in \textbf{A2}.}{0.2}
+\qbox{A6}{Obtain the expression for the resistance $R$ of the thermistor. Express the answer in terms of $R_0$, $\tau$ and the numerical coefficients introduced in \textbf{A2}.}{0.2}
+\qbox{A7}{Find from the graph the dependence $R(\tau)$ as accurately as possible.}{2.0}
+\qbox{A8}{Find $c$ and $\kappa$ if the total applied voltage is $U=220$ V.}{0.2}
+
+\parthead{Part B. Steinhart--Hart coefficients (2.0 points)}
+\noindent Since NTC thermistors have a semiconductor conduction mechanism, the dependence of the resistance $R$ of an NTC thermistor on the absolute temperature $T$ can be described implicitly by the \emph{Steinhart--Hart equation}:
+\[\frac1T=A+B\ln R+C[\ln R]^3\qquad(\text{SI}),\]
+where $A$, $B$ and $C$ are the so-called Steinhart--Hart coefficients. These coefficients depend on the material of the thermistor. Determining these coefficients for the thermistor used is the aim of this part of the problem.
+
+\qbox{B1}{Treating the values $\cfrac{1}{T_0+\tau_i}$ as experimental points and the right-hand side of the Steinhart--Hart equation as the equation of the model curve, write the system of equations that allows one to find the coefficients $A$, $B$ and $C$.}{0.6}
+\qbox{B2}{Solve this system \textbf{numerically} and obtain the Steinhart--Hart coefficients.}{1.4}
+
+\parthead{Part C. Current--voltage characteristic of an NTC thermistor (3.8 points)}
+\noindent In Part \textbf{A} we considered what thermistors with a negative TCR can be used for, and in Part \textbf{B} we found the coefficients of the Steinhart--Hart equation. In this part, based on these data, we will try to study the operation of the thermistor in the steady-state regime and construct its current--voltage characteristic (I--V curve).
+
+\qbox{C0}{\textbf{Attention!} If you have not solved Parts \textbf{A} and \textbf{B}, or do not want to use the values obtained for the Steinhart--Hart coefficients and the contact thermal conductance of the thermistor, you may use the following values:
+\[A=7.3\cdot10^{-4}\qquad B=1.30\cdot10^{-4}\qquad C=5.7\cdot10^{-6}\qquad\kappa=0.37~\frac{\text{W}}{\text{K}}\]
+If you choose the given values, state this explicitly on the answer sheet for this question. In this case your maximum score for questions \textbf{C2} and \textbf{C4} will be 10\% lower.}{}
+\qbox{C1}{Write the equation for finding the steady-state value of the resistance of an NTC thermistor to which a constant voltage $U$ is applied.}{0.2}
+\qbox{C2}{Solving this equation, obtain the dependence $R(U)$ as accurately as possible. Based on the obtained points, plot the I--V characteristic of the thermistor at small currents and voltages.}{1.5}
+\qbox{C3}{Find at what critical voltage $U_\text{cr}$ and current $I_\text{cr}$ the operating regime of the thermistor changes.}{0.3}
+
+As you may have guessed, beyond this limiting point lies an unstable branch of the I--V characteristic, which continues up to the melting point of the thermistor, $T_\text{max}=1380~^\circ$C.
+
+\qbox{C4}{Find as accurately as possible the dependence $R(U)$ on the branch of the I--V characteristic from the critical point found in the previous question up to the melting point of the thermistor, and plot it on the graph.}{1.5}
+\qbox{C5}{Find the coordinates $(U_\text{m},I_\text{m})$ of the melting point of the thermistor on the I--V characteristic.}{0.3}
+
+\newpage
+\parthead{Appendix}
+\vspace{10pt}
+\centerline{\includegraphics[width=496pt]{figs/f2.png}}
+\vspace{6pt}
+\centerline{The original graph in maximum resolution is given in the materials for the problem.}
+
+\end{document}

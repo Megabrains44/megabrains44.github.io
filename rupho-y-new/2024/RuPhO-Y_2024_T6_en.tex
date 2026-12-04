@@ -1,0 +1,288 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\newcommand{\abscap}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north,inner sep=0pt,font=\fontsize{10}{12}\selectfont] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\parskip}{5.6pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}\let\oldvec\vec\renewcommand{\vec}[1]{{\vphantom{#1}\smash{\oldvec{#1}}}}\emergencystretch=12pt
+
+\vspace*{-23.2pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Anti-Reflection Coating of Optics}
+\end{center}
+\vspace{4.5pt}
+
+Anti-reflection coating (``optical blooming'') is a technology for treating the surfaces of lenses, prisms and other optical components in order to reduce the reflection of light from optical surfaces bordering on air. This makes it possible to increase the light transmission of an optical system and to raise the image contrast by reducing interfering stray reflections in the optical system.
+
+Most optical systems in use, for example the objectives of photo and video cameras, consist of many lenses, and the reflection from each glass--air interface reduces the useful light flux passing through. Without anti-reflection methods, the drop in the intensity of the transmitted light in a multi-lens system can reach several tens of percent. Therefore all modern objectives use coated (anti-reflection) optics.
+
+This problem is devoted to the theoretical foundations of anti-reflection coating of optics.
+
+\par\vspace{-5.90pt}\parthead{Part A. Fresnel formulas (3.2 points)}
+\noindent Let a plane electromagnetic wave with wave vector $\vec k$ and electric field strength $\vec E_0$ be incident from medium 1 on the interface between media 1 and 2 at an angle $\theta$ to the normal. The refractive indices of media 1 and 2 are $n_1$ and $n_2$ respectively.
+
+When the electromagnetic wave reaches the interface, it is partially reflected from medium 2 and partially passes into it. Throughout the problem the index $r$ refers to the reflected wave and the index $t$ to the wave transmitted into medium 2; accordingly, the electric field strengths in the reflected and transmitted waves are denoted $\vec E_r$ and $\vec E_t$ respectively, the wave vectors of the reflected and transmitted waves are denoted $\vec k_r$ and $\vec k_t$ respectively, and the angles of reflection and refraction are denoted $\theta_r$ and $\theta_t$ respectively.
+
+An electromagnetic wave can be represented as a superposition of two waves: an $s$-polarized one and a $p$-polarized one. In the case of an $s$-polarized wave the electric field vectors are perpendicular to the plane containing the normal vector to the surface and the wave vector of the incident wave. In the case of a $p$-polarized wave the electric field vectors lie in the plane containing the normal vector to the surface and the wave vector of the incident wave.
+
+The positive directions of the vectors $\vec E_0$, $\vec E_r$ and $\vec E_t$ at point $O$, corresponding to the incident, reflected and transmitted waves respectively, are shown in Fig.\,1 for the $s$-polarized wave and in Fig.\,2 for the $p$-polarized wave.
+
+\absfig{88pt}{462pt}{\includegraphics{figs/f1.pdf}}\absfig{372pt}{462pt}{\includegraphics{figs/f2.pdf}}%
+\abscap{157.3pt}{608.4pt}{Fig.\,1. $s$-polarization}\abscap{440.8pt}{608.4pt}{Fig.\,2. $p$-polarization}%
+\vspace{170pt}
+
+Within this problem consider all media to be non-magnetic ($\mu\approx1$) and all waves to be monochromatic. Also assume that there are no external currents and no free charges at the interface.
+
+To describe the electric field strengths, we switch to complex amplitudes. From now on, take the directions of the electric field strengths to be those shown in the figure, and write the electric field strengths in the following form:
+\[
+E_{\text{inc}}=\mathrm{Re}\left(E_0e^{i(\omega t-\vec k\vec r)}\right)\qquad E_{\text{refl}}=\mathrm{Re}\left(E_re^{i(\omega t-\vec k_r\vec r)}\right)\qquad E_{\text{trans}}=\mathrm{Re}\left(E_te^{i(\omega t-\vec k_t\vec r)}\right).
+\]
+\noindent Here $E_0$, $E_r$ and $E_t$ are the complex amplitudes of the electric field strengths of the incident, reflected and transmitted waves respectively at point $O$, from which the radius vector $\vec r$ is measured.
+
+\newpage
+
+We also introduce the complex amplitude reflection and transmission coefficients $r$ and $t$ respectively. They are defined by the following expressions:
+\[
+r=\frac{E_r}{E_0}\qquad t=\frac{E_t}{E_0}.
+\]
+
+\par\vspace{10.20pt}\qbox{A1}{Let a plane electromagnetic wave with electric field amplitude $E$ propagate in a substance with refractive index $n$. Express the amplitude $H$ of the magnetic field oscillations in this wave in terms of $E$, $n$, and the magnetic and electric constants $\mu_0$ and $\varepsilon_0$ respectively.}{0.3}
+
+Let us return to the waves reflected from and transmitted through the interface between media 1 and 2.
+
+\par\vspace{4.70pt}\qbox{A2}{Which 4 boundary conditions on the electric and magnetic fields hold at the interface between the media? Write them on the answer sheets in any form convenient for you.}{0.4}
+
+\par\vspace{0.30pt}\qbox{A3}{All boundary conditions that hold at the interface between two media must be satisfied at each of its points at any moment of time. Based on this, prove the following equalities:
+\[
+\omega_r=\omega_t=\omega\qquad\theta_r=\theta\qquad n_2\sin\theta_t=n_1\sin\theta.
+\]\vspace{-14pt}}{0.4}
+
+\par\vspace{0.10pt}\qbox{A4}{Obtain expressions for the complex reflection and transmission coefficients $r_s$ and $t_s$ respectively in the case of an $s$-polarized wave. Express the answers in terms of $n_1$, $n_2$, $\theta$ and $\theta_t$. The expressions for $r_s$ and $t_s$ are called the Fresnel formulas for an $s$-polarized wave.}{0.5}
+
+\par\vspace{0.80pt}\qbox{A5}{Obtain expressions for the coefficients $r_p$ and $t_p$ in the case of a $p$-polarized wave. Express the answers in terms of $n_1$, $n_2$, $\theta$ and $\theta_t$. The expressions for $r_p$ and $t_p$ are called the Fresnel formulas for a $p$-polarized wave.}{0.5}
+
+Let $\theta$ exceed the angle $\theta_{crit}$ corresponding to the angle of total internal reflection (hereafter TIR). In this case the angle $\theta_t$ is complex, while the Fresnel formulas retain their form.
+
+There exist two angles $\theta_t$ satisfying the condition $n_1\sin\theta=n_2\sin\theta_t$; however, it can be chosen uniquely by taking into account that the amplitude of the transmitted wave decays with distance from the interface.
+
+\par\vspace{7.40pt}\qbox{A6}{Determine $\cos\theta_t$. Express the answer in terms of $n_1$, $n_2$ and $\theta$.}{0.3}
+
+\par\vspace{0.40pt}\qbox{A7}{The expressions for $r_s$ and $r_p$ can be represented in the following form:
+\[
+r_s=A_se^{i\delta_p}\qquad r_p=A_pe^{i\delta_p}.
+\]
+Determine $A_s$, $A_p$, $\delta_s$ and $\delta_p$. Express the answers in terms of $n_1$, $n_2$ and $\theta$.}{0.4}
+
+Let $\delta=\delta_p-\delta_s$.
+
+\par\vspace{2.50pt}\qbox{A8}{Determine $\delta$. Express the answer as a single inverse trigonometric function of $\theta$ and $n_{21}=n_2/n_1$.}{0.4}
+
+\par\vspace{-4.90pt}\parthead{Part B. Fresnel and Mooney rhombs (1.5 points)}
+\noindent To obtain circular polarization from linear polarization, polarization devices use so-called quarter-wave plates. As a rule, these plates are made of quartz and their action is based on the effect of birefringence. However, such plates can only be used in a narrow range of wavelengths.
+
+Analogues of quarter-wave plates can be devices based on the effect of TIR. These devices make it possible to study a much wider spectrum of wavelengths, and have therefore found wide practical application. In this part of the problem you will become acquainted with two types of such devices.
+
+\newpage
+
+\noindent\absfig{405pt}{55pt}{\includegraphics{figs/f3.pdf}}\abscap{462pt}{195.6pt}{Fig.\,3. Fresnel rhomb}%
+\begin{minipage}[t]{316pt}
+\setlength{\parskip}{5.6pt}\setlength{\parindent}{15pt}
+One of the devices based on the effect of TIR is the Fresnel rhomb, whose cross-section is a parallelogram (see Fig.\,3).
+
+A linearly polarized electromagnetic wave whose wave vector $\vec k$ is perpendicular to $AB$ is incident on the face $AB$ of the Fresnel rhomb, which is perpendicular to the plane of the figure. The angle $\alpha=\angle BAD$ is chosen so that the wave undergoes two total reflections from the faces $AD$ and $BC$ of the Fresnel rhomb, due to which a phase shift equal to $\pi/2$ arises between the $p$ and $s$ polarizations.
+
+Let the Fresnel rhomb be in air with refractive index equal to unity, and be made of a material with refractive index $n=1.510$.
+\end{minipage}
+
+\par\vspace{28.40pt}\qbox{B1}{For what values of the acute angle $\alpha$ of the Fresnel rhomb will the electromagnetic wave undergo total reflection from the faces $BC$ and $AD$ of the Fresnel rhomb? Express the answer in terms of $n$ and calculate it in degrees to four significant figures.}{0.1}
+
+\par\vspace{0.10pt}\qbox{B2}{For what values of the angle $\alpha=\alpha'$ can circular polarization be obtained from linear polarization with the Fresnel rhomb? Express the answers in terms of $n$ and calculate them in degrees to four significant figures.}{0.4}
+
+\par\vspace{0.30pt}\qbox{B3}{Let a light beam be incident on the Fresnel rhomb over the whole area of the face $AB$. The angle $\alpha=\alpha'$. For what values of $BC/AB$ does the Fresnel rhomb convert the whole beam (all rays that entered the Fresnel rhomb through face $AB$ undergo two total reflections)? Calculate the answer to three significant figures.}{0.3}
+
+\noindent\absfig{320pt}{372pt}{\includegraphics{figs/f4.pdf}}\abscap{433.7pt}{519.9pt}{Fig.\,4. Mooney rhomb}%
+\begin{minipage}[t]{259.4pt}
+\setlength{\parskip}{5.6pt}\setlength{\parindent}{15pt}
+Another kind of quarter-wave plate is the Mooney rhomb (see Fig.\,4).
+
+A linearly polarized electromagnetic wave whose wave vector $\vec k$ is perpendicular to $AB$ is incident on the face $AB$ of the Mooney rhomb, which is perpendicular to the plane of the figure. The angle $\alpha=\angle ABC$ is chosen so that the wave undergoes two total reflections from the faces $BC$ and $CD$ of the Mooney rhomb, due to which a phase shift equal to $\pi/2$ arises between the $p$ and $s$ polarizations.
+
+Let the Mooney rhomb be in air with refractive index equal to unity, and be made of a material with refractive index $n=1.510$.
+\end{minipage}
+
+\par\vspace{-2.80pt}\qbox{B4}{For what values of the angle $\alpha$ of the Mooney rhomb will the electromagnetic wave undergo total reflection from the faces $BC$ and $CD$ of the Fresnel rhomb? Express the answer in terms of $n$ and calculate it in degrees to four significant figures.}{0.1}
+
+\par\vspace{0.60pt}\qbox{B5}{For what values of the angle $\alpha=\alpha'$ can circular polarization be obtained from linear polarization with the Mooney rhomb? Express the answers in terms of $n$ and calculate them in degrees to four significant figures.}{0.3}
+
+\par\vspace{0.30pt}\qbox{B6}{Let the angle $\alpha=\alpha'$. Determine the maximum possible value $\gamma$ of the ratio of the cross-sectional area of the beam incident on the face $AB$ to the area of the face $AB$, if the Mooney rhomb converts the whole beam (all rays that entered the Mooney rhomb through face $AB$ undergo two total reflections). Calculate the answer to three significant figures.}{0.3}
+
+\textbf{Note:} In all subsequent questions assume all angles of incidence to be such that the electromagnetic waves do not undergo total reflection at the interface between the media.
+
+\newpage
+
+\par\vspace{30.80pt}\parthead{Part C. Anti-reflection coating (3.6 points)}
+\noindent As you could see in the previous parts of the problem, the amplitude of the electric field strength in the reflected wave is quite comparable to the amplitude of the electric field strength in the incident wave. This leads, for example, to glass plates throwing off glare. If the glass is used for making spectacles, the glare effect is undesirable, and it turns out that it can be eliminated by applying a thin layer of another material to the surface of the lens. The material of the layer and its thickness are chosen so that the total amplitude of the wave reflected from the surface of the lens vanishes. This technology is what is called \textbf{anti-reflection coating of optics}, and the applied layer is called an \textbf{anti-reflection coating}. In this part of the problem you are to determine the possible values of the refractive index and thickness of the substance for which the total amplitude of the reflected wave vanishes.
+
+Consider media 1 and 2 with refractive indices $n_1$ and $n_2$ respectively, separated by a plane-parallel plate of thickness $d$ with refractive index $n$.
+
+Let a plane electromagnetic wave be incident on the plate from medium 1 at an angle $\theta$ to the normal. As a result of multiple reflections and refractions, a superposition of 5 electromagnetic waves is formed, shown in Fig.\,5, which correspond to 5 wave vectors.
+
+The wave vector $\vec k_1$ corresponds to the electromagnetic wave incident from medium 1 on the interface between the media with refractive indices $n_1$ and $n$; the wave vectors $\vec k_r$ and $\vec k_t$ correspond to the electromagnetic waves reflected from the plate and transmitted through it, and the wave vectors $\vec k$ and $\vec k'$ correspond to the electromagnetic waves propagating in the plate.
+
+The radius vector $\vec r$ of each of the five waves under consideration is measured from point $O$ lying on the interface between the media with refractive indices $n_1$ and $n$ (see the form in which the electric field strengths are written in Part \textbf{A}). Denote the complex amplitudes of the electric field strengths at point $O$ corresponding to the wave vectors $\vec k_1$, $\vec k$, $\vec k'$, $\vec k_r$ and $\vec k_t$ by $E_1$, $E$, $E'$, $E_r$ and $E_t$.
+
+\absfig{228pt}{380pt}{\includegraphics{figs/f5.pdf}}\abscap{299pt}{566.1pt}{Fig.\,5. Superposition of waves}%
+\vspace{217pt}
+
+We introduce the following notation:
+\begin{itemize}[leftmargin=27pt, labelsep=6pt, topsep=4pt, itemsep=4pt, parsep=0pt]
+\item $r_1$ -- the reflection coefficient of the wave with wave vector $\vec k_1$ from the interface between the media with refractive indices $n_1$ and $n$;
+\item $t_1$ -- the transmission coefficient of the wave with wave vector $\vec k_1$ through the interface between the media with refractive indices $n_1$ and $n$;
+\item $r_2$ -- the reflection coefficient of the wave with wave vector $\vec k$ from the interface between the media with refractive indices $n_2$ and $n$;
+\item $t_2$ -- the transmission coefficient of the wave with wave vector $\vec k$ through the interface between the media with refractive indices $n_2$ and $n$;
+\item $r_1'$ -- the reflection coefficient of the wave with wave vector $\vec k'$ from the interface between the media with refractive indices $n_1$ and $n$;
+\item $t_1'$ -- the transmission coefficient of the wave with wave vector $\vec k'$ through the interface between the media with refractive indices $n_1$ and $n$.
+\end{itemize}
+
+\newpage
+
+\setlength{\parskip}{3pt}
+\par\vspace{21.00pt}\qbox{C1}{Show that the following relations hold:
+\[
+r_1'=-r_1\qquad 1-r_1^2=t_1t_1'.
+\]\vspace{-14pt}}{0.3}
+
+Consider point $O$ of the interface between the media with refractive indices $n$ and $n_1$. Electromagnetic waves with electric field strengths $\vec k_1$ and $\vec k'$ converge at it, and electromagnetic waves with field strengths $\vec k_r$ and $\vec k$ diverge from it (see Fig.\,5).
+
+Each of the diverging waves can be represented as a superposition of the transmitted and reflected converging waves.
+
+\par\vspace{-1.20pt}\qbox{C2}{Express $E_r$ and $E$ in terms of $E_1$, $E'$, $r_1$, $r_1'$, $t_1$ and $t_1'$.}{0.6}
+
+Now consider point $O'$ of the interface between the media with refractive indices $n_2$ and $n$. The segment $OO'$ is perpendicular to both interfaces.
+
+The wave with wave vector $\vec k$ converges to the interface, and the waves with wave vectors $\vec k_t$ and $\vec k'$ diverge from it (see Fig.\,5).
+
+\par\vspace{0.30pt}\qbox{C3}{Reasoning similarly to question \textbf{C2}, express $E'$ and $E_t$ in terms of $E$, $r_2$ and $t_2'$, $n_1$, $n_2$, $n$, $k$, $d$ and $\theta$. Take into account that the complex amplitudes of the electric fields at point $O'$ are shifted in phase relative to the corresponding complex amplitudes at point $O$.}{0.6}
+
+\par\vspace{3.00pt}\qbox{C4}{Using the results of questions \textbf{C1--C3}, determine the reflection coefficient $r=E_r/E_1$. Express the answer in terms of $r_1$, $r_2$, $n_1$, $n$, $k$, $d$ and $\theta$.}{0.6}
+
+From here on we consider only the case of normal incidence, for which the $s$ and $p$ polarizations are effectively equivalent to each other. As a rule, the refractive index $n$ and thickness $d$ of an anti-reflection coating are determined for the case of normal incidence.
+
+Let the wavelength of the light incident from medium 1 on the interface between the media with refractive indices $n_1$ and $n$ be $\lambda_1$.
+
+\par\vspace{0.10pt}\qbox{C5}{For what value of the plate thickness $d$ can the reflection coefficient vanish? Express the answer in terms of $\lambda_1$, $n_1$ and $n$.}{0.7}
+
+\par\vspace{2.90pt}\qbox{C6}{For what values of the refractive index $n$ of the plate can the reflection coefficient vanish? Express the answer in terms of $n_1$ and $n_2$.}{0.8}
+
+\par\vspace{-2.90pt}\parthead{Part D. Optical tweezers (1.7 points)}
+\noindent\absfig{330pt}{525pt}{\includegraphics{figs/f6.pdf}}%
+\begin{minipage}[t]{273.5pt}
+\setlength{\parindent}{0pt}
+Consider a biconvex lens made of a substance with refractive index $n$ and located in air. The radius of curvature of each of the surfaces of the lens is $R$, and the radius of the lens is $r\ll R$. A parallel light beam of intensity $I_0$ is incident on the lens parallel to its principal optical axis. The speed of light in vacuum is $c$.
+\end{minipage}\par\vspace{5.6pt}
+
+As a rule, the equality of the amplitudes of the illuminance of the light field in front of the lens and immediately behind it is taken for granted; however, this is not at all so. To make the light field of the reflected wave, reflected from the spherical surface, equal to zero, the lens is covered on both sides with an anti-reflection coating. The thickness of the anti-reflection coating can be neglected compared with the thickness of the lens.
+
+\par\vspace{4.70pt}\qbox{D1}{What is the refractive index $n'$ of the anti-reflection coating? Express the answer in terms of $n$.}{0.2}
+
+\par\vspace{3.30pt}\qbox{D2}{What is the focal length $f$ of the lens? Express the answer in terms of $R$ and $n$}{0.5}
+
+\par\vspace{2.90pt}\qbox{D3}{Determine the force $F$ acting on the lens. Express the answer in terms of $I_0$, $r$, $R$, $n$ and $c$.}{1.0}
+
+\end{document}

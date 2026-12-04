@@ -1,0 +1,253 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Fields of Charged Bodies}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Ring (2.0 points)}
+\qbox{A1}{Find the electric field strength at the centre of the charged ring.}{0.20}
+At the centre of the ring the field of each charge is directed in the plane of the ring; therefore the magnitude of the field is zero by symmetry, and
+
+\qbox{A2}{Find the potential on the axis of the ring at a distance $x$ from its centre.}{0.30}
+The distance to the charges on the ring equals $\sqrt{R^2+x^2}$, whence
+
+\[\varphi=\frac{kQ}{\sqrt{R^2+x^2}}=\frac{\lambda{R}}{2{\epsilon_0}\sqrt{R^2+x^2}}\]
+
+\qbox{A3}{Find the magnitude of the field strength on the axis of the ring at a distance $x$ from its centre.}{0.30}
+The electric field vector of each of the charges makes an angle $\alpha$ with the vertical such that $\cos(\alpha)=\frac{x}{\sqrt{x^2+R^2}}$.
+
+Combining this with Coulomb's law,
+
+\[E=\frac{kQx}{(x^2+R^2)^\frac{3}{2}}=\frac{{\lambda}xR}{2{\epsilon_0}(x^2+R^2)^\frac{3}{2}}\]
+
+\qbox{A4}{For which value of $x$ is the field strength on the axis of the ring maximal? Find this maximum field strength.}{0.60}
+Let us take the derivative of the expression $\frac{x}{(x^2+R^2)^\frac{3}{2}}$ and set it equal to zero:
+
+\[\frac{1}{(x^2+R^2)^\frac{3}{2}}-\frac{3x^2}{(x^2+R^2)^\frac{5}{2}}=0\]
+
+Whence
+
+\[x=\frac{R}{\sqrt{2}}\]
+
+Substituting this value of $x$ into the expression for the electric field,
+
+\[E_{max}=\frac{\lambda}{3\sqrt{3}R\epsilon_0}\]
+
+\qbox{A5}{Find the field strength created by a disc of radius $R$, uniformly charged over its surface with charge density $\sigma$, on its axis at a distance $x$ from the centre.}{0.60}
+As is well known, the normal component of the field of a flat layer uniformly charged over its surface is
+
+\[E_n=\frac{{\sigma}\Omega}{4\pi\epsilon_0}\]
+
+where $\Omega$ is the solid angle subtended by the flat layer at the given point.
+
+The solid angle subtended by a disc at a point on its axis at a distance $x$ from the centre is
+
+\[\Omega=2{\pi}\left(1-\frac{x}{\sqrt{x^2+R^2}}\right)\]
+
+Whence
+
+\[E=\frac{\sigma}{2\epsilon_0}\left(1-\frac{x}{\sqrt{x^2+R^2}}\right)\]
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Two halves of a ring (2.0 points)}
+\qbox{B1}{Find the potential on the axis of the ring at a distance $x$ from its centre.}{0.20}
+Since the distance to all points of the ring is the same for every $x$, and the total charge of the ring is zero,
+
+\[\varphi(x)=0\]
+
+\qbox{B2}{Find the magnitude of the field strength at the centre of the ring.}{1.00}
+If we add vectorially the fields of the charges of a half-ring, then, since it is uniformly charged, the magnitude of the electric field equals the diameter of a circle whose half-perimeter equals the sum of the magnitudes of the fields of the charges,
+
+\[|E|=\frac{kQ}{R^2}\]
+
+Then the expression for the field of a half-ring is
+
+\[E=\frac{2|E|}{\pi}=\frac{2kQ}{{\pi}R^2}\]
+
+The field vector of the second half equals $E$ in magnitude and is directed opposite to the first. Thus
+
+\[E=\frac{4kQ}{{\pi}R^2}=\frac{\lambda}{{\pi}R\epsilon_0}\]
+
+\qbox{B3}{Find the magnitude of the field strength on the axis of the ring at a distance $x$ from its centre.}{0.80}
+Let us use the result of the previous question. Since the potential on the axis of the ring is zero, the projection of the total field onto the direction of the axis is zero. Then from the previous field we find the expression for the electric field:
+
+\[E=\frac{4kQR}{{\pi}(R^2+x^2)^\frac{3}{2}}=\frac{\lambda{R}^2}{{\pi}(R^2+x^2)^\frac{3}{2}}\]
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Cylinder (6 points)}
+\qbox{C1}{What is the magnitude of the electric field strength at a distance $r < R$ from the axis of the cylinder?}{0.30}
+By symmetry the field can only be directed perpendicular to the axis of the cylinder. From Gauss's theorem for a cylindrical surface of radius $r$ and some length $L$, whose axis coincides with the axis of the original cylinder, it follows that the flux of the electric field is zero. Since at equal distances from the axis of the cylinder the field has the same magnitude, the flux is given by
+
+\[\Phi=2{\pi}rLE=0\]
+
+whence for all values of $r$
+
+\[E=0\]
+
+\qbox{C2}{Find the magnitude of the field strength at the centre $O$ of the base of the cylinder.}{2.00}
+Consider a displacement by a small amount $dx$ along the axis of the cylinder. From the definition of the potential,
+
+\[E_x=-\frac{d\varphi}{dx}\]
+
+Let us find the change in potential. After the displacement, the positions of the point and the cylinder coincide up to a ring of thickness $dx$, which has moved from the base to infinity. Therefore the change in potential is
+
+\[d\varphi=-\frac{2k{\pi}R{\sigma}dx}{R}=-2k{\pi}{\sigma}dx\]
+
+Whence
+
+\[E_x=2k{\pi}{\sigma}=\frac{\sigma}{2\epsilon_0}\]
+
+\qbox{C3}{Consider a point $A$ in the base of the cylinder at a distance $r < R$ from point $O$. Find the projection of the electric field vector onto the line $OA$.}{0.70}
+In question $A1$ it was shown that inside an infinite cylinder the field vanishes. Let us complete the semi-infinite cylinder to an infinite one and consider the field in its base.
+
+The fields of the original and the added semi-infinite cylinders are symmetric with respect to the base. Therefore the total field can vanish only if each of the components is perpendicular to the base. Thus
+
+\[E_{OA}=0\]
+
+\qbox{C4}{For the semi-infinite cylinder under consideration, find the magnitude of the electric field strength at the point $A$ at a distance $r=0.9R$ from point $O$.}{3.00}
+In question $A3$ it was proved that at any point of the base the field is perpendicular to it. To determine its magnitude at each point, we use the circulation theorem for the electrostatic field. We choose a rectangular contour passing through point $O$ and an arbitrary point $A$ of the base, such that its other side satisfies $h\ll{OA}$.
+
+Then the circulation $\Gamma$ can be represented in the form
+
+\[\Gamma=\left(E_{O}-E_{A}\right)h+\Gamma_{OA}\]
+
+where $\Gamma_{OA}$ is the part of the circulation along the direction $OA$.
+
+Let us find the radial component of the field at a height $h$ above the base of the cylinder. Since in the base the field is perpendicular to it, for a small displacement from it the radial component of the field is equivalent to the field of a ring of thickness $dh$ with surface charge density $-\sigma$. Thus
+
+\[\Gamma_{AB}=k{\sigma}hS_{AB}\]
+
+where $S_{AB}$ is the area under the graph of $y(x)$ from $0$ to $x=0.9$. Since the total circulation is zero,
+
+\[E_A=E_O+k{\sigma}S_{AB}\]
+
+Or
+
+\[E_A=\frac{\sigma}{2\epsilon_0}\left(1+\frac{S_{AB}}{2\pi}\right)=0.72\frac{\sigma}{\epsilon_0}\]
+
+where
+
+\[S_{AB}=2.8\pm0.1\]
+
+\textbf{Second method}
+
+This method requires numerical integration (which calculators of the Casio fx-991 type can do). When numerical integration is done by hand (on calculators of the Casio fx-82 type), a considerable error may arise because of the divergence of the integral near 1.
+
+Consider the field created by a semi-infinite thread with linear charge density $\lambda$ at a distance $x$ from its end (in the plane perpendicular to the thread and passing through its end). In particular, we are interested only in the component of the field parallel to the thread, $E_{\parallel}$. This quantity can be obtained immediately using the method of virtual displacements, or one can divide the thread into infinitesimal segments of length $dh$ and integrate over the range $h\in [0,\infty)$:
+
+\[E_{\parallel}=\int_0^{\infty}\frac{h}{\sqrt{x^2+h^2}}\cdot\frac{k\lambda dh}{x^2+h^2}=k\lambda\cdot \frac{-1}{\sqrt{x^2+h^2}}\Biggr|_{h=0}^{h=\infty}=\frac{k\lambda}{x}\]
+
+Returning to the original problem, we can divide the whole semi-infinite cylinder into semi-infinite rectangles of width $Rd\alpha$ (essentially semi-infinite threads). Each thread is specified by the angle $\alpha$ between the direction from the centre to it and the segment $OA$. By the law of cosines, the distance between the end of the thread and point $A$ equals $x(\alpha)=\sqrt{R^2+r^2-2rR\cos{\alpha}}$. Each thread creates a field perpendicular to the base, calculated by the formula for $E_{\parallel}$ with $\lambda=\sigma Rd\alpha$. The total field at point $A$ for $r=0.9R$ is found by integration:
+
+\[E=\int_0^{2\pi}\frac{k\sigma Rd\alpha}{\sqrt{R^2+r^2-2rR\cos{\alpha}}}=k\sigma \int_0^{2\pi}\frac{1}{\sqrt{1.81-1.8\cos{\alpha}}}d\alpha\]
+
+Unfortunately, the integral cannot be expressed in elementary functions; however, it can be evaluated numerically, which gives the answer:
+
+\ans{\[E = 9.122k\sigma=0.7259\frac{\sigma}{\epsilon_0}\]}
+
+\end{document}

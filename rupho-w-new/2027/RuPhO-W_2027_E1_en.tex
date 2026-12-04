@@ -1,0 +1,191 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{5pt}\setlength{\belowdisplayshortskip}{5pt}
+\setlist[enumerate]{leftmargin=27pt, labelsep=6pt, topsep=4pt, itemsep=1.5pt, parsep=0pt}
+\setlist[itemize]{leftmargin=22pt, labelsep=6pt, topsep=4pt, itemsep=3pt, parsep=0pt}
+
+\vspace*{-22.4pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Braking in Sand}
+\end{center}
+\vspace{8pt}
+
+This experiment is a shortened version of the experiment proposed at IPhO 2025 in Paris. It is devoted to the study of the stopping distance of a ball in sand.
+
+\par\vspace{17.10pt}\parthead{Equipment}
+\noindent\absfig{51pt}{178pt}{\includegraphics[width=496pt]{figs/f1.jpg}}\par
+\vspace*{218pt}
+\begin{enumerate}
+\item Aluminium channel 1 m long
+\item Bucket of sand
+\item Stand with clamp and boss
+\item Stopwatch
+\item Case
+\item Tape measure
+\item Insulating tape
+\item 20 cm metal ruler (for levelling the sand and taking measurements)
+\item Scissors
+\item Plastic spoon
+\item Steel ball of mass $m=(0.89\pm0.01)$ g
+\item A3 sheet (underlay for the case)
+\end{enumerate}
+
+\vspace{6pt}
+\textbf{Read the following notes carefully! Failure to comply with them may make the experiment impossible or lead to DISQUALIFICATION!}
+\begin{itemize}
+\item \textbf{The channel bends easily, which irreparably affects the measurements. An attempt to damage the channel deliberately will lead to disqualification!}
+\item \textbf{It is forbidden to make any non-removable marks on the channel! Use only pieces of insulating tape for marking.}
+\item \textbf{Limit the region of motion of the ball so that it does not fall on the floor or roll off the workplace. If the ball does roll away, DO NOT GET UP from your workplace, but call the invigilator. If the ball rolls into a hard-to-reach place, a new one will NOT be issued!}
+\item \textbf{Work with the sand only on the A3 sheet!}
+\end{itemize}
+
+\newpage
+\noindent Assemble the setup as shown in the figure below. One end of the channel must be fixed in the clamp of the stand, and the other must be in the case. Set the channel so that its profile is symmetric about a vertical plane. The case must stand on the underlay. The angle $\theta$ must be $5^\circ$ with an error of no more than $10\%$. Fill the case with sand and prepare a uniform layer, carefully levelling the surface with the ruler.
+
+\noindent\absfig{105pt}{125pt}{\includegraphics[width=375pt]{figs/f2.png}}\par
+\vspace*{110pt}
+\centerline{Setup for the measurements}
+
+\vspace{10pt}
+\textbf{IMPORTANT!}
+\begin{itemize}
+\item \textbf{The angle $\theta$ must remain constant throughout the experiment!}
+\item \textbf{Avoid compacting the sand! Before each run, stir the sand, add more (if necessary) and level the surface again. Blow sand off the ball and the channel so that it does not affect the rolling.}
+\end{itemize}
+
+\par\vspace{18.30pt}\parthead{Part A. Acceleration of free fall (2.5 points)}
+\noindent Assume that the ball rolls along the channel without slipping. Neglect energy losses.
+
+If you do not plan to combine this part with Part \textbf{B}, you need not fill the case with sand.
+
+\par\vspace{22.30pt}\qbox{A0}{Write your value of the angle $\theta$ in the answer sheets. Write down all direct measurements, including those used to determine your value of the angle $\theta$.}{0.2}
+\par\vspace{0.30pt}\qbox{A1}{Measure the dependence of the rolling time $t$ of the ball on the distance $\ell$ it travels along the profile (at least 3 repetitions for at least 5 values of $\ell$).\newline
+Linearise the dependence obtained so as to minimise a possible systematic error in the time measurement.}{1.3}
+\par\vspace{12.30pt}\qbox{A2}{Plot the graph of the linearised dependence obtained.\newline
+Determine the acceleration of free fall $g$. Estimate the uncertainty.\newline
+\emph{Note.} The kinetic energy of a ball rolling with speed $v$ along a right-angled V-shaped channel is
+\[K=\frac{9}{10}mv^2,\]
+where $m$ is the mass of the ball.}{1.0}
+
+\newpage
+\vspace*{-17.5pt}\parthead{Part B. Getting stuck in sand (5 points)}
+\noindent When the ball enters the sand, it starts to slow down under the action of the friction force $F_\text{fr}$. There are two possible theoretical models to describe it:
+\begin{enumerate}
+\item \textbf{Model No.\,1. Dry friction:} as between two solid bodies in relative motion, the sand exerts a constant resistance force on the ball, $F_\text{fr}=-\mu_\text{eff}mg$, where $\mu_\text{eff}$ is the effective coefficient of friction for the contact of the ball with sand, and $m$ is the mass of the ball.
+\item \textbf{Model No.\,2. Viscous friction:} the resistance force depends linearly on the speed of the ball, $F_\text{fr}=-kv$, where $k$ is some coefficient and $v$ is the translational speed.
+\end{enumerate}
+
+\vspace{4pt}
+In this part you need to establish which model better describes the braking of the ball.
+
+When moving in sand, consider the ball to be a point mass. Since the inclination angle of the profile is extremely small, you may neglect energy losses on impact with the sand.
+
+\par\vspace{10.80pt}\qbox{B1}{Measure the dependence of the stopping distance $L$ of the ball on the distance $\ell$ it travels along the profile (at least 5 values of $\ell$ and at least 3 repetitions for each value of $\ell$).}{3.0}
+\par\vspace{0.70pt}\qbox{B2}{Linearise the dependences for both models and plot the linearised graphs. By analysing the graphs, choose the model that better describes the dependence obtained.}{1.5}
+\par\vspace{0.70pt}\qbox{B3}{Based on the chosen model, calculate the value of the coefficient $\mu_\text{eff}$ or $k$. Estimate the uncertainty.}{0.5}
+
+\vspace{6pt}
+\centerline{\textbf{At the end of the experiment carefully pour the sand from the case and the tray back into the bucket.}}
+
+\end{document}

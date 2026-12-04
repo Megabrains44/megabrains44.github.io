@@ -1652,6 +1652,46 @@ window.ruphoData = {
   "rupho-x-new": {
     "2023": [
       {
+        "key": "E1",
+        "label": "E1",
+        "problem": "rupho-x-new/2023/RuPhO-X_2023_E1_en.pdf",
+        "solution": "rupho-x-new/2023/RuPhO-X_2023_E1_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2023/RuPhO-X_2023_E1_en.tex",
+        "solution_tex": "rupho-x-new/2023/RuPhO-X_2023_E1_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "E2",
+        "label": "E2",
+        "problem": "rupho-x-new/2023/RuPhO-X_2023_E2_en.pdf",
+        "solution": "rupho-x-new/2023/RuPhO-X_2023_E2_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2023/RuPhO-X_2023_E2_en.tex",
+        "solution_tex": "rupho-x-new/2023/RuPhO-X_2023_E2_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "E3",
+        "label": "E3",
+        "problem": "rupho-x-new/2023/RuPhO-X_2023_E3_en.pdf",
+        "solution": "rupho-x-new/2023/RuPhO-X_2023_E3_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2023/RuPhO-X_2023_E3_en.tex",
+        "solution_tex": "rupho-x-new/2023/RuPhO-X_2023_E3_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "PE",
+        "label": "PE",
+        "problem": "rupho-x-new/2023/RuPhO-X_2023_PE_en.pdf",
+        "solution": "rupho-x-new/2023/RuPhO-X_2023_PE_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2023/RuPhO-X_2023_PE_en.tex",
+        "solution_tex": "rupho-x-new/2023/RuPhO-X_2023_PE_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
         "key": "T1",
         "label": "T1",
         "problem": "rupho-x-new/2023/RuPhO-X_2023_T1_en.pdf",
@@ -1668,6 +1708,46 @@ window.ruphoData = {
         "solution": "rupho-x-new/2023/RuPhO-X_2023_T2_solution_en.pdf",
         "problem_tex": "rupho-x-new/2023/RuPhO-X_2023_T2_en.tex",
         "solution_tex": "rupho-x-new/2023/RuPhO-X_2023_T2_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T3",
+        "label": "T3",
+        "problem": "rupho-x-new/2023/RuPhO-X_2023_T3_en.pdf",
+        "solution": "rupho-x-new/2023/RuPhO-X_2023_T3_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2023/RuPhO-X_2023_T3_en.tex",
+        "solution_tex": "rupho-x-new/2023/RuPhO-X_2023_T3_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T4",
+        "label": "T4",
+        "problem": "rupho-x-new/2023/RuPhO-X_2023_T4_en.pdf",
+        "solution": "rupho-x-new/2023/RuPhO-X_2023_T4_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2023/RuPhO-X_2023_T4_en.tex",
+        "solution_tex": "rupho-x-new/2023/RuPhO-X_2023_T4_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T5",
+        "label": "T5",
+        "problem": "rupho-x-new/2023/RuPhO-X_2023_T5_en.pdf",
+        "solution": "rupho-x-new/2023/RuPhO-X_2023_T5_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2023/RuPhO-X_2023_T5_en.tex",
+        "solution_tex": "rupho-x-new/2023/RuPhO-X_2023_T5_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T6",
+        "label": "T6",
+        "problem": "rupho-x-new/2023/RuPhO-X_2023_T6_en.pdf",
+        "solution": "rupho-x-new/2023/RuPhO-X_2023_T6_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2023/RuPhO-X_2023_T6_en.tex",
+        "solution_tex": "rupho-x-new/2023/RuPhO-X_2023_T6_solution_en.tex",
         "figures": null,
         "answer_sheet": null
       }
@@ -1950,6 +2030,110 @@ window.ruphoData = {
     ]
   },
   "rupho-y-new": {
+    "2023": [
+      {
+        "key": "T1",
+        "label": "T1",
+        "problem": "rupho-y-new/2023/RuPhO-Y_2023_T1_en.pdf",
+        "solution": "rupho-y-new/2023/RuPhO-Y_2023_T1_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2023/RuPhO-Y_2023_T1_en.tex",
+        "solution_tex": "rupho-y-new/2023/RuPhO-Y_2023_T1_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      }
+    ],
+    "2024": [
+      {
+        "key": "E1",
+        "label": "E1",
+        "problem": "rupho-y-new/2024/RuPhO-Y_2024_E1_en.pdf",
+        "solution": "rupho-y-new/2024/RuPhO-Y_2024_E1_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2024/RuPhO-Y_2024_E1_en.tex",
+        "solution_tex": "rupho-y-new/2024/RuPhO-Y_2024_E1_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "E2",
+        "label": "E2",
+        "problem": "rupho-y-new/2024/RuPhO-Y_2024_E2_en.pdf",
+        "solution": "rupho-y-new/2024/RuPhO-Y_2024_E2_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2024/RuPhO-Y_2024_E2_en.tex",
+        "solution_tex": "rupho-y-new/2024/RuPhO-Y_2024_E2_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "PE",
+        "label": "PE",
+        "problem": "rupho-y-new/2024/RuPhO-Y_2024_PE_en.pdf",
+        "solution": "rupho-y-new/2024/RuPhO-Y_2024_PE_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2024/RuPhO-Y_2024_PE_en.tex",
+        "solution_tex": "rupho-y-new/2024/RuPhO-Y_2024_PE_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T1",
+        "label": "T1",
+        "problem": "rupho-y-new/2024/RuPhO-Y_2024_T1_en.pdf",
+        "solution": "rupho-y-new/2024/RuPhO-Y_2024_T1_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2024/RuPhO-Y_2024_T1_en.tex",
+        "solution_tex": "rupho-y-new/2024/RuPhO-Y_2024_T1_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T2",
+        "label": "T2",
+        "problem": "rupho-y-new/2024/RuPhO-Y_2024_T2_en.pdf",
+        "solution": "rupho-y-new/2024/RuPhO-Y_2024_T2_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2024/RuPhO-Y_2024_T2_en.tex",
+        "solution_tex": "rupho-y-new/2024/RuPhO-Y_2024_T2_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T3",
+        "label": "T3",
+        "problem": "rupho-y-new/2024/RuPhO-Y_2024_T3_en.pdf",
+        "solution": "rupho-y-new/2024/RuPhO-Y_2024_T3_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2024/RuPhO-Y_2024_T3_en.tex",
+        "solution_tex": "rupho-y-new/2024/RuPhO-Y_2024_T3_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T4",
+        "label": "T4",
+        "problem": "rupho-y-new/2024/RuPhO-Y_2024_T4_en.pdf",
+        "solution": "rupho-y-new/2024/RuPhO-Y_2024_T4_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2024/RuPhO-Y_2024_T4_en.tex",
+        "solution_tex": "rupho-y-new/2024/RuPhO-Y_2024_T4_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T5",
+        "label": "T5",
+        "problem": "rupho-y-new/2024/RuPhO-Y_2024_T5_en.pdf",
+        "solution": "rupho-y-new/2024/RuPhO-Y_2024_T5_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2024/RuPhO-Y_2024_T5_en.tex",
+        "solution_tex": "rupho-y-new/2024/RuPhO-Y_2024_T5_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T6",
+        "label": "T6",
+        "problem": "rupho-y-new/2024/RuPhO-Y_2024_T6_en.pdf",
+        "solution": "rupho-y-new/2024/RuPhO-Y_2024_T6_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2024/RuPhO-Y_2024_T6_en.tex",
+        "solution_tex": "rupho-y-new/2024/RuPhO-Y_2024_T6_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      }
+    ],
     "2025": [
       {
         "key": "T1",

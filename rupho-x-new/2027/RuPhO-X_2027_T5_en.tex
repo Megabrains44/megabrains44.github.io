@@ -1,0 +1,212 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\abovedisplayshortskip}{5pt}\setlength{\belowdisplayshortskip}{5pt}
+
+\vspace*{-22.4pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Thermodynamics of Melting}
+\end{center}
+\vspace{-4pt}
+
+The theory of the thermodynamic properties of liquids is considerably more complicated than the theory of gases or solids. In the case of gases one may assume with reasonable accuracy that individual molecules interact weakly with each other. In solids the atoms form a crystal lattice, and their deviations from the equilibrium positions are much smaller than the lattice size. In both cases the problem has a small parameter. In the case of liquids neither assumption holds. The atoms of a liquid are close to each other, and their interaction energy is not small. At the same time they have no definite equilibrium positions; from time to time the molecules can jump a large distance from their initial position. Therefore Landau believed that a general theory of liquids is impossible.
+
+However, in some cases one can use an analogy between liquids and solids and describe their properties in a similar way. Such an approximation is quite reasonable at parameters close to the melting point of the substance. In particular, one may assume that the heat capacity at constant volume changes little on melting. This model describes some liquids rather well and works poorly for others. For example, the heat capacity of water changes by a factor of about 2 on melting. Using such model approximations makes it possible to find the dependence of the melting temperature on pressure, expressing it in terms of the parameters of the liquid and solid phases, such as the densities, the coefficients of thermal expansion and the compressibilities at constant temperature.
+
+In this problem the function $P(T)$ gives the pressure at which melting occurs at the temperature $T$. Everywhere we consider a certain fixed mass of a substance, which we consider homogeneous. Its state in each of the phases is completely determined by two of the three quantities: the pressure $P$, the temperature $T$ and the volume $V$. Quantities referring to the liquid phase are denoted by the subscript $l$. Quantities referring to the solid phase are denoted by the subscript $s$.
+
+The volume coefficient of thermal expansion is the quantity
+\[\alpha=\frac1V\left(\frac{\partial V}{\partial T}\right)_P.\]
+\noindent The subscript $P$ of the derivative means that the pressure $P$ is held constant.
+
+The bulk modulus is the quantity
+\[B=-V\left(\frac{\partial P}{\partial V}\right)_T.\]
+\noindent The subscript $T$ means that the temperature $T$ is held constant (i.e.\ the modulus $B$ is isothermal).
+
+Everywhere in the problem $\Delta x$ denotes a small change of the corresponding quantity $x$. If some quantity $f(P,T)$ depends on two variables, in this case the pressure and the temperature, its small increment can be written as
+\[\Delta f=\left(\frac{\partial f}{\partial P}\right)_T\Delta P+\left(\frac{\partial f}{\partial T}\right)_P\Delta T.\]
+
+When partial derivatives are calculated with the same variable held fixed, identities of the type
+\[\left(\frac{\partial P}{\partial V}\right)_T=\frac{1}{(\partial V/\partial P)_T},\]
+\noindent hold, i.e.\ the derivatives can be ``inverted''.
+
+\par\vspace{27.80pt}\parthead{Part A. Relation between $C_V$ and $C_P$ (3 points)}
+\noindent In this part you will be able to obtain the relation between the heat capacities at constant volume and at constant pressure for an arbitrary substance. This relation will be useful for the subsequent derivation of the equation of the melting curve. \textbf{In the following parts you may use them without proof.}
+
+We characterise the state of the substance by its pressure $P$ and temperature $T$. Then for an infinitesimal change of the parameters the heat supplied to the substance can be written as
+\[\Delta Q=C_P\Delta T+f\Delta P,\]
+\noindent where $f$ is some function. Let us determine it. To do this, consider an infinitesimal Carnot cycle between the isotherms with temperatures $T$ and $T+\Delta T$. One may assume that on the $PV$ diagram the cycle is, to good accuracy, a parallelogram.
+
+\newpage
+\par\vspace{9.00pt}\qbox{A1}{Express the work in such a cycle in terms of the change of volume on the isotherm $\Delta V$, $\Delta T$ and the derivative $(\partial P/\partial T)_V$.}{0.4}
+\par\vspace{-11.50pt}\qbox{A2}{Using the formula for the efficiency of the Carnot cycle, express the function $f$ in terms of $T$ and the derivatives $(\partial P/\partial T)_V$, $(\partial P/\partial V)_T$.}{0.4}
+
+Consider some function of two variables $z(x,y)$. The condition that $z$ is constant gives an equation relating $x$ and $y$, from which in principle the dependence $y(x)$ can be found. The derivative of $y$ in this case is naturally denoted $(\partial y/\partial x)_z$. This derivative can be expressed in terms of the partial derivatives of $z$ with respect to $x$ and $y$. To do this we use the fact that
+\[\Delta z=\left(\frac{\partial z}{\partial x}\right)_y\Delta x+\left(\frac{\partial z}{\partial y}\right)_x\Delta y=0,\]
+whence
+\[\frac{\Delta y}{\Delta x}=-\frac{(\partial z/\partial x)_y}{(\partial z/\partial y)_x}=\left(\frac{\partial y}{\partial x}\right)_z.\]
+Note that an additional minus sign has appeared in this transformation. This formula can be applied to the functions $P(V,T)$ and $V(P,T)$.
+
+\par\vspace{6.30pt}\qbox{A3}{Transform the derivatives entering $f$ and show that it can be written as $f=-\alpha VT$.\newline
+\textbf{From now on this equality may be used without proof.}}{0.4}
+\par\vspace{0.10pt}\qbox{A4}{Now consider an infinitesimal increase of the temperature of the substance occurring at constant volume. Using the condition of constant volume, express $\Delta P$ in terms of $\Delta T$, $V$, $\alpha$ and $B$.}{0.3}
+\par\vspace{0.50pt}\qbox{A5}{Using the results of the previous questions, prove that the difference of the heat capacities has the form
+\[C_P-C_V=TVB\alpha^2.\]
+\textbf{From now on this formula may be used without proof.}}{0.6}
+\par\vspace{8.90pt}\qbox{A6}{Consider $\nu$ moles of a non-ideal gas described by the equation of state
+\[\left(P+\frac{a\nu^2}{V^2}\right)V=\nu RT.\]
+Here $a$ is some constant and $R$ is the universal gas constant. Find for it the difference $C_P-C_V$; express the answer in terms of $T$, $V$, $\nu$, $a$ and $R$.}{0.9}
+
+\par\vspace{18.50pt}\parthead{Part B. Equation of the melting curve (3.5 points)}
+\noindent Let us turn to the study of the phase equilibrium curve $P(T)$ for melting. If some function $f(T)$ is defined on this curve (for example, the specific heat of fusion $q(T)$), then it depends on only one variable instead of two.
+
+Suppose we want to study how some function $f$, for example the volume or the entropy, changes precisely along this curve. On shifting along the curve by some temperature $\Delta T$, the change of such a function is related both to the change of the temperature and to the fact that the pressure also changes. Then its increment can be written as
+\[\Delta f=\left(\frac{\partial f}{\partial T}\right)_P\Delta T+\left(\frac{\partial f}{\partial P}\right)_T\Delta P=\left(\frac{\partial f}{\partial T}\right)_P\Delta T+\left(\frac{\partial f}{\partial P}\right)_T\frac{\mathrm dP}{\mathrm dT}\Delta T.\]
+Hence the derivative of the function with respect to temperature along the phase equilibrium curve has the form
+\[\frac{\mathrm df}{\mathrm dT}=\left(\frac{\partial f}{\partial T}\right)_P+\left(\frac{\partial f}{\partial P}\right)_T\frac{\mathrm dP}{\mathrm dT}.\]
+
+\newpage
+\noindent In this part we shall obtain a differential equation for $P(T)$ convenient for analysis.
+
+\par\vspace{2.80pt}\qbox{B1}{Find the derivative $\mathrm dP/\mathrm dT$; express it in terms of the volumes and entropies of the liquid and solid phases, $S_l$, $V_l$, $S_s$, $V_s$ (the Clapeyron--Clausius equation).\newline
+\emph{Note:} You may consider a small Carnot cycle one isotherm of which is in the liquid phase and the other in the solid phase.}{0.5}
+\par\vspace{0.20pt}\qbox{B2}{Express the derivative of the volume of the liquid phase along the phase equilibrium curve $\mathrm dV_l/\mathrm dT$ in terms of $V_l$, $\alpha_l$, $B_l$ and $\mathrm dP/\mathrm dT$. The similar formula for the solid phase is obtained by replacing the subscript $l$ with $s$.}{0.3}
+\par\vspace{0.70pt}\qbox{B3}{Using the relation of question \textbf{A2} and the definition of entropy, find the derivative $\mathrm dS_l/\mathrm dT$ along the phase equilibrium curve. Express the answer in terms of the heat capacity at constant pressure $C_{P,l}$, $T$, $V_l$, $\alpha_l$, $B_l$ and $\mathrm dP/\mathrm dT$. The similar formula for the solid phase is obtained by replacing the subscript $l$ with $s$.}{0.7}
+\par\vspace{0.60pt}\qbox{B4}{Write the Clapeyron--Clausius equation in the form $S_l-S_s=\ldots$\newline
+Differentiate it with respect to temperature. Show that the equation obtained can be written as
+\[\frac{\mathrm d^2P}{\mathrm dT^2}+a\frac{\mathrm dP}{\mathrm dT}+b\left(\frac{\mathrm dP}{\mathrm dT}\right)^2=\frac{C_{P,l}-C_{P,s}}{T(V_l-V_s)}=d.\]
+Express the coefficients $a$, $b$ in terms of $V_l$, $V_s$, $\alpha_l$, $\alpha_s$, $B_l$ and $B_s$.}{0.8}
+
+The equation obtained could be solved numerically to obtain the dependence $P(T)$. However, if some model approximations are used, the dependence can also be obtained analytically. We assume that the motion of atoms in a solid and in a liquid near the melting point is organised in a similar way. The heat capacity at constant volume is determined only by the dependence of the internal energy on temperature and hardly changes on melting, $C_{V,l}\approx C_{V,s}$. Using the formula for $C_P-C_V$, one can express the right-hand side of the equation in terms of $V_l$, $V_s$, $\alpha_l$, $\alpha_s$, $B_l$ and $B_s$. We also assume that these parameters do not depend on temperature. Thus we obtain an equation with constant coefficients.
+
+The equation obtained,
+\[\frac{\mathrm d^2P}{\mathrm dT^2}+a\frac{\mathrm dP}{\mathrm dT}+b\left(\frac{\mathrm dP}{\mathrm dT}\right)^2=d,\]
+\noindent also has an exact solution, but it is somewhat cumbersome. One can show that for realistic parameters of substances the solution is approximated with sufficient accuracy by a quadratic function
+\[P=P_0+\gamma_1T+\gamma_2T^2.\]
+
+\par\vspace{15.40pt}\qbox{B5}{Substitute this solution into the equation and determine the coefficients $\gamma_1$ and $\gamma_2$. Express them in terms of $a$, $b$, $d$. After the substitution you may ignore terms containing $T^2$ and higher powers of the temperature.}{0.7}
+\par\vspace{0.70pt}\qbox{B6}{Express the coefficients $\gamma_1$, $\gamma_2$ in terms of the parameters of the liquid and solid phases $V_l$, $V_s$, $\alpha_l$, $\alpha_s$, $B_l$ and $B_s$.}{0.5}
+
+The result obtained is the required formula for the phase equilibrium curve. Several rather crude approximations were used in its derivation, so one should not expect too precise an agreement with experiment. The result is interesting, however, in that it contains no arbitrary constants: all the results are expressed in terms of measurable parameters of the substances.
+
+\newpage
+\par\vspace{13.20pt}\parthead{Part C. Comparison with experiment (1.5 points)}
+\noindent The table below gives the necessary parameters of the liquid and solid phases. In fact these quantities depend noticeably on temperature, and the accuracy of the measurements at high temperatures is not very high, so they can be used only for rough estimates.
+
+\vspace{6pt}
+\begin{center}{\renewcommand{\arraystretch}{1.5}\begin{tabular}{|p{140pt}|p{140pt}|p{140pt}|}\hline
+Quantity & Liquid phase, $l$ & Solid phase, $s$\\\hline
+Density $\rho$, $10^3$ kg/m$^3$ & 7.00 & 7.30\\\hline
+$\alpha$, $10^{-5}$ K$^{-1}$ & 10.5 & 9.1\\\hline
+$B$, GPa & 48.0 & 41.0\\\hline
+\end{tabular}}\end{center}
+
+\par\vspace{2.90pt}\qbox{C1}{Using the parameters given in the table, find the values of the parameters $\gamma_1$, $\gamma_2$.}{0.6}
+
+\noindent\absfig{48pt}{268pt}{\includegraphics[width=504pt]{figs/f1.png}}\par
+\vspace*{329pt}
+\centerline{Dependence of the pressure $P$ on the temperature $T$ on the melting curve}
+
+\par\vspace{7.50pt}\qbox{C2}{The graph shows the dependence of the pressure on the melting temperature for indium. Using this graph, estimate the experimental values of the coefficients $\gamma_1$, $\gamma_2$.}{0.9}
+
+\end{document}

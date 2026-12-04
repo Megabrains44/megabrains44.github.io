@@ -1,0 +1,331 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Magnetic Trap}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Field of a dipole line (5.0 points)}
+\qbox{A1}{Measure the dependence $B(x)$. Carry out measurements at points on the $Ox$ axis over the entire range $15~\text{mm}\le x\le100~\text{mm}$. To fix the magnet on the table in a convenient position, you can use the supports of the holder and the adhesive putty. Converting the voltage into magnetic induction is not required in this question.}{2.0}
+We fix the magnet in the supports and fix them on the table with the adhesive putty. We place the sensor on the table at the height of the magnet at some distance from it. Rotating the magnet about its axis, we achieve the maximum reading of the voltmeter. This guarantees the correct orientation of the $Ox$ axis and that it passes through the sensor. We measure the dependence $U(x)$.
+
+\ans{\begin{center}{\small\renewcommand{\arraystretch}{1.1}\begin{tabular}{|c|c|c|c|c|c|}\hline
+$1/x^3$, $1/\text{m}^3$ & $\ln(x/\text{mm})$ & $x$, mm & $U$, mV & $-\ln(U/\text{mV})$ & $B$, T \\ \hline
+2.96E+05 & 2.71 & \textbf{15} & \textbf{1685} & -7.43 & 0.0539 \\ \hline
+1.25E+05 & 3.00 & \textbf{20} & \textbf{996} & -6.90 & 0.0319 \\ \hline
+6.40E+04 & 3.22 & \textbf{25} & \textbf{614} & -6.42 & 0.0196 \\ \hline
+3.70E+04 & 3.40 & \textbf{30} & \textbf{417} & -6.03 & 0.0133 \\ \hline
+2.33E+04 & 3.56 & \textbf{35} & \textbf{283.2} & -5.65 & 0.0091 \\ \hline
+1.56E+04 & 3.69 & \textbf{40} & \textbf{208.4} & -5.34 & 0.0067 \\ \hline
+1.10E+04 & 3.81 & \textbf{45} & \textbf{154.4} & -5.04 & 0.0049 \\ \hline
+8.00E+03 & 3.91 & \textbf{50} & \textbf{116.2} & -4.76 & 0.0037 \\ \hline
+6.01E+03 & 4.01 & \textbf{55} & \textbf{89.5} & -4.49 & 0.0029 \\ \hline
+4.63E+03 & 4.09 & \textbf{60} & \textbf{70.2} & -4.25 & 0.0022 \\ \hline
+3.64E+03 & 4.17 & \textbf{65} & \textbf{56.5} & -4.03 & 0.0018 \\ \hline
+2.92E+03 & 4.25 & \textbf{70} & \textbf{45.5} & -3.82 & 0.0015 \\ \hline
+2.37E+03 & 4.32 & \textbf{75} & \textbf{36.7} & -3.60 & 0.0012 \\ \hline
+1.95E+03 & 4.38 & \textbf{80} & \textbf{30.6} & -3.42 & 0.0010 \\ \hline
+1.63E+03 & 4.44 & \textbf{85} & \textbf{24.5} & -3.20 & 0.0008 \\ \hline
+1.37E+03 & 4.50 & \textbf{90} & \textbf{20.9} & -3.04 & 0.0007 \\ \hline
+1.17E+03 & 4.55 & \textbf{95} & \textbf{17.3} & -2.85 & 0.0006 \\ \hline
+1.00E+03 & 4.61 & \textbf{100} & \textbf{14.8} & -2.69 & 0.0005 \\ \hline
+\end{tabular}}\end{center}}
+
+\qbox{A2}{Write the exact formula $B(x)$ for a point magnetic dipole.}{0.6}
+The general formula $\vec B \left(\vec r \right) = \cfrac{\mu_0}{4\pi}\cfrac{3(\vec m \cdot \vec r)\vec r - \vec m r^2}{r^5}$ in the case $\vec m \upuparrows \vec r$ simplifies to $B(x)=\cfrac{\mu_0}{4\pi}\cfrac{2m}{x^3}$.
+
+\ans{$B(x)=\cfrac{\mu_0}{4\pi}\cfrac{2m}{x^3}$}
+
+\qbox{A3}{Plot the graph of $(-\ln B)$ versus $\ln x$ for the entire range of measured values. At what characteristic $x_\text{crit}$ does the character of the dependence change?}{1.0}
+\phimg[375pt]{sfigs/img2.png}
+
+The points of the graph corresponding to $x \in [15; 30]~\text{mm}$ lie well on a straight line with slope $n = 2.02 \approx 2$, and the points for $x\in [55;100]~\text{mm}$ lie on a straight line with slope $3.03 \approx 3$, as for a point dipole. The character of the dependence changes in the vicinity of $x_{crit}\approx 35~\text{mm}$.
+
+\ans{$x_{crit}\approx 35~\text{mm}$}
+
+\qbox{A4}{Using the graph plotted in question \textbf{A3}, determine the value of $n$.}{0.4}
+\ans{$n = 2.02 \approx 2$}
+
+\qbox{A5}{Plot a linearized graph in such coordinates that the magnetization $M$ of the magnet (magnetic moment per unit volume) can be determined from its slope. Calculate the numerical value of $M$.}{1.0}
+Using the sensitivity of the sensor $k = 31.25~\text{V}/\text{T}$, we calculate the values of the field $B$. We plot the graph for large $x\geq60~\text{mm}$, where the previous graph shows that the points lie well on the second straight line. According to the theoretical formula, the slope $\beta$ of the graph of $B$ versus $1/x^3$ is $\beta= \cfrac{\mu_0 m}{2\pi} = \cfrac{\mu_0 \pi R^2 L}{2\pi} = \cfrac{\mu_0 MR^2 L}{2}$. From the graph we determine $\beta=4.91 \cdot 10^{-7}$, whence $M=\cfrac{2\beta}{\mu_0 R^2 L}=7.81\cdot10^5~\text{A}/\text{m}$.
+
+\phimg[375pt]{sfigs/img3.png}
+
+\ans{$M=\cfrac{2\beta}{\mu_0 R^2 L}=7.81\cdot10^5~\text{A}/\text{m}$}
+
+\parthead{Part B. Vertical equilibrium (5.0 points)}
+\qbox{B1}{Measure the dependence $h(d)$. Give the measurement errors, taking into account that the manufacturing accuracy of each lead is $\Delta d=\pm0.05$ mm. Describe the form of the dependence $h(d)$. No graph is required.}{1.0}
+Measurements of $h$ for all four available $d$ give the same result, determined very roughly because of the large relative error: $h(d)=(2.5 \pm 0.5)~\text{mm}$. Within the measurement accuracy there is no dependence on $d$.
+
+To illustrate that $h$ does not depend on $d$, we can place several different leads one after another in the ``groove'' and make sure that they line up.
+
+\phimg[300pt]{sfigs/img4.jpg}
+
+\ans{$h(d)=(2.5 \pm 0.5)~\text{mm} \approx const$}
+
+\qbox{B2}{On the answer sheet, mark which kind of material graphite is, according to the observed effects: diamagnetic, paramagnetic or ferromagnetic. Explain your choice.}{0.5}
+The lead is magnetized in the field of the magnets and is repelled by them, tending to move to a position with a smaller value of the field $B$ of the magnets. Hence graphite is a diamagnet.
+
+\ans{Graphite is a diamagnet.}
+
+\qbox{B3}{Express the vertical force $F(y)$ acting on the magnetized lead from the magnetic field in terms of the function $B(y)$ and the quantities $\chi$, $\mu_0$, $r$ and $l$. An expression containing other quantities will not be accepted.}{1.0}
+$F = -\cfrac{dU}{dy} = -\cfrac{d \left( -\cfrac{1}{2}(\vec m \cdot \vec B) \right)}{dy} = \cfrac{1}{2} \cfrac{2}{\mu_0} \cfrac{\chi}{\chi + 2} \pi r^2 l \cdot \cfrac{d}{dy} B^2 (y)$
+
+\ans{$F(y) = \cfrac{\pi r^2l}{\mu_0} \cfrac{\chi}{\chi+2} \cdot \cfrac{d}{dy} B^2 (y)$}
+
+\qbox{B4}{Obtain the final expression for $F(u)$ in terms of the quantities $\chi,\mu_0,M,r,l,R,a,u$. An expression containing other quantities will not be accepted.}{1.0}
+We substitute into the obtained formula for $F(y)$ the explicit form of the function $ B(y) = \cfrac{\mu_0 M R^2}{a^2} \cdot \cfrac{1-u^2}{\left( 1+u^2 \right) ^2}$, where $u=\cfrac{y}{a}$. To take the derivative it is convenient to write $ \cfrac{d}{dy} B^2 (y) = \cfrac{du}{dy} \cdot \cfrac{d}{du} B^2 (u) = \cfrac{1}{R} \cdot \cfrac{d}{du} B^2 (u) = \cfrac{1}{R} \cdot \cfrac{4u(1-u^2)(3-u^2)}{(1+u^2)^5}$. We arrive at the final answer:
+
+\ans{$F(u)=-\cfrac{\chi}{\chi+2} \cfrac{\pi r^2l \mu_0 M^2R^4}{a^5} \cfrac{4u(1-u^2)(3-u^2)}{(1+u^2)^5}$}
+
+\qbox{B5}{Write how $u$ is expressed through the measured quantity $h$ and which numerical value of $u$ you will use in the calculations.}{0.5}
+\ans{$u=\cfrac{R-h}{a}=0.435$}
+
+\qbox{B6}{Calculate numerically the magnetic susceptibility of graphite $\chi$ based on the measurements of question \textbf{B1}. Estimate the error of the result by the method of bounds.}{1.0}
+In the equilibrium position of the lead (at the measured $h$) the sum of the forces along the vertical axis is zero:
+
+\[F(u)-m_0g = -\cfrac{\chi}{\chi+2} \cfrac{\pi r^2l \mu_0 M^2R^4}{a^5} \cfrac{4u(1-u^2)(3-u^2)}{(1+u^2)^5} - m_0 g = 0,\]
+
+where $m_0 = \rho \pi r^2 l$. One can see that $r$ cancels, so it is confirmed theoretically that the equilibrium position $h$, which enters this formula indirectly, does not depend on the diameter $d$ of the lead.
+
+Substituting $u=0.435$, $M=7.81\cdot10^5~\text{A}/\text{m}$ and the quantities given in the problem, we obtain a negative numerical value $\chi=-2.6\cdot 10^{-4} < 0$, which corresponds to a diamagnetic material.
+
+To estimate the error, one can use the method of bounds and substitute $h_{min} = 2.0~\text{mm}$ and $h_{max}=3.0~\text{mm}$. Taking into account the values of $\chi$ obtained for these $h$, we can write:
+
+\ans{$\chi=(-2.6\pm0.7)\cdot 10^{-4}$}
+
+\parthead{Part C. Horizontal equilibrium and horizontal oscillations. Double-humped potential (7.0 points)}
+\qbox{C1}{Measure the necessary quantities and obtain the dependence $z_0(\alpha)$ for at least 4 different values of $\alpha$. No graph is required in this question. If you find some peculiarity in the behaviour of the lead, record the corresponding $\alpha_\text{crit}$.}{1.0}
+We tilt the table by screwing one of the supporting screws. Having measured the height of the edge of the table nearest to this screw, we find the corresponding tilt of the table $\alpha=\cfrac{|h_{\alpha}-h_{\alpha=0}|}{\approx 20~\text{cm}}$. As the table is tilted, the equilibrium position of the lead gradually shifts towards the support located lower down the slope. At $\alpha_{crit}\approx0.0175~\text{rad}$ the equilibrium position disappears, the lead stops oscillating and rests with one of its ends against the support of the magnet holder.
+
+\begin{center}{\small\renewcommand{\arraystretch}{1.1}\begin{tabular}{|c|c|c|c|c|}\hline
+$h$, mm & $\alpha$ & $z_0$, mm & $2z_0$, m & $g\alpha$, m/s$^2$ \\ \hline
+\textbf{11} & 0.0000 & 0 & 0.000 & 0.000 \\ \hline
+\textbf{10} & 0.0050 & 3 & 0.006 & 0.049 \\ \hline
+\textbf{9} & 0.0100 & 5 & 0.010 & 0.098 \\ \hline
+\textbf{8} & 0.0150 & 8 & 0.016 & 0.147 \\ \hline
+\textbf{7.5} & 0.0175 & critical &  &  \\ \hline
+\end{tabular}}\end{center}
+
+\ans{$\alpha_{crit}\approx0.0175~\text{rad}$}
+
+\qbox{C2}{Estimate numerically the value of $\Delta U$ and present your reasoning.}{1.0}
+At the tilt $\alpha_{crit}$ the difference of the specific potential energies in the magnetic field between the points $z=0$ and, for example, $z_0(\alpha_{crit})$ is compensated by the difference of the specific potential energies in the gravitational field. As a result, the ``dip'' of the potential disappears, the equilibrium position no longer exists, and the lead moves to the position of minimum total potential, near the support. Thus one can estimate $\Delta U \sim g\alpha_{crit}z_0(\alpha_{crit}) = 1.4~\text{mJ}/\text{kg}$, where $z_0(\alpha_{crit}$ is the last measured equilibrium position before the lead flies off to the support.
+
+A more accurate estimate uses the value $z_{max}=14~\text{mm}$ calculated in question \textbf{C4}, the position of the ``hump'' of the potential: $\Delta U \sim g\alpha_{crit}z_{max} = 2.4~\text{mJ}/\text{kg}$.
+
+\ans{$\Delta U =2.4~\text{mJ}/\text{kg}$}
+
+\qbox{C3}{With the table strictly horizontal (check this by the equilibrium position of the lead), measure the dependence $T(l)$ of the oscillation period on the length of the lead over the widest possible range of lengths $l$. Obtain at least 10 experimental points $T(l)$. No graph is required in this question.\\
+Record the critical lengths $l_{min}$ and $l_{max}$ at which the character of the observed processes changes, and describe what happens.}{1.5}
+To increase the accuracy of determining $T$, we measure the quantity $NT$, the total time of $N$ oscillations. It is reasonable to choose $N\sim10...20$, because for $N>20$ the oscillations are practically invisible owing to viscosity, and the final oscillations are almost impossible to measure.
+
+\begin{center}{\small\renewcommand{\arraystretch}{1.1}\begin{tabular}{|c|c|c|c|c|c|}\hline
+$l^2$, m$^2$ & $l$, mm & $NT$, s & $N$ & $T$, s & $(2\pi/T)^2$, 1/s$^2$ \\ \hline
+0.000784 & \textbf{28} & \textbf{19.88} & 10 & 1.99 & 10.0 \\ \hline
+0.000729 & \textbf{27} & \textbf{21.87} & 12 & 1.82 & 11.9 \\ \hline
+0.000676 & \textbf{26} & \textbf{16.13} & 10 & 1.61 & 15.2 \\ \hline
+0.000625 & \textbf{25} & \textbf{22.16} & 15 & 1.48 & 18.1 \\ \hline
+0.000576 & \textbf{24} & \textbf{14.03} & 10 & 1.40 & 20.1 \\ \hline
+0.000529 & \textbf{23} & \textbf{20.49} & 15 & 1.37 & 21.2 \\ \hline
+0.000529 & \textbf{23} & \textbf{20.25} & 15 & 1.35 & 21.7 \\ \hline
+0.000484 & \textbf{22} & \textbf{19.57} & 15 & 1.30 & 23.2 \\ \hline
+0.000484 & \textbf{22} & \textbf{25.88} & 20 & 1.29 & 23.6 \\ \hline
+0.000441 & \textbf{21} & \textbf{19.50} & 15 & 1.30 &  \\ \hline
+0.000400 & \textbf{20} & \textbf{21.63} & 17 & 1.27 &  \\ \hline
+0.000361 & \textbf{19} & \textbf{26.00} & 20 & 1.30 &  \\ \hline
+0.000289 & \textbf{17} & \textbf{19.16} & 15 & 1.28 &  \\ \hline
+0.000256 & \textbf{16} & \textbf{19.15} & 15 & 1.28 &  \\ \hline
+0.000169 & \textbf{13} & \textbf{13.20} & 10 & 1.32 &  \\ \hline
+0.000100 & \textbf{10} & \textbf{13.00} & 10 & 1.30 &  \\ \hline
+\end{tabular}}\end{center}
+
+\ans{$l_{min} =8~\text{mm}$: the lead hangs askew or turns across the magnets.
+
+$l_{max} =28~\text{mm}$: the lead jumps out of the equilibrium position and crashes into the support of the holder.}
+
+\qbox{C4}{Estimate numerically the value of $z_{max}$ and present your reasoning.}{0.5}
+For lengths greater than $l_{max} =28~\text{mm}$ the position of stable equilibrium disappears. This happens because the ends of the lead are in regions where the potential of the magnetic field decreases very steeply, and when the lead is displaced, it becomes energetically favourable for the lead to leave the equilibrium position completely towards one of the supports.
+
+\ans{$z_{max} =\cfrac{l_{max}}{2}=14~\text{mm}$}
+
+\qbox{C5}{Based on the measurements of $z_0(\alpha)$ made in question \textbf{C1}, plot a linearized graph and determine the numerical value of $c_2$.}{1.0}
+The total potential energy due to the magnetic and gravitational fields is $U_{\text{tot}}(z) \approx c_0+c_2z^2+g\alpha z$. The correction $c_4z^4$ can be neglected here, as discussed earlier. This neglect is also justified by the linearity of the resulting linearized graph.
+
+The equilibrium position is the minimum of the total potential energy: $\cfrac{dU_{\text{tot}}}{dz} \Bigg|_{z_0} \approx 2c_2z_0 + g \alpha = 0$. For linearization one can plot $g \alpha$ versus $2z_0$; then $c_2$ is its slope.
+
+\phimg[375pt]{sfigs/img7.png}
+
+\ans{$c_2 =9.3~1/\text{s}^2$}
+
+\qbox{C6}{Write the law of conservation of energy for oscillations of a lead of length $l$ in the potential $U(z)=c_0+c_2z^2+c_4z^4$ and obtain a theoretical expression for the period $T(l)$ of small oscillations. The middle of the lead is at the point with coordinate $z=0$.}{1.0}
+Let the lead be displaced from the equilibrium position by a small distance $\Delta z$. The change of its potential energy in the magnetic field compared with the equilibrium position is
+
+\[\Delta W =
+ \rho \pi r^2 \Delta z \left(U\left(-\cfrac{l}{2}+\cfrac{\Delta z}{2}\right) - U\left(\cfrac{l}{2}+\cfrac{\Delta z}{2}\right)  \right) =\rho \pi r^2 \Delta z \cdot \left( \cfrac{dU}{dz} \Bigg|_{z=l/2} \cdot \Delta z\right)=\] 
+
+\[= \rho \pi r^2 (\Delta z)^2 \cdot (2c_2z+4c_4z^3)\Big|_{z=l/2}=\cfrac{\rho \pi r^2 l (\Delta z)^2}{2}\cdot (2c_2+c_4l^2)\].
+
+The kinetic energy of the lead is then $K=\cfrac{\rho \pi r^2 l \cdot \dot{(\Delta z)}^2}{2}$.
+
+The law of conservation of energy gives $dW+dK=0$:
+
+\[\cfrac{\rho \pi r^2 l\cdot 2(\Delta z) \dot{(\Delta z)}}{2}\cdot (2c_2+c_4l^2) + \cfrac{\rho \pi r^2 l \cdot 2\dot{(\Delta z)}\ddot{(\Delta z)}}{2}=0.\]
+
+This expression can be divided by $\rho \pi r^2 l\cdot \dot{(\Delta z)}$, which leaves
+
+\[\ddot{(\Delta z)}=-(2c_2+c_4l^2)  \cdot (\Delta z).\]
+
+Hence the period of oscillations is
+
+\ans{$T(l)=\cfrac{2\pi}{\sqrt{2c_2+c_4l^2}}$}
+
+\qbox{C7}{Based on the measurements of $T(l)$ made in question \textbf{C3}, plot a linearized graph and determine the numerical values of $c_2$ and $c_4$.}{1.0}
+To linearize the dependence at large lengths $22~\text{mm} \leq l \leq28~\text{mm}$, where the correction $c_4 z^4$ shows up and the period depends significantly on $l$, we plot $\left( \cfrac{2\pi}{T} \right) ^2$ versus $l^2$. The slope of the graph equals $c_4$, and the intercept equals $2c_2$.
+
+\phimg[375pt]{sfigs/img8.png}
+
+\ans{$c_2 = 23~1/\text{s}^2$,
+
+$c_4 = -4.51\cdot 10^4~\cfrac{1}{\text{m}^2 \text{s}^2}$}
+
+\parthead{Part D. Damped oscillations (3.0 points)}
+\qbox{D1}{Carry out the necessary measurements of damped oscillations, plot a linearized graph and calculate numerically the value of $\gamma$.}{3.0}
+If the resistance force is given by $F_{\text{res}}/m = -\gamma \dot z$, the equation of oscillations is written as $\ddot z + \gamma \dot z + \omega_0^2 z = 0$. Its solution is harmonic oscillations with an amplitude decaying with time as $A(t)=A_0 e^{-\cfrac{\gamma}{2}t}$. The amplitude depends on the number of the oscillation: $A(N)=A_0 e^{-\cfrac{\gamma}{2}NT}$. For linearization one can plot $\ln\left(\cfrac{A_0}{A(N)}\right)$ versus $\cfrac{NT}{2}$; its slope equals $\gamma$.
+
+We measure the period of oscillations by carrying out several series of 10...15 oscillations: $T=1.598~\text{s}$. We start damped oscillations by displacing the lead from the equilibrium position. We record all successive values of the amplitude, observing them against the piece of graph paper inserted into the gap between the magnets. We make several such ``runs'', plotting the corresponding series of points on the linearized graph. If approximately the same amplitudes occurred at different oscillation numbers, only the middle one of these numbers is marked on the graph.
+
+Averaging the slopes of the linear graphs obtained for the different series of measurements, we obtain the mean value $\gamma \approx 0.19~1/\text{s}$.
+
+\begin{center}{\scriptsize\setlength{\tabcolsep}{2.6pt}\renewcommand{\arraystretch}{1.1}\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|c|}\hline
+ & series & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ \hline
+$NT/2$, s & $N$ & \multicolumn{8}{c|}{$A(N)$, mm} & \multicolumn{8}{c|}{$\ln(A_0/A(N))$} \\ \hline
+0.00 & 0 & 10 & 10 & 10 & 10 & 10 & 10 & 10 & 10 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\ \hline
+0.80 & 1 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 0.22 & 0.22 & 0.22 & 0.22 & 0.22 & 0.22 & 0.22 & 0.22 \\ \hline
+1.60 & 2 & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 7 & 0.36 & 0.36 & 0.36 & 0.36 & 0.36 & 0.36 & 0.36 & 0.36 \\ \hline
+2.40 & 3 & 6 & 6 & 7 & 6 & 6 & 6 & 6 & 6 & 0.51 & 0.51 &  & 0.51 & 0.51 & 0.51 & 0.51 & 0.51 \\ \hline
+3.20 & 4 & 5 & 6 & 6 & 5 & 5 & 5 & 5 & 5 & 0.69 &  & 0.51 & 0.69 & 0.69 & 0.69 & 0.69 & 0.69 \\ \hline
+4.00 & 5 & 4 & 5 & 6 & 4 & 5 & 4 & 4 & 4 & 0.92 & 0.69 &  &  &  &  &  &  \\ \hline
+4.79 & 6 & 3 & 4 & 5 & 4 & 4 & 4 & 4 & 4 &  & 0.92 & 0.69 & 0.92 & 0.92 & 0.92 & 0.92 & 0.92 \\ \hline
+5.59 & 7 & 3 & 3 & 4 & 3 & 3 & 3 & 3 & 3 & 1.20 &  & 0.92 &  & 1.20 &  &  &  \\ \hline
+6.39 & 8 & 3 & 3 & 4 & 3 & 3 & 3 & 3 & 3 &  & 1.20 &  & 1.20 &  & 1.20 & 1.20 & 1.20 \\ \hline
+7.19 & 9 & 2 & 3 & 3 & 3 & 2 & 2 & 3 & 3 &  &  & 1.20 &  &  &  &  &  \\ \hline
+7.99 & 10 & 2 & 2 & 3 & 2 & 2 & 2 & 2 & 2 &  &  &  &  & 1.61 & 1.61 &  &  \\ \hline
+8.79 & 11 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 1.61 & 1.61 &  & 1.61 &  &  & 1.61 & 1.61 \\ \hline
+9.59 & 12 & 2 & 2 & 2 & 2 & 2 & 2 & 2 & 2 &  &  & 1.61 &  &  &  &  &  \\ \hline
+10.39 & 13 & 2 & 2 & 2 & 2 & 1 & 1 & 2 & 1 &  &  &  &  &  &  &  &  \\ \hline
+11.19 & 14 & 2 & 1 & 2 & 2 & 1 &  & 1 &  &  &  &  &  &  &  &  &  \\ \hline
+11.99 & 15 & 1 & 1 & 1 & 1 & 1 &  &  &  &  &  &  &  &  &  &  &  \\ \hline
+\multicolumn{6}{c}{} & \multicolumn{4}{|c|}{slope:} & 0.182 & 0.185 & 0.164 & 0.177 & 0.198 & 0.200 & 0.186 & 0.194 \\ \cline{7-18}
+\multicolumn{6}{c}{} & \multicolumn{4}{|c|}{mean slope:} & \multicolumn{8}{c|}{0.186} \\ \cline{7-18}
+\end{tabular}}
+
+\vspace{4pt}{\scriptsize\begin{tabular}{|c|c|}\hline $T$, s & 1.598 \\ \hline\end{tabular}}\end{center}
+
+\phimg[375pt]{sfigs/img10.png}
+
+\ans{$\gamma=0.19~1/\text{s}$}
+
+
+\end{document}

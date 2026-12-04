@@ -1,0 +1,407 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Columbus's Problem (extended training version)}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Basic equations of motion (2.9 points)}
+\qbox{A1}{Determine the projections of the vector $\vec\omega$ onto the axes of the two coordinate systems: $Oxyz$ and $O123$. Express the answer in terms of $\omega'$, $\Omega$, $\theta$ and $\dot\theta$.}{0.6}
+Projecting $\vec{\omega}$ onto the axes $x$, $y$ and $z$, we obtain
+
+\[\vec{\omega} = \omega'\sin{\theta} \vec{e}_x + \dot{\theta}\vec{e}_y + \big(\Omega + \omega'\cos\theta\big)\vec{e}_z.\]Similarly, projecting $\vec{\omega}$ onto the axes $1$, $2$ and $3$, we obtain
+
+\[\vec{\omega} = -\Omega\sin\theta\vec{e}_1 + \dot{\theta}\vec{e}_2 + \big(\omega' + \Omega\cos\theta\big)\vec{e}_3.\]
+
+\ans{\[\vec{\omega} = \omega'\sin\theta\vec{e}_x + \dot{\theta}\vec{e}_y + \big(\Omega + \omega'\cos\theta\big)\vec{e}_z;\] 
+
+\[\vec{\omega} = -\Omega\sin\theta\vec{e}_1 + \dot{\theta}\vec{e}_2 + \big(\omega' + \Omega\cos\theta\big)\vec{e}_3.\]}
+
+\qbox{A2}{Determine the projections of the vector $\vec L$ onto the axes of the two coordinate systems: $Oxyz$ and $O123$. Express the answer in terms of $I_1$, $I_3$, $\omega'$, $\Omega$, $\theta$ and $\dot\theta$.}{0.6}
+To find the angular momentum we use the projections of $\vec{\omega}$ onto the principal axes of the body. The angular momentum $\vec{L}$ is related to the angular velocity $\vec{\omega}$ by the inertia tensor:
+
+\[\vec{L} = -I_1\Omega\sin\theta\vec{e}_1 + I_1\dot{\theta}\vec{e}_2 + I_3\big(\omega' + \Omega\cos\theta\big)\vec{e}_3.\]Projecting it onto the axes $x$, $y$ and $z$:
+
+\[\vec{L} = \big(I_3\omega' + \big(I_3-I_1\big)\Omega\cos\theta\big)\sin\theta\vec{e}_x +  I_1\dot{\theta}\vec{e}_y + \big(\big(I_1\sin^2{\theta} + I_3\cos^2\theta\big)\Omega + I_3\omega'\cos\theta\big)\vec{e}_z.\]
+
+\ans{\[\vec{L} = \big(I_3\omega' + \big(I_3-I_1\big)\Omega\cos\theta\big)\sin\theta\vec{e}_x +  I_1\dot{\theta}\vec{e}_y + \big(\big(I_1\sin^2{\theta} + I_3\cos^2\theta\big)\Omega + I_3\omega'\cos\theta\big)\vec{e}_z;\]\[\vec{L} = -I_1\Omega\sin\theta\vec{e}_1 + I_1\dot{\theta}\vec{e}_2 + I_3\big(\omega' + \Omega\cos\theta\big)\vec{e}_3.\]}
+
+\qbox{A3}{Determine the velocity $v$ of the centre of mass of the body. Express the answer in terms of $\dot\theta$ and $\dfrac{\mathrm dh}{\mathrm d\theta}$.}{0.2}
+The velocity $v$ of the centre of mass of the body can be written as
+
+\[v =\dfrac{\mathrm dh}{\mathrm dt} = \dfrac{\mathrm d\theta}{\mathrm dt} \cdot \dfrac{\mathrm dh}{\mathrm d\theta} = \dot{\theta} \dfrac{\mathrm dh}{\mathrm d\theta}.\]
+
+\ans{\[v = \dot{\theta} \dfrac{\mathrm dh}{\mathrm d\theta}.\]}
+
+\qbox{A4}{Show that the vector $\vec R$ has the form
+\[\vec R=\frac{\mathrm dh}{\mathrm d\theta}\vec e_x-h(\theta)\vec e_z.\]
+\textbf{If you have not managed to do this question, you may use the expression for $\vec R$ without proof.}}{1.0}
+Obviously, the projection of the vector $\vec{R}$ onto the $y$ axis is zero, and its projection onto the $z$ axis is $-h(\theta)$, therefore
+
+\[\vec{R} = R_x \vec{e}_x - h(\theta) \vec{e}_z.\]Let us write the expression for the velocity of the point $P$:
+
+\[\vec{v}_P = \vec{v}_O + \big[\vec{\omega} \times \vec{R}\big].\] 
+
+Since the body does not leave the surface of the table, the projection of the velocity $v_{P}$ of the contact point onto the $z$ axis is zero:
+
+\[v_{Pz} = v - \dot{\theta} R_x = 0.\]Substituting the expression for the velocity of the centre of mass, we obtain the required representation of the vector $\vec{R}$:
+
+\[\vec{R} = \dfrac{\mathrm dh}{\mathrm d\theta} \vec{e}_x - h(\theta) \vec{e}_z.\]
+
+\qbox{A5}{Determine the projections of the vector $\vec v_P$ onto the axes of the coordinate system $Oxyz$. Express the answer in terms of $\omega'$, $\Omega$, $\theta$, $\dot\theta$, $h(\theta)$ and $\dfrac{\mathrm dh}{\mathrm d\theta}$.}{0.5}
+Let us again write the expression for the velocity of the point $P$:
+
+\[\vec{v}_P = \vec{v}_O + \big[\vec{\omega} \times \vec{R}\big].\] 
+
+Calculating the cross product, we obtain:
+
+\[\vec{v}_P = -h(\theta)\dot{\theta}\vec{e}_x + \left(\dfrac{\mathrm dh}{\mathrm d\theta}\big(\Omega + \omega'\cos\theta\big) + h(\theta)\omega'\sin\theta\right)\vec{e}_y.\]
+
+\ans{\[\vec{v}_P = -h(\theta)\dot{\theta}\vec{e}_x + \left(\dfrac{\mathrm dh}{\mathrm d\theta}\big(\Omega + \omega'\cos\theta\big) + h(\theta)\omega'\sin\theta\right)\vec{e}_y.\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Gyroscopic balance condition and Jellett's constant (3.8 points)}
+\qbox{B1}{Determine the projections of the vector $\dot{\vec L}$ onto the axes of the rotating coordinate system $Oxyz$. Express the answer in terms of $L_x$, $L_y$, $L_z$, $\dot L_x$, $\dot L_y$, $\dot L_z$ and $\Omega$.}{0.5}
+Let us differentiate term by term the decomposition of the vector $\vec{L}$ given in the problem:
+
+\[\dot{\vec{L}} = \dot L_x \vec{e}_x + \dot L_y \vec{e}_y + \dot L_z \vec{e}_z + L_x \dot{\vec{e}}_x + L_y \dot{\vec{e}}_y + L_z \dot{\vec{e}}_z.\]The time derivative of a unit vector of the rotating coordinate system is expressed in terms of the angular velocity $\vec{\Omega}$ of the coordinate system and this unit vector:
+
+\[\dot{\vec{e}_i} = \big[\vec{\Omega} \times \vec{e}_i\big].\]Then the time derivative of the angular momentum is
+
+\[\dot{\vec{L}} = \dot L_x \vec{e}_x + \dot L_y \vec{e}_y + \dot L_z \vec{e}_z + [\vec{\Omega} \times \vec{L}].\]Projecting the vector $\dot{\vec{L}}$ onto the axes of the coordinate system $Oxyz$, we obtain
+
+\[\dot{\vec{L}}=\big(\dot{L}_x-\Omega L_y\big)\vec{e}_x+\big(\dot{L}_y+\Omega L_x\big)\vec{e}_y+\dot{L}_z\vec{e}_z.\]
+
+\ans{\[\dot{\vec{L}}=\big(\dot{L}_x-\Omega L_y\big)\vec{e}_x+\big(\dot{L}_y+\Omega L_x\big)\vec{e}_y+\dot{L}_z\vec{e}_z.\]}
+
+\qbox{B2}{Write down the basic equation of the dynamics of rotational motion about the centre of mass in projections onto the axes of the coordinate system $Oxyz$. Give three equations as the answer. Express the answer in terms of $L_x$, $L_y$, $L_z$, $\dot L_x$, $\dot L_y$, $\dot L_z$, $\Omega$, $N$, $F_x$, $F_y$, $h(\theta)$ and $\dfrac{\mathrm dh}{\mathrm d\theta}$.}{0.7}
+Let us write the basic equation of the dynamics of rotational motion about the centre of mass:
+
+\[\dot{\vec{L}} = \vec{M},\] where $\vec{M}$ is the torque of the external forces about the centre of mass.
+
+The torque of the external forces is
+
+\[\vec{M}=\big[\vec{R} \times \big( \vec{N} + \vec{F} \big)\big]=F_yh(\theta)\vec{e}_x - \left(N\dfrac{\mathrm dh}{\mathrm d\theta}+F_xh(\theta)\right)\vec{e}_y+F_y\dfrac{\mathrm dh}{\mathrm d\theta}\vec{e}_z.\]Equating the corresponding projections of the vectors, we obtain the required equations:
+
+\[\dot{L}_x-\Omega L_y=F_yh(\theta);\]\[\dot{L}_y+\Omega L_x=-N\dfrac{\mathrm dh}{\mathrm d\theta}-F_xh(\theta);\]\[\dot{L}_z=F_y\dfrac{\mathrm dh}{\mathrm d\theta}.\]
+
+\ans{\[\dot{L}_x-\Omega L_y=F_yh(\theta);\]\[\dot{L}_y+\Omega L_x=-N\dfrac{\mathrm dh}{\mathrm d\theta}-F_xh(\theta);\]\[\dot{L}_z=F_y\dfrac{\mathrm dh}{\mathrm d\theta}.\]}
+
+\qbox{B3}{Taking into account the approximations described above, simplify the basic equation of the dynamics of rotational motion in projection onto the $y$ axis and express from it the angular velocity $\omega'$ of rotation of the body about the axis of symmetry. Express the answer in terms of $I_1$, $I_3$, $\Omega$ and $\theta$.\newline
+The expression you have obtained is called \emph{the gyroscopic balance condition}.}{0.5}
+Let us differentiate the projection of the angular momentum onto the $y$ axis:
+
+\[\dot{L}_y = I_1 \ddot{\theta}.\]
+
+Substituting the expressions for $L_x$ and $\dot{L}_y$ into the equation of question \textbf{B2}:
+
+\[I_1\ddot{\theta} - I_1\Omega^2\cos\theta\sin\theta + I_3\big(\omega'+\Omega\cos\theta\big)\sin\theta=-N\dfrac{\mathrm dh}{\mathrm d\theta}-F_xh(\theta).\]
+
+Taking into account the approximations described in the problem, the equation takes the form\[I_3(\omega'+\Omega\cos\theta)\sin\theta-I_1\Omega^2\cos\theta\sin\theta = 0.\] From it we express the angular velocity of rotation of the body about the axis of symmetry:
+
+\[\omega' = \dfrac{\big(I_1-I_3\big)\Omega \cos \theta}{I_3}.\]
+
+\ans{\[\omega' = \dfrac{\big(I_1-I_3\big)\Omega \cos \theta}{I_3}.\]}
+
+\qbox{B4}{Determine the projections $L_x$ and $L_z$ of the angular momentum onto the $x$ and $z$ axes, respectively. Express the answers in terms of $I_1$ and $\Omega$.}{0.6}
+Substituting the gyroscopic balance condition into the expression for $L_x$ from question \textbf{A2}, we obtain
+
+\[L_x = 0.\]
+
+Similarly for $L_z$:
+
+\[L_z = I_1 \Omega.\]
+
+\ans{\[L_x = 0;\] 
+
+\[L_z = I_1 \Omega.\]}
+
+\qbox{B5}{Using the expressions obtained for the projections of the angular momentum, simplify the basic equation of the dynamics of rotational motion in projections onto the $x$ and $z$ axes. Give two equations as the answer. Express the answer in terms of $I_1$, $\Omega$, $F$, $\dfrac{\mathrm dh}{\mathrm d\theta}$, $h$, $\dot\Omega$ and $\dot\theta$.}{0.4}
+Let us substitute the gyroscopic balance condition into the remaining equations of question \textbf{B1}:\[I_1\Omega\dot{\theta}=-Fh(\theta);\]
+
+\[I_1\dot{\Omega}=F\dfrac{\mathrm dh}{\mathrm d\theta}.\]
+
+\ans{\[I_1\Omega\dot{\theta}=-Fh(\theta);\] 
+
+\[I_1\dot{\Omega}=F\dfrac{\mathrm dh}{\mathrm d\theta}.\]}
+
+\qbox{B6}{Show that the quantity $J=-\left(\vec L\cdot\vec R\right)$ is equal to
+\[J=I_1\Omega h.\]
+\textbf{If you have not managed to do this question, you may use the expression for $J$ without proof.}}{0.4}
+Let us express $J$ in terms of the projections of $\vec{L}$ and $\vec{R}$ onto the axes $x$, $y$ and $z$:
+
+\[J = -\big(L_x R_x + L_y R_y + L_z R_z\big) = I_1 \Omega h(\theta).\]
+
+\qbox{B7}{Using the equations obtained in question \textbf{B5}, show that the quantity $J$ remains constant. It is called \emph{Jellett's constant}.\newline
+\textbf{If you do not manage to solve this question, you may use this fact without proof in what follows.}}{0.7}
+\textbf{Method 1:}
+
+Dividing the equations of question \textbf{B5}, we obtain
+
+\[\dfrac{\mathrm d \Omega}{\Omega}=-\dfrac{\mathrm d h}{h}.\] Integrating this equation, we obtain
+
+\[\Omega h=\text{const}.\]
+
+Hence the quantity $J$ remains constant.
+
+\textbf{Method 2:}
+
+Let us differentiate the expression for the quantity $J$ with respect to time:
+
+\[\dot{J} = I_1 \big(\dot{\Omega}h + \Omega \dot{h} \big).\]
+
+Substituting the results of question \textbf{B5} into the expression above:
+
+\[\dot{J} = Fh\dfrac{\mathrm dh}{\mathrm d\theta} +I_1 \Omega \dot{\theta} \dfrac{\mathrm dh}{\mathrm d\theta} = Fh\dfrac{\mathrm dh}{\mathrm d\theta} - Fh\dfrac{\mathrm dh}{\mathrm d\theta} = 0.\]
+
+It follows that the quantity $J$ remains constant.
+
+\Needspace{10\baselineskip}
+\parthead{Part C. The body stood up (3.3 points)}
+\qbox{C1}{Show that the time derivative of the angle $\theta$ has the form
+\[\dot\theta=-\frac{Fh^2(\theta)}{J}.\]}{0.5}
+Combining the results of questions \textbf{B5} and \textbf{B6}, we obtain the required relation
+
+\[\dot{\theta}=- \dfrac{Fh(\theta)}{I_1\Omega} = -\dfrac{Fh^2(\theta)}{J}.\]
+
+\qbox{C2}{Determine the friction force $F$. Express the answer in terms of $\mu$, $M$, $g$, $v_P$ and $|v_P|$.}{0.1}
+Since there is slipping between the table and the egg, the friction force is
+
+\[F=-\dfrac{v_p}{|v_p|}\mu Mg.\]
+
+\ans{\[F=-\dfrac{v_p}{|v_p|}\mu Mg.\]}
+
+\qbox{C3}{Show that the velocity of the point $P$ can be written as
+\[v_P=-K\frac{\sin2\theta}{h^2(\theta)},\]
+and obtain an expression for $K$. Express the answer in terms of $a$, $b$, $M$ and $J$.}{1.0}
+Let us differentiate the dependence $h(\theta)$:
+
+\[\dfrac{\mathrm d h}{\mathrm d \theta} = - \dfrac{a^2-b^2}{2h(\theta)}\sin{2\theta}.\]
+
+Substituting Jellett's constant and the derivative $\dfrac{\mathrm d h}{\mathrm d \theta}$ into the expression from question \textbf{A5}:
+
+\[v_P=\dfrac{\mathrm dh}{\mathrm d\theta}\dfrac{I_3 \Omega \sin^2\theta + I_1\Omega \cos^2 \theta}{I_3} + h(\theta)\dfrac{\big(I_1-I_3\big)\Omega \cos \theta \sin\theta}{I_3} = -\dfrac{5J(a^2-b^2)}{4M(a^2+b^2)}\dfrac{\sin2\theta}{h^2(\theta)}.\]
+
+\[K=\dfrac{5J(a^2-b^2)}{4M(a^2+b^2)}.\]
+
+\qbox{C4}{Obtain the dependence of $\tan\theta$ on time $t$. Express the answer in terms of $M$, $g$, $a$, $b$, $\mu$, $J$ and the constant of integration $t_0$.\newline
+\emph{Note:} The substitution $\xi=\tan\theta$ may be useful for evaluating the integral obtained.}{0.6}
+Substituting the dependence $h(\theta)$ into the result of question \textbf{C1} and separating the variables, we obtain
+
+\[\dfrac{\mathrm d \theta}{a^2\cos^2\theta+b^2\sin^2\theta}=-\dfrac{K}{|K|}\dfrac{\mu Mg}{J}\mathrm dt.\]
+
+Note that in the expression for $K$ only the factor $a-b$ affects the sign (all the other factors are strictly positive).
+
+Substituting the expression for $K$ into the equation, we obtain
+
+\[\int \dfrac{d\theta}{a^2\cos^2\theta+b^2\sin^2\theta}=-\dfrac{a-b}{|a-b|}\dfrac{\mu Mg}{J}(t-t_0).\]
+
+Let us take the indefinite integral:
+
+\[\int \dfrac{d\theta}{a^2\cos^2\theta+b^2\sin^2\theta}= \int \dfrac{d\tan{\theta}}{a^2+b^2\tan^2\theta}=\dfrac{1}{ab}\arctan{\left(\dfrac{b}{a}\tan{\theta}\right)} + C.\]
+
+We obtain the dependence $\tan{\theta}(t)$:
+
+\[\tan{\theta}(t)=-\dfrac{a}{b}\tan\left(\dfrac{a-b}{|a-b|}\dfrac{\mu Mgab}{J}(t-t_0)\right).\]
+
+Thanks to keeping the factor $\dfrac{a-b}{|a-b|}$, one can now show how $\theta(t)$ changes for different values of $a$ and $b$.
+
+\ans{\[\tan{\theta}(t)=-\dfrac{a}{b}\tan\left(\dfrac{a-b}{|a-b|}\dfrac{\mu Mgab}{J}(t-t_0)\right).\]}
+
+\qbox{C5}{Let the egg be horizontal at the instant $t=0$, i.e.\ $\theta(0)=\dfrac{\pi}{2}$. Determine the time $\Delta t$ after the start of the motion after which its axis of symmetry becomes vertical. Express the answer in terms of $M$, $g$, $a$, $b$, $\mu$ and $J$.}{0.3}
+The case $\theta(0)=\dfrac{\pi}{2}$ corresponds to
+
+\[t_0=\dfrac{\pi J}{2\mu Mg a b}.\]The axis of symmetry of the egg becomes vertical at the instant $t=t_0$, i.e.
+
+\[\Delta t=\dfrac{\pi J}{2\mu Mg a b}.\]
+
+\ans{\[\Delta t=\dfrac{\pi J}{2\mu Mg a b}.\]}
+
+\qbox{C6}{Will the centre of mass of a go stone rise if it is spun about its vertical axis of symmetry?\newline
+A go stone is an oblate ellipsoid with $a<b$.}{0.2}
+The axis of symmetry of the stone is vertical, so $\theta(0) = 0$. In this case the dependence $\tan{\theta}(t)$ takes the form
+
+\[\tan{\theta}(t)=\dfrac{a}{b}\tan\left(\dfrac{\mu Mgab}{J}t\right).\] 
+
+It can be seen that $\theta(t)$ increases: the stone ``lies down on its side'', and its centre of mass rises.
+
+\ans{The centre of mass of the go stone will rise.}
+
+\qbox{C7}{Determine the time $\Delta t$ after the start of the motion after which the axis of symmetry of the egg becomes vertical.}{0.6}
+Let us determine Jellett's constant from the initial conditions:
+
+\[J = I_1 \Omega_0 b = \dfrac{M \Omega_0 b (a^2+b^2)}{5}.\]Then the time it takes the egg to rise is
+
+\[\Delta t = \dfrac{\pi (a^2+b^2)\Omega_0}{10 \mu g a} \approx 1.64~\text{s}.\]
+
+\ans{\[\Delta t = \dfrac{\pi (a^2+b^2)\Omega_0}{10 \mu g a} \approx 1.64~\text{s}.\]}
+
+
+\Needspace{10\baselineskip}
+\parthead{Part D. Bouncing of the egg (4 points)}
+\qbox{D1}{Write down the exact expression for $N$ taking into account the rise of the centre of mass of the egg. The answer may contain $M$, $g$, $\theta$, $h(\theta)$ and their derivatives with respect to time and the angle $\theta$.}{0.5}
+By the theorem on the motion of the centre of mass,
+\[N-Mg=M\dot{V}_{Oz}\]
+\[N=Mg+M\dot{v}_O=M\left(g+\dfrac{\mathrm d}{\mathrm dt}\left(\dot{\theta}\dfrac{\mathrm dh}{\mathrm d\theta}\right)\right).\]
+
+\ans{\[N=M\left(g+\dfrac{\mathrm d}{\mathrm dt}\left(\dot{\theta}\dfrac{\mathrm dh}{\mathrm d\theta}\right)\right)\]}
+
+\qbox{D2}{Express the fast-varying term $N'$ in terms of $M$, $\mathrm d\bar h/\mathrm d\bar\theta$ and $\ddot\theta'$.}{0.4}
+To find $N'$ we use the result of question \textbf{D1} and the fact that ${\mathrm d\bar{\theta}}/{\mathrm dt} \ll {\mathrm d\theta'}/{\mathrm dt}$:
+\begin{multline*}N=M\left(g+\dfrac{\mathrm d}{\mathrm dt}\left(\dot{\theta}\dfrac{\mathrm dh}{\mathrm d\theta}\right)\right)=\\=M\left(g+\dfrac{\mathrm d}{\mathrm dt}\left(\left(\dfrac{\mathrm d\bar{\theta}}{\mathrm dt}+\dfrac{\mathrm d\theta'}{\mathrm dt}\right)\left(\dfrac{\mathrm d\bar{h}}{\mathrm d\bar{\theta}}+\dfrac{\mathrm d^2\bar{h}}{\mathrm d\bar{\theta}^2}\theta'\right)\right)\right)=Mg+M\dfrac{\mathrm dh}{\mathrm d\theta}\ddot{\theta'}\end{multline*}
+Taking into account that $\bar{N}=Mg$, we obtain
+\[N'=M\dfrac{\mathrm dh}{\mathrm d\theta}\ddot{\theta'}.\]
+
+\ans{\[N'=M\dfrac{\mathrm dh}{\mathrm d\theta}\ddot{\theta'}\]}
+
+\qbox{D3}{Write down the equations of \textbf{B2} taking into account only the terms with fast-varying quantities, assuming that the terms with positive powers of $\Omega$ make the largest contribution.\newline
+You should obtain a system of differential equations for $\theta'$, $\Omega'$ and $\Psi'$. Having solved it, express $\Omega'$ and $\Psi'$ in terms of $\theta'$, and show that $\theta'$ performs harmonic oscillations with the angular frequency $\xi$.\newline
+Express $\xi$ in terms of $A$, $M$, $\mathrm d\bar h/\mathrm d\bar\theta$ and $\bar\Omega$, taking into account that the terms with $\Omega$ make the largest contribution to $\xi$.}{2.0}
+Taking into account the results obtained in question \textbf{D2} and the substitution $\Psi=-\dfrac{L_X}{A}$, the system of equations of \textbf{B2} can be written as
+\[\dfrac{\mathrm d\Psi'}{\mathrm dt}+\bar{\Omega}\dfrac{\mathrm d\theta'}{\mathrm dt} =0\]
+\[A\ddot{\theta'}-A(\Omega\Psi)'=-Mg\left(\dfrac{\mathrm dh}{\mathrm d\theta}\right)'-\dfrac{\mathrm dh}{\mathrm d\theta}N'\]
+\[\dfrac{\mathrm d}{\mathrm dt}\left(\Omega'-(\Psi\cot\theta)'\right)=0\]
+As was obtained in Part \textbf{B},
+\[\bar{\Psi}=-\dfrac{\bar{L}_X}{A}=0\]
+Let us expand the system to first order in $\theta'$:
+\[\dfrac{\mathrm d\Psi_0'}{\mathrm dt}+\bar{\Omega}\dfrac{\mathrm d\theta_0'}{\mathrm dt} =0\]
+\[A\ddot{\theta'}_0-A\bar{\Omega}\Psi_0'=-Mg\dfrac{\mathrm d^2h}{\mathrm d\theta^2}\theta_0'-\left(\dfrac{\mathrm dh}{\mathrm d\theta}\right)^2M\ddot{\theta'_0}\]
+\[\dfrac{\mathrm d}{\mathrm dt}\left(\Omega_0'-\Psi_0'\cot\bar{\theta}\right)=0\]
+Integrating the first equation, we obtain
+\[\Psi'=-\bar{\Omega}\theta'\]
+From the third equation we obtain
+\[\Omega'=\Psi'\cot\bar{\theta}=-\bar{\Omega}\cot\bar{\theta}\,\theta'\]
+Substituting the expressions for $\Psi'$ and $\Omega'$ into the second equation, we obtain the basic equation of harmonic oscillations for $\theta'$:
+\[\ddot{\theta'}+\dfrac{A}{A+M\left(\dfrac{\mathrm dh}{\mathrm d\theta}\right)^2}\Omega^2\theta'=0\]
+Hence
+\[\xi=\sqrt{\dfrac{A}{A+M\left(\dfrac{\mathrm dh}{\mathrm d\theta}\right)^2}}\,\Omega\]
+
+\ans{\[\Psi'=-\bar{\Omega}\theta'\]\[\Omega'=-\bar{\Omega}\cot\bar{\theta}\,\theta'\]\[\xi=\sqrt{\dfrac{A}{A+M\left(\dfrac{\mathrm dh}{\mathrm d\theta}\right)^2}}\,\Omega\]}
+
+\qbox{D4}{Obtain an expression for the smallest normal reaction force $N$ of the table over a period of oscillations, assuming the amplitude of the oscillations of $\theta'$ to be independent of the angle $\theta$ and equal to $\Theta_0$. Express the answer in terms of $M$, $g$, $A$, $\bar\Omega(\theta)$, $\mathrm d\bar h/\mathrm d\bar\theta$, $\tau$, $\tau_0$ and $\Theta_0$. Find numerically at what angle $\theta_e$ the reaction force of the table takes its minimum value.}{0.9}
+Since the oscillations are harmonic, the minimum value of $N$ over a period has the form
+\[N=Mg-M\dfrac{\mathrm dh}{\mathrm d\theta}\xi^2\Theta=Mg-M\dfrac{\mathrm dh}{\mathrm d\theta}\dfrac{A}{A+M\left(\dfrac{\mathrm dh}{\mathrm d\theta}\right)^2}\Omega^2\Theta\]
+Let us substitute Jellett's constant $J=A\Omega h(\theta)$ here:
+\[N=Mg+M\dfrac{\mathrm dh}{\mathrm d\theta}\dfrac{A}{A+M\left(\dfrac{\mathrm dh}{\mathrm d\theta}\right)^2}\dfrac{J^2}{A^2h^2(\theta)}\Theta\]
+The minimum of $N$ corresponds to the minimum of the function $f(\theta)=\dfrac{\mathrm dh}{\mathrm d\theta}\dfrac{A}{A+M\left(\dfrac{\mathrm dh}{\mathrm d\theta}\right)^2}\dfrac{1}{h^2(\theta)}$. Let us substitute the expression $\dfrac{\mathrm dh}{\mathrm d\theta}=\dfrac{1}{h(\theta)}\dfrac{\sin2\theta}{2}\left(a^2-b^2\right)$ and $A$ into the expression for $f(\theta)$:
+\[f(\theta)=-\dfrac{\sin2\theta}{h(\theta)}\dfrac{1}{\dfrac{a^2+b^2}{5}+\dfrac{\sin^22\theta}{4h^2(\theta)}\left(a^2-b^2\right)^2}\dfrac{1}{h^2(\theta)}H\]
+By $H$ we denote all the positive factors in $f(\theta)$:
+\[f(\theta)=-\dfrac{\sin2\theta}{\sqrt{a^2\cos^2{\theta}+b^2\sin^2\theta}}\cdot\dfrac{1}{2.05\left(a^2\cos^2{\theta}+b^2\sin^2\theta\right)+1.266\sin^22\theta}H\]
+Let us put this expression into a calculator and find the $\theta$ at which it takes its smallest value:
+\[\theta_e=0.97~\text{rad}=55.7^{\circ}.\]
+
+\ans{\[N=Mg+M\dfrac{\mathrm dh}{\mathrm d\theta}\dfrac{A}{A+M\left(\dfrac{\mathrm dh}{\mathrm d\theta}\right)^2}\dfrac{J^2}{A^2h^2(\theta)}\Theta,\quad \theta_e=0.97~\text{rad}=55.7^{\circ}\]}
+
+\Needspace{16\baselineskip}
+\qbox{D5}{At what $\Omega_{0\,\mathrm{min}}$ can the egg of the experimenter Gluck from Part \textbf{C} leave the table if the amplitude of oscillations of the angle $\theta$ does not exceed $\Theta_{0\,\mathrm{max}}=1.0^\circ$}{0.2}
+Obviously, the egg will leave the table at $\theta=\theta_e$:
+\begin{multline*}N=M\left(g-\dfrac{\sin2\theta_e(a^2-b^2)}{2\sqrt{a^2\cos^2{\theta_e}+b^2\sin^2\theta_e}}\dfrac{\dfrac{a^2+b^2}{5}}{\dfrac{a^2+b^2}{5}+\dfrac{\sin^22\theta_e(a^2-b^2)^2}{4\left(a^2\cos^2{\theta_e}+b^2\sin^2\theta_e\right)}}\dfrac{\Omega_0^2b^2}{a^2\cos^2{\theta_e}+b^2\sin^2\theta_e}\Theta_0\right)=\\=M(10~\mathrm{m/s^2}-3.676\cdot10^{-3}~\mathrm m\cdot \Omega_0^2\Theta_0)\end{multline*}
+Hence
+\[\Omega_{0\min}=395 ~\dfrac{\text{rad}}{\text{s}}\]
+
+\ans{\[\Omega_{0\min}=395 ~\dfrac{\text{rad}}{\text{s}}\]}
+
+\end{document}

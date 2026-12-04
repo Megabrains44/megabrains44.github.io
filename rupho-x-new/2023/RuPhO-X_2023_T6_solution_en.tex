@@ -1,0 +1,471 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Motion of a Metal Ball in the Field of a Wire (12 points)}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Interaction of the ball with the wire at large distances (2.4 points)}
+\qbox{A1}{A metal ball of radius $R$ is placed in a uniform electric field $\vec E_0$.\par\smallskip
+Find the dipole moment $\vec p$ acquired by the ball.\par\smallskip
+Express the answer in terms of $\vec E_0$, $R$ and the electric constant $\epsilon_0$.}{0.8}
+The electric field inside the ball is zero, and outside the ball it is the sum of the external field and the field of a dipole:
+
+\[\vec{E}=\vec{E}_0+\cfrac{1}{4\pi\epsilon_0}\left(\cfrac{3\left(\vec{p}\cdot{\vec{r}}\right)\vec{r}}{r^5}-\cfrac{\vec{p}}{r^3}\right)\]
+
+At the surface of the ball the electric field is directed perpendicular to the surface.
+
+Hence:
+
+\ans{\[\vec{p}=4\pi\epsilon_0R^3\vec{E}_0\]}
+
+\qbox{A2}{Let the ball be located in an electric field directed along the $z$ axis whose strength varies according to the law:
+\[\vec E\approx(E_0+kz)\,\vec e_z\]
+where $E_0$ and $k$ are known quantities, with $kR\ll E_0$.\par\smallskip
+Find the force $F_z$ acting on the ball.\par\smallskip
+Express the answer in terms of $E_0$, $k$, $R$ and the electric constant $\epsilon_0$.}{0.5}
+By definition, a dipole consists of two point charges $+q$ and $-q$ located at a distance $l$ from each other.
+
+Let $\vec{r}$ be the radius vector of the negative charge, and $\vec{l}$ the radius vector of the positive charge relative to the negative one.
+
+Then for the interaction force we have:
+
+\[\vec{F}=q\left(\vec{E}(\vec{r}+\vec{l})-\vec{E}(\vec{r})\right)\]
+
+If the electric field is directed along the dipole moment of the system, then, since the dipole is oriented along the $z$ axis, the force acting on it is directed along the $z$ axis.
+
+If the dipole can be considered point-like
+
+\[E_z(\vec{r}+\vec{l})-E_z(\vec{r})=\cfrac{dE_z}{dz}\cdot{l}\]
+
+Hence for the force we obtain:
+
+\[F_z=p_z\cfrac{dE_z}{dz}\]
+
+In our problem, since $kR\ll{E_0}$, the electric dipole model describes the electric field of the ball well.
+
+Substituting the expressions for $p_z$ and $\cfrac{dE_z}{dz}$, we find:
+
+\ans{\[F_z=4\pi{R}^3\epsilon_0E_0k\]}
+
+\qbox{A3}{Find the magnitude of the electric field of the wire $E_\text{w}$ at a distance $r$ from it. Express the answer in terms of $\lambda$, $r$ and the electric constant $\varepsilon_0$.}{0.2}
+From Gauss's theorem we have:
+
+\[2\pi rLE_\text{w}=\cfrac{q}{\epsilon_0}=\cfrac{\lambda L}{\epsilon_0}\]
+
+whence:
+
+\ans{\[E_\text{w}=\cfrac{\lambda}{2\pi\epsilon_0 r}\]}
+
+\qbox{A4}{Find the magnitude and direction (attraction or repulsion) of the force $F$ exerted on the ball by the wire at a distance $r$ from it. Express the answer in terms of $\lambda$, $R$, $r$ and the electric constant $\varepsilon_0$.}{0.5}
+For $r\gg{R}$ the quantities $E$ and $\cfrac{dE}{dr}$ of the field of the wire can be considered constant on the scale of the ball. In this approximation the dipole moment of the ball is:
+
+\[p=\cfrac{2\lambda R^3}{r}\]
+
+The force acting on the ball is:
+
+\[F_r=p\cfrac{dE_r}{dx}\]
+
+whence:
+
+\ans{The force is attractive and equal to:
+
+\[F=\cfrac{\lambda^2R^3}{\pi\epsilon_0r^3}\]}
+
+\qbox{A5}{Show that the mechanical potential energy $W_p$ of the ball in the field of the wire at a distance $r$ between the wire and the centre of the ball is:
+\[W_p=-\frac{A}{r^2}\]
+Find $A$. Express the answer in terms of $\lambda$, $R$ and the electric constant $\varepsilon_0$.}{0.4}
+For the potential energy we have:
+
+\[W_p=-\int\limits_r^{\infty}Fdr\]
+
+Integrating, we find:
+
+\[W_p=-\cfrac{\lambda^2R^3}{2\pi\epsilon_0r^2}\]
+
+Hence the parameter $A$ is:
+
+\ans{\[A=\cfrac{\lambda^2R^3}{2\pi\epsilon_0}\]}
+
+\parthead{Part B. Condition for no contact (0.8 points)}
+\qbox{B1}{Find the minimum distance $r_\text{min}$ between the centre of the ball and the wire during the motion, assuming that no collision occurs. Express the answer in terms of $A$, $b$, $m$ and $v_0$.}{0.6}
+From the law of conservation of energy we have:
+
+\[\cfrac{mv^2}{2}-\cfrac{A}{r^2}=\cfrac{mv^2_0}{2}\]
+
+We represent the square of the velocity in the following form:
+
+\[v^2=\dot{r}^2+r^2\dot{\varphi}^2\]
+
+From the law of conservation of angular momentum we obtain:
+
+\[L=mr^2\dot{\varphi}\Rightarrow{\dot{\varphi}=\cfrac{v_0b}{r^2}}\]
+
+Combining with the law of conservation of energy, we obtain:
+
+\[\cfrac{m\dot{r}^2}{2}+\cfrac{mv^2_0b^2}{2r^2}-\cfrac{A}{r^2}=\cfrac{mv^2_0}{2}\]
+
+The minimum distance to the wire is reached when $\dot{r}=0$. Hence we obtain:
+
+\ans{\[r_{min}=\sqrt{b^2-\cfrac{2A}{mv^2_0}}\]}
+
+\qbox{B2}{Find $v_\text{crit}$. Express the answer in terms of $A$, $b$ and $m$.}{0.2}
+The expression under the root must be non-negative. Hence we obtain:
+
+\ans{\[v_{crit}=\cfrac{1}{b}\sqrt{\cfrac{2A}{m}}\]}
+
+\parthead{Part C. Trajectory of motion (2.5 points)}
+\qbox{C1}{Express $u'$ in terms of $r$, $\dot r$ and $\dot\varphi$.\par\smallskip
+Find $u'(0)$, corresponding to the value $\varphi=0$.}{0.4}
+We differentiate $u$ explicitly:
+
+\[u'=\cfrac{du}{d\varphi}=-\cfrac{1}{r^2}\cfrac{dr}{d\varphi}\]
+
+We represent $\cfrac{dr}{d\varphi}$ as the derivative of a composite function:
+
+\[\cfrac{dr}{d\varphi}=\cfrac{\dot{r}}{\dot{\varphi}}\]
+
+whence:
+
+\ans{\[u'=-\cfrac{\dot{r}}{r^2\dot{\varphi}}\]}
+
+The quantity
+
+\[r^2\dot{\varphi}=\cfrac{L}{m}=v_0b\]
+
+\noindent is constant. At the initial moment the velocity is directed straight towards the wire. Then we find:
+
+\ans{\[u'(0)=\cfrac{1}{b}\]}
+
+\qbox{C2}{Express the mechanical energy $E$ of the ball in terms of $m$, $u$, $u'$, $v_0$, $b$ and $A$.}{0.3}
+The expression for the mechanical energy of the ball is as follows:
+
+\[E=\cfrac{m\dot{r}^2}{2}+\cfrac{mr^2\dot{\varphi}^2}{2}-\cfrac{A}{r^2}\]
+
+From the law of conservation of angular momentum we have:
+
+\[L=mr^2\dot{\varphi}=mv_0b\]
+
+whence:
+
+\[E=\cfrac{m\dot{r}^2}{2}+\cfrac{mv^2_0b^2}{2r^2}-\cfrac{A}{r^2}\]
+
+Passing to the variables $u$ and $u'$, we obtain:
+
+\ans{\[\cfrac{mv^2_0b^2}{2}\left(u'^2+u^2\right)-Au^2=E=\cfrac{mv^2_0}{2}\]}
+
+\qbox{C3}{Obtain the dependence $u(\varphi)$. Express the answer in terms of $m$, $v_0$, $b$, $A$ and $\varphi$.}{0.7}
+Differentiating the expression for the energy with respect to $\varphi$, we obtain the equation of harmonic oscillations:
+
+\[u''=-u\left(1-\cfrac{2A}{mv^2_0b^2}\right)\]
+
+with angular frequency:
+
+\[\omega_0=\sqrt{1-\cfrac{2A}{mv^2_0b^2}}\]
+
+We write the general solution in the form:
+
+\[u(\varphi)=C\sin\left(\omega_0\varphi+\varphi_1\right)\]
+
+Taking into account the initial conditions:
+
+\[u(0)=0\quad u'(0)=\cfrac{1}{b}\]
+
+We find:
+
+\ans{\[u(\varphi)=\cfrac{1}{b\sqrt{1-\cfrac{2A}{mv^2_0b^2}}}\sin\left(\varphi\sqrt{1-\cfrac{2A}{mv^2_0b^2}}\right)\]}
+
+\qbox{C4}{On the answer sheet, sketch qualitatively the trajectory of the centre of the ball in the coordinates $u,\varphi$. The coordinates of all characteristic points can be expressed in terms of $m$, $v_0$, $b$ and $A$.}{0.6}
+The quantity $u$, starting from zero, reaches a maximum, and then, on reaching zero, remains constant in time. The graph is shown in the figure below:
+
+\ans{\phimg[375pt]{sfigs/img1.png}}
+
+\qbox{C5}{Using the value of the parameter $A$ found in question \textbf{A4}, find the initial velocity of the ball $v_1$ at which, during the time of interaction between it and the wire, the direction of the velocity of the ball changes to the opposite.\par\smallskip
+Express the answer in terms of $m$, $b$, $R$, $\lambda$ and the electric constant $\epsilon_0$.}{0.5}
+When the direction of the velocity of the ball changes to the opposite, the total change of the angle $\varphi$ is $2\pi$. Hence we find the value of $\omega_0$:
+
+\[\omega_0=\cfrac{1}{2}\]
+
+Then the parameter $A$ is:
+
+\[A=\cfrac{3mv^2_1b^2}{8}\]
+
+Equating with the expression obtained in question $\textbf{A4}$
+
+\[\cfrac{\lambda^2R^3}{2\pi\epsilon_0}=\cfrac{3mv^2_1b^2}{8}\]
+
+we find:
+
+\ans{\[v_1=\cfrac{2\lambda R}{b}\sqrt{\cfrac{R}{3\pi\epsilon_0m}}\]}
+
+\parthead{Part D. Finding the force of interaction of the ball with the wire by the method of images (3.5 points)}\par\vspace{0.00pt}
+\qbox{D1}{Find $S$ and $q_2$. Express the answers in terms of $R$, $L$ and $q$.}{0.6}
+We introduce at the centre of the sphere a cylindrical coordinate system with the $z$ axis directed along the line joining the centre of the sphere with the charge $q_1$.
+
+The potential of the charges $q_1$ and $-q_2$ at any point on the surface of the ball is zero, therefore:
+
+\[\cfrac{q_1}{\sqrt{r^2+(x-L)^2}}=\cfrac{q_2}{\sqrt{r^2+(x-S)^2}}\] 
+
+or:
+
+\[(q^2_1-q^2_2)(r^2+x^2)+2x(q^2_2L-q^2_1S)+q^2_1S^2-q^2_2L^2=0\]
+
+Since $r^2+x^2=R^2$, the coefficient of $x$ is zero. Then we obtain a system of equations:
+
+\[\cfrac{L}{S}=\cfrac{q^2_1}{q^2_2}\qquad (q^2_1-q^2_2)R^2=q^2_2L^2-q^2_1S^2\]
+
+solving which, we find:
+
+\ans{\[S=\cfrac{R^2}{L}\quad q_2=\cfrac{q_1R}{L}\]}
+
+\qbox{D2}{Find $dq_1$, $dq_2$, $S$ and $r_-$.\par\smallskip
+Express the answers in terms of $\lambda$, $R$, $r$, $\alpha$ and $d\alpha$.}{0.4}
+For $dq_1$ we have:
+
+\[dq_1=\lambda rd\tan{\alpha}\]
+
+or:
+
+\ans{\[dq_1=\cfrac{\lambda r}{\cos^2\alpha}d\alpha\]}
+
+The element under consideration is at a distance $L=\cfrac{r}{\cos\alpha}$ from the centre of the ball. Hence we find $dq_2$ and $S$:
+
+\ans{\[dq_2=\cfrac{\lambda R}{\cos\alpha}d\alpha\quad S=\cfrac{R^2\cos\alpha}{r}\]}
+
+For $r_{-}$ we have:
+
+\[r_{-}=r-S\cos\alpha\]
+
+or
+
+\ans{\[r_{-}=r-\cfrac{R^2\cos^2\alpha}{r}\]}
+
+\qbox{D3}{Find the magnitude and direction (attraction or repulsion) of the vector sum of the forces $d\vec F=d\vec F_++d\vec F_-$ of interaction of the charges $dq_2$ and $-dq_2$ with the wire. Express the answer in terms of $\lambda$, $R$, $r$, $\alpha$, $d\alpha$ and the electric constant $\epsilon_0$.}{0.2}
+The pair of image charges is attracted to the wire, since the negative charge is at a smaller distance from the wire.
+
+For the attractive force, taking into account the electric field of the wire, we have:
+
+\[dF=\cfrac{\lambda dq_2}{2\pi\epsilon_0}\left(\cfrac{1}{r_{-}}-\cfrac{1}{r}\right)\]
+
+or:
+
+\ans{The force is attractive and equal to
+
+\[dF=\cfrac{\lambda^2R^3}{2\pi\epsilon_0r^3}\cfrac{\cos\alpha d\alpha}{1-\cfrac{R^2}{r^2}+\cfrac{R^2}{r^2}\sin^2\alpha}\]}
+
+\qbox{D4}{Find the magnitude and direction of the total force of interaction of the ball with the wire $F_\text{tot}$.\par\smallskip
+Express the answer in terms of $\lambda$, $R$, $\theta$ and the electric constant $\epsilon_0$.}{1.0}
+To find the total force, we calculate the integral of the expression obtained in question $\textbf{D3}$ from $-\cfrac{\pi}{2}$ to $\cfrac{\pi}{2}$.
+
+We introduce the quantity $t$ equal to:
+
+\[t=\cfrac{R\sin\alpha}{\sqrt{r^2-R^2}}\]
+
+Then we obtain:
+
+\[F=\cfrac{\lambda^2R^2}{2\pi\epsilon_0r\sqrt{r^2-R^2}}\int\limits_{-\frac{R}{\sqrt{r^2-R^2}}}^{\frac{R}{\sqrt{r^2-R^2}}}\cfrac{dt}{1+t^2}=\cfrac{\lambda^2}{\pi\epsilon_0}\cfrac{R}{r}\cfrac{R}{\sqrt{r^2-R^2}}\arctan\cfrac{R}{\sqrt{r^2-R^2}}\]
+
+Taking into account the relation between $r$, $R$ and $\theta$, we find:
+
+\ans{The force is attractive and equal to
+
+\[F=\cfrac{\lambda^2}{\pi\epsilon_0}\cfrac{\sin^2\theta\cdot{\theta}}{\cos\theta}\]}
+
+\qbox{D5}{Find the potential energy $W_p$ of the interaction of the ball with the wire.\par\smallskip
+Express the answer in terms of $\lambda$, $R$, $\theta$ and the electric constant $\varepsilon_0$.}{1.0}
+Taking into account that the ball is attracted to the wire, the expression for the potential energy is as follows:
+
+\[W_p=-\int\limits_r^{\infty}F(r)dr\]
+
+We find $dr$ in terms of the variables $R$ and $\theta$:
+
+\[dr=d\left(\cfrac{R}{\sin\theta}\right)=-\cfrac{R\cos\theta d\theta}{\sin^2\theta}\]
+
+Then we have:
+
+\[W_p=-\cfrac{\lambda^2R}{\pi\epsilon_0}\int\limits_0^{\theta}\theta d\theta\]
+
+whence:
+
+\ans{\[W_p(\theta)=-\cfrac{\lambda^2R\theta^2}{2\pi\epsilon_0}\]}
+
+\qbox{D6}{What velocity $v_\text{coll}$ will an uncharged metal ball of radius $R$ and mass $m$ have when it collides with the wire, if it is released from infinity without initial velocity?\par\smallskip
+Express the answer in terms of $\lambda$, $R$, $m$ and the electric constant $\varepsilon_0$.}{0.3}
+At the moment of contact between the ball and the wire $\theta=\cfrac{\pi}{2}$.
+
+We write the law of conservation of energy:
+
+\[\cfrac{mv^2_0}{2}=\cfrac{\lambda^2R}{2\pi\epsilon_0}\left(\cfrac{\pi}{2}\right)^2\]
+
+whence:
+
+\ans{\[v=\cfrac{\pi\lambda}{2}\sqrt{\cfrac{R}{\pi\epsilon_0m}}\]}
+
+\parthead{Part E. Exact conditions for no contact (2.8 points)}
+\qbox{E1}{For a given value of $v_0$, obtain the dependence of the square of the radial component of the velocity $\dot r^2$ on the parameter $\theta$.\par\smallskip
+Express the answer in terms of $m$, $v_0$, $\lambda$, $R$, $b$, the electric constant $\varepsilon_0$ and $\theta$.}{0.4}
+From the law of conservation of energy we have:
+
+\[\cfrac{mv^2}{2}-\cfrac{\lambda^2R\theta^2}{2\pi\epsilon_0}=\cfrac{mv^2_0}{2}\]
+
+We represent the velocity in the following form:
+
+\[v^2=\dot{r}^2+r^2\dot{\varphi}^2\]
+
+Taking into account the law of conservation of angular momentum
+
+\[L=mv_0b=mr^2\dot{\varphi}\]
+
+we find:
+
+\ans{\[\dot{r}^2=v^2_0-v^2_0\cfrac{b^2}{R^2}\sin^2\theta+\cfrac{\lambda^2R}{\pi\epsilon_0m}\theta^2\]}
+
+\qbox{E2}{Sketch qualitative graphs of the dependence $\dot r^2(\theta)$ for different values of $v_0$.}{0.6}
+Depending on the value of $v_0$, the functions are divided into three types:
+
+1) those crossing the horizontal axis at $\theta<\cfrac{\pi}{2}$;
+
+2) those not crossing the horizontal axis;
+
+3) those touching the horizontal axis at $\theta<\cfrac{\pi}{2}$.
+
+\phimg[375pt]{sfigs/img2.png}
+
+\qbox{E3}{Assuming all quantities except $v_0$ to be constant, obtain a system of equations that allows the quantity $v_\text{crit}$ to be determined.\par\smallskip
+The system of equations may contain $m$, $R$, $b$, $\lambda$, the electric constant $\varepsilon_0$, $\theta_\text{max}$ and $v_\text{crit}$.}{0.6}
+At sufficiently large velocities (a function of type 1) the graph crosses the horizontal axis. At the moment of crossing $\dot{r}$ changes sign, since $\dot{r}^2>0$.
+
+At sufficiently low velocities (a function of type 2) the value of $\dot{r}^2$ at the extremum is positive, so the ball falls onto the wire.
+
+A function of type 3 is the limiting case between those considered above: at the extremum the value of the function $\dot{r}^2$ vanishes.
+
+At arbitrarily large velocities the ball will not touch the wire.
+
+Hence it is clear that, in addition to setting $\dot{r}^2$ equal to zero, the derivative $\cfrac{d\dot{r}^2}{d\varphi}$ must also be set equal to zero, which as a system is written as follows:
+
+\ans{\[\left(\cfrac{b^2\sin^2\theta_{max}}{R^2}-1\right)=\cfrac{\lambda^2R\theta^2_{max}}{mv^2_0\pi\epsilon_0}\qquad\cfrac{b^2\sin2\theta_{max}}{R^2}=\cfrac{2\lambda^2R\theta_{max}}{mv^2_0\pi\epsilon_0}\]}
+
+\qbox{E4}{Find $v_\text{crit1}$, $v_\text{crit2}$ and $v_\text{crit3}$ corresponding to the following values of $b$:
+\[b_1=20R,\quad b_2=3R,\quad b_3=1.1R\]
+Express the answers in terms of $m$, $R$, $\lambda$ and the electric constant $\varepsilon_0$.}{1.2}
+From the equation for the vanishing derivative we find:
+
+\[v_0=\lambda\sqrt{\cfrac{R}{\pi\epsilon_0m}}\cdot{\cfrac{R}{b}\sqrt{\cfrac{2\theta_{max}}{\sin2\theta_{max}}}}\]
+
+To find $v_0$ it is necessary to determine $\theta_{max}$.
+
+Dividing the equations by each other, we obtain:
+
+\[\cfrac{k^2\sin^2\theta_{max}-1}{k^2\sin2\theta_{max}}=\cfrac{\theta_{max}}{2}\quad k=\cfrac{b}{R}\]
+
+Solving the equation on a calculator, we find:
+
+\[\theta_{max1}=0.296~\text{rad}\quad\theta_{max2}=0.793~\text{rad}\quad\theta_{max3}=1.459~\text{rad}\]
+
+whence:
+
+\ans{\[v_{crit1}\approx{5.15\cdot{10^{-2}}\lambda\sqrt{\cfrac{R}{\pi\epsilon_0m}}}\quad v_{crit2}\approx{4.20\cdot{10^{-1}}\lambda\sqrt{\cfrac{R}{\pi\epsilon_0m}}}\quad v_{crit3}\approx{3.30\lambda\sqrt{\cfrac{R}{\pi\epsilon_0m}}}\]}
+
+
+\end{document}

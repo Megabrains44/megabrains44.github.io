@@ -1,0 +1,170 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont A ``Simple'' Capacitor}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. A charged plate in a capacitor.}
+
+Midway between the identical uncharged metal plates of a parallel-plate capacitor with area~$S$ and distance between them $d\ll{\sqrt{S}}$ there is a dielectric plate of the same shape and of mass $m$, charged uniformly over its surface with charge $q>0$. The capacitor plates are connected to a source of constant voltage $\mathcal{E}$ with zero internal resistance. Then the plate is released. While the plate moves, the capacitor plates remain at rest.
+
+Denote by~$x$ the displacement of the plate from its initial position, by~$q_1$ the charge of the left capacitor plate, and by~$q_2$ the charge of the right capacitor plate.
+
+\phimg[220pt]{figs/img1.jpg}
+
+\qbox{A1}{Express the charges of the capacitor plates~$q_1(x)$ and~$q_2(x)$ in terms of $\mathcal{E}$, $S$, $d$, $q$, $x$ and physical constants.}{0.50}
+
+\qbox{A2}{Express the force of electrostatic interaction~$F(x)$ of the plate with the capacitor plates in terms of $\mathcal{E}$, $S$, $d$, $q$, $x$ and physical constants.}{0.50}
+
+One can show that the dependence of the displacement of the plate~$x(t)$ on time has the following form:
+\[x(t)=Ae^{at}+Be^{-at}+C,\]
+where $a$ depends only on~$\mathcal{E}$, $S$, $d$, $q$ and~$m$, and $A$, $B$ and~$C$ are determined by the initial conditions.
+
+\qbox{A3}{Express $a$, $A$, $B$ and~$C$ in terms of $\mathcal{E}$, $S$, $d$, $q$, $m$ and physical constants.}{1.00}
+
+\qbox{A4}{Express the speed of the plate~$v^*$ at the moment it hits a capacitor plate in terms of $\mathcal{E}$, $S$, $d$, $q$, $m$ and physical constants.}{1.00}
+
+\parthead{Part B. A capacitor with a dielectric}
+
+A parallel-plate capacitor with plate area~$S$ and distance between the plates $d\ll{\sqrt{S}}$ is filled with a dielectric of permittivity $\varepsilon$ and resistivity $\rho$. The dielectric and the plates are in good electrical contact. Let the potential difference between the capacitor plates be $V$.
+
+\phimg[200pt]{figs/img2.jpg}
+
+\qbox{B1}{Find the charges~$q$ on the metal plates of the capacitor. Express the answer in terms of $V$, $S$, $d$, $\varepsilon$ and physical constants.}{0.30}
+
+\qbox{B2}{Find the current~$I$ flowing through the dielectric. Express the answer in terms of $V$, $S$, $d$, $\rho$ and physical constants.}{0.30}
+
+It follows from the two previous questions that in an electric circuit such a capacitor is equivalent to some connection of a resistor with resistance~$R$ and a capacitor with capacitance $C$.
+
+\qbox{B3}{Find $R$ and~$C$, and state the type of connection of these elements (in series or in parallel).}{0.40}
+
+Now the composite capacitor is connected to a source of constant voltage~$\mathcal{E}$ with internal resistance $r$. At the initial moment the capacitor is uncharged.
+
+\qbox{B4}{Find the time dependence of the current~$I(t)$ flowing through the source. Express the answer in terms of $\mathcal{E}$, $r$, $R$, $C$ and~$t$.}{2.00}
+
+\parthead{Part C. A capacitor with two dielectrics}
+
+A parallel-plate capacitor with distance~$d$ between the plates is filled with two dielectrics: one with permittivity $\varepsilon_1$, resistivity $\rho_1$ and contact area with the plates $S_1$, and the other with permittivity $\varepsilon_2$, resistivity $\rho_2$ and contact area with the plates $S_2$. Both dielectrics are in good electrical contact with the capacitor plates.
+
+\qbox{C1}{Find the equivalent capacitance~$C_0$ of this capacitor. Express the answer in terms of $S_1$, $S_2$, $\varepsilon_1$, $\varepsilon_2$, $d$ and physical constants.}{0.40}
+
+\qbox{C2}{Find the equivalent resistance~$R_0$ of this capacitor. Express the answer in terms of $S_1$, $S_2$, $\rho_1$, $\rho_2$ and~$d$.}{0.40}
+
+This capacitor, in series with a capacitor of capacitance~$C$, is connected to a source of constant voltage $\mathcal{E}$ with zero internal resistance. While the switch was open, the capacitors were uncharged. The voltage across the composite capacitor is measured by an ideal voltmeter $V$.
+
+\phimg[220pt]{figs/img3.jpg}
+
+\qbox{C3}{Find the charge~$q_C(0)$ on the capacitor of capacitance $C$ immediately after the switch is closed. Express the answer in terms of $\mathcal{E}$, $C$ and~$C_0$.}{0.40}
+
+\qbox{C4}{Find the dependence of the voltmeter reading~$V(t)$ on the time $t$ after the switch is closed. Express the answer in terms of $\mathcal{E}$, $C$, $C_0$, $R_0$ and~$t$.}{1.30}
+
+\qbox{C5}{What amount of heat~$Q_{R_0}$ will be released in the resistance $R_0$? Express the answer in terms of $\mathcal{E}$, $C$ and~$C_0$.}{0.50}
+
+\textbf{Note:}
+\[\int\frac{dx}{ax+b}=\frac{1}{a}\ln\left(ax+b\right)+C\qquad \int e^{ax}dx=\frac{e^{ax}}{a}+C\]
+
+\end{document}

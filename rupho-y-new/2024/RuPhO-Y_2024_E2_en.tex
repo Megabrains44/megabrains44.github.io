@@ -1,0 +1,341 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Diffraction of Ultrasonic Waves}
+\end{center}
+\vspace{13.4pt}
+
+\noindent\textbf{Introduction}
+
+As is well known, \textbf{sound} is the phenomenon of propagation of elastic longitudinal waves in a medium. In a narrower sense, we will call these waves themselves sound. A sound wave propagating in space, like any other wave, can be described by the wave equation:
+\[\frac{1}{c^2}\frac{\partial^2 u}{\partial t^2} = \Delta u,\]
+where $\Delta u = \frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2} + \frac{\partial^2 u}{\partial z^2}$, $u = u(x, y, z, t)$ is the displacement of the particles of the medium from their initial position along the direction of propagation, $x$, $y$, $z$ are the spatial coordinates, and $t$ is time.
+
+\textbf{Ultrasound} is sound with a frequency higher than that perceived by the human ear. It is usually implied that the frequency of ultrasound is $\geq 20~\mathrm{kHz}$.
+
+Recall that a \textbf{wavefront} is the locus of points of the medium at which the wave has the same phase. According to the Huygens--Fresnel principle, each element of the wavefront can be regarded as the centre of a secondary disturbance generating secondary spherical waves, and the resulting oscillation at each point of space is determined by the interference of these waves.
+
+Light and sound waves are of different nature, but they are described by the same equations, and the same principles of wave propagation can be applied to them; therefore we can speak of diffraction and interference of sound. This problem is devoted to the study of these phenomena.
+
+\vspace{4pt}
+\noindent\emph{\textbf{Equipment:}}
+
+\begin{enumerate}[leftmargin=27pt, itemsep=1pt, topsep=4pt]
+\item Oscilloscope
+\item Generator
+\item Receiver in a white holder
+\item Transmitter in a black holder
+\item Double-slit plate
+\item Multi-slit plate
+\item Zone plates (3 pcs.)
+\item Holder for the plates
+\item Goniometer (all 4 arms have the same length)
+\item Plate with nails
+\item Focusing structure (issued on request by the invigilator)
+\item Lifting tables (3 pcs.)
+\item Tape measure
+\item Ruler 50 cm
+\item Graph paper (3 sheets with the corresponding part indicated in the corner of the sheet + 1 spare sheet)
+\item Masking tape
+\item Protective screen
+\item BNC-BNC tee
+\item Connecting wires:
+\begin{itemize}
+\item BNC-BNC --- 1 pc.
+\item BNC-banana --- 2 pcs.
+\end{itemize}
+\item Inductors connected in series (not shown in the photo)
+\end{enumerate}
+
+\noindent\begin{minipage}{\linewidth}\phimg[375pt]{figs/img1.jpg}
+\centerline{Equipment}\end{minipage}
+
+\vspace{6pt}
+\noindent\emph{\textbf{Notes:}}
+
+\begin{enumerate}[leftmargin=27pt, itemsep=2pt, topsep=4pt]
+\item The inductors given to you are needed to reduce the level of low-frequency noise. When taking the signal from the receiver, they should be connected in parallel to the corresponding oscilloscope channel. To reduce other noise, it may be useful to use signal averaging on the oscilloscope.
+\item Do not apply a voltage with an amplitude greater than $1~\mathrm{V}$ to the transmitter, i.e. the double amplitude must not exceed $2~\mathrm{V}$.
+\item Be careful when handling the goniometer: do not lift it and do not put other equipment on it. Careless handling may break it.
+\item Do not stick masking tape on the protractor of the goniometer.
+\item Be careful when working with the focusing structure used in Part \textbf{F}. Do not turn it over or shake it, otherwise the scattering centres installed in it may fall out of their holes. \emph{\textbf{Do not pull the scattering centres out of the plates and do not change their configuration.}}
+\item After completing the work, the graph paper should be signed, folded in half and handed in together with the solution. \emph{\textbf{If any of the sheets issued is missing, the questions in which it is used will be marked 0 points.}}
+\item If you use the spare sheet of graph paper, write in the corner of the sheet the part of the problem in which it is used.
+\end{enumerate}
+
+\parthead{Part A. Determining the wavelength and the speed of sound (1.1 points)}
+\noindent In this part you are to find the optimal frequency $f$ for the measurements and determine the corresponding values of the wavelength $\lambda$ and the speed of sound $v_{s}$.
+
+Place the transmitter and the receiver at a distance of about $10~\mathrm{cm}$, pointing them at each other, and fix them on one straight line. Apply a sinusoidal voltage with amplitude $A \approx 1~\mathrm{V}$ to the transmitter.
+
+\qbox{A1}{Determine the frequency $f$ at which the amplitude of the voltage on the receiver $A_{out}$ is maximal.}{0.15}
+
+From now on, use the frequency $f$ found in question \textbf{A1} and do not change the amplitude of the voltage on the transmitter.
+
+\qbox{A2}{Devise and describe a method that allows the wavelength at the frequency found earlier to be determined. Using it, determine the wavelength $\lambda$.}{0.70}
+
+\qbox{A3}{From the results of the previous measurements, determine the speed of sound $v_{s}$ in air. Compare the value found with the theoretical one.
+
+\emph{Note.} Consider the propagation of sound to be an adiabatic process. The molar mass of air is $\mu = 29~\mathrm{g/mol}$.}{0.25}
+
+\parthead{Part B. Young's double-slit interference (3.3 points)}
+\noindent Young's experiment is the first version of the double-slit experiment, carried out by Thomas Young, which proved the validity of the wave theory of light. This part of the problem is devoted to a similar experiment; however, it is not the behaviour of a light front but of a sound front in a double-slit configuration that will be studied.
+
+Cover one of the slots of the double-slit plate with tape. We call the \textbf{main axis} (MA) of the system the straight line passing through the centre of the slot perpendicular to its plane.
+
+Fix on the table the graph paper used in Part \textbf{B}. Place the plate with the slot on it. Place the transmitter and the receiver on the MA on opposite sides of the slot so that the transmitter is at a distance of $20~\mathrm{cm}$ from it and the receiver at a distance of $4~\mathrm{cm}$. When doing questions \textbf{B1--B2}, do not move the transmitter, and move the receiver only in the horizontal plane, not more than $8~\mathrm{cm}$ away from the MA.
+
+\textbf{The graph paper must be signed and handed in together with the work.}
+
+\qbox{B1}{In the horizontal plane containing the receiver, determine experimentally the points of the wavefront containing the initial position of the receiver. Mark them on the graph paper and draw a smoothing curve.}{0.70}
+
+\qbox{B2}{Repeat the previous question for an initial distance between the slot and the receiver of $10~\mathrm{cm}$.}{0.50}
+
+\qbox{B3}{Draw a conclusion: at which of the distances used can the slot be considered a point source of waves with better accuracy?}{0.20}
+
+Remove the tape from the slit. Now we call the main axis (MA) of the system the straight line passing through the centre of the plate perpendicular to its plane.
+
+Place the transmitter and the receiver on the MA on opposite sides of the plate so that the transmitter is at a distance of $20~\mathrm{cm}$ from it; choose the distance to the receiver yourself so that the slits can be considered thin with good accuracy. Do not move the transmitter, and move the receiver only in the horizontal plane perpendicular to the MA.
+
+\qbox{B4}{Take the dependence $A(y)$ of the signal amplitude at the receiver on the distance between the receiver and the MA (at least 25 points). Plot its graph.
+
+\emph{Note.} You should find at least one minimum of the signal.}{1.30}
+
+\qbox{B5}{Using the results of question \textbf{B4}, calculate the wavelength $\lambda$. Give all the theoretical derivations used in the calculations. Compare the value obtained with the one found in Part \textbf{A}.}{0.60}
+
+\parthead{Part C. Multi-slit plate (2.3 points)}
+\noindent In this part you are to study the wavefront of the multi-slit plate. We will not describe the design of the plate, but only study its properties. We call the main axis (MA) of the system the straight line passing through the centre of the plate perpendicular to its plane. It is known that if a point source of waves is placed on the MA, then, due to the special arrangement of the cut-outs, the waves will be ``focused'' on the other side of the plate from the source, on the MA at a distance $b$ from it, and for $a$ and $b$ a relation equivalent to the thin lens formula holds:
+\[\frac{1}{a} + \frac{1}{b} = \frac{1}{f},\tag{1}\]where $f$ is a parameter of the plate, which we will call the focal length.
+
+\qbox{C1}{Take the dependence $b(a)$ for at least 5 different values of $a$. Plot a linearized graph of the dependence and determine $f$ from it.}{0.90}
+
+Formula $(1)$ is equivalent to the thin lens formula; it does not follow from it, however, that the plate changes the original wavefront in the same way as a lens. Next we will study the wavefront of the sound wave after passing through the multi-slit plate, as well as the front created by the source itself.
+
+Fix on the table the graph paper used in Part \textbf{C}. Place the multi-slit plate on it. Place the transmitter and the receiver on the MA so that the transmitter is at its focus and the receiver is on the other side of the plate at a distance of at least $30~\mathrm{cm}$. When doing questions \textbf{C2--C3}, do not move the transmitter, and move the receiver only in the horizontal plane, not more than $12~\mathrm{cm}$ away from the MA.
+
+\textbf{The graph paper must be signed and handed in together with the work.}
+
+\qbox{C2}{In the horizontal plane containing the receiver, determine experimentally the points of the wavefront containing the initial position of the receiver. Mark them on the graph paper and draw a smoothing curve.}{0.60}
+
+For comparison, we study the wavefront without the plate.
+
+Put the receiver in its initial position, and then remove the plate.
+
+\qbox{C3}{In the horizontal plane containing the receiver, determine experimentally the points of the wavefront containing the initial position of the receiver. Mark them on the graph paper and draw a smoothing curve.}{0.60}
+
+We will consider a wavefront to be plane if the projections onto the MA of the distances between its points do not exceed the wavelength $\lambda$.
+
+\qbox{C4}{Draw a conclusion: can the sound front that has passed through the plate be considered plane, and the source point-like? Justify your answer.}{0.20}
+
+\parthead{Part D. Zone plates (6.9 points)}
+\noindent A \textbf{zone plate} is a device for focusing light, sound or other waves. Its principle of operation is based on near-field diffraction: several odd Fresnel zones, starting from the first, are cut out in the plate. Let us consider the theory of Fresnel diffraction in more detail.
+
+Let a point sound source be located in front of a screen that does not transmit sound, at a distance $a$ from it. The wavelength emitted by the source is $\lambda$. As is well known, if only the odd Fresnel zones are cut out in the screen, the waves that have passed through them will interfere, forming an intensity maximum on the opposite side of the screen from the source. The distance $b$ between this maximum and the screen is determined by the radii of the Fresnel zones.
+
+We call the main axis (MA) of the system the straight line passing through the centre of the plate perpendicular to its plane.
+
+\qbox{D1}{For the situation described, obtain an expression for the outer radius $r(m)$ of the $m$-th Fresnel zone ($m = 1, 2, ...$) in the paraxial approximation. Express the answer in terms of $m$, $a$, $b$ and $\lambda$.}{0.40}
+
+\qbox{D2}{Show that the following relation holds for the plate:
+\[\frac{1}{a}+\frac{1}{b} = \frac{1}{f}\]where $f$ is a parameter of the plate called the focal length. Express $f$ in terms of $m$, $r(m)$, $\lambda$.}{0.20}
+
+Fix on the table the graph paper used in Part \textbf{D}.
+
+\textbf{The graph paper must be signed and handed in together with the work.}
+
+\qbox{D3}{For each of the plates take the dependence $b(a)$ for at least 5 different values of $a$. Plot linearized graphs of the dependence on one sheet of graph paper and determine $f$ for each plate from them.}{1.50}
+
+\qbox{D4}{For each plate measure $r(m)$ directly for all $m$ and, on their basis, calculate $f$ using the results of question \textbf{D2}. Which method of determining $f$ is more accurate?
+
+\emph{Note.} If you need to plot several graphs in this question, plot them on one sheet of graph paper.}{0.80}
+
+In the previous part of the problem we considered the behaviour of the wavefront with the receiver far from the multi-slit plate ($\geq 30~\mathrm{cm}$). Now we will study the wavefront near the zone plate ($<30~\mathrm{cm}$).
+
+Place the transmitter and the receiver on the MA of the zone plate with the smallest focal length so that the transmitter is at its focus and the receiver is on the other side of the plate at a distance of $5~\mathrm{cm}$ from it. When doing questions \textbf{D5--D6}, do not move the transmitter, and move the receiver only in the horizontal plane, not more than $8~\mathrm{cm}$ away from the MA.
+
+We introduce $\varphi(y)$, the phase of the receiver signal at a point at distance $y$ from the MA. Denote $\Delta\varphi(y)=\varphi(y)-\varphi(0)$.
+
+\qbox{D5}{Take the dependence $\Delta\varphi(y)$ (at least 20 points). Then remove the lens and, without changing the position of the transmitter, take the analogous dependence $\Delta\varphi_{0}(y)$ (at least 20 points). Plot these dependences on one graph.}{1.50}
+
+\qbox{D6}{Repeat the actions of question \textbf{D5} for distances between the plate and the receiver of $15~\mathrm{cm}$ and $25~\mathrm{cm}$.}{2.20}
+
+\qbox{D7}{At which of the distances studied can the wavefront be considered plane with the best accuracy in the region $|y|<5~\mathrm{cm}$?}{0.30}
+
+\parthead{Part E. Bragg diffraction (4.2 points)}
+\noindent\begin{minipage}[t]{0.66\linewidth}
+\setlength{\parindent}{15pt}\setlength{\parskip}{4pt}
+Consider the scattering of X-rays by a periodic structure, for example, a crystal lattice. At certain angles of incidence and reflection of a \textbf{plane front}, maxima of the intensity of the scattered wave are observed, which is due to the interference of waves from different scattering centres. The phenomenon described is called Bragg diffraction, named after W.~Bragg, who first discovered it. Similar processes can be observed for ultrasonic waves. In the problem, the role of the crystal is played by a lattice of nails with a certain pitch $d$.
+
+We denote the angle of incidence of the wave on the lattice by $\theta$; the angle of reflection is taken equal to the angle of incidence.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\linewidth}
+\vspace{0pt}\centering\includegraphics[width=\linewidth]{figs/img2.png}
+
+{\fontsize{9}{11}\selectfont Reflection of rays from the crystal lattice}
+\end{minipage}
+
+\qbox{E1}{Obtain an expression relating $\theta$, $\lambda$ and $d$ at the angles $\theta$ corresponding to the principal maxima of the intensity of the scattered wave.
+
+\emph{Note.} Consider the phase shift on reflection of the wave from different scattering centres.}{0.60}
+
+Place the crystal model in the centre of the goniometer disk as shown in the photo. Place the transmitter and the receiver on different arms of the goniometer. Put the protective screen between the arms of the goniometer so as to prevent the signal of the transmitter from reaching the receiver directly. When assembling the setup, take into account that ultrasound is well reflected from hard surfaces, including the walls and the protective screen.
+
+\noindent\begin{minipage}{\linewidth}\phimg[190pt]{figs/img3.jpg}
+\centerline{Measurement setup (the protective screen is not shown in the photo)}\end{minipage}
+
+\qbox{E2}{Measure the dependence of the signal amplitude at the receiver on the angle $\theta$ in the range from $20^\circ$ to $70^\circ$. Plot its graph. Indicate the positions of the maxima due to Bragg reflection and explain their number.}{1.30}
+
+\qbox{E3}{Using the expression from question \textbf{E1}, calculate the lattice pitch $d$.}{0.20}
+
+\noindent\begin{minipage}[t]{0.70\linewidth}
+\setlength{\parindent}{15pt}
+Now consider a different incidence of rays on the lattice. Let the lattice be rotated by $45^\circ$ relative to its initial position (see the figure).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.25\linewidth}
+\vspace{0pt}\centering\includegraphics[width=\linewidth]{figs/img4.png}
+
+{\fontsize{9}{11}\selectfont Reflection of rays from the crystal lattice}
+\end{minipage}
+
+\qbox{E4}{Obtain for this case an expression relating $\theta$, $\lambda$ and $d$ at the angles $\theta$ corresponding to the principal maxima of the intensity of the scattered wave.}{0.60}
+
+Rotate the crystal model by $45^\circ$ as shown in the photo.
+
+\noindent\begin{minipage}{\linewidth}\phimg[190pt]{figs/img5.jpg}
+\centerline{Measurement setup (the protective screen is not shown in the photo)}\end{minipage}
+
+\qbox{E5}{Measure the dependence of the signal amplitude at the receiver on the angle $\theta$ in the range from $20^\circ$ to $70^\circ$. Plot its graph. Indicate the positions of the maxima due to Bragg reflection and explain their number.}{1.30}
+
+\qbox{E6}{Using the expression from question \textbf{E4}, calculate the lattice pitch $d$.}{0.20}
+
+\parthead{Part F. Non-periodic focusing structure (2.2 points)}
+\noindent In the previous part we considered the interference of waves from periodic scattering centres, leading to the phenomenon of Bragg diffraction. In this part of the problem we will consider a non-periodic structure that, owing to diffraction on centres arranged in a special way, makes it possible to ``focus'' a plane wavefront at a certain distance $f$ from its edge (see Fig.~4), which we will call the focal distance. We require that the waves scattered on the centres of the intended structure arrive at the focus differing in phase by $2 \pi m$, where $m \in \mathbb{Z}$.
+
+We introduce a rectangular coordinate system $Oxy$ with the origin at the focus, as shown in the photo. Note that the $Ox$ axis is shifted relative to the axis of symmetry of the plate. In the notation of Fig.~5, we will call 1 and 2 the lower and upper shutters respectively, and 3 the central shutter.
+
+\emph{Note.} Make sure that the lower ends of the metal rods (scattering centres) go into the corresponding holes in the lower plate. If you have disturbed the original configuration of the centres, you can restore it using Fig.~4.
+
+\noindent\begin{minipage}{\linewidth}\phimg[140pt]{figs/img6.jpg}
+\centerline{Scattering structure (top view)}\end{minipage}
+
+\noindent\begin{minipage}{\linewidth}\phimg[220pt]{figs/img7.jpg}
+\centerline{Scattering structure (side view)}\end{minipage}
+
+Let a scattering centre be placed at the point with coordinates $(x,y)$ such that the wave scattered by it arrives at the focus with a phase shift of $2\pi{}m$ relative to the unscattered wavefront.
+
+\qbox{F1}{Obtain the equation of the curve in the coordinates $Oxy$ containing such points. In the answer use $m$, $f$ and $\lambda$.}{0.90}
+
+You are given a structure in which the scattering centres are located on the curves given by the expression obtained, for several values of $m$.
+
+To create a plane wavefront, we will use the white zone plate. Place the transmitter at its focus at a distance of about $70~\mathrm{cm}$ from the plate; on a lifting table place the structure so that the central shutter faces the source. Place the receiver on the other side of the structure. Adjust the arrangement of all elements of the setup so that the $Ox$ axis of the structure coincides with the axis passing through the transmitter, the centre of the zone plate and the receiver. The centre of the central shutter must be on the same axis, in order to reduce the amplitude of the signal reaching the receiver directly from the transmitter.
+
+\emph{Notes:}
+
+\begin{enumerate}[leftmargin=27pt, itemsep=2pt, topsep=4pt]
+\item Note that you may observe a standing wave at the receiver. The amplitude of the focused wave may be comparable to the amplitude of the standing wave.
+\item Consider it known that $f < 20~\mathrm{cm}$.
+\end{enumerate}
+
+\qbox{F2}{Determine experimentally the focal length of the structure $f$. Describe how you detect the maximum of the signal. Sketch qualitatively the dependence of the signal amplitude on the coordinate $x$ near the focus ($x \in [f-3~\mathrm{cm}, f+3~\mathrm{cm}]$).}{1.30}
+
+\end{document}

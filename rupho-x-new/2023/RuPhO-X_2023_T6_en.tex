@@ -1,0 +1,263 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}\setlength{\parskip}{5.6pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Motion of a Metal Ball in the Field of a Wire (12 points)}
+\end{center}
+\vspace{-6pt}
+
+\noindent\absfig{443pt}{80pt}{\includegraphics{figs/f1.pdf}}%
+\begin{minipage}[t]{386.9pt}
+\setlength{\parindent}{15pt}\setlength{\parskip}{5.6pt}
+\hspace*{15pt}In this problem you are to study the interaction of an uncharged homogeneous metal ball with an infinitely long thin fixed wire charged uniformly along its length.
+
+In all questions of the problem the radius $R$ and mass $m$ of the ball, as well as the linear charge density of the wire $\lambda$, are considered known.
+
+Parts \textbf{A}, \textbf{B} and \textbf{C} are devoted to the study of the interaction of the ball and the wire at distances $r$ between them that are large compared with $R$.
+
+Parts \textbf{D} and \textbf{E} are devoted to an exact description of their interaction.
+\end{minipage}
+
+\par\vspace{5.40pt}\parthead{Part A. Interaction of the ball with the wire at large distances (2.4 points)}
+\noindent\begin{minipage}[t]{386.9pt}
+In this part of the problem you are to obtain the dependences of the force $F$ and the potential energy $W_p$ of the interaction between the ball and the wire.
+\end{minipage}
+
+\textbf{Note:} in all questions of Parts \textbf{A--C} assume that the distance $r$ between the centre of the ball and the wire is large compared with the radius $R$ of the ball.
+
+Let us solve the following auxiliary problems:
+
+\par\vspace{-3.80pt}\qbox{A1}{A metal ball of radius $R$ is placed in a uniform electric field $\vec E_0$.\par\smallskip
+Find the dipole moment $\vec p$ acquired by the ball.\par\smallskip
+Express the answer in terms of $\vec E_0$, $R$ and the electric constant $\epsilon_0$.}{0.8}
+
+\par\vspace{6.20pt}\qbox{A2}{Let the ball be located in an electric field directed along the $z$ axis whose strength varies according to the law:
+\[\vec E\approx(E_0+kz)\,\vec e_z\]
+where $E_0$ and $k$ are known quantities, with $kR\ll E_0$.\par\smallskip
+Find the force $F_z$ acting on the ball.\par\smallskip
+Express the answer in terms of $E_0$, $k$, $R$ and the electric constant $\epsilon_0$.}{0.5}
+
+Let us turn to the interaction of the ball with the wire.
+
+\par\vspace{3.60pt}\qbox{A3}{Find the magnitude of the electric field of the wire $E_\text{w}$ at a distance $r$ from it. Express the answer in terms of $\lambda$, $r$ and the electric constant $\varepsilon_0$.}{0.2}
+
+\par\vspace{0.70pt}\qbox{A4}{Find the magnitude and direction (attraction or repulsion) of the force $F$ exerted on the ball by the wire at a distance $r$ from it. Express the answer in terms of $\lambda$, $R$, $r$ and the electric constant $\varepsilon_0$.}{0.5}
+
+\par\vspace{0.70pt}\qbox{A5}{Show that the mechanical potential energy $W_p$ of the ball in the field of the wire at a distance $r$ between the wire and the centre of the ball is:
+\[W_p=-\frac{A}{r^2}\]
+Find $A$. Express the answer in terms of $\lambda$, $R$ and the electric constant $\varepsilon_0$.}{0.4}
+
+From now on, in all questions of Parts \textbf{B} and \textbf{C}, use the expressions for the force and the potential energy of the interaction of the ball with the wire obtained in questions \textbf{A4} and \textbf{A5} respectively.
+
+\textbf{Note:} The expression for the quantity $A$ will be needed only in question \textbf{C4}.
+
+\newpage
+
+\par\vspace{26.40pt}\parthead{Part B. Condition for no contact (0.8 points)}
+\noindent The ball flies ``towards the wire'' from infinity with initial velocity $v_0$ and impact parameter $b$.
+
+\absfig{176pt}{108pt}{\includegraphics{figs/f2.pdf}}%
+\vspace*{118pt}
+
+In this part of the problem you are to obtain approximately the conditions under which there will subsequently be no contact between the ball and the wire.
+
+\par\vspace{-0.80pt}\qbox{B1}{Find the minimum distance $r_\text{min}$ between the centre of the ball and the wire during the motion, assuming that no collision occurs. Express the answer in terms of $A$, $b$, $m$ and $v_0$.}{0.6}
+
+If the initial velocity $v_0$ of the ball is less than a critical value $v_\text{crit}$, the ball collides with the wire.
+
+\par\vspace{-5.00pt}\qbox{B2}{Find $v_\text{crit}$. Express the answer in terms of $A$, $b$ and $m$.}{0.2}
+
+\par\vspace{-5.00pt}\parthead{Part C. Trajectory of motion (2.5 points)}
+\noindent To describe the trajectory of the centre of the ball, we introduce a polar coordinate system $(r,\varphi)$ with the origin on the axis of the wire. The angle $\varphi$ is measured from the direction to infinity.
+
+\absfig{232pt}{412pt}{\includegraphics{figs/f3.pdf}}%
+\vspace*{118pt}
+
+We will also use the Binet substitution:
+\[u=\frac{1}{r}\]
+Denote $\dfrac{du}{d\varphi}$ by $u'$, and $\dfrac{dr}{dt}$ and $\dfrac{d\varphi}{dt}$ by $\dot r$ and $\dot\varphi$ respectively.
+
+\par\vspace{-5.00pt}\qbox{C1}{Express $u'$ in terms of $r$, $\dot r$ and $\dot\varphi$.\par\smallskip
+Find $u'(0)$, corresponding to the value $\varphi=0$.}{0.4}
+
+\par\vspace{3.50pt}\qbox{C2}{Express the mechanical energy $E$ of the ball in terms of $m$, $u$, $u'$, $v_0$, $b$ and $A$.}{0.3}
+
+\par\vspace{0.30pt}\qbox{C3}{Obtain the dependence $u(\varphi)$. Express the answer in terms of $m$, $v_0$, $b$, $A$ and $\varphi$.}{0.7}
+
+\par\vspace{0.70pt}\qbox{C4}{On the answer sheet, sketch qualitatively the trajectory of the centre of the ball in the coordinates $u,\varphi$. The coordinates of all characteristic points can be expressed in terms of $m$, $v_0$, $b$ and $A$.}{0.6}
+
+\newpage
+
+\par\vspace{20.40pt}\qbox{C5}{Using the value of the parameter $A$ found in question \textbf{A4}, find the initial velocity of the ball $v_1$ at which, during the time of interaction between it and the wire, the direction of the velocity of the ball changes to the opposite.\par\smallskip
+Express the answer in terms of $m$, $b$, $R$, $\lambda$ and the electric constant $\epsilon_0$.}{0.5}
+
+The equations obtained in the first three parts of the problem are by no means always applicable; however, this problem can also be solved exactly. The question of the trajectory will not be studied further, but the conditions for no contact between the ball and the wire will be obtained exactly.
+
+\par\vspace{3.70pt}\parthead{Part D. Finding the force of interaction of the ball with the wire by the method of images (3.5 points)}\par\vspace{0.00pt}
+\noindent Let us again solve an auxiliary problem.
+
+\noindent\absfig{448pt}{209pt}{\includegraphics{figs/f4.pdf}}%
+\begin{minipage}[t]{386.9pt}
+\setlength{\parindent}{15pt}\setlength{\parskip}{5.6pt}
+\hspace*{15pt}Consider a point charge $q_1$ located at a distance $L$ from the centre of an uncharged metal ball. As is well known, such a problem is solved by the method of images: at the centre of the ball and at some distance $S<R$ one must place charges $q_2$ and $-q_2$ respectively, which ensure that the potential on the surface of the ball is constant.
+
+\textbf{Note:} you may need the following antiderivative:
+\end{minipage}
+\[\int\frac{dx}{a^2+b^2x^2}=\frac{1}{ab}\arctan\left(\frac{bx}{a}\right)+C\]
+
+\par\vspace{24.30pt}\qbox{D1}{Find $S$ and $q_2$. Express the answers in terms of $R$, $L$ and $q$.}{0.6}
+
+Let us turn to the interaction of the ball with the wire. The centre of an uncharged metal ball of radius $R$ is at a distance $r$ from the wire.
+
+From the centre of the ball we draw two lines making angles $\alpha$ and $\alpha+d\alpha$ with the direction ``towards the wire''. Denote the charge of the element of the wire in the region of intersection with the lines by $dq_1$, the image charges of this element by $dq_2$ and $-dq_2$, and the distances from the charge $-dq_2$ to the centre of the ball and to the wire by $S$ and $r_-$ respectively.
+
+\absfig{252pt}{465pt}{\includegraphics{figs/f5.pdf}}%
+\vspace*{122pt}
+
+\par\vspace{-5.00pt}\qbox{D2}{Find $dq_1$, $dq_2$, $S$ and $r_-$.\par\smallskip
+Express the answers in terms of $\lambda$, $R$, $r$, $\alpha$ and $d\alpha$.}{0.4}
+
+\par\vspace{4.10pt}\qbox{D3}{Find the magnitude and direction (attraction or repulsion) of the vector sum of the forces $d\vec F=d\vec F_++d\vec F_-$ of interaction of the charges $dq_2$ and $-dq_2$ with the wire. Express the answer in terms of $\lambda$, $R$, $r$, $\alpha$, $d\alpha$ and the electric constant $\epsilon_0$.}{0.2}
+
+\newpage
+
+\noindent\absfig{445pt}{48pt}{\includegraphics{figs/f6.pdf}}%
+\begin{minipage}[t]{386.9pt}
+\setlength{\parindent}{15pt}
+\hspace*{15pt}To describe the force and the potential energy of the interaction of the ball with the wire, it is convenient to introduce the angle $\theta$, defined as follows (see the figure):
+\[\theta=\arcsin\left(\frac{R}{r}\right)=\arctan\left(\frac{R}{\sqrt{r^2-R^2}}\right).\]
+\end{minipage}
+\vspace*{10pt}
+
+\par\vspace{20.80pt}\qbox{D4}{Find the magnitude and direction of the total force of interaction of the ball with the wire $F_\text{tot}$.\par\smallskip
+Express the answer in terms of $\lambda$, $R$, $\theta$ and the electric constant $\epsilon_0$.}{1.0}
+
+\par\vspace{3.40pt}\qbox{D5}{Find the potential energy $W_p$ of the interaction of the ball with the wire.\par\smallskip
+Express the answer in terms of $\lambda$, $R$, $\theta$ and the electric constant $\varepsilon_0$.}{1.0}
+
+\par\vspace{3.10pt}\qbox{D6}{What velocity $v_\text{coll}$ will an uncharged metal ball of radius $R$ and mass $m$ have when it collides with the wire, if it is released from infinity without initial velocity?\par\smallskip
+Express the answer in terms of $\lambda$, $R$, $m$ and the electric constant $\varepsilon_0$.}{0.3}
+
+\par\vspace{-2.60pt}\parthead{Part E. Exact conditions for no contact (2.8 points)}
+\noindent An uncharged metal ball of radius $R$ and mass $m$ flies from infinity towards the wire with velocity $v_0$ and impact parameter $b>R$.
+
+In this part of the problem, for different ratios $b/R$, we will obtain restrictions on the velocity $v_0$ under which the ball moves without contact with the wire.
+
+The minimum possible velocity at which the ball moves without contact with the wire is denoted by $v_\text{crit}$.
+
+The parameter $\theta$ at the moment of closest approach of the ball to the wire is denoted by $\theta_\text{max}$.
+
+\par\vspace{6.90pt}\qbox{E1}{For a given value of $v_0$, obtain the dependence of the square of the radial component of the velocity $\dot r^2$ on the parameter $\theta$.\par\smallskip
+Express the answer in terms of $m$, $v_0$, $\lambda$, $R$, $b$, the electric constant $\varepsilon_0$ and $\theta$.}{0.4}
+
+\par\vspace{2.90pt}\qbox{E2}{Sketch qualitative graphs of the dependence $\dot r^2(\theta)$ for different values of $v_0$.}{0.6}
+
+\par\vspace{0.70pt}\qbox{E3}{Assuming all quantities except $v_0$ to be constant, obtain a system of equations that allows the quantity $v_\text{crit}$ to be determined.\par\smallskip
+The system of equations may contain $m$, $R$, $b$, $\lambda$, the electric constant $\varepsilon_0$, $\theta_\text{max}$ and $v_\text{crit}$.}{0.6}
+
+\par\vspace{3.10pt}\qbox{E4}{Find $v_\text{crit1}$, $v_\text{crit2}$ and $v_\text{crit3}$ corresponding to the following values of $b$:
+\[b_1=20R,\quad b_2=3R,\quad b_3=1.1R\]
+Express the answers in terms of $m$, $R$, $\lambda$ and the electric constant $\varepsilon_0$.}{1.2}
+
+\end{document}

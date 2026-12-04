@@ -1,0 +1,439 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Three-Phase Current}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Three-phase current circuits (3 points)}
+\qbox{A1}{The line voltage between terminals $a$ and $b$ can be represented in the form $\mathcal E_{ab}=\mathcal E_0'\cos\left(\omega t-\Delta\varphi\right)$, $\mathcal E_0'>0$. Find $\mathcal E_0'$ and $\Delta\varphi$. Express the answer in terms of $\mathcal E_0$.}{0.6}
+\[\mathcal{E}_{ab} = \mathcal{E}_{a} -  \mathcal{E}_{b} =\mathcal{E}_{0} \left( \cos \left(\omega t\right) - \cos \left(\omega t - \frac{2\pi}{3}\right)\right).\]
+
+Applying the formula for the difference of cosines, we obtain:
+
+\[\mathcal{E}_{ab} = 2 \mathcal{E}_{0}\left(\sin\left(\omega t - \frac{\pi}{3}\right) \sin\left(- \frac{\pi}{3}\right)\right) = -\sqrt{3} \mathcal{E}_{0} \sin\left(\omega t - \frac{\pi}{3}\right).\]
+
+We replace the sine by the required cosine:
+
+\[\mathcal{E}_{ab} = \sqrt{3} \mathcal{E}_{0}\cos \left(\omega t + \frac{\pi}{6}\right).\]
+
+\textit{Note.}
+
+The polarity of $\mathcal{E}_{ab}$ was not specified in the problem, so the variant $\mathcal{E}_{ab} = \mathcal{E}_{b} -  \mathcal{E}_{a}$ is possible. In this case the sign of the cosine in the final expression changes, which corresponds to a phase shift of the cosine by $\pi$:
+
+\[\mathcal{E}_{ab} = \sqrt{3} \mathcal{E}_{0}\cos \left(\omega t - \frac{ 5\pi}{6}\right).\]
+
+\ans{\[\begin{gathered}\mathcal{E'_0} = \sqrt{3} \mathcal{E}_{0}
+ \\
+ \Delta \varphi = -\frac{ \pi}{6} \quad \text{or} \quad \Delta \varphi = \frac{ 5\pi}{6}\end{gathered}\]}
+
+\qbox{A2}{Let each of the load elements ($Z_a$, $Z_b$, $Z_c$) be a resistor $R=9~\text{k}\Omega$ and a capacitor $C=2\cdot10^{-7}~\text{F}$ connected in series. Find the current amplitudes through the line wire $I_a$ and the zero wire $I_0$ (formula and numerical value).}{1.0}
+We use the method of complex amplitudes. We denote complex amplitudes by a bar over the corresponding quantities. We write Kirchhoff's second law for the loop with current $I_a$:
+
+\[\mathcal{E}_{a} = \overline{I_a}(R + r) - \overline{I_a}\frac{i}{\omega C} + \overline{I_0}r\tag{1};\]
+
+Similarly for $I_b$, $I_c$:
+
+\[\mathcal{E}_{b} = \overline{I_a}(R + r) - \overline{I_b}\frac{i}{\omega C} + \overline{I_0}r\tag{2};\]
+
+\[\mathcal{E}_{c} = \overline{I_a}(R + r) - \overline{I_c}\frac{i}{\omega C} + \overline{I_0}r\tag{3}.\]
+
+We also write Kirchhoff's first law:
+
+\[\overline{I_0} = \overline{I_a} + \overline{I_b} + \overline{I_c}\tag{4}.\]
+
+We express $\overline{I_a}$, $\overline{I_b}$, $\overline{I_c}$ from $(1)$, $(2)$, $(3)$ respectively and substitute into $(4)$:
+
+\[\overline{I_0} = \frac{\mathcal{E}_{a} - \overline{I_0}r}{R+r - \frac{i}{\omega C}} + \frac{\mathcal{E}_{b} - \overline{I_0}r}{R+r - \frac{i}{\omega C}} + \frac{\mathcal{E}_{c} - \overline{I_0}r}{R+r - \frac{i}{\omega C}}.\]
+
+Since
+
+\[\mathcal{E}_{a}+ \mathcal{E}_{b} +\mathcal{E}_{c} = 0,\]
+
+we obtain
+
+\[\overline{I_0} = 0.\]
+
+Taking this into account, we have the answer for $\overline{I_a}$:
+
+\[\begin{gathered}\overline{I_a} = \frac{\mathcal{E}_{0}}{\left(R + r \right) - \frac{i}{\omega C}},
+ \\
+ |\overline{I_a}| = I_a =  \frac{\mathcal{E}_{0}}{\sqrt{\left(R + r \right)^2 + \frac{1}{(\omega C)^2}}}.\end{gathered}\]
+
+\ans{\[I_a =  \frac{\mathcal{E}_{0}}{\sqrt{\left(R + r \right)^2 + \frac{1}{(\omega C)^2}}} \approx14.6~\text{mA};\]
+
+\[I_0 = 0.\]}
+
+\qbox{A3}{Find the efficiency $\eta$ of the circuit from question A2 (formula and numerical value). Consider the efficiency to be the ratio of the average power dissipated in the load to the average power dissipated in the whole circuit.}{0.4}
+Power in the circuit is dissipated only in the resistors. The useful power is dissipated in the resistors $R$. Let the phase shift for this resistor be $\Delta\varphi_1$. The power in resistor $a$ is:
+
+\[P_a = |\overline{I_a}|^2\cos^2(\omega t - \Delta \varphi_1)R = \frac{1}{2}|\overline{I_a}|^2R(1 + \cos(2(\omega t -  \Delta \varphi_1)).\]
+
+Since the average of $\cos(2(\omega t -  \Delta \varphi_1))$ over a period is $0$, the period-averaged power is:
+
+\[\langle P_a \rangle = \frac{1}{2}|\overline{I_a}|^2R.\]
+
+It can be seen that the phase shift $\Delta \varphi_1$ does not affect $\langle P_a \rangle$, which means:
+
+\[\langle P_a \rangle = \langle P_b \rangle = \langle P_c \rangle.\]
+
+In total, the useful power is:
+
+\[P_{\text{use}} = \frac{3}{2}|\overline{I_a}|^2R.\]
+
+Similarly we find the total power in the circuit:
+
+\[P_{\text{tot}} = \frac{3}{2}|\overline{I_a}|^2(R + r).\]
+
+By the definition given in the problem:
+
+\[\eta = \frac{P_{\text{use}}}{P_{\text{tot}}} =  \frac{R}{R + r} \approx 64.3 \%.\]
+
+\ans{\[\eta = \frac{R}{R + r}\approx 64.3 \%.\]}
+
+\qbox{A4}{Now let the load be asymmetric: elements $Z_b$ and $Z_c$ are resistors of resistance $R$, and element $Z_a$ is a capacitor of capacitance $C_1=10^{-9}~\text{F}$. Find the numerical value of the efficiency of the circuit $\eta_1$ in this case. An analytical expression for $\eta_1$ is not required. Use the numerical data from question A2.}{1.0}
+The magnitude of the impedance of the capacitor:
+
+\[|Z_a| = \frac{1}{\omega C} =  \frac{1}{2\pi f C} \approx 3183~\text{k}\Omega.\]
+
+Note that $|Z_a|\gg R$, so when calculating the currents the current through the capacitor can be neglected. Similarly to question $A2$ we write Kirchhoff's laws for the circuit:
+
+\[\overline{I_0} = \overline{I_b} + \overline{I_c}\tag{1};\]
+
+\[\mathcal{E}_{0}\left(-\frac{\sqrt{3}}{2}i - \frac{1}{2}\right) = \overline{I_b}(R + r) + \overline{I_0}r\tag{2};\]
+
+\[\mathcal{E}_{0}\left(\frac{\sqrt{3}}{2}i - \frac{1}{2}\right) = \overline{I_c}(R + r) + \overline{I_0}r\tag{3}.\]
+
+We add $(2)$ and $(3)$ and use $(1)$. Thus we find $\overline{I_0}$:
+
+\[\overline{I_0} = -\frac{\mathcal{E_0}}{R + 3r}.\]
+
+Substituting the $\overline{I_0}$ found into $(2)$ and $(3)$, we find $\overline{I_b}$ and $\overline{I_c}$:
+
+\[\begin{gathered}\overline{I_b} = \frac{\mathcal{E_0}}{R + r}\left(-\frac{\sqrt{3}}{2}i + \left(\frac{r}{R + 3r} - \frac{1}{2} \right)\right); 
+ \\
+ \overline{I_c} = \frac{\mathcal{E_0}}{R + r}\left(\frac{\sqrt{3}}{2}i + \left(\frac{r}{R + 3r} - \frac{1}{2} \right)\right);\end{gathered}\]
+
+Expressions for the magnitudes:
+
+\[\begin{gathered}|\overline{I_0}| = \frac{\mathcal{E_0}}{R + 3r} \approx 12.92~\text{mA};
+ \\
+ |\overline{I_b}|= |\overline{I_c}| = \frac{\mathcal{E_0}}{R + r}\sqrt{\frac{3}{4} + \left(\frac{r}{R + 3r} - \frac{1}{2}\right)^2} \approx 20.23~\text{mA};\end{gathered}\]
+
+We find the average useful and total powers:
+
+\[\begin{gathered}P_{\text{use}} = 2\frac{1}{2}|\overline{I_b}|^2R;
+ \\
+ P_{\text{tot}} = 2\frac{1}{2}|\overline{I_b}|^2(R+r) + \frac{1}{2}|\overline{I_0}|^2r;
+ \\
+ \eta_1 = \frac{2|\overline{I_b}|^2R}{2|\overline{I_b}|^2(R+r) +|\overline{I_0}|^2r } \approx 59.9\%.\end{gathered}\]
+
+\ans{\[\eta_1 \approx 59.9\%.\]}
+
+\parthead{Part B. Induction motor (6 points)}
+\qbox{B1}{Let a current $I_0$ flow at a given moment in one of the square frames of side $a$. Find the magnetic field $B_0$ at the centre of the square created by this frame alone.}{0.6}
+First consider a segment with current $I$. We find the field at a point located at a distance $h$ from the line containing it. The Biot--Savart--Laplace law:
+
+\[\vec{dB} = \frac{\mu_0I_0}{4\pi}\frac{[\vec{dl}\times\vec{r}]}{|\vec{r}|^3}.\]
+
+The field from any small fragment of the segment is directed the same way --- along $Oz$. Taking this into account, we write the expression for the projection of the field $\vec{dB}$ onto $Oz$:
+
+\[dB_z = \frac{\mu_0I_0}{4\pi}\frac{dl\cos(\alpha)}{r^2}.\]
+
+We substitute $dl = \frac{h d\alpha}{\cos^2(\alpha)}$, $r = \frac{h}{\cos(\alpha)}$:
+
+\[\begin{gathered}dB_z = \frac{\mu_0I_0}{4\pi h}\cos(\alpha)d\alpha;
+ \\
+ B_z =  \frac{\mu_0I_0}{4\pi h}\int\limits_{\alpha_1}^{\alpha_2}\cos(\alpha)d\alpha;
+ \\
+ B_z = \frac{\mu_0I_0}{4\pi h}(\sin(\alpha_2) - \sin(\alpha_1)).\end{gathered}\] 
+
+\phimg[172pt]{sfigs/img1.png}
+
+For one side of the square frame $h = a/2$, $\alpha_2 = -\alpha_1 = \pi/4$. Then the field at the centre of the frame:
+
+\[B_0 = 4\frac{\mu_0 I_0}{4\pi \frac{a}{2}}\left(2\frac{\sqrt{2}}{2}\right) = 2\sqrt{2}\frac{\mu_0I_0}{\pi a}.\]
+
+\ans{\[B_0 = 2\sqrt{2}\frac{\mu_0I_0}{\pi a}.\]}
+
+\qbox{B2}{Now consider the field created by all three frames, with the currents given in the introduction. Prove that in this case the magnetic field rotates with constant angular velocity in the $xy$ plane, that is, its magnitude is constant and equal to $B_1$, and its angle with the $x$ axis is $\psi=\omega t+\psi_0$ (so that $B_x=B_1\cos\psi$, $B_y=B_1\sin\psi$). Find $B_1$ and $\psi_0$. Express the answer in terms of $B_0$.}{1.5}
+We obtain the projection of the field of the three frames onto $Ox$:
+
+\[\begin{gathered}B_x = B_0\cos(\omega t) + B_0\cos\left(\omega t - \frac{2\pi}{3}\right)\cos\left(\frac{2\pi}{3}\right) + B_0\cos\left(\omega t - \frac{4\pi}{3}\right)\cos\left(\frac{4\pi}{3}\right) = 
+ \\
+ = B_0\left( \cos(\omega t) - \frac{1}{2}\left(cos\left(\omega t - \frac{2\pi}{3}\right)\ + \cos\left(\omega t - \frac{4\pi}{3}\right)\right)\right).\end{gathered}\]
+
+We apply the formula for the sum of cosines:
+
+\[B_0\left( \cos(\omega t) - \cos\left(\omega t -\pi\right) \cos\left(\frac{\pi}{3}\right)\right) = \frac{3}{2}B_0\cos(\omega t).\]
+
+Similarly, one can calculate the projection of the total field onto $Oy$:
+
+\[\begin{gathered}B_y = B_0\cos\left(\omega t - \frac{2\pi}{3}\right)\sin\left(\frac{\pi}{3}\right) - B_0\cos\left(\omega t - \frac{4\pi}{3}\right)\sin\left(\frac{\pi}{3}\right),
+ \\
+ B_y = \frac{\sqrt{3}}{2}2\sin(\omega t - \pi)\sin\left(-\frac{\pi}{3}\right) = \frac{3}{2}B_0\sin(\omega t).\end{gathered}\]
+
+Both expressions lead to the answer:
+
+\[B_1 = \frac{3}{2}B_0; \qquad \psi_0 = 0.\]
+
+\ans{\[B_1 = \frac{3}{2}B_0; \qquad \psi_0 = 0.\]}
+
+\textit{Alternative solution.}
+
+Let $\vec{e_x}$, $\vec{e_y}$ be the unit vectors of the $x$, $y$ axes respectively.
+
+Using them, we write the vector expressions for the fields of the three frames:
+
+\[\begin{gathered}\vec{B_a} = B_0\vec{e_x}\cos(\omega t);
+ \\
+ \vec{B_b} = B_0\left(-\frac{1}{2}\vec{e_x} + \frac{\sqrt{3}}{2}\vec{e_y}\right)\cos\left(\omega t - \frac{2\pi}{3}\right);
+ \\
+ \vec{B_c} = B_0\left(-\frac{1}{2}\vec{e_x} - \frac{\sqrt{3}}{2}\vec{e_y}\right)\cos\left(\omega t - \frac{4\pi}{3}\right).\end{gathered}\]
+
+We pass to complex amplitudes:
+
+\[\begin{gathered}\vec{B_a} = B_0\vec{e_x}e^{i\omega t};
+ \\
+ \vec{B_b} = B_0\left(-\frac{1}{2}\vec{e_x} + \frac{\sqrt{3}}{2}\vec{e_y}\right)e^{i\omega t}e^{-i\frac{2\pi}{3}};
+ \\
+ \vec{B_c} = B_0\left(-\frac{1}{2}\vec{e_x} - \frac{\sqrt{3}}{2}\vec{e_y}\right)e^{i\omega t}e^{-i\frac{4\pi}{3}} = B_0\left(-\frac{1}{2}\vec{e_x} - \frac{\sqrt{3}}{2}\vec{e_y}\right)e^{i\omega t}e^{i\frac{2\pi}{3}}.\end{gathered}\]
+
+\[\begin{gathered}\vec{B_1} = \vec{B_a}+\vec{B_b}+\vec{B_c} = B_0e^{i \omega t}\left(\vec{e_x}\left(1 - \frac{e^{i\frac{2\pi}{3}}+e^{-i\frac{2\pi}{3}}}{2}\right) - \sqrt{3}i\vec{e_y}\frac{e^{i\frac{2\pi}{3}} - e^{-i\frac{2\pi}{3}}}{2i}\right) = 
+ \\
+ = B_0e^{i \omega t}\left(\vec{e_x}\left(1 - \cos \left(\frac{2\pi}{3}\right)\right) - \sqrt{3} i\vec{e_y}\sin\left(\frac{2\pi}{3}\right)\right) = 
+ \\
+ =B_0e^{i \omega t}\left(\frac{3}{2}\vec{e_x} - \frac{3}{2}i\vec{e_y}\right).\end{gathered}\]
+
+Taking the real part of the expression above, we obtain:
+
+\[\vec{B_1} = \frac{3}{2}B_0\left(\vec{e_x}\cos (\omega t) + \vec{e_y}\sin (\omega t)\right).\]
+
+The answer obtained earlier follows from this.
+
+\qbox{B3}{The small frame in the centre is rotated so that its normal makes an angle $\alpha$ with the $x$ axis. Find the magnetic flux through it at time $t$. Express the answer in terms of $B_1$, $S$, $\alpha$, $\omega$.}{0.4}
+\ans{\[\Phi =B_1S\cos\left(\alpha - \omega t\right).\]}
+
+\qbox{B4}{Let the inductance of the frame be $L_2$ and its resistance $R_2$. The frame rotates with constant angular velocity $\omega_1$, so that $\alpha=\omega_1t$ ($0<\omega_1<\omega$). In the steady state the current in the frame depends on time as
+\[I(t)=A\cos\left(\omega_2t-\varphi_2\right).\]
+Find $A$, $\omega_2$ and $\varphi_2$. Express the answer in terms of the parameters of the frame, $B_1$, $\omega$, $\omega_1$.}{1.0}
+The total magnetic flux through the frame is created by the rotating field and by the current $I$ in the frame
+
+\[\Phi_t = \Phi + L_2 I\]
+
+The total induced emf in the frame with current $I$:
+
+\[\mathcal{E}= \dot{\Phi}_t = -\dot{\Phi}-L_2\dot{I}.\]
+
+From Ohm's law for the frame $I R_2 = \mathcal{E}$ we obtain
+
+\[-\dot{\Phi} = L_2\dot{I}+IR_2\]
+
+This equation is formally equivalent to the equation for an $RL$ circuit with an alternating voltage source $- \dot{\Phi}$.
+
+We write the oscillations in complex form:
+
+\[\Phi = B_1Se^{i (\omega - \omega_1) t}.\]
+
+Since the flux varies with frequency $\omega_2 = \omega - \omega_1$, the current will vary with the same frequency.
+
+The induced emf in the frame:
+
+\[\mathcal{E} (t)= -\dot {\Phi} =- i \omega_2B_1Se^{i \omega_2 t}.\]
+
+Substituting the time dependence of the current in the form $I = \overline{I} e^{i \omega_2 t}$, we obtain
+
+\[(i \omega_2 L_2 + R_2) \overline{I} = - i \omega_2 B_1 S;\]
+
+\[\overline{I} = -\frac{i(\omega - \omega_1)B_1S}{i(\omega - \omega_1)L_2 + R_2}.\]
+
+Hence we obtain the answers
+
+\[\begin{gathered}\omega_2 = \omega - \omega_1
+ \\
+ A = |\overline{I}| = \frac{B_1S(\omega - \omega_1)}{\sqrt{R_2^2 + (\omega - \omega_1)^2L_2^2}} ;
+ \\
+ \varphi_2 =\pi- \arctan\left(\frac{R_2}{(\omega - \omega_1) L_2}\right).\end{gathered}\]
+
+\ans{\[\begin{gathered}\omega_2 = \omega - \omega_1;
+ \\
+ A = \frac{B_1S(\omega - \omega_1)}{\sqrt{R_2^2 + (\omega - \omega_1)^2L_2^2}};
+ \\
+ \varphi_2 =\pi - \arctan\left(\frac{R_2}{(\omega - \omega_1) L_2}\right).\end{gathered}\]}
+
+\qbox{B5}{To ensure more uniform rotation of the rotor, instead of one frame we will use three frames rotated by $120^\circ$ relative to each other about the $z$ axis (that is, if the position of one frame is given by the angle $\alpha$, the positions of the other frames are given by the angles $\alpha_2=\alpha+2\pi/3$, $\alpha_3=\alpha+4\pi/3$). The frames are insulated from each other, and their mutual inductance can be neglected. Prove that the projection onto the $z$ axis of the torque acting on the structure of three frames is constant. Find its value $M_z$. Express the answer in terms of the parameters of the frame, $B_1$, $\omega$, $\omega_1$.}{1.5}
+The magnetic flux of the rotating magnetic field through the $i$-th frame ($i = 1,\, 2,\, 3$) is $\Phi_i = B_1 S \cos (\omega_2 t - \alpha_{0i})$ ($\alpha _{01} = 0$, $\alpha_{02} = 2\pi/3 = \Delta \alpha$, $\alpha_{03} = 4\pi/3 = 2 \Delta \alpha$). Thus the magnetic fluxes through the second and third frames lag by $2\pi/3$ and $4 \pi/3$. Then the currents through these frames lag by the same phase.
+
+The magnetic moment of a frame of area $S$ with current $I$
+
+\[m = IS,\]
+
+a torque acts on the $i$-th frame
+
+\[\vec {M_i} = [\vec{m_i} \times \vec {B}].\]
+
+In projection onto $Oz$:
+
+\[M_{iz} = m_iB_1\sin(\psi - \alpha_i).\]
+
+Thus (the notation for the current is taken from the previous question):
+
+\[\begin{gathered}M_z =B_1AS(\sin(\omega_2 t)\cos(\omega_2 t - \varphi_2) + \sin(\omega_2 t-\Delta\alpha)\cos(\omega_2 t - \varphi_2-\Delta\alpha) +
+ \\
+ + \sin(\omega_2 t-2\Delta\alpha)\cos(\omega_2 t - \varphi_2 - 2\Delta\alpha)).\end{gathered}\]
+
+We apply the formula for the product of a sine and a cosine:
+
+\[\begin{gathered}M_z = \frac{1}{2}B_1AS\bigl(\sin \varphi_2 + \sin(2\omega_2 t - \varphi_2)+\sin \varphi_2  + \sin(2\omega_2 t - \varphi_2 - 2\Delta\alpha)+\\
+ + \sin \varphi_2 + \sin(2\omega_2 t - \varphi_2 - 4\Delta\alpha)\bigr)\end{gathered}\]
+
+The sum of the three time-dependent sines vanishes, therefore
+
+\[M_z= \frac{3}{2}B_1AS\sin \varphi_2.\]
+
+Substituting $\varphi_2$, $A$, we obtain
+
+\[\sin \varphi_2 = \sin \left( \arctan \frac{R_2}{(\omega - \omega_1)L_2}\right) = \frac{R_2}{\sqrt{R_2^2 + (\omega- \omega_1)^2 R_2^2}}.\]
+
+\ans{\[M_z = \frac{3}{2}B_1^2S^2\frac{(\omega - \omega_1)R_2}{(\omega - \omega_1)^2L_2^2 + R_2^2}.\]}
+
+\textit{Alternative solution.}
+
+Let us find the total magnetic moment of the three frames with current. This problem is mathematically equivalent to the problem of finding the total magnetic field of the three outer frames with current. Indeed, the magnetic moment of each subsequent frame is rotated by $120^\circ$ relative to the magnetic moment of the previous frame and lags in phase by $2\pi/3$. Let us first consider the problem in the reference frame of the rotating frames. Then if $m_0 = AS$ is the amplitude of the magnetic moment of one frame, the magnitude of the total magnetic moment is $m_1 = \dfrac{3}{2} m_0$, and the magnetic moment rotates with angular velocity $\omega_2$. The initial phase of the magnetic moment is $- \varphi_2$, since all the currents lag behind the magnetic field by this phase. Since the frames themselves rotate with angular velocity $\omega_1$, relative to the laboratory frame the magnetic moment rotates with angular velocity $\omega_1 + \omega_2 = \omega$. The angular velocities of the magnetic moment and of the magnetic field coincide, so the angle between them remains constant. It follows that the torque is also constant and equal to
+
+\[M_z = \frac{3}{2} m_0 B_1 \sin \varphi_2 =\frac{3}{2} AS B_1 \sin \varphi_2.\]
+
+Thus we obtain the same answer.
+
+\qbox{B6}{Sketch a qualitative graph of the dependence $M_z(\omega_1)$ in the frequency range $0<\omega_1<\omega$. Indicate the coordinates of the characteristic points. Assume that $R_2/L_2<\omega$.}{1.0}
+We rewrite the expression for the torque in the form
+
+\[M =  \frac{3}{2}B_1^2S^2\frac{R_2}{L_2^2}\frac{1}{(\omega - \omega_1)+ \frac{R_2^2}{L_2^2}\frac{1}{(\omega - \omega_1)}}.\]
+
+The maximum of the torque corresponds to the minimum of the denominator
+
+\[(\omega - \omega_1)+ \frac{R_2^2}{L_2^2}\frac{1}{(\omega - \omega_1)}.\]
+
+Taking the derivative with respect to $\omega - \omega_1$, we find that the extremum corresponds to
+
+\[\begin{gathered}\omega - \omega_{1max} = \frac{R_2}{L_2};
+ \\
+ \omega_{1max} = \omega - \frac{R_2}{L_2}.\end{gathered}\]
+
+The maximum value of the torque is $M_{max} = \frac{3}{4}\frac{B_1^2 S^2}{L_2}$. It is curious to note that $M_{max}$ does not depend on $R_2$.
+
+For $\omega_1 = 0$
+
+\[M_0 = \frac{3}{2}B_1^2S^2\frac{\omega R_2}{\omega^2L_2^2 + R_2^2}.\]
+
+\ans{\phimg[375pt]{sfigs/img2.png}}
+
+\ans{\[\omega_{1max} = \omega - \frac{R_2}{L_2};
+ \quad
+ M_{max} = \frac{3}{4}\frac{B_1^2 S^2}{L_2};
+ \quad
+ M_0 = \frac{3}{2}B_1^2S^2\frac{\omega R_2}{\omega^2L_2^2 + R_2^2}.\]}
+
+
+\end{document}

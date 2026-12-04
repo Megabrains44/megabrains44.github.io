@@ -1,0 +1,255 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\newcommand{\F}[4]{\absfig{#1pt}{#2pt}{\includegraphics[width=#4pt]{figs/#3}}}
+\newcommand{\G}[3]{\absfig{#1pt}{#2pt}{\includegraphics{figs/#3}}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}\setlength{\parskip}{5.6pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+
+\vspace*{-22.4pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Sharp Optics}
+\end{center}
+\vspace{-4.5pt}
+
+\par\vspace{19.60pt}\parthead{Equipment:}\F{86}{149}{f1.jpg}{426}
+
+\vspace{175pt}
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=4pt, itemsep=4.0pt, parsep=0pt]
+\item Incandescent lamp in a housing
+\item DC voltage source
+\item Two lenses with holders for the optical bench.
+\item A set of 9 diaphragms; their diameters in millimetres are marked on them.
+\item Optical bench
+\item Masking tape
+\item Wooden ruler
+\item Tape measure
+\item Two stands with clamps
+\item Clipboard for fixing paper
+\end{enumerate}
+
+\vspace{5pt}
+Studies of human vision and the development of photographic technologies are inevitably connected with the study of focusing images by means of converging lenses.
+
+In this experiment the light source is the filament coil inside an incandescent lamp. Let us denote its diameter by $W_A$, its height by $H_A$, and the number of turns by $N_A$.\G{230}{568}{f2.pdf}
+
+\vspace{134pt}
+\emph{Attention!} No error estimation is required in this problem. \emph{Attention!} Use the individual lamp to illuminate your workplace. \emph{Attention!} Do not remove the lamp wires from the terminals of the DC voltage source yourself. To power the lamp, use the DC voltage source $U=9.0$ V. When the lamp works correctly, only its filament coil glows (when it works incorrectly, its inner surface becomes covered with a light deposit, and so the whole bulb ``glows''). Position the lamp so that the filament coil is vertical.
+
+\newpage
+\vspace*{-25.5pt}
+\par\vspace{0.00pt}\parthead{Part A. Introduction.}
+\noindent The notation chosen in this part holds throughout the rest of the problem.
+
+Consider an optical system consisting of a non-point source $A$, a lens $L$ and a screen $S$. In the figure, $A'$ denotes the image of the source $A$.
+
+In the simplest camera, a matrix of photosensitive elements, for example photodiodes, is used instead of the screen $S$.\G{200}{160}{f3.pdf}
+
+\vspace{112pt}
+Let $L_F$ denote the lens with the larger focal length, and $F$ the focal length itself. Correspondingly, $L_f$ is the lens with the smaller focal length, and $f$ is its focal length.
+
+\par\vspace{7.50pt}\qbox{A1}{Measure the focal lengths $f$ and $F$ by obtaining the image $A'$ on the screen. For the measurement use $H\approx1.20$ m. On the answer sheet, mark with a cross the correspondence between the colour of the lens and the names $L_f$ and $L_F$.}{0.2}
+
+For sufficiently large $H$, the image on the screen can be focused at two positions: near focusing, the position at smaller $a$, and far focusing, the position at larger $a$.
+
+\par\vspace{1.20pt}\parthead{Part B. Inaccuracies of near focusing}
+\noindent The method of determining the focal length of a lens considered in question \textbf{A1} in any case has a significant drawback: there is no formal criterion of a ``focused image''. In this part we will supplement the method and remove this drawback by considering the physics of inaccurate focusing and the concept of sharpness.
+
+In this part only the lens $L_F$ is used. The distance $H\approx1.20$ m.
+
+Let $a_0$ denote the distance $a$ corresponding to near focusing. By changing the distance $a$ in the vicinity of $a_0$, one can obtain images on the screen with different degrees of blurring (examples of a sharp and a very blurred image are shown in the photographs below). The blurring of the image is also affected by the shape and the diameter of the diaphragm, a screen with a hole that is used to cover part of the lens.
+
+\par\vspace{12.50pt}\qbox{B1}{Set the lens so that $a=a_0+F/2$. In the following questions we will study the characteristic size of such images, so choose which linear size, the height $h$ or the width $w$ of the blurred image, you will measure in the subsequent questions. Justify your choice and mark it with a cross on the answer sheet. This size will be denoted by $p$.}{0.2}
+
+First, let us study the effect of the diaphragm on the blurring.
+
+\par\vspace{12.80pt}\qbox{B2}{Cover the part of the lens facing the screen with a diaphragm of diameter $D$. For all diaphragms measure the image size $p$.}{0.45}
+\par\vspace{0.20pt}\qbox{B3}{Plot the graph of the dependence $p(D)$.}{0.4}
+\par\vspace{0.60pt}\qbox{B4}{With the same arrangement of the objects, remove the diaphragm from the lens and measure the size $p_0$ of the image on the screen. Determine the diameter $D_0$ of the open part of the lens from $p_0$, and compare the result with direct measurements.}{0.1}
+
+\newpage
+\vspace*{-14pt}
+\noindent\F{157}{57}{f4.jpg}{284}\par\vspace{211pt}
+\centerline{Sharp image}
+\noindent\F{157}{303}{f5.jpg}{284}\par
+
+\vspace{246pt}
+\centerline{Blurred image}
+\vspace{9pt}
+
+Now let us see how the focusing error affects the blurring.
+
+\par\vspace{4.90pt}\qbox{B5}{For 11 different values of $a$ in the range $[a_0-F/3,a_0+F/2]$, measure the size $p$ of the image on the screen.}{0.55}
+\par\vspace{0.70pt}\qbox{B6}{Plot the linearized graph of the dependence of $p$ on $a$. From the graph find the focal length $F$ and compare it with the value obtained earlier. Assume that the filament coil has dimensions $0.10~\text{cm}\times0.30~\text{cm}$.}{1.3}
+
+Now let us study how the shape of even an unfocused image is related to the shape of the source.
+
+\par\vspace{0.30pt}\qbox{B7}{Position the lens so that $a=a_0+2F/5$. Draw the boundary of the image on graph paper. Mark the centre of the image, the horizontal axis $x_S$ and the vertical axis $y_S$.}{0.3}
+
+\newpage
+\vspace*{-14pt}
+The boundary of the blurred image of the lamp cannot be described exactly without considering the distribution of the light intensity over the screen, so to begin with we consider two simplified models of the light source:
+\begin{enumerate}[leftmargin=27pt, labelsep=6pt, topsep=4pt, itemsep=4pt, parsep=0pt]
+\item In the first model the source $A_1$ is a point source located in the middle of the filament coil. Let $\Gamma_1$ denote the boundary of the image it creates.
+\item In the second model the source $A_2$ is the boundary of the cross-section of the coil, i.e.\ the source is a rectangle with dimensions $W_A\times H_A$. Assume that this source shines equally brightly along its entire perimeter. Let $\Gamma_2$ denote the boundary of its image.
+\end{enumerate}
+
+\noindent Our task is to ``combine'' these models. Let the ``combined'' source create the image boundary $\Gamma$. To each particular point of $\Gamma$ there corresponds a ray $B'$ that starts at the centre of the image and passes through this point. We assume that the point of the boundary $\Gamma$ lies midway between the points $\Gamma_1\cap B'$ and $\Gamma_2\cap B'$.\G{222}{226}{f6.pdf}
+
+\vspace{152pt}
+\centerline{Sources $A_1$ and $A_2$.}
+
+\par\vspace{9.40pt}\qbox{B8}{Calculate the position of the boundary $\Gamma$ of the image relative to its centre at 11 points lying in the region $x_S>0$, $y_S>0$. Plot these points on the same sheet of graph paper on which the image is drawn.}{0.8}
+
+\par\vspace{0.30pt}\parthead{Part C. Chromatic aberration.}
+\noindent In this part both lenses are used. The distance $H\approx1.20$ m.
+
+While changing $a$ in the vicinity of $a_0$ in Part \textbf{B}, you probably noticed that the boundary of the image has a different colour for $a<a_0$ and $a>a_0$. This is because different colours are refracted slightly differently in the glass of which the lens is made, and this can be described in terms of different refractive indices for light of different colours: $n_\text{b}$ for blue and $n_\text{r}$ for red.
+
+\par\vspace{0.50pt}\qbox{C1}{On the answer sheets, put a cross next to the true statements.}{0.06}
+
+\vspace{8pt}\noindent{\renewcommand{\arraystretch}{1.17}\begin{tabular}{|p{153.4pt}|p{153.4pt}|p{153.4pt}|}\hline
+$L_F$ & The boundary is blue for $a<a_0$, red for $a>a_0$ & \\ \hline
+$L_F$ & The boundary is red for $a<a_0$, blue for $a>a_0$ & \\ \hline
+$L_f$ & The boundary is blue for $a<a_0$, red for $a>a_0$ & \\ \hline
+$L_f$ & The boundary is red for $a<a_0$, blue for $a>a_0$ & \\ \hline
+\end{tabular}}
+
+\newpage
+\vspace*{-16pt}
+\par\vspace{0.00pt}\qbox{C2}{On the answer sheets, put a cross next to the true statements about $n_\text{b}$ and $n_\text{r}$. Justify your choice.}{0.5}
+
+\vspace{6pt}\noindent{\renewcommand{\arraystretch}{1.62}\begin{tabular}{|p{153.4pt}|p{153.4pt}|p{153.4pt}|}\hline
+$L_F$ & $n_\text{b}>n_\text{r}$ & \\ \hline
+$L_F$ & $n_\text{r}>n_\text{b}$ & \\ \hline
+$L_f$ & $n_\text{b}>n_\text{r}$ & \\ \hline
+$L_f$ & $n_\text{r}>n_\text{b}$ & \\ \hline
+\end{tabular}}
+
+\par\vspace{8.10pt}\parthead{Part D. Magnification.}
+\noindent In this part of the problem only the lens $L_F$ is used.
+
+\par\vspace{0.00pt}\qbox{D1}{For 7 different values of $H$, measure the size $p$ of the image under near-focusing conditions.}{0.7}
+\par\vspace{0.80pt}\qbox{D2}{Linearize the dependence of $p$ on $H$ and plot its graph. Calculate the parameters of the source $W_A$ and $H_A$, making additional measurements if necessary.}{0.55}
+\par\vspace{0.20pt}\qbox{D3}{Count the number of turns $N_A$ in the coil of the source.}{0.1}
+
+\par\vspace{0.30pt}\parthead{Part E. Kepler telescope.}
+\noindent In this part both lenses are used, and $H\approx1.20$ m. Using the system of two lenses, obtain a sharp image of the source $A$ on the screen $S$.\G{200}{416}{f7.pdf}
+
+\vspace{128pt}
+\par\vspace{1.00pt}\qbox{E1}{For various fixed values of $a$, find the distances $l$ corresponding to a sharp image. Measure the height $h$ of the sharp image. If several sharp images are obtained at several different values of $l$, choose the image with the larger $h$. The dependence of $h$ on $a$ has a characteristic point; describe it and measure its vicinity especially carefully. Make at least 15 measurements in total.}{0.85}
+\par\vspace{12.10pt}\qbox{E2}{Obtain the theoretical formula for the dependence of $h$ on $a$. Plot the linearized graph and show that the theoretical formula is valid.}{1.74}
+
+\newpage
+\vspace*{-14pt}
+Since any real lens is not thin, the focal length for rays travelling far from the optical axis differs from the focal length for paraxial rays.
+
+This effect (along with chromatic aberration) is noticeable in a Kepler telescope, a system of two converging lenses separated by a distance close to the sum of their focal lengths.\G{188}{118}{f8.pdf}
+
+\vspace{100pt}
+Place the two lenses at a distance $l\approx f+F$ from each other near one edge of the table, so that you can observe through them objects located at the other edge; there, fix the ruler in a stand and position the light source so that it illuminates the ruler $B$ but does not shine into the lenses.
+
+The magnification of a telescope is the ratio of the apparent size of an object to its true size.
+
+\par\vspace{17.70pt}\qbox{E3}{Adjust the Kepler telescope so that the distance between the lens $L_f$ and the ruler is $H\approx1.20$ m and you can clearly see a magnified image of the ruler through the telescope. Make the necessary measurements and calculate the experimental value of the magnification $\Gamma_K$ of the Kepler telescope in this system.}{0.8}
+\par\vspace{0.30pt}\qbox{E4}{Observe the distortion of the image of the ruler near the edges of the field of view of the telescope. Draw the image of the ruler seen through the Kepler telescope. Show both the chromatic and the spherical aberrations in your drawing.}{0.4}
+
+\end{document}

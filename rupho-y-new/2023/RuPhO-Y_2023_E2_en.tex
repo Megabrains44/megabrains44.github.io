@@ -1,0 +1,217 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\setlist[enumerate]{leftmargin=27pt, labelsep=6pt, topsep=4pt, itemsep=1pt, parsep=0pt}
+\setlist[itemize]{leftmargin=22pt, labelsep=6pt, topsep=4pt, itemsep=1pt, parsep=0pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Thermal Expansion of a String}
+\end{center}
+\vspace{6pt}
+
+A guitar string is made of special hardened high-carbon steel (sometimes called ``music wire'') to provide the required high tensile strength. This experiment is devoted to the study of the properties of such a string and of their changes associated with changes of its temperature.
+
+\vspace{8pt}
+\centerline{\includegraphics[width=330pt]{figs/f1.jpg}}
+
+\vspace{6pt}
+\noindent\textbf{Equipment:}
+\begin{enumerate}
+\item Setup with a stretched string and an electromagnetic sensor (a.~string mounts, b.~electromagnetic sensor, c.~tensioning cylinder, d.~bearings)
+\item Multimeter --- 2 pcs (red, black)
+\item AC signal generator
+\item DC power supply
+\item 1 $\Omega$ resistor
+\item Tape measure
+\item Micrometer
+\item BNC--crocodile lead --- 1 pc
+\item Banana--crocodile lead --- 6 pcs
+\item Crocodile--crocodile lead --- 1 pc
+\item Masking tape
+\end{enumerate}
+
+\vspace{4pt}
+The length of the string, and hence its tension, can be changed with the metal screw located at the bottom of the housing of the setup. When the screw is rotated, the metal cylinder fixed on it moves vertically, additionally stretching the string. From now on the string is said to be \textbf{in the initial state} if the cylinder does not touch the string. In the initial state the string is \textbf{already stretched}. The additional tension created while doing the experiment is related to the \textbf{additional elongation of the string}.
+
+\emph{The following quantities may be used in all parts of the problem:}
+\begin{itemize}
+\item Length of the string between the mounting points in the initial state $L=(68.0\pm0.2)$ cm;
+\item Pitch of the screw stretching the string: $0.70$ mm/turn;
+\item Linear density of the string $\Lambda=0.778$ g/m;
+\item Temperature coefficient of resistance $\beta=2.0\cdot10^{-3}$ K$^{-1}$.
+\end{itemize}
+
+\vspace{4pt}
+\noindent\textbf{From now on, unless stated otherwise, the length of the string means the part of the string between the mounting points.}
+
+\parthead{Part A. Measuring Young's modulus}
+\noindent The first step towards finding Young's modulus is to relate the height of rise of the tensioning cylinder to the additional elongation of the string.
+
+\vspace{6pt}
+\centerline{\includegraphics[width=290pt]{figs/f2.jpg}}
+\vspace{4pt}
+\centerline{Fig.\,1. Schematic drawing of the setup (side view)}
+
+\qbox{A1}{Let the vertical displacement of the point of the string above the cylinder be $\Delta h$. Using the notation of the figure above, obtain an approximate expression for the additional elongation of the string $\Delta L$, assuming
+\[\Delta h^2,\ (h_1-h_2)^2\ll a_1^2,\ a_2^2.\]}{0.5}
+
+From now on the following values may be used in the calculations:
+\[h_1=28~\text{mm};\qquad h_2=16~\text{mm};\qquad a_1=a_2=40~\text{mm}.\]
+
+\qbox{A2}{Measure the diameter $d$ of the stretched string with the micrometer. Estimate the uncertainty of the obtained value.}{0.4}
+\qbox{A3}{Measure the length $L_\text{w}$ of the working part of the string (between the left mount and the left bearing, according to the photograph of the equipment). Estimate the uncertainty of the obtained value.}{0.2}
+
+Let $E$ be Young's modulus of the string material, $l$ the length of the part of the string between the \textbf{mounting points} in the unstretched state, and $L'$ the length of the same part in the stretched state (for example, in the initial state $L'=L$).
+
+\qbox{A4}{Obtain an expression for the frequency of the harmonic number $n$ of the string, expressing it in terms of $E$, $L'$, $l$, $L_\text{w}$, $d$, $\Lambda$, $n$.}{0.5}
+
+Switch on the signal generator. Set the voltage amplitude on it to $20$ V. Later, if necessary, the amplitude may be reduced. Check that the sinusoidal signal type is selected on the generator. Connect the generator terminals to the sensor terminals on the setup.
+
+\textbf{Bring the string to the initial state.}
+
+\qbox{A5}{By changing the frequency of the generator signal, achieve resonance of the string at the first harmonic. Record the frequency found on the answer sheet. Estimate the uncertainty of the obtained value.}{0.3}
+
+By rotating the screw, make the cylinder touch the string without stretching it.
+
+\qbox{A6}{Rotating the screw, gradually stretch the string. Measure the frequency of the first harmonic for different positions of the screw (at least 8 points).}{1.2}
+
+\emph{Notes:}
+\begin{enumerate}
+\item Make sure that the cylinder does not come off the axis of the screw. For this it is recommended to make no more than 10 turns.
+\item If necessary, you may stick masking tape on the setup and make marks on it.
+\end{enumerate}
+
+\qbox{A7}{Using the results of question \textbf{A4}, plot a linearized graph of the frequency $f$ of the first harmonic versus the additional elongation of the string $\Delta L$. Find Young's modulus $E$ of the string material and the relative elongation of the string in the initial state $\varepsilon_0=\frac{L-l}{l}$. Estimate the uncertainties of the obtained values.}{1.3}
+
+\parthead{Part B. Thermal expansion}
+\noindent It is known that metals change their resistance and dimensions when the temperature changes. Let $l$ be the length of the string in the unstretched state, $d$ its diameter, $R$ its resistance, and $l_0$, $d_0$, $R_0$ the corresponding values at room temperature $T_0$. For relatively small changes of temperature (which are considered in this problem) the dependences $l(T)$, $d(T)$, $R(T)$ can be given by the formulas:
+\begin{align*}
+l(T)&=l_0\left(1+\alpha(T-T_0)\right);\\
+d(T)&=d_0\left(1+\alpha(T-T_0)\right);\\
+R(T)&=R_0\left(1+\beta(T-T_0)\right).
+\end{align*}
+The quantity $\alpha$ is called the coefficient of linear thermal expansion, and $\beta$ the temperature coefficient of resistance. The value of $\beta$ is known and given at the beginning of the problem. In this part you need to determine $\alpha$.
+
+To heat the string, a direct current will have to be passed through it. The string should be connected to the circuit using the vertical metal rods on which it is fixed. With such a connection the current will not pass through the metal housing.
+
+\emph{Notes:}
+\begin{enumerate}
+\item Throughout the experiment the voltage across the string must not exceed $3$ V.
+\item The readings of the power supply may be inaccurate, which can significantly affect the results obtained.
+\item The multimeters are \textbf{not allowed} to be used in ammeter mode.
+\item At currents $\sim1$ A the resistor heats up considerably. Be careful during the measurements.
+\end{enumerate}
+
+\textbf{Bring the string to the initial state.}
+
+\qbox{B1}{Devise and describe a circuit that will allow you to measure the resistance of the string while a current passes through it.}{0.7}
+\qbox{B2}{Gradually increasing the current through the string, measure the dependence of the frequency $f$ of the first harmonic on the resistance $R$ of the string (at least 10 points).}{2.5}
+
+\emph{Note: to avoid too ``broad'' a resonance, you may try changing the amplitude of the generator.}
+
+\qbox{B3}{Find $R_0$, the resistance of the string at room temperature. Estimate the uncertainty of the obtained value.}{0.5}
+\qbox{B4}{Obtain the theoretical dependence $f(R)$.}{0.7}
+\qbox{B5}{Plot a linearized graph of $f$ versus $R$. From the graph determine the value of $\alpha$. Estimate the uncertainty of the obtained value.}{1.2}
+
+\end{document}

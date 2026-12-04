@@ -1,0 +1,171 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\newcommand{\abscap}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north,inner sep=0pt,font=\fontsize{10}{12}\selectfont] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Liquid--Vapour Transition}
+\end{center}
+\vspace{-6pt}
+
+\par\vspace{1.00pt}\parthead{Preface}
+\noindent\textbf{The simple iteration method (SIM)} is one of the simplest methods for the numerical solution of equations. To solve an equation by the SIM, it is represented in the form
+\[x=f(x).\]
+\noindent Substituting an initial approximation $x_0$ as the argument of the function, we obtain the first approximation $x_1$. Then, substituting $x_1$ as the argument of the function, we obtain the second approximation $x_2$, and so on. The function $f(x)$ can always be chosen so that the difference between successive approximations decreases and the result of the calculations becomes ever closer to the correct answer.
+
+The simple iteration method is convenient for the numerical determination of quantities defined implicitly as the solution of some equation.
+
+\textbf{Note:} the problem uses the function $\operatorname{th}x$, the \textbf{hyperbolic tangent}. It is defined as
+\[\operatorname{th}x=\frac{e^x-e^{-x}}{e^x+e^{-x}}.\]
+\noindent It is easy to see that $|\operatorname{th}x|<1$. The inverse function of the hyperbolic tangent is denoted $\operatorname{arth}x$.
+
+\textbf{Note:} throughout the problem the letter $t$ denotes temperature in $^\circ$C, and the letter $T$ temperature in K.
+
+\par\vspace{2.00pt}\parthead{Part A. Shimansky equation (5.5 points)}
+\noindent In this problem we consider the liquid--vapour phase transition. This transition is characterized by the specific heat of vaporization of the liquid $L$. In reality the specific heat of vaporization depends on temperature. This dependence can be described with good accuracy by the \textbf{Shimansky equation}
+\[\frac{L}{L_0}=\operatorname{th}\left[\frac{L}{L_0}\frac{T_c}{T}\right].\]
+\noindent The characteristic form of the dependence $L(T)$ is shown in Fig.~1. Here $L_0$ and $T_c$ are certain quantities determined by the nature of the liquid. $L_0$ has the dimension of specific heat of vaporization, and $T_c$ is called the \textbf{critical temperature} of the liquid. We will find out the physical meaning of the critical temperature in the next part of the problem; for now we determine $L_0$ and $T_c$ for water from known values of $L(t)$.
+
+\absfig{86.5pt}{496.6pt}{\includegraphics[width=425.2pt]{figs/f1.png}}\abscap{298pt}{735pt}{Fig.~1. Characteristic form of the dependence $L(T)$}%
+\vspace*{262pt}
+
+Let the values of the specific heat of vaporization of the liquid $L_1$ and $L_2$ at temperatures $T_1$ and $T_2$ respectively be known (for definiteness $T_2>T_1$).
+
+\newpage
+
+\par\vspace{40.50pt}\qbox{A1}{Write down the equation that allows the quantity $\dfrac{T_c}{L_0}$ to be found by the simple iteration method, and the equations from which the quantities $T_c$ and $L_0$ themselves can then be found.}{1.0}
+
+In the answer sheets you are given a table of pairs of points $(t_1,L_1)$ and $(t_2,L_2)$ (one pair per row).
+
+\par\vspace{-7.90pt}\qbox{A2}{For each pair of points find the quantities $T_c$ and $L_0$.}{4.0}
+
+\par\vspace{-1.40pt}\qbox{A3}{Find the arithmetic means of the values you obtained, $\overline{T}_c$ and $\overline{L}_0$.}{0.5}
+
+\par\vspace{-7.40pt}\parthead{Part B. Critical point of water (4.5 points)}
+\noindent As you may have noticed, the specific heat of vaporization of a liquid decreases as the temperature rises, vanishing at temperatures above the critical one. Thus, the liquid--vapour transition at a temperature above the critical one would not involve a change in the interaction energy of the molecules, i.e. the liquid will not differ in any way from the vapour.
+
+This state of matter at a temperature above $T_c$ is called a \textbf{supercritical fluid}. At temperatures below $T_c$, the liquid and the vapour are different phases of matter. In the $(p,T)$ coordinates (see Fig.~2) the boundary between them is in fact the saturated vapour pressure curve $p_\text{s}(T)$. The saturated vapour pressure satisfies the \textbf{Clapeyron--Clausius equation}
+\[\frac{\mathrm dp_\text{s}}{p_\text{s}}=\frac{\mu L}{R}\frac{\mathrm dT}{T^2},\]
+\noindent where $\mu$ is the molar mass of the substance $\left(\text{for water }\mu_\text{w}=18.0~\frac{\text{g}}{\text{mol}}\right)$, $R=8.314~\frac{\text{J}}{\text{mol}\cdot\text{K}}$ is the universal gas constant.
+
+The point $(p_\text{s}(T_c),T_c)$ is called the \textbf{critical point} of the substance. In this part we will try to estimate the pressure $p_c=p_\text{s}(T_c)$ at the critical point.
+
+\absfig{104pt}{410pt}{\includegraphics{figs/f2.pdf}}\abscap{299pt}{730pt}{Fig.~2. Phase diagram of water in the $(p,T)$ coordinates}%
+\vspace*{352pt}
+
+Since $\dfrac{\mathrm dT}{T^2}=-\mathrm d\left[\dfrac1T\right]$, to find $p_c$ it is convenient to plot the graph $L\left(\dfrac1T\right)$ on graph paper and find the area $S$ under it.
+
+\newpage
+
+\par\vspace{45.00pt}\qbox{B1}{Write down the formula that allows $L\left(\dfrac1T\right)$ to be found by the simple iteration method from the values $\overline{L}_0$ and $\overline{T}_c$ obtained in the previous part.}{0.3}
+
+\par\vspace{6.30pt}\qbox{B2}{Using this formula, find the dependence $L\left(\dfrac1T\right)$ in the temperature range from $t=100~^\circ$C to $T_c$.\par\smallskip
+\textbf{Note:} Recalculate at least 20 points, trying to cover the range uniformly. This will increase the accuracy of your further calculations.}{2.0}
+
+\par\vspace{8.60pt}\qbox{B3}{Plot the graph $L\left(\dfrac1T\right)$ in the range from $t=100~^\circ$C to $T_c$.}{0.5}
+
+\par\vspace{1.70pt}\qbox{B4}{Calculate the area $S$ under the graph.}{1.0}
+
+\par\vspace{0.70pt}\qbox{B5}{Express the pressure $p_c$ at the critical point in terms of $S$ and calculate it to \emph{three significant figures}, if the pressure $p_\text{s}(100~^\circ\text{C})=1.013\cdot10^5~\text{Pa}$.}{0.7}
+
+\end{document}

@@ -1,0 +1,246 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\setlength{\abovedisplayshortskip}{6pt}\setlength{\belowdisplayshortskip}{6pt}
+\setlist[enumerate]{leftmargin=27pt, labelsep=6pt, topsep=2pt, itemsep=0pt, parsep=0pt}
+\setlist[itemize]{leftmargin=22pt, labelsep=6pt, topsep=4pt, itemsep=2pt, parsep=0pt}
+
+\vspace*{-29pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Phases of Nitinol}
+\end{center}
+\vspace{-8pt}
+
+\par\vspace{6.80pt}\parthead{Equipment}
+\noindent\absfig{51pt}{118pt}{\includegraphics[width=496pt]{figs/f1.jpg}}\par
+\vspace*{250pt}
+\begin{enumerate}
+\item Setup with a wire stretched on it and a bucket attached
+\item Bucket of water
+\item Measuring cup
+\item 20 ml syringe
+\item Coil with wire wound on it
+\item Nut for sinking the coil
+\item DC voltage source
+\item Red multimeter in ammeter mode
+\item Black multimeter in voltmeter mode
+\item 2 pairs of banana--crocodile leads
+\item Banana--banana lead
+\item Thermometer
+\item Kettle
+\end{enumerate}
+
+\par\vspace{47.40pt}\parthead{Introduction}
+\noindent For most metals and alloys, Young's modulus decreases on heating (metals soften), and their electrical resistivity increases. These properties of metals are used in their processing: forging at high temperatures, etc.
+
+The alloy provided --- nitinol (an alloy of nickel and titanium in approximately equal proportions) --- does NOT behave like a typical metal. As the temperature increases, its Young's modulus increases considerably in a jump, while its resistivity, on the contrary, drops sharply. This material is also extremely elastic and is able to return to its original shape even after severe deformations. These properties (especially the elastic ones) are widely used in orthodontics and other fields.
+
+All these properties are due to the fact that in the vicinity of room temperature ($\pm100~^\circ$C depending on the proportions of the alloy components) nitinol has two first-order phase transitions --- rearrangements of the crystal structure. One of the transitions of the alloy provided is below room temperature and therefore will not be studied in this problem. The second transition lies just slightly above room temperature, and the problem is devoted to the study of this transition.
+
+\newpage
+\noindent\begin{minipage}[t]{300pt}
+\setlength{\parindent}{15pt}\indent The mechanical stress $\sigma$ in a wire of cross-sectional area $A$ stretched with a force $N$ is $\sigma=N/A$.
+
+The diameter of the nitinol wire provided is $d=0.30$ mm, and the density of nitinol is $\rho_\text{n}=6.45$ g/cm$^3$.
+
+The phase transition temperature in nitinol depends on the mechanical stress $\sigma$ in the alloy. A qualitative phase diagram of nitinol is shown on the right. In reality the phase transition does not occur sharply and has a certain ``width'' related to the cluster nature of the transition.
+
+\textbf{No uncertainties need to be estimated in this experiment.\\ The equipment is not replaced if broken!}
+\end{minipage}
+\absfig{352pt}{55pt}{\includegraphics[width=193pt]{figs/f2.png}}%
+\absfig{352pt}{225pt}{\makebox[193pt][c]{\fontsize{10}{12}\selectfont Phase diagram of nitinol}}\par
+
+\par\vspace{57.80pt}\parthead{Part A. Young's modulus (2.6 points)}
+\noindent The setup provided makes it possible to measure the relative elongation $\varepsilon$ from the angular position of the pointer $\varphi$. The wire lies on a pulley with a pointer of radius $r$ and does not slip on it. The length of the wire between the knot and the pulley is $l=1.00$ m.
+
+The radius of the pulley is $r=5.00$ mm.
+
+\noindent\absfig{138pt}{330pt}{\includegraphics[width=324pt]{figs/f3.png}}\par
+\vspace*{150pt}
+
+\par\vspace{-3.90pt}\qbox{A1}{Write down the expression for $\Delta\varepsilon$ in terms of $r$, $l$ and the change of the angle of rotation of the pointer $\Delta\varphi$.}{0.1}
+\par\vspace{0.70pt}\qbox{A2}{Measure the dependence of the angle of rotation of the pointer $\varphi$ on the volume $V$ of water inside the bucket suspended from the wire. In the range $V\in[0,800]$ ml take measurements with a step of 100 ml, and in the range $[800,2000]$ ml with a step of 200 ml.\newline
+Before starting the measurements you:
+\begin{itemize}
+\item may set the pointer to an arbitrary position by removing the wire from the pulley,
+\item \textbf{must} pull the bucket down and release it, checking that the pointer returns approximately to its initial position. If the pointer does not return to its initial position, pull and release the bucket again.
+\end{itemize}}{1.5}
+
+The mass of the bucket is $m_0=240$ g. The density of water is $\rho_\text{w}=1.00$ g/cm$^3$. The acceleration of free fall is $g=9.81$ m/s$^2$.
+
+\par\vspace{4pt}\qbox{A3}{Plot the graph of $\varphi$ versus the mass $m$ suspended from the wire.}{0.6}
+
+The graph obtained reflects the dependence of the elongation of the wire on the tension at room temperature.
+
+\par\vspace{12.10pt}\qbox{A4}{Find Young's modulus $E_R$ of nitinol at room temperature and zero tension.}{0.4}
+
+\newpage
+\vspace*{-17.5pt}\parthead{Part B. Temperature calibration (5.6 points)}
+\noindent At low wire temperatures $T$ its resistivity $\rho$ is related to $T$ by a linear dependence
+\[\rho=\rho_0\left(1+\frac{T-T_\text{r}}{T_0}\right),\]
+where $\rho_0$ and $T_0$ are some constants, and $T_\text{r}$ is the room temperature.
+
+\par\vspace{7.50pt}\qbox{B1}{Using the separately provided piece of wire on the coil, measure the dependence of the resistance $R$ of the wire on the temperature $T$. Take 15 points in the range $[20;65]~^\circ$C.\newline
+For the measurements apply a voltage $U\approx1.000$ V to the wire. Assume that at this voltage the temperature of the wire coincides with the ambient temperature. Describe the method of measurement. The measurements should \textbf{not} take 4 hours.\newline
+The coil with the wire \textbf{must not} be put into the kettle!}{2.7}
+\par\vspace{0.20pt}\qbox{B2}{Plot the graph of the resistance $R$ of the wire on the coil versus the temperature $T$.}{0.8}
+\par\vspace{0.30pt}\qbox{B3}{Determine the value of $T_0$.}{0.4}
+
+If an electric current flows through the wire used in the setup for measuring the elongation, a heat power $P$ is released in it and it heats up to a temperature $T$.
+
+At low wire temperatures (i.e.\ low powers $P$) the resistivity of the wire $\rho$ is related to the power $P$ by a linear dependence
+\[\rho=\rho_0\left(1+\frac{P}{P_0}\right).\]
+
+\noindent\absfig{128pt}{384pt}{\includegraphics[width=342pt]{figs/f4.png}}\par
+\vspace*{196pt}
+
+\par\vspace{-60.50pt}\qbox{B4}{Measure the dependence of the current $I$ on the applied voltage $U$ for a \textbf{slightly stretched} wire. Connect the crocodile clips to the free ends of the wire as close as possible to the knots.\newline
+Take 7 points in the current range $[50,180]$ mA. For each point wait until the temperature of the wire has settled.}{1.3}
+\par\vspace{12.50pt}\qbox{B5}{Using least squares or a graph, determine the value of $P_0$.}{0.2}
+
+In the next part the temperature of the wire will be determined from the current through it and the voltage across it. Knowing the electric power $P$ released in the wire, we can calculate its temperature $T$:
+\[T=\alpha\cdot P+T_\text{r},\]
+where $T_\text{r}$ is the room temperature.
+
+\par\vspace{8.20pt}\qbox{B6}{Determine the coefficient $\alpha$.}{0.2}
+
+\newpage
+\vspace*{-17.5pt}\parthead{Part C. Contraction on heating (9.6 points)}
+\noindent\begin{minipage}[t]{300pt}
+\setlength{\parindent}{15pt}If a stretched nitinol wire is heated at constant mechanical stress $\sigma$, it will contract because of the phase transition taking place. The temperature at which the magnitude of the derivative $|\mathrm d\varepsilon/\mathrm dT|$ takes its maximum value will be called the transition temperature $T_\text{tr}$.
+
+\textbf{IMPORTANT!} A long series of measurements will follow. While measuring ALL the points, the wire on the pulley must be stretched (including between series with different tensions), and the pointer of the pulley must move only because of the elongation and contraction of the wire.
+\end{minipage}
+\absfig{352pt}{62pt}{\includegraphics[width=188pt]{figs/f5.png}}\par
+
+\par\vspace{34.70pt}\qbox{C1}{For the mechanical stress $\sigma\approx70$ MPa measure the dependence of the angle $\varphi$ and of the voltage $U$ across the wire on the current $I$ through it. Make 20 measurements. The current through the wire $I$ must not exceed 440 mA.\newline
+The current step $I$ should be made non-uniform, so that the measurements uniformly cover the range of the heat power $P$ released in the wire under study.}{1.5}
+\par\vspace{-11.90pt}\qbox{C2}{Plot the graph of $\varphi$ versus the heat power $P$ released in the wire.}{0.9}
+\par\vspace{0.20pt}\qbox{C3}{Repeat the measurements of question \textbf{C1} for $\sigma\approx140$ MPa and plot the graph of $\varphi$ versus $P$.}{2.4}
+\par\vspace{0.30pt}\qbox{C4}{Repeat the measurements of question \textbf{C1} for $\sigma\approx210$ MPa and plot the graph of $\varphi$ versus $P$.}{2.4}
+\par\vspace{0.70pt}\qbox{C5}{Repeat the measurements of question \textbf{C1} for $\sigma\approx280$ MPa and plot the graph of $\varphi$ versus $P$.}{2.4}
+
+\newpage
+\vspace*{-17.5pt}\parthead{Part D. Heat of transition (2.2 points)}
+\noindent Using the Clapeyron--Clausius equation, the specific (per unit mass) heat of transition $Q$ can be determined from the dependence of the transition temperature $T_\text{tr}$ on the mechanical stress $\sigma$.
+
+\par\vspace{0.00pt}\qbox{D1}{Determine the values of the transition temperature $T_\text{tr}$ for the measured dependences. Plot the graph of $T_\text{tr}$ versus $\sigma$.}{0.8}
+
+Consider the equilibrium of two phases in bulk (for example, vapour and liquid) at a temperature $T$ and pressure $p$. Denote by $q$ the specific heat of transition from phase 1 to phase 2, and by $v_1$ and $v_2$ the specific volumes of the phases.
+
+The Clapeyron--Clausius equation relates these quantities to the derivative of the pressure with respect to temperature $\mathrm dp/\mathrm dT$ on the phase equilibrium curve.
+
+\par\vspace{-12.00pt}\qbox{D2}{Write down the expression for the specific heat of transition $q$ in terms of $\mathrm dp/\mathrm dT$, $T$, $v_1$, $v_2$.}{0.2}
+
+The transition from the equilibrium of phases in bulk to the equilibrium of phases inside a stretched wire can be made by considering the first law of thermodynamics in both cases:
+\[\delta Q=\mathrm dU+p\,\mathrm dV\quad\to\quad\delta Q=\mathrm dU-Al\cdot\sigma\,\mathrm d\varepsilon.\]
+The relative elongations of the phases at the same mechanical stress $\sigma$ are $\varepsilon_1$ and $\varepsilon_2$.
+
+\par\vspace{8.60pt}\qbox{D3}{Write down the expression for the specific heat of transition $Q$ in terms of $\mathrm d\sigma/\mathrm dT$, $T$, $\rho_\text{n}$, $\varepsilon_1$ and $\varepsilon_2$.}{0.3}
+
+At small $\sigma$ and room temperature nitinol already consists of a mixture of two phases, so to determine $\Delta\varepsilon=|\varepsilon_1-\varepsilon_2|$ we will use the dependence at the largest $\sigma$.
+
+\par\vspace{1.10pt}\qbox{D4}{Using the graph of question \textbf{C5}, determine $\Delta\varepsilon$.}{0.4}
+\par\vspace{0.70pt}\qbox{D5}{Obtain the specific heat $Q$ of the transition between the phases.}{0.5}
+
+\end{document}

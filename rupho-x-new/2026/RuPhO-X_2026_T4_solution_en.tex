@@ -1,0 +1,332 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Problems of Astronomy}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Collision of the Earth and an asteroid (3.5 points)}
+\qbox{A1}{Find the orbital speed $v_0$ of the Earth around the Sun, assuming the orbit is circular (formula and numerical value). Express the answer in terms of $G$, $M_S$, $r_a$.}{0.30}
+Newton's second law for motion in a circular orbit has the form 
+
+\[\frac{M_E v_0^2}{r_a} = \frac{G M_E M_S}{r_a^2},\]whence we get
+
+\ans{\[v_0  = \sqrt{\frac{GM_S}{r_a}} \approx 29.8~\text{km/s}.\]}
+
+\qbox{A2}{Find the speed $v_1$ of the asteroid when it passes at the minimum distance from the Sun. Express the answer in terms of $v_0$, $e$ and give the numerical value.}{0.70}
+As is well known, the total energy of a light point mass $m_a$ moving around a massive star $M_S$ along an ellipse with semi-major axis $a$ is 
+
+\[E = -\frac{GM_Sm_a}{2a}.\]The equation of an ellipse in polar coordinates has the form 
+
+\[r = \frac{p}{1 - e \cos \theta},\]whence the minimum and maximum distances are 
+
+\[r_{\text{min}}= r_a = \frac{p}{1+e}, \quad r_{\text{max}} = \frac{p}{1-e}.\]From this we obtain the relation between the parameter of the ellipse $p$ and the semi-major axis $a$:
+
+\[a = \frac{1}{2}(r_{\text{max}} + r_{\text{min}})  = \frac{p}{1-e^2},\]so the semi-major axis can be expressed in terms of the minimum distance 
+
+\[a = \frac{r_a}{1-e}.\]Let us use the law of conservation of energy:
+
+\[-\frac{GM_Sm_s(1-e)}{2r_a} = -\frac{GM_Sm_a}{r_a} + \frac{m_av_1^2}{2},\]and find
+
+\[v_1^2 = \frac{G M_s}{r_a} (1 + e),\]whence, taking into account the value of $v_0$ found above,
+
+\ans{\[v_1 = v_0\sqrt{1 + e} \approx 35.3~\text{km/s}\]}
+
+\qbox{A3}{It is known that at some moment the asteroid collides with the Earth. The collision is head-on (central). Find the energy released as a result of the collision (formula and numerical value). Express the answer in terms of the mass of the asteroid $m_A$, $G$, $v_0$, $e$, $R_E$, $M_E$.}{0.60}
+When the asteroid is close enough to the Earth that their interaction has to be taken into account, the distance between the Earth and the asteroid is already much smaller than $r_a$, and the influence of the Sun on the collision can be neglected. The energy of interaction of the asteroid with the Sun also hardly changes. The speed of the asteroid relative to the Earth is 
+
+\[v_r = v_1 - v_0 = v_0 (\sqrt{1+e}-1).\]Then from the law of conservation of energy
+
+\[W = \frac{G M_E m_a}{R_E} + \frac{m_a v_r^2}{2}.\]The mass of the asteroid can be expressed in terms of its density and diameter:
+
+\[m_a = \frac{\pi}{6}\rho D^3.\]
+
+\ans{\[W=\dfrac{m_Av_0^2}{2}\left( \sqrt{1+e}-1\right)^2 + \dfrac{Gm_AM_E}{R_E}\approx1.71\cdot10^{18}~\text{J}\]}
+
+One can also obtain the answer without assuming the mass of the asteroid to be small compared with the mass of the Earth. However, the mass ratio is $m_a/M_E \sim 10^{-14}$, so taking these contributions into account is not required. The influence of the Sun on the motion of the asteroid, even near the Earth, may be more significant, but it is difficult to estimate, since this requires considering a three-body problem. 
+
+After the collision the law of conservation of momentum holds
+
+\[m_a v_1 + M_Ev_0 = (m_a + M_E)u,\]where $u$ is the velocity after the collision. The energy of the system before the collision (we do not take into account the energy of interaction with the Sun) is
+
+\[E = \frac{m_a v_1^2}{2} + \frac{M_E v_0^2}{2}.\]After the collision the law of conservation of energy has the form 
+
+\[E = \frac{(m_a + M_E) u^2}{2} - \frac{G m_a M_E}{R_E} + W.\]Hence the energy released is 
+
+\[W =  \frac{G m_a M_E}{R_E}+  \frac{m_a v_1^2}{2} + \frac{M_E v_0^2}{2} - \frac{(m_a + M_E) u^2}{2}.\]Substituting the expressions for $u$ and $v_1$, we get the answer in the form
+
+\[Q=\dfrac{(1+e)~m_Av_0^2}{2}+\dfrac{M_E~v_0^2}{2}-\dfrac{((m_A \sqrt{1+e}+M_E)v_0)^2}{2(M_E+m_A)}+\dfrac{Gm_AM_E}{R_E}.\]Expanding it in powers of $\dfrac{m_A}{M_E}$, we get the previous answer:
+
+\[Q = \dfrac{(1+e)m_Av_0^2}{2}+\dfrac{M_ev_0^2}{2}\left(1 - \dfrac{(1+\frac{m_A}{M_E} \sqrt{1+e})^2}{1+\frac{m_A}{M_E}}\right) + \dfrac{Gm_AM_E}{R_E} \approx\]\[\approx\dfrac{m_Av_0^2}{2}\left( \sqrt{1+e}-1\right)^2 + \dfrac{Gm_AM_E}{R_E}\]
+
+\qbox{A4}{Suppose that the asteroid is already at a rather small distance $s \ll r_a$ from the Earth, so that the influence of the Sun and other celestial bodies on its motion can be neglected. At the same time still $s \gg R_E$. Its velocity in the Earth's frame of reference (at a large distance from it) is $v_r$ and is directed towards the centre of the Earth. What is the minimum momentum $\Delta p_\text{min}$ that must be given to it so that it does not collide with the Earth? Express the answer in terms of $s$, $G$, $M_E$, $R_E$, $v_r$ and the mass of the asteroid $m_A$. For safety, the minimum distance to the centre of the Earth must be at least $2 R_E$. Assume that the transferred momentum is much smaller than the momentum of the asteroid.}{1.40}
+Note that for $\Delta p \ll p$, when an additional momentum is given in any direction, we cannot change the energy of the system in zeroth order. Since the angular momentum of the asteroid about the centre of the Earth is initially zero, we change it in zeroth order. Thus, in the zeroth approximation, giving an additional momentum changes the angular momentum but not the energy of the system. To deflect the asteroid from the Earth as strongly as possible, the momentum must be given perpendicular to the initial direction.
+
+\[e = \sqrt{1 + \frac{2EL^2}{GM_E^2m_A^4}}\]
+
+Next, let us write the law of conservation of angular momentum for the impact parameter $b$:
+
+\[2R_Evm_A=m_A b v_r\]where \[b = \frac{s}{v_r}\frac{\Delta p_{\text{min}}}{m_A}\]
+
+Let us next write the law of conservation of energy:
+
+\[\dfrac{m_Av_r^2}{2}+\dfrac{\Delta p_{\text{min}}^2}{2m_A}-\dfrac{GM_E~m_A}{s}=\dfrac{m_Av^2}{2}-\dfrac{GM_E~m_A}{2R_E}.\]Taking into account the approximation $s \gg R_E$, we get the answer.
+
+\ans{\[\begin{aligned} & \Delta p_{\text{min}}=\frac{2 R_{E}}{s} \cdot v_{r} m_A \cdot \sqrt{1+\frac{G M_E}{R_{E} v_{r}^{2}}}. \end{aligned}\]}
+
+\qbox{A5}{What is the minimum distance $s_\text{min}$ at which the asteroid can still be deflected, if the change of momentum produced by the bomb is $\Delta p =2 \cdot 10^{12} ~ \text{kg}\cdot \text{m/s}$? Express the answer in terms of $\Delta p$, $G$, $m_A$, $v_r$, $M_E$, $R_E$ and give the numerical value.}{0.50}
+\ans{\[\begin{aligned} & s_{\text{min}}=\frac{2 R_{E}}{\Delta p} \cdot v_{r} m_A \cdot \sqrt{1+\frac{G M_E}{R_{E} v_{r}^{2}}}\approx1.36\cdot10^9~\text{m} \end{aligned}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Bertrand's theorem (6.5 points)}
+\qbox{B1}{Find the angular velocity $\omega_0$ of the particle in a circular orbit. Express the answer in terms of $m$, the orbit radius $R$, $U(r)$ and its derivatives.}{0.30}
+The force exerted by the central field:
+
+\[F_r = -\frac{dU}{dr}m.\]
+
+The equation of motion for a circular orbit:
+
+\[m\omega_0^2r = -F_r = \frac{dU}{dr}m.\]
+
+\ans{\[\omega_0 = \sqrt{\frac{1}{mr}\frac{dU}{dr}}\]}
+
+\qbox{B2}{From now on we will consider deviations of the orbits from circular ones. Express the angular momentum of the particle $L$ in terms of $r$, $\dot{\theta}$ and $m$.}{0.20}
+\ans{\[L=mr^2\dot{\theta}\]}
+
+\qbox{B3}{Express the energy of the system $E$ in terms of $L,~m,~r,~\dot{r}$ and $U(r)$.}{0.20}
+\[E = E_{\text{pot}} + E_{\text{kin}} = U(r) + \frac{mv^2}{2} = U(r) + \frac{m(\dot{r}^2 + r^2\dot{\theta}^2)}{2}.\]
+
+\ans{\[E = U(r) + \frac{m\dot{r}^2}{2} + \frac{L^2}{2mr^2}\]}
+
+\qbox{B4}{Introduce an effective potential energy $U_\text{eff}(r)$ such that the energy of the particle has the form
+\[E = U_\text{eff}(r) + f\left(\dot{r}\right).\]
+Write down the expression for $U_\text{eff}(r)$.}{0.10}
+\ans{\[U_\text{eff} = U(r) + \frac{L^2}{2mr^2}.\]}
+
+\qbox{B5}{Express the second time derivative $\ddot{r}$ of the magnitude of the radius vector in terms of $m$, $U_\text{eff}(r)$ and its derivatives.\newline
+Show that for motion in a circle the effective potential energy $U_\text{eff}$ reaches an extremum.}{0.40}
+Let us differentiate the expression for the energy with respect to time, taking into account that the energy is constant:
+
+\[\dot{E} = 0 = \frac{dU_\text{eff}}{dt} + m\dot{r} \ddot{r};\]
+
+\[\ddot{r} = -\dfrac{1}{m}\frac{dU_\text{eff}}{dt} \frac{dt}{dr} = -\dfrac{1}{m}\frac{dU_\text{eff}}{dr} = -\dfrac{U_\text{eff}^\prime}{m}\]
+
+\emph{Note.} Here and below in the solution a prime denotes the derivative with respect to $r$.
+
+For motion in a circle $\ddot{r} = 0$, so $U_\text{eff}^\prime = 0$; hence $U_\text{eff}$ reaches an extremum.
+
+\ans{\[\ddot{r} = -\dfrac{U_\text{eff}^\prime}{m}\]}
+
+\qbox{B6}{For which values of $\alpha$ is the circular orbit stable? Investigate the boundary cases as well. Sketch qualitative graphs of the effective potential energy $U_\text{eff}(r)$ for various stable, unstable and boundary cases. Each graph must correctly reflect the qualitative behaviour of the function (increase/decrease/convexity); calculating the coordinates of characteristic points is not required.}{2.00}
+Substitute the given potential into the expression for $\ddot{r}$:
+
+\[\ddot{r} = -\dfrac{U_\text{eff}^\prime}{m} = -\dfrac{U^\prime(r)}{m} + \frac{L^2}{m^2r^3} = -\frac{\alpha A}{mr^{\alpha+1}}+ \frac{L^2}{m^2r^3} ;\]
+
+\[r = R+\delta r,~~~~~~~~~~~~~~\ddot{r} = \delta \ddot{r}.\]
+
+Expand $\ddot{r}$ in a Taylor series in powers of $\delta r$ up to first order:
+
+\[\delta \ddot{r} \approx -\frac{\alpha A}{mR^{\alpha + 1}}\left(1 - (1+\alpha)\frac{\delta r}{R}\right) + \frac{L^2}{m^2R^3}\left(1-3\frac{\delta r}{R}\right).\]
+
+From the condition $U_\text{eff}^\prime(R) = 0$ we get:
+
+\[\frac{L^2}{m^2R^3} = U^\prime(R) = \frac{\alpha A}{mR^{\alpha + 1}}.\]
+
+Substituting, we get:
+
+\[\delta \ddot{r} = - \frac{\alpha A}{mR^{\alpha + 2}}(2 - \alpha) \delta r.\]
+
+Whence we get the answer.
+
+\ans{\[\alpha \leq 2.\]}
+
+\ans{%IMG
+\phimg[375pt]{sfigs/img1.png}}
+
+Note that for $\alpha < 2$ a particle moving along the circular trajectory is in a potential well. That is, the second derivative is positive, and a small displacement from the initial trajectory gives rise to a restoring force. So this is a stable equilibrium. 
+
+For $\alpha > 2$ everything is exactly the opposite: the equilibrium is unstable.
+
+The case $\alpha = 2$ is usually characterised as neutral equilibrium: a small displacement produces, in first order, neither a restoring force nor a force that destroys the system. That is, the point does not fly off to infinity. Therefore, in our terms this corresponds to a stable trajectory.
+
+\qbox{B7}{Return to the case of an \textbf{arbitrary} potential energy $U(r)$. Let the circular trajectory be stable. As in the previous question, consider a small deviation from the circular trajectory, $r = R + \delta r$. Determine the frequency $\omega_r$ of the radial oscillations of the particle. Express the answer in terms of $m$, $R$, $U(r)$ and its derivatives.}{0.80}
+Let us continue the solution in the effective potential.
+
+\[\ddot{r} = -\dfrac{U_\text{eff}^\prime}{m} = -\dfrac{U^\prime(r)}{m} + \frac{L^2}{m^2r^3}.\]Clearly, $\ddot{r} = \ddot{r}(r),$ and also
+
+\[\begin{cases}
+
+\ddot{r}(R) = 0;\\
+
+\ddot{r}(R + \delta r) = -\dfrac{U^\prime(R + \delta r)}{m} + \left(\frac{L}{m}\right)^2\frac{1}{(R + \delta r)^3}.
+
+\end{cases}\]
+
+Undoubtedly, \[\frac{1}{(R + \delta r)^3} \approx \frac{1}{R^3} \left(1 - 3\frac{\delta r}{R}\right).\]
+
+Then, substituting the expansion into the expression for $\ddot{r}(R + \delta r)$, we have \[\ddot{r} + \left(U''(R) + 3\frac{U^\prime(R)}{R}\right)\dfrac{\delta r}{m} = 0\]the equation of harmonic oscillations, whose angular frequency is known.
+
+\ans{\[\omega_r = \sqrt{\dfrac{1}{m}\left(U''(R) + 3\frac{U'(R)}{R}\right)}\]}
+
+\qbox{B8}{Using the relation between the frequencies given above, obtain a differential equation for $U(r)$. The equation may also contain $r$ and $q$.\newline
+Show that this equation is satisfied by solutions of the form $U(r) = -\cfrac{A}{r^\alpha}$. We will consider only solutions with $\alpha>0$. Obtain an expression for the exponent $\alpha$ in terms of $q$.}{1.00}
+The angular frequency of motion in the circle equals $\dot{\theta}$.
+
+\[m(q\omega_0)^2 = U'' + 3\frac{U'}{r}~\Leftrightarrow~U'' + 3\frac{U'}{r} = q^2\frac{L^2}{m}\frac{1}{r^4} = q^2\frac{U'}{r}.\]\[U'' + (3 - q^2)\frac{U'}{r} = 0.\]Substitute solutions of the form $U(r) = -\frac{A}{r^{\alpha}}$ into the equation obtained:
+
+\[\alpha(\alpha + 1)\frac{A}{r^{\alpha + 2}} -(3-q^2)\alpha\frac{A}{r^{\alpha + 2}} = 0~\Leftrightarrow~\alpha + 1 = 3 - q^2~\Leftrightarrow~\alpha = 2 - q^2.\]
+
+\ans{\[\alpha = 2 - q^2\]}
+
+\qbox{B9}{Determine the change in the polar angle $\Delta \theta$ during the motion from a point of the trajectory with the minimum value $r = r_\text{min}$ to the nearest point with the maximum value $r = r_\text{max}$. Express the answer as an integral over $dr$ from the minimum distance $r_\text{min}$ to the maximum distance $r_\text{max}$. Your answer may also contain $r$, $E$, $L$, $U(r)$, $m$.\newline
+\emph{Hint.} Express $\dot{r}$ from the law of conservation of energy and $\dot{\theta}$ from the law of conservation of angular momentum; from these one can find the derivative $d\theta/dr$.}{0.60}
+The law of conservation of energy implies
+
+\[\dot{r} = \sqrt{\frac{2}{m}\left(E - \frac{L^2}{2mr^2} - U(r)\right)}.\]In turn, the law of conservation of angular momentum gives
+
+\[\dot{\theta} = \frac{L}{mr^2}.\]The second expression allows us to write the integral over time from the moment $t_1$ corresponding to $r_{\text{min}}$ to the moment $t_2$ corresponding to $r_{\text{max}}$:
+
+\[\Delta \theta = \int\limits_{t_1}^{t_2}\dot{\theta}{d}t = \int\limits_{t_1}^{t_2}\frac{L}{mr^2}{d}t,\]and the first expression makes it possible to rewrite this integral in terms of the radius by a change of variable, since during the motion from $r_{\text{min}}$ to $r_{\text{max}}$ there is a one-to-one correspondence between $r$ and $t$.
+
+\ans{\[\Delta \theta = \frac{L}{m}\int\limits_{r_\text{min}}^{r_\text{max}} \frac{{d}r}{r^2 \sqrt{\frac{2}{m}\left(E - \frac{L^2}{2mr^2} - U\right)}}.\]}
+
+\qbox{B10}{Consider a convenient limiting case of motion with infinitesimal energy for the potential energy $U = - \dfrac{A}{r^\alpha}$. In this case one can set $E = 0$, $r_\text{max} = \infty$ in the integral and change to the variable $u  = r_\text{min}/r$. Express $\Delta \theta$ in this limit in terms of $\alpha$. You will need the value of the integral
+\[\int\limits_0^1 \frac{du}{\sqrt{u^\alpha - u^2}} = \frac{\pi}{2 - \alpha}.\]}{0.60}
+Let us make the change of variable
+
+\[\begin{cases}
+
+u = \frac{r_{\text{min}}}{r};\\
+
+dr = -\frac{r_{\text{min}}}{u^2},
+
+\end{cases}\]
+
+in the integral obtained, taking into account the conditions $E = 0,~r_{\text{max}} = \infty$:
+
+\[\Delta \theta = \frac{L}{m} \int\limits_{1}^{0}-\frac{du}{r_{\text{min}}\sqrt{2\left(\frac{Au^{\alpha}}{mr_{\text{min}}^\alpha} - \frac{L^2u^2}{2m^2r_{\text{min}}^2}\right)}}.\]
+
+Let us transform the expression obtained:
+
+\[\Delta \theta = \frac{L}{m}\int\limits_0^{1} \frac{du}{r_{\text{min}}\sqrt{\frac{2A}{mr_{\text{min}}^{\alpha}}\left(u^{\alpha} - u^2\right)}}\]
+
+Substituting the conditions of the limiting case into the energy conservation law, we express from it:
+
+\[\dfrac{L^2}{2mr_\text{min}^2} = \dfrac{A}{r_\text{min}^\alpha}\]
+
+In total we get the expression:
+
+\[\Delta \theta = \int\limits_{0}^{1}\frac{{d}u}{\sqrt{u^{\alpha} -u^2}} = \frac{\pi}{2 - \alpha}.\]
+
+\ans{\[\Delta \theta = \frac{\pi}{2 - \alpha} = \frac{\pi}{q^2}.\]}
+
+\qbox{B11}{As stated earlier, the ratio $q$ remains constant. Therefore the change in angle found above must equal half the change in angle during a radial oscillation: $\Delta \theta  = \dfrac{\pi}{q}$, where the motion from minimum to maximum is considered, not a full oscillation. Using this fact, obtain an equation for $\alpha$ and find all its solutions.}{0.30}
+\[\Delta \theta = \frac{\pi}{q} = \frac{\pi}{q^2} = \Delta \theta,~\Rightarrow~q = 1.\]
+
+\ans{\[\alpha = 1\]}
+
+\end{document}

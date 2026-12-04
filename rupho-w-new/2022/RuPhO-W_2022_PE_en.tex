@@ -1,0 +1,202 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-27.4pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont In the Footsteps of van der Waals}
+\end{center}
+\vspace{-4pt}
+
+As industry developed, the need arose to work with gases. They had to be extracted, transported and stored, and each of these stages required calculations of the state of the gases. The ideal gas model, formulated earlier, had by the middle of the 19th century ceased to satisfy the industrialists who worked with gases at high pressures and low temperatures. Accordingly, attempts were made to propose refined models describing the states of gases. The interactions between gas molecules are rather complex, so a simple model is hardly possible. But the industrialists to a large extent did not need a perfectly verified physical model; they were quite satisfied with the empirical equations of state proposed by scientists. In this problem, using the least-squares method, you will try to determine the parameters of the dependences in a number of models. Then, by plotting the original data and the modelled dependence on one graph, you will visually assess how satisfactory the model is.
+
+\par\vspace{24.70pt}\parthead{On the least-squares method (LSM)}
+\absfig{377pt}{225.1pt}{\includegraphics[width=170.1pt]{figs/f1.png}}%
+\noindent\begin{minipage}[t]{316pt}
+\setlength{\parindent}{15pt}\setlength{\parskip}{0pt}
+\noindent In practice, the LSM is based on minimising the sum of the squares of the deviations of the experimental points from some modelling (fitting) curve. Let a set of points $(x_i,y_i)$ be given, the number of pairs of points being $n$. Let us choose some modelling function $f = f(x, a_1, a_2, \ldots)$, where $a_1, a_2, \ldots$ are the parameters of the function, which can be varied. Varying the parameters should make the following sum minimal:
+\[S=\sum_n \Delta y_i^2=\sum_n \left(y_i - f(x_i,a_1,a_2,\ldots)\right)^2\to\min_{a_1,a_2,\ldots}\]
+\end{minipage}\par
+The problem of minimising this sum reduces to solving the system of equations
+\[\begin{cases}\dfrac{\partial S}{\partial a_1}=0\\[10pt] \dfrac{\partial S}{\partial a_2}=0\\[2pt] \ldots\end{cases}\tag{1}\]
+where the symbol $\partial$ denotes differentiation with respect to the variable indicated in the denominator, the other variables being kept fixed.
+
+Let us consider how this works using the example of the linear dependence, well known to you. The fitting function is $f(x)=kx+b$. We minimise the sum $S=\sum_n (y_i-kx_i-b)^2$. According to what was written above, we obtain the system
+\[\begin{cases}\dfrac{\partial S}{\partial k}=0=\sum_n 2(y_i-kx_i-b)(-x_i)\\[10pt] \dfrac{\partial S}{\partial b}=0=\sum_n 2(y_i-kx_i-b)(-1)\end{cases}\tag{2}\]
+Both equations can be divided by 2 and nothing changes. Thus we obtain
+\[\begin{cases}\sum_n(-x_iy_i)+\sum_n kx_i^2+\sum_n bx_i=0\\ \sum_n(-y_i)+\sum_n kx_i+\sum_n b=0\end{cases}\tag{3}\]
+and further, taking the quantities $k$ and $b$ out of the sums,
+\[\begin{cases}\sum_n x_iy_i=k\sum_n x_i^2+b\sum_n x_i\\ \sum_n y_i=k\sum_n x_i+b\sum_n 1\end{cases}\tag{4}\]
+we see that we have obtained a system of linear equations for the parameters $k$ and $b$; by solving it we find the parameters $k$ and $b$ that minimise the original sum. The coefficients in the system of equations are simply sums over the whole data set of the quantities $(x_iy_i)$, $(x_i)^2$, $x_i$, $y_i$. The last coefficient $\sum_n 1$ in front of $b$ is simply the number of data points, i.e.\ $\sum_n 1 = n$.
+
+Solving the system of equations for $k$ and $b$, we obtain
+\[k=\frac{-n\sum_n x_iy_i+\sum_n x_i\sum_n y_i}{-n\sum_n x_i^2+\left(\sum_n x_i\right)^2}\]
+
+\newpage
+
+\[b=\frac{-\sum_n x_i\sum_n x_iy_i+\sum_n x_i^2\sum_n y_i}{-\left(\sum_n x_i\right)^2+n\sum_n x_i^2}\]
+If the numerator and the denominator of each expression are divided by $n^2$, more elegant formulas are obtained:
+\[k=\frac{-\overline{xy}+\overline{x}\,\overline{y}}{-\overline{x}^2+\overline{x^2}}\]
+\[b=\frac{-\overline{x}\,\overline{xy}+\overline{x^2}\,\overline{y}}{-\overline{x}^2+\overline{x^2}}\]
+where the bar denotes averaging of the quantity over the whole data set.
+
+It is by these formulas that your calculators and computers calculate the parameters of the modelling dependence. In some cases, when you can linearise the dependence, what is described above is of course also applicable. In cases when the dependence cannot be linearised, the coefficients have to be optimised from scratch (and, generally speaking, this does not always succeed; it depends on the function).
+
+\textbf{Attention!} The marking scheme will have very narrow windows for the range of the quantities to be determined. The expressions by which you calculate the optimal values of the quantities must be written in the form of sums or mean values of quantities. It is assumed that you will do all calculations numerically, computing sums like those described above. Graphical methods of solution in some questions will probably not give the necessary accuracy. Uncertainties need not be estimated.
+
+\par\vspace{4.40pt}\parthead{Task}
+\noindent For one mole of a certain non-ideal gas, the dependence $T(V)$ was measured on the isobar $p=2~\text{MPa}$. The data table is given in the answer sheet. The dependence is slightly nonlinear, and your task will be to find a suitable model to describe it.
+
+\par\vspace{-0.70pt}\parthead{Part A. Pressure with a constant correction (1.5 points)}
+\noindent We model the state of the gas by the equation $(p+a_0)V=RT$. One needs to choose a value of $a_0$ that minimises the sum of the squares of the deviations of the experimental points from the model curve.
+
+\par\vspace{-5.30pt}\qbox{A1}{Write down the expression for finding the optimal value of $a_0$ in terms of sums (or means) of the quantities $T$, $V$ and their combinations.}{0.4}
+
+\par\vspace{-0.30pt}\qbox{A2}{Calculate the values of the sums (or means) you need for the whole data set.}{0.3}
+
+\par\vspace{0.20pt}\qbox{A3}{Calculate the value of $a_0$. Give it to three significant figures.}{0.4}
+
+\par\vspace{0.10pt}\qbox{A4}{For each value of the volume, calculate the value of the temperature obtained as a result of the fit. Plot the original experimental data and the fitted points on one graph. Mark the data of different series with different symbols. Label the series.}{0.4}
+
+\par\vspace{4.60pt}\parthead{Part B. Let us try to take into account the attraction of molecules (1.5 points)}
+\noindent We model the state of the gas by the equation $\left(p+\dfrac{a_1}{V}\right)V=RT$. One needs to choose a value of $a_1$ that minimises the sum of the squares of the deviations of the experimental points from the model curve.
+
+\par\vspace{7.30pt}\qbox{B1}{Write down the expression for finding the optimal value of $a_1$ in terms of sums (or means) of the quantities $T$, $V$ and their combinations.}{0.4}
+
+\par\vspace{-0.30pt}\qbox{B2}{Calculate the values of the sums (or means) you need for the whole data set.}{0.3}
+
+\par\vspace{0.20pt}\qbox{B3}{Calculate the value of $a_1$. Give it to three significant figures.}{0.4}
+
+\newpage
+
+\vspace*{-16.2pt}\qbox{B4}{For each value of the volume, calculate the value of the temperature obtained as a result of the fit. Plot the original experimental data and the fitted points on one graph. Mark the data of different series with different symbols. Label the series.}{0.4}
+
+\par\vspace{4.60pt}\parthead{Part C. Let us improve the pressure correction (1.5 points)}
+\noindent We model the state of the gas by the equation $\left(p+\dfrac{a_2}{V^2}\right)V=RT$. One needs to choose a value of $a_2$ that minimises the sum of the squares of the deviations of the experimental points from the model curve.
+
+\par\vspace{7.30pt}\qbox{C1}{Write down the expression for finding the optimal value of $a_2$ in terms of sums (or means) of the quantities $T$, $V$ and their combinations.}{0.4}
+
+\par\vspace{-0.40pt}\qbox{C2}{Calculate the values of the sums (or means) you need for the whole data set.}{0.3}
+
+\par\vspace{0.20pt}\qbox{C3}{Calculate the value of $a_2$. Give it to three significant figures.}{0.4}
+
+\par\vspace{0.30pt}\qbox{C4}{For each value of the volume, calculate the value of the temperature obtained as a result of the fit. Plot the original experimental data and the fitted points on one graph. Mark the data of different series with different symbols. Label the series.}{0.4}
+
+\par\vspace{4.60pt}\parthead{Part D. A more complicated model (5.5 points)}
+\noindent We model the state of the gas by the equation $\left(p+\dfrac{c}{V^2}+\dfrac{d}{V^3}\right)V=RT$. One needs to choose values of $c$ and $d$ that minimise the sum of the squares of the deviations of the experimental points from the model curve.
+
+\par\vspace{12.10pt}\qbox{D1}{Write down the expressions for finding the optimal values of $c$ and $d$ in terms of sums (or means) of the quantities $T$, $V$ and their combinations.}{1.5}
+
+\par\vspace{0.00pt}\qbox{D2}{Calculate the values of the sums (or means) you need for the whole data set.}{2.0}
+
+\par\vspace{0.30pt}\qbox{D3}{Calculate the values of $c$ and $d$. Give them to three significant figures.}{1.0}
+
+\par\vspace{0.20pt}\qbox{D4}{For each value of the volume, calculate the value of the temperature obtained as a result of the fit. Plot the original experimental data and the fitted points on one graph. Mark the data of different series with different symbols. Label the series.}{1.0}
+
+\par\vspace{4.60pt}\parthead{Part E. The van der Waals equation of state (0 points)}
+\noindent We model the state of the gas by the equation $\left(p+\dfrac{a}{V^2}\right)(V-b)=RT$. One needs to choose values of $a$ and $b$ that minimise the sum of the squares of the deviations of the experimental points from the model curve.
+
+\par\vspace{17.30pt}\qbox{E1}{Calculate the values of $a$ and $b$. Give them to three significant figures. Estimate the scale of the work done by van der Waals.}{0.0}
+
+\end{document}

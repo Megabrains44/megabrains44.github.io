@@ -1,0 +1,237 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Measuring the Radius of a Star}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Rays parallel to the $z$ axis (1.6 points)}
+\qbox{A1}{Consider the case when rays 1 and 2 are parallel to the $z$ axis, and the mirror M3 is parallel to the $xy$ plane. Find the optical path difference $\Delta_{12}$ between rays 1 and 2 if they both fall on the screen at the point $O$.}{0.2}
+On the horizontal sections the path difference is $L_1 - L_2$; in addition, the first ray travels the distance $L_3$ twice. Thus the total difference is
+
+\[\Delta_{12} = L_1+2L_3-L_2\]
+
+\ans{\[\Delta_{12}=L_1+2L_3-L_2\]}
+
+\qbox{A2}{Consider the case when the mirror M3 is tilted by an angle $\alpha$ from the $xy$ plane by rotation about the $x$ axis (see Fig.\,1). If ray 1' falls on the screen at the point $O$, find the optical path difference $\Delta_{1'2}$ between rays 1' and 2. Show that to first order the path difference does not depend on $\alpha$, and simplify your answer for $\alpha\ll1$.}{1.4}
+Note that the triangle formed by the paths of rays 1 and 1' from the mirror M3 to the point $O$ is isosceles. Moreover, the changes of the horizontal and vertical paths due to the change of the point of incidence compensate each other. The only parameter affecting the path travelled by ray 1 is the $z$ coordinate of the point where it hits the mirror M3: it affects the distance travelled from HM to M3. The optical path of ray 2 does not change at all. We obtain
+
+\[\Delta_{1'2} = \Delta_{12} - \left(2(L_3+L_4)\sin{\alpha}\right)\cdot \sin{\alpha} = \Delta_{12} - 2(L_3+L_4)\sin^2{\alpha}\]Substituting the result of the previous question:
+
+\[\Delta_{12'} = L_1+2L_3-L_2 - 2(L_3+L_4)\sin^2{\alpha} \approx L_1+2L_3-L_2 - 2(L_3+L_4)\alpha^2\]
+
+\ans{\[\Delta_{1'2}=L_1+2L_3-L_2-(L_3+L_4)\frac{\sin\alpha\sin2\alpha}{\cos\alpha}=L_1+2L_3-L_2-2(L_3+L_4)\alpha^2\]}
+
+\parthead{Part B. Rays at an angle $\theta$ in the $yz$ plane (4.7 points)}
+\qbox{B1}{Let rays 1 and 2 fall at fixed points of the mirrors M1 and M2, respectively. Show on the answer sheets that to first order the optical paths of rays 1 and 2 from the points of reflection at the mirrors M1 and M2, respectively, to the screen do not depend on the angles $\theta$ and $\alpha$.}{0.8}
+\emph{No written solution is given in the source. Official marking scheme (pho.rs, ``Razballovka''):}
+
+\noindent\begin{tabular}{|c|p{380pt}|c|}\hline
+No. & Criterion & Points\\\hline
+1 & It is stated that, because the angles between the ray directions and the vertical and horizontal are small, they need not be taken into account to find the optical path in the first approximation. & 0.20\\\hline
+2 & The inclination of the beam splitter at $\pi/4$ to the horizontal is used to prove that the changes in the horizontal component of the optical paths of rays $1$ and $2$ from the mirrors M1 and M2, respectively, to the beam splitter are equal to the changes in the optical paths of rays $1$ and $2$ from the beam splitter to the screen, respectively. & $2\times0.30$\\\hline
+\end{tabular}
+
+\qbox{B2}{Let the angles $\alpha$ and $\theta$ be fixed, while the points where rays 1 and 2 hit the mirrors M1 and M2, respectively, may vary. Show on the answer sheets that the optical paths of rays 1 and 2 from the dashed line corresponding to the coordinate $z_\text{d}=L_3+L_4$ (meaning the points of intersection of the dashed line with the trajectories of rays 1 and 2 before they hit the mirrors M1 and M2, respectively) to the screen do not depend, to first order, on the angles $\theta$ and $\alpha$.}{0.8}
+\emph{No written solution is given in the source. Official marking scheme (pho.rs, ``Razballovka''):}
+
+\noindent\begin{tabular}{|c|p{380pt}|c|}\hline
+No. & Criterion & Points\\\hline
+1 & For ray $1$, the constancy of the optical path between the mirror M3 and the screen is used. & 0.10\\\hline
+2 & For ray $1$, it is shown that when the point of incidence moves, the optical path from the mirror M1 to the beam splitter increases by the same amount by which the sum of the optical paths from the dashed line to the mirror M1 and from the beam splitter to the mirror M3 decreases. & 0.40\\\hline
+3 & For ray $2$, the constancy of the optical path from the mirror M2 to the beam splitter is used. & 0.10\\\hline
+4 & For ray $2$, it is shown that the sum of the optical paths from the dashed line to the mirror M2 and from the beam splitter to the screen is constant. & 0.20\\\hline
+\end{tabular}
+
+\qbox{B3}{Express $b$ and $\delta_O$ in terms of $\lambda$, $L_1$, $L_2$, $L_3$, $L_4$.}{1.0}
+$\delta_O$ can be found using the previous part of the problem, since it is the value of the phase difference for $\theta = 0$. Note that the phase difference arises not only from the optical path difference but also from the reflections: ray 1 is reflected once more, so it is additionally shifted by $\pi$.
+
+\[\delta_O = \cfrac{2\pi}{\lambda}\left(L_1+2L_3-L_2\right) + \pi\]One can note that, owing to the statements proved in \textbf{B1} and \textbf{B2}, when the angle $\theta$ changes, the phase difference arises only from the change of the paths up to the intersection with the dashed line $z_\text{d} = L_3 + L_4$, i.e.
+
+\[\cfrac{2\pi}{\lambda}(L_1 + L_2) \theta = \cfrac{2\pi}{\lambda}b\theta\]\[b = L_1+L_2\]
+
+\ans{\[b=L_1+L_2\qquad\delta_O=\frac{2\pi}\lambda\big[L_1+2L_3-L_2\big]+\pi\]}
+
+\qbox{B4}{Show on the answer sheets that
+\[\delta_y=\delta_O-\frac{2\pi}{\lambda}\cdot2\alpha y\]
+\emph{Note:} From now on, in all questions of the problem you may use the statements of questions \textbf{B1}--\textbf{B4} even if you have not proved them.}{0.6}
+Consider two rays 1 that arrive at points of the screen separated by the distance $y$. Since $\alpha$ is small, the distance between the points where these rays are reflected from M3 is also $y$. Note that the optical path difference between them arises only from the different $z$ coordinates of the points of reflection from M3: the path from HM to M3 and from M3 to the screen becomes shorter.
+
+\[\Delta L = -2y\alpha\]\[\delta_y = \delta_O - \cfrac{2\pi}{\lambda}\cdot 2\alpha y\]
+
+\ans{\[\delta_y=\frac{2\pi}\lambda\big[L_1+2L_3-L_2-2\alpha y\big]+\pi\]}
+
+\qbox{B5}{Thus an interference pattern appears on the screen. Find the distance $y_1$ to the interference maximum nearest to the point $O$. Find also the distance $\Delta y_m$ between two adjacent interference maxima. Give numerical answers for $L_1=0.50$ m, $L_2=1.50$ m, $L_3=0.50$ m, $L_4=1.00$ m, $\alpha=10^{-4}$, $\theta=10^{-5}$, $\lambda=500$ nm.}{0.6}
+Substituting the numerical values, we obtain
+
+\[\delta = 81\pi - 800\cfrac{\pi}{1~\text{m}}\cdot y\]A maximum corresponds to $\delta = 2\pi n$. There is a minimum at the point $O$.
+
+\[y_1 = \cfrac{\lambda}{4\alpha} = 1.25~\text{mm}\]\[\Delta y_m = \cfrac{\lambda}{2\alpha} = 2.5~\text{mm}\]
+
+\ans{\[y_1=1.25\cdot10^{-3}~\text{m}\qquad\Delta y_m=\frac\lambda{2\alpha}=2.5~\text{mm}\]}
+
+\qbox{B6}{Find how the intensity $I(y)$ on the screen depends on the coordinate $y$ if its maximum value is $I_0$, substituting the numerical values from the previous question. Take into account the effect of the beam splitter on the intensity of the transmitted light.}{0.9}
+The field amplitude in ray 1 is $\sqrt{2}$ times smaller than in the second ray. Then the intensity, proportional to the square of the amplitude, is
+
+\[I \sim 1 + 2 + 2\sqrt{2}\cos{\delta}\]\[I(y)=I_0\frac{3-2\sqrt2\cos\left[80\pi\left(1-10\cfrac{y}{1~\text{m}}\right)\right]}{3+2\sqrt2}\]
+
+\ans{\[I(y)=I_0\frac{3-2\sqrt2\cos\left[80\pi\left(1-10\cfrac{y}{1~\text{m}}\right)\right]}{3+2\sqrt2}\]}
+
+\parthead{Part C. Quite arbitrary rays (1.0 points)}
+\qbox{C1}{Express the wave vector $\vec k$ of the incident rays in terms of $\theta_x$, $\theta_y$, the magnitude of the wave vector $k=2\pi/\lambda$ and the unit vectors of the coordinate axes.}{0.4}
+Since the angles $\theta_x$ and $\theta_y$ are small,
+
+\[k_z = - k\]\[k_x = -k\theta_x\]\[k_y = -k\theta_y\]
+
+\ans{\[\vec k=-k\big(\theta_x\hat x+\theta_y\hat y+\hat z\big)\]}
+
+\qbox{C2}{Express the phase difference between rays 1'' and 2'' in terms of $\lambda$, $L_1$, $L_2$, $L_3$, $L_4$, $\theta_x$, $\theta_y$, $\alpha$, $y$.}{0.6}
+Note that the initial displacement along the $x$ axis of rays arriving at the same point of the screen is of order $L_3 \theta_x$, so the optical path difference is proportional to $\theta_x^2$, and the contribution of $\theta_x$ can be neglected. The answer is analogous to the previous part of the problem:
+
+\[\delta_{1''2''}=\cfrac{2\pi}{\lambda}\big((L_1+L_2)\theta_y+(L_1+2L_3-L_2)-2\alpha y\big)+\pi\]
+
+\ans{\[\delta_{1''2''}=\cfrac{2\pi}{\lambda}\big((L_1+L_2)\theta_y+(L_1+2L_3-L_2)-2\alpha y\big)+\pi\]}
+
+\parthead{Part D. Measuring the radius (2.7 points)}
+\qbox{D1}{Write $V$ as an integral over one variable. It is not necessary to perform the integration explicitly. \emph{Hint:} the integral of some function $f(\theta_y)$ depending only on $\theta_y$ over the surface of a disc of radius $\theta_R$ can be written as
+\[I=\int\limits_{-\theta_R}^{\theta_R}d\theta_y\int\limits_{-\sqrt{\theta_R^2-\theta_y^2}}^{\sqrt{\theta_R^2-\theta_y^2}}d\theta_x\,f(\theta_y)=\int\limits_{-\theta_R}^{\theta_R}d\theta_y\cdot2\sqrt{\theta_R^2-\theta_y^2}\,f(\theta_y).\]}{1.8}
+The parts of the star radiate independently, so their intensities can be added:
+
+\[dI = J d\theta_x d\theta_y\left(3 - 2\sqrt{2}\cos{\left(\frac{2\pi}\lambda\big(L_1+2L_3-L_2-2\alpha y\big)+\cfrac{2\pi}{\lambda}(L_1 + L_2 + d) \theta_y\right)}\right)\]We denote $\varphi_0 = \frac{2\pi}\lambda\big(L_1+2L_3-L_2\big)$.
+
+\[I = \int\limits_{-\theta_R}^{\theta_R} J\sqrt{\theta^2_R - \theta^2_y}\left(3 - 2\sqrt{2}\cos{\left(-\frac{4\pi}\lambda\alpha y+\cfrac{2\pi}{\lambda}(L_1 + L_2+d) \theta_y + \varphi_0\right)}\right)d\theta_y\]Note that
+
+\[I_{max} = \int\limits_{-\theta_R}^{\theta_R} J\sqrt{\theta^2_R - \theta^2_y}\left(3 + 2\sqrt{2}\cos{\left(\cfrac{2\pi}{\lambda}(L_1 + L_2 + d) \theta_y\right)}\right)d\theta_y\]\[I_{min} = \int\limits_{-\theta_R}^{\theta_R} J\sqrt{\theta^2_R - \theta^2_y}\left(3 - 2\sqrt{2}\cos{\left(\cfrac{2\pi}{\lambda}(L_1 + L_2 + d) \theta_y\right)}\right)d\theta_y\]Then the visibility is
+
+\[V = \cfrac{2\sqrt{2}\int\limits_{-\theta_R}^{\theta_R} \sqrt{\theta^2_R - \theta^2_y}\cos{\left(\cfrac{2\pi}{\lambda}(L_1 + L_2 + d) \theta_y\right)}d\theta_y}{3\int\limits_{-\theta_R}^{\theta_R} \sqrt{\theta^2_R - \theta^2_y}d\theta_y}\]We denote $\omega = \cfrac{\theta_y}{\theta_R}$.
+
+\[V = \cfrac{2\sqrt{2}\int\limits_{-1}^{1} \sqrt{1 - \omega^2}\cos{\left(\cfrac{2\pi}{\lambda}(L_1 + L_2 + d) \theta_R\omega\right)}d\omega}{3\int\limits_{-1}^{1} \sqrt{1 - \omega^2}d\omega}\]The integral in the denominator equals the area of half a circle of unit radius, i.e.\ $\cfrac{\pi}{2}$. We denote $\eta = \cfrac{2\pi}{\lambda}(L_1 + L_2 + d)\theta_R$.
+
+\[V=\frac{4\sqrt2}{3\pi}\int\limits_{-1}^1\mathrm dw\sqrt{1-w^2}\cos(\eta w)\]Note that the integrand is even, therefore
+
+\[V=\frac{8\sqrt2}{3\pi}\int\limits_0^1\mathrm dw\sqrt{1-w^2}\cos(\eta w)\]
+
+\ans{\[V=\frac{8\sqrt2}{3\pi}\int\limits_0^1\mathrm dw\sqrt{1-w^2}\cos(\eta w)\]}
+
+\qbox{D2}{Find the angular radius $\theta_R$ of Betelgeuse. Find its radius $R$ if the distance to it is $h=6.079\cdot10^{15}$ km. \emph{Hint:} The first two zeros of the integral
+\[F_n=\int_0^1\left(1-w^2\right)^n\cos(\eta w)\,dw\]
+as functions of $\eta$ are given in the table below.}{0.9}
+
+\vspace{6pt}
+\centerline{{\renewcommand{\arraystretch}{1.75}\begin{tabular}{|p{37pt}|p{37pt}|p{37pt}|}\hline
+$n$ & $\eta_1$ & $\eta_2$\\\hline
+0.5 & 3.832 & 7.016\\\hline
+0 & 4.493 & 7.725\\\hline
+1.5 & 5.136 & 8.417\\\hline
+\end{tabular}}}
+\vspace{6pt}
+
+The first zeros of the visibility correspond to $\eta_1$ and $\eta_2$ for $n = 0.5$. Thus
+
+\[\eta_2 - \eta_1 = \cfrac{2\pi}{\lambda}(d_2 - d_1)\theta_R\]\[\theta_R = \cfrac{(\eta_2 - \eta_1)\lambda}{2\pi(d_2 - d_1)} = 1.18\cdot10^{-7}\]\[R = \theta_Rh = 7.16\cdot10^8 ~\text{km}\]
+
+\ans{\[\theta_R = \cfrac{(\eta_2 - \eta_1)\lambda}{2\pi(d_2 - d_1)} = 1.18\cdot10^{-7}\]\[R = \theta_Rh = 7.16\cdot10^8 ~\text{km}\]}
+
+
+\end{document}

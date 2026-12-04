@@ -1,0 +1,230 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Electrocardiography}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Appearance of the signal (3.4 points)}
+\qbox{A1}{Find the distribution of the electric field strength $\vec E_\infty(\vec r)$ and of the potential $\varphi_\infty(\vec r)$ in space. Express the answers in terms of $r$, $\vec r$, $\lambda$, $I$ and $\varepsilon$.}{0.4}
+The source creates a spherically symmetric spreading of current in the homogeneous medium. Inside the conductor the current density satisfies the local Ohm's law: $\vec{j} = \lambda \vec{E}$. The total current through a sphere of radius $r$ is $I = j \cdot 4\pi r^2 = \lambda E \cdot 4\pi r^2$, whence the field strength is
+\[E= \frac{I}{4\pi\lambda r^2}.\]
+In vector form the field is directed radially away from the source:
+\[\vec{E}_{\infty}(\vec{r}) = \frac{I}{4\pi\lambda r^2} \vec{e}_r.\]
+The potential is calculated by integrating the field strength:
+\[\varphi_{\infty}(\vec{r}) = \frac{I}{4\pi\lambda r}.\]
+
+\ans{\[\vec{E}_{\infty}(\vec{r}) = \frac{I}{4\pi\lambda r^2} \vec{e}_r.\]
+\[\varphi_{\infty}(\vec{r}) = \frac{I}{4\pi\lambda r}.\]}
+
+\qbox{A2}{Find the spatial distribution of the field strength $\vec E_\infty(\vec r)$ and of the potential $\varphi_\infty(\vec r)$. Express the answers in terms of $r$, $\vec r$, $\lambda$, $\vec p$ and $\varepsilon$.}{0.8}
+The current dipole is a superposition of the fields of the source (with radius vector $\vec{l}$) and the sink (at the origin). The potential of the system is the difference of the potentials of the source and the sink:
+\[\varphi = \frac{I}{4\pi\lambda |\vec{r} - \vec{l}|} - \frac{I}{4\pi\lambda r}.\]
+For $r \gg l$ a Taylor expansion is used:
+\[\frac{1}{|\vec{r}-\vec{l}|} \approx \frac{1}{r} + \frac{\vec{l} \cdot \vec{r}}{r^3}.\]
+Then the potential of the field of the current dipole is
+\[\varphi_{\infty}(\vec{r}) \approx \frac{I \vec{l} \cdot \vec{r}}{4\pi\lambda r^3} = \frac{\vec{p} \cdot \vec{r}}{4\pi\lambda r^3}.\]
+The field strength is found as the gradient of the potential: $\vec{E} = -\nabla \varphi$. Differentiating, we obtain
+\[\vec{E}_{\infty}(\vec{r}) = \frac{1}{4\pi\lambda} \left( \frac{3(\vec{p} \cdot \vec{r})\vec{r}}{r^5} - \frac{\vec{p}}{r^3} \right).\]
+
+\ans{\[\vec{E}_{\infty}(\vec{r}) = \frac{1}{4\pi\lambda} \left( \frac{3(\vec{p} \cdot \vec{r})\vec{r}}{r^5} - \frac{\vec{p}}{r^3} \right).\] \[\varphi_{\infty}(\vec{r}) \approx \frac{I \vec{l} \cdot \vec{r}}{4\pi\lambda r^3} = \frac{\vec{p} \cdot \vec{r}}{4\pi\lambda r^3}.\]}
+
+\qbox{A3}{Determine the field $\vec E_\text{in}(\vec r)$ inside the ball. Express the answer in terms of $R$, $r$, $\vec r$, $\lambda$, $\vec p$ and $\varepsilon$.}{0.8}
+The space outside the ball is an ideal insulator, therefore the current does not leave the ball. The boundary condition on the surface $r = R$ means that the normal (radial) component of the current density is zero: $j_r = \lambda E_r = 0$, i.e.
+\[E_r(R) = 0.\]
+The electric field inside the ball is represented as the superposition $\vec{E} = \vec{E}_0 + \vec{E}_1$. On the surface of the sphere $r = R$ the radial component of the field of the dipole in an unbounded medium is
+\[E_{1, r} = \frac{2 \vec{p} \cdot \vec r}{4\pi\lambda r R^3}.\]
+To satisfy the condition $E_r(R) = 0$, the field must cancel this component:
+\[E_{0, r} = -\frac{2 \vec{p} \cdot \vec r}{4\pi\lambda r R^3}.\]
+This condition is satisfied by a uniform electric field throughout the volume of the ball. Adding the fields, we obtain
+
+\ans{\[\vec{E}_{\text{in}}(r) =  \frac{1}{4\pi\lambda} \left( \frac{3(\vec{p} \cdot \vec{r})\vec{r}}{r^5} - \frac{\vec{p}}{r^3} \right)-\frac{\vec{p}}{2\pi\lambda R^3}.\]}
+
+\qbox{A4}{Determine the potential $\varphi_\text{in}(\vec r)$ inside the ball. Express the answer in terms of $R$, $r$, $\vec r$, $\lambda$, $\vec p$ and $\varepsilon$.}{0.5}
+The potential of the uniform field is
+\[\varphi_0 = -\vec{E}_0 \cdot \vec{r} = \frac{\vec{p} \cdot \vec{r}}{2\pi\lambda R^3}.\]
+Adding it to $\varphi_{\infty}$, we obtain the final potential inside the ball:
+
+\ans{\[\varphi_{\text{in}}(\vec{r}, t) = \frac{\vec{p} \cdot \vec{r}}{4\pi\lambda} \left( \frac{1}{r^3} + \frac{2}{R^3} \right).\]}
+
+\qbox{A5}{Let $\vec p$ lie in the plane $Oxy$ and make an angle $\alpha$ with the $x$ axis. Calculate the potentials $\varphi_A$, $\varphi_B$, $\varphi_C$ at the three electrodes A, B and C (see Fig.\,3) up to a constant. Express the answers in terms of $R$, $\alpha$, $\lambda$, $p$ and $\varepsilon$.}{0.3}
+The electrodes are on the equator of the ball ($r = R$). The potential on the surface is expressed as $\varphi_k = g (\vec{p} \cdot \vec{e}_{r_k})$, where the constant is $g = \frac{3}{4\pi\lambda R^2}.$
+
+\ans{\[\varphi_A = \frac{3p}{4\pi \lambda R^2} \cos\alpha\] \[\varphi_B = \frac{3p}{4\pi \lambda R^2} \left( -\frac{1}{2}\cos\alpha + \frac{\sqrt{3}}{2}\sin\alpha \right)\] \[\varphi_C  = \frac{3p}{4\pi \lambda R^2} \left( -\frac{1}{2}\cos\alpha - \frac{\sqrt{3}}{2}\sin\alpha \right)\]}
+
+\qbox{A6}{Find the voltages $U_1(t)=\varphi_A-\varphi_B$, $U_2(t)=\varphi_B-\varphi_C$ and $U_3(t)=\varphi_C-\varphi_A$. Represent each voltage in the form $U_i(t)=U_{0i}\cos(\omega t+\psi_i)$ and give the amplitudes $U_{0i}$ and the initial phases $\psi_i$. Express the answers in terms of $R$, $\lambda$, $p_0$ and $\varepsilon$.}{0.6}
+Using the results of the previous question, we obtain:
+
+\ans{The potential differences are proportional to the projections of the vector $\vec{p}(t)$ onto the axes passing through the corresponding pairs of electrodes:
+\[U_1 = \sqrt{3} g p \cos(\alpha + 30^\circ),\] \[U_2 = \sqrt{3} g p \cos (\alpha-90^\circ),\] \[U_3 = -\sqrt{3} g p\cos(\alpha - 30^\circ).\]
+For uniform rotation:
+\[U_0 = \frac{3\sqrt{3}}{4\pi\lambda R^2} p\]
+and the initial phases are $\psi = 30^\circ$, $-90^\circ$, $150^\circ$ for $U_1$, $U_2$, $U_3$, respectively.}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Reading the signal (2.1 points)}
+\qbox{B1}{Fig.\,5 shows a recording of several repeated contractions. Determine the heart rate (HR) $\zeta$ --- the number of heart contractions per unit time. Fig.\,5 is given on a separate sheet.}{0.3}
+In Fig.\,5 the distance between adjacent R peaks (the R--R interval) is 4 large cells. One large cell is $0.2\text{ s}$, therefore the period is $T = 0.8\text{ s}$. The HR is calculated as
+
+\ans{\[\zeta = \frac{60}{0.8} = 75 \text{ beats/min}.\]
+The timing is set by the common function $I(t)$ (common factors $I(t)$); the constant projection factors do not shift it.}
+
+\qbox{B2}{From Fig.\,5 calculate the largest magnitude of the current moment $|\vec p|_\text{max}$ arising in the heart, taking $\lambda=0.20~(\Omega\cdot\mathrm m)^{-1}$, $R=15$ cm.}{1.0}
+The sum of the squares of the voltages
+\begin{multline*}S = U_1^2 + U_2^2 + U_3^2 = 3g^2p^2\left(\sin^2\alpha+\left(\frac{\sqrt3}{2}\cos\alpha-\frac{1}{2}\sin\alpha\right)^2+\left(\frac{\sqrt3}{2}\cos\alpha+\frac{1}{2}\sin\alpha\right)^2\right)=\\=\frac{9}{2} g^2 p^2\end{multline*}
+does not depend on the angle $\alpha$. The measured maxima: $S_{\max} = 0.5^2 + 1.0^2 + (-1.5)^2 = 3.5\text{ mV}^2$. The constant is $g \approx 53~\Omega\text{/m}$. Hence the maximum magnitude of the dipole moment is estimated as
+
+\ans{\[|\vec{p}|_{\max} = \frac{1}{g}\sqrt{\frac{2S}{9}} \approx 1.7 \cdot 10^{-5} \text{ A}\cdot\text{m} \approx 1.7 \text{ mA}\cdot\text{cm}.\]}
+
+\qbox{B3}{For the recording in Fig.\,6 determine the parameters listed in the table and compare them with the norm. The number of deviations of the parameters in the recording is not known in advance; check all of them. There is a table in the answer sheets: in its second row you should write the numerical values of the quantities in the table header, and in the third row whether the number corresponds to the norm or is a pathology; if it is a pathology, state its type. Fig.\,6 is given on a separate sheet.}{0.8}
+The direction of the dipole for all the peaks is found from the ratio of the measured amplitudes. For example, one can measure $U_2$, $U_3$; then $\frac{U_3}{U_2}= -\frac{\cos(\alpha-30^\circ)}{\sin\alpha}$, $\tan\alpha=\frac{\sqrt3}{2\left(\frac{U_3}{U_2}-\frac{1}{2}\right)}$.
+
+\ans{\textbf{There are two pathologies in the recording:}
+\begin{itemize}
+\item $\zeta$ = 75 beats/min --- normal;
+\item intraventricular block: QRS width $\approx 0.16$ s $\ge 0.12$ s;
+\item $\alpha_P \approx 45^\circ$, $\alpha_{QRS}\approx 20^\circ$, $\alpha_T \approx -82^\circ$;
+\item repolarisation disorder: the angle between $\vec{l}_{QRS}$ and $\vec{l}_T$ is $|\alpha_{QRS} - \alpha_T| \approx 102^\circ > 60^\circ$.
+\end{itemize}}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Heart moment (2.5 points)}
+\qbox{C1}{Let the sink be at the point with radius vector $\vec r_1$, and the source at the point with radius vector $\vec r_2$ (so that $\vec l=\vec r_2-\vec r_1$). Using the definition of the magnetic moment, find the magnetic moment $\vec m$ of the primary current. Consider the conductor to be infinitely thin, and $l\ll r_1,r_2$. Express the answer in terms of $\vec r_1$, $\vec p$.}{0.8}
+The primary current flows along a thin cylinder (axis along $\vec{l}$). Integrating
+\[\vec{m}_{\text{prim}} = \frac{1}{2} \int_V [\vec{r} \times \vec{j}] \, dV\]
+first over the cross-section of the cylinder, we note that as $r_{\text{wire}} \to 0$ the vector $\vec{r}$ is constant over the cross-section, and $\vec{j}\, dV$ reduces to $I \, d\vec{r}$ (the total current $I$ along the element $d\vec{r}$ of the axis). What remains is the integral over the segment from $\vec{r}_1$ to $\vec{r}_2$:
+
+\ans{\[\vec{m}_{\text{prim}} = \frac{I}{2} \int_{\vec{r}_1}^{\vec{r}_2} \vec{r} \times d\vec{r} = \frac{I}{2} \vec{r}_1 \times \vec{r}_2 = \frac{1}{2} \vec{r}_1 \times \vec{p}.\]}
+
+\qbox{C2}{In reality, the current dipole modelling the heart may be displaced from the centre. Let it be oriented perpendicular to the radius $\vec r_1$ and displaced from the centre by a known distance $d=R/2$. Find the magnitude of its magnetic field outside the ball at the distance $z=2R$ from the centre, taking $p_0\approx10^{-5}$ A$\cdot$m, $R=15$ cm, and the magnetic constant $\mu_0=4\pi\cdot10^{-7}$ H/m. Do not take into account the contribution of the volume currents. A SQUID magnetometer can detect fields of the order of $10^{-14}$ T. Will it be able to detect the magnetic field of the current dipole outside the ball?}{0.4}
+The dipole is perpendicular to the radius, $|\vec{r}_0| = d$:
+\[|\vec{m}| = \frac{1}{2} d p_0 \neq 0.\]
+The field of the magnetic dipole at $z = 2R$:
+\[|\vec{B}| \sim \frac{\mu_0}{4\pi} \frac{p_0 d}{(2R)^3}\approx \frac{10^{-7} \cdot 10^{-5} \cdot 7.5 \cdot 10^{-2}}{(0.3)^3}\approx 3 \cdot 10^{-12} \text{ T}.\]
+
+\ans{This value is more than two orders of magnitude above the sensitivity threshold of the SQUID magnetometer ($\sim 10^{-14}$ T): the signal is reliably detected.}
+
+\qbox{C3}{Prove that, using only the ECG data (the vector $\vec p$) and the MCG data (the vector $\vec m$), it is in principle impossible to determine the three-dimensional coordinates of the focus $\vec r_0$ unambiguously.}{0.7}
+From the results of question \textbf{C1} we know that the magnetic moment measured outside is
+\[\vec{m} = \frac{1}{2} [\vec{r}_0 \times \vec{p}].\]
+This is a vector equation for $\vec{r}_0$. Let some vector $\vec{r}_0$ satisfy this equation. Consider the vector $\vec{r}'_0 = \vec{r}_0 + \xi \vec{p}$, where $\xi$ is an arbitrary scalar. Let us calculate the magnetic moment for the new position:
+\[\vec{m}' = \frac{1}{2} [(\vec{r}_0 + \xi \vec{p}) \times \vec{p}] = \frac{1}{2} [\vec{r}_0 \times \vec{p}] + \frac{1}{2} \xi [\vec{p} \times \vec{p}] = \vec{m} + 0 = \vec{m}.\]
+This means that the magnetic field outside does not ``feel'' a displacement of the source along the axis of its own current dipole, and the locus of points where the focus can be located is a straight line.
+
+\qbox{C4}{To remove the ambiguity, anatomical constraints are used in cardiology: from MRI data it is known that the focus lies strictly on the surface of the left ventricle, which in our model can be described by a sphere of known radius $r_h$ ($r_h<R$) centred at the origin. Obtain an analytical expression for the radius vector of the focus $\vec r_0$. Express the answer in terms of $\vec m$, $\vec p$, $r_h$, $R$.}{0.6}
+We need to solve the system of equations
+\[\begin{cases} \vec{m} = \frac{1}{2} [\vec{r}_0 \times \vec{p}] \\ |\vec{r}_0|^2 = r_h^2 \end{cases}\]
+Let us multiply the first equation vectorially by $\vec{p}$ on the left and expand the vector triple product:
+\[[\vec{p} \times [\vec{r}_0 \times \vec{p}]] = p^2 \vec{r}_0 - (\vec{p} \cdot \vec{r}_0) \vec{p} = 2 [\vec{p} \times \vec{m}].\]
+Expressing the radius vector and splitting it into the perpendicular and longitudinal components, taking into account $|\vec{r}_0|^2 = r_h^2$, we obtain the final formula:
+\[\vec{r}_0 = \frac{2}{p^2} [\vec{p} \times \vec{m}] \pm \frac{\vec{p}}{p} \sqrt{ r_h^2 - \frac{4m^2}{p^2} }.\]
+The expression under the root must be non-negative:
+\[r_h^2 \ge \frac{4m^2}{p^2} \implies r_h \ge \frac{2m}{p}.\]
+The quantity $d = \frac{2m}{p}$ is the impact distance from the centre of the heart to the line of possible positions of the focus. If $r_h < d$, the line does not intersect the surface of the heart, which indicates either a measurement error or a violation of the applicability of the spherical model.
+
+\ans{\[\vec{r}_0 = \frac{2}{p^2} [\vec{p} \times \vec{m}] \pm \frac{\vec{p}}{p} \sqrt{ r_h^2 - \frac{4m^2}{p^2} }\]}
+
+\end{document}

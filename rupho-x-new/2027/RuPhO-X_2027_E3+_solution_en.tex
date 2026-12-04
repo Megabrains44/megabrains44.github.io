@@ -1,0 +1,290 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Self-Oscillations in Chua's Circuit+}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Chua's diode (2.5 points)}
+\qbox{A0}{Write the number on the board in the answer sheets.\newline
+\textbf{If the invigilator sees that you have removed Chua's diode or its power circuit from the board, your work will be cancelled!}}{}
+\qbox{A1}{In the voltage range $[-8.0,+8.0]$ V measure the dependence of the current $I$ through Chua's diode on the voltage $U$ applied to it. Take 7 measurements for each linear section.\newline
+The voltage across the diode is positive when the ``plus'' of the voltage is connected to the contact Nd on the diode.}{1.5}
+\textbf{Connect the power supply to Chua's diode.}
+
+Assemble the following circuit to measure the current--voltage characteristic.
+
+Since the resistance of the diode is of the order of k$\Omega$, the voltmeter and the ammeter can be considered ideal, and one can use either the proposed circuit or a circuit in which the voltage is taken across the ammeter and Chua's diode connected in series.
+
+%IMG
+\phimg[225pt]{sfigs/img1.png}
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|}\hline
+$U,~\text{V}$ & $I,~\text{mA}$ & ~ & $U,~\text{V}$ & $I,~\text{mA}$ \\ \hline
+0.023 & -0.008 & ~ & -0.322 & 0.247 \\ \hline
+0.381 & -0.278 & ~ & -0.665 & 0.507 \\ \hline
+0.683 & -0.511 & ~ & -0.976 & 0.737 \\ \hline
+0.948 & -0.712 & ~ & -1.506 & 0.96 \\ \hline
+1.511 & -0.979 & ~ & -2.14 & 1.22 \\ \hline
+2.34 & -1.323 & ~ & -2.78 & 1.484 \\ \hline
+3.13 & -1.649 & ~ & -3.63 & 1.829 \\ \hline
+3.94 & -1.979 & ~ & -4.42 & 2.155 \\ \hline
+4.56 & -2.233 & ~ & -4.99 & 2.391 \\ \hline
+5.08 & -2.444 & ~ & -5.46 & 2.575 \\ \hline
+5.85 & -2.761 & ~ & -5.67 & 2.322 \\ \hline
+6.31 & -2.651 & ~ & -5.94 & 1.817 \\ \hline
+6.64 & -1.906 & ~ & -6.19 & 1.319 \\ \hline
+6.83 & -1.479 & ~ & -6.35 & 0.988 \\ \hline
+7.07 & -0.977 & ~ & -6.55 & 0.566 \\ \hline
+7.38 & -0.277 & ~ & -6.81 & 0.036 \\ \hline
+7.64 & 0.272 & ~ & -7.05 & -0.481 \\ \hline
+7.83 & 0.697 & ~ & ~ & ~ \\ \hline
+\end{tabular}\end{center}
+
+\qbox{A2}{Plot the current--voltage graph of Chua's diode. Using least squares, determine $E$, $E_+$, $E_-$, $G_a$, $G_b$, $G_{c+}$ and $G_{c-}$.}{1.0}
+%IMG
+\phimg[300pt]{sfigs/img2.png}
+
+By least squares:
+
+\[\begin{aligned}
+G_a &= 0.75~\text{mS} \\
+G_b &= 0.41~\text{mS} \\
+G_{c+} &= 2.19~\text{mS} \\
+G_{c-} &= 2.04~\text{mS} \\
+E &= 1.03~\text{V}\\
+E_- &= -5.54~\text{V}\\
+E_+ &= 6.21~\text{V}
+\end{aligned}\]
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Chua's circuit (7.5 points)}
+\qbox{B1}{Obtain a formula for the voltage $U_0$ as a function of $R$, $G_a$, $G_b$ and $E$.}{0.3}
+Let us write Kirchhoff's second law:
+
+\[U_0  = U_\text{Chua} =  - RI_\text{Chua}\]
+
+The regime with $G_a$ is unstable, and Chua's diode will go over to the line with $G_b$. Therefore we can immediately write the voltage as
+
+\[U_0 = R (E G_a + (U_0-E)  G_b)\]
+
+Hence
+
+\ans{\[U_0 = \frac{G_a - G_b}{1/R - G_b} E\]}
+
+\qbox{B2}{Measure the dependence of $U_0$ on $r$ in the range in which a constant solution exists. Take 12 measurements.}{0.6}
+Linearisation: $X = 1/((G_a - G_b)\frac{E}{U_0} + G_b)$, $r(X)$.
+
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+$U_0,~\text{V}$ & $r,~\Omega$ & $X,~\text{k}\Omega$ \\ \hline
+-3.01 & 6.6 & 1.901 \\ \hline
+-2.88 & 40.0 & 1.882 \\ \hline
+-2.78 & 60.6 & 1.866 \\ \hline
+-2.70 & 64.9 & 1.853 \\ \hline
+-2.58 & 88.6 & 1.832 \\ \hline
+-2.50 & 110.1 & 1.817 \\ \hline
+-2.39 & 126.6 & 1.795 \\ \hline
+-2.29 & 139.0 & 1.774 \\ \hline
+-2.20 & 167.2 & 1.754 \\ \hline
+-2.09 & 183.6 & 1.728 \\ \hline
+-2.00 & 207 & 1.705 \\ \hline
+-1.92 & 224 & 1.683 \\ \hline
+\end{tabular}\end{center}
+
+\qbox{B3}{Plot a linearised graph of the dependence obtained and determine $R_0$.}{0.5}
+%IMG
+\phimg[300pt]{sfigs/img3.png}
+
+From the intersection with the $X$ axis:
+
+\[R_0 = 1.92~\text{k}\Omega\]From the intersection with the $r$ axis:
+
+\[R_0 = 1.87~\text{k}\Omega\]Averaging:
+
+\ans{\[R_0 = 1.90~\text{k}\Omega\]}
+
+\qbox{B4}{Measure as accurately as possible the resistance $R_H$ and the oscillation frequency $f_H$.}{0.6}
+%IMG
+\phimg[300pt]{sfigs/img4.png}
+
+We switch from one regime to the other several times and observe at what resistance $r$ this happens.
+
+\[r_H = 230~\Omega\]\[f_H = 3.94~\text{kHz}\]Hence we obtain
+
+\[R_H = 1.67~\text{k}\Omega\]There are two possible oscillation patterns around the two corresponding equilibrium positions.
+
+%IMG
+\phimg[300pt]{sfigs/img5.jpg}
+
+\qbox{B5}{Express $\dot U_1$, $\dot U_2$ and $\dot I$ in terms of $U_1$, $U_2$, $I$ and the circuit parameters: $R$, $C_1$, $C_2$, $L$, $E$ and $G_a$, $G_b$. Write the answer in the form:\newline
+$\left\{\begin{aligned}&\dot U_1=\\[-2pt]&\dot U_2=\\[-2pt]&\dot I=\end{aligned}\right.$}{0.8}
+%IMG
+\phimg[300pt]{sfigs/img6.png}
+
+Let us write Kirchhoff's first law for the nodes to the right and to the left of the resistor:
+
+\[ \begin{aligned} C_2 \dot U_2 + I + I_R = 0 \\ C_1 \dot U_1 + I_\mathrm{chua} - I_R = 0 \end{aligned} \]
+
+Let us write Kirchhoff's second law for the three loops:
+
+\[ \begin{aligned} L\dot I = U_2 \\ U_1 + I_R R = U_2 \\ U_\mathrm{chua} = U_1 \end{aligned} \]
+
+Expressing the current through Chua's diode (the diode operates in the regime with $G_b$) and the current $I_R$, we obtain
+
+\ans{\[ \begin{cases}  \dot U_1 = \dfrac{1}{C_1}\left(G_b - \dfrac{1}{R}\right)U_1 + \dfrac{1}{RC_1}U_2 - \dfrac{E}{C_1}(G_a - G_b) \\ \dot U_2 = \dfrac{1}{RC_2}U_1 - \dfrac{1}{RC_2}U_2 - \dfrac{1}{C_2} \\ \dot I = \dfrac{1}{L}U_2  \end{cases} \]}
+
+\qbox{B6}{Obtain expressions for the coefficients $p$, $q$, $r$.\newline
+\emph{Hint.} It is most convenient to find the coefficients via the determinant of a matrix.}{1.2}
+\ans{\[ \lambda^3 + \frac{\lambda^2}{RC_1} \left( \frac{C_1}{C_2} + 1 - R G_b \right) + \lambda \left( \frac{1}{LC_2} - \frac{G_b}{RC_1C_2} \right) + \frac{1-R G_b}{R C_1 L C_2} = 0.\]}
+
+\qbox{B7}{Find the relation between $p$, $q$ and $r$ for which the cubic equation (3) has a purely imaginary root ($\lambda=\pm2\pi if_H$). Express $f_H$ in terms of $q$.}{0.4}
+Substituting $\lambda = 2 \pi i f_H$ into the equation:
+
+\[ -i \cdot (2\pi f_H)^3 - (2 \pi f_H)^2 p + i \cdot 2\pi f_H q + r = 0 \]The real and imaginary parts of the equation must be zero:
+
+\[ \begin{cases} - (2 \pi f_H)^3 + 2 \pi f_H q = 0 \\ -(2 \pi f_H)^2 p + r = 0 \end{cases}  \]
+
+Hence we obtain the conditions
+
+\[ \begin{cases} q > 0 \\ 2 \pi f_H = \sqrt{q} \\ r = pq \end{cases}  \]
+
+\ans{\[f_H = \frac{\sqrt{q}}{2 \pi}\]}
+
+\qbox{B8}{Assuming $L=15$ mH to be known, calculate $C_1$ and $C_2$.}{0.6}
+Let us rewrite the expression $r = pq$ in terms of the original quantities and bring it to the form
+
+\[\frac{C_1}{C_2} \left( 1 - \frac{G_b L}{R_H C_1}\right)  = \left( 1 - R_H G_b\right) \frac{G_b L}{R_H C_1}\]Substituting $q$ into the expression for $f_H$:
+
+\[(2\pi f_H)^2 = \frac{1}{LC_2} \left(1 - \frac{G_b L}{R_H C_1}\right)\]From this we can easily express $C_1$:
+
+\[C_1 =\frac{1}{2 \pi f_H} \sqrt{\frac{G_b}{R_H} \left(1 - R_H G_b\right)}\]Substituting $C_1$ into the expression for $f_H$, we can express $C_2$:
+
+\[C_2 = \frac{1}{(2\pi f_H)^2 L}\left( 1 - 2 \pi f_H L\sqrt{\frac{G_b}{R_H(1 - R_HG_b)}}\right)\]Let us calculate the values from the formulas obtained:
+
+\ans{\[C_1 = 11~\text{nF}\]\[C_2 = 73~\text{nF}\]}
+
+\qbox{B9}{Measure the dependence of the oscillation frequency $f$ in the circuit on the resistance $R$. Plot the graph of the dependence obtained and draw a conclusion about the applicability of the formula.\newline
+\emph{Note.} At sufficiently small $R$ the oscillations may become non-harmonic; ignore this fact when measuring the dependence.}{1.0}
+\emph{(No solution is given in the source.)}
+
+\qbox{B10}{Switch the oscilloscope to X-Y display mode and sketch the possible phase portraits of the self-oscillations in the coordinates $U_2$ versus $U_1$ at $R\approx R_H$.\newline
+Measure the values of $R_1$ and $R_2$. Sketch qualitatively the phase portrait $U_2$ versus $U_1$ in both operating regimes.}{0.6}
+We measure the transition in both directions several times. The resistances are reproduced with high accuracy.
+
+\[R_1 = 1.29~\text{k}\Omega\]\[R_2= 1.60~\text{k}\Omega\]Let us sketch the operating regimes at $R < R_1$ and at $R > R_2$, respectively.
+
+%IMG
+\phimg[300pt]{sfigs/img7.jpg}
+
+%IMG
+\phimg[300pt]{sfigs/img8.jpg}
+
+\qbox{B11}{Sketch the qualitative form of the signal of a single scroll in X-Y mode, and also the qualitative form of the signal in Y-T sweep mode for the single and double scrolls.}{0.9}
+\emph{(No solution is given in the source.)}
+
+
+
+\end{document}
