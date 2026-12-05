@@ -1,0 +1,305 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Polarization of Dielectrics}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Conducting balls}
+\qbox{A1}{One model of dielectrics is as follows: a large number of small conducting balls of radius $R$ fill space with concentration $n$ such that $R^3 n \ll 1$. Determine by how much the permittivity $\varepsilon$ differs from unity.}{0.3}
+A conducting ball placed in an external field acquires a dipole moment. The electric field $\vec{E}$ and the dipole moment of the ball $\vec{p}$ are related by
+
+\[\vec{E} = -\frac{ \rho \vec{l} }{ 3 \varepsilon_0} =  -\frac{ \vec{p} }{ 4 \pi R^3 \varepsilon_0} .\]
+
+The polarization vector of such a medium is
+
+\[\vec{P} = n\vec{p} = 4\pi \varepsilon_0 R^3 n \vec{E}.\]
+
+The difference of the permittivity from unity:
+
+\[\varepsilon - 1 = \frac{P}{\varepsilon_0 E} = 4\pi n R^3.\]
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Field of a polarized ball}
+\qbox{B1}{An isolated dielectric ball of radius $R$ is polarized so that inside it the electric field is uniform and equal to $\vec{E}_{in}$. Determine the electric field $\vec{E}_{out} (\vec{r} )$ created by the ball outside it at the point $\vec{r}$. The radius vector $\vec{r}$ is drawn from the centre of the ball.}{0.3}
+The dipole moment $\vec{p}$ of the ball is related to the uniform field inside it $\vec{E}_{in}$:
+
+\[\vec{p} = -4\pi \varepsilon_0 R^3 \vec{E}_{in}.\]
+
+Outside, the field is that of a dipole:
+
+\[\vec{E}_{out} = -R^3 \left( \frac{3(\vec{E}_{in}, \vec{r})\vec{r}}{r^5} - \frac{\vec{E}_{in}}{r^3}\right)\]
+
+\qbox{B2}{A dielectric ball of radius $R$ was placed in an external uniform electric field $\vec{E}_0$. The electric field inside the ball became equal to $\vec{E}_0/n$. Determine the permittivity $\varepsilon$ of the material of the ball.}{1.0}
+The ball is polarized so that the polarization vector $\vec{P}$ inside the ball is constant. These charges create the field
+
+\[\vec{E}_{\text{pol}} = -\frac{\vec{P}}{3\varepsilon_0}.\]
+
+The field inside $\vec{E_1}$ is the sum of the external field (before the ball was introduced) $\vec{E_0}$ and the field of the polarization charges:
+
+\[\vec{E_1} = \frac{\vec{E}_0}{n} = \vec{E}_0 + \vec{E}_{\text{pol}}= \vec{E}_0 -\frac{\vec{P}}{3\varepsilon_0}.\]
+
+The permittivity is defined by the following expression:
+
+\[\varepsilon \vec{E_1} = \vec{E_1} + \frac{\vec{P}}{\varepsilon_0}.\]
+
+Substituting everything into each other, we obtain the answer
+
+\[\varepsilon = 3n-2.\]
+
+\qbox{B3}{If a non-polar particle (for example, an atom of a substance) is placed in an electric field $\vec{E'}$, it acquires a dipole moment $\vec{p}$. For small fields this dependence is linear:
+\[\vec{p}= \beta \varepsilon_0 \vec{E'}.\]
+The coefficient $\beta$ is called the ``polarizability''. State the polarizability $\beta$ of a conducting ball.}{0.3}
+For a conducting ball
+
+\[\beta = 4\pi R^3.\]
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Permittivity of non-polar gaseous substances}
+\qbox{C1}{If a hydrogen atom (which by itself has no dipole moment) is placed in an alternating electric field $E(t)=E_0  \cos (\omega t)$, it is polarized mainly because the electron of mass $m_e$ and charge $q_e$ is displaced by the driving force of the external field. That is, the electron oscillates about its equilibrium position (the nucleus of the atom). Determine how the position of the centre of the electron cloud depends on time, $x(t)$, if the natural frequency of such oscillations of the electron is $\omega_0$.}{0.5}
+The natural oscillations are determined by some restoring force $F(x)=-k x$, which determines the equation of free oscillations:
+
+\[m \ddot{x}+kx=0.\]
+
+Therefore this restoring force is expressed in terms of the natural frequency: $F(x) = - m \omega_0^2 x$.
+
+In the case of forced oscillations
+
+\[m \ddot{x}+m\omega_0^2 x = q_e E_0 \cos(\omega t)\]
+
+we seek a solution in the form of oscillations at the driving frequency $\omega$:
+
+\[x(t) = x_0 \cos (\omega t).\]
+
+Substituting $x(t)$ into the equation of forced oscillations, we find the amplitude. Finally, the law of motion is
+
+\[x(t) = \frac{q_e E_0}{m(\omega^2_0 - \omega^2)} \cos (\omega t ).\]
+
+\qbox{C2}{If this hydrogen atom is placed in a constant electric field $E_0$, it will be polarized. The magnitude of the polarization is determined by the natural frequency of oscillation $\omega_0$, which can be estimated from the following considerations: it is the frequency of the electromagnetic wave which, when absorbed by a hydrogen atom, ionizes it from the ground state. The wavelength of this radiation is known to be $\lambda=91.1~\text{nm}$. Estimate the polarizability $\beta$ of the hydrogen atom.}{0.3}
+In a constant field $E_0$ the hydrogen atom acquires the dipole moment
+
+\[p = q_e x_0 = \frac{q_e^2 E_0}{m \omega_0^2}.\]
+
+The natural frequency of oscillation is related to the wavelength of the incident radiation:
+
+\[\omega_0 = \frac{2\pi c}{\lambda}.\]
+
+The polarizability is
+
+\[\beta = \frac{q_e^2}{m \varepsilon_0} \cdot \left( \frac{\lambda}{2\pi c} \right)^2=7.4\cdot10^{-30}~\text{m}^3.\]
+
+\qbox{C3}{Determine by how much the permittivity of gaseous hydrogen differs from unity at atmospheric pressure and temperature $t=0^{\circ}\mathrm{C}$. Use the value of the polarizability of the hydrogen atom from the previous question. For rarefied gases one may assume that the field in the substance $E$ and the field acting on one molecule $E'$ coincide.}{0.3}
+\[\varepsilon -1 = \frac{P}{\varepsilon_0 E} = \frac{p n}{\varepsilon_0 E} = \beta n = \frac{\beta p_A}{k T} = 2.0\cdot 10^{-4}.\]
+
+\Needspace{10\baselineskip}
+\parthead{Part D. Permittivity of non-polar liquids}
+\qbox{D1}{Inside a continuous uniform dielectric the electric field is $\vec{E}$ and the polarization vector is $\vec{P}$. A spherical cavity was cut out inside the dielectric. Determine the electric field $\vec{E_h}$ in the cavity.}{0.5}
+\phimg[300pt]{sfigs/s1.png}
+
+The field inside the cavity is
+
+\[\vec{E}_h = \vec{E} + \frac{\vec{P}}{3 \varepsilon_0}.\]
+
+\qbox{D2}{Using the model described above, find by how much the permittivity of the liquid $\varepsilon$ differs from unity. The concentration of molecules is $n$ and the polarizability is $\beta$.}{1.0}
+In the Clausius--Mossotti model described above, the dipole moment of an atom $p$ is determined by the field $E'=E_h$, so the polarization vector $P$ is
+
+\[P = pn = \beta \varepsilon_0 n E_h.\]
+
+The field $E_h$ and the field in the dielectric $E$ are related by
+
+\[\vec{E}_h = \vec{E} + \frac{\vec{P}}{3 \varepsilon_0}.\]
+
+We find the permittivity from the expression
+
+\[\varepsilon -1 = \frac{P}{\varepsilon_0 E}.\]
+
+Combining all this, we obtain the answer
+
+\[\varepsilon - 1 = \frac{\beta n}{1- \beta n / 3}.\]
+
+\qbox{D3}{The substance Refrigerant-10 in the gaseous state has permittivity $\varepsilon_g=1.0030$ at temperature $t_g=105^{\circ}\textrm{C}$ and atmospheric pressure. Determine the permittivity $\varepsilon_l$ of this substance in the liquid state.}{0.5}
+In the gas
+
+\[\varepsilon_g - 1 = \beta n_g.\]
+
+In the liquid
+
+\[\varepsilon_l - 1 = \frac{\beta n_l}{1 - \beta n_l/3}.\]
+
+The ratio of the coefficients is
+
+\[\frac{\beta n_l}{\beta n_g} = \frac{\rho_{R10}}{\rho_{g}} = \frac{\rho_{
+ R10} RT}{p_A \mu_{R10}}.\]
+
+\[\varepsilon_l  =1+ \left( \frac{ p_A \mu_{R10}}{ (\varepsilon_g - 1) \rho_{R10} RT } - \frac{1}{3} \right)^{-1} = 2.44.\]
+
+\qbox{D4}{For water at temperature $t_1=145^{\circ}\textrm{C}$ and atmospheric pressure the permittivity is $\varepsilon_1=1.00705$. Estimate the permittivity of water $\varepsilon_2$ at temperature $t_2=20^{\circ}\textrm{C}$. Compare the result obtained from this model with the actual value of the permittivity of water. If they do not agree, state a possible reason.}{0.5}
+At temperature $t_1 = 145 ^{\circ}\mathrm{C}$ and atmospheric pressure water is in the gaseous state. Therefore
+
+\[\varepsilon_1 - 1 = \beta n_1.\]
+
+At $t_2 = 20 ^{\circ}\mathrm{C}$ water is liquid:
+
+\[\varepsilon_2- 1 = \frac{\beta n_2}{1 - \beta n_2/3}.\]
+
+The ratio of the coefficients is
+
+\[\frac{\beta n_l}{\beta n_g} = \frac{\rho_w}{\rho_g} = \frac{\rho_w RT}{p_A \mu_w}.\]
+
+\[\varepsilon_2  =1+ \left( \frac{ p_A \mu_w}{ (\varepsilon_1 - 1) \rho_w RT_1 } - \frac{1}{3} \right)^{-1} = -2.84.\]
+
+The theory does not agree with reality because it is not applicable: the water molecule is polar, whereas the theory is for non-polar substances consisting of non-polar atoms/molecules.
+
+\Needspace{10\baselineskip}
+\parthead{Part E. Permittivity of polar substances}
+\qbox{E1}{Determine the difference $\varepsilon-1$ for such a substance with concentration of molecules $n$ at temperature $T$.\newline
+You may assume that the temperature is sufficiently high and the electric field is not large. Do not take the induced dipole moment into account.}{1.0}
+The energy of a dipole in an electric field is
+
+\[U = - (\vec{p_0}, \vec{E}) = - p_0 E \cos \theta,\]
+
+where $\theta$ is the angle between $\vec{p}$ and $\vec{E}$.
+
+The fraction of dipoles oriented at an angle $\theta$ in some direction is found from the Boltzmann distribution:
+
+\[w(\theta) = A e^{-U/kT} = A \exp \left( \frac{p_0 E \cos \theta}{kT} \right) \approx A \left(1+\frac{p_0 E \cos \theta}{kT} \right).\]
+
+The polarization vector is
+
+\[P = n \frac{\int_0^\pi (p_0 \cos \theta) \cdot  w(\theta) \cdot (2\pi \sin \theta d \theta)} {\int_0^\pi  w(\theta) \cdot (2\pi \sin \theta d \theta)} .\]
+
+In the end these integrals reduce to
+
+\[P = n \frac{\int_0^\pi p_0^2 E/kT  \cos^2 \theta  \sin \theta d \theta} {\int_0^\pi   \sin \theta d \theta} =  \frac{n p_0^2 E}{3 k T}.\]
+
+Answer:
+
+\[\varepsilon-1 = \frac{n p_0^2}{3 \varepsilon_0 k T}\]
+
+\qbox{E2}{From the data in the table, determine the dipole moment of a molecule $p_0$ and the polarizability $\beta$ for water. The table gives the dependence of the permittivity of water on its temperature $T$ and pressure $p$.}{1.0}
+Note that the concentration is constant and equal to $n = 1.40 \cdot 10^{25}~\text{m}^{-3}$.
+
+For a polar dielectric the contributions of the induced and intrinsic dipoles add:
+
+\[\varepsilon-1 = \frac{n p_0^2}{3 \varepsilon_0 k T} + \frac{\beta n}{1- \beta n / 3}.\]
+
+This dependence can be linearized in the coordinates $\varepsilon-1$ versus $1/T$; then the slope is
+
+\[\frac{d(\varepsilon-1)}{d(1/T)} = \frac{n p_0^2}{3 \varepsilon_0 k} = 1.5052~\text{K},\]
+
+and the intercept is
+
+\[(\varepsilon-1)_0 =  \frac{\beta n}{1- \beta n / 3} = 16.666\cdot10^{-5}.\]
+
+Hence
+
+\[p_0 = 6.3 \cdot 10^{-30}~\text{C}\cdot\text{m},\]
+
+\[\beta = 1.2\cdot 10^{-29}~\text{m}^3 .\]
+
+
+\end{document}

@@ -1,0 +1,217 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Holography}
+\end{center}
+\vspace{4pt}
+
+\noindent Usually, when studying radiation, we record only the intensity of the oscillations. However, oscillations are characterized not only by an amplitude but also by a phase. Using the information about the phase of the oscillations gives new possibilities for optical instruments. For example, by recording the information about the phase on a photographic plate, one can use it to recreate a three-dimensional image. Such images are called holograms, and they can be found almost everywhere. Unlike an ordinary photograph, if you look at a hologram from different angles, the image changes as if we were examining the object from different sides.
+
+In Part \textbf{A} of the problem we investigate the phase relations in the formation of an image by a lens. In Parts \textbf{B} and \textbf{C} we consider how the simplest models of holograms work.
+
+\begin{center}
+\includegraphics[width=230pt]{figs/t6_holo1.jpg}\hspace{12pt}\includegraphics[width=235pt]{figs/t6_holo2.jpg}
+\end{center}
+
+\parthead{Part A. Diffraction (4 points)}
+
+\noindent Let a monochromatic electromagnetic wave with wave number $k$ propagate in space. We specify the wave in complex form
+\[E = f(\vec{r})e^{-i \omega t}.\]
+Here $f$ is a complex function of the coordinates that specifies the distribution of amplitude and phase in the wave. We will call it the complex amplitude of the wave.
+
+The physical value of the electric field equals the real part of this expression.
+
+From now on we will not write the time dependence of the field in the wave.
+
+We will be interested in the distribution of the complex amplitude $f(r)$ in space.
+
+The polarization of the electromagnetic waves will not be taken into account anywhere below.
+
+The main direction of propagation of the waves, from which all angles are measured, is the $z$ axis.
+
+The intensity of an electromagnetic wave at a given point is proportional to the square of the modulus of the complex amplitude. Since we will be interested only in relative values of intensities, from now on we will call the quantity $I = |f(r)|^2$ the intensity.
+
+It turns out that if the complex amplitude of a monochromatic wave of known frequency is specified on some surface (for example, in the plane $z=0$), the complex amplitude of the wave can be reconstructed from it in the whole space.
+
+Throughout this part we work with monochromatic radiation and consider the wave number $k$ known.
+
+\qbox{A1}{Let a plane wave of amplitude $E_0$ propagate in the $xz$ plane at an angle $\theta$ to the $z$ axis.\newline
+Write down the expression for the complex amplitude $f(\vec{r})$.}{0.2}
+
+\qbox{A2}{Let the complex amplitude in the plane $z = 0$ have the form $f = E_0 e^{i u x}$. Find the expression for the complex amplitude in a plane with an arbitrary coordinate $z$.\newline
+The answer must contain the wave number $k$ of the wave.\newline
+Obtain an approximate expression for the case $u \ll k$.\newline
+Look for the solution in the form of a plane wave propagating at an acute angle to the $z$ axis.}{0.5}
+
+\qbox{A3}{Let a diffraction grating be located in the plane $z = 0$, its (amplitude) transmission coefficient having the form
+\[\tau (x) = \alpha + \beta \cos u x.\]
+A plane electromagnetic wave with wave number $k$ and amplitude $E_0$ is incident normally on the grating.\newline
+Find the expression for the complex amplitude of the wave in a plane with $z>0$.\newline
+Use the result of the previous question and the superposition principle.}{0.7}
+
+\qbox{A4}{A lens with focal length $F$ is placed behind the diffraction grating of the previous question. What image will be in the focal plane of this lens? Give its characteristic dimensions.}{0.6}
+
+\qbox{A5}{It turns out that at some distance from a periodic structure the intensity distribution is exactly the same as on the structure itself.\newline
+(This phenomenon is called self-imaging.)\newline
+For which values of the coordinate $z$ does this happen?}{0.5}
+
+Now let the diffraction grating be made of a transparent substance of thickness $h$ whose refractive index varies according to the law
+\[n = n_0 + n_1 \cos u x.\]
+But since such a structure is transparent, we will not be able to see it.
+
+To overcome this difficulty, we place it at a distance $2F$ from a lens with focal length $F$.
+
+A plane electromagnetic wave with wave number $k$ and amplitude $E_0$ is incident normally on the grating.
+
+Then the distribution of the complex amplitude in the image is the same as in the plane of the grating itself, up to the replacement $x \to -x$. So we still see nothing.
+
+The grating is located in the plane $z = 0$, the lens in the plane $z = 2F$.
+
+\qbox{A6}{Assuming that $k h n_1 \ll 1$, write down the expression for the complex amplitude of the wave between the lens and the diffraction grating.\newline
+What will the image in the focal plane of the lens ($z = 3F$) look like?}{0.5}
+
+\qbox{A7}{On the optical axis in the focal plane of the lens ($z = 3F$) we place a small plate (smaller than the size of the image in the focal plane, so that only its central part changes) which introduces an additional phase delay of $\pi/2$. What does the image at a distance $2F$ from the lens (in the plane $z = 4F$) look like now? Write down the dependence of the intensity on $x$.}{0.5}
+
+\qbox{A8}{Now, instead of the transparent plate introducing a phase shift, an opaque screen of the same size is placed. Write down the dependence of the intensity on $x$ in this case.}{0.5}
+
+\parthead{Part B. Hologram (4.5 points)}
+
+\noindent To record a wave, information about the intensity is not enough. The phase of the wave must also be recorded. This can be done as follows. Illuminate the object with a laser. Then direct the light scattered by the object onto a screen, making it interfere there with the light coming directly from the laser (the reference wave). That is, we photograph the interference pattern of the light from the object and the reference wave, and then use this photograph to reconstruct the light coming from the object.
+
+Throughout this part you may assume that the angles between the directions of propagation of the waves and the $z$ axis are much less than 1.
+
+\qbox{B1}{Let a single plane wave of amplitude $E_1$ come from the object at an angle $\alpha$ to the $z$ axis, and let the reference wave of amplitude $E_0$ be incident at an angle $-\theta$ to the $z$ axis (the sign $-$ means that the angle is measured in the opposite direction, with $\theta > 0$). The photographic plate is located in the plane $z = 0$. Find the intensity distribution $I(x)$ on the plate.}{0.2}
+
+After processing, the transmission coefficient of the plate is related to the intensity of the incident light by $\tau = 1 - \gamma I$. Assume that the intensities are such that always $\tau > 0$. Thus the plate becomes a diffraction grating, which is the hologram.
+
+\qbox{B2}{Let only the reference wave (at the same angle as in the previous question) be incident on the hologram obtained in this way. As a result of diffraction there will be several plane waves behind the plate. Find at which angles to the $z$ axis they will propagate.}{0.5}
+
+It turns out that one of the reconstructed waves coincides with the incident wave that came from the object when the hologram was recorded. It is natural to regard it as the reconstructed image. However, an object usually emits more than one plane wave.
+
+\qbox{B3}{Now let two plane waves of amplitudes $E_1$ and $E_2$ come from the object at close angles $\alpha_1$ and $\alpha_2$ respectively.\newline
+The reference wave still comes at an angle $\theta$ to the normal; its amplitude is $E_0$.\newline
+Find the intensity distribution in the plane $z=0$.}{0.8}
+
+\qbox{B4}{Now let the hologram be illuminated only by the reference wave. How many waves will propagate behind the hologram, at what angles and with what amplitudes?\newline
+Assume that $\Delta \alpha = \alpha_1 - \alpha_2  \ll \alpha \ll 1$ and $\theta \ll 1$.}{1.2}
+
+\qbox{B5}{Some of the waves of the previous question can be grouped into images of the object. How many images of the object will there be and where will they be located?}{0.5}
+
+\qbox{B6}{Let the hologram have a finite width $D$. What minimum angular separation $\Delta \alpha$ between rays can be resolved in the image it forms?}{0.3}
+
+\qbox{B7}{So far we have considered only monochromatic radiation. Now let a reconstructing wave with a finite spectral width $\Delta \lambda$ be incident on the hologram of question B4. Because of this the angular width of the image increases. Estimate the maximum spectral width $\Delta \lambda$ at which an object of angular size $\Delta \alpha$ can be reconstructed. Express the answer in terms of the wavelength $\lambda$ and the angles $\alpha$ and $\theta$.}{1.0}
+
+\parthead{Part C. Volume hologram (1.5 points)}
+
+\noindent The holograms considered above are inconvenient for practical use, since forming the image requires coherent illumination (a laser). To get around this difficulty, volume holograms can be used.
+
+\qbox{C1}{A wave from a source is incident on the plate at an angle $\alpha$, and the reference wave is incident on the plate normally. Then volume interference fringes arise inside the plate. Find the distance $d$ between the planes in which the intensity is maximal, and also the angle $\beta$ between these planes and the $z$ axis.}{0.8}
+
+\qbox{C2}{Radiation incident on the hologram is specularly reflected from the planes of maximum intensity. Let the plate be illuminated by white light incident on it normally. Under what condition on the wavelength will the intensity of the reflected light be maximal? At what angle $\alpha^\prime$ is the reflected wave directed?}{0.7}
+
+Thus, for a thick hologram to form an image, there is no need to use monochromatic laser light; ordinary illumination is sufficient! Such a hologram is already quite similar to those that can be found, for example, on fridge magnets.
+
+\end{document}

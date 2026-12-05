@@ -1,0 +1,163 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Modelling a Phase Transition}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Observations (2 points)}
+\qbox{A0}{Determine the lattice size $L$, the temperature $T$ and the magnetic field $h$ set in the program as default parameters.}{0.2}
+Starting the program and using command 7, we find
+
+\ans{\[L = 100;\qquad T = 10.0; \qquad h =0.\]}
+
+\qbox{A1}{How does the running time of the program $\tau$ depend on the lattice size $L$ and on the number of repetitions of the algorithm $I$? How long did $I = 500$ steps of the algorithm take on a lattice of size $L = 1000$?}{0.4}
+At each step of the algorithm $L^2$ operations are performed. Therefore the time is proportional to $\tau \sim I L^2$. At $L = 100$, $I = 100$ operations are performed in 2 minutes. Then under the conditions of the problem
+
+\ans{\[\tau = 2~\text{min} \times 5 \times 10^2 = 1000~\text{min} \approx 17~\text{hours}.\]}
+
+\qbox{A2}{Observe how the distribution of magnetic moments changes with temperature. Estimate the temperature $T_c$ at which the phase transition occurs.}{0.5}
+At high temperatures the magnetic moments are arranged chaotically. At low temperatures practically all the moments point in the same direction. At the phase transition point neighbouring moments begin to group into ``droplets'' of parallel magnetic moments. This happens at a temperature of about $2.5$.
+
+\qbox{A3}{What number of steps of the algorithm $I$ is required to obtain an equilibrium distribution from the initial random distribution at $T= 1.5$, $h=0.1$? The lattice size is the default one.}{0.2}
+Running the modelling and looking at the graph of magnetization versus the number of steps, we find that the magnetization converges to its mean value in $I \sim 50 $ steps.
+
+\qbox{A4}{In this problem you will have to work a lot with random quantities. To obtain reasonable answers, it is important to estimate random uncertainties correctly. As an example, consider a lattice of size $L = 5$ at temperature $T = 3.66$. How does the uncertainty in $m^2$ depend on the number of steps of the algorithm $I$? Determine $m^2$ with an uncertainty not exceeding $0.01$.}{0.7}
+The whole uncertainty in $m^2$ arises from random deviations. This means that the uncertainty decreases with the number of averaged terms as $1/\sqrt{I}$. Then the required number of steps can be estimated as $I\sim 10^4$. Using this number of steps we find $m^2 = 0.205 \pm 0.010$. Running the program several times, we make sure that our estimate of the uncertainty is indeed valid.
+
+\ans{$m^2 = 0.205 \pm 0.010$}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Measurements (8.5 points)}
+\qbox{B1}{Find the value $U_0$ of the Binder parameter as $T \to 0$ and the value $U_\infty$ as $T \to \infty$.}{0.5}
+As $T \to 0$ practically all the moments are parallel and $\langle m^4 \rangle = \langle m^2 \rangle =1$. Then $U_0 = 2/3$. At high temperatures the directions of all the magnetic moments are practically independent. Therefore the magnetization is a sum of a large number of independent quantities and hence has a Gaussian distribution. Then $U_\infty = 0$. The same results can be obtained from numerical modelling at sufficiently low and sufficiently high temperatures.
+
+\qbox{B2}{How does the mean square magnetization $m^2$ depend on temperature at $L = 10$? Plot it as a function of temperature. Choose the temperature range so that the graph contains all the characteristic features of the function.}{1.0}
+We take the dependence $m^2 (T)$, using $I = 10^4$ steps of the algorithm for averaging, in the temperature range $T \in [1.5,\,4.5]$. We obtain the graph
+
+\phimg[250pt]{sfigs/s1.png}
+
+\qbox{B3}{Using the Binder parameter, determine as accurately as possible the temperature $T_c$ at which the phase transition occurs. Estimate the uncertainty of the value of $T_c$ found.}{4.0}
+We plot the graph of the Binder parameter versus temperature for two different lattice sizes, for example $L =5$ and $L = 10$.
+
+Near the phase transition point these dependences can be approximated by straight lines. Finding the intersection point of the corresponding lines, we obtain $T_c \approx 2.21$. To achieve good accuracy, each point must be measured by averaging over $I \sim 10^4$ iterations of the algorithm.
+
+This problem also has an exact analytical solution. From this solution it follows that $T_c = 2/ \ln(1+ \sqrt{2}) \approx 2.23$.
+
+\qbox{B4}{Let the system be in the paramagnetic phase (temperature above the phase transition temperature $T_c$). Investigate how the magnetic susceptibility $\chi$ depends on temperature. Propose the form of the dependence and determine its parameters.}{3.0}
+We consider temperatures $T>3$. To measure the magnetic susceptibility we switch on a small magnetic field $h \sim 0.1$. The field must not be too large, so that the magnetization depends linearly on the field. On the other hand, it must not be too small, so that the change in magnetization exceeds the uncertainty with which it is measured. Then the magnetic susceptibility can be determined as $\chi = \Delta m/h$. Plotting the graph of $1/\chi(T)$, we obtain a linear dependence. Thus
+
+\ans{\[\chi (T) = \frac{\alpha}{T-T_0}.\]}
+
+The constants $\alpha$ and $T_0$ depend on the chosen lattice size.
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Correlation functions (2.5 points)}
+\qbox{C1}{Determine the value of the correlation length for the direction along a side of the square lattice. In what range of distances is the exponential dependence applicable?}{2.5}
+We take $L = 100$, $T = T_c = 2.23$, $h=1$. We perform $I = 200$ iterations of the algorithm so that the system comes to thermal equilibrium. We take the dependence $C(l)$ for $l \in [1,\,30]$ and plot the graph of $\ln C$ versus $l$. From the graph we find that the dependence is approximately linear for $l \in [3, \,15]$, and from the slope of the graph we find the correlation length $\chi \approx 8$. Note that the value of the correlation length depends strongly on temperature.
+
+\end{document}

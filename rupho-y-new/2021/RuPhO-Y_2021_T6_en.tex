@@ -1,0 +1,171 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Curling}
+\end{center}
+\vspace{4pt}
+
+\noindent A thin ring of mass $m$ and radius $r$ is on a table with coefficient of friction $\mu$ and gravitational acceleration $g$. The ring was given a linear velocity $v$ (in the $x$ direction) and an angular velocity $\omega$ (anticlockwise). The ring moves in a straight line, rotating about its own axis, and eventually stops. In what follows we shall try to find $v(t)$, $\omega(t)$ and a certain symmetry between them. In all the following questions it is assumed that the normal reaction force acting on the ring is distributed uniformly.
+
+You may need the following formula:
+\[\sqrt{\frac{1 - \sin \theta}{2}} = \Bigg| \sin \left( {\frac{\theta}{2}} - \frac{\pi}{4} \right) \Bigg|\]
+
+\parthead{Part A. Equations of motion}
+
+\qbox{A1}{Show that the total force acting on the ring is given by
+\[\vec F_{tot} = - \mu mg \cdot f \left( \frac{v(t)}{\omega (t)\ r} \right) \hat x,\]
+where
+\[f(a) = \frac{1}{2 \pi} \int \limits_0^{2 \pi} \frac{a - \sin \theta}{\sqrt{ 1 + a^2 - 2 a \sin \theta}}\, d \theta\]}{0.5}
+
+\qbox{A2}{Show that the total torque acting on the ring is
+\[\tau_{tot} = - \mu mg r f \left(\frac{\omega(t) r}{v(t)} \right)\]}{0.5}
+
+\qbox{A3}{Prove that the equations of motion have the form
+\[\begin{gathered}\dot v = - \mu g\cdot  f \left( \frac{v}{\omega r} \right) \\
+ \dot \omega r = - \mu g \cdot f \left( \frac{ \omega r}{v} \right)\end{gathered}\]}{0.1}
+
+\parthead{Part B. Preliminary investigation}
+
+\noindent We have obtained a system of differential equations relating $v(t)$ and $\omega (t)$. In this part we want to find interesting physical aspects of this situation, for which some non-standard mathematical calculations are needed. Let us begin by considering the properties of the function $f(a)$:
+
+\qbox{B1}{Prove that:\newline
+a) $ f(0) = 0, \: f(1) = \dfrac{2}{\pi}, \: f(\infty) = 1$;\newline
+b) $ f(a) $ is strictly increasing for $a \geqslant 0 $.}{0.5}
+
+\qbox{B2}{Consider the behaviour of the parameter $a(t)  = \dfrac{v(t)}{\omega (t) r} $. Show what happens to $a(t)$ (increases/decreases/remains unchanged) in each of the following cases:\newline
+a) at some moment $a(t) = 1$;\newline
+b) at some moment $a(t) < 1$;\newline
+c) at some moment $a(t) > 1$.}{0.3}
+
+\qbox{B3}{Sketch qualitatively, on a graph whose axes are $v$ and $\omega r$, the trajectories representing different motions of the ring, i.e.\ for given $v_0$ and $\omega_0 r$ draw how they change with time.\newline
+You must draw at least one trajectory for each case of the previous question. In addition, draw the trajectory passing through the point $(v_0, 0)$ and another one starting at the point $(0, \omega_0 r)$.\newline
+Label the axes of the graph and indicate the direction of motion of the system for each trajectory drawn.}{0.6}
+
+Consider the power dissipated during the motion of the ring.
+
+\qbox{B4}{Calculate the instantaneous power dissipated when there is only angular velocity $\omega$ $(v = 0)$, and separately when there is only linear velocity $v$ $(\omega = 0)$.}{0.1}
+
+\qbox{B5}{For given $v$ and $\omega$, calculate the instantaneous power $P$ dissipated by friction at that moment. Give the answer in the form of an integral over a dimensionless variable.}{0.6}
+
+\qbox{B6}{Suppose the ring was given a certain initial kinetic energy $E_0$. What must the ratio $a_0 = \dfrac{v_0}{\omega_0 r}$ be for the ring to move for the maximum time?\newline
+\textit{Hint:} try to give the answer to the previous question using only $E_0$ and $a_0$ (and other data from this question), eliminating $v$ and $\omega$ from the equation.}{1.2}
+
+\qbox{B7}{What is the maximum time of motion for initial energy $E_0$?}{0.5}
+
+\parthead{Part C. Inhomogeneous system}
+
+\noindent The system of equations obtained at the beginning of the problem is called homogeneous because a system starting its motion from the point $(0,0)$ remains at rest, i.e.\ there is no ``source'' term in the equations creating motion. Let us introduce such a term into one of the equations by considering a similar physical problem.
+
+The same ring is now placed on an inclined plane with angle $\alpha$ and the same coefficient of friction $\mu$.
+
+\qbox{C1}{Rewrite the equations of motion from question A3 so that they fit the new conditions.}{0.6}
+
+\qbox{C2}{For given initial $\omega_0$ and $v_0 = 0$, draw all possible families of trajectories of the motion of the ring in the coordinates $(v, \omega r)$ (draw a separate graph for each type of curve). Indicate the following:\newline
+a) the corresponding values of the parameters;\newline
+b) the end points (reached by the trajectories in finite or infinite time) in the $(v, \omega r)$ plane. Here it is enough to write for each component whether it tends to zero / tends to infinity / equals or tends to some positive value.\newline
+Label the axes of the graph and indicate the direction of motion of the system for each trajectory drawn.}{2.0}
+
+\end{document}

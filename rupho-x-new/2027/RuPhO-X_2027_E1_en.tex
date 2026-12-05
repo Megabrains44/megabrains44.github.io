@@ -10,6 +10,7 @@
 \usepackage{eso-pic}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage{multicol}
 \usepackage{microtype}
 \usepackage{needspace}
 \usepackage{lastpage}
@@ -73,8 +74,9 @@
   \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
     % origin = first baseline of the text, x = text left edge (page x 51.06)
     \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
-    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
-    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
     \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
@@ -191,7 +193,7 @@ If an electric current flows through the wire used in the setup for measuring th
 At low wire temperatures (i.e.\ low powers $P$) the resistivity of the wire $\rho$ is related to the power $P$ by a linear dependence
 \[\rho=\rho_0\left(1+\frac{P}{P_0}\right).\]
 
-\noindent\absfig{128pt}{384pt}{\includegraphics[width=342pt]{figs/f4.png}}\par
+\noindent\absfig{128pt}{419.5pt}{\includegraphics[width=342pt]{figs/f4.png}}\par
 \vspace*{196pt}
 
 \par\vspace{-60.50pt}\qbox{B4}{Measure the dependence of the current $I$ on the applied voltage $U$ for a \textbf{slightly stretched} wire. Connect the crocodile clips to the free ends of the wire as close as possible to the knots.\newline
@@ -230,7 +232,7 @@ Consider the equilibrium of two phases in bulk (for example, vapour and liquid) 
 
 The Clapeyron--Clausius equation relates these quantities to the derivative of the pressure with respect to temperature $\mathrm dp/\mathrm dT$ on the phase equilibrium curve.
 
-\par\vspace{-12.00pt}\qbox{D2}{Write down the expression for the specific heat of transition $q$ in terms of $\mathrm dp/\mathrm dT$, $T$, $v_1$, $v_2$.}{0.2}
+\par\vspace{-3pt}\qbox{D2}{Write down the expression for the specific heat of transition $q$ in terms of $\mathrm dp/\mathrm dT$, $T$, $v_1$, $v_2$.}{0.2}
 
 The transition from the equilibrium of phases in bulk to the equilibrium of phases inside a stretched wire can be made by considering the first law of thermodynamics in both cases:
 \[\delta Q=\mathrm dU+p\,\mathrm dV\quad\to\quad\delta Q=\mathrm dU-Al\cdot\sigma\,\mathrm d\varepsilon.\]

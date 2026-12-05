@@ -1,0 +1,185 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Grey Box with Alternating Current}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{A1}{Determine the parameters of the circuit ($L_1$, $L_2$, $C_1$, $C_2$, $R_2$, $r$).}{7.0}
+The impedances of an inductor with inductance $L$, a resistor with resistance $R$ and a capacitor with capacitance $C$ in an AC circuit with angular frequency $\omega$ are:
+
+\[Z_L=i\omega L\quad Z_R=R\quad Z_C=-\cfrac{i}{\omega C}\]
+
+where $i$ is the imaginary unit.
+
+Let $U_0=1~\text{V}$ be the amplitude of the voltage between the terminals $AB$. Then at zero angular frequency the currents through the capacitors and the resistor $R_1$ are zero, and there is no voltage drop across the inductance $L_1$. Hence:
+
+\[R_2=\cfrac{U_0}{I_0}\]
+
+where $I_0$ is the current in the circuit at $\omega=0$. We measure it:
+
+\[I_0=1.78~\text{mA}\]
+
+We find:
+
+\ans{\[R_2=560~\Omega\]}
+
+Let us find the inductance of the coil $L_1$. Note that at low values of $\omega$ one can neglect the voltage drop across the resistor $R_1$ if its value is chosen small, and also the current through the capacitors, since their impedances are very large. The inductance of the coil is also small, so one can obtain an approximate formula for the dependence $|U_{CD}|(\omega)$:
+
+\[|U_{CD}|=\omega L_1I\]
+
+Varying the frequency, we obtain the experimental dependence $|U_{CD}|(\omega)$. We plot its graph and, drawing the tangent to it at zero, find:
+
+\ans{\[L_1=5.2\cdot{10^{-3}}~\text{H}\]}
+
+Let us find the bridge balance condition:
+
+\[Z_{R_1}Z_{R_2}=Z_{L_1}Z_{C_1}\]
+
+Substituting the impedances:
+
+\[R_1R_2=i\omega L_1\cdot\cfrac{-i}{\omega C_1}=\cfrac{L_1}{C_1}\]
+
+As can be seen from the expression obtained, the bridge balance condition does not depend on the angular frequency $\omega$. We find the corresponding value $R'_1$ and check the balance at several frequencies. We have:
+
+\[R'_1=1~\text{k}\Omega\]
+
+whence:
+
+\ans{\[C_1=9.3\cdot{10^{-8}}~\text{F}\]}
+
+Note that at fixed values of $R_1$ the voltage $U_{CD}$ reaches a minimum at the angular frequency $\omega_1$ equal to:
+
+\[\omega_1=\cfrac{1}{\sqrt{L_2C_2}}=13.60~\text{kHz}\]
+
+We set a very large value $R_1\to\infty$. Then the current flowing through it can be neglected, which leads to the formation in the circuit of an oscillatory circuit consisting of the resistor $r$, the coil with inductance $L_2$ and the series-connected capacitors with capacitances $C_1$ and $C_2$.
+
+For the resonant frequency of such a circuit we have:
+
+\[\omega_2=\cfrac{1}{\sqrt{L_2C'}}=\sqrt{\cfrac{1}{L_2C_2}\left(1+\cfrac{C_2}{C_1}\right)}=16.58~\text{Hz}\]
+
+Solving the resulting system of equations, we find:
+
+\ans{\[C_2=C_1\left(\cfrac{\omega^2_2}{\omega^2_1}-1\right)=4.5\cdot{10^{-8}}~\text{F}\]}
+
+\ans{\[L_2=\cfrac{1}{C_1(\omega^2_2-\omega^2_1)}=0.12~\text{H}\]}
+
+Again we set the frequency $\omega_1$ in the circuit. We plot the resonance curve for nearby frequencies.
+
+The value of $r$ can be determined from the width of the resonance curve $\Delta{\omega}_1$:
+
+\[\cfrac{\omega_1}{\Delta{\omega}_1}=\cfrac{1}{r}\sqrt{\cfrac{L_2}{C_2}}\]
+
+We measure the width of the resonance curve:
+
+\[\Delta{\omega_1}=117~\text{Hz}\]
+
+whence:
+
+\ans{\[r=\cfrac{\Delta{\omega}_1}{\omega_1}\sqrt{\cfrac{L_2}{C_2}}=14~\Omega\]}
+
+
+\end{document}

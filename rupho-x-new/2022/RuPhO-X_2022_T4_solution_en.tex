@@ -1,0 +1,282 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Two Satellites}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Trajectory of one of the satellites (3.3 points)}
+\qbox{A1}{What is the speed $v$ of the satellites at the moment of launch? Express the answer in terms of $G$, $M_\text{E}$ and $R_\text{E}$.}{0.4}
+Since, if only one of the satellites were put into orbit, its trajectory would be a parabola, the speed $v$ equals the second cosmic (escape) velocity for the Earth, i.e.
+
+\ans{\[ v = \sqrt{\frac{2GM_\text{E}}{R_\text{E}}} \]}
+
+\qbox{A2}{At what distance $R_0$ from the centre of the Earth is the point $P$ where the trajectories of the satellites intersect? Express the answer in terms of $R_\text{E}$.}{0.6}
+For motion along a parabola
+
+\[r=\frac{p}{1+\cos\theta}\]
+
+At the launch point of the satellites
+
+\[R_\text{E}=\frac{p}{2}\]
+
+whence
+
+\[p=2R_{\text{E}}\]
+
+where $p$ is the focal parameter. Further, since the orbits are symmetric, the parameter $\theta$ equals $\frac{\pi}{2}$ for both satellites, whence
+
+\ans{\[R_0=2R_\text{E}\]}
+
+\qbox{A3}{What is the angle $\varphi$ between the directions of the velocities of the satellites at point $P$?}{0.8}
+For each of the satellites at point $P$ we find from the law of conservation of energy
+
+\[v_P=\frac{v}{\sqrt{2}}\]
+
+From the law of conservation of angular momentum
+
+\[vR_\text{E}={v_\perp}R_0=2Rv_\perp\]
+
+Whence
+
+\[\frac{v_\perp}{v_P}=\frac{1}{\sqrt{2}}\]
+
+This means that the velocity vector at point $P$ makes an angle $\alpha=\frac{\pi}{4}$ with the radius vector.
+
+Then from the symmetry of the orbits
+
+\[\varphi=2\alpha=\frac{\pi}{2}\]
+
+The answer can also easily be obtained from the optical property of the parabola.
+
+\ans{\[\varphi=2\alpha=\frac{\pi}{2}\]}
+
+\qbox{A4}{Find the time $t_0$ after which the satellites reach point $P$. Express the answer in terms of $G$, $R_\text{E}$ and $M_\text{E}$.}{1.5}
+The expression for the areal velocity is
+
+\[\frac{dS}{dt}=\frac{L}{2m}=\sqrt{\frac{G{M_\text{E}}R_\text{E}}{2}}\]
+
+Whence
+
+\[t_0=\frac{S}{\sqrt{\frac{G{M_\text{E}}R_\text{E}}{2}}}\]
+
+where $S$ is the area swept by the radius vector from the launch point to point $P$.
+
+Direct the $y$ axis from the centre of the Earth towards the launch point, and the $x$ axis perpendicular to it. From the equation of the parabola in polar coordinates
+
+\[p=r(1+\cos\theta)=r+y\]
+
+whence
+
+\[r^2=y^2+x^2=p^2+y^2-2py\]
+
+We obtain
+
+\[y(x)=\frac{p}{2}-\frac{x^2}{2p}=R-\frac{x^2}{4R}\]
+
+Then
+
+\[S=\int\limits_0^{2R_{\text{E}}}ydx=\int\limits_0^{2R}\left(R-\frac{x^2}{4R}\right)dx=2R^2-\frac{8R^3}{12R^2}=\frac{4R^2}{3}\]
+
+hence
+
+\ans{\[t_0=\frac{4\sqrt{2}}{3}\sqrt{\frac{R^3_\text{E}}{GM_\text{E}}}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Interaction of the satellites (4.0 points)}
+\qbox{B1}{Assuming that near point $P$ the satellites moved along straight lines whose directions coincided with the directions of their velocities at this point, find the relative velocity of the satellites $v_0$ and also the minimum distance $b$ between them, neglecting their gravitational interaction.\newline
+Express the answer in terms of $v$ and $\tau$.}{0.7}
+Denote by $v_P$ the speed of the satellites at point $P$.
+
+The velocities of the satellites at point $P$ are mutually perpendicular, so the relative velocity is $v_0 = v_P \sqrt{2}$ and
+
+\ans{\[v_0=v\]}
+
+At the moment when satellite $1$ passes point $P$, satellite $2$ is at a distance $l=v_P\tau$ from it, and the angle between the relative velocity vector and the relative radius vector of particle $1$ equals $\frac{3\pi}{4}$. Thus $b=\frac{l}{\sqrt{2}}$ and
+
+\ans{\[b=\frac{v\tau}{2}\]}
+
+\qbox{B2}{Find $u$. Express the answer in terms of $v$.}{1.0}
+The magnitudes of the initial and final relative velocities of satellite $1$ are equal. From the law of addition of velocities
+
+\[\vec{u}=\vec{v}_{2_P}+\vec{v}_\text{rel}\]
+
+Let $\beta$ be the angle between the vectors $\vec{u}$ and $\vec{v}_\text{rel}$. Then from the law of sines
+
+\[\frac{v_P}{\sin(\beta)}=\frac{v_0}{\sin\left(\frac{\pi}{4}\right)}\]
+
+whence
+
+\[\beta=\frac{\pi}{6}\]
+
+For $v_1$ we obtain
+
+\[u=v_P\cos\frac{\pi}{4}+v_0\cos\beta\]
+
+\ans{\[u=v_P\cos\frac{\pi}{4}+v_0\cos\beta=v\cdot{\frac{1+\sqrt{3}}{2}}\]}
+
+\qbox{B3}{Find $\tau$. Express the answer in terms of $G$, $M_2$, $M_\text{E}$ and $R_\text{E}$.}{2.3}
+For the eccentricity we have
+
+\[e=\frac{1}{\cos\left(\frac{\beta}{2}\right)}=\frac{1}{\cos\left(\frac{\pi}{12}\right)}\]
+
+The expression for the eccentricity is
+
+\[e=\sqrt{1+\frac{v^4b^2}{G^2M^2_2}}\]
+
+Whence
+
+\[\frac{4}{2+\sqrt{3}}=1+\frac{v^4b^2}{G^2M^2_2}\]
+
+Or
+
+\[2-\sqrt{3}=\frac{v^2b}{GM_2}=\frac{2bM_\text{E}}{R_\text{E}M_2}\]
+
+Whence
+
+\ans{\[\tau=\left(2-\sqrt{3}\right)\sqrt{\frac{R^3_\text{E}}{2GM_\text{E}}}\cdot{\frac{M_2}{M_\text{E}}}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Further motion in the Earth's gravitational field (2.7 points)}
+\qbox{C1}{Find the speed $v_\infty$ of satellite 1 at an infinitely large distance from the Earth. Express the answer in terms of $v$.}{1.0}
+From the law of conservation of energy
+
+\[\frac{E}{M_1}=\frac{u^2}{2}-\frac{GM_\text{E}}{2R_\text{E}}=\frac{v^2_\infty}{2}\]
+
+Taking into account the relations obtained earlier
+
+\[v^2\cdot{\frac{(1+\sqrt{3})^2}{8}}-\frac{v^2}{4}=\frac{v^2_\infty}{2}=v^2\cdot{\frac{1+\sqrt{3}}{4}}\]
+
+Whence
+
+\ans{\[v_\infty=v\sqrt{\frac{1+\sqrt{3}}{2}}\]}
+
+\qbox{C2}{Find the angle $\varphi_\infty$ between the vectors $\vec{u}$ and $\vec{v}_\infty$.}{1.5}
+The expression for the eccentricity of the orbit is
+
+\[e=\sqrt{1+\left(\frac{{v_\infty}\cdot{u}\cdot{2R}}{GM_\text{E}}\right)^2}=\sqrt{1+\left((1+\sqrt{3})^{\frac{3}{2}}\cdot{\sqrt{2}}\right)^2}\]
+
+Whence
+
+\ans{\[\varphi_\infty=\frac{\pi}{2}-\arccos\left(\frac{1}{\sqrt{1+2(1+\sqrt{3})^3}}\right)\]}
+
+\qbox{C3}{Is it really possible to put a satellite into orbit in this way? Justify your answer.}{0.2}
+Gravity is the ``weakest'' of the four fundamental interactions. The main manifestation of gravity that we meet in everyday life is the gravitational field of the Earth; although all objects with mass interact in this way, this interaction can almost always be neglected. Let us give quantitative estimates for the question of whether two artificial Earth satellites can affect each other's trajectories so substantially.
+
+The mass of the heaviest \textit{movable} structures built by mankind can reach several hundred thousand tonnes (for example, aircraft carriers). Suppose the mass is $M_2 \sim 10^9~\text{kg}$. Then, to perform the manoeuvre described in the problem, the impact parameter $b$ can be estimated in order of magnitude as
+
+\[b \sim \frac{M_2}{M_\text{E}} R_\text{E}\]
+
+Using $M_\text{E} = 6 \cdot 10^{24}~\text{kg}$, $R_\text{E} = 6.4 \cdot 10^6~\text{m}$, we obtain
+
+\[b \sim 10^{-9}~\text{m},\]
+
+which is comparable to interatomic distances. As one would expect, in reality the gravitational attraction of a satellite is negligibly small.
+
+\ans{No}
+
+\end{document}

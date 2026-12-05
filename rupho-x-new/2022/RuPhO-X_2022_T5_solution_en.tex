@@ -1,0 +1,364 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Champagne Foam}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Equilibrium of the gas in the solution}
+\qbox{A1}{Let the total number of moles of carbon dioxide in the closed bottle be $\nu_0 = 0.05~\text{mol}$, the volume of the liquid $V_L = 250~\text{ml}$, and the volume of the gas $V_G = 5~\text{ml}$. Find the pressure $P$ of carbon dioxide in the bottle. Also give the numerical value.\newline
+\textbf{In the following questions assume that the liquid is in an open vessel.}}{0.8}
+Let $\nu_G$ be the amount of carbon dioxide in gaseous form, and $\nu_L$ the amount in solution.
+
+The amount of substance in the gas can be expressed in terms of the pressure using the ideal gas equation of state. The concentration of carbon dioxide in the solution is expressed in terms of the pressure using Henry's law; we then obtain the equation
+
+\[\nu_0 = \nu _G + \nu _L = \frac{PV_G}{RT} + cV_L = P\left( \frac{V_G}{RT} + k_H V_L\right),\]
+
+from which the pressure is
+
+\[P = \frac{\nu_0 R T}{V_G + k_H V_L RT}.\]
+
+\ans{\[P = \frac{\nu_0 R T}{V_G + k_H V_L RT} \approx 5.4 \cdot 10^5~\text{Pa}\]}
+
+\qbox{A2}{A bubble of carbon dioxide can form only if the pressure of carbon dioxide in it can balance the pressure created by the surface tension forces. Find the minimum radius $R^*$ of a bubble that can form. Express the answer in terms of the molar concentration of the gas in the liquid $c$, the atmospheric pressure $P_0$ and the physical constants characterising the liquid. What is the concentration $c$ if the critical radius is $R^* = 1.5\cdot10^{-6}~\text{m}$?}{0.7}
+The pressure of carbon dioxide in the bubble must balance the external pressure (which we take equal to the atmospheric pressure $P_0$) plus the additional pressure due to surface tension
+
+\[\frac{2 \gamma}{R^*} + P_0 = P_{CO_2} = \frac{c}{k_H}.\]
+
+A bubble has one surface, so surface tension creates the pressure $2 \gamma/R$. Solving the equation, we obtain
+
+\[\frac{2 \gamma}{R^*} = \frac{c - k_H P_0}{k_H},\quad R^* = \frac{2 \gamma k_H}{c - k_H P_0}.\]
+
+The concentration can be calculated by the formula
+
+\[c = k_H\left( P_0+\frac{2 \gamma}{R^*}\right) \approx  61~\frac{\text{mol}}{\text{m}^3}.\]
+
+\ans{\[R^* = \frac{2 \gamma k_H}{c - k_H P_0}\]
+
+\[c = k_H\left( P_0+\frac{2 \gamma}{R^*}\right) \approx  61~\frac{\text{mol}}{\text{m}^3}\]}
+
+\qbox{A3}{Using these considerations, find the diffusion coefficient $B$. Express the answer in terms of $k_B$, $T$, $\beta$. Determine the mobility of the molecules $\beta$ in terms of the viscosity $\eta$ and the size of the molecules. Find the numerical value of the diffusion coefficient.\newline
+\textbf{If you do not manage to solve this question, you may use the value $B = 5\cdot10^{-9}~\text{m}^2/\text{s}$ for numerical answers later.}}{1.0}
+The average speed of a particle under the action of the force $F_z=F$ is $v= \beta F$, so the force creates the flux $j_z^F = n v = n \beta F$.
+
+The concentration depends on the coordinate as
+
+\[n =  n_0 e^{-U/kT} = n_0 e^{Fz/kT},\]
+
+so the diffusion flux is
+
+\[j_z^D = -B\frac{dn}{dz} = -\frac{B n_0 F}{kT} e^{Fz/kT} = - \frac{BnF}{kT}.\]
+
+In equilibrium the total flux must be zero:
+
+\[j_z = j_z^F + j_z^D = n \beta F - \frac{BnF}{kT}=0.\]
+
+From this we obtain the diffusion coefficient
+
+\[B= \beta k_B T.\]
+
+If we assume that the molecule is acted on by the viscous friction force $6 \pi \beta r v$, the mobility is given by
+
+\[\beta = \frac{1}{6 \pi \eta r}\]
+
+Then the diffusion coefficient is
+
+\[B = \frac{k_B T}{6 \pi \eta r}.\]
+
+\ans{\[B = \frac{k_B T}{6 \pi \eta r} \approx 1.4 \cdot 10^{-9}~\text{m}^2/\text{s}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Growth of a bubble}
+\qbox{B1}{Find how the diameter $D$ of the bubble depends on time. Consider the initial diameter approximately equal to zero; express the answer in terms of $f_1$, $f_2$, $c$, $c_i$, $R$, $T$, $P_0$. The pressure in the bubble and the temperature can be considered constant; the contribution of surface tension and of the pressure of the liquid column to the pressure of the gas in the bubble can be neglected.}{1.0}
+Express the volume of the bubble in terms of the amount of substance in it:
+
+\[V = \frac{RT}{P} \nu.\]
+
+From the formula in the problem statement we obtain the rate of change of the volume
+
+\[\frac{dV}{dt} = \frac{RT}{P} \frac{d\nu}{dt} = \frac{RT}{P}  k S (c-c_i).\]
+
+Substitute the expressions in terms of the diameter:
+
+\[3 D^2 f_2\frac{dD}{dt}  = \frac{RT}{P}  \frac{B}{\kappa D} f_1 D^2 (c-c_i)\]
+
+From this we obtain the equation
+
+\[2D\frac{dD}{dt} =  \frac{2f_1}{3\kappa f_2} \frac{RT}{P}B(c-c_i),\]
+
+whose left-hand side is the time derivative of the square of the diameter.
+
+\ans{\[D  =  \sqrt{\frac{2f_1}{3\kappa f_2} \frac{RT}{P}B(c-c_i) t}\]}
+
+\qbox{B2}{Find the expressions for $f_1(\theta)$ and $f_2(\theta)$. Sketch (qualitatively) the graph of the ratio $f_1/f_2$ for $\theta\in(0,\pi/2)$.}{0.7}
+The area of the part of the sphere equals the square of the radius $D^2/4$ multiplied by the solid angle subtended by it at the centre, so
+
+\[f_1 = \frac{\pi }{2} \left(1 + \cos \theta  \right)\]
+
+The volume of the part of the sphere can be found as the sum of the volume of the spherical sector subtending the same solid angle and a cone. We obtain
+
+\[f_2 = \frac{\pi}{24}\left(2 + 3\cos \theta -  \cos^3 \theta \right)\]
+
+\phimg[375pt]{sfigs/s1.png}
+
+\ans{\[f_1 = \frac{\pi }{2} \left(1 + \cos \theta  \right)\]
+
+\[f_2 = \frac{\pi}{24}\left(2 + 3\cos \theta -  \cos^3 \theta \right)\]}
+
+\qbox{B3}{Find the radius $R$ of the bubble at which it detaches from the surface. Assume that it is attached to the surface along a circle of radius $a_d \ll R$, the angle between the bubble and the surface being $\theta$.}{0.3}
+The surface tension force must balance the buoyant (Archimedes) force acting on the bubble
+
+\[2 \pi a_d \gamma \sin \theta = \frac{4 \pi}{3} \rho g R^3\]
+
+\ans{\[R = \left(\frac{3 a_d \gamma \sin \theta}{2\rho g} \right)^{1/3}\]}
+
+\qbox{B4}{After the bubble has detached from the surface, a region of liquid with a reduced concentration of dissolved carbon dioxide remains near it. Because of this, some time $t_n$ must pass before the next bubble begins to form at the same place. Assume that the concentration of carbon dioxide is reduced in a region of size $D_m$, and the depth of the defect that must be filled with carbon dioxide is $h\ll D_m$. The dependence of the concentration on the distance to the surface is linear. Find the time $t_n$ during which a bubble that has appeared at the bottom of the defect grows up to the surface of the glass. The concentration near the defect equals the minimum concentration $c_n$ at which a bubble can exist, and the dependence of the concentration on distance can be considered linear.}{0.8}
+Because of the concentration difference a flux of carbon dioxide arises
+
+\[j = B \frac{c - c_n}{D_m}.\]
+
+Note that the same diffusion coefficient relates both the flux of molecules to the difference in concentrations and the molar flux to the difference in molar concentrations, since the ordinary and the molar concentrations are proportional to each other.
+
+Let the area of the defect be $S$. The volume of the bubble is related to the amount of substance in it:
+
+\[V = \nu \frac{RT}{P}.\]
+
+The rate of change of the amount of substance in the bubble is
+
+\[\frac{d\nu}{dt} = jS= \frac{c-c_n}{D_m}BS = \frac{P}{RT}\frac{dV}{dt} = \frac{PS}{RT} \frac{dh}{dt}\]
+
+It follows that the defect fills at a constant rate
+
+\[\frac{dh}{dt} = \frac{RT}{P} B\frac{c - c_n}{D_m},\]
+
+and the time of formation of a bubble is
+
+\[t_n =  \frac{P}{RT} \frac{h D_m}{B(c-c_n)}.\]
+
+\ans{\[t_n =  \frac{P}{RT} \frac{h D_m}{B(c-c_n)}\]}
+
+\qbox{B5}{Let $t_g$ be the time during which the bubble grows from the edge of the defect to its maximum diameter $D_m$. When the concentration of carbon dioxide in the liquid changes, this time, like the time of formation of a bubble $t_n$, can change. In which coordinates will the dependence of $t_g$ on $t_n$ be linear?}{0.7}
+The time for the bubble to grow to its maximum diameter can be found from the results of question B1:
+
+\[t_g = \frac{D_m^2}{K_1(c-c_i)},\]
+
+where $K_1$ is some constant independent of the concentrations. $D_m$ is determined mainly by the balance between the surface tension forces and the buoyant force, so it also does not depend on the concentration.
+
+Then the dependences of the reciprocal times on the concentration of carbon dioxide in the solution are linear:
+
+\[\frac{1}{t_g} \sim c-c_i, \quad \frac{1}{t_n} \sim c - c_n.\]
+
+Therefore the relation between the reciprocal times themselves must also be linear.
+
+\phimg[375pt]{sfigs/s2.png}
+
+\ans{The dependence is linear in the coordinates $1/t_g$ versus $1/t_n$.}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Rising of bubbles}
+\qbox{C1}{The rising speed of a bubble is determined by the viscous friction force acting on it, which can be calculated by Stokes' formula $F=6\pi\eta aU$, where $a$ is the radius of the bubble, $U$ the speed of the bubble, and $\eta$ the viscosity of the liquid. Find the rising speed of a bubble of radius $a$.}{0.4}
+We assume that the speed of the bubble becomes steady quickly enough. Then it is determined by the balance between the viscous friction force and the buoyant force
+
+\[\rho g \frac{4 \pi}{3} a^3 = 6 \pi \eta a U.\]
+
+Hence the speed is
+
+\[U = \frac{2 \rho g}{9 \eta}a^2.\]
+
+\ans{\[U = \frac{2 \rho g}{9 \eta}a^2\]}
+
+\qbox{C2}{Find the rate of change of the radius of the bubble $\mathrm{d}a/\mathrm{d}t$. Express the answer in terms of $a$, the concentration difference $\Delta c$, the temperature $T$, the atmospheric pressure $P_0$, $\Delta c$ and physical constants.}{0.6}
+Find the value of the coefficient $K$ for the bubble:
+
+\[K = 0.63 B^{2/3} \frac{U^{1/3}}{a^{2/3}} = 0.63 B^{2/3} \left(\frac{2 \rho g}{9 \eta}\right)^{1/3} =  0.38 B^{2/3} \left(\frac{ \rho g}{ \eta}\right)^{1/3}.\]
+
+It turns out not to depend on the radius.
+
+As in Part \textbf{B}, we express the rate of change of the volume:
+
+\[\frac{dV}{dt} = \frac{RT}{P} \frac{d\nu}{dt} =  \frac{RT}{P} KS \Delta c.\]
+
+The change in volume is related to the change in radius by
+
+\[\frac{dV}{dt} =  S \frac{da}{dt}  = \frac{RT}{P} KS \Delta c,\]
+
+whence
+
+\[\frac{da}{dt} =  0.38 B^{2/3} \left(\frac{ \rho g}{ \eta}\right)^{1/3} \frac{RT}{P} \Delta c = v.\]
+
+This rate does not depend on the radius of the bubble.
+
+\ans{\[\frac{da}{dt} =  0.38 B^{2/3} \left(\frac{ \rho g}{ \eta}\right)^{1/3} \frac{RT}{P} \Delta c\]}
+
+\qbox{C3}{A bubble rises from the bottom of the vessel with initial radius $a_0$. Find its radius $a$ and volume $V_b$ near the surface.}{0.8}
+Write the equation for the growth of the radius of the bubble
+
+\[\frac{da}{dt} = v,\]
+
+and also for the motion of the bubble ($h$ is the height risen)
+
+\[\frac{d h}{dt} = U = \frac{2 \rho g}{9 \eta}a^2.\]
+
+Hence
+
+\[\frac{da}{dh} = \frac{1}{a^2} \frac{9 \eta v}{2 \rho g}.\]
+
+Integrating, we obtain
+
+\[a^3 = \frac{27 \eta v}{2 \rho g} h + a^3_0.\]
+
+\ans{\[a = \left(\frac{27 \eta v}{2 \rho g} h + a^3_0\right)^{1/3}\]
+
+\[V_b = \frac{4 \pi}{3} \left(\frac{27 \eta v}{2 \rho g} h + a^3_0\right)\]
+
+where $v =0.38 B^{2/3} \left(\frac{ \rho g}{ \eta}\right)^{1/3} \frac{RT}{P} \Delta c$}
+
+\qbox{C4}{Bubbles will form until the concentration of carbon dioxide in the liquid falls from the initial value $c$ to some critical value $c_n$ at which bubbles stop forming. Find the total number of bubbles $N$ that can appear during the whole time. Express the answer in terms of the volume of the liquid $V_L$, its depth $h$, the initial and final concentrations of carbon dioxide, and the constants characterising the liquid and the gas.\par\vspace{5pt}Also find the numerical value. Use the data $c = 100~\text{mol/m}^3$, $c_n = 50~\text{mol/m}^3$, $V_L = 0.5~\text{l}$, vessel diameter $\xi = 6~\text{cm}$.\par\vspace{5pt}Assume that the concentration near the surface of the bubble is such that the carbon dioxide in the bubbles is in equilibrium with that dissolved in the liquid. All bubbles rise from the bottom of the vessel, and their initial radius is zero. The change in concentration during the time from the formation of a bubble until it reaches the surface can be neglected.}{1.5}
+With each bubble the following amount of carbon dioxide leaves the liquid:
+
+\[\nu_b = 10.7 \left( \frac{B \eta}{\rho g}\right)^{2/3} h \Delta c.\]
+
+It can be obtained by multiplying the volume of the bubble by $P/RT$.
+
+The difference between the concentrations near the bubble and in the bulk of the liquid is
+
+\[\Delta c = c - k_hP_0\]
+
+The change in the concentration of carbon dioxide in the liquid when one bubble leaves is
+
+\[dc =- \frac{\nu _b}{V_L}.\]
+
+The number of bubbles that have left is related to the change in concentration by
+
+\[dN = -\frac{dc V_L}{\nu_b} =- 0.093\left( \frac{\rho g }{B \eta} \right)^{2/3} \frac{V_L}{h}\frac{dc}{c - k_H P_0}\]
+
+Integrating, we find the number of bubbles
+
+\[N = 0.093\left( \frac{\rho g }{B \eta} \right)^{2/3} \frac{V_L}{h} \ln \frac{c - k_H P_0}{c_n - k_H P_0} \approx 1.1 \cdot 10^7\]
+
+The numerical value is given for the correct diffusion coefficient. For the approximate value $5 \cdot 10^{-9}~\text{m}^2/\text{s}$ we obtain $N \approx 4.6 \cdot 10^6$.
+
+\ans{\[N = 0.093\left( \frac{\rho g }{B \eta} \right)^{2/3} \frac{\pi \xi^2}{4} \ln \frac{c - k_H P_0}{c_n - k_H P_0} \approx 1.1 \cdot 10^7\]}
+
+\qbox{C5}{Suppose that all the bubbles formed in the process do not burst, and their sizes are equal to the sizes of the bubbles reaching the surface of the liquid at the final concentration of carbon dioxide. What height $H$ of foam forms on the surface of the liquid?}{0.7}
+The height of the foam is related to the volume of the bubbles by $H = V/S$, where the volume of the foam is $V=V_b N$. The volume of a bubble corresponding to the final value of the concentration is
+
+\[V_b = 10.7 \left( \frac{B \eta}{\rho g}\right)^{2/3} h (c_n - k_H P_0) \frac{RT}{P},\]
+
+the volume of the foam is
+
+\[V = \frac{\pi \xi^2}{4} h(c_n - k_H P_0) \frac{RT}{P} \ln \frac{c - k_H P_0}{c_n - k_H P_0} ,\]
+
+and hence its height is
+
+\[H = \frac{RT}{P} (c_n - k_H P_0) h \ln \frac{c - k_H P_0}{c_n - k_H P_0} \approx 0.53 h.\]
+
+Here the height of the liquid column $h = V/(\pi \xi^2/4) \approx 17.7~\text{cm}$ is used.
+
+\ans{\[H = \frac{RT}{P} (c_n - k_H P_0) h \ln \frac{c - k_H P_0}{c_n - k_H P_0} \approx 0.53 h \approx 9~\text{cm}\]}
+
+\end{document}

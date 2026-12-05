@@ -1,0 +1,207 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Anisotropic Waveguides}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Field profiles in the waveguide (3.7 points)}
+\qbox{A1}{Find $v$ and $w$ for the first waveguide.}{1.0}
+Since the $x$-component of the field is normalized to its value at the centre, the linearization of the dependence in the core of the waveguide is $\arccos E_x$. The slope of the resulting straight line equals $v$.
+
+The linearization of the dependence in the cladding of the waveguide is $\ln E_x$; $w$ is the slope taken with the opposite sign.
+
+\ans{\[v=1.210,\quad w=3.064\]}
+
+\qbox{A2}{Express $\varepsilon_x$, $\rho$ and $\varepsilon_z$ in terms of $v$ and $w$. Find $\varepsilon_x$, $\rho$ and $\varepsilon_z$ for the first waveguide.}{0.4}
+One possible method ($\mathbf{M1}$) is to express $\varepsilon_z$ in terms of $v$ and $w$ as\[\varepsilon_z=\frac{\varepsilon w}{v\tan v}=11.52,\]after which $\rho$ and $\varepsilon_x$ can be expressed as follows:\[\begin{gathered}\rho=\frac{\frac{\varepsilon w}{v\tan v}-\varepsilon_2}{\varepsilon_1-\varepsilon_2}=0.57,\\\varepsilon_x=\frac{\varepsilon_1\varepsilon_2}{\varepsilon_1+\varepsilon_2-\frac{\varepsilon w}{v\tan v}}=4.51,\end{gathered}\]or ($\mathbf{M2}$) as\[\begin{gathered}\varepsilon_x=\frac{4\pi^2a^2\varepsilon-v^2}{\frac{w^2}{\varepsilon_z}+4\pi^2a^2}=2.72\\\rho=\frac{\frac1{\varepsilon_x}-\frac1{\varepsilon_2}}{\frac1{\varepsilon_1}-\frac1{\varepsilon_2}}=0.20\end{gathered}\]
+
+An alternative method ($\mathbf{M3}$) is to find $\varepsilon_x$ from the jump in the field on going from the core of the waveguide to its cladding, i.e.\[\varepsilon_x=\varepsilon\frac{E_x\left\vert_{\tilde x=1-0}\right.}{E_x\left\vert_{\tilde x=1+0}\right.}=5.01,\]and then to express $\rho$ and $\varepsilon_z$ as\[\begin{gathered}\rho=\frac{\varepsilon_1}{\varepsilon_1-\varepsilon_2}\left(1-\frac{\varepsilon_2}{\varepsilon_x}\right)=0.63,\\\varepsilon_z=\varepsilon_2+\varepsilon_1-\frac{\varepsilon_1\varepsilon_2}{\varepsilon_x}=12.44.\end{gathered}\]
+
+Alternative methods that are logically correct and contain no computational errors are also accepted.
+
+All methods are considered equivalent and are marked equally. If the solution is given by two methods, the second method is marked according to \textbf{A3}.
+
+\textit{Note:} \textbf{A3} is worth twice as many points, since having a second way of estimating the parameters of the waveguide is valuable from a practical point of view, as it makes it possible to choose the more accurate method.
+
+\qbox{A3}{Find $\varepsilon_x$, $\rho$ and $\varepsilon_z$ in another way. Compare the results obtained. In your opinion, which of them is more accurate?}{0.8}
+\ans{$\mathbf{M1}$:\[\begin{gathered}\varepsilon_z=\frac{\varepsilon w}{v\tan v}=11.52,\\\rho=\frac{\frac{\varepsilon w}{v\tan v}-\varepsilon_2}{\varepsilon_1-\varepsilon_2}=0.57,\\\varepsilon_x=\frac{\varepsilon_1\varepsilon_2}{\varepsilon_1+\varepsilon_2-\frac{\varepsilon w}{v\tan v}}=4.51\end{gathered}\]
+
+$\mathbf{M2}$:\[\begin{gathered}\varepsilon_z=\frac{\varepsilon w}{v\tan v}=11.52,\\\varepsilon_x=\frac{4\pi^2a^2\varepsilon-v^2}{\frac{w^2}{\varepsilon_z}+4\pi^2a^2}=2.72\\\rho=\frac{\frac1{\varepsilon_x}-\frac1{\varepsilon_2}}{\frac1{\varepsilon_1}-\frac1{\varepsilon_2}}=0.20\end{gathered}\]
+
+$\mathbf{M3}$:\[\begin{gathered}\varepsilon_x=\varepsilon\frac{E_x\left\vert_{\tilde x=1-0}\right.}{E_x\left\vert_{\tilde x=1+0}\right.}=5.01,\\\rho=\frac{\varepsilon_1}{\varepsilon_1-\varepsilon_2}\left(1-\frac{\varepsilon_2}{\varepsilon_x}\right)=0.63,\\\varepsilon_z=\varepsilon_2+\varepsilon_1-\frac{\varepsilon_1\varepsilon_2}{\varepsilon_x}=12.44\end{gathered}\]}
+
+\qbox{A4}{Repeat the steps of questions A1--3 for the second profile. What can you say about the second waveguide?}{1.5}
+\ans{$\mathbf{M1}$:\[\begin{gathered}\varepsilon_z=\frac{\varepsilon w}{v\tan v}=1.73,\\\rho=\frac{\frac{\varepsilon w}{v\tan v}-\varepsilon_2}{\varepsilon_1-\varepsilon_2}=-0.03,\\\varepsilon_x=\frac{\varepsilon_1\varepsilon_2}{\varepsilon_1+\varepsilon_2-\frac{\varepsilon w}{v\tan v}}=2.19\end{gathered}\]
+
+$\mathbf{M2}$:\[\begin{gathered}\varepsilon_z=\frac{\varepsilon w}{v\tan v}=1.73,\\\varepsilon_x=\frac{4\pi^2a^2\varepsilon-v^2}{\frac{w^2}{\varepsilon_z}+4\pi^2a^2}=1.75\\\rho=\frac{\frac1{\varepsilon_x}-\frac1{\varepsilon_2}}{\frac1{\varepsilon_1}-\frac1{\varepsilon_2}}=-0.32\end{gathered}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Transmitted power (6.3 points)}
+\qbox{B1}{Express $\frac{P_\mathrm{core}}{P_\mathrm{total}}$ in terms of $v$, $w$, $\varepsilon$ and $\varepsilon_x$.\newline
+\textit{Hint:} The energy flux density of the electromagnetic field is given by the mean value of the Poynting vector $\langle\vec S\rangle=\left<[\vec E\times\vec H{}^*]\right>$, where ${}^*$ denotes complex conjugation.}{0.5}
+Substituting the expressions for the fields in the core and cladding of the waveguide directly into the expression for the Poynting vector, we obtain\[\left< S_z\right>\propto\begin{cases}\frac{A^2}{\varepsilon}\cos^2(v\tilde x),&|\tilde x| < 1\\\frac{B^2}{\varepsilon_x}e^{-2w\tilde x},&|\tilde x| > 1\end{cases}\]Integrating $\left< S_z\right>$ over $\tilde x$ from 0 to 1, we obtain\[P_\mathrm{core}\propto\frac{A^2}{\varepsilon}\left(1+\frac{\sin(2v)}{2v}\right),\]and integrating from 1 to $+\infty$, we obtain\[P_\mathrm{cladding}\propto\frac{B^2}{\varepsilon_x}\frac{e^{-2w}}w\](the sign $\propto$ means that we omit the common numerical factor of the quantities obtained, since only their ratio enters the final answer).
+
+Finally,\[\frac{P_\mathrm{core}}{P_\mathrm{total}}=\frac{P_\mathrm{core}}{P_\mathrm{core}+P_\mathrm{cladding}}=\frac{\varepsilon_xw(2v+\sin2v)}{2\varepsilon v\cos^2v+\varepsilon_xw(2v+\sin2v)}.\]
+
+\ans{\[\frac{P_\mathrm{core}}{P_\mathrm{total}}=\frac{\varepsilon_xw(2v+\sin2v)}{2\varepsilon v\cos^2v+\varepsilon_xw(2v+\sin2v)}\]}
+
+\qbox{B2}{For the anisotropic waveguide, find $v$, $w$ and $\frac{P_\mathrm{core}}{P_\mathrm{total}}$ for each of the given values of $a$.}{2.25}
+To find $v$ and $w$ one had to use the system of equations from the problem statement. It turns out to be most convenient to eliminate $w$ from the equations. The result is two equations for iterative solution:\[\begin{gathered}v=\frac{2\pi a\sqrt{\varepsilon-\varepsilon_x}}{\sqrt{1+\frac{\varepsilon_x\varepsilon_z}{\varepsilon^2}\tan^2v}}\\v=\arctan\left[\frac{\varepsilon}{\sqrt{\varepsilon_x\varepsilon_z}}\sqrt{\frac{4\pi^2a^2(\varepsilon-\varepsilon_x)}{v^2}-1}\right]\end{gathered}\]For some values of $a$ the first equation converges to the answer, and for others the second. $w$ is found by substituting the obtained value of $v$ into the equation\[w=\frac{\varepsilon_z}{\varepsilon}v\tan v.\]$\frac{P_\mathrm{core}}{P_\mathrm{total}}$ is calculated by the formula obtained in question \textbf{B1}. Question \textbf{B3} is solved similarly.
+
+\ans{\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$a$ & $v$ & $w$ & $\frac{P_\mathrm{core}}{P_\mathrm{total}}$ \\ \hline
+0.01 & 0.132 & 0.022 & 0.027 \\ \hline
+0.02 & 0.256 & 0.087 & 0.102 \\ \hline
+0.03 & 0.388 & 0.201 & 0.219 \\ \hline
+0.04 & 0.482 & 0.319 & 0.321 \\ \hline
+0.05 & 0.575 & 0.472 & 0.430 \\ \hline
+0.06 & 0.657 & 0.641 & 0.527 \\ \hline
+0.07 & 0.728 & 0.822 & 0.609 \\ \hline
+0.08 & 0.790 & 1.010 & 0.677 \\ \hline
+0.09 & 0.844 & 1.203 & 0.731 \\ \hline
+0.10 & 0.892 & 1.399 & 0.775 \\ \hline
+0.12 & 0.971 & 1.796 & 0.840 \\ \hline
+0.14 & 1.033 & 2.196 & 0.882 \\ \hline
+0.16 & 1.084 & 2.596 & 0.912 \\ \hline
+0.18 & 1.126 & 2.995 & 0.932 \\ \hline
+0.20 & 1.160 & 3.393 & 0.947 \\ \hline
+\end{tabular}\end{center}}
+
+\qbox{B3}{For the ordinary waveguide, find $v$, $w$ and $\frac{P_\mathrm{core}}{P_\mathrm{total}}$ for each of the given values of $a$.}{2.25}
+\ans{\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$a$ & $v$ & $w$ & $\frac{P_\mathrm{core}}{P_\mathrm{total}}$ \\ \hline
+0.01 & 0.196 & 0.007 & 0.003 \\ \hline
+0.02 & 0.392 & 0.030 & 0.012 \\ \hline
+0.03 & 0.585 & 0.072 & 0.034 \\ \hline
+0.04 & 0.774 & 0.141 & 0.078 \\ \hline
+0.05 & 0.951 & 0.249 & 0.171 \\ \hline
+0.06 & 1.106 & 0.411 & 0.342 \\ \hline
+0.07 & 1.223 & 0.631 & 0.562 \\ \hline
+0.08 & 1.302 & 0.883 & 0.737 \\ \hline
+0.09 & 1.353 & 1.141 & 0.840 \\ \hline
+0.10 & 1.387 & 1.393 & 0.898 \\ \hline
+0.12 & 1.429 & 1.877 & 0.951 \\ \hline
+0.14 & 1.455 & 2.336 & 0.972 \\ \hline
+0.16 & 1.472 & 2.780 & 0.983 \\ \hline
+0.18 & 1.485 & 3.212 & 0.988 \\ \hline
+0.20 & 1.494 & 3.637 & 0.992 \\ \hline
+\end{tabular}\end{center}}
+
+\qbox{B4}{Plot on one sheet the graphs of $\frac{P_\mathrm{core}}{P_\mathrm{total}}(a)$ for the ordinary and anisotropic waveguides.}{0.9}
+\ans{\phimg[340pt]{sfigs/s_B4.png}}
+
+\qbox{B5}{Find by what factor the power transmitted by the core of the anisotropic waveguide exceeds the power transmitted by the core of the ordinary one for a waveguide width $a=0.05$.}{0.2}
+\ans{\[N=2.515\]}
+
+\qbox{B6}{Estimate at what $a_\mathrm{cr}$ the anisotropic waveguide begins to lose to the ordinary one in the fraction of energy transmitted by the core.}{0.2}
+The value is found approximately from the graph plotted in \textbf{B4}.
+
+\ans{\[a_\mathrm{cr}=0.074\]}
+
+
+\end{document}

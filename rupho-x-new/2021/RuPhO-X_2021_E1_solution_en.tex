@@ -1,0 +1,336 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\usepackage{longtable}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Magnetic Friction in Slotted Tubes}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{00}{List all the items of equipment and of your workplace to which the magnet given to you is attracted.}{}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\qbox{01}{\begin{minipage}[t]{\dimexpr\linewidth-14pt\relax}It is forbidden to write anything directly on the aluminium or plastic tubes. If you need to make marks, stick masking tape along the tube or make labels where you need them. You may write with a pen or pencil only on the masking tape.\newline
+The invigilator has the right to check at any moment for writing on the tubes. If writing is found, the invigilator immediately records a penalty point in the answer sheet. The claim that you will erase the writing later is not accepted. The penalty point can be received up to 20 times.\end{minipage}}{{\llap{$-$}1.00}}
+\Needspace{10\baselineskip}
+\parthead{Part A. An unusual stopwatch (3.5 points)}
+\qbox{A1}{Measure the distances from the upper end of the tube to the middle of the first coil, $L_1$, and from the middle of the first coil to the middle of the second, $L_2$, and record them in the answer sheet.}{}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\qbox{A2}{Find the time $t$ in which the magnet travels between the centres of the two coils. Express $t$ in terms of $L_1$, $L_2$, $\mu_1$, $g$, $\alpha$, where $\mu_1$ is the coefficient of sliding friction between the tube and the magnet.}{0.5}
+Inside the plastic tube three forces act on the magnet: gravity, the normal reaction force and the friction force. All of them are constant, so the acceleration of the magnet is constant, $a = (\sin{\alpha -\mu \cos{\alpha}})g$, and then it is easy to show that:
+
+\[t = \sqrt{\frac{2}{(\sin{\alpha -\mu \cos{\alpha}})g}} (\sqrt{L_1+L_2}-\sqrt{L_1})\]
+
+\qbox{A3}{In the answer sheet, sketch qualitatively the signal recorded by the oscilloscope. Indicate how you measure the time $t$ from the oscillogram.}{0.5}
+When the magnet passes through a coil, an emf $\varepsilon_{ind}$ is induced in it. From the positions of the peaks we can determine when the magnet passes through the coil.
+
+\qbox{A4}{Measure the dependence of the time $t$ on the angle of inclination $\alpha$ of the plastic tube for 7 different angles. The angles must lie in the interval $(\pi/4;\pi/2)$.}{1.4}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\qbox{A5}{Propose a linearization of the dependence obtained in question A2.}{0.2}
+Transforming the relation between $t$ and $\alpha$ obtained above, we choose coordinates in which the dependence is linear, so that $g$ can be determined from its slope.
+
+$\frac{1}{t^2 \cos{\alpha}}$ versus $\tan{\alpha}$:
+
+\[\frac{1}{t^2\cos{\alpha}}=\tan{\alpha}\frac{g}{2(\sqrt{L_1+L_2}-\sqrt{L_1})^2}-\frac{\mu g}{2(\sqrt{L_1+L_2}-\sqrt{L_1})^2}\]
+
+\qbox{A6}{Plot the graph in the coordinates corresponding to the linearization of question A5.}{0.5}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\qbox{A7}{Using the graph, determine $g$. Estimate the uncertainty.}{0.4}
+$ g = 9.8 ~\frac{\text{m}}{\text{s}} $
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Magnetic moment (2 points)}
+\qbox{B1}{Measure the radius $R$ of the magnet and its height $H$. Determine the dipole moment $M$ of the magnet. Explain with schemes, diagrams and graphs how you do this.}{2.0}
+The field of a magnetic dipole:\[\boldsymbol{B} = \frac{\mu_0}{4\pi} (\frac{3(\boldsymbol{m},\boldsymbol{r})}{r^5}-\frac{\boldsymbol{m}}{r^3})\]
+
+If we consider the field on the axis of the magnet, the formula simplifies:
+
+\[B_x =\frac{\mu_0}{2\pi} \cdot \frac{m}{r^3}\]
+
+We measure the readings of the Hall sensor as a function of the distance to the centre of the magnet and plot the graph in the axes $U$ versus $\frac{1}{r^3}$ or similar. Then from the slope ($\alpha$) we determine $m$: \[m = \frac{2\pi\alpha}{\chi\mu_0} = 3.85~\text{A}\cdot\text{m}^2\]
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Steady motion in an aluminium tube (5 points)}
+\qbox{C1}{Find the dependence of the speed of the magnet $v_\text{magn}$ on time in terms of $t$, $g$, $k$, $\mu_2$, $\alpha$, where $\mu_2$ is the coefficient of sliding friction between the aluminium tube and the magnet.}{0.5}
+We write Newton's second law along the axis along which the magnet moves:
+
+\[ma = mg\sin{\alpha}-\mu_2 mg\cos{\alpha} -kv\]
+
+This is a first-order differential equation for the speed. We make the change of variable $v^{'}=v+\frac{mg}{k}(-\sin{\alpha}+\mu_2\cos{\alpha})$, and then the equation takes the form:
+
+\[\dot{v^{'}}+\frac{k}{m}v^{'} = 0\]
+
+From this we obtain the solution:
+
+\[v_\text{magn} = (1-e^{-\frac{k}{m}t})\frac{mg}{k} (\sin{\alpha} - \mu \cos{\alpha})\]
+
+\qbox{C2}{Express the steady-state speed $u$ in terms of $g$, $k$, $\mu_2$, $\alpha$.}{0.5}
+Discarding the exponentially decaying term in the previous equation, we obtain the steady-state speed:
+
+\[u = \frac{mg}{k} (\sin{\alpha} - \mu \cos{\alpha})\]
+
+\qbox{C3}{Sketch the experimental setup with which the steady-state speed can be measured over several intervals. Explain with diagrams, graphs and oscillograms what you measure and how, in order to calculate the steady-state speed.}{0.5}
+For this question we modify the scheme shown earlier somewhat: we use a larger number of coils connected in series. The magnet must travel some distance before its speed becomes steady, so the coils should be placed some distance from the upper end of the tube. To simplify the measurements and the check of whether the speed has become steady, the coils should be placed at equal distances from each other.
+
+\qbox{C4}{How do you check that on the section under study the speed can be considered steady? Explain with diagrams, graphs and oscillograms.}{0.5}
+To check whether the speed has become steady, one must compare the time intervals in which the magnet passes through different pairs of coils. If the time changes insignificantly, the speed can be considered steady and the measurements can begin.
+
+\qbox{C5}{Measure the dependence of the steady-state speed of the magnet on the angle of inclination of the aluminium tube for at least 7 angles of inclination. For each angle of inclination, average the steady-state speed over at least three intervals. In the tables give the primary data read from the instruments.}{1.0}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\qbox{C6}{Propose a linearization of the dependence obtained in question C2 that allows the coefficient of sliding friction $\mu_2$ and the coefficient $k$ in the resistive force to be determined.}{0.5}
+Transforming the result obtained in question C2, we choose a linear dependence. For example, one can plot the graph of $\frac{v}{\cos{\alpha}}$ versus $\tan{\alpha}$: $\frac{v}{\cos{\alpha}} = \tan{\alpha}\frac{mg}{k}-\mu \frac{mg}{k}$)
+
+or use $\Delta t$ directly
+
+(for example $\frac{1}{\Delta t\cos{\alpha}}$ versus $\tan{\alpha}$: $\frac{1}{\Delta t\cos{\alpha}} = \tan{\alpha}\frac{mg}{\Delta l k}-\mu \frac{mg}{\Delta l k}$).
+
+\qbox{C7}{In accordance with C6, plot the graph for determining $\mu_2$ and $k$.}{0.5}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\qbox{C8}{Using the graph, determine $\mu_2$ and $k$.}{0.5}
+$k = 0.95 ~\frac{\text{kg}}{\text{s}}$
+
+$\mu_2 = 0.17$
+
+\qbox{C9}{Determine the specific conductivity of aluminium $\sigma$. Estimate the uncertainties.}{0.5}
+$\sigma = 35~\frac{\text{m}}{\Omega\cdot \text{mm}^2}$
+
+\Needspace{10\baselineskip}
+\parthead{Part D. Motion in slotted tubes (5.5 points)}
+\qbox{D1}{For each tube, determine the corresponding coefficient $k_i~(i=2,3,4,5)$ in the resistive force. Be careful: the effects that show up here are very subtle. Watch the quality of the data taken from the setup and their optimal processing.}{4.0}
+We measure the steady-state speed as a function of the angle of inclination for each of these tubes, as in Part \textbf{C}.
+
+$k_2 = 0.59~\frac{\text{kg}}{\text{s}}$
+
+$k_3 = 0.58~\frac{\text{kg}}{\text{s}}$
+
+$k_4 = 0.57~\frac{\text{kg}}{\text{s}}$
+
+$k_5 = 0.56~\frac{\text{kg}}{\text{s}}$
+
+\qbox{D2}{Measure the width of the slot $x$ and plot the graph of $k_i$ versus $x$.}{1.0}
+We measure the width of the slot in different parts of the tube using the vernier caliper.
+
+Using the graph, we determine $\frac{ dk}{dx}$:
+
+\[\frac{ dk}{dx} = 10~\frac{\text{kg}}{\text{m}\cdot \text{s}}\]
+
+\qbox{D3}{Determine the parameters of the dependence obtained in question D2.}{0.5}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\Needspace{10\baselineskip}
+\parthead{Part E. Metal black box (4.0 points)}
+\qbox{E1}{Find the positions and widths of the slots. Explain with formulas and pictures how you do this, and give your calculations.}{4.0}
+During the motion in the tube the speed of the magnet changes because $k$ is different on different sections of the tube. To determine the positions of the slots and their widths $x$, the dependence of the speed on the coordinate must be measured.
+
+\phimg[375pt]{sfigs/s1.png}
+
+In the previous questions we determined the speed from the time in which the magnet travels between the coils; however, this method gives only the average speed. To determine the instantaneous speed, we measure the height of the peaks.
+
+$\Phi(x) = f(x) \Rightarrow \varepsilon_{ind} = -\frac{d\Phi(x)}{dt} = -\frac{d\Phi(x)}{dx}\cdot v$
+
+The proportionality coefficient can be determined by measuring the speed by both methods in one of the previous aluminium tubes.
+
+Coordinates of the first slot:
+
+$l_1 = 20~\text{cm}$
+
+$l_2 = 40 ~\text{cm}$
+
+Coordinates of the second slot:
+
+$l_1 = 65~\text{cm}$
+
+$l_2 = 85~\text{cm}$
+
+Width of the first slot:
+
+$x_1 = 7~\text{mm}$
+
+Width of the second slot:
+
+$x_2 = 4~\text{mm}$
+
+
+\parthead{Marking scheme}
+
+{\small
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{|c|p{380pt}|c|}\hline
+\multicolumn{2}{|l|}{\textbf{A2}} & \textbf{0.50}\\ \hline
+1 & Correct formula: $t = \sqrt{\frac{2}{(\sin{\alpha -\mu \cos{\alpha}})g}} (\sqrt{L_1+L_2}-\sqrt{L_1})$ & 0.50\\ \hline
+\multicolumn{2}{|l|}{\textbf{A3}} & \textbf{0.50}\\ \hline
+1 & A series of pulses is drawn, and the method of measuring the time is indicated. & 0.50\\ \hline
+\multicolumn{2}{|l|}{\textbf{A4}} & \textbf{1.40}\\ \hline
+1 & Points measured. & 7 $\times$ 0.20\\ \hline
+\multicolumn{2}{|l|}{\textbf{A5}} & \textbf{0.20}\\ \hline
+1 & Dependence $\frac{1}{t^2 \cos{\alpha}}$ versus $\tan{\alpha}$: $\frac{1}{t^2\cos{\alpha}}=\tan{\alpha}\frac{g}{2(\sqrt{L_1+L_2}-\sqrt{L_1})^2}-\frac{\mu g}{2(\sqrt{L_1+L_2}-\sqrt{L_1})^2}$ or similar. & 0.20\\ \hline
+2 & If $g$ is determined from the intercept. & $-$0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{A6}} & \textbf{0.50}\\ \hline
+1 & 7 points on the graph. & 7 $\times$ 0.05\\ \hline
+2 & A straight line is drawn. & 0.15\\ \hline
+3 & Wrong scale of the graph. & $-$0.10\\ \hline
+4 & Axes not labelled. & $-$0.10\\ \hline
+5 & Axes not numbered or numbered incorrectly. & $-$0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{A7}} & \textbf{0.40}\\ \hline
+1 & $g =9.8 \pm 0.3 \frac{\text{m}}{\text{s}}$ & 0.40\\ \hline
+\multicolumn{2}{|l|}{\textbf{B1}} & \textbf{2.00}\\ \hline
+1 & A working method for determining the magnetic moment of the dipole is given. & 0.50\\ \hline
+2 & The dependence of the Hall sensor reading on the distance to the magnet is measured (points with distance to the centre of the magnet less than 6 cm are not credited). & 5 $\times$ 0.20\\ \hline
+3 & The magnetic moment of the magnet is determined from the measured dependence. Narrow range: $m = 3.85 \pm 0.25 ~\text{A}\cdot\text{m}^2$ & 0.40\\ \hline
+4 & Wide range: $m = 3.85 \pm 0.5 ~\text{A}\cdot\text{m}^2$ & 0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{C1}} & \textbf{0.50}\\ \hline
+1 & $v_\text{magn} = (1-e^{-\frac{k}{m}t})\frac{mg}{k} (\sin{\alpha} - \mu \cos{\alpha})$ & 0.50\\ \hline
+\multicolumn{2}{|l|}{\textbf{C2}} & \textbf{0.50}\\ \hline
+1 & $u = \frac{mg}{k} (\sin{\alpha} - \mu \cos{\alpha})$ & 0.50\\ \hline
+\multicolumn{2}{|l|}{\textbf{C3}} & \textbf{0.50}\\ \hline
+1 & A correct setup and a correct oscillogram are drawn. & 0.50\\ \hline
+\multicolumn{2}{|l|}{\textbf{C4}} & \textbf{0.50}\\ \hline
+1 & An oscillogram is drawn, or the constancy of the speed is shown in another way. & 0.50\\ \hline
+\multicolumn{2}{|l|}{\textbf{C5}} & \textbf{1.00}\\ \hline
+1 & Points measured & 7 $\times$ 0.10\\ \hline
+2 & At least three measurements for every point & 0.30\\ \hline
+\multicolumn{2}{|l|}{\textbf{C6}} & \textbf{0.50}\\ \hline
+1 & A linearization using $v$ is given (for example $\frac{v}{\cos{\alpha}}$ versus $\tan{\alpha}$ : $\frac{v}{\cos{\alpha}} = \tan{\alpha}\frac{mg}{k}-\mu \frac{mg}{k}$) or $\Delta t$ (for example $\frac{1}{\Delta t\cos{\alpha}}$ versus $\tan{\alpha}$ : $\frac{1}{\Delta t\cos{\alpha}} = \tan{\alpha}\frac{mg}{\Delta l k}-\mu \frac{mg}{\Delta l k}$). & 0.50\\ \hline
+\multicolumn{2}{|l|}{\textbf{C7}} & \textbf{0.50}\\ \hline
+1 & 7 points on the graph. & 7 $\times$ 0.05\\ \hline
+2 & A straight line is drawn. & 0.15\\ \hline
+3 & Wrong scale of the graph. & $-$0.10\\ \hline
+4 & Axes not labelled. & $-$0.10\\ \hline
+5 & Axes not numbered or numbered incorrectly. & $-$0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{C8}} & \textbf{0.50}\\ \hline
+1 & Narrow range: $k = 0.95 \pm 0.10 \frac{\text{kg}}{\text{s}}$ & 0.40\\ \hline
+2 & Wide range: $k = 0.95 \pm 0.20 \frac{\text{kg}}{\text{s}}$ & 0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{C9}} & \textbf{0.50}\\ \hline
+1 & $\sigma = 35 \frac{\text{m}}{\Omega \cdot \text{mm}^2} \pm 20 \frac{\text{m}}{\Omega \cdot \text{mm}^2}$ & 0.50\\ \hline
+\multicolumn{2}{|l|}{\textbf{D1}} & \textbf{4.00}\\ \hline
+1 & Tube 2 mm. Measurement of the speed. & 7 $\times$ 0.10\\ \hline
+2 & Tube 3 mm. Measurement of the speed. & 7 $\times$ 0.10\\ \hline
+3 & Tube 4 mm. Measurement of the speed. & 7 $\times$ 0.10\\ \hline
+4 & Tube 5 mm. Measurement of the speed. & 7 $\times$ 0.10\\ \hline
+5 & $k_i \in [0.45;0.60] \frac{\text{kg}}{\text{s}}$ & 4 $\times$ 0.20\\ \hline
+6 & The dependence $k_i(i)$ has at least 3 monotonically decreasing points, of which at least one is within the range. & 0.40\\ \hline
+\multicolumn{2}{|l|}{\textbf{D2}} & \textbf{1.00}\\ \hline
+1 & $x$ is averaged over several measurements. & 0.20\\ \hline
+2 & The points obtained are plotted on the graph. & 4 $\times$ 0.10\\ \hline
+3 & The dependence $k_i(i)$ is approximated by a straight line (if there are at least 3 points in total and at least one point is within the range). & 0.40\\ \hline
+\multicolumn{2}{|l|}{\textbf{D3}} & \textbf{0.50}\\ \hline
+1 & $\frac{ dk}{dx} =- [5;20] \frac{\text{kg}}{\text{m}\cdot \text{s}}$ & 0.30\\ \hline
+\multicolumn{2}{|l|}{\textbf{E1}} & \textbf{4.00}\\ \hline
+1 & Method of measuring the instantaneous speed & 1.00\\ \hline
+2 & Measurement of the speed at the transitions (maximum 10 per transition) & 40 $\times$ 0.03\\ \hline
+3 & Measurement of the speed on the slots, `plateau' (maximum 5 for each) & 10 $\times$ 0.03\\ \hline
+4 & Measurement of the speed on the solid pieces, `plateau' (maximum 5 for each) & 10 $\times$ 0.03\\ \hline
+5 & Correct determination of the coordinates of the wide slot $l_1 = 20 \pm 1 ~\text{cm}$ $l_2 = 40 \pm 1 ~\text{cm}$ & 2 $\times$ 0.20\\ \hline
+6 & Correct determination of the coordinates of the narrow slot $l_3 = 65 \pm 1 ~\text{cm}$ $l_4 = 85 \pm 1 ~\text{cm}$ & 2 $\times$ 0.20\\ \hline
+7 & Correct determination of the width of the wide slot $x_1 = 7 \pm 0.5 ~\text{mm}$ & 0.20\\ \hline
+8 & Correct determination of the width of the narrow slot $x_2 = 4 \pm 0.5 ~\text{mm}$ & 0.20\\ \hline
+\end{longtable}}
+
+\end{document}

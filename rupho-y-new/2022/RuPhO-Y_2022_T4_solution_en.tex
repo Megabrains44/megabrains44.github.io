@@ -1,0 +1,230 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Synchronization of Metronomes}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. The metronome mechanism (1.5 points)}
+\qbox{A1}{From the graph of the build-up of the metronome's oscillations, find to an accuracy of 10\%: the angular frequency $\omega$, the steady-state amplitude $A$, the damping coefficient $\gamma$ and the angular velocity $\omega_D$ imparted by the escapement at a blow. It is known that $\frac{\omega_D}\omega,\ \gamma\ll1$.}{1.5}
+From the graph it can be seen that by $12~\text{s}$ the amplitude stops changing. The steady-state amplitude is $A=0.3~\text{rad}$. Note right away that at such angles the error of the approximation $\sin x \approx x$ does not exceed $1.5\%$. In particular, for the purposes of this question the frequency can be considered independent of the amplitude. The frequency can be found by counting many periods, for example
+
+\[\omega = 2\pi \frac{16}{14.5~\text{s} - 9.5~\text{s}} = 20~\text{s}^{-1}.\]Oscillations in the absence of energy pumping are described by the equation
+
+\[ml^2\ddot{\theta} = -2ml^2\gamma\dot{\theta} - mgl \sin \theta\] (the law of change of angular momentum for the pendulum).
+
+Replacing, by what was said above, $\sin \theta$ by $\theta$ and $g$ by $l\omega^2$, and cancelling $ml^2$, we obtain the equation of harmonic oscillations:
+
+\[\ddot{\theta} + 2\gamma \dot{\theta} + \omega^2 \theta = 0.\] Its solution with the initial conditions $\theta(0) = 0$, $\dot{\theta}(0) = A\omega$ is
+
+\[\theta(t) = A e^{-\gamma t} \sin \omega t.\] Denote by $A_n$ the value of $A$ on the $n$-th half-period. Every half-period $\dot{\theta}$ increases by $\omega_D$, so
+
+\[A_{n+1} = A_n e^{-\frac{\gamma \pi}{\omega}} + \frac{\omega_D}{\omega}.\] The limiting amplitude is found from the condition
+
+\[A = A e^{-\frac{\gamma \pi}{\omega}} + \frac{\omega_D}{\omega}\] whence $A = \frac{\omega_D}{\omega} \left(1 - e^{-\frac{\gamma \pi}{\omega}}\right)^{-1}$.
+
+The recurrence relation for $A_n$ can be rewritten as:
+
+\[A - A_{n+1} = (A - A_n) e^{-\frac{\gamma \pi}{\omega}}.\]
+
+This allows $\gamma$ to be found from several peaks (assuming that $\gamma$ is small and the maximum value of $\theta$ equals $A$):
+
+\[\gamma = \frac{\omega}{\pi} \frac{1}{m - n} \ln \frac{A-A_n}{A-A_m}.\] For example, $A_n = 0.14$, $A_m = 0.19$, $m - n = 6$ (the number of half-periods is twice the number of periods). This gives $\gamma = 0.40$. $\gamma/\omega = 0.02$, and the damping is indeed small.
+
+It remains to find $\omega_D$.
+
+\[\omega_D = \omega A \left(1 - e^{-\frac{\gamma \pi}{\omega}}\right) = 0.37~\frac{\text{rad}}{\text{s}}.\]
+
+\ans{\[\begin{gathered}\omega = 20~\text{s}^{-1},\\A=0.3~\text{rad},\\\gamma = 0.40~\text{s}^{-1},\\\omega_D = 0.37~\frac{\text{rad}}{\text{s}}\end{gathered}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Nonlinearity (2.2 points)}
+\qbox{B1}{Express $\dot{x}(t)$ in terms of $A(t)$ and $A^*(t)$.}{0.2}
+The answer is obtained by direct differentiation.
+
+\ans{\[\dot{x}(t) = \frac{1}{2}(\dot{A}e^{i\omega t}+i\omega A e^{i\omega t} + \dot{A^*}e^{-i\omega t}-i\omega A^* e^{-i\omega t})\]}
+
+\qbox{B2}{Express $\ddot{x}(t)$ in terms of $A(t)$, $A^*(t)$, $\dot{A}(t)$.}{0.3}
+\[\ddot{x}(t) = -\frac{\omega^2}{2}\left(A e^{i\omega t} + A^*e^{-i\omega t}\right) +
+     \frac{1}{2}\left( i \omega \dot{A} e^{i\omega t} - i \omega A^* e^{-i\omega t}
+     \right)\]Taking into account that we imposed the condition $\dot{A} e^{i \omega t} + \dot{A^*} e^{-i \omega t} = 0$, we simplify this expression and obtain the answer.
+
+\ans{\[\ddot{x}=-\frac{1}{2}\omega^2(A e^{i \omega t} + A^*e^{-i\omega t}) + i \omega \dot{A} e^{i \omega t}\]}
+
+\qbox{B3}{Using the equation of oscillation, find an expression for $\dot{A}$ in terms of $A$, $\gamma$, $\omega$, $\varepsilon$.}{0.5}
+We substitute this into the equation of oscillation:
+
+\[\begin{gathered}-\frac{\omega^2}{2}\left(A e^{i\omega t} + A^*e^{-i\omega t}\right)
+      + i \omega \dot{A} e^{i\omega t} 
+     + \gamma \left(i \omega A e^{i \omega t} -i\omega A^*e^{-i\omega t}\right) + \frac{\omega^2}{2}\left(A
+         e^{i\omega t} + A^*e^{-i\omega t}\right) =\\= \varepsilon \frac{1}{8} \left(A e^{i \omega t} +
+             A^*e^{-i\omega t}\right)^3 .\end{gathered}\] From this we express $\dot{A}$.
+
+\ans{\[\begin{gathered}\dot{A} = \frac{1}{2i\omega}e^{-i \omega t}\left(-2\gamma(i \omega A e^{i\omega t} - i \omega A^* e^{-i\omega t}) +\right.\\\left.+ \frac{\varepsilon}{4}(A^3 e^{3i\omega t} + 3A |A|^2 e^{i\omega t} + A^{*3} e^{-3i\omega t} + 3A^* |A|^2 e^{-i\omega t})\right)\end{gathered}\]}
+
+\qbox{B4}{Taking this into account, write a simplified equation for $\dot{A}(t)$.}{0.2}
+In the equation obtained in \textbf{B3} we simply have to drop all terms containing $e^{-in\omega t}$, $n\neq0$.
+
+\ans{\[\dot{A}=-A\left(\gamma +\frac{3\varepsilon}{8\omega}i|A|^2\right)\]}
+
+\qbox{B5}{Suppose there is no friction, $\gamma = 0$. Let the initial value of $A$ be $A_0$.\newline
+Solve the equation from \textbf{B4} and obtain $A(t)$ and $x(t)$.}{0.6}
+Setting $\gamma=0$ in the equation obtained in \textbf{B4}, we obtain\[\dot A=-i\frac{3\varepsilon|A|^2}{8\omega}A.\]From geometric considerations it is clear that this equation describes a rotation of the vector $A$ in the complex plane without a change in its modulus. Therefore we seek the solution of the equation in the form\[A(t)=A_0e^{ist}.\]We obtain\[s=-\frac{3\varepsilon|A|^2}{8\omega},\]whence the answers for $A(t)$ and $x(t)$ follow immediately.
+
+\ans{\[\begin{gathered}A(t)=A_0\exp\left[-i\frac{3\varepsilon|A_0|^2}{8\omega}t\right]\\x(t)=\operatorname{Re}\left\{A_0\exp\left[i\left(\omega-\frac{3\varepsilon|A_0|^2}{8\omega}\right)t\right]+A^*_0\exp\left[-i\left(\omega-\frac{3\varepsilon|A_0|^2}{8\omega}\right)t\right]\right\}\end{gathered}\]}
+
+\qbox{B6}{Find the first correction $\Delta \omega$ to the frequency of oscillations described by the equation
+\[\ddot{x} + \omega^2 \sin x = 0\]
+with a small amplitude $A \ll 1$. What is $\frac{\Delta \omega}{\omega}$ for the amplitude found in \textbf{A1}?}{0.4}
+We expand the sine in a Taylor series:\[\sin x\approx x-\frac16x^3.\]Thus, to first approximation, the oscillations of the pendulum are described by the equation from \textbf{B4} with\[\gamma=0,\quad\varepsilon=\frac16\omega^2.\]From \textbf{B5} we know that its solution can be written as\[\begin{gathered}A(t) = A_0 \exp \left(-i \frac{|A_0|^2 \omega t}{16}\right)\implies\\\implies x(t)=\operatorname{Re}\left\{A_0\exp\left[i\left(1-\frac{1}{16}A^2\right)\omega t\right]\right\}.\end{gathered}\]From this we immediately obtain the answer.
+
+\ans{\[\begin{gathered}\Delta\omega=-\frac{1}{16}A^2\omega,\\\frac{\Delta\omega}\omega\approx -6\cdot 10^{-3}\end{gathered}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Synchronization (6.3 points)}
+\qbox{C1}{Let us begin with an auxiliary problem. Let the metronomes stand on a fixed board and oscillate with known dependences $\theta_1(t)$ and $\theta_2(t)$. To first order in the amplitudes of oscillation, find the force acting on the board. Express the answer in terms of $\theta_1$, $\theta_2$, $D_1$, $D_2$ and the constants characterizing the metronomes.}{0.7}
+The board is acted on by the tension forces of the pendulum strings, equal to first approximation to $mg\sin\theta_1$ and $mg\sin\theta_2$. By Newton's third law, during a push the board is also acted on by the force $-ml(D_1+D_2)$. As a result we obtain the answer.
+
+\ans{\[F=mg(\sin\theta_1+\sin\theta_2)-ml(D_1+D_2)\]}
+
+\qbox{C2}{Write the equations of motion of the bobs in the reference frame of the board, i.e.\ express $\ddot{\theta}_1$, $\ddot{\theta}_2$ in terms of $\theta_1$, $\theta_2$, $\dot{\theta}_1$, $\dot{\theta}_2$, $\omega$, $\gamma$, $\alpha$, $D_1$, $D_2$.}{1.0}
+The reference frame of the board is a non-inertial frame moving with acceleration $a=\frac FM$; then Newton's law for the bobs must contain, to first approximation, an additional term $-ma$. Rewriting it in terms of the angles $\theta_1$ and $\theta_2$, we obtain the answer.
+
+\ans{\[\begin{cases}\ddot\theta_1+2\gamma\dot\theta_1+\omega^2\theta_1=\alpha\left[-(\theta_1+\theta_2)\omega^2+(D_1+D_2)\right]\\\ddot\theta_2+2\gamma\dot\theta_2+\omega^2\theta_2=\alpha\left[-(\theta_1+\theta_2)\omega^2+(D_1+D_2)\right]\end{cases}\]}
+
+\qbox{C3}{The phase diagram of an oscillation is a picture of the motion of the pendulum in the plane with coordinates $\dot{\theta}$, $\omega \theta$. Suppose a regime of oscillation has been established in which their amplitudes are constant, but there is some phase difference $\psi$. Draw the phase diagram of the first oscillator over one period. Mark on it the points at which the escapements of the metronomes act. Find the change in the phase difference between the metronomes over a period, $\Delta \psi$.}{2.0}
+As was found in \textbf{A1}, at the moment of crossing the $\dot{\theta}$ axis the value of $\dot{\theta}$ changes by $\gamma\pi A$. When some time later the first pendulum crosses this axis, the second one is also perturbed and its $\dot{\theta}$ changes by $\alpha \gamma \pi A$. The phase of the oscillation, which up to a constant equals the angle through which the point on the phase portrait has turned, decreases in this case by\[\frac{\alpha \gamma \pi A \sin
+     \psi}{\omega A} = \frac{\alpha \gamma\pi}{\omega}\sin\psi.\]When in the same way the click of the second metronome affects the phase of the first, the phase difference between them decreases again. Thus over a half-period \[\Delta \psi = - 2
+     \frac{\alpha \gamma \pi}{\omega}\sin \psi.\]Over a period this quantity is twice as large.
+
+\ans{%IMG
+\phimg[375pt]{sfigs/s_phase.png}}
+
+\qbox{C4}{Show that the change in the phase difference between the oscillators satisfies the Kuramoto equation
+\[\dot{\psi} = - B \sin \psi.\]
+Find an expression for the constant $B$ and its numerical value if $\alpha=10^{-2}$.}{0.7}
+Since we consider the damping small, the change in phase over a period is also small. Therefore we can pass to the continuous limit and obtain the answer.
+
+\ans{\[B=2\gamma\alpha= 0.8 \cdot 10^{-3}~\text{s}^{-1}\]}
+
+\qbox{C5}{Suppose that the natural frequencies of the oscillators differ slightly and are equal to $\omega_1$ and $\omega_2$, where $\Delta \omega = \omega_1 - \omega_2 \ll \omega_1$. Find an expression for $\dot{\psi}$ in this case. At what maximum frequency difference $\Delta \omega_{max}$ is synchronization possible?}{0.8}
+We rewrite the equations of motion of the pendulums from \textbf{C2}, taking into account the different frequencies of the pendulums. We obtain\[\begin{cases}\ddot{\theta}_1+2\gamma\dot{\theta}_1+\omega_1^2 \theta_1 = \alpha\left[-(\theta_1+\theta_2)\omega^2+(D_1+D_2)\right]\\\ddot{\theta}_2+2\gamma\dot{\theta}_2+\omega_2^2 \theta_2 = \alpha\left[-(\theta_1+\theta_2)\omega^2+(D_1+D_2)\right]\end{cases}\]Then, similarly,\[\dot\psi=\omega_1-\omega_2-\frac{3\omega^2A^3\alpha}{16\gamma}\sin\psi.\]Synchronization is possible when this equation has roots, whence the answer for $\Delta\omega_{\max}$ follows immediately.
+
+\ans{\[\begin{gathered}\dot\psi=\omega_1-\omega_2-\frac{3\omega^2A^3\alpha}{16\gamma}\sin\psi,\\\Delta\omega_{\max}=\frac{3\omega^3A^3\alpha}{16\gamma}\end{gathered}\]}
+
+\qbox{C6}{Let the frequency difference $\Delta \omega$ be less than the maximum one. Find the steady-state phase difference $\psi$ of the oscillators.}{0.2}
+For a steady phase difference of the metronomes $\dot\psi=0$. The answer is obtained by substituting this into the expression obtained in \textbf{C5}.
+
+\ans{\[\psi=\arcsin\frac{16\gamma\Delta\omega}{3\omega^3A^3\alpha}\]}
+
+\qbox{C7}{Let the frequency difference in a system of two metronomes be $\Delta \omega =0.1~\text{s}^{-1}$, and the phase difference $\psi = 0.5~\text{rad}$. At some moment the bob of one of the metronomes shifts slightly and the frequency difference becomes $0$. Find the time $t$ after which the metronomes become completely synchronized, i.e.\ their phase difference becomes less than $0.01~\text{rad}$.}{0.9}
+We need to solve the Kuramoto equation with the initial condition\[\psi(0)=0.5.\]We have\[\begin{gathered}\dot\psi=-B\sin\psi\implies\int_{0.5}^{\psi(t)}\frac{\mathrm d\psi}{\sin\psi}=\ln\bigg|\tan\frac\psi2\bigg|\Bigg|_{0.5}^{\psi(t)}=-Bt\implies\\\implies t(\psi)=\frac{\sin\psi_0}{\Delta\omega}\ln\left|\frac{\tan\frac\psi2}{\tan0.05}\right|.\end{gathered}\]
+
+\ans{\[t=\frac{\sin\psi}{\Delta\omega}\ln\left|\frac{\tan\frac\psi2}{\tan0.05}\right|\approx18.9~\text{s}\]}
+
+
+\end{document}

@@ -1,0 +1,221 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Modelling a Phase Transition}
+\end{center}
+\vspace{4pt}
+
+\noindent\textbf{Hint:} the running time of the program for this problem can be rather long for some values of the parameters. Therefore you should choose the parameters and running time so as, on the one hand, to achieve reasonable accuracy and, on the other hand, to have time to make the necessary measurements. To speed up the calculations, you may run several copies of the same program in parallel with different parameters. Uncertainties need to be estimated only in the questions where this is explicitly requested.
+
+The two-dimensional Ising model is one of the simplest models of the paramagnet--ferromagnet phase transition. The model is a square lattice with magnetic moments located at its sites. Each of these magnetic moments can point in one of two directions: up or down.
+
+The state of a magnetic moment is specified by the variable $s_i$, where the index $i$ labels the lattice site. $s_i = 1$ corresponds to a magnetic moment pointing up, and $s_i =-1$ to one pointing down.
+
+The energy of such a system is determined by the interaction of neighbouring magnetic moments. If two magnetic moments are parallel, the contribution of this pair to the energy is $-J$; if they are antiparallel, it is $+J$. Here $J$ is some constant with the dimension of energy characterizing the strength of the interaction of the magnetic moments.
+
+If the system is placed in an external magnetic field, each magnetic moment has an additional energy $h$ if it is directed against the field and $-h$ if it is directed along the field. The quantity $h = \mu B$, where $B$ is the magnetic field and $\mu$ is the magnitude of the magnetic moment. In what follows we assume $\mu = 1$ and call $h$ the magnetic field.
+
+The magnetization of the system $m$ is the mean value of the magnetic moment (in units of $\mu$):
+\[m = \frac{1}{N} \sum_i s_i = \langle s_i \rangle.\]
+The summation is over all lattice sites; $N = L^2$ is the number of sites.
+
+The magnetic susceptibility is the quantity
+\[\chi  =\left. \frac{\partial m}{\partial h}\right|_{h=0}.\]
+
+The correlation function of the magnetic moments is the mean value of the product of two magnetic moments $s_i$ and $s_j$ displaced by the vector $\vec{l}$ relative to each other (taking into account that sites on opposite edges of the lattice are identified):
+\[C(\vec{l}) =  \frac{1}{N}\sum_i s_i s_j.\]
+This quantity depends on the displacement vector and on the parameters of the system (size, temperature, magnetic field).
+
+\phimg[200pt]{figs/f1.png}
+
+We will work with a lattice of size $L\times L$. The total energy of the system is
+\[E = -J \sum_{\langle ij \rangle} s_i s_j -h \sum _i s_i,\]
+where the summation is over all pairs of neighbouring magnetic moments, and the magnetic moments on opposite edges of the lattice are considered to interact with each other (periodic boundary conditions). Owing to this, the sites on the boundary are in no way special. For example, for the lattice shown in the figure, for site 5 in the centre the neighbouring sites are 2, 4, 6, 8. For site 2 the neighbours are 1, 3, 5, 8. Finally, for site 3 the neighbours are 2, 6, 1, 9. The second term takes into account the external magnetic field $h$; the summation is over all lattice sites.
+
+\phimg[160pt]{figs/f2.png}
+
+The energy of the system is minimal when all the magnetic moments are oriented in the same way: either all up or all down. However, if the temperature of the system is non-zero, it can be in a state of higher energy. The probability that the system is in some state is proportional to
+\[P \sim e^{-E/k_BT}.\]
+In what follows we assume $k_B = 1$. We also assume $J=1$, and the temperature will be a dimensionless quantity.
+
+Although the probability of being in states of higher energy is small, there are very many such states. Therefore, at sufficiently high temperatures the system will almost certainly be in a state in which the mean magnetization is zero. At some temperature $T_c$ a ferromagnet--paramagnet phase transition occurs.
+
+Because of the huge number of states ($2^{N}$!) it is practically impossible to determine the mean values by summing over all distributions. Therefore we will use an approximate method: the Metropolis algorithm. The essence of the algorithm is as follows. We start from a random distribution of magnetic moments. Then we move over the lattice and for each magnetic moment we determine the change in energy $\Delta U$ if its direction is reversed. If $\Delta U< 0$, we flip the magnetic moment; otherwise we flip it with probability $p = \exp(- \Delta U/T)$. It can be shown that after a large number of iterations we will obtain all configurations of the magnetic moments with the correct probabilities. The results of the modelling can be used to calculate various thermodynamic quantities.
+
+\parthead{Working with the program}
+
+\noindent The Windows executable is published on GitHub: \texttt{https://github.com/pho-rs/Y21-PE2.-Ising-Model}.
+
+The program provided initializes a random distribution of magnetic moments on a square lattice of given size $L \times L$ and performs a given number of steps of the Metropolis algorithm for a given temperature and magnetic field. At each step the algorithm tries to flip $L^2$ randomly chosen magnetic moments.
+
+After the modelling is finished, the program outputs the mean value of the magnetization $m$, and also $m^2$ and $m^4$. These means are calculated as follows. After each step of the algorithm the value of the magnetization $m_a$ is calculated ($a$ is the step number). The following values are then output:
+\[m : \frac{1}{I}\sum_{a=1}^I m_a;\qquad m ^2:  \frac{1}{I}\sum_{a=1}^I m_a^2;\qquad m^4: \frac{1}{I}\sum_{a=1}^I m_a^4.\]
+
+The program also allows you to view the graph of the magnetization $m_a$ versus the step number of the algorithm and the distribution of magnetic moments at the end of the simulation.
+
+After starting, the program asks you to choose the required action. This is done by entering the corresponding digit and pressing ENTER. The meanings of the digits:
+
+1 -- Set the lattice size $L$ and initialize all the magnetic moments (each magnetic moment points up or down with probability 1/2). The values of the temperature and magnetic field are not changed! The program asks you to enter the lattice size, a natural number.
+
+2 -- Carry out the modelling. The program asks you to enter the number of steps of the algorithm and performs it for the parameters set earlier. After the modelling is finished, the program outputs its results.
+
+If the lattice has not been initialized (1), the results of the previous modelling are used as the initial values of the magnetic moments.
+
+3 -- Display the graphs obtained in the last modelling. First the distribution of magnetic moments is displayed, and then (if the corresponding picture is closed) the graph of the magnetization versus the step number.
+
+4 -- Calculate the correlation function $C(\vec{l})$ using the result of the last modelling (the final distribution of magnetic moments). The program asks you to enter in turn the components $x$ and $y$ of the displacement vector $\vec{l}$, which are integers.
+
+5 -- Set the magnetic field. The program then asks you to enter the new value of the magnetic field, a real number.
+
+6 -- Set the temperature. The program then asks you to enter the new value of the temperature, a positive real number.
+
+7 -- Show the current parameters of the system.
+
+When the program asks you to enter a certain parameter, this is done by typing the corresponding number and pressing ENTER. If the number is fractional, separate the integer part from the fractional part with a point (for example 10.5).
+
+After the current operation is completed, the program asks you to enter the number of the next action.
+
+\parthead{Part A. Observations (2 points)}
+
+\qbox{A0}{Determine the lattice size $L$, the temperature $T$ and the magnetic field $h$ set in the program as default parameters.}{0.2}
+
+\qbox{A1}{How does the running time of the program $\tau$ depend on the lattice size $L$ and on the number of repetitions of the algorithm $I$? How long did $I = 500$ steps of the algorithm take on a lattice of size $L = 1000$?}{0.4}
+
+\qbox{A2}{Observe how the distribution of magnetic moments changes with temperature. Estimate the temperature $T_c$ at which the phase transition occurs.}{0.5}
+
+\qbox{A3}{What number of steps of the algorithm $I$ is required to obtain an equilibrium distribution from the initial random distribution at $T= 1.5$, $h=0.1$? The lattice size is the default one.}{0.2}
+
+\qbox{A4}{In this problem you will have to work a lot with random quantities. To obtain reasonable answers, it is important to estimate random uncertainties correctly. As an example, consider a lattice of size $L = 5$ at temperature $T = 3.66$. How does the uncertainty in $m^2$ depend on the number of steps of the algorithm $I$? Determine $m^2$ with an uncertainty not exceeding $0.01$.}{0.7}
+
+\parthead{Part B. Measurements (8.5 points)}
+
+\noindent Because of the small size of the system, all measured quantities fluctuate strongly, especially near the phase transition point. To obtain the parameters of interest with reasonable accuracy, a correction for the finite size of the system is required. Do not use lattices larger than $L = 20$ in this section! Working with them would take too much time.
+
+\textbf{For all measurements, state the lattice size at which they were made!}
+
+The Binder parameter is the quantity
+\[U = 1- \frac{\langle m^4 \rangle}{3 \langle m^2 \rangle^2}.\]
+The coefficients are chosen so that for Gaussian fluctuations the parameter would be zero. It can be shown that if the graphs of $U$ versus temperature are plotted for different system sizes, they intersect at one point, precisely at the temperature of the phase transition.
+
+\qbox{B1}{Find the value $U_0$ of the Binder parameter as $T \to 0$ and the value $U_\infty$ as $T \to \infty$.}{0.5}
+
+\qbox{B2}{How does the mean square magnetization $m^2$ depend on temperature at $L = 10$? Plot it as a function of temperature. Choose the temperature range so that the graph contains all the characteristic features of the function.}{1.0}
+
+\qbox{B3}{Using the Binder parameter, determine as accurately as possible the temperature $T_c$ at which the phase transition occurs. Estimate the uncertainty of the value of $T_c$ found.}{4.0}
+
+\qbox{B4}{Let the system be in the paramagnetic phase (temperature above the phase transition temperature $T_c$). Investigate how the magnetic susceptibility $\chi$ depends on temperature. Propose the form of the dependence and determine its parameters.}{3.0}
+
+\parthead{Part C. Correlation functions (2.5 points)}
+
+\noindent When the distance between the magnetic moments is sufficiently large, their correlation function behaves as
+\[C(\vec{l})  \sim \frac{1}{r^a} e^{-|\vec{l}|/\xi}.\]
+Here $\xi$ is the correlation length. In principle it may depend on temperature. The exponential changes much faster than the power function, so the dependence can to good accuracy be considered purely exponential.
+
+Choose the temperature as close as possible to the phase transition temperature $T = T_c$. If you did not manage to determine the phase transition temperature in Part \textbf{B}, choose as the temperature the best estimate you managed to obtain. State explicitly the value of temperature used.
+
+\qbox{C1}{Determine the value of the correlation length for the direction along a side of the square lattice. In what range of distances is the exponential dependence applicable?}{2.5}
+
+\end{document}

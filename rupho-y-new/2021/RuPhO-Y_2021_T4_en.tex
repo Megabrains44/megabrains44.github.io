@@ -1,0 +1,232 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Adiabatic Invariant and Magnetic Mirrors}
+\end{center}
+\vspace{4pt}
+
+\noindent Consider a classical mechanical system with some parameter $\lambda$ that can change slowly with time. If the motion of the system is periodic with period $T$, the change of the parameter can be considered slow provided that
+\[T\frac{d\lambda}{dt}\ll{\lambda}.\]
+In the general case, $T$ can be understood as the characteristic time of the processes occurring in the system.
+
+An adiabatic invariant is a physical quantity that does not change under a smooth change of the parameters of the system. It can be proved that the quantity
+\[I=\frac{1}{2\pi}\oint p\,dq\]
+is an adiabatic invariant. Here $p$ is one of the projections of the momentum of the system and $q$ is the corresponding coordinate.
+
+If the periodic motion of a particle is drawn in the coordinates $p$, $q$, a closed curve is obtained. The integral in the definition of $I$ is then equal to the area bounded by this curve.
+
+\parthead{Part A. Motion between two walls (0.8 points)}
+
+\phimg[210pt]{figs/f1.png}
+
+A bead of mass $m$ can slide along a smooth horizontal rod between two vertical walls. All collisions of the bead with the walls are perfectly elastic. One wall is fixed, and the second wall moves towards the first with speed $u$ satisfying $u\ll{v}$, where $v$ is the speed of the bead. The initial distance between the walls is $L_0$, the initial speed of the bead is $v_0$.
+
+\qbox{A1}{Find the speed of the bead immediately after a collision with the moving wall.}{0.2}
+
+\qbox{A2}{Find the change in the distance between the walls during the time between two successive collisions of the bead with the moving wall. An exact formula is required.}{0.2}
+
+\qbox{A3}{Find the expression for the adiabatic invariant $I$ for this system and determine the speed of the bead at the moment when the distance between the walls has decreased to $L$.}{0.4}
+
+\parthead{Part B. Motion between a wall and a heavy particle (1.2 points)}
+
+\phimg[210pt]{figs/f2.png}
+
+This part of the problem is in fact a continuation of the previous one. The difference is that now a particle of mass $M\gg{m}$ moving with speed $u\ll{v_0}$ runs onto a light particle of mass $m$ moving with speed $v_0$. On the other side there is still a fixed wall. The initial distance between the particles was $L_0$. It is known that during the motion the maximum speed of the light particle was $kv_0$. The masses of the particles are not given!
+
+\qbox{B1}{Express the mass ratio $M/m$ in terms of $u$, $v_0$ and $k$.}{0.4}
+
+\qbox{B2}{After what time will the heavy particle stop? Express the answer in terms of $L_0$, $v_0$, $u$ and $k$.}{0.8}
+
+\parthead{Part C. A model of an ion (1.5 points)}
+
+\phimg[200pt]{figs/f3.png}
+
+In this part a simplified model of the ion ${H_2}^+$ is considered. Two particles of mass $M$ and a particle of mass $m\ll{M}$ located between them can move along a smooth horizontal rod. The light particle is attracted to each heavy one by a constant force $F$. At the moment when the distance between the heavy particles was $L_0$, the speed of the light particle in the centre-of-mass frame of the two heavy particles is $v_0$. You are asked to study the equilibrium position of this system and also to find the frequency of its small oscillations about it. Denote the distance between the heavy particles by $x$.
+
+\qbox{C1}{Obtain the expression for the kinetic energy of the system. Express the answer in terms of $M$, $m$, $x$, $\dot{x}$, $v_0$ and $L_0$.}{0.4}
+
+\qbox{C2}{Obtain the expression for the potential energy of the system. Express the answer in terms of $F$ and $x$.}{0.2}
+
+\qbox{C3}{At what value of $x$ is the system in equilibrium? Express the answer in terms of $M$, $m$, $v_0$, $L_0$ and $F$.}{0.5}
+
+\qbox{C4}{Find the angular frequency of small oscillations of the system about the equilibrium position. Express the answer in terms of $M$, $m$, $v_0$, $L_0$ and $F$.}{0.4}
+
+\parthead{Part D. Motion inside an ellipse (2.2 points)}
+
+\phimg[230pt]{figs/f4.png}
+
+A small puck can move freely on a smooth horizontal surface bounded by vertical walls. The walls bound a part of the surface in the shape of an ellipse with semi-major and semi-minor axes $a$ and $b$ respectively. At the position with coordinates $(r;0)$ the puck was given a velocity whose components are $v_x=v_0\sin\alpha$, $v_y=v_0\cos\alpha$, where $r\ll{a,b}$ and $\alpha\ll{1}$. You are required to describe the motion of the puck to first order in these small parameters.
+
+\qbox{D1}{It can be shown that, in the approximation considered, the square of the component $v_x$ of the velocity of the puck depends on the coordinate $x$ as $v^2_x=A+Bx+Cx^2$. Express $A$, $B$ and $C$ in terms of $v_0$, $\alpha$, $a$, $b$ and $r$.}{1.0}
+
+\qbox{D2}{Find the maximum value of the coordinate $x$ of the puck during its motion. Express the answer in terms of $v_0$, $\alpha$, $a$, $b$ and $r$.}{0.6}
+
+\qbox{D3}{After what time after the launch will the puck first be at the point with coordinate $x=0$? What condition must the ratio $a/b$ satisfy for the result obtained to be applicable?}{0.6}
+
+\parthead{Part E. A simple pendulum on an inclined plane (1.3 points)}
+
+\noindent A simple pendulum is attached to a smooth inclined plane and performs small oscillations about the position of stable equilibrium. In this part of the problem you are asked to study how the amplitude of oscillation of the pendulum changes when the angle of inclination of the plane and the length of the pendulum change. At the initial moment the amplitude of oscillation (the angle of deflection of the pendulum from the equilibrium position is measured) is $\varphi_0 \ll 1$, the length of the pendulum is $L_0$, and the angle of inclination of the plane is $\alpha_0$.
+
+\qbox{E1}{Find the adiabatic invariant $I$ for a harmonic oscillator of mass $m$ oscillating with angular frequency $\omega_0$ and amplitude $A$.}{0.5}
+
+\qbox{E2}{Suppose that, at a constant angle of inclination, the length of the pendulum was increased adiabatically slowly to $L$. Find the new amplitude of oscillation of the pendulum $\varphi$. Express the answer in terms of $\varphi_0$, $\alpha_0$, $L_0$ and $L$.}{0.4}
+
+\qbox{E3}{Suppose that, at a constant length of the pendulum, the angle of inclination was increased adiabatically slowly to $\alpha$. Find the new amplitude of oscillation $\varphi$. Express the answer in terms of $\varphi_0$, $\alpha_0$, $\alpha$ and $L_0$.}{0.4}
+
+\parthead{Part F. Larmor precession in a slowly varying magnetic field (2.5 points)}
+
+\noindent Consider a ring of mass $M$ uniformly charged along its perimeter with charge $q$, placed in a uniform magnetic field with induction $\vec{B_0}$. The ring was spun about its axis to an angular velocity $\vec{\omega}$ and released. The angle between the magnetic induction vector and the angular velocity of rotation of the ring at the initial moment is ${\alpha_0}$.
+
+\textit{Note:} the magnetic moment of a system of charges can be calculated by the formula
+\[\vec{m}=\int\frac{[\vec{r}\times\vec{v}]}{2}\,dq\]
+
+\qbox{F1}{Express the magnetic moment vector of the ring $\vec{m}$ in terms of $q$, $M$ and its angular momentum vector about the centre $\vec{L}$.}{0.2}
+
+\qbox{F2}{Show that the magnitude of the angular momentum $L$ remains constant.}{0.2}
+
+\qbox{F3}{Show that the axis of the ring precesses and find the angular velocity vector $\vec{\Omega}$ of this precession. Express the answer in terms of $q$, $M$ and $\vec{B_0}$. Assume that $\Omega\ll{\omega}$.}{0.7}
+
+\qbox{F4}{The magnetic field begins to be decreased adiabatically slowly at the rate $\dot{B}$. Find the torque (magnitude and direction) acting on the ring from the induced (eddy) electric field. In this and the next question assume that $\alpha_0=\pi/2$.}{0.7}
+
+\qbox{F5}{The magnetic field has decreased to $\vec{B_1}$. Find the angle between the axis of rotation and the direction of the magnetic field. The change in the angle can be considered small.}{0.7}
+
+\parthead{Part G. Motion in a non-uniform magnetic field (3.0 points)}
+
+\noindent One of the methods of confining particles in a magnetic trap in the longitudinal (along the field) direction is the use of magnetic plugs, or magnetic mirrors: regions in which the magnetic field strength increases strongly (but smoothly). Such regions can reflect charged particles arriving at them along the field lines. When a charged particle moves in a ``mirror'' magnetic trap, the radius of its trajectory decreases as it advances into the region of strong field. In the last two parts we will study motion in such fields.
+
+For magnetic mirrors we define the mirror ratio $r_m$:
+\[r_m=\frac{B_{max}}{B_{min}}\]
+
+In all questions assume that the particle trajectories are slowly varying helices with a small pitch angle whose guiding centres coincide with the magnetic field lines. We also introduce the velocity components $v_{||}$ and $v_\perp$ ($v_{||}\ll v_{\perp}$), denoting the components of the particle velocity directed along and perpendicular to the magnetic field respectively.
+
+\qbox{G1}{Consider first planar motion in a uniform magnetic field with induction $B_0$. Let its time derivative be $\dot{B}$, the change occurring adiabatically slowly. The initial speed of the particle is $v_0$, its mass $M$ and its charge $q$. Express the tangential acceleration of the particle $\dot{{v_\perp}}$ in terms of $M$, $q$, $v_0$, $B_0$ and $\dot{B}$.}{0.2}
+
+\qbox{G2}{Let the magnetic field slowly change its magnitude to $B$. Express the speed of the particle $v_\perp$ in terms of $v_0$, $B_0$ and $B$.}{0.5}
+
+Let us pass to a non-uniform magnetic field. Since the guiding centre of the electron trajectory moves along a field line, we shall assume that the magnetic field changes only in this direction.
+
+\qbox{G3}{Let the pitch angle of the helix be $\alpha$ and small. Show that the time-averaged force acting on the charge in the direction of the magnetic field is equivalent to the interaction of a magnetic dipole with a non-uniform field. Find the magnitude of the force $F_{||}$. Express the answer in terms of $m$, $v$, $q$, $B_z$ and $\frac{dB_z}{dz}$, where the $z$ axis is directed along the magnetic field.\newline
+\textit{Hint:} we have already mentioned that any charged particles possess a magnetic moment. It is therefore sufficient for you to consider a loop with constant current moving in a non-uniform magnetic field.}{1.0}
+
+\qbox{G4}{Using the results of the previous questions, determine the dependence of the angle $\alpha$ on the magnitude of the magnetic field $B$. Express the answer in terms of $\alpha_0$, $B_0$ and $B$.}{0.7}
+
+\qbox{G5}{Express the maximum possible value of the angle $\alpha$ in terms of $r_m$.}{0.6}
+
+\parthead{Part H. A device for realizing a magnetic mirror (2.5 points)}
+
+\phimg[240pt]{figs/f5.png}
+
+We have studied motion in non-uniform magnetic fields and are ready to proceed to the problem of magnetic mirrors. The scheme used to realize them is shown in the figure. It consists of two coaxial loops of the same radius $R$ whose centres are at a distance $2H\gg{R}$ from each other. Currents of the same magnitude $I$ flow through the loops in the same direction. The loops are placed in a region of a large uniform magnetic field with induction $B_0$ directed along their axes. The aim of this problem is to study the field lines of such a system and, as a consequence, to describe the trajectory of the guiding centre of the electron orbits.
+
+\qbox{H1}{Obtain an exact formula for the dependence of the magnetic induction on the coordinate $x$. The origin is midway between the loops, and the $x$ axis is directed along the magnetic field. Also find, taking into account the smallness of some parameters, the maximum and minimum values of the total magnetic induction on the axis of the loops.}{0.4}
+
+\qbox{H2}{Find the mirror ratio $r_m$ for this system. Here and in what follows take into account that $H\gg{R}$.}{0.6}
+
+\qbox{H3}{Sketch qualitatively the field line passing through the plane of a ring at a small distance $R_0\ll{R}$ from its axis in the coordinates $r'(x)$, where $r'$ is the distance to the symmetry axis of the system. Find the maximum value of $r'$ and express the answer in the form $r' \approx  A + B (r-1)$.}{1.0}
+
+\qbox{H4}{Find the maximum value of the angle $\alpha$ during the motion if the reflections from the magnetic mirrors occur in the plane of the rings. Assume that the turning points of the particle are sufficiently close to the centres of the rings. Take into account the smallness of $r_m$.}{0.5}
+
+\end{document}

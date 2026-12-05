@@ -1,0 +1,382 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Motion of a Particle in Electric Fields}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Motion in a non-uniform field of constant direction (3.9 points)}
+\qbox{A1}{Find the dependence of the projection of the electric field $E_y(y)$ on the coordinate $y$, where $y\in(0,b]$. Express the answer in terms of $v_0, a, b, q, m$.}{2.4}
+By Newton's second law, the projection of the electric field on the $Oy$ axis is related to the projection of the acceleration of the particle:
+
+\[qE_y=ma_y.\]
+
+Since the electric field depends only on $y$ and is directed along the $Oy$ axis, the law of motion of the particle along the $Oy$ axis does not depend on how it moves along the $Ox$ axis.
+
+Therefore we can reduce the speed of motion along the $Ox$ axis by a factor of $\frac{a}{b}$; then instead of an ellipse the particle moves along a circle of radius $b$.
+
+The angle $\varphi$ between the $y$ axis and the radius vector of the particle can be found from the relation
+
+\[\cos \varphi=\frac{y}{b}.\]
+
+The total speed of the particle is then
+
+\[v=\frac{v_0{b}}{a\cos \varphi}\]
+
+The normal acceleration of the particle is
+
+\[a_n=\frac{v^2}{b}\]
+
+The total acceleration of the particle is directed opposite to the $y$ axis and equals
+
+\[a_y=-\frac{a_n}{\cos \varphi} =-\frac{{v_0}^2b^4}{a^2y^3}.\]
+
+Then the electric field is
+
+\ans{\[E_y=-\frac{m{v_0}^2b^4}{qa^2y^3}\]}
+
+The same answer can be obtained by writing the explicit time dependence of the coordinate $y$ of the particle. Since no forces act on the particle along the $Ox$ axis, $x = v_0 t$ and
+
+\[y = b \sqrt{1- \frac{v_0^2 t^2}{a^2}}.\]
+
+Differentiating this expression twice with respect to time, we find the acceleration
+
+\[a_y = - \frac{bv_0^2}{a^2} \left(1- \frac{v_0^2 t^2}{a^2} \right)^{-3/2}.\]
+
+Then the electric field is
+
+\[E_y = \frac{m a_y}{q} = -\frac{m{v_0}^2b^4}{qa^2y^3}.\]
+
+\qbox{A2}{From the same initial point, in the same electric field, an identical particle is released with zero initial velocity. Determine its speed $v_1$ when the particle has travelled the distance $s=b/41$. Express the answer in terms of $v_0,a,b$.}{1.2}
+As noted earlier, the motion along the $x$ axis does not affect the motion along the $y$ axis, so we solve this problem as in the previous question. The magnitude of the projection of the velocity of the particle $|v_y|$ is the answer to the question:
+
+\[|v_y|=\frac{v_0{b}\tan(\varphi)}{a}=\frac{v_0{b}}{a}\sqrt{\frac{b^2}{y^2}-1}\]
+
+where
+
+\[y=b-s\]
+
+We obtain
+
+\ans{\[v=\frac{9v_0{b}}{40a}.\]}
+
+Alternatively, one can use the law of conservation of energy. The electric field corresponds to the potential
+
+\[\varphi  = - \int dy \, E_y =\int dy \,  \frac{m v_0^2 b^4}{qa^2 y^3} = - \frac{m v_0^2 b^4}{2qa^2y^2}\]
+
+Then the speed can be found from the law of conservation of energy
+
+\[\frac{mv^2}{2} = q (\varphi(b) - \varphi(b-s)),\]
+
+whence
+
+\[v =\frac{v_0 b}{a} \sqrt{\frac{b^2}{(b-s)^2}-1} = \frac{9 v_0 b}{40 a}.\]
+
+Note also that the displacement $s \ll b$, so the motion can approximately be considered uniformly accelerated.
+
+The acceleration is $a_y \approx q E_y(b)/m = - v_0^2 b/ a^2$.
+
+Then the speed can be estimated as
+
+\[v  = \sqrt{2|a_y|s}  = \sqrt{\frac{2}{41}} \frac{v_0 b}{a} .\]
+
+This expression differs from the exact one by a few per cent.
+
+\qbox{A3}{Find the time of motion $\tau$ for the previous question. Express the answer in terms of the quantities given in A1.}{0.3}
+We find the time to reach the angle $\varphi$:
+
+\[x=b\sin(\varphi)=\frac{v_0{b}t}{a}\]
+
+Thus
+
+\[y=b\cos(\varphi)=b\sqrt{1-\left(\frac{v_0{t}}{a}\right)^2}\]
+
+Whence
+
+\[t=\frac{a}{v_0}\sqrt{1-\left(\frac{y}{b}\right)^2}\]
+
+Finally
+
+\ans{\[t=\frac{9a}{41v_0}.\]}
+
+Alternatively, the time can be obtained by integrating the expression for the speed:
+
+\[t = \int_0^s \frac{ds}{v(s)} =  \frac{a}{b v_0} \int_0^s \frac{ds \, (b-s)}{\sqrt{b^2 - (b-s)^2}}.\]
+
+The integral is elementary:
+
+\[t = \frac{a}{b v_0} \sqrt{b^2 - (b-s)^2} = \frac{9 a}{41 v_0}\]
+
+If the motion is considered uniformly accelerated, the time is
+
+\[t \approx \sqrt{\frac{2}{41}} \frac{a}{v_0}.\]
+
+This answer differs from the exact one by a few per cent.
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Charge distribution (2.1 points)}
+\qbox{B1}{For convenience, we shall use the following notation from now on. Let $E_y(b)=E_0$. Write down how $E_y(y)$ from A1 is expressed in terms of $E_0, b, y$.}{0.1}
+\ans{\[E(y)=\frac{E_0{b}^3}{y^3}\]}
+
+\qbox{B2}{Find $\sigma_1$, $\sigma_2$, $\rho(y)$. Express the answer in terms of $E_0$, $b$, $y$ and fundamental constants.}{2.0}
+From Gauss's theorem we obtain
+
+\[\frac{dE_y}{dy}=\frac{\rho}{\epsilon_0}\]
+
+Whence
+
+\[\rho=-3\frac{E_0{b}^3\epsilon_0}{y^4}\]
+
+Also from the theorem at $y=y_1$
+
+\[E(y_1)=\frac{{\sigma}_1}{{\epsilon}_0}\]
+
+Whence
+
+\[\sigma_1=10^{6}E_0\epsilon_0\]
+
+For $y=y_2$
+
+\[E(y_2)=-\frac{\sigma_2}{\epsilon_0}\]
+
+Whence
+
+\[\sigma_2=-\frac{E_0\epsilon_0}{8}\]
+
+In total
+
+\ans{\[\rho=-3\frac{E_0{b}^3\epsilon_0}{y^4}, \quad \sigma_1=10^{6}E_0\epsilon_0, \quad \sigma_2=-\frac{E_0\epsilon_0}{8}.\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Equipotential surfaces of a charged segment (4 points)}
+\qbox{C1}{Find the points lying on the lines $x=0$ and $y=0$ at which the potential equals $\varphi_0$.}{0.6}
+We find the points lying on the line $y=0$.
+
+For definiteness let $x>0$; the second point has the same coordinate in magnitude but of opposite sign:
+
+\[\varphi_0=k\rho\int\limits_{x-L}^{x+L}\frac{dr}{r}=k\rho\ln\left(\frac{x+L}{x-L}\right)\]
+
+whence
+
+\[x=\pm L/\tanh\left(\frac{\varphi_0}{2k\rho}\right)\]
+
+We find the points lying on the line $x=0$. Again, for definiteness let $y>0$:
+
+\[\varphi_0=k\rho\int\limits_{-L}^{+L}\frac{dx}{\sqrt{x^2+y^2}}\]
+
+Let $x=y\tan\alpha$. Then
+
+\[\varphi_0=k\rho\int\limits_{-\arctan(\frac{L}{y})}^{\arctan(\frac{L}{y})}\frac{d\alpha}{\cos(\alpha)}=k{\rho}\ln\left(\frac{L+\sqrt{y^2+L^2}}{\sqrt{L^2+y^2}-L}\right)\]
+
+whence
+
+\[y=\pm L/\sinh\left(\frac{\varphi_0}{2k\rho}\right)\]
+
+\ans{\[x=\pm L/\tanh\left(\frac{\varphi_0}{2k\rho}\right), \quad y=\pm L/\sinh\left(\frac{\varphi_0}{2k\rho}\right).\]}
+
+\qbox{C2}{Prove that the curve $y(x)$ at every point of which the potential equals $\varphi_0$ is an ellipse. Find the equation of this ellipse in the coordinates $y(x)$, and also its semi-major and semi-minor axes $a$ and $b$ respectively.}{2.0}
+At each point of space the electric field is perpendicular to the equipotential surface passing through that point. We find the direction of the electric field at some point $M$ of space.
+
+Let $MH = y$ be the perpendicular dropped from the point $M$ to the line containing the segment. Consider a small element of the rod of length $dl$; the angle between $MH$ and the line joining $M$ and $dl$ is $\alpha$. Then the distance from $M$ to $dl$ is $y/\cos^2\alpha$, and it creates an electric field of magnitude
+
+\[dE=\frac{k{\rho}dl\cos^2(\alpha)}{y^2}\]
+
+On the other hand,
+
+\[dl=yd\tan \alpha=\frac{yd\alpha}{\cos^2\alpha}\]
+
+and this field can be expressed as
+
+\[dE=\frac{k{\rho}d\alpha}{y}\]
+
+Hence the field of the segment coincides with the field of the arc of a circle of radius $y$ centred at $M$, bounded by the lines joining $M$ with the ends $A$ and $B$ of the rod. Therefore the electric field of the rod is directed along the bisector of the angle $AMB$.
+
+The tangent to the curve $y(x)$ is perpendicular to the bisector of the angle $AMB$, from which it follows that $AM+MB=\text{const}$ (indeed, for an infinitesimal displacement perpendicular to the bisector, the changes in the lengths of the segments $AM$ and $MB$ are equal in magnitude and opposite in sign), i.e.\ the equipotential curve is an ellipse with foci at the ends of the rod.
+
+Let $a$ be the semi-major axis of this ellipse. Then the eccentricity is
+
+\[e=\frac{L}{a}\]
+
+We obtain the relation between the eccentricity of the ellipse and the potential $\varphi_0$. For this it suffices to find the potential at a point $M$ such that $A$, $B$ and $M$ lie on one straight line.
+
+\[\varphi_0=\int\limits_{a-L}^{a+L}\frac{k{\rho}dx}{x}=k{\rho}\ln\left(\frac{a+L}{a-L}\right)\]
+
+Whence
+
+\[e=\tanh\left(\frac{\varphi_0}{2k\rho}\right)\]
+
+We find the semi-minor axis of the ellipse:
+
+\[b=L\sqrt{\frac{1}{e^2}-1}=\frac{L}{\sinh\left(\frac{\varphi_0}{2k\rho}\right)}\]
+
+And finally the equation of the ellipse is
+
+\[\left(\frac{x\tanh\left(\frac{\varphi_0}{2k\rho}\right)}{L}\right)^2+\left(\frac{y\sinh\left(\frac{\varphi_0}{2k\rho}\right)}{L}\right)^2=1\]
+
+Hence its semi-axes are
+
+\ans{\[a = L/\tanh\left(\frac{\varphi_0}{2k\rho}\right), \quad b = L/ \sinh\left(\frac{\varphi_0}{2k\rho}\right).\]}
+
+\qbox{C3}{Find the radius of curvature $R$ of this ellipse at the point with coordinate $x$. Express the answer in terms of $x$, $a$ and $b$.\newline
+\textit{Note:} if a function $y=f(x)$ is given, its radius of curvature at a given point can be calculated by the formula
+\[R=\frac{\left(1+{y'}^2\right)^\frac{3}{2}}{|y''|}.\]}{0.4}
+Differentiating the equation of the ellipse, we obtain
+
+\[y'=-\frac{b^2x}{a^2y}\]
+
+\[{y'}^2=\frac{b^4x^2}{a^4y^2}\]
+
+\[y''=\frac{1}{2}\frac{d{y'}^2}{dy}=-\left(\frac{b^4x^2}{a^4y^3}-\frac{b^4x}{a^4y^2y'}\right)=-\frac{b^2}{a^2y}\left(1+\frac{b^2x^2}{a^2y^2}\right)=-\frac{b^4}
+ {a^2y^3}\]
+
+Whence
+
+\ans{\[R=\frac{1}{a^4 b}\left(a^4-(a^2-b^2)x^2\right)^{\frac{3}{2}}\]}
+
+\qbox{C4}{Find the force of interaction between the particle and the wire at the points where the wire crosses the line $x=0$. Express the answer in terms of $m,q,{v_0},L,\rho,\varphi$ and physical constants.}{0.5}
+From Newton's second law
+
+\[\frac{m{v_0}^2}{R}+F=N\]
+
+where $F = qE$ is the force of electrostatic interaction between the particle and the rod.
+
+At $x = 0$ the radius of curvature is
+
+\[R=\frac{b^2}{a},\]
+
+the electric field is directed along the $Oy$ axis and equals (taking $y=b$)
+
+\[E =  \int_{-L}^{L}dx\, \frac{k \rho }{x^2+b^2}\cdot \frac{b}{\sqrt{x^2+b^2}}  = \frac{2 k \rho L }{b\sqrt{x^2+b^2 }}\]
+
+The integral can be evaluated with the substitution $x = b \tan \theta$.
+
+Finally, for the force we obtain
+
+\[N=\frac{m{v_0}^2{b}}{a^2}+\frac{2kqL\rho}{b\sqrt{b^2+L^2}}.\]
+
+We substitute the expressions for the semi-axes:
+
+\ans{\[N=\frac{mv_0^2}{L} \frac{\sinh\frac{\varphi_0}{2k\rho}}{\cosh^2 \frac{\varphi_0}{2k\rho}} + \frac{2kq\rho}{L} \sinh \frac{\varphi_0}{2k\rho}
+ \tanh \frac{\varphi_0}{2k\rho}.\]}
+
+\qbox{C5}{Find the force of interaction between the particle and the wire at the points where the wire crosses the line $y=0$. Express the answer in terms of $m,q,{v_0},L,\rho,\varphi$ and physical constants.}{0.5}
+As in the previous question, at $y = 0$ we have $x = a$ and the radius of curvature
+
+\[R=\frac{a^2}{b} \text{  for  }{x=0}\]
+
+The electric field at this point is
+
+\[E=k{\rho}\int\limits_{a-L}^{a+L}\frac{dr}{r^2}=k\rho\left(\frac{1}{a-L}-\frac{1}{a+L}\right) = \frac{2 k \rho L}{a^2- L^2}.\]
+
+Then the force is
+
+\[N = qE +mv^2/R = N=\frac{m{v_0}^2{a}}{b^2}+ \frac{2 k q \rho L}{a^2- L^2}\] and finally
+
+\ans{\[N=\frac{mv_0^2}{L} \sinh\frac{\varphi_0}{2k\rho}\cosh \frac{\varphi_0}{2k\rho}+ \frac{2kq\rho}{L} \sinh^2 \frac{\varphi_0}{2k\rho}.\]}
+
+
+\end{document}

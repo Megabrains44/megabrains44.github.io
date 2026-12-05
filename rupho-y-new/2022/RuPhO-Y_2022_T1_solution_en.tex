@@ -1,0 +1,183 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Cell Membranes}
+\end{center}
+\vspace{13.4pt}
+
+
+\qbox{A1}{Write down the differential equation that the potential $\varphi$ of the electric field must satisfy.\newline
+\textbf{Hint:} according to the Boltzmann distribution, the concentration $n$ of particles with energy $E$ is proportional to $\exp\left(-\frac{E}{kT}\right)$, where $T$ is the absolute temperature of the medium.}{1.0}
+Consider a region of the solution outside the membrane of unit area enclosed between the coordinates $x$ and $x+\mathrm dx$. For it, by Gauss's theorem,\[E(x+\mathrm dx)-E(x)=\frac1{\varepsilon\varepsilon_0}en(x)\mathrm dx.\]Since\[E(x)=-\frac{\mathrm d\varphi}{\mathrm dx},\]we obtain\[\frac{\mathrm d^2\varphi}{\mathrm dx^2}=-\frac e{\varepsilon\varepsilon_0}n(x).\]The potential energy of a positive ion in this field is $e\varphi(x)$, so from the Boltzmann distribution we obtain for the concentration of ions\[n(x)=n_0e^{-\frac{e\varphi(x)}{kT}}.\] Finally,\[\frac{\mathrm d^2\varphi}{\mathrm dx^2}=-\frac{en_0}{\varepsilon\varepsilon_0}\exp\left(-\frac{e\varphi}{kT}\right).\]
+
+\ans{\[\frac{\mathrm d^2\varphi}{\mathrm dx^2}=-\frac{en_0}{\varepsilon\varepsilon_0}\exp\left(-\frac{e\varphi}{kT}\right)\]}
+
+\qbox{A2}{Write down the boundary conditions satisfied by the potential $\varphi$ at the surface of the membrane, i.e.\ find $\varphi(0)$, $\frac{d\varphi}{dx}(0)$.}{0.3}
+By the condition, $\varphi(0)=0$. Since the cell membrane is a uniformly charged sphere, the field outside it near its surface is\[E(0)=\frac{-\sigma}{\varepsilon\varepsilon_0},\]whence\[\frac{\mathrm d\varphi}{\mathrm dx}(0)=-E(0)=\frac\sigma{\varepsilon\varepsilon_0}.\]
+
+\ans{\[\varphi(0)=0,\quad\frac{\mathrm d\varphi}{\mathrm dx}(0)=\frac\sigma{\varepsilon\varepsilon_0}\]}
+
+\qbox{A3}{Determine $n_0$, $A_1$ and $B_1$. Express $\varphi(x)$ and $n(x)$ (the concentration of positive ions at the point $x$) in terms of $\sigma$, $\varepsilon$, $\varepsilon_0$, $T$, $e$ and $k$.}{0.8}
+We substitute the function $\varphi(x)=A_1\ln(1+B_1x)$ into the equation obtained in \textbf{A1}:\[-\frac{A_1B_1^2}{(1+B_1x)^2}=-\frac{en_0}{\varepsilon\varepsilon_0}(1+B_1x)^{-\frac{eA_1}{kT}}\]From this we obtain\[A_1=\frac{2kT}e,\quad B_1=\sqrt{\frac{n_0e^2}{2\varepsilon\varepsilon_0kT}}.\]Substituting $\varphi(x)=A_1\ln(1+B_1x)$ with the $A_1$ and $B_1$ found into the equation $\frac{\mathrm d\varphi}{\mathrm dx}(0)=\frac\sigma{\varepsilon\varepsilon_0}$ obtained in question \textbf{A2}, we have\[A_1B_1=\frac{\sigma}{\varepsilon\varepsilon_0},\]from which we directly obtain\[B_1=\frac{\sigma e}{2\varepsilon\varepsilon_0kT},\quad n_0=\frac{\sigma^2}{2\varepsilon\varepsilon_0kT}.\]Then the expression for the potential takes the form\[\varphi(x)=\frac{2kT}e\ln\left(1+\frac{\sigma ex}{2\varepsilon\varepsilon_0kT}\right).\]From the equation\[n(x)=n_0e^{-\frac{e\varphi(x)}{kT}}\]we finally obtain\[n(x)=\frac{\sigma^2}{2\varepsilon\varepsilon_0kT}\frac1{\left(1+\frac{\sigma ex}{2\varepsilon\varepsilon_0kT}\right)^2}.\]
+
+\ans{\[\begin{gathered}A_1=\frac{2kT}e,\quad B_1=\frac{\sigma e}{2\varepsilon\varepsilon_0kT},\quad n_0=\frac{\sigma^2}{2\varepsilon\varepsilon_0kT},\\\varphi(x)=\frac{2kT}e\ln\left(1+\frac{\sigma ex}{2\varepsilon\varepsilon_0kT}\right),\\n(x)=\frac{\sigma^2}{2\varepsilon\varepsilon_0kT}\frac1{\left(1+\frac{\sigma ex}{2\varepsilon\varepsilon_0kT}\right)^2}\end{gathered}\]}
+
+\qbox{A4}{Show that the $n(x)$ obtained guarantees the electrical neutrality of the system.}{0.4}
+\ans{Indeed, the charge of the positive ions per unit area of the membrane is:
+
+\[e\int_0^{+\infty}n(x)\mathrm{~d}x=\frac{\sigma^2e}{2\varepsilon\varepsilon_0kT}\int_0^{+\infty}\frac1{\left(1+\frac{\sigma ex}{2\varepsilon\varepsilon_0kT}\right)^2}\mathrm{~d}x=\sigma\int_0^{+\infty}\frac1{(1+y)^2}\mathrm{~d}y=\sigma\]}
+
+\qbox{A5}{Per unit area of the membrane, find the energy of the electric field $U_f$ and the sum of the potential energies of the positive ions $U_e$ in this field.}{1.5}
+The energy density of the electric field is\[u_f=\frac12\varepsilon\varepsilon_0E^2=\frac12\varepsilon\varepsilon_0\left(\frac{\mathrm d\varphi}{\mathrm dx}\right)^2.\]From the formulas obtained in the previous questions we have\[\frac{\mathrm d\varphi}{\mathrm dx}=\frac{2kT}e\frac{\frac{\sigma e}{2\varepsilon\varepsilon_0kT}}{1+\frac{\sigma e}{2\varepsilon\varepsilon_0kT}x}.\]From this we find the energy of the field:\[\begin{gathered}U_f=\frac12\varepsilon\varepsilon_0\int_0^{\infty}\left(\frac{\mathrm d\varphi}{\mathrm dx}\right)^2\mathrm dx=\frac{\sigma kT}e\int_0^{\infty}\frac{\frac{\sigma e}{2\varepsilon\varepsilon_0kT}}{\left[1+\frac{\sigma e}{2\varepsilon\varepsilon_0kT}x\right]^{2}}\mathrm dx=\\=\frac{\sigma kT}e\int_0^{\infty}\frac1{(1+y)^2}\mathrm dy=\frac{\sigma kT}e.\end{gathered}\]The sum of the potential energies of the positive ions in this field is\[\begin{gathered}U_e=\int_{0}^{\infty} e n(x) \varphi(x) \mathrm{d} x=\frac{\sigma^2}{2\varepsilon\varepsilon_0kT}2kT\int_0^{\infty}\frac{\ln\left(1+\frac{\sigma e}{2\varepsilon\varepsilon_0kT}x\right)}{\left(1+\frac{\sigma e}{2\varepsilon\varepsilon_0kT} x\right)^2}\mathrm dx=\\=\frac{2\sigma kT}e\int_0^{\infty}\frac{\ln(1+y)}{(1+y)^2}\mathrm dy=-\frac{2\sigma kT}e\int_0^{\infty}\ln(1+y)\mathrm d\frac1{1+y}=\\=\frac{2\sigma kT}e\int_0^{\infty}\frac1{(1+y)^2}\mathrm dy=\frac{2\sigma kT}e.\end{gathered}\]
+
+\ans{\[\begin{gathered}U_f=\frac{\sigma kT}e,\quad U_e=\frac{2\sigma kT}e\end{gathered}\]}
+
+
+\qbox{B1}{Determine $A_2$ and $B_2$. Express the answer in terms of $T$, $\varepsilon$, $\varepsilon_0$, $e$, $k$ and $n_0$.}{0.8}
+As in \textbf{A1}, the potential satisfies the differential equation\[\frac{\mathrm d^2\varphi}{\mathrm dx^2}=-\frac{en_0}{\varepsilon\varepsilon_0}\exp\left(-\frac{e\varphi}{kT}\right)\quad\Big[-D < x < D,\ \varphi(0)=0\Big].\]Substituting the function $\varphi(x)=A_2\ln[\cos(B_2x)]$ into it, we have\[\frac{A_2B_2^2}{\cos^2(Bx)}=\frac{en_0}{\varepsilon\varepsilon_0}\big[\cos(Bx)\big]^{-\frac{eA}{kT}}.\]From this we immediately obtain\[A_2=\frac{2kT}e,\quad B_2=\sqrt{\frac{n_0e^2}{2\varepsilon\varepsilon_0kT}}.\]
+
+\ans{\[A_2=\frac{2kT}e,\quad B_2=\sqrt{\frac{n_0e^2}{2\varepsilon\varepsilon_0kT}}\]}
+
+\qbox{B2}{Introduce the quantity $\theta = B_2 D$.\newline
+From the boundary conditions at the surface of the membrane, obtain an equation relating $\theta$ and $e$, $\sigma$, $D$, $\varepsilon$, $\varepsilon_0$, $k$ and $T$.}{0.5}
+As in \textbf{A2}, the boundary condition has the form\[\frac{\mathrm d\varphi}{\mathrm dx}(-D)=\frac{\sigma}{\varepsilon\varepsilon_0}.\]For the function $\varphi(x)=A_2\ln[\cos(B_2x)]$ we have\[\frac{\mathrm d\varphi}{\mathrm dx}=-A_2B_2\tan(B_2x),\]whence\[A_2B_2\tan(B_2D)=\frac{\sigma}{\varepsilon\varepsilon_0}.\]Substituting the expression for $A_2$ from \textbf{B1}, we obtain\[B_2D\tan(B_2D)=\frac{\sigma eD}{2\varepsilon\varepsilon_0kT},\]which can be rewritten in terms of $\theta\equiv B_2D$ as\[\theta\tan\theta=\frac{\sigma eD}{2\varepsilon\varepsilon_0kT}\quad\Big[0 < \theta < \frac\pi2\Big].\]
+
+\ans{\[\theta\tan\theta=\frac{e\sigma D}{2\varepsilon\varepsilon_0kT}\quad\Big[0 < \theta < \frac\pi2\Big]\]}
+
+\qbox{B3}{Express $n_0$ in terms of $D$, $\sigma$, $\varepsilon$, $\varepsilon_0$, $T$, $e$, $k$ and $\theta$.}{0.4}
+Since $B_2=\frac\theta D$,\[n_0=\frac{2\varepsilon\varepsilon_0kT}{e^2}B_2^2=\frac{2\varepsilon\varepsilon_0kT\theta^2}{e^2D^2}.\]
+
+\ans{\[n_0=\frac{2\varepsilon\varepsilon_0kT\theta^2}{e^2D^2}\]}
+
+\qbox{B4}{Find the difference $\Delta n \equiv n(\pm D) - n_0$ between the concentrations of positive ions at the surface of the two membranes and midway between them. Express the answer in terms of $\sigma$, $\varepsilon$, $T$ and $k$.}{0.5}
+Substituting the function $\varphi(x)=A_2\ln[\cos(B_2x)]$ into the Boltzmann distribution, we obtain the concentration in the following form:\[n(x)=n_0e^{-\frac{e\varphi(x)}{kT}}=n_0[\cos(B_2x)]^{-\frac{eA_2}{kT}}=n_0\frac1{\cos^2B_2x},\]whence\[n(\pm D)=n_0\frac1{\cos^2(B_2D)}=n_0\left(1+\tan^2B_2D\right)=n_0+n_0\tan^2\theta.\]Note that\[n_0\tan^2\theta=\frac{2\varepsilon\varepsilon_0kT}{D^2e^2}\Big(\theta\tan\theta\Big)^2=\frac{2\varepsilon\varepsilon_0kT}{D^2e^2}\left(\frac{\sigma eD}{2\varepsilon\varepsilon_0kT}\right)^2=\frac{\sigma^2}{2\varepsilon\varepsilon_0kT}.\]Thus,\[\Delta n=n(\pm D)-n_0=\frac{\sigma^2}{2\varepsilon\varepsilon_0kT}.\]
+
+\ans{\[\Delta n=\frac{\sigma^2}{2\varepsilon\varepsilon_0kT}\]}
+
+\qbox{B5}{Show that the $n(x)$ obtained guarantees the electrical neutrality of the system.}{0.5}
+\ans{As in \textbf{A4}, the charge of the positive ions per unit area of the system is:\[\int_{-D}^Den(x)\mathrm{~d}x=en_0\int_{-D}^D\frac{\mathrm{~d}x}{\cos^2(B_2x)}=\frac{2e}{B_2}\frac{2\varepsilon\varepsilon_0kT\theta^2}{e^2D^2}\tan\theta=\frac{2e}{B_2}\frac{2\varepsilon\varepsilon_0kT\theta}{e^2D^2}\frac{\sigma eD}{2\varepsilon\varepsilon_0kT}=2\sigma\]}
+
+\qbox{B6}{Find the total force $f$ acting on unit area of the membrane. Hydrostatic pressure can be neglected. Express the answer in terms of $e$, $D$, $\theta$, $\varepsilon$, $\varepsilon_0$, $k$ and $T$.\newline
+\textbf{Hint:} positive ions in water behave as an ideal gas and are locally in thermal equilibrium.}{1.5}
+Each of the membranes is acted on by the charges of the positive ions and of the other membrane. Since the system as a whole is electrically neutral, the total charge of the ions and one of the membranes equals the charge of the other membrane taken with the opposite sign. Thus the system is in a sense equivalent to a parallel-plate capacitor, for which, as is well known,\[f_e=\frac{\sigma^2}{2\varepsilon\varepsilon_0},\]with $f_e$ directed from one membrane towards the other. The pressure created by the positive ions as an ideal gas is\[f_h=n(\pm D)kT=\left(n_0+\frac{\sigma^2}{2\varepsilon\varepsilon_0kT}\right)kT=\frac{2\varepsilon\varepsilon_0k^2T^2\theta^2}{e^2D^2}+\frac{\sigma^2}{2\varepsilon\varepsilon_0}.\]The resulting force pushes the membranes apart and is equal to\[f=f_h-f_e=n_0kT=\frac{2\varepsilon\varepsilon_0k^2T^2\theta^2}{e^2D^2}.\]
+
+\textbf{Second method}
+
+The plane $x=0$ divides the system into two parts. Because of the symmetry and the electrical neutrality of the system as a whole, each of these parts is also electrically neutral, and therefore these parts do not interact with each other electrostatically. Thus the interaction of the parts reduces only to the pressure of the ideal gas of positive ions, equal to\[f_{h0}=n_0kT.\]Since each of the parts is in equilibrium,\[f=f_{h0}=n_0kT=\frac{2\varepsilon\varepsilon_0k^2T^2\theta^2}{e^2D^2}.\]
+
+\ans{\[f=\frac{2\varepsilon\varepsilon_0k^2T^2\theta^2}{e^2D^2}\]}
+
+\qbox{B7}{For relatively small distances $D$ the dependence $f(D)$ has the form $f = k_1 D^\alpha$, and for large ones $f = k_2 D^\beta$. Find $\alpha$ and $\beta$.}{1.8}
+As obtained in \textbf{B6},\[f\propto\left(\frac\theta D\right)^2,\]where $\theta$, according to \textbf{B2}, satisfies the equation\[\theta\tan\theta=\frac{e\sigma D}{2\varepsilon\varepsilon_0kT},\]i.e.\ $\theta$ also depends on $D$.
+
+Consider the case $\frac{e\sigma D}{2\varepsilon\varepsilon_0kT}\ll1$. In this case $\tan\theta\approx\theta$, so\[\theta\approx\sqrt{\frac{e\sigma D}{2\varepsilon\varepsilon_0kT}}\propto\sqrt D,\]therefore\[f\propto\left(\frac{\sqrt D}D\right)^2=\frac1D,\]i.e.\ $\alpha=-1$.
+
+Now consider the case $\frac{e\sigma D}{2\varepsilon\varepsilon_0kT}\gg1$. In this case $\theta\approx\frac\pi2=\text{const}$, so\[f\propto\frac1{D^2},\]i.e.\ $\beta=-2$.
+
+\ans{\[\alpha=-1,\quad\beta=-2\]}
+
+
+\end{document}

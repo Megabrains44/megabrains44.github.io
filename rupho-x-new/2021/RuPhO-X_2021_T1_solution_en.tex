@@ -1,0 +1,178 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Heat Engine}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{A1}{At what temperature of the heat reservoirs will the heat engine stop working?}{1.0}
+Let $T_1$ and $T_2$ be the temperatures of the hot and cold bodies at some moment.
+
+Since the heat engine is ideal, the change in the entropy of the system at any moment is zero:
+\[\Delta S = C \ln{\frac{T_1}{T_h}} + C \ln{\frac{T_2}{T_c}} = 0 \quad \Rightarrow\quad T_1 T_2 = T_h T_c\]
+
+The engine stops working when the temperatures of the reservoirs become equal $(T _{end} = T_1 = T_2)$.
+
+\ans{\[T_{end} = \sqrt{T_h T_c} \approx 432~\text{K}\]}
+
+\qbox{A2}{What work will the heat engine do during its operation?}{1.0}
+Since the system is isolated, the work is easily found from the law of conservation of energy:
+\[\begin{gathered}A = W_{0} - W = C (T_h + T_c) - C(T_1 + T_2) \\
+ A_{end} = C \left( T_h + T_c - 2 \sqrt{T_h T_c}  \right)\end{gathered}\]
+
+\ans{\[A_{end} = C (\sqrt{T_h} - \sqrt{T_c})^2 \approx 29.9~\text{kJ}\]}
+
+\qbox{A3}{After what time will the power developed by the heat engine be halved?}{1.0}
+We find the coefficient $k$ by expressing the work as a function of time:
+\[\begin{gathered}A(\tau) = \int \limits_0^\tau P(t)\, dt = \frac{P_0}{k} \left( 1 - e^{-k\tau} \right) \\
+ A_{end} = \frac{P_0}{k} \\
+ \frac{P_0}{2} = P_0 \: e^{-k \tau_{1/2}} \quad \Rightarrow \quad \tau_{1/2} = \frac{\ln{2}}{k}\end{gathered}\]
+
+\ans{\[\tau_{1/2} = \frac{A_{end}}{P_0} \: \ln{2} \approx 21.6~\text{s}\]}
+
+\qbox{A4}{After what time will the efficiency of the heat engine be halved?}{1.0}
+From the formula for the work $A(t)$ we express the time $\; t \: (T_1, T_2) \;$ as a function of $T_1$ and $T_2$:
+\[\begin{gathered}t(T_1, T_2) = -\frac{1}{k} \ln{ \left(1 - \frac{A}{A_{end}} \right) } \; = \; -\frac{A_{end}}{P_0} \ln{ \left(\frac{A_{end} - A}{A_{end}} \right) } = \\
+ = -\frac{A_{end}}{P_0} \ln{ \left(\frac{C}{A_{end}} (T_1 + T_2 - 2 \sqrt{T_h T_c}) \right) }\end{gathered}\]
+
+We find the temperatures $T_1$ and $T_2$ from the system of two equations
+\[\begin{cases}
+ T_1 \: T_2 = T_h \: T_c \\
+ \eta_{1/2} = \frac{1}{2} \left( 1 - \frac{T_c}{T_h} \right) =  \left( 1 - \frac{T_2}{T_1} \right),
+ \end{cases}\]
+where the first equation was derived in A1, and the second follows from the condition of this question. From the second equation
+\[\xi^2 \equiv \frac{T_2}{T_1} = \frac{1}{2} \left( 1 + \frac{T_c}{T_h} \right)\]
+
+From this we obtain the expressions for the temperatures:
+\[\begin{gathered}T_1 =  \frac{T_{end}}{\xi} = \sqrt{\frac{2 T_h T_c}{1 + \frac{T_c}{T_h}}} \approx 502~\text{K} \\
+ T_2 =  T_{end} \: \xi = \sqrt{\frac{T_h T_c \left(1 + \frac{T_c}{T_h} \right)}{2}} \approx 371~\text{K}\end{gathered}\]
+
+It remains to substitute the values of $T_1$ and $T_2$ into the expression for $t(T_1, T_2)$.
+
+\ans{\[t = -\frac{A_{end}}{P_0} \: \ln{ \left(\frac{C \: T_{end}}{A_{end}} \left( \sqrt{\xi} - \frac{1}{\sqrt{\xi}} \right)^2 \right) } \approx 56.0~\text{s},\]
+where
+\[\xi = \sqrt{\frac{1}{2} \left( 1 + \frac{T_c}{T_h} \right)}\]}
+
+\qbox{A5}{After what time will the temperature difference between the heat reservoirs be halved?}{1.0}
+As in A4, we obtain a system of equations:
+\[\begin{cases}
+ T_1 \: T_2 = T_h \: T_c \\
+ T_1 - T_2 = \frac{1}{2} ( T_h - T_c )
+ \end{cases}\]
+
+In this case we obtain a quadratic equation for $T_1$:
+\[\begin{gathered}T_1^2 -\frac{(T_h - T_c)}{2} T_1 - T_h T_c = 0 \\
+ D = \frac{(T_h - T_c)^2}{4} + 4 T_h T_c \\
+ T_1 = \frac{1}{2} \left( \frac{(T_h - T_c)}{2} + \sqrt{D} \right) \\
+ T_1 + T_2 = 2 T_1 - \frac{(T_h - T_c)}{2} = \sqrt{D}\end{gathered}\]
+
+Substituting $(T_1 + T_2)$ into $\;t(T_1, T_2)$ obtained in the previous question, we get the answer.
+
+\ans{\[t = - \frac{A_{end}}{P_0} \: \ln{\left( \frac{C}{A_{end}} \left( \sqrt{D} - 2 \sqrt{T_h T_c} \right) \right)} \approx 41.6~\text{s},\]
+where
+\[D = \frac{(T_h - T_c)^2}{4} + 4 T_h T_c\]}
+
+\end{document}

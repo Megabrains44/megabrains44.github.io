@@ -1,0 +1,205 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Nut and Ruler on a Bifilar Suspension}
+\end{center}
+\vspace{4pt}
+
+\noindent In this experiment you are to determine the radius of the thread provided by three different methods. Since the effects being measured are rather subtle, you will have to attain zen along the way.
+
+\parthead{Equipment}
+
+\begin{enumerate}[leftmargin=22pt,itemsep=1pt,topsep=2pt]
+\item Spool of thread
+\item Two identical nuts
+\item Stand with clamp and boss
+\item Ruler
+\item Stopwatch
+\item Scales
+\item Adhesive putty
+\item Tape measure
+\item Scissors and adhesive tape on request
+\end{enumerate}
+
+\parthead{Part A. Geometry of helical lines (1 point)}
+
+\noindent A helical line on the surface of a cylinder of radius $R$ is a curve whose tangent at any point makes the same angle with the axis of symmetry of the cylinder (see the figure). The coordinates $x$ and $y$ of the points of the helical line are given by
+\[x=R\cos(\varphi);~y=R\sin(\varphi)\]
+In all questions of this part the length of the curve is $l$.
+
+\phimg[140pt]{figs/e2_helix.jpg}
+
+\qbox{A1}{Let the curve make one turn around a cylinder of radius $R<\frac{l}{2\pi}$ (i.e.\ $\varphi_B-\varphi_A=2\pi$).\newline
+Find the angle between the tangent to the curve and the axis of symmetry of the cylinder.}{0.2}
+
+\qbox{A2}{Let $\varphi_B-\varphi_A=\Delta{\varphi}$.\newline
+Express $z_B-z_A$ in terms of $l$, $R$ and $\Delta{\varphi}$.}{0.4}
+
+\qbox{A3}{For $\frac{R\Delta{\varphi}}{l}\ll1$ show that
+\[z_B-z_A=l-\frac{(R\Delta{\varphi})^2}{2l}\]}{0.4}
+
+The formulas obtained will be useful in the following parts of the problem.
+
+\qbox{B1}{Measure the mass $m$ of a nut.}{0.1}
+
+\parthead{Part B. Preparatory (4 points)}
+
+\qbox{B2}{Measure the radius of the thread $r_1$ by the method of rows (winding).}{0.9}
+
+\qbox{B3}{Measure the moment of inertia of a nut about its principal axis.\newline
+Take $g = 9.8~\text{m}/\text{s}^2$.}{3.0}
+
+\parthead{Part C. Twisting the nut}
+
+\noindent Assemble the setup according to the scheme below. The length of the threads must be 30--45~cm. At the upper point the distance between the threads must be of the order of 1~mm or less. The point where the threads are joined must be fixed. Note that in the equilibrium position the threads are twisted by some angle.
+
+\qbox{C1}{Record the distance $L$ from the point of suspension to the joining point for your setup.}{}
+
+\phimg[130pt]{figs/e2_nut.png}
+
+\qbox{C2}{When the threads are twisted by an angle $\varphi$, the nut rises by a height $h$. Measure the dependence $h(\varphi)$ over the widest possible range (up to angles of the order of $500\pi$), twisting the nut anticlockwise when viewed from above. In what follows we shall call this direction of twisting right-handed. Make sure that the segments of the threads below the joining point do not get twisted. No knots or fluff balls should appear on the threads.}{1.7}
+
+\qbox{C3}{Measure the analogous dependence for twisting in the other direction. Make sure that the setup is asymmetric.}{1.1}
+
+\textbf{IMPORTANT:} Carry out all further measurements twisting the nut anticlockwise when looking at the setup from above.
+
+\textbf{IMPORTANT:} When deriving all further theoretical dependences, consider the threads inextensible.
+
+\qbox{C4}{Derive the theoretical dependence $h(\varphi)$. Using it, linearize the dependence obtained in question C2.}{0.3}
+
+\qbox{C5}{For right-handed twisting of the thread, plot the graph of $h(\varphi)$ in coordinates in which it is linear. From the slope, determine the radius of the thread $r_2$ once more.}{1.2}
+
+\qbox{C6}{Obtain the theoretical dependence of $\tau$ on the parameters of the setup, where $\tau(h)$ is the time in which the nut stops if it is released from height $h$.}{0.7}
+
+\qbox{C7}{For right-handed twisting, obtain the dependence $\tau(h)$ experimentally.}{1.0}
+
+\qbox{C8}{Measure the dependence $\tau(L)$. Plot a linearized graph.}{2.5}
+
+\qbox{C9}{The torsion modulus $f$ of a uniform rod is the proportionality coefficient in the formula $M = f \cdot \varphi$, where $M$ is the twisting moment of the forces applied to the base of the rod and $\varphi$ is the angle of rotation of the base of the rod. Determine the coefficient $C$ in the dependence $f = C/L$, where $f$ is the intrinsic torsion modulus of one thread and $L$ is the length of the thread. Describe the method. Estimate the ratio $\frac{C}{mgr^2}$. Make sure that the effect considered has almost no influence on the results obtained.}{1.2}
+
+\qbox{C10}{Notice that the nut spins up to angular velocities indistinguishable by eye. Estimate the order of magnitude of the maximum angular velocity with which it rotates.}{0.3}
+
+\parthead{Part D. Twisting the ruler (5 points)}
+
+\noindent In this part of the problem the experimental setup shown in the figure below is used. The ruler is suspended on two threads parallel to the floor, the distance between the ends of the threads on the stand being small and that on the ruler large. Denote by $\tau'(\varphi)$ the time needed by the system, twisted by an angle $\varphi$, to stop again.
+
+\phimg[300pt]{figs/e2_ruler.png}
+
+Let us construct the theoretical model. Let the ruler initially be turned by an angle $\varphi_0$ from the equilibrium position.
+
+\qbox{D1}{Taking it as known that when the ruler is deflected by an angle $\varphi$ from the equilibrium position the change in its height can be written as
+\[h=A{\varphi},\]
+express $A$ in terms of $R_0$, $H_0$ and $r$.}{1.2}
+
+\qbox{D2}{Obtain the theoretical dependence $\tau'(\varphi_0)$, where $\tau'$ is the time from the start of the motion of the ruler until its first stop, and $\varphi_0$ is the initial angle of twisting of the threads.}{0.8}
+
+Assemble the setup shown in the figure. Use $R_0\approx 24$~cm, $H_0 < 40$~cm.
+
+\qbox{D3}{Measure the dependence $\tau'(\varphi_0)$, where $\tau'$ is the time from the start of the motion of the ruler until its first stop, and $\varphi_0$ is the initial angle of twisting of the threads. Carry out the measurements in the range $\varphi_0 \in [\pi; 10\pi]$.}{1.5}
+
+\qbox{D4}{Plot a linearized graph and determine the radius of the thread $r_3$ for the third time.}{1.5}
+
+\end{document}

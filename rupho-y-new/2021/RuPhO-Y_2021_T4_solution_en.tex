@@ -1,0 +1,426 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Adiabatic Invariant and Magnetic Mirrors}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Motion between two walls (0.8 points)}
+\qbox{A1}{Find the speed of the bead immediately after a collision with the moving wall.}{0.2}
+In an elastic reflection the relative velocity of the wall and the bead does not change in magnitude but reverses direction, so
+
+\[v_1=v_{\text{rel}}+u=v_0+2u\]
+
+\qbox{A2}{Find the change in the distance between the walls during the time between two successive collisions of the bead with the moving wall. An exact formula is required.}{0.2}
+The time between two successive collisions is most easily calculated by considering a collision with a symmetric wall moving with the same speed. Hence
+
+\[\Delta{t}=\frac{2L_0}{v_1+u}\]
+
+We find the change in the distance
+
+\[\Delta{L}=-u\Delta{t}=-\frac{2L_0u}{v_0+3u}\]
+
+\qbox{A3}{Find the expression for the adiabatic invariant $I$ for this system and determine the speed of the bead at the moment when the distance between the walls has decreased to $L$.}{0.4}
+From the results of the previous two questions, for $u\ll{v}$,
+
+\[\frac{\Delta{L}}{L}=-\frac{2u}{v_0+3u}\approx-\frac{\Delta{v}}{v}\]
+
+whence, after integration,
+
+\[Lv=const=L_0v_0\]
+
+Taking into account the physical meaning of the adiabatic invariant,
+
+\[I=\frac{L_0v_0}{\pi}\]
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Motion between a wall and a heavy particle (1.2 points)}
+\qbox{B1}{Express the mass ratio $M/m$ in terms of $u$, $v_0$ and $k$.}{0.4}
+The light particle reaches its maximum speed at the moment when the heavy one stops. From the law of conservation of energy
+
+\[\frac{Mu^2}{2}+\frac{m{v_0}^2}{2}=\frac{k^2m{v_0}^2}{2}\]
+
+whence
+
+\[\frac{M}{m}=\left(\frac{v_0}{u}\right)^2\left(k^2-1\right)\]
+
+\qbox{B2}{After what time will the heavy particle stop? Express the answer in terms of $L_0$, $v_0$, $u$ and $k$.}{0.8}
+We find from energy conservation the speed of the heavy particle as a function of the distance $x$ between it and the wall. From the conservation of the adiabatic invariant for the light particle,
+
+\[v(x)=\frac{v_0L_0}{x}\]
+
+Then from energy conservation, taking into account that the speed of the heavy particle is $v_\text{h}=-\frac{dx}{dt}$, we obtain
+
+\[\left(\frac{dx}{dt}\right)^2=\frac{m{v_o}^2}{M}\left(k^2-\left(\frac{L_0}{x}\right)^2\right)=\frac{u^2}{k^2-1}\left(k^2-\left(\frac{L_0}{x}\right)^2\right)\]
+
+whence
+
+\[dt=-\frac{\sqrt{k^2-1}}{k^2u}\frac{k^2xdx}{\sqrt{k^2x^2-{L_0}^2}}\]
+
+Integrating,
+
+\[t=\frac{\sqrt{k^2-1}}{k^2u}\int\limits_0^{{L_0}^2(k^2-1)}\frac{dz}{\sqrt{z}}=\frac{L_0}{u}\left(1-\frac{1}{k^2}\right)\]
+
+\Needspace{10\baselineskip}
+\parthead{Part C. A model of an ion (1.5 points)}
+\qbox{C1}{Obtain the expression for the kinetic energy of the system. Express the answer in terms of $M$, $m$, $x$, $\dot{x}$, $v_0$ and $L_0$.}{0.4}
+Since the system is at rest as a whole, its centre of mass is fixed. Hence the kinetic energy of the heavy particles can be expressed in terms of the reduced mass $\mu$ and their relative velocity:
+
+\[E_M=\frac{M\dot{x}^2}{4}\]
+
+The kinetic energy of the light particle can be found from the conservation of the adiabatic invariant:
+
+\[E_m=\frac{m{v_0}^2{L_0}^2}{2x^2}\]
+
+\qbox{C2}{Obtain the expression for the potential energy of the system. Express the answer in terms of $F$ and $x$.}{0.2}
+The interactions of the light particle with both heavy ones can be represented as an interaction of the heavy particles themselves. Taking into account that the force is attractive and constant,
+
+\[W_p=Fx+C\]
+
+\qbox{C3}{At what value of $x$ is the system in equilibrium? Express the answer in terms of $M$, $m$, $v_0$, $L_0$ and $F$.}{0.5}
+From energy conservation
+
+\[E_m+E_M+W_p=E_0\]
+
+hence
+
+\[\frac{M\dot{x}^2}{4}+\frac{m{v_0}^2{L_0}^2}{2x^2}+Fx=const\]
+
+In the equilibrium position the effective potential is minimal. Differentiating,
+
+\[F=\frac{m{v_0}^2{L_0}^2}{x^3}\]
+
+whence
+
+\[x_0=\left(\frac{m{v_0}^2{L_0}^2}{F}\right)^{\frac{1}{3}}\]
+
+\qbox{C4}{Find the angular frequency of small oscillations of the system about the equilibrium position. Express the answer in terms of $M$, $m$, $v_0$, $L_0$ and $F$.}{0.4}
+We calculate the second derivative of the effective potential
+
+\[\frac{d^2{U_{eff}}}{dx^2}=\frac{3m{v_0}^2{L_0}^2}{{x_0}^4}\]
+
+after which we obtain the equation of harmonic oscillations
+
+\[\frac{M\dot{x}^2}{4}+\frac{1}{2}\frac{d^2{U_{eff}}}{dx^2}=C\]
+
+whence, after differentiation,
+
+\[{\omega_0}^2=\frac{6m{v_0}^2{L_0}^2}{M}\left(\frac{F}{m{v_0}^2{L_0}^2}\right)^{\frac{4}{3}}\]
+
+\Needspace{10\baselineskip}
+\parthead{Part D. Motion inside an ellipse (2.2 points)}
+\qbox{D1}{It can be shown that, in the approximation considered, the square of the component $v_x$ of the velocity of the puck depends on the coordinate $x$ as $v^2_x=A+Bx+Cx^2$. Express $A$, $B$ and $C$ in terms of $v_0$, $\alpha$, $a$, $b$ and $r$.}{1.0}
+For the motion along the $y$ axis the adiabatic invariant is conserved:
+
+\[v_yy=const\]
+
+Taking into account the initial conditions,
+
+\[{v_y}^2=\frac{{v_0}^2\cos^2(\alpha){y_0}^2}{y^2}=\frac{{v_0}^2\cos^2(\alpha)\left(1-\left(\frac{r}{a}\right)^2\right)}{1-\left(\frac{x}{a}\right)^2}\]
+
+taking into account the smallness of $x$ and energy conservation,
+
+\[{v_x}^2={v_0}^2-{v_y}^2={v_0}^2\left(\sin^2(\alpha)+\frac{r^2}{a^2}\cos^2(\alpha)\right)-\left(\frac{{v_0}\cos(\alpha)x}{a}\right)^2\]
+
+Thus
+
+\[A={v_0}^2\left(\sin^2(\alpha)+\frac{r^2}{a^2}\cos^2(\alpha)\right)\]
+
+\[B=0\]
+
+\[C=-\left(\frac{{v_0}\cos(\alpha)}{a}\right)^2\]
+
+\qbox{D2}{Find the maximum value of the coordinate $x$ of the puck during its motion. Express the answer in terms of $v_0$, $\alpha$, $a$, $b$ and $r$.}{0.6}
+From energy conservation we obtain
+
+\[{v_x}^2={v_0}^2-{v_y}^2={v_0}^2\left(\sin^2(\alpha)+\frac{r^2}{a^2}\cos^2(\alpha)\right)-\left(\frac{{v_0}\cos(\alpha)x}{a}\right)^2\]
+
+At the maximum of $x$ the left-hand side is zero, so
+
+\[x_{max}=\sqrt{a^2\sin^2(\alpha)+r^2\cos^2(\alpha)}\]
+
+\qbox{D3}{After what time after the launch will the puck first be at the point with coordinate $x=0$? What condition must the ratio $a/b$ satisfy for the result obtained to be applicable?}{0.6}
+The motion along the $x$ axis is a harmonic oscillation with angular frequency $\frac{v_0\cos(\alpha)}{a}$, so
+
+\[t=\frac{a}{v_0\cos(\alpha)}\left(\frac{\pi}{2}+\arccos{\frac{r}{\sqrt{a^2\sin^2(\alpha)+r^2\cos^2(\alpha)}}}\right)\]
+
+\Needspace{10\baselineskip}
+\parthead{Part E. A simple pendulum on an inclined plane (1.3 points)}
+\qbox{E1}{Find the adiabatic invariant $I$ for a harmonic oscillator of mass $m$ oscillating with angular frequency $\omega_0$ and amplitude $A$.}{0.5}
+The area of the phase trajectory of a harmonic oscillator is the area of an ellipse with semi-axes $A$ and $m {\omega_0}A$. Thus
+
+\[I=\frac{m A^2\omega_0}{2}\]
+
+\qbox{E2}{Suppose that, at a constant angle of inclination, the length of the pendulum was increased adiabatically slowly to $L$. Find the new amplitude of oscillation of the pendulum $\varphi$. Express the answer in terms of $\varphi_0$, $\alpha_0$, $L_0$ and $L$.}{0.4}
+The angular frequency of such a pendulum is
+
+\[\omega_0=\sqrt{\frac{g\sin(\alpha)}{L}}\]
+
+and the adiabatic invariant is
+
+\[I=\frac{m L^2{\varphi}^2}{2}\sqrt{\frac{g\sin(\alpha)}{L}}\]
+
+Thus, at a constant angle,
+
+\[\varphi=\varphi_0\left(\frac{L_0}{L}\right)^{\frac{3}{4}}\]
+
+\qbox{E3}{Suppose that, at a constant length of the pendulum, the angle of inclination was increased adiabatically slowly to $\alpha$. Find the new amplitude of oscillation $\varphi$. Express the answer in terms of $\varphi_0$, $\alpha_0$, $\alpha$ and $L_0$.}{0.4}
+Using the result of the previous question,
+
+\[\varphi=\varphi_0\left(\frac{\sin(\alpha_0)}{\sin(\alpha)}\right)^{\frac{1}{4}}\]
+
+\Needspace{10\baselineskip}
+\parthead{Part F. Larmor precession in a slowly varying magnetic field (2.5 points)}
+\qbox{F1}{Express the magnetic moment vector of the ring $\vec{m}$ in terms of $q$, $M$ and its angular momentum vector about the centre $\vec{L}$.}{0.2}
+By definition,
+
+\[\vec{L}=\int[\vec{r}\times\vec{v}]dm\]
+
+Taking into account that the ring is uniform and uniformly charged along its perimeter,
+
+\[\vec{m}=\frac{q}{2m}\vec{L}\]
+
+\qbox{F2}{Show that the magnitude of the angular momentum $L$ remains constant.}{0.2}
+The torque acting on a magnetic moment in a magnetic field is
+
+\[\vec{M}=[\vec{m}\times\vec{B}]\]
+
+\[\frac{d\vec{L}}{dt}=\vec{M}=\frac{q}{2m}[\vec{L}\times\vec{B}]\]
+
+It follows that the derivative of the angular momentum vector is perpendicular to it, and hence the magnitude of the angular momentum is conserved.
+
+\qbox{F3}{Show that the axis of the ring precesses and find the angular velocity vector $\vec{\Omega}$ of this precession. Express the answer in terms of $q$, $M$ and $\vec{B_0}$. Assume that $\Omega\ll{\omega}$.}{0.7}
+Let the angular velocity of rotation of the angular momentum vector be $\vec{\Omega}$:
+
+\[\frac{d\vec{L}}{dt}=[\vec{\Omega}\times\vec{L}]=\frac{q}{2m}[\vec{L}\times\vec{B}]\]
+
+Whence
+
+\[[\vec{\Omega}+\frac{q}{2m}\vec{B}\times\vec{L}]=0\]
+
+and finally
+
+\[\vec{\Omega}=-\frac{q}{2m}\vec{B}\]
+
+\qbox{F4}{The magnetic field begins to be decreased adiabatically slowly at the rate $\dot{B}$. Find the torque (magnitude and direction) acting on the ring from the induced (eddy) electric field. In this and the next question assume that $\alpha_0=\pi/2$.}{0.7}
+There is only one component of the torque, directed along the magnetic field.
+
+The induced (eddy) field arising at a distance $r$ from the axis passing through the centre along the magnetic field is
+
+\[E=-\frac{\dot{B}r}{2}\]
+
+\[M_z=\int E(r)rdq=-\int\frac{\dot{B}r^2dq}{2}=-\frac{\dot{B}I_zq}{2m}\]
+
+\qbox{F5}{The magnetic field has decreased to $\vec{B_1}$. Find the angle between the axis of rotation and the direction of the magnetic field. The change in the angle can be considered small.}{0.7}
+The angular momentum of the ring consists of the fast rotation component and the component associated with the precession. Then the derivative of the angular momentum projected onto the $z$ axis is
+
+\[\frac{dL_z}{dt}=I_z\dot{\Omega}-I_r{\omega}\dot{\alpha}=-\frac{\dot{B}I_zq}{2m}-I_r{\omega}\dot{\alpha}=M_z=-\frac{\dot{B}I_zq}{2m}\]
+
+Whence
+
+\[\dot{\alpha}=0\]
+
+Thus the angle $\alpha$ remains constant when the field is slowly decreased, and the answer is
+
+\[\alpha_1=\frac{\pi}{2}\]
+
+\Needspace{10\baselineskip}
+\parthead{Part G. Motion in a non-uniform magnetic field (3.0 points)}
+\qbox{G1}{Consider first planar motion in a uniform magnetic field with induction $B_0$. Let its time derivative be $\dot{B}$, the change occurring adiabatically slowly. The initial speed of the particle is $v_0$, its mass $M$ and its charge $q$. Express the tangential acceleration of the particle $\dot{{v_\perp}}$ in terms of $M$, $q$, $v_0$, $B_0$ and $\dot{B}$.}{0.2}
+Using the expressions obtained earlier for the induced electric field,
+
+\[\dot{v_\perp}=\frac{qmv_{\perp}\dot{B}}{2qBm}=\frac{v_{\perp}\dot{B}}{2B}\]
+
+\qbox{G2}{Let the magnetic field slowly change its magnitude to $B$. Express the speed of the particle $v_\perp$ in terms of $v_0$, $B_0$ and $B$.}{0.5}
+After integrating the expression obtained in the previous question,
+
+\[\frac{{v_\perp}^2}{B}=const\]
+
+Whence
+
+\[v_\perp=v_0\sqrt{\frac{B}{B_0}}\]
+
+\qbox{G3}{Let the pitch angle of the helix be $\alpha$ and small. Show that the time-averaged force acting on the charge in the direction of the magnetic field is equivalent to the interaction of a magnetic dipole with a non-uniform field. Find the magnitude of the force $F_{||}$. Express the answer in terms of $m$, $v$, $q$, $B_z$ and $\frac{dB_z}{dz}$, where the $z$ axis is directed along the magnetic field.\newline
+\textit{Hint:} we have already mentioned that any charged particles possess a magnetic moment. It is therefore sufficient for you to consider a loop with constant current moving in a non-uniform magnetic field.}{1.0}
+Consider a conductor with current $I$ flowing according to the right-hand screw rule. Consider a closed surface having two cross-sections in the shape of the conductor. By Gauss's theorem the flux through it is zero, so
+
+\[SdB_z=d\Phi=dz\int B_\perp dl\]
+
+For $F_z$ we have
+
+\[F_z=I\int B_\perp dl=Is\frac{dB_z}{dz}=m_z\frac{dB_z}{dz}\]
+
+The angular momentum of the particle is directed opposite to the magnetic field; we find its magnitude:
+
+\[L_z=-m{v_\perp} r=-\frac{m^2{v_\perp}^2}{qB}\]
+
+\[m_z=\frac{q}{2m}L_z=-\frac{m{v_\perp}^2}{2B}\]
+
+And finally
+
+\[F_z=-\frac{m{v_\perp}^2}{2B}\frac{dB_z}{dz}\]
+
+\qbox{G4}{Using the results of the previous questions, determine the dependence of the angle $\alpha$ on the magnitude of the magnetic field $B$. Express the answer in terms of $\alpha_0$, $B_0$ and $B$.}{0.7}
+It follows from the law of conservation of energy that the speed of the particle does not change. The perpendicular component of the velocity is
+
+\[v_\perp = v \cos \alpha.\]
+
+From the invariant found in the previous question,
+
+\[v_\perp^2 = v_{0\perp}^2 \frac{B}{B_0}.\]
+
+Hence
+
+\[\cos \alpha= \cos \alpha_0 \sqrt{\frac{B}{B_0}}.\]
+
+\qbox{G5}{Express the maximum possible value of the angle $\alpha$ in terms of $r_m$.}{0.6}
+For the magnetic mirror to work, $\sin(\alpha)$ must be able to take any value down to zero. Then
+
+\[\cos(\alpha_0)\geq\frac{1}{\sqrt{r}}\]
+
+\Needspace{10\baselineskip}
+\parthead{Part H. A device for realizing a magnetic mirror (2.5 points)}
+\qbox{H1}{Obtain an exact formula for the dependence of the magnetic induction on the coordinate $x$. The origin is midway between the loops, and the $x$ axis is directed along the magnetic field. Also find, taking into account the smallness of some parameters, the maximum and minimum values of the total magnetic induction on the axis of the loops.}{0.4}
+From the Biot--Savart law
+
+\[d\vec{B}=\frac{\mu_0~I}{4\pi}\frac{[d\vec{r}\times\vec{r}]}{r^3}\]
+
+taking into account that the currents flow in the same direction, we obtain
+
+\[B(x)=B_0+\frac{\mu_0~IR^2}{2}\left(\frac{1}{\sqrt{R^2+(H-x)^2}}+\frac{1}{\sqrt{R^2+(H+x)^2}}\right)\]
+
+The maximum of this function is reached at the centres of the loops and the minimum at $x=0$. Hence, taking into account the smallness of the fields of the loops,
+
+\[B_{min}=B_0\]
+
+\[B_{max}=B_0+\frac{\mu_0~I}{2R}\]
+
+\qbox{H2}{Find the mirror ratio $r_m$ for this system. Here and in what follows take into account that $H\gg{R}$.}{0.6}
+\[r=1+\frac{\mu_0~I}{2B_0R}\]
+
+\qbox{H3}{Sketch qualitatively the field line passing through the plane of a ring at a small distance $R_0\ll{R}$ from its axis in the coordinates $r'(x)$, where $r'$ is the distance to the symmetry axis of the system. Find the maximum value of $r'$ and express the answer in the form $r' \approx  A + B (r-1)$.}{1.0}
+Consider a tube of field lines symmetric about the axis of the system and bounded by the lines passing through the plane of the ring at a distance $R_0$. Since the magnetic flux through a closed surface is zero, we can write
+
+\[B_{max} R_0^2 = B_{min} r'^2.\]
+
+Hence
+
+\[r' = R_0 \sqrt{\frac{B_{max}}{B_{min}}}  = R_0 \sqrt{1+\frac{\mu_0~I}{2B_0R}}\]
+
+\qbox{H4}{Find the maximum value of the angle $\alpha$ during the motion if the reflections from the magnetic mirrors occur in the plane of the rings. Assume that the turning points of the particle are sufficiently close to the centres of the rings. Take into account the smallness of $r_m$.}{0.5}
+\[\cos^2(\alpha_0)=\frac{1}{r}\]
+
+Therefore
+
+\[\sin^2(\alpha_{max})=1-\frac{1}{r}=\frac{\mu_0~I}{2B_0R}\]
+
+Or
+
+\[\alpha_{max}\approx{\sqrt{\frac{\mu_0~I}{2B_0R}}}\]
+
+
+\end{document}

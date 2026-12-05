@@ -1,0 +1,431 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Partially Inelastic Surface}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Possible types of impact (2.5 points)}
+\qbox{A1}{Express $\dot{v}_x$ in terms of $F_x$ and $m$.}{0.1}
+From the theorem on the motion of the centre of mass
+
+\[F_x=m\dot{v}_x\]
+
+whence
+
+\[\dot{v}_x=\frac{F_x}{m}\]
+
+\ans{\[\dot{v}_x=\frac{F_x}{m}\]}
+
+\qbox{A2}{Express $\dot{\omega}$ in terms of $F_x$, $N$, $L$, $\varphi$ and $m$.}{0.4}
+From the equation of rotational dynamics about the centre of mass
+
+\[I_{O}\dot{\omega}=\frac{mL^2\dot{\omega}}{3}=NL\sin\varphi-F_xL\cos\varphi\]
+
+whence
+
+\[\dot{\omega}=\frac{3}{mL}\left(N\sin\varphi-F_x\cos\varphi\right)\]
+
+\ans{\[\dot{\omega}=\frac{3}{mL}\left(N\sin\varphi-F_x\cos\varphi\right)\]}
+
+\qbox{A3}{Express $v_{Ax}$ in terms of $\omega$, $v_x$, $\varphi$ and $L$.}{0.1}
+From the velocity addition theorem
+
+\[\vec{v}_A=\vec{v}_O+\vec{v}_{\text{rel}}\]
+
+whence
+
+\[v_{A_x}=v_x-\omega L\cos\varphi\]
+
+\ans{\[v_{A_x}=v_x-\omega L\cos\varphi\]}
+
+\qbox{A4}{Prove that $v_{Ax} \le 0$ for any values of $\mu$ and $\varphi$.}{0.4}
+If $v_{A_x}>0$, then $F_x=-\mu N$
+
+Then
+
+\[\omega L=-\frac{3v_x}{\mu}\left(\sin\varphi+\mu\cos\varphi\right)\]
+
+or
+
+\[v_{A_x}=v_x\left(1+\frac{3\cos\varphi}{\mu}\left(\sin\varphi+\mu\cos\varphi\right)\right)\]
+
+But then $v_x<0$, so $v_{A_x}<0$, which leads to a contradiction.
+
+\qbox{A5}{Express $v_{Ax}$ in terms of $v_x$, $\varphi$ and $\mu$.}{0.1}
+In this case $F_x=\mu N$. Then 
+
+\[\omega L=\frac{3v_x}{\mu}\left(\sin\varphi-\mu\cos\varphi\right)\]
+
+or
+
+\[v_{A_x}=v_x\left(1-\frac{3\cos\varphi}{\mu}\left(\sin\varphi-\mu\cos\varphi\right)\right)\]
+
+\ans{\[v_{A_x}=v_x\left(1-\frac{3\cos\varphi}{\mu}\left(\sin\varphi-\mu\cos\varphi\right)\right)\]}
+
+\qbox{A6}{For which minimum possible value $\mu_0$ is slipping impossible for any value of the angle $\varphi$?}{0.6}
+Taking into account that
+
+\[\sin2\varphi=2\sin\varphi\cos\varphi\]
+
+\[\cos^2\varphi=\frac{1+\cos2\varphi}{2}\]
+
+after simple transformations
+
+\[v_{A_x}=-\frac{v_x}{2\mu}\left(3\sin2\varphi-3\mu\cos2\varphi-5\mu\right)\]
+
+Introducing the variable $\varphi_0=\arctan\mu$
+
+\[v_{A_x}=-\frac{v_x}{2\mu}\left(3\sqrt{1+\mu^2}\sin(2\varphi-\varphi_0)-5\mu\right)\]
+
+The condition $v_{A_x}<0$ is satisfied when the expression in brackets is positive. Since $\sin(2\varphi-\varphi_0)\leq{1}$
+
+\[\frac{5\mu}{3\sqrt{1+\mu^2}}\leq{1}\]
+
+or
+
+\[\mu_0=\frac{3}{4}\]
+
+\[\textbf{second method}\]
+
+In the presence of slipping $F_x=\mu N$. Then we can express $\mu$ in terms of $\varphi$ as
+
+\[\mu=\frac{3\cos{\varphi}\sin{\varphi}}{1+3\cos^2{\varphi}}\]
+
+Let us find the derivative
+
+\[\frac{d\mu}{d\varphi}=\frac{3}{1+3\cos^2{\varphi}}\left((\cos^2{\varphi}-\sin^2{\varphi})(1+3\cos^2{\varphi})+6\sin^2{\varphi}\cos^2{\varphi}\right)\]
+
+whence we find the extremum point
+
+\[\varphi=\arctan{(2)}\]
+
+and the corresponding maximum value
+
+\[\mu_0=\frac{3}{4}\]
+
+\ans{\[\mu_0=\frac{3}{4}\]}
+
+\qbox{A7}{For $\mu < \mu_0$, find all values of the angle $\varphi$ at which slipping is possible. Express the boundaries of the range of angles in terms of $\mu$.}{0.8}
+The condition that the quantity in brackets is positive is
+
+\[\arcsin\frac{5\mu}{3\sqrt{1+\mu^2}}\leq{2\varphi-\varphi_0}\leq{\pi-\arcsin\frac{5\mu}{3\sqrt{1+\mu^2}}}\]
+
+whence
+
+\[\frac{\arcsin\frac{5\mu}{3\sqrt{1+\mu^2}}+\arctan\mu}{2}\leq{\varphi}\leq{\frac{\pi-\arcsin\frac{5\mu}{3\sqrt{1+\mu^2}}+\arctan\mu}{2}}\]
+
+\[\textbf{second method}\]
+
+Let us solve the equation
+
+\[\mu=\frac{3\cos{\varphi}\sin{\varphi}}{1+3\cos^2{\varphi}}\]
+
+transforming which we obtain two roots
+
+\[\varphi_1=\arctan{\frac{3-\sqrt{9-16\mu^2}}{2\mu}},\ \varphi_2=\arctan{\frac{3+\sqrt{9-16\mu^2}}{2\mu}}\]
+
+whence 
+
+\[\arctan{\frac{3-\sqrt{9-16\mu^2}}{2\mu}} \leq \varphi \leq \arctan{\frac{3+\sqrt{9-16\mu^2}}{2\mu}}\]
+
+which is identical to the answer obtained by the first method.
+
+\ans{\[\arctan{\frac{3-\sqrt{9-16\mu^2}}{2\mu}} \leq \varphi \leq \arctan{\frac{3+\sqrt{9-16\mu^2}}{2\mu}}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. No slipping (3.5 points)}
+\qbox{B1}{Express $v_x$ in terms of $\omega$, $L$ and $\varphi$.}{0.2}
+In this case the velocity of point $A$ is directed vertically, therefore
+
+\[v_x=\omega L\cos\varphi\]
+
+\ans{\[v_x=\omega L\cos\varphi\]}
+
+\qbox{B2}{Express $v_y$ in terms of $v_0$, $\omega$, $L$ and $\varphi$.}{0.6}
+The angular momentum of the rod about point $A$ is conserved during the impact. Its expression is
+
+\[\vec{L}_A=\vec{L}_O+m[\vec{AO}\times\vec{v}_O]=\frac{mL^2\vec{\omega}}{3}+m[\vec{AO}\times\vec{v}_O]\]
+
+Thus
+
+\[mLv_0\sin\varphi=mLv_y\sin\varphi+mLv_x\cos\varphi+\frac{mL^2\omega}{3}\]
+
+Taking into account the relation between $v_x$ and $\omega$ found in the previous question,
+
+\[v_y=v_0-\frac{\omega L(1+3\cos^2\varphi)}{3\sin\varphi}\]
+
+\ans{\[v_y=v_0-\frac{\omega L(1+3\cos^2\varphi)}{3\sin\varphi}\]}
+
+\qbox{B3}{Find the maximum energy $W$ that goes into the deformation of the surface. Express the answer in terms of $m$, $v_0$ and $\varphi$.}{0.8}
+For $v_{Ay}$ we have
+
+\[v_{Ay}=v_y-\omega L\sin\varphi=v_0-\frac{4\omega L}{3\sin\varphi}\]
+
+For the energy of deformation of the surface $E_N$ we have
+
+\[E_N=\int Nv_{Ay}dt\]
+
+But from the theorem on the motion of the centre of mass and question $B2$ we have
+
+\[N=-m\dot{v}_y=\frac{m\dot{\omega}L(1+3\cos^2\varphi)}{3\sin\varphi}\]
+
+Then
+
+\[E_N(\omega)=\int\limits_0^{\omega}\frac{m(1+3\cos^2\varphi)}{3\sin\varphi}\left(v_0-\frac{4\omega L}{3\sin\varphi}\right)L\dot{\omega}dt=\frac{m(1+3\cos^2\varphi)}{3\sin\varphi}\left(v_0 \omega L-\frac{2\omega^2L^2}{3\sin\varphi}\right)\]
+
+The maximum value of $W$ is reached at $v_{A_y}=0$, i.e.\ at this moment
+
+\[\omega L=\frac{3v_0\sin\varphi}{4}\]
+
+whence
+
+\[W=\frac{mv^2_0(1+3\cos^2\varphi)}{8}\]
+
+\[\textbf{second method}\]
+
+The maximum of the energy that goes into deformation is reached at $v_A=0$. Then from the law of conservation of angular momentum
+
+\[mv_0L\sin\varphi=\frac{4mL^2\omega}{3}\]
+
+whence
+
+\[\omega=\frac{3v_0\sin\varphi}{4}\]
+
+From the law of conservation of energy
+
+\[\frac{mv^2_0}{2}=\frac{2mL^2\omega^2}{3}+W\]
+
+Whence
+
+\[W=\frac{mv^2_0}{2}-\frac{3mv^2_0\sin^2\varphi}{8}=\frac{mv^2_0(1+3\cos^2\varphi)}{8}\]
+
+\ans{\[W=\frac{mv^2_0(1+3\cos^2\varphi)}{8}\]}
+
+\qbox{B4}{Find $\omega_\text{f}$ after the impact. Express the answer in terms of $v_0$, $L$, $\varphi$ and $k$.}{1.2}
+At the end of the impact 
+
+\[E_N=E_{\text{def}}=W(1-k)=\frac{mv^2_0(1+3\cos^2\varphi)(1-k)}{8}\]
+
+whence
+
+\[\frac{m(1+3\cos^2\varphi)}{3\sin\varphi}\left(v_0 \omega L-\frac{2\omega^2L^2}{3\sin\varphi}\right)=\frac{mv^2_0(1+3\cos^2\varphi)(1-k)}{8}\]
+
+or
+
+\[\omega^2L^2-\frac{3v_0\omega L\sin\varphi}{2}+\frac{9v^2_0\sin^2\varphi(1-k)}{16}\]
+
+Solving the quadratic equation
+
+\[\omega=\frac{3v_0\sin\varphi(1\pm{\sqrt{k}})}{4L}\]
+
+The larger of the roots must be chosen. Thus
+
+\[\omega_{\text{f}}=\frac{3v_0\sin\varphi(1+\sqrt{k})}{4L}\]
+
+\ans{\[\omega_{\text{f}}=\frac{3v_0\sin\varphi(1+\sqrt{k})}{4L}\]}
+
+\qbox{B5}{Find the speed of point $A$ of the rod $v_{A\text{f}}$ just after the impact. Express the answer in terms of $v_0$, $\varphi$ and $k$.}{0.3}
+\[v_{Ay}=v_0-\frac{4\omega_{\text{f}}L}{3\sin\varphi}=-v_0\sqrt{k}\]
+
+or
+
+\[v_{A\text{f}}=v_0\sqrt{k}\]
+
+\ans{\[v_{A\text{f}}=v_0\sqrt{k}\]}
+
+\qbox{B6}{At what distance $L_{AC}$ from point $A$ is the point $C$ of the rod whose speed just after the impact is minimal?\newline
+Express the answer in terms of $L$, $\varphi$ and $k$.}{0.4}
+Let us find the point that has no velocity component perpendicular to the rod; its speed is minimal
+
+\[L_{AC}=\frac{v_{A\text{f}}\sin\varphi}{\omega_{\text{f}}}=L\frac{4\sqrt{k}}{3(1+\sqrt{k})}\]
+
+\ans{\[L_{AC}=L\frac{4\sqrt{k}}{3(1+\sqrt{k})}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Impact with slipping (4 points)}
+\qbox{C1}{Express $\omega$ and $v_y$ in terms of $v_x$, $v_0$, $L$, $\mu$ and $\varphi$.}{0.4}
+$\omega$ was found earlier
+
+\[\omega=\frac{3v_x}{\mu L}\left(\sin\varphi-\mu\cos\varphi\right)\]
+
+From the theorem on the motion of the centre of mass
+
+\[m\dot{v}_y=-N\]
+
+whence
+
+\[v_y=v_0-\frac{v_x}{\mu}\]
+
+\ans{\[\omega=\frac{3v_x}{\mu L}\left(\sin\varphi-\mu\cos\varphi\right),\]\[v_y=v_0-\frac{v_x}{\mu}\]}
+
+\qbox{C2}{Find the maximum energy $W$ that goes into the deformation of the surface. Express the answer in terms of $m$, $v_0$, $\mu$ and $\varphi$.}{1.2}
+For $v_{Ay}$ we have
+
+\[v_{Ay}=v_y-\omega L\sin\varphi=v_0-\frac{v_x}{\mu}-\frac{3v_x\sin\varphi}{\mu}\left(\sin\varphi-\mu\cos\varphi\right)\]
+
+and also
+
+\[N=\frac{m\dot{v}_x}{\mu}\]
+
+whence
+
+\[E_N=\int Nv_{Ay}dt=\int\limits_0^{v_x}\frac{m}{\mu^2}(\mu v_0-v_x(1+3\sin\varphi(\sin\varphi-\mu\cos\varphi))dv_x\]
+
+or
+
+\[E_N=\frac{m}{\mu^2}\left(\mu v_0v_x-\frac{v^2_x(1+3\sin\varphi(\sin\varphi-\mu\cos\varphi)}{2}\right)\]
+
+The maximum value of $W$ is reached at $v_{A_y}=0$, i.e.\ at this moment
+
+\[v_x=\frac{\mu v_0}{1+3\sin\varphi(\sin\varphi-\mu\cos\varphi)}\]
+
+whence
+
+\[W=\frac{mv^2_0}{2(1+3\sin\varphi(\sin\varphi-\mu\cos\varphi))}\]
+
+\ans{\[W=\frac{mv^2_0}{2(1+3\sin\varphi(\sin\varphi-\mu\cos\varphi))}\]}
+
+\qbox{C3}{Find $v_{x\text{f}}$ after the impact. Express the answer in terms of $v_0$, $\mu$, $\varphi$ and $k$.}{1.4}
+At the end of the impact 
+
+\[E_N=E_{\text{def}}=W(1-k)=\frac{mv^2_0(1-k)}{2(1+3\sin\varphi(\sin\varphi-\mu\cos\varphi))}\]
+
+whence
+
+\[\frac{m}{\mu^2}\left(\mu v_0v_x-\frac{v^2_x(1+3\sin\varphi(\sin\varphi-\mu\cos\varphi)}{2}\right)=\frac{mv^2_0(1-k)}{2(1+3\sin\varphi(\sin\varphi-\mu\cos\varphi))}\]
+
+or
+
+\[v^2_x-\frac{2\mu v_0v_x}{1+3\sin\varphi(\sin\varphi-\mu\cos\varphi)}+\frac{\mu^2v^2_0(1-k)}{(1+3\sin\varphi(\sin\varphi-\mu\cos\varphi))^2}=0\]
+
+Solving the quadratic equation
+
+\[v_x=\frac{\mu v_0(1\pm{\sqrt{k}})}{(1+3\sin\varphi(\sin\varphi-\mu\cos\varphi))}\]
+
+The larger of the roots must be chosen. Thus
+
+\[v_{x\text{f}}=\frac{\mu v_0(1+\sqrt{k})}{(1+3\sin\varphi(\sin\varphi-\mu\cos\varphi))}\]
+
+\ans{\[v_{x\text{f}}=\frac{\mu v_0(1+\sqrt{k})}{(1+3\sin\varphi(\sin\varphi-\mu\cos\varphi))}\]}
+
+\qbox{C4}{Find the work of the friction force $A_\text{fr}$ during the impact. Express the answer in terms of $m$, $v_0$, $\mu$, $\varphi$ and $k$.}{1.0}
+For the work of the friction force we have
+
+\[A_{\text{fr}}=\int F_x v_{Ax}dt=\int\limits_0^{v_x} mv_x\left(1-\frac{3\cos\varphi}{\mu}\left(\sin\varphi-\mu\cos\varphi\right)\right)dv_x\]
+
+or
+
+\[A_{\text{fr}}=\frac{mv^2_x}{2}\left(1-\frac{3\cos\varphi}{\mu}\left(\sin\varphi-\mu\cos\varphi\right)\right)\]
+
+Substituting the value of $v_x$ found
+
+\[A_{\text{fr}}=\frac{\mu mv^2_0(1+\sqrt{k})^2(\mu-3\cos\varphi(\sin\varphi-\mu\cos\varphi))}{2(1+3\sin\varphi(\sin\varphi-\mu\cos\varphi))^2}\]
+
+\ans{\[A_{\text{fr}}=\frac{\mu mv^2_0(1+\sqrt{k})^2(\mu-3\cos\varphi(\sin\varphi-\mu\cos\varphi))}{2(1+3\sin\varphi(\sin\varphi-\mu\cos\varphi))^2}\]}
+
+\end{document}

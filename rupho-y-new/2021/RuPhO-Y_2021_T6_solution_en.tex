@@ -1,0 +1,274 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Curling}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Equations of motion}
+\qbox{A1}{Show that the total force acting on the ring is given by
+\[\vec F_{tot} = - \mu mg \cdot f \left( \frac{v(t)}{\omega (t)\ r} \right) \hat x,\]
+where
+\[f(a) = \frac{1}{2 \pi} \int \limits_0^{2 \pi} \frac{a - \sin \theta}{\sqrt{ 1 + a^2 - 2 a \sin \theta}}\, d \theta\]}{0.5}
+Denote by $\vec{u}$ the velocity of a small piece of the ring subtending an angle $d \theta$ at its centre. Since the body moves and the coefficient of friction does not depend on the direction of motion, the friction force acting on the chosen piece is directed opposite to its velocity. It can then be written as
+
+\[d \vec{F}_{fric} = - \frac{\vec{u}}{u} \mu  \: dN = - \frac{(v-\omega r \sin \theta) \hat x + (\omega r \cos \theta) \hat y}{\sqrt{v^2 + (\omega r)^2 - 2 v \omega r \sin \theta}} \mu mg \: \frac{d \theta}{2 \pi}\]
+
+The total friction force is obtained by integrating this expression along the whole ring, i.e.\ over angles from $0$ to $2 \pi$.
+
+It is easy to see that $F_{tot \: y} = 0$, since the whole expression changes sign under the replacement $\theta \rightarrow \pi - \theta$. Physically, this means that the forces acting on pieces symmetric about the $OX$ axis through the centre of the ring cancel each other's $y$-components.
+
+Dividing the numerator and the denominator by $\omega r$, we arrive at the required expression.
+
+\qbox{A2}{Show that the total torque acting on the ring is
+\[\tau_{tot} = - \mu mg r f \left(\frac{\omega(t) r}{v(t)} \right)\]}{0.5}
+\[d \vec{\tau} = \left[ \vec r \times d \vec{F}_{fric} \right] = - \frac{\left[\vec r \times \vec u \right]}{u} \mu g \: dm\]
+
+Only the component of $\vec u$ perpendicular to the radius enters the cross product, i.e.\ $u_\tau = \omega r - v \sin \theta$. Substituting everything into the final expression, we obtain
+
+\[\vec \tau = - \mu m g r\int \limits_0^{2 \pi} \frac{\omega r-v \sin \theta }{\sqrt{v^2 + (\omega r)^2 - 2 v \omega r \sin \theta}} \: \frac{d \theta}{2 \pi},\]
+
+from which, after dividing by $v$, the required formula follows.
+
+\qbox{A3}{Prove that the equations of motion have the form
+\[\begin{gathered}\dot v = - \mu g\cdot  f \left( \frac{v}{\omega r} \right) \\
+ \dot \omega r = - \mu g \cdot f \left( \frac{ \omega r}{v} \right)\end{gathered}\]}{0.1}
+The vector sum of the forces is always parallel to the velocity, so $| \dot{\vec{v}} | =  \dot{|v|} $, i.e.\ the normal (centripetal) acceleration is zero. Then the equations of motion take the form
+
+\[\begin{gathered}m \dot v = - \mu mg f \left( \frac{v}{\omega r} \right) \\
+ m \dot \omega r^2 = - \mu m g r f \left( \frac{\omega r}{v} \right),\end{gathered}\]
+
+from which, after dividing by $m$ and $mr$ respectively, the required equalities follow.
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Preliminary investigation}
+\qbox{B1}{Prove that:\newline
+a) $ f(0) = 0, \: f(1) = \dfrac{2}{\pi}, \: f(\infty) = 1$;\newline
+b) $ f(a) $ is strictly increasing for $a \geqslant 0 $.}{0.5}
+a)
+
+\[\begin{gathered}f(0) = \frac{1}{2 \pi} \int \limits_0^{2 \pi} -\sin \theta \: d \theta = 0 \\
+ f(1) =  \frac{1}{2 \pi} \int \limits_0^{2 \pi} \frac{1-\sin \theta}{\sqrt{2 - 2 \sin \theta}} \: d \theta =  \frac{1}{2 \pi}\int \limits_0^{2 \pi} \sqrt{\frac{1-\sin \theta}{2}} \: d \theta = \\
+ = \frac{1}{2 \pi}\int \limits_0^{2 \pi} \left|\sin \left(\frac{\theta}{2} - \frac{\pi}{4} \right) \right| d \theta = \frac{1}{\pi}\int \limits_0^{\pi} \sin \left( \frac{\theta}{2} \right) \: d \left( \frac{\theta}{2} \right) = \frac{2}{\pi} \\
+ f(\infty) = \frac{1}{2 \pi} \int \limits_0^{2 \pi} \lim \limits_{a \rightarrow \infty}  \frac{a - \sin \theta}{\sqrt{1 +a^2 - 2a \sin \theta}} \: d \theta = \frac{1}{2 \pi} \int \limits_0^{2 \pi} d \theta = 1\end{gathered}\]
+
+b) \[\begin{gathered}\frac{df}{da} = \frac{1}{2 \pi} \int \limits_0^{2 \pi} \frac{\partial}{\partial a} \left[ \frac{a - \sin \theta}{\sqrt{1 +a^2 - 2a \sin \theta}} \right] \: d \theta = \\
+ = \frac{1}{2 \pi} \int \limits_0^{2 \pi} \left[ \frac{1}{\sqrt{1 +a^2 - 2a \sin \theta}} - \frac{(a - \sin \theta)^2}{(1 +a^2 - 2a \sin \theta)^{3/2}} \right] \: d \theta = \\
+ = \frac{1}{2 \pi} \int \limits_0^{2 \pi}  \frac{\cos^2 \theta}{(1 +a^2 - 2a \sin \theta)^{3/2}}  \: d \theta > 0\end{gathered}\]
+
+\qbox{B2}{Consider the behaviour of the parameter $a(t)  = \dfrac{v(t)}{\omega (t) r} $. Show what happens to $a(t)$ (increases/decreases/remains unchanged) in each of the following cases:\newline
+a) at some moment $a(t) = 1$;\newline
+b) at some moment $a(t) < 1$;\newline
+c) at some moment $a(t) > 1$.}{0.3}
+\[\dot a = \frac{d}{dt} \left( \frac{v}{\omega r}\right) = \frac{\dot v \: \omega r- v \: \dot \omega r}{(\omega r)^2} = - \frac{\mu m g}{\omega r} \bigg( f(a) - a f \left(\tfrac{1}{a} \right) \bigg)\]
+
+Analysing this expression, we obtain
+
+\[\begin{gathered}f(a) - a f \left(\tfrac{1}{a} \right) = \frac{1}{2 \pi} \int \limits_0^{2 \pi} \frac{a - \sin \theta - a( 1- a \sin \theta)}{\sqrt{1 +a^2 - 2a \sin \theta}} d \theta= \\
+ \\ = \frac{a^2-1}{2 \pi} \int \limits_0^{2 \pi} \frac{\sin \theta}{\sqrt{1 +a^2 - 2a \sin \theta}} d\theta\end{gathered}\]
+
+In the region where the integrand is negative the denominator is larger than in the region where it is positive, so the integral is always positive.
+
+Thus:
+
+\[\begin{gathered}\operatorname{sign}( \dot a) = \operatorname{sign}(1 - a); \\ \dot a=0 \Rightarrow a =1.\end{gathered}\]
+
+Note that the answer could also have been obtained from simpler logical considerations.
+
+\ans{a) $a=1 \quad  \Rightarrow \quad a$ is constant;
+
+b) $a<1 \quad \Rightarrow \quad a$ increases;
+
+c) $a>1 \quad \Rightarrow \quad a$ decreases.}
+
+\qbox{B3}{Sketch qualitatively, on a graph whose axes are $v$ and $\omega r$, the trajectories representing different motions of the ring, i.e.\ for given $v_0$ and $\omega_0 r$ draw how they change with time.\newline
+You must draw at least one trajectory for each case of the previous question. In addition, draw the trajectory passing through the point $(v_0, 0)$ and another one starting at the point $(0, \omega_0 r)$.\newline
+Label the axes of the graph and indicate the direction of motion of the system for each trajectory drawn.}{0.6}
+As can be seen from the previous question, all trajectories asymptotically tend to $a = 1$. Moreover, $\dot v < 0$ and $\dot \omega r <0$. The required graph is shown below:
+
+\phimg[189pt]{sfigs/s1.jpg}
+
+\qbox{B4}{Calculate the instantaneous power dissipated when there is only angular velocity $\omega$ $(v = 0)$, and separately when there is only linear velocity $v$ $(\omega = 0)$.}{0.1}
+In the absence of rotation the friction force acting on each piece is directed opposite to the $X$ axis. Then
+
+\[P_v = - F_{tot} v = - \mu  mg \:  v\]
+
+In the absence of translation
+
+\[P_\omega = - \tau_{tot} \omega = - \mu mg \: \omega r\]
+
+A more rigorous argument is given in question B5.
+
+\ans{\[\begin{gathered}P_v = - \mu  mg \:  v \\
+ P_\omega =  - \mu mg \: \omega r\end{gathered}\]}
+
+\qbox{B5}{For given $v$ and $\omega$, calculate the instantaneous power $P$ dissipated by friction at that moment. Give the answer in the form of an integral over a dimensionless variable.}{0.6}
+\[P = \int \vec u \: \cdot \: d \vec F_{fric} = - \mu mg \: \int \limits_0^{2 \pi} \vec{u} \: \cdot \: \frac{\vec u}{u} \:\frac{d \theta }{2 \pi} =  - \mu mg \: \omega r \int \limits_0^{2 \pi} \frac{u}{\omega r} \:\frac{d \theta }{2 \pi}\]
+
+Substituting the expression for the velocity of a piece $\vec u$:
+
+\ans{\[P = - \mu mg \: \omega r \int \limits_0^{2 \pi} \sqrt{1+\left(\frac{v}{\omega r} \right)^2 - 2 \left(\frac{v}{\omega r} \right) \sin (\theta)} \: \:\frac{d \theta }{2 \pi}\]}
+
+\qbox{B6}{Suppose the ring was given a certain initial kinetic energy $E_0$. What must the ratio $a_0 = \dfrac{v_0}{\omega_0 r}$ be for the ring to move for the maximum time?\newline
+\textit{Hint:} try to give the answer to the previous question using only $E_0$ and $a_0$ (and other data from this question), eliminating $v$ and $\omega$ from the equation.}{1.2}
+Let us use the hint.
+
+\[\begin{gathered}E = \frac{m}{2} \Big[ v^2 + (\omega r)^2 \Big] = \frac{m}{2} (\omega r)^2 \:( a^2 + 1) \\
+ m \: \omega r = \sqrt{2 mE} \: \cdot \: \frac{1}{\sqrt{1 + a^2}} \\
+ P(a, E) = - \mu g \sqrt{2 mE} \; \cdot \int \limits_0^{2 \pi} \sqrt{1 - \frac{2a}{1 + a^2} \sin (\theta)}  \: \: \frac{d \theta }{2 \pi}\end{gathered}\]
+
+The last expression can be analysed in several ways, for example by taking the partial derivative with respect to $a$:
+
+\[\frac{\partial}{\partial a} \Big( P(a, E) \Big) = \mu g \sqrt{2 mE}\; \: \frac{1 - a^2}{1+a^2} \; \cdot \int \limits_0^{2 \pi} \frac{\sin \theta}{\sqrt{1 +a^2 - 2a \sin \theta}} \frac{d\theta}{2 \pi}\]
+
+where the integral on the right-hand side coincides with the integral in \textbf{B2} and is positive for any $a$. Since for $a<1$ the function $|P|$ decreases and for $a>1$ it increases, its minimum is reached at $a_0=1$.
+
+Since the power $P$ is always negative and tends to $P \rightarrow 0$ only as $E \rightarrow 0$, it is clear that the motion can end only at $E = 0$. Note also that motion with $a = 1$ is stable, so for $a_0 = 1$ the whole motion occurs with the minimum possible power, i.e.\ it lasts the maximum possible time for the given initial energy $E = E_0$.
+
+\ans{\[a_0 =1\]}
+
+\qbox{B7}{What is the maximum time of motion for initial energy $E_0$?}{0.5}
+As found in the previous question, the motion lasting the maximum time occurs at $a= 1$. The time can then be found from the equation
+
+\[\dot E = P(1, E) = - \mu g \sqrt{2 mE} \; \cdot \int \limits_0^{2 \pi} \sqrt{1 - \sin (\theta)}  \: \: \frac{d \theta }{2 \pi}\]
+
+The integral is evaluated as in question \textbf{B1} using the trigonometric identity given in the problem.
+
+\[\int \limits_0^{2 \pi} \sqrt{1 - \sin (\theta)}  \: \: \frac{d \theta }{2 \pi} = \frac{\sqrt 2}{\pi} \int \limits_0^\pi \sin \left( \frac{\theta}{2} \right) d \left( \frac{\theta}{2} \right) = \frac{2 \sqrt{2}}{\pi}\]
+
+Separating the variables, we obtain
+
+\[\int \limits_{E_0}^0 \frac{dE}{\sqrt{E}} = - \mu g \sqrt{m} \cdot \frac{4}{\pi} \int \limits_{0}^\tau dt\]
+
+from which the answer is easily obtained.
+
+\ans{\[\tau = \frac{\pi}{2 \mu g} \sqrt{\frac{E_0}{m}}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Inhomogeneous system}
+\qbox{C1}{Rewrite the equations of motion from question A3 so that they fit the new conditions.}{0.6}
+The derivation of the friction force and its torque remains the same, but now the total normal reaction is $N = mg \cos \alpha$. Thus the total torque acting on the ring is simply multiplied by $\cos \alpha$.
+
+The equations for the projections of the forces in the plane of motion are a little more complicated: the total force is now not parallel to the velocity of the ring. Denoting $\cos \varphi = \cos(\widehat{\vec v , \: \vec g_{\tau}})$, where $\vec g_\tau$ is the component of $\vec g$ along the plane, we obtain the equations
+
+\ans{\[\begin{gathered}\dot v = -\mu g \: f\left( \frac{v}{\omega r}\right) \cos{\alpha} + g \sin{\alpha} \cos{\varphi} \\
+ \dot \omega r = - \mu g \: f \left(\frac{\omega r}{v} \right) \cos \alpha\end{gathered}\]}
+
+\qbox{C2}{For given initial $\omega_0$ and $v_0 = 0$, draw all possible families of trajectories of the motion of the ring in the coordinates $(v, \omega r)$ (draw a separate graph for each type of curve). Indicate the following:\newline
+a) the corresponding values of the parameters;\newline
+b) the end points (reached by the trajectories in finite or infinite time) in the $(v, \omega r)$ plane. Here it is enough to write for each component whether it tends to zero / tends to infinity / equals or tends to some positive value.\newline
+Label the axes of the graph and indicate the direction of motion of the system for each trajectory drawn.}{2.0}
+Since at the start of the motion the ring has zero velocity $v_0 = 0$, in the previous equation $\cos \varphi = 0$ throughout the motion. $\dot \omega < 0$, i.e.\ $\omega \rightarrow 0 $. Depending on the value of $\tan \alpha$, different cases are possible: $v \rightarrow 0$, $v \rightarrow \text{const}$ and $v \rightarrow \infty$. Which of these cases occurs is determined by the sign of $\dot v$ as $\dfrac{v}{\omega r} \rightarrow \infty$. The required trajectories are shown in the figures.
+
+\phimg[177pt]{sfigs/s2.jpg}
+
+\phimg[178pt]{sfigs/s3.jpg}
+
+\phimg[179pt]{sfigs/s4.jpg}
+
+
+\end{document}

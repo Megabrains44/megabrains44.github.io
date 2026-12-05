@@ -1,0 +1,460 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Maxwell's ``Fish-Eye'' (12 points)}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Refractive index of the ``fish-eye'' (3.5 points)}
+
+\qbox{A1}{The curvature $\rho$ of a plane curve is the reciprocal of the radius of curvature of the trajectory. It can be found as follows:
+\[\rho=\frac{d\theta}{dl}\]
+where $dl$ is an element of length of the curve and $d\theta$ is the angle of rotation of the tangent to the curve. Express the curvature of the ray trajectory $\rho$ in terms of $r$, $\alpha$ and $\dfrac{d\alpha}{dr}$.}{0.3}
+The ray trajectory is planar. If $\alpha$ is the angle between the velocity vector of the ray and the line $OA$, and $\varphi$ is the angle of rotation of the line $OA$, then
+
+\[\tan\alpha=\frac{rd\varphi}{dr}\]
+
+By definition, the curvature is
+
+\[\rho=\frac{d\theta}{dl}\]
+
+where $dl$ is an element of length of the trajectory and $d\theta$ is the angle of rotation of its tangent.
+
+The expressions for $dl$ and $d\theta$ are:
+
+\[dl=\frac{dr}{\cos\alpha} \quad\quad\quad d\theta=d\alpha+d\varphi\]
+
+Then
+
+\[\rho=\cos\alpha\left(\frac{d\alpha}{dr}+\frac{d\varphi}{dr}\right)\]
+
+Expressing this:
+
+\ans{\[\rho=\frac{d\sin\alpha}{dr}+\frac{\sin\alpha}{r}\]}
+
+\qbox{A2}{Consider an arbitrary ray trajectory. Let the refractive index at $OA_0=r_0$ be $n(r_0)=n_0$ and the angle $\alpha(r_0)=\alpha_0$.\newline
+Express the curvature of the ray trajectory at $OA=r$ in terms of $n_0$, $r_0$, $\alpha_0$, $r$, $n(r)$ and $\dfrac{dn(r)}{dr}$.}{1.0}
+Let us prove that for any ray trajectory in a spherically symmetric medium
+
+\[nr\sin\alpha=const=n_0r_0\sin\alpha_0\]
+
+Consider two thin spherical layers with radii $R_1$ and $R_2$. The refractive index of the medium is $n_1$ for $R\leq{R_1}$ and $n_2$ for $R_1\leq{R}\leq{R_2}$.
+
+Let $\alpha$ and $\beta$ be the angles of incidence and refraction at the sphere of radius $R_1$. From Snell's law of refraction we obtain:
+
+\[n_1\sin\alpha=n_2\sin\beta\]
+
+Let $\gamma$ be the angle of incidence at the sphere of radius $R_2$. From the law of sines we find:
+
+\[\displaystyle\frac{R_1}{\sin\gamma}=\displaystyle\frac{R_2}{\sin\beta}\]
+
+Eliminating $\sin\beta$, we obtain:
+
+\[n_1R_1\sin\alpha=n_2R_2\sin\gamma\]
+
+which proves the invariance of the quantity $nr\sin\alpha$.
+
+\phimg[180pt]{sfigs/s1.png}
+
+From this we find:
+
+\[\frac{d\sin\alpha}{dr}=-\frac{n_0r_0\sin\alpha_0}{n^2r^2}\left(n+r\frac{dn}{dr}\right)\qquad\frac{\sin\alpha}{r}=\frac{n_0r_0\sin\alpha_0}{nr^2}\]
+
+Substituting into the expression for the curvature:
+
+\ans{\[\rho=-\frac{n_0r_0\sin\alpha_0}{n^2r}\frac{dn}{dr}\]}
+
+\qbox{A3}{Using the result of question \textbf{A2}, show that the curvature of the trajectory of any ray is constant provided that
+\[n(r)=\frac{n_1}{1+\left(\dfrac{r}{a}\right)^2}\]
+where $n_1$ and $a$ are some positive constants.\newline
+In all the other questions of Part \textbf{A} these constants are considered known.\newline
+Express the curvature of the ray trajectory $\rho$ in terms of $a$, $r_0$ and $\alpha_0$.}{0.4}
+\textit{Note:} the results obtained below can also be found by direct substitution of the expression $n(r)$ into the differential equation for $\rho$.
+
+If the ray trajectory has constant curvature, the variables separate:
+
+\[\int\frac{dn}{n^2}=-\frac{\rho}{n_0r_0\sin\alpha_0}\int rdr\]
+
+Whence
+
+\[\frac{1}{n}=\frac{\rho r^2}{2n_0r_0\sin\alpha_0}+C\]
+
+where $C$ is some constant of integration determined from the initial conditions:
+
+\[\displaystyle\frac{1}{n_0}-\displaystyle\frac{\rho r_0}{2n_0\sin\alpha_0}=C\]
+
+As can be seen, the dependence given in the problem is a solution of the equation obtained.
+
+Hence:
+
+\ans{\[\rho=\displaystyle\frac{2r_0\sin\alpha_0}{a^2+r^2_0}\]}
+
+\qbox{A4}{What is the maximum possible curvature of the ray trajectory $\rho_{max}$ for arbitrary values of $r_0$ and $\alpha_0$?\newline
+Express the answer in terms of $a$.}{0.2}
+The maximum is reached, first, at $\sin\alpha_0=1$ and, second, at $r_0=a$.
+
+Hence:
+
+\ans{\[\rho_{max}=\frac{1}{a}\]}
+
+\qbox{A5}{Show that the trajectories of all rays emitted from a point $A$ at a distance $r_0$ from the point $O$ indeed pass through one common point $B$.\newline
+Also find the distance $AB=L$. Express the answer in terms of $r_0$ and $a$.}{0.8}
+Since $\rho\sim\sin\alpha_0$, the centres of all the circles lie on a straight line perpendicular to $OA$, and the distance from this line to the point $A$ is $l=\displaystyle\frac{r^2_0+a^2}{2r_0}$.
+
+\phimg[220pt]{sfigs/s2.png}
+
+Any two circles, if they intersect, do so at two points. Then, by symmetry, the second intersection point $B$ is common to all the circles and is at a distance $AB$ from point $A$ equal to:
+
+\ans{\[AB=r_0+\displaystyle\frac{a^2}{r_0}\]}
+
+\qbox{A6}{It follows from Fermat's principle that the travel time of all rays from point $A$ to point $B$ is the same.\newline
+Find the time $T$ after the flash of the rays at which they are focused.\newline
+Express the answer in terms of $n_1$, $r_0$, $a$ and the speed of light in vacuum $c$.\newline
+\textit{Note:} you may need the following integral:
+\[\int\frac{dx}{1+k\cos x}=\frac{2}{\sqrt{1-k^2}}\arctan\left(\sqrt{\frac{1-k}{1+k}}\tan\frac{x}{2}\right)+\text{const}\quad\text{for}\quad  -1<{k}<1\]}{0.8}
+\textbf{First method}
+
+
+The simplest approach is to consider the ray travelling along the line $OA$. Its motion is rectilinear, so
+
+\[T=\int\limits_0^{r_0}\frac{ndr}{c}+\int\limits_0^{\frac{a^2}{r_0}}\frac{ndr}{c}\]
+
+Substituting the dependence $n(r)$ and changing the variable to $t=\displaystyle\frac{r}{a}$:
+
+\[T=\frac{n_1 a}{c}\left(\int\limits_0^{\frac{r_0}{a}}\frac{dt}{1+t^2}+\int\limits_0^{\frac{a}{r_0}}\frac{dt}{1+t^2}\right)=\frac{n_1a}{c}\left(\arctan\frac{r_0}{a}+\arctan\frac{a}{r_0}\right)\]
+
+Thus the time does not depend on $r_0$.
+
+\textbf{Second method}
+
+
+The same result can be obtained by explicitly considering the motion along a circle. Consider the one for which $\alpha_0=\frac{\pi}{2}$.
+
+Let $\beta$ be the angular displacement of the ray along the circle from its initial position. Then for $r^2$ from the law of cosines we have:
+
+\[r^2=\left(\frac{a^2+r^2_0}{2r_0}\right)^2+\left(\frac{a^2-r^2_0}{2r_0}\right)^2-2\left(\frac{a^2+r^2_0}{2r_0}\right)\left(\frac{a^2-r^2_0}{2r_0}\right)\cos\beta\]
+
+Let us rewrite this more compactly:
+
+\[r^2=\frac{a^4+r^4_0}{2r^2_0}-\frac{a^4-r^4_0}{2r^2_0}\cos\beta\]
+
+For the time interval we have:
+
+\[dT=\frac{nd\beta}{c\rho}=\frac{a^2r_0n_1}{c(a^2+r^2_0)}\frac{d\beta}{1-\frac{a^2-r^2_0}{a^2+r^2_0}\cos\beta}\]
+
+whence
+
+\[T=\frac{nd\beta}{c\rho}=\frac{a^2r_0n_1}{c(a^2+r^2_0)}\int\limits_0^{\pi}\frac{d\beta}{1-\frac{a^2-r^2_0}{a^2+r^2_0}\cos\beta}=\frac{\pi a^2r_0n_1}{c(a^2+r^2_0)\sqrt{1-\left(\frac{a^2-r^2_0}{a^2+r^2_0}\right)^2}}\]
+
+\ans{\[T=\frac{\pi n_1a}{2c}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Sources on the surface of the ``fish-eye'' (2.5 points)}
+\qbox{B1}{Find the radius $R$ of the ``fish-eye''.}{1.2}
+Denote the images of the sources in the ``fish-eye'' by $S^{''}_1$ and $S^{''}_2$ according to their indices. The points $S^{''}_1$ and $S^{''}_2$ lie on the straight lines passing through the point $O$ and the points $S'_1$, $S'_2$.
+
+In this case $r_0=a=R$, so the images of the point sources in the ``fish-eye'' are at the diametrically opposite points, from which we conclude that the points $S_1$, $S_2$, $S^{''}_1$ and $S^{''}_2$ form a rectangle. Hence the points $S^{''}_1$ and $S^{''}_2$ also lie on the straight lines passing through the points $S_1$ and $S_2$ perpendicular to the segment $S_1S_2$. Extending these lines to their intersections, we find the positions of the points $S^{''}_1$ and $S^{''}_2$, taking into account that $S^{''}_1S^{''}_2\parallel{S_1S_2}$.
+
+The length $S_1S^{''}_1$ is the diameter of the ball; measuring it, we find:
+
+\ans{\[R\approx{2.80L=28.0~\text{cm}}\]}
+
+\phimg[375pt]{sfigs/s3.png}
+
+\qbox{B2}{Does the image $S'_1$ correspond to the source $S_1$? Justify your answer.}{0.1}
+As can be seen from the constructions in question \textbf{B1}:
+
+\ans{The image $S'_1$ cannot correspond to the source $S_1$.}
+
+\qbox{B3}{Find the focal length $F$ of the lens.}{1.2}
+Draw the straight lines through the pairs of points $\left(S^{'}_1, S^{'}_2\right)$ and $\left(S^{''}_1, S^{''}_2\right)$ until they intersect at the point $M$. This point belongs to the plane of the lens. Since the position of the principal optical centre $O$ is known, we immediately reconstruct the plane of the lens and its principal optical axis.
+
+\phimg[375pt]{sfigs/s4.png}
+
+The ray passing through the image $S'_2$ parallel to the principal optical axis passes, before refraction at point $A$, through the focus of the lens $F$. Drawing this ray, we find:
+
+\phimg[375pt]{sfigs/s5.png}
+
+\ans{\[F\approx{1.5L}=15~\text{cm}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Focal length of the ``fish-eye'' (2.0 points)}
+\qbox{C1}{Find $\Delta{\varphi}$. Express the answer in terms of $\alpha$, $n_1$, $a$ and $R$.}{0.5}
+We use the solution of question \textbf{A5}. At the point $B$, at a distance $R+\displaystyle\frac{a^2}{R}$ from the point of refraction $A$, the rays leaving point $A$ simultaneously would be focused.
+
+Denote the refractive index of the ``fish-eye'' at its surface by $n_0=\displaystyle\frac{n_1}{1+\displaystyle\frac{R^2}{a^2}}$.
+
+Then the angle of refraction of the ray is $\theta=\displaystyle\frac{\alpha}{n_0}$. During the motion of the ray from point $A$ to point $B$, the velocity vector of the ray would turn through the angle $2\theta$. Since we work in the paraxial approximation:
+
+\ans{\[\Delta\varphi=\displaystyle\frac{4\alpha R^2}{n_1a^2}\]}
+
+\qbox{C2}{$\Delta{\alpha}$ can be written as $\Delta{\alpha}=k\alpha$.\newline
+Find the proportionality coefficient $k$. Express the answer in terms of $n_1$, $R$ and $a$.}{0.3}
+We find the angle $\beta$:
+
+\[\pi-\alpha+\beta=2\pi-(\pi-\Delta{\varphi})-2\theta\Rightarrow{\beta=\alpha+\Delta{\varphi}-2\theta}=\alpha\left(1+\displaystyle\frac{2(R^2-a^2)}{n_1a^2}\right)\]
+
+The total angle of rotation of the ray $\Delta{\alpha}$ is
+
+\[\Delta{\alpha}=\alpha+\beta=2\alpha\left(1+\displaystyle\frac{(R^2-a^2)}{n_1a^2}\right)\]
+
+whence:
+
+\ans{\[k=2\left(1+\displaystyle\frac{(R^2-a^2)}{n_1a^2}\right)\]}
+
+\qbox{C3}{Express the focal length $F$ of the ``fish-eye'' in terms of $R$ and $k$.}{0.2}
+Then for the focal length we have:
+
+\[F=R-\displaystyle\frac{\beta R}{\Delta{\alpha}}\]
+
+or:
+
+\ans{\[F=\frac{R}{k}\]}
+
+\qbox{C4}{For fixed values of $n_1$, state whether the lens is converging or diverging for different values of the parameter $a$. Justify your answer.\newline
+Plot the graphs of the focal length $F(x)$ versus the parameter $x=\dfrac{R}{a}$ for all its possible values for $n_1=1.5;\ 2.0;\ 2.5;\ 3.0;\ 4.0$ and $R=5$~a.u.}{1.0}
+Substituting the value of $k$, we obtain:
+
+\[F=\displaystyle\frac{R}{2\left(1+\displaystyle\frac{R^2-a^2}{n_1a^2}\right)}\]
+
+Since $n_1>1$, the denominator of the expression for $F$ is always positive.
+
+\ans{The lens is always converging}
+
+The graph shows the dependences $F(x)$ for $R=5$~a.u.\ at $n_1=1.5;~2.0;~2.5;~3.0;~4.0$ (from top to bottom).
+
+Here the parameter satisfies $\cfrac{R}{a}\leq{\sqrt{n_1-1}}$.
+
+\phimg[330pt]{sfigs/s6.png}
+
+\Needspace{10\baselineskip}
+\parthead{Part D. Determining the parameters of the ``fish-eye'' (4.0 points)}
+\qbox{D1}{Find the dependence of the coordinate $y$ of the beam on the screen on $h<h_1$ in the experiment with the lens. Express the answer in terms of $h$, $L$, $F_0$, $F$ and $R$.}{0.6}
+In the paraxial approximation the angle of incidence is $\alpha=\cfrac{h}{R}$. After passing through the fish-eye, the beam moves at an angle $\Delta\alpha=k\alpha$ to the principal optical axis of the lens, as if it were emitted from its focus.
+
+Then it crosses the plane of the lens at the point with coordinate $y_1$ equal to:
+
+\[y_1=k\alpha(L-F_0)\]
+
+A beam of parallel rays converges in the focal plane of the lens. Using this, we reconstruct the path of the beam after the lens. Let the beam move at an angle $\gamma$ to the principal optical axis after passing the lens. Then:
+
+\[\gamma F+y_1=\Delta\alpha F\]
+
+whence:
+
+\[\gamma=\Delta\alpha\left(1-\frac{L-F_0}{F}\right)\]
+
+For the coordinate $y$ of the beam on the screen we obtain:
+
+\[y=y_1+\gamma L=(k+1)\alpha\left(L-(L-F_0)\left(\frac{L}{F}-1\right)\right)\]
+
+or:
+
+\ans{\[y(h)=\frac{h}{F_0}\left(L-(L-F_0)\left(\frac{L}{F}-1\right)\right)\]}
+
+\qbox{D2}{Find the dependence of the coordinate $y$ of the beam on the screen on $h<h_1$ in the experiment without the lens. Express the answer in terms of $h$, $L$, $F_0$, $F$ and $R$.}{0.4}
+At $h=h_1$ a jump is observed in the graph, because the light beam no longer crosses the lens and falls directly on the screen. We immediately find:
+
+\[y=k\alpha(2L-F_0)\]
+
+or:
+
+\ans{\[y(h)=\frac{h}{F_0}(2L-F_0)\]}
+
+\qbox{D3}{Find, to three significant figures, the values of the focal length of the ``fish-eye'' $F_0$ and of the proportionality coefficient $k$.}{0.2}
+For $F_0$ we have:
+
+\[F_0=\frac{R}{k}\]
+
+Then from the expression for $k_2$ we find:
+
+\ans{\[F_0=\frac{2L}{1+k_2}=5.88~\text{cm}\]}
+
+\ans{\[k=\frac{R}{F_0}=2.55\]}
+
+\qbox{D4}{Determine the numerical value of the radius of the lens $r$.}{0.3}
+At the moment of the jump the ray passes through the edge of the lens without being refracted by it. Let the coordinate $y$ of the beam on the screen at this moment be $H'=12.7~\text{cm}$. From similar triangles we find:
+
+\[\frac{r}{L-F_0}=\frac{H'}{2L-F_0}\]
+
+whence:
+
+\[r=\frac{(L-F_0)H'}{2L-F_0}\]
+
+After numerical substitution:
+
+\ans{\[r=5.26~\text{cm}\]}
+
+\qbox{D5}{Find, to three significant figures, the numerical value of the focal length of the lens $F$. Is the lens converging or diverging?}{0.3}
+From the expression for $k_1$ we find:
+
+\[F=\frac{kL(L-F_0)}{k(2L-F_0)-k_1R}=\frac{L(L-F_0)}{2L-F_0(1+k_1)}\]
+
+After numerical substitution we find:
+
+\ans{\[F=-17.1~\text{cm}\]}
+
+\ans{The lens is diverging}
+
+\qbox{D6}{Obtain an exact expression for $\Delta{\varphi}$. Express the answer in terms of $\alpha$, $n_1$, $a$, $R$.}{0.6}
+The radius of the circle along which the beam moves is:
+
+\[R_0=\frac{R^2+a^2}{2R\sin\theta}\]
+
+From the law of cosines we find the distance between the centres of the circle and of the ``fish-eye'':
+
+\[L^2=R^2+R^2_0-2RR_0\sin\theta=R^2+\cfrac{(R^2+a^2)^2}{4R^2\sin^2\theta}-(R^2+a^2)\]
+
+Substituting $\sin\theta$, we obtain:
+
+\[L^2=a^2\left(\frac{n^2_1a^2}{4R^2\sin^2\alpha}-1\right)\]
+
+We use the law of sines:
+
+\[\frac{L}{\cos\theta}=\frac{R}{\sin\cfrac{\Delta{\varphi}}{2}}\]
+
+Thus:
+
+\[\Delta{\varphi}=2\arcsin\frac{R\cos\theta}{L}\]
+
+from which we find:
+
+\ans{\[\Delta{\varphi}=2\arcsin\left(\frac{R}{a}\sqrt{\frac{1-\cfrac{\sin^2\alpha(R^2+a^2)^2}{n^2_1a^4}}{\cfrac{n^2_1a^2}{4R^2\sin^2\alpha}-1}}\right)\]}
+
+\qbox{D7}{Obtain an equation determining $n_1$. The equation must contain only $n_1$, $\alpha_0$ and $k$.}{0.6}
+For the angle of rotation of the beam we have:
+
+\[\Delta{\alpha}=2\alpha-2\theta+\Delta\varphi\]
+
+Hence:
+
+\[\Delta\alpha=2\alpha-2\arcsin\left(\frac{\sin\alpha(R^2+a^2)}{n_1a^2}\right)+2\arcsin\left(\frac{R}{a}\sqrt{\frac{1-\cfrac{\sin^2\alpha(R^2+a^2)^2}{n^2_1a^4}}{\cfrac{n^2_1a^2}{4R^2\sin^2\alpha}-1}}\right)\]
+
+From the expression for the coefficient $k$ we find:
+
+\[\frac{R^2}{a^2}=1+\frac{n_1(k-2)}{2}\]
+
+Substituting, we obtain:
+
+\[\scalebox{0.82}{$\displaystyle \Delta\alpha=2\alpha-2\arcsin\left(\frac{\sin\alpha}{n_1}\left(2+\frac{n_1(k-2)}{2}\right)\right)+2\arcsin\left(\sqrt{\left(1+\frac{n_1(k-2)}{2}\right)\left(\cfrac{1-\left(\cfrac{\sin\alpha}{n_1}\left(2+\cfrac{n_1(k-2)}{2}\right)\right)^2}{\cfrac{n^2_1}{4\sin^2\alpha\left(1+\cfrac{n_1(k-2)}{2}\right)}-1}\right)}\right)$}\]
+
+The asymptotic tendency to infinity is reached at $\Delta\alpha=\cfrac{\pi}{2}$. Then the equation for $n_1$ is:
+
+\ans{\[\scalebox{0.82}{$\displaystyle \frac{\pi}{2}=2\alpha_0-2\arcsin\left(\frac{\sin\alpha_0}{n_1}\left(2+\frac{n_1(k-2)}{2}\right)\right)+2\arcsin\left(\sqrt{\left(1+\frac{n_1(k-2)}{2}\right)\left(\cfrac{1-\left(\cfrac{\sin\alpha_0}{n_1}\left(2+\cfrac{n_1(k-2)}{2}\right)\right)^2}{\cfrac{n^2_1}{4\sin^2\alpha_0\left(1+\cfrac{n_1(k-2)}{2}\right)}-1}\right)}\right)$}\]}
+
+\qbox{D8}{Enter into the table in the answer sheet the values of the angles $\theta(n_1)$ and $\Delta{\varphi}(n_1)$, to hundredths of a degree, for the specified values of $n_1$. Find, to two significant figures, the values of $n_1$ and $a$.}{1.0}
+Solving the equation for $n_1$, we find:
+
+\ans{\[n_1=5.1\]}
+
+We also find $a$:
+
+\[a=\frac{R}{\sqrt{1+\cfrac{n_1(k-2)}{2}}}\]
+
+\ans{\[a=9.7~\text{cm}\]}
+
+
+\end{document}

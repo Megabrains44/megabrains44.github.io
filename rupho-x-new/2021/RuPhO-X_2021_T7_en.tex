@@ -1,0 +1,167 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Air Cushion}
+\end{center}
+\vspace{4pt}
+
+An air cushion is often used to move heavy loads. In this problem we study the principle of its operation, which is shown schematically in the figure below.
+
+Consider the following configuration of the system. Under the platform there is a cylindrical space of diameter $D=40~\text{cm}$ and height $h=10~\text{cm}$ into which air is pumped. The temperature of the surrounding air is $T_0=300~\text{K}$, the atmospheric pressure $P_{atm}=1.01\cdot 10^5~\text{Pa}$. The weight of the platform and the surrounding structures is $W=78.48~\text{kN}$. When the force of the air pressure exceeds this value, the platform rises, forming a gap of width $\varepsilon$ with the surface. Assume that the compressor maintains a constant flow of air.
+
+In the problem the air may be considered an ideal gas. The flow of the gas is considered adiabatic and in equilibrium. We will be mainly interested in steady modes of operation.
+
+For numerical calculations in the problem, use the values of the molar mass of air $\mu=29.0~\text{g/mol}$ and $\gamma=c_P/c_V=1.4$. Also, for the specific heat capacities at constant pressure and constant volume the relation $c_P-c_V=r$ holds, where $r=287~\text{J/(kg}\cdot\text{K)}$, and the equation of state can be written as $P=\rho rT$.
+
+\phimg[250pt]{figs/t7_cushion.png}
+
+\parthead{Part A. Equilibrium of the platform (1 point)}
+
+\qbox{A1}{Express $c_V$ and $c_P$ in terms of $r$ and $\gamma$. Find their values.}{0.5}
+
+\qbox{A2}{How does the ratio $P_0/P_{atm}$ of the pressure in the cylindrical cavity to the atmospheric pressure depend on the weight of the platform and the geometric parameters of the system?}{0.5}
+
+\parthead{Part B. Basics of the operation of an air cushion (5.5 points)}
+
+\noindent The mass flow rate of the gas flowing out through the gap at the surface is given by the expression $dm/dt=\rho vA$, where $v$ and $\rho$ are the speed and density of the outflowing gas.
+
+Consider a jump in the density and pressure of a gas propagating with speed $c$ in a tube of unit cross-section. The disturbed region of the gas moves with speed $v$, and the undisturbed region is at rest. Let the pressure and density in the disturbed region of the gas be $P$ and $\rho$ respectively, and in the undisturbed region $P_0$ and $\rho_0$ respectively. The temperature in the undisturbed region of the gas is $T$.
+
+Some of the following reasoning is conveniently carried out in the reference frame in which the wave front (the boundary of the undisturbed region) is at rest.
+
+\qbox{B1}{Express the speed $v$ of the disturbed region of the gas in terms of $c$, $\rho$ and $\rho_0$.}{0.5}
+
+\qbox{B2}{Express the pressure difference $P-P_0$ in terms of $\rho$, $\rho_0$ and $c$.}{1.0}
+
+\qbox{B3}{Express $c$ in terms of $\gamma$, $r$, $T$.}{0.5}
+
+\qbox{B4}{Calculate the speed of sound in air at the given ambient temperature $T_0$.}{0.5}
+
+When the gas flows out from under the platform, it expands adiabatically, and its temperature $T$ will differ from $T_0$.
+
+For convenience one can introduce the Mach number $M=v/c$, where $c$ is the speed of sound in the outflowing gas; then the mass flow rate can be rewritten as $dm/dt=\rho AMc$.
+
+\qbox{B5}{Express the mass flow rate $dm/dt$ in terms of $M$, $\gamma$, $T/T_0$ and the combination $P_0A\gamma/c_0$, where $c_0$ is the speed of sound at temperature $T_0$.}{1.0}
+
+\qbox{B6}{Express the speed of the gas $v$ in terms of $M$, $T$, $r$ and $\gamma$.}{0.5}
+
+\qbox{B7}{Using Bernoulli's equation for a compressible gas in the form $\cfrac{v^2}{2}+c_PT=\text{const}$, find the ratio of temperatures $T/T_0$ in terms of $M$ and $\gamma$.}{1.5}
+
+\parthead{Part C. Critical regime of gas flow (2.0 points)}
+
+\noindent It can be shown that when a gas flows from a narrow place into a wide one, the flow speed $v$ cannot exceed the speed of sound in this medium (i.e.\ $M\le1$). When the pumped air flow changes, the outflow speed of the gas $v$ also changes. For sufficiently large flows the speed $v$ can reach its maximum value $c$.
+
+\qbox{C1}{Express $dm/dt$ in terms of $M$, $\gamma$ and $P_0A\gamma/c_0$, and sketch this dependence on $M$ for $M\in[0;1]$. Find the value of $M$ at which the flow reaches its maximum value (this regime is called critical).}{1.0}
+
+\qbox{C2}{Let the compressor deliver a flow of $5.0~\text{m}^3/\text{min}$. Calculate the values of $\varepsilon$, $T$, $P$, $v$ and $\rho$ of the outgoing flow in the critical regime.}{1.0}
+
+\parthead{Part D. Roughness of the surface (1.5 points)}
+
+\noindent In practice, irregularities of the surface do not allow the gap $\varepsilon$ to exceed $0.5~\text{mm}$, so the critical regime cannot be reached.
+
+\qbox{D1}{Calculate the values of $M$, $T$, $P$, $v$ and $\rho$ of the outflowing gas at $\varepsilon=0.5~\text{mm}$ and $dm/dt=0.1~\text{kg/s}$.}{1.5}
+
+\end{document}

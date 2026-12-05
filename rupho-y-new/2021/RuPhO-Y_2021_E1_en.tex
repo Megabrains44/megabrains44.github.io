@@ -1,0 +1,227 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Polarization}
+\end{center}
+\vspace{4pt}
+
+\noindent This experiment is devoted to a large-scale study of polarization and its applications.
+
+\textbf{Attention!} In all parts of the experiment, estimation of uncertainties is NOT required!
+
+\textbf{Attention!} It is forbidden to write or make marks on the protractors and other items of equipment! You may write on masking tape stuck on them beforehand.
+
+\parthead{Equipment (common to all parts)}
+
+\begin{enumerate}[leftmargin=22pt,itemsep=1pt,topsep=2pt]
+\item Polarizers (2 pcs.) with known transmission planes (allowed direction: $0^{\circ}-180^{\circ}$ ($\pm5^{\circ}$)). The polarizers are mounted in round black frames with a wide inner window: its diameter is $2~\text{cm}$
+\item Lenses (2 pcs.)
+\item Mirror
+\item Incandescent lamp
+\item DC voltage source \textbf{(do not apply a voltage higher than 12 V to the lamp!)} (the required pair of plugs is easy to choose by trying to connect each of the pairs to the source)
+\item Light sensor: photodiode on a magnet, multimeter, 9 V battery, terminal block, Wago connectors (3 pcs.), 10~k$\Omega$ resistor
+\item Screen with a magnetic surface, with a holder for a sheet of paper
+\item Stand with bosses (3 pcs.) and clamps (3+1 pcs.)
+\item Optical bench with 2 riders
+\item Lifting tables (2 pcs.)
+\item Magnetic holder (3 pcs.) for polarizers and plates
+\item Laser holder (2 pcs.) (with a screwdriver)
+\item Ruler
+\item Cardboard
+\item Masking tape
+\item Scissors and paper (on request)
+\end{enumerate}
+
+\phimg[400pt]{figs/e1_equipment.jpg}
+
+The light sensor should be assembled according to the circuit given, using the $10~\text{k}\Omega$ resistance issued to you as the resistor. Pay attention to the polarity of the connections!
+
+\parthead{Part A. Stoletov's stack (7.0 points)}
+
+\noindent\textbf{Equipment (additional for Part A)}
+
+\begin{enumerate}[leftmargin=22pt,itemsep=1pt,topsep=2pt]
+\item Plates (10 pcs.)
+\item Binder clip
+\end{enumerate}
+
+It is often necessary to obtain high-power polarized light. Unfortunately, ordinary polarizers cannot do this, since they burn out at such high light intensities, so ``Stoletov's stack'' is used: a set of glass plates pressed against each other and placed at Brewster's angle to the incident beam. It is known from theory that if a beam falls on a plate at Brewster's angle, the reflected light is completely polarized, and the transmitted light is partially polarized.
+
+\qbox{A1}{Calculate Brewster's angle theoretically (taking $n = 1.5$ as known).}{1.0}
+
+\qbox{A2}{Determine Brewster's angle experimentally. Draw a diagram of your experimental setup, give the results of the measurements and your answer.}{1.5}
+
+Next you are to determine the degree of polarization of the light transmitted through Stoletov's stack as a function of the number of glass plates in it. When assembling the experimental setup, you may use any equipment issued to you to adjust heights.
+
+\qbox{A3}{Draw a diagram of your experimental setup.}{1.0}
+
+\qbox{A4}{As you may have noticed, if partially polarized light is viewed through a polarizer, the observed light intensity depends on the orientation of the polarizer. The degree of polarization is the quantity $P=\cfrac{I_{max}-I_{min}}{I_{max}+I_{min}}$, where the minimum and maximum intensities correspond to certain positions of the polarizer.\newline
+For each size of Stoletov's stack (from 1 to 10 plates), determine the degree of polarization of the light transmitted through it.}{2.0}
+
+\qbox{A5}{What number of plates must be used to obtain a degree of polarization of $95\%$?}{1.5}
+
+\parthead{Part B. Saccharimeter (4.0 points)}
+
+\noindent\textbf{Equipment (additional for Part B)}
+
+\begin{enumerate}[leftmargin=22pt,itemsep=1pt,topsep=2pt]
+\item Red and green lasers with a clamp
+\item 2 AAA batteries (for the lasers)
+\item Tube with a glass bottom
+\item Sugar syrup (2 jars)
+\item Container (for draining)
+\item Paper towels (on request)
+\end{enumerate}
+
+Some chemical compounds have optical properties. In particular, in this part of the problem you will investigate the rotation of the plane of polarization when linearly polarized light passes through sugar syrup.
+
+\qbox{B1}{Measure the dependence of the rotation of the plane of polarization on the thickness of the syrup layer. Sketch your setup and give the results of all measurements. The measurements should be made with the solution illuminated both by the red and by the green laser (separately). Plot the points of both dependences on one graph.}{3.0}
+
+\qbox{B2}{Determine the parameters of the dependences obtained for the different lasers.}{1.0}
+
+\parthead{Part C. Wave plates (9.0 points)}
+
+\noindent\textbf{Equipment (additional for Part C)}
+
+\begin{enumerate}[leftmargin=22pt,itemsep=1pt,topsep=2pt]
+\item Wave plates No.~1, No.~2. The plates are mounted in round black frames with a narrow inner window: its diameter is $1~\text{cm}$
+\item 3D glasses No.~1, No.~2
+\item Lens with a diffraction grating
+\item Green laser with a clamp
+\item 2 AAA batteries (for the laser)
+\end{enumerate}
+
+A wave plate is a plate of a uniaxial crystal whose optical axis (whose direction we specify by the unit vector $\vec{y}$) lies in its plane. In a wave plate a path difference $\Delta n l$ arises between the ordinary ray ($\vec{E} \perp \vec{y}$) and the extraordinary ray ($\vec{E} \parallel \vec{y}$), where $\Delta n$ is the difference between the refractive indices for the ordinary and extraordinary rays and $l$ is the thickness of the plate. Usually this path difference is formulated in terms of some wavelength:
+
+1. Half-wave ($\lambda/2$) plates: $\Delta n \cdot l = \left( m + \dfrac{1}{2} \right) \lambda$;
+
+2. Quarter-wave ($\lambda/4$) plates: $\Delta n \cdot l = \left(m + \dfrac{1}{4} \right) \lambda$ or $\Delta n \cdot l = \left(m + \dfrac{3}{4} \right) \lambda$.
+
+As the reference we take the wavelength of the green laser: $\lambda_\text{g}=532~\text{nm}$.
+
+\qbox{C1}{Sketch and describe an experiment that allows $\lambda/2$ and $\lambda/4$ plates to be distinguished from each other.}{0.5}
+
+\qbox{C2}{Sketch and describe an experiment that allows a single-mode half-wave plate $\left(\Delta n \cdot l = \dfrac{1}{2} \lambda\right)$ to be distinguished from a multi-mode one $\left(\Delta n \cdot l = \left( m + \dfrac{1}{2} \right) \lambda\right)$.}{1.0}
+
+\qbox{C3}{In the table in the answer sheet, mark which types of plates plates No.~1 and No.~2 correspond to. For each plate, determine and write in the table the direction of the optical axis (up to rotation by a multiple of $90^{\circ}$). If there are multi-mode plates among them, calculate the numbers $m$ for them. Describe all your actions and observations, give the results of all measurements and justifications of all answers.}{5.0}
+
+\qbox{C4}{Using the table given, state the substance of which, in your opinion, the plates are made if their thickness is $l \approx 1~\text{mm}$.}{0.5}
+
+The possibilities offered by wave optics have long been used in everyday life. In the following questions you will have to make assumptions about how 3D glasses are constructed. Make explanatory drawings and, where possible, measure the characteristics of some elements.
+
+\begin{enumerate}[leftmargin=22pt,itemsep=1pt,topsep=2pt]
+\item If your scheme includes a plane-parallel plate, state its optical thickness $nl$.
+\item If your scheme includes a lens, state its focal length $f$.
+\item If your scheme includes a colour filter, state the characteristic wavelengths of its transmission and absorption bands.
+\item If your scheme includes a polarizer, state the angle between its transmission plane and the vertical.
+\item If your scheme includes a wave plate, state its ``optical thickness'' $\Delta n \cdot l$ in terms of the wavelength of the green laser. For example, $\Delta n \cdot l = 20.21 \lambda_\text{g}$.
+\end{enumerate}
+
+\qbox{C5}{Suggest the simplest possible construction of 3D glasses No.~1. Propose a technology for creating a stereoscopic (seemingly three-dimensional) image with a flat screen using these glasses.}{1.0}
+
+\qbox{C6}{Suggest the simplest possible construction of 3D glasses No.~2. Propose a technology for creating a stereoscopic (seemingly three-dimensional) image with a flat screen using these glasses.}{1.0}
+
+\end{document}

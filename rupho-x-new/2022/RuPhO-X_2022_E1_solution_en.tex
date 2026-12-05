@@ -1,0 +1,403 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\usepackage{longtable}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Adhesion of a Liquid Jet}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Kinematics of the jet}
+\qbox{A1}{Investigate the dependence $z(x)$ experimentally. Make at least 15 measurements. Describe the method in detail.}{1.3}
+To obtain the dependence $z(x)$ the coordinates of the jet must be recorded. This can be done by placing a sheet of graph paper parallel to the plane of motion of the water and marking points with a pen.
+
+\qbox{A2}{Determine $U_{0}$.}{0.8}
+We obtain a linearization of the dependence $z(x)$:
+\[\begin{gathered}x(t) = U_0\cdot t \\
+ z(t) = \frac{gt^2}{2} \\
+ z = \frac{gx^2}{2U_0^2}\end{gathered}\]
+
+With this linearization we can determine $U_0$ from the slope of the dependence $z(x^2)$.
+
+\qbox{A3}{Determine the inner cross-sectional area $A_0$ of the nozzle and the diameter $D_j$ of the jet at its exit.}{0.5}
+Using the measuring cylinder and the stopwatch, the volume flow rate $Q$ can be measured at the chosen speed.
+
+\[A = \frac{Q}{U_0} = 1.96~\text{mm}^2\]
+
+\[D = 2\sqrt{\frac{A}{\pi}} = 1.58~\text{mm}\]
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Spiral}
+\qbox{B1}{Obtain the dependence $z(X)$ experimentally; make at least 30 measurements. Read the warning below.}{1.5}
+We assemble a setup that produces the required spiral.
+
+We place a sheet of graph paper inside the test tube and record the dependence using this graph paper.
+
+When recording the dependence we take into account that the outer and inner diameters of the tube differ, so we correct the values of $x$:
+\[x_{\text{true}} = \frac{D_{\text{outer}}}{D_{\text{inner}}}x\]
+
+\qbox{B2}{Plot the graph of the dependence $z(X)$.}{0.8}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\qbox{B3}{Calculate $\psi (s)$ and plot the graph of this dependence.}{1.3}
+$\psi$ can be determined in several ways:
+
+1.) By drawing a smoothing curve on the graph of $z(x)$ and determining $\psi$ with tangent lines.
+
+2.) By determining $\psi$ from two neighbouring points: $\cot(\psi) = \frac{z_i-z_{i-1}}{x_i-x_{i-1}}$
+
+$s$ is determined iteratively:
+
+$s_{i+1} = s_i + \sqrt{(z_{i+1}-z_i)^2+(x_{i+1}-x_i)^2}$
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Dependence of the shape of the jet on the radius of the tube}
+\qbox{C1}{For all the test tubes measure $\lambda (R)$ with the same initial conditions.}{0.8}
+When measuring $\lambda$ on different tubes it is important to keep the measurement conditions the same; they include $\psi_0$, the speed of the jet when it hits the tube, how tightly the jet is pressed against the tube, and also the method of measuring $\lambda$.
+
+\qbox{C2}{Plot the points corresponding to the experimental data obtained in the previous question on the graph of $z(X)$. On this basis draw a conclusion about the validity of the statement: ``The radius $R$ of the tube does not affect the dependence $z(X)$ for the same initial conditions $(U_{0}, \psi_0)$''.}{0.5}
+On plotting the points corresponding to the different tubes on the original graph of $z(x)$, one can see that, within the uncertainty, they lie on the dependence. This means that the radius of the tube does not affect the dependence $z(x)$ for the same initial conditions.
+
+\Needspace{10\baselineskip}
+\parthead{Part D. Theoretical calculation of the shape of the jet}
+\qbox{D1}{Obtain the coefficients $a$, $b$ and $c$ of the parabolic approximation of the dependence $\psi (s) = as^2 + bs + c$.}{2.0}
+Differentiate $\sigma(a,b,c,\{s_i,\psi_i\})$ with respect to $a$, $b$, $c$:
+\[\left\{\begin{array}{l}\frac{\partial \sigma}{\partial a}=\sum 2\left(a s_{i}^{2}+b s_{i}+c-\psi_{i}\right) x_{i}^{2}=0 \\ \frac{\partial \sigma}{\partial b}=\sum 2\left(a s_{i}^{2}+b s_{i}+c-\psi_{i}\right) x_{i}=0 \\ \frac{\partial \sigma}{\partial c}=\sum 2\left(a s_{i}^{2}+b s_{i}+c-\psi_{i}\right)=0\end{array}\right.\]
+
+Simplify this system:
+\[\left\{\begin{array}{l}a \sum s_{i}^{4}+b \sum s_{i}^{3}+c \sum s_{i}^{2}-\sum s_{i}^{2} \psi _{i}=0 \\ a \sum s_{i}^{3}+b \sum s_{i}^{2}+c \sum s_{i}-\sum s_{i} \psi _{i}=0 \\ a \sum s_{i}^{2}+b \sum s_{i}+c\cdot n-\sum \psi _{i}=0\end{array}\right.\]
+
+Having calculated all the necessary sums, we solve it.
+
+\qbox{D2}{Suppose that a layer of water of height $H$ flows steadily and uniformly over a flat surface of a solid body. One may assume that the pressure difference between points lying on different ends of the same streamline does not depend on the streamline, since otherwise the streamlines would be curved. Find the velocity distribution $u(h)$ inside this layer, where $h$ is the height above the surface. Express the answer in terms of the speed of the water at the surface $U_{\text{surf}}$, $h$ and $H$. Express the viscous friction force $F_{\text{visc, 1}}$ exerted by the surface on a section of the layer of width $W$ and length $L$ in terms of $U_{\text{surf}}$, $A$, $W$, $L$, $\eta$, where $A = WH$ is the cross-sectional area.}{0.7}
+Consider the layer enclosed between the heights $h$ and $H$. Since the flow is steady, the forces acting on the layer are balanced.
+
+Clearly, viscous friction forces act only on the lower side of the layer, since the upper surface is free. The force balance equation is then
+\[\Delta P \cdot (H-h) W + \eta W L \frac{\partial u }{\partial h} = 0,\]
+where $\Delta P$ is the constant pressure difference between the ends of the layer. From this it is easy to conclude that the dependence $u(h)$ is quadratic.
+
+We find the coefficients by substituting the known boundary conditions:
+\[\begin{gathered}u(0) = 0 \quad u(H) = U_{\text{surf}} \\ F_{\text{fr}} (H) \propto \frac{\partial u }{\partial h} (H) = 0\end{gathered}\]
+
+Solving the system of three linear equations for the parameters of the dependence
+\[u(h) = C_1 h^2 + C_2 h + C_3,\]
+we finally obtain
+
+\ans{\[u(h) = 2U_{\text{surf}} \left( \frac{h}{H}-\frac{h^2}{2H^2} \right)\]}
+
+The expression for the viscous friction force can be obtained by substituting the dependence $u(h)$ into the explicit expression for $F_{\text{fr}}$:
+
+\ans{\[F_{\text{visc}} = \frac{2\eta LW^2}{A}U_{\text{surf}}\]}
+
+\qbox{D3}{Express $U_{\text{surf}}$ in terms of $U$.\newline \textit{Recall} that $U$ is a characteristic quantity defined by the expression $Q = AU$.}{0.6}
+In fact, the problem reduces to expressing the total flux of liquid in terms of $U_{\text{surf}}$ by elementary integration.
+\[Q = \int \limits_0^H u(h) W dh = 2U_{\text{surf}}WH \int \limits_0^1 \left( x-\frac{x^2}{2} \right) dx = \frac{2}{3} U_{\text{surf}}WH\]
+
+From which it obviously follows that
+
+\ans{\[U_{\text{surf}} = \frac{3}{2} U\]}
+
+\qbox{D4}{Formulate the law of conservation of mass for this piece. Express the answer in terms of $U$, $A$, $ds$, $\rho$.}{0.2}
+\ans{\[dm = \rho A ds = \text{const}\]}
+
+\qbox{D5}{Write Newton's second law in vector form in terms of momentum. Take as the basis the orthonormal triple of vectors $\left(\vec{t} (s), \vec{n} (s), \vec{b} (s) \right)$: $\vec{t}$ is directed along the jet; $\vec{n}$ is directed perpendicular to the surface of the tube, away from it; $\vec{b}$ is their orthogonal complement (in the tangent plane, perpendicular to $\vec{t}$). When writing the change in momentum of the jet, neglect the velocity distribution inside it and consider it a flow uniform over the cross-section moving with speed $U(s)$; this approximation can be used because taking into account the non-uniformity of the velocity in this term gives a correction factor very close to 1. Use question D4 to simplify this expression.}{1.5}
+It is fairly obvious that the momentum of the piece under study is
+\[dm \cdot \vec{U} = \rho A ds \cdot U \vec{t}\]
+
+Using the previous question, $dm$ can be taken outside the time derivative:
+\[\frac{d}{dt} \left[  \rho A ds \cdot U \vec{t} \right] = \rho A ds \cdot \frac{d}{dt} \left[  U \vec{t} \right]\]
+
+It remains to write correctly the forces acting on the piece. Only the viscous friction force may require additional transformations: combining the results of D2 and D3 we obtain
+\[\vec F_{\text{visc}} = - \frac{3C\eta W^2}{A} ds \cdot U \vec{t}.\]
+
+Combining all the results obtained, we write the law in the form:
+
+\ans{\[\rho Ads\cdot\frac{d}{dt}\left[U\vec{t}\right]=\rho A g \vec{z}ds-\Delta PW\vec{n}ds-\frac{3C\eta W^2}{A}U\vec{t}ds\]}
+
+\qbox{D6}{Eliminate time from the equation using the identity of the operators
+\[\frac{d}{dt} \equiv U \cdot \frac{d}{ds}\]}{0.2}
+\ans{\[\rho AU\cdot\frac{d}{ds}\left[U\vec{t}\right]=\rho A g \vec{z}-\Delta PW\vec{n}-\frac{3C\eta W^2}{A}U\vec{t}\]}
+
+\qbox{D7}{Find the projections of $\cfrac{d}{ds} ( U \vec{t} )$ onto $\vec t$ and $\vec{b}$. Express the answers in terms of functions of $U$, $\psi$ and their derivatives with respect to $s$.}{0.6}
+Differentiating the product by the Leibniz rule, we obtain:
+\[\frac{d}{ds}\left[U\vec{t}\right] = \frac{dU}{ds} \vec t + U \frac{d \vec t}{ds}\]
+
+Since $\vec t$ is a unit vector,
+\[\vec t \cdot \frac{d \vec t}{ds} = 0\]
+
+The projection $\vec b \cdot \frac{d \vec t}{ds}$ can be found from the fact that the angle $\psi$ determines the orientation of the vectors $\vec t, \vec b$ in the plane tangent to the tube, which is analogous to a simple rotation of a pair of vectors in $\mathbb{R}^2$ using polar coordinates:
+\[\vec b \cdot \frac{d \vec t}{ds} = - \frac{d \psi}{ds}\]
+
+Similarly, the last expression can be obtained by differentiating the identity $\vec t \cdot \vec z = \cos \psi$, where $\vec z$ is a constant unit vector directed downwards.
+
+In total:
+
+\ans{\[\begin{gathered}\left[\frac{d}{ds}\left(U\vec{t}\right)\right]\cdot\vec{t}=\frac{dU}{ds} \\
+ \left[\frac{d}{ds}\left(U\vec{t}\right)\right]\cdot\vec{b}=-\frac{d\psi}{ds}\cdot U\end{gathered}\]}
+
+\qbox{D8}{Using the results of questions D4--D7, obtain a system of two differential equations for $U$ and $\psi$ of the form
+\[\begin{cases}
+ \cfrac{dU}{ds} = - \alpha_1 U^2 + \cfrac{\alpha_2 \cos \psi}{U} \\[8pt]
+ \cfrac{d \psi}{ds} = -  \cfrac{\beta \sin \psi}{U^2},
+ \end{cases}\]
+where $\alpha_1$, $\alpha_2$ and $\beta$ are some positive constants. Express them in terms of the following constants: $\eta$, $U_0$, $D_j$, $\rho$, $g$, $C$.}{0.6}
+Projecting equation D6 onto $\vec t$ and $\vec b$ and then using D7, we obtain the following equations:
+\[\begin{gathered}\rho AU \cdot \frac{dU}{ds}=\rho A g \cos \psi -\frac{3C\eta W^2}{A}U \\
+ -\rho AU^2 \cdot \frac{d\psi}{ds}=\rho A g \sin \psi\end{gathered}\]
+
+To obtain the required coefficients by dividing the equations by the factors in front of the derivatives, it remains to remember that, strictly speaking, $A$ is a variable quantity depending on $U$. Considering the liquid incompressible, the law of conservation of mass can be reduced to the conservation of the volume flux, which has the form:
+\[Q  = AU = \frac{\pi D_j^2}{4} U_0 = \text{const}\]
+
+Replacing $A^2$ in the last term of the first equation with this expression, we obtain:
+\[\begin{gathered}\frac{dU}{ds}=\frac{g \cos \psi}{U} -\frac{48C\eta}{\rho \pi^2D_j^2U_0^2} U^2 \\
+ \frac{d\psi}{ds}=-\frac{g \sin \psi}{U^2},\end{gathered}\]
+whence the required coefficients are
+
+\ans{\[\begin{gathered}\alpha_1 = \frac{48C\eta}{\rho \pi^2D_j^2U_0^2} \\
+ \alpha_2= \beta = g\end{gathered}\]}
+
+\qbox{D9}{Calculate the value of $U$ at the experimental points using the parabolic approximation of $\psi (s)$ (question D1). The uncertainty of $U$ need not be estimated. Plot the graph of $U(s)$.}{1.2}
+From the second equation of question D8 we express $U$:
+\[U = \sqrt{-\frac{g \sin \psi}{d \psi /ds}}\]
+
+The derivative $\frac{d \psi}{ds}$ is calculated using the parabolic approximation:
+\[\frac{d \psi}{ds} = 2 a s + b\]
+
+\qbox{D10}{Estimate the value of $C$.}{0.8}
+Now we use the first equation of question D8. For an estimate it is enough to draw the tangent to the graph of $U(s)$ at zero and, using the slope found, obtain $C$:
+\[C = \frac{\rho \pi^2D_j^2}{48C\eta} \left[ \frac{g \cos \psi}{U_0} - \frac{dU}{ds}(0) \right]\]
+
+\qbox{D11}{Solve the differential equations approximately numerically. Find the ``theoretical'' dependences $U_t(s)$, $\psi_t(s)$, $X_t(z)$ at no fewer than 15 points.}{1.2}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\qbox{D12}{On the graphs of $z(X)$, $\psi (s)$, $U(s)$ mark the points of the theoretical modelling $z_t(X)$, $\psi_t(s)$, $U_t(s)$.}{0.9}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\Needspace{10\baselineskip}
+\parthead{Part E. Observability of the spiral}
+\qbox{E1}{Investigate the dependence $\alpha (U_0)$ experimentally and plot its graph. Make at least 13 measurements. Describe the method in detail.}{1.5}
+Method of measuring the speed of the water:
+
+We fix the position of the tap and the needle so that the initial outflow speed remains constant. We determine this speed in the same way as in Part \textbf{A} (but now we know $A$, and it is enough to measure the volume flow rate).
+
+Now we change the inclination of the jet in order to change the height at which the jet becomes horizontal. By measuring this height we can determine the speed on the horizontal section.
+
+Method of determining the angle of deflection:
+
+\phimg[220pt]{sfigs/s1.jpg}
+
+We place the smallest test tube in the hole of the screen and of the transparent plate with parallel lines. We rotate the setup so that the initial direction of the jet coincides with the lines on the screen. Using the protractor we determine the required angle, as shown in the photograph.
+
+\qbox{E2}{At what maximum $U_{\text{crit}}$ is a spiral observed?}{0.5}
+\[U_{\text{crit}} = 0.60 \pm 0.05~\frac{\text{m}}{\text{s}}\]
+
+\parthead{Marking scheme}
+
+{\small
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{|c|p{380pt}|c|}\hline
+\multicolumn{2}{|l|}{\textbf{A1}} & \textbf{1.30}\\ \hline
+1 & The method of measuring the coordinates of the water jet using graph paper is described. & 0.55\\ \hline
+2 & Points of the dependence $z(x)$ are recorded. & $15\times0.05$\\ \hline
+\multicolumn{2}{|l|}{\textbf{A2}} & \textbf{0.80}\\ \hline
+1 & A way of determining $U_0$ is given. & 0.40\\ \hline
+2 & A graph is plotted or the data are processed in another way. & 0.40\\ \hline
+3 & Axes not labelled (if there is a graph) & $-0.10$\\ \hline
+4 & Axes not numbered or numbered incorrectly (if there is a graph) & $-0.10$\\ \hline
+5 & Wrong scale of the graph (if there is a graph) & $-0.10$\\ \hline
+\multicolumn{2}{|l|}{\textbf{A3}} & \textbf{0.50}\\ \hline
+1 & $A_0= 1.96~\text{mm}^2\pm 0.10~\text{mm}^2$ & 0.25\\ \hline
+2 & $D_j = 1.58~\text{mm} \pm0.08~\text{mm}$ & 0.25\\ \hline
+\multicolumn{2}{|l|}{\textbf{B1}} & \textbf{1.50}\\ \hline
+1 & The dependence $z(X)$ is obtained. & $30\times0.05$\\ \hline
+2 & The difference between the outer and inner diameters is not taken into account. & $-0.20$\\ \hline
+\multicolumn{2}{|l|}{\textbf{B2}} & \textbf{0.80}\\ \hline
+1 & Points are present on the graph. & $30\times0.02$\\ \hline
+2 & More than one turn. & 0.20\\ \hline
+3 & Wrong scale of the graph. & $-0.10$\\ \hline
+4 & Axes not labelled. & $-0.10$\\ \hline
+5 & Axes not numbered or numbered incorrectly. & $-0.10$\\ \hline
+6 & The graph is not parabolic in shape. & $-0.50$\\ \hline
+\multicolumn{2}{|l|}{\textbf{B3}} & \textbf{1.30}\\ \hline
+1 & A way of determining $\psi$ is given. & 0.20\\ \hline
+2 & A way of determining $s$ is given. & 0.20\\ \hline
+4 & The points are plotted on the graph. & $30\times0.03$\\ \hline
+5 & Wrong scale of the graph. & $-0.10$\\ \hline
+6 & Axes not labelled. & $-0.10$\\ \hline
+7 & Axes not numbered or numbered incorrectly. & $-0.10$\\ \hline
+\multicolumn{2}{|l|}{\textbf{C1}} & \textbf{0.80}\\ \hline
+1 & The dependence $\lambda(R)$ is measured. & $6\times0.10$\\ \hline
+2 & The dependence $\lambda(R)$ is correct. & 0.20\\ \hline
+\multicolumn{2}{|l|}{\textbf{C2}} & \textbf{0.50}\\ \hline
+1 & Points corresponding to the different tubes are plotted on the graph of $z(X)$. & $6\times0.05$\\ \hline
+2 & It is stated that the radius $R$ of the tube does not affect the dependence $z(X)$ for the same initial conditions. & 0.20\\ \hline
+\multicolumn{2}{|l|}{\textbf{D1}} & \textbf{2.00}\\ \hline
+0 & The system of equations is set up: $\left\{\begin{array}{l}a \sum s_{i}^{4}+b \sum s_{i}^{3}+c \sum s_{i}^{2}-\sum s_{i}^{2} \psi _{i}=0 \\ a \sum s_{i}^{3}+b \sum s_{i}^{2}+c \sum s_{i}-\sum s_{i} \psi _{i}=0 \\ a \sum s_{i}^{2}+b \sum s_{i}+c\cdot n-\sum \psi _{i}=0\end{array}\right.$ & 0.30\\ \hline
+1 & All the sums needed to solve this system are found ($s$, $s^2$, $s^3$, $s^4$, $s^2\cdot\psi$, $s\cdot\psi$, $\psi$) & $7\times0.10$\\ \hline
+3 & The coefficient $a$ is correctly determined from the calculated sums. & 0.35\\ \hline
+4 & The coefficient $b$ is correctly determined from the calculated sums. & 0.35\\ \hline
+5 & The coefficient $c$ is correctly determined from the calculated sums. & 0.30\\ \hline
+\multicolumn{2}{|l|}{\textbf{D2}} & \textbf{0.70}\\ \hline
+1 & It is shown that the dependence is quadratic. & 0.20\\ \hline
+2 & The correct answer for $U(h)$ is obtained: $U(h) = 2U_{\text{surf}} \left( \frac{h}{H}-\frac{h^2}{2H^2} \right)$ & 0.30\\ \hline
+3 & The correct answer for $F_{\text{visc}}$ is obtained: $F_{\text{visc}} = \frac{2\eta LW^2}{A}U_{\text{surf}}$ & 0.20\\ \hline
+\multicolumn{2}{|l|}{\textbf{D3}} & \textbf{0.60}\\ \hline
+1 & The correct answer is obtained: $U_{\text{surf}} = \frac{3}{2}U$ & 0.60\\ \hline
+\multicolumn{2}{|l|}{\textbf{D4}} & \textbf{0.20}\\ \hline
+1 & The correct answer is obtained: $\rho A ds = \text{const}$ & 0.20\\ \hline
+\multicolumn{2}{|l|}{\textbf{D5}} & \textbf{1.50}\\ \hline
+1 & The vector expression for the momentum is given: $\vec{p}=U\vec{t}\cdot\rho Ads$ & 0.20\\ \hline
+2 & Using question D4, the constant part is taken outside the differentiation operator: $\frac{d}{dt}\left[U\vec{t}\cdot\rho Ads\right]=\rho Ads\cdot\frac{d}{dt}\left[U\vec{t}\right]$ & 0.40\\ \hline
+3 & $F_{\text{visc}}$ is correctly determined: $dF_{\text{visc}}=\frac{3C\eta W^2}{A}U\vec{t}ds$ & 0.20\\ \hline
+4 & Newton's second law is correctly written: $\rho Ads\cdot\frac{d}{dt}\left(U\vec{t}\right)=\rho A\vec{g}ds-\Delta PW\vec{n}ds-\frac{3C\eta W^2}{A}U\vec{t}ds$ & 0.70\\ \hline
+\multicolumn{2}{|l|}{\textbf{D6}} & \textbf{0.20}\\ \hline
+1 & The transformation is correctly written: $\rho AU\cdot\frac{d}{ds}\left(U\vec{t}\right)=\rho A\vec{g}ds-\Delta PW\vec{n}-\frac{3C\eta W^2}{A}U\vec{t}$ & 0.20\\ \hline
+\multicolumn{2}{|l|}{\textbf{D7}} & \textbf{0.60}\\ \hline
+1 & The projection onto the axis $\vec{t}$ is correctly calculated: $\left[\frac{d}{ds}\left(U\vec{t}\right)\right]\cdot\vec{t}=\frac{dU}{ds}$ & 0.20\\ \hline
+2 & The projection onto the axis $\vec{b}$ is correctly calculated: $\left[\frac{d}{ds}\left(U\vec{t}\right)\right]\cdot\vec{b}=-\frac{d\psi}{ds}\cdot U$ & 0.40\\ \hline
+\multicolumn{2}{|l|}{\textbf{D8}} & \textbf{0.60}\\ \hline
+1 & $\alpha_1=\frac{3C\eta W^2}{\rho Q^2}=\frac{48C\eta}{\rho \pi^2D_j^2U_0^2}$ & 0.30\\ \hline
+2 & $\alpha_2=g$ & 0.15\\ \hline
+3 & $\beta=g$ & 0.15\\ \hline
+\multicolumn{2}{|l|}{\textbf{D9}} & \textbf{1.20}\\ \hline
+1 & The expression for $U$ in terms of $\psi$, $s$ and their derivatives is written: $U=\sqrt{-\frac{\beta\sin{\psi}}{d\psi/ds}}$ & 0.15\\ \hline
+2 & A method for determining all the necessary quantities is described. & 0.15\\ \hline
+3 & The dependence $U(s)$ is calculated & $15\times0.02$\\ \hline
+4 & The dependence $U(s)$ is transferred to the graph & $15\times0.04$\\ \hline
+5 & Wrong scale of the graph. & $-0.10$\\ \hline
+6 & Axes not numbered or numbered incorrectly. & $-0.10$\\ \hline
+7 & Axes not labelled. & $-0.10$\\ \hline
+\multicolumn{2}{|l|}{\textbf{D10}} & \textbf{0.80}\\ \hline
+1 & The coefficient $\alpha_1$ is calculated using the first equation in D8 and the dependence $U(s)$; $C$ is found from the already known constants and $\alpha_1$: $C=\alpha_1\frac{\rho\pi^2D_j^2U_0^2}{48\eta}$ & 0.30\\ \hline
+2 & $C = 1.9 \pm 0.5$ & 0.50\\ \hline
+\multicolumn{2}{|l|}{\textbf{D11}} & \textbf{1.20}\\ \hline
+1 & More than 14 points in the dependence $U_t(s)$ & 0.20\\ \hline
+2 & More than 9 points in the dependence $U_t(s)$ & 0.20\\ \hline
+3 & More than 14 points in the dependence $\psi_t(s)$ & 0.20\\ \hline
+4 & More than 9 points in the dependence $\psi_t(s)$ & 0.20\\ \hline
+5 & More than 14 points in the dependence $X_t(z)$ & 0.20\\ \hline
+6 & More than 9 points in the dependence $X_t(z)$ & 0.20\\ \hline
+\multicolumn{2}{|l|}{\textbf{D12}} & \textbf{0.90}\\ \hline
+11 & Points of the dependence $z_t(X)$ are plotted on the graph & $15\times0.02$\\ \hline
+12 & Wrong scale of the graph. & $-0.10$\\ \hline
+13 & Axes not labelled. & $-0.10$\\ \hline
+14 & Axes not numbered or numbered incorrectly. & $-0.10$\\ \hline
+15 & Points of the dependence $\psi_t(s)$ are plotted on the graph & $15\times0.02$\\ \hline
+16 & Wrong scale of the graph. & $-0.10$\\ \hline
+17 & Axes not labelled. & $-0.10$\\ \hline
+18 & Axes not numbered or numbered incorrectly. & $-0.10$\\ \hline
+19 & Points of the dependence $U_t(s)$ are plotted on the graph & $15\times0.02$\\ \hline
+20 & Wrong scale of the graph. & $-0.10$\\ \hline
+21 & Axes not labelled. & $-0.10$\\ \hline
+22 & Axes not numbered or numbered incorrectly. & $-0.10$\\ \hline
+\multicolumn{2}{|l|}{\textbf{E1}} & \textbf{1.50}\\ \hline
+0 & The method of measuring the dependence $\alpha(U_0)$ is described. & 0.20\\ \hline
+2 & Measurements of $\alpha(U_0)$ are made. & $13\times0.10$\\ \hline
+\multicolumn{2}{|l|}{\textbf{E2}} & \textbf{0.50}\\ \hline
+1 & $U_{\text{crit}} = 0.60 \pm 0.05~\frac{\text{m}}{\text{s}}$ & 0.50\\ \hline
+\end{longtable}}
+
+\end{document}

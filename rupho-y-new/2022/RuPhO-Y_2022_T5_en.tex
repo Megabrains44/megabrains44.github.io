@@ -1,0 +1,238 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Roche Limits}
+\end{center}
+\vspace{-6pt}
+
+Gravitational forces increase as the distance between bodies decreases. Therefore one can observe how, when, for example, liquid satellites come very close to planets with a strong gravitational field, the shape of the satellites begins to change and they eventually break up.
+
+The Roche limit is the minimum possible radius $R_{Roche}$ of the circular orbit of a satellite revolving around a planet at which the satellite is not yet destroyed by the tidal forces caused by the gravitational field of the planet.
+
+In this problem you will find the Roche limits for a binary planetary system and for a liquid satellite.
+
+\parthead{Part A. Roche limit for a binary planetary system (1.5 points)}
+\noindent Consider two identical spherical objects, each of mass $m$ and radius $r$. The objects move as a single whole in the gravitational field of a star of mass $M\gg{m}$ along circular orbits. Denote the distance from the point of contact of the objects to the star by $R$.
+
+Assume that $R\gg{r}$ and that the centres of the objects always lie on the straight line passing through the centre of the star (i.e.\ the objects always face the star with the same side). The gravitational constant is $G$.
+
+\absfig{121.9pt}{294.9pt}{\includegraphics[width=354.3pt]{figs/f1.png}}%
+\par\vspace*{144pt}
+
+\qbox{A1}{Find the radius of the circular orbit $R_\text{BPS}$ at which the mechanical stress in the region of contact of the objects equals zero.\newline
+The quantity $R_\text{BPS}$ is the Roche limit $R_{Roche}$ for a binary planetary system.}{1.5}
+
+\parthead{Liquid satellite}
+\noindent All the remaining questions of the problem lead to finding the Roche limit for a liquid satellite rotating about its own axis synchronously with its orbital motion (in other words, the satellite always faces the planet with the same side).
+
+Denote the radius of the circular orbit of the satellite by $R$. The gravitational constant $G$, the radius of the planet $R_0$, the density of the planet $\rho_M$ and the density of the liquid satellite $\rho_m$ are considered known in all questions of the problem.
+
+The problem is solved in the reference frame rotating about the centre of the planet with the orbital angular velocity of the satellite, and under the following assumptions:
+\begin{enumerate}[label=\arabic*.,leftmargin=26pt,itemsep=2pt,topsep=3pt]
+\item the centre of the planet is stationary;
+\item the influence of all forces except the centrifugal force, the gravity of the planet and the self-gravity of the satellite can be neglected;
+\item the liquid is incompressible;
+\item in the rotating reference frame the liquid is at rest;
+\item all linear dimensions of the satellite are much smaller than the radius of the circular orbit $R$.
+\end{enumerate}
+
+In solving the problem, also use a coordinate system whose origin is at the position of the centre of mass of the satellite, the $x$ axis is directed along the line drawn from the planet to the satellite, the $z$ axis is directed along the angular velocity vector of the orbital motion, and the $y$ axis completes the basis vectors $\vec{e}_x, \vec{e}_y, \vec{e}_z$ to a right-handed triple.
+
+\newpage
+
+\absfig{121.9pt}{56.7pt}{\includegraphics[width=354.3pt]{figs/f2.png}}%
+\par\vspace*{196pt}
+
+\parthead{Part B. Potential of the external fields (1.5 points)}
+\noindent By potential we shall mean the potential energy of unit mass, i.e.
+\[\varphi=\displaystyle\frac{W_p}{m}\]
+
+In this part of the problem you need to describe approximately the total potential $\varphi_{\text{ext}}$ of the centrifugal force field and the gravitational field of the planet near the equilibrium position of the satellite. Assume that at the origin of coordinates the potential is $\varphi_{\text{ext}_0}=0$.
+
+\qbox{B1}{Obtain an exact expression for the total potential $\varphi_\text{ext}$ in the field of the centrifugal force and the gravitational field of the planet. Express the answer in terms of $x$, $y$, $z$, $G$, $\rho_M$, $R_0$ and $R$.}{0.7}
+
+\qbox{B2}{In the approximation $x,y,z\ll{R}$ the expression for the potential $\varphi$ can be written in the following form:
+\[\varphi_{\text{ext}}=A_1x^2+B_1y^2+C_1z^2\]
+Find the coefficients $A_1$, $B_1$ and $C_1$. Express the answers in terms of $R$, $G$, $R_0$ and $\rho_M$.}{0.8}
+
+In what follows, assume that the coefficients $B_1$ and $C_1$ are equal to zero. As exact calculations show, taking them into account gives a very small increase in accuracy, incommensurate with the increase in the complexity of the calculations.
+
+Thus, in all the following questions:
+\[\varphi_{\text{ext}}=A_1x^2\]
+
+\vspace{-2pt}From the form of the potential it becomes clear that the figure we are considering is a figure of revolution, and the quadratic form of the dependence of the potential makes it possible to guess the geometric figure.
+
+\vspace{-4pt}\parthead{Part C. Gravitational field of an ellipsoid of revolution (5.5 points)}
+\noindent In this part of the problem you are invited to become acquainted with the gravitational field inside a prolate ellipsoid of revolution filled throughout its volume with matter of density $\rho$.
+
+In the Cartesian coordinate system $xyz$ the ellipsoid of revolution is described by the equation:
+\[\frac{x^2}{a^2}+\frac{y^2+z^2}{b^2}\leq{1}\qquad a\geq{b}\]
+where $a$ and $b$ are respectively the major and minor semi-axes of the ellipse in any cross-section containing the origin of coordinates.
+
+Recall that the foci of an ellipse are at a distance $2c=2\sqrt{a^2-b^2}$ from each other, and the eccentricity of the ellipse is $e=\cfrac{c}{a}$.
+
+Consider an auxiliary problem.
+
+\newpage
+
+In the ellipsoid under consideration a cavity was made, given by the equation:
+\[\frac{x^2}{k^2a^2}+\frac{y^2+z^2}{k^2b^2}\leq{1}\qquad k<1\]
+
+\absfig{121.9pt}{123.3pt}{\includegraphics[width=354.3pt]{figs/f3.png}}%
+\par\vspace*{208pt}
+
+\qbox{C1}{Prove that the gravitational field inside the cavity is equal to zero.}{0.8}
+
+Let us return to the solid ellipsoid.
+
+\qbox{C2}{Let the potential at the centre of the ellipsoid be $\varphi_0$.\newline
+Consider a point inside the ellipsoid whose radius vector relative to the centre is $\vec{r}$. The potential at this point is $\varphi_1$.\newline
+What is the potential $\varphi_2=\varphi(\gamma\vec{r})$ at a point with radius vector $\gamma\vec{r}$, also lying inside the ellipsoid?\newline
+Express the answer in terms of $\varphi_0$, $\varphi_1$ and $\gamma$.}{0.4}
+
+\vspace{12pt}\qbox{C3}{Show that at a point of the ellipsoid with coordinates $x,y,z$ the potential can be written as
+\[\varphi=\varphi_0+A_2x^2+B_2(y^2+z^2)\]
+\textbf{Note:} pay attention to the fact that this expression is applicable to ellipsoids of arbitrarily small size.}{1.0}
+
+\vspace{7pt}\qbox{C4}{Express $B_2$ in terms of $A_2$, $G$ and $\rho$.\newline
+\textbf{Note:} use Gauss's theorem in differential form for the gravitational field:
+\[\displaystyle\frac{\partial^2{\varphi}}{\partial{x}^2}+\displaystyle\frac{\partial^2{\varphi}}{\partial{y}^2}+\displaystyle\frac{\partial^2{\varphi}}{\partial{z}^2}=4\pi\rho G\]}{0.3}
+
+\qbox{C5}{The potential $\varphi$ on the surface of the ellipsoid can be written as a function of the coordinate $x$ only, in the following form:
+\[\varphi=C_2+x^2D_2\]
+Express $C_2$ and $D_2$ in terms of $\varphi_0$, $A_2$, $G$, $\rho$, $a$, $x$ and the eccentricity $e$.}{0.3}
+
+As can be seen, an ellipsoid of revolution can create a field satisfying the condition that the surface of the liquid be equipotential. For this, the dependence of the coefficient $A_2$ on the eccentricity $e$ of the ellipsoid must be found.
+
+\newpage
+
+\qbox{C6}{Let us solve an auxiliary problem: a mass is distributed uniformly with surface density $\sigma$ over the surface of a disc of radius $R$.\newline
+Find the potential of the disc $\varphi_\text{d}$ on the axis at a distance $x$ from its centre.\newline
+Express the answer in terms of $\sigma$, $G$, $R$ and $x$.}{0.5}
+
+\qbox{C7}{Find the potential $\varphi_0$ at the centre of the ellipsoid. Express the answer in terms of $G$, $\rho$, $a$ and $e$.\newline
+\textbf{Note:} you may need the following integral:
+\[\displaystyle\int\sqrt{1+x^2}\,dx=\cfrac{x\sqrt{1+x^2}+\ln\left(x+\sqrt{1+x^2}\right)}{2}+C\]}{1.0}
+
+\qbox{C8}{Find the potential of the ellipsoid $\varphi_a$ at the point with coordinates $(x, y, z)=(a, 0, 0)$. Express the answer in terms of $G$, $\rho$, $a$ and $e$.\newline
+\textbf{Note:} you may need the following integral:
+\[\displaystyle\int\sqrt{x^2-1}\,dx=\cfrac{x\sqrt{x^2-1}-\ln\left(x+\sqrt{x^2-1}\right)}{2}+C\]}{1.0}
+
+\qbox{C9}{Find the coefficient $A_2$. Express the answer in terms of $G$, $\rho$ and $e$.}{0.2}
+
+\parthead{Part D. Finding the Roche limit (1.5 points)}
+\noindent For equilibrium of the liquid satellite its surface must be equipotential.
+
+In the previous part of the problem we showed that the potential on the surface of a homogeneous ellipsoid of revolution can be written as a function of the coordinate $x$ only.
+
+\qbox{D1}{On a sheet of graph paper, plot the graph of the dependence of the coefficient $D_2$ on the eccentricity $e$ of the ellipsoid formed by the satellite.}{0.7}
+
+\qbox{D2}{At what value of the eccentricity $e$ is the Roche limit reached?}{0.3}
+
+\qbox{D3}{Find the Roche limit $R_{Roche}$. Express the answer in terms of $R_0$, $\rho_M$ and $\rho_m$.}{0.5}
+
+\end{document}

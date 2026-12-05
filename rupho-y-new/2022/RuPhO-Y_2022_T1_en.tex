@@ -1,0 +1,162 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Cell Membranes}
+\end{center}
+\vspace{-6pt}
+
+Electrical interactions play an important role in living organisms. If a molecule of an acid, for example DNA, is placed in water, some atoms weakly bound to it may dissociate. Positive ions will leave the molecule, thereby making it negatively charged. In the same way, cell membranes in water also become negatively charged, and the electrostatic repulsion between them prevents macromolecules, membranes and cells from ``sticking together''. Since the substance as a whole is electrically neutral, a large number of positive ions in the solution weakens the interaction between the membranes with distance. In solving the problem, assume that the temperature everywhere equals room temperature $T$.
+
+\vspace{10pt}A cell membrane can be considered a uniformly charged sphere with surface charge density $(-\sigma)$. The membrane encloses the neutral contents of the cell. The membrane is surrounded by a solution with permittivity $\varepsilon$. Positive ions float in a thin layer of this solution near the outer surface of the membrane. Consider a fragment of the membrane and the adjacent layer. In this region, consider the field of the membrane uniform. Direct the $x$ axis, with its origin on the membrane, perpendicular to it (see the figure).
+
+\vspace{12pt}The system is in thermal equilibrium with the surroundings. Because of the electrostatic interaction, the density of positive ions in the solution is non-uniform, but each part can be considered locally in equilibrium. The behaviour of the positive ions is then similar to that of molecules in the atmosphere, except that the positive ions are acted on by an electric field and the molecules of the atmosphere by a gravitational one. Take the concentration $n_0$ of positive ions right at the surface of the membrane as an undetermined constant. The charge of an electron is $-e$, the charge of a positive ion $+e$, the Boltzmann constant $k$, the electric constant $\varepsilon_0$.
+
+\vspace{12pt}Ignore gravity and the viscosity of water.
+
+\absfig{129pt}{373.4pt}{\includegraphics[width=340.1pt]{figs/f1.png}}%
+\par\vspace*{169pt}
+
+\qbox{A1}{Write down the differential equation that the potential $\varphi$ of the electric field must satisfy.\newline
+\textbf{Hint:} according to the Boltzmann distribution, the concentration $n$ of particles with energy $E$ is proportional to $\exp\left(-\frac{E}{kT}\right)$, where $T$ is the absolute temperature of the medium.}{1.0}
+
+The potential at the surface of the cell membrane is chosen equal to zero.
+
+\qbox{A2}{Write down the boundary conditions satisfied by the potential $\varphi$ at the surface of the membrane, i.e.\ find $\varphi(0)$, $\frac{d\varphi}{dx}(0)$.}{0.3}
+
+Under certain conditions, the solution of the differential equation obtained in question A1 that satisfies the boundary conditions obtained in question A2 can be written as a logarithmic function: $\varphi(x) = A_1 \ln(1 + B_1 x)$.
+
+\qbox{A3}{Determine $n_0$, $A_1$ and $B_1$. Express $\varphi(x)$ and $n(x)$ (the concentration of positive ions at the point $x$) in terms of $\sigma$, $\varepsilon$, $\varepsilon_0$, $T$, $e$ and $k$.}{0.8}
+
+\newpage
+
+\qbox{A4}{Show that the $n(x)$ obtained guarantees the electrical neutrality of the system.}{0.4}
+
+\qbox{A5}{Per unit area of the membrane, find the energy of the electric field $U_f$ and the sum of the potential energies of the positive ions $U_e$ in this field.}{1.5}
+
+\noindent\absfig{352.2pt}{130.5pt}{\includegraphics[width=141.8pt]{figs/f2.png}}%
+\begin{minipage}[t]{238pt}
+\setlength{\parindent}{15pt}
+Now consider the situation when two cells are located close to each other. A simplified model is as follows: two identical large spherical surfaces are placed so that the gap between them is $2D$, the size of the gap being much smaller than the radius of curvature of the surfaces. Both membranes are uniformly charged with surface charge density $-\sigma$. Choose the middle of the gap as the origin of coordinates, direct the $x$ axis perpendicular to the membranes, and take the potential at the origin equal to zero. Again take as an undetermined constant the concentration $n_0$ of positive ions at $x = 0$. The dependence of the potential on the coordinate can be sought in the form $\varphi(x) = A_2 \ln [\cos(B_2 x)]$.
+\end{minipage}\par\vspace*{42pt}
+
+\qbox{B1}{Determine $A_2$ and $B_2$. Express the answer in terms of $T$, $\varepsilon$, $\varepsilon_0$, $e$, $k$ and $n_0$.}{0.8}
+
+\qbox{B2}{Introduce the quantity $\theta = B_2 D$.\newline
+From the boundary conditions at the surface of the membrane, obtain an equation relating $\theta$ and $e$, $\sigma$, $D$, $\varepsilon$, $\varepsilon_0$, $k$ and $T$.}{0.5}
+
+\qbox{B3}{Express $n_0$ in terms of $D$, $\sigma$, $\varepsilon$, $\varepsilon_0$, $T$, $e$, $k$ and $\theta$.}{0.4}
+
+\qbox{B4}{Find the difference $\Delta n \equiv n(\pm D) - n_0$ between the concentrations of positive ions at the surface of the two membranes and midway between them. Express the answer in terms of $\sigma$, $\varepsilon$, $T$ and $k$.}{0.5}
+
+\qbox{B5}{Show that the $n(x)$ obtained guarantees the electrical neutrality of the system.}{0.5}
+
+\qbox{B6}{Find the total force $f$ acting on unit area of the membrane. Hydrostatic pressure can be neglected. Express the answer in terms of $e$, $D$, $\theta$, $\varepsilon$, $\varepsilon_0$, $k$ and $T$.\newline
+\textbf{Hint:} positive ions in water behave as an ideal gas and are locally in thermal equilibrium.}{1.5}
+
+\qbox{B7}{For relatively small distances $D$ the dependence $f(D)$ has the form $f = k_1 D^\alpha$, and for large ones $f = k_2 D^\beta$. Find $\alpha$ and $\beta$.}{1.8}
+
+\end{document}

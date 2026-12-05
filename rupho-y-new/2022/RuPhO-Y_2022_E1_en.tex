@@ -1,0 +1,344 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\newcommand{\figcap}[1]{\par\vspace{-2pt}\centerline{\fontsize{10}{12}\selectfont #1}\par\vspace{4pt}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Spectroscopy}
+\end{center}
+\vspace{4pt}
+
+\noindent Spectroscopic measurements are an important research method used in physics, chemistry, biology, medicine and at the interfaces of these sciences. The spectral structure of emission, re-emission, absorption, etc.\ can be studied in various wavelength ranges. For example, infrared (IR) spectroscopy can be used to study the vibrational motion of molecules or of their individual fragments, functional groups. In this way one can draw conclusions about the chemical structure of a substance and, in particular, check the results of chemical synthesis.
+
+This problem deals with spectroscopy in the visible and near-IR range. You will need to construct a spectrometer and use it to determine the properties of various objects.
+
+\parthead{Equipment}
+
+\phimg[360pt]{figs/e1_equipment.jpg}
+\figcap{Fig.~1}
+
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=20pt,itemsep=1pt,topsep=2pt]
+\item Optical bench
+\item Movable posts
+\item Steel screen
+\item Magnetic holders (for lenses and sample holders)
+\item Lens with a diffraction grating
+\item Lens without a diffraction grating
+\item RGB LED (three in one package). Do not exceed 4.5~V!
+\item Incandescent lamp. Do not exceed 12~V!
+\item Container for used solutions (you may ask for it to be emptied)
+\item Container with clean water (for rinsing the pipette and cuvettes; you may ask for it to be refilled)
+\item Magnetic holder for the photonic crystal
+\item Pipette
+\item Set of spectrometric cuvettes with lids (12 pcs.), cuvette volume about 4~ml
+\item Magnetic holder for spectrometric cuvettes
+\item Rack for spectrometric cuvettes (put filled cuvettes in it)
+\item Spectroscopic sensor
+\item Laptop
+\item Power supply
+\item Cardboard for making diaphragms
+\item Scissors
+\item Masking tape (for marks and for attaching home-made objects to the setup)
+\item Ruler
+\end{enumerate}
+\end{multicols}
+
+\noindent\textbf{Samples to be studied:}
+\begin{itemize}
+\item S1. Photonic crystal in a Petri dish
+\item S2. In 15~ml test tubes: solution of aniline orange, of copper sulfate, solutions with various pH values. In a 2~ml test tube: solution of thymol blue.
+\item S3. Dilute solution of brilliant green.
+\item S4. Concentrated solution of brilliant green. Wrapped in film. DO NOT open!
+\end{itemize}
+
+\noindent\textbf{Equipment for your convenience:}
+\begin{itemize}
+\item Paper towels
+\item Desk lamp
+\item Box for covering the setup if light from your neighbours interferes with your measurements
+\end{itemize}
+
+\parthead{Constructing the spectrometer}
+
+\noindent The spectrometer will consist of an incandescent lamp (which provides a continuous emission spectrum), a pair of lenses, a diffraction grating and a one-dimensional photodiode array, whose data are collected by the computer.
+
+\textbf{Attention!} When assembling and aligning the setup, make sure there are no vertical or horizontal offsets of the lenses: both lenses, the light source and its image (the 0th maximum) must lie on one axis.
+
+Assemble the setup (follow the scheme in Fig.~2):
+\begin{itemize}
+\item on the power supply (18), turn the current and voltage controls down to 0;
+\item mount the incandescent lamp (8) on a post (2) and apply a voltage of $12~\text{V}$ to the lamp (this is important! the emission spectrum depends on the filament temperature, i.e.\ on the voltage);
+\item place the lens without a diffraction grating (6) so that the lamp is at the focus of the lens (the optical power of each lens is $+6$ dioptres);
+\item make sure that the beam behind the lens is parallel;
+\item between the lamp and the lens place one additional post (2) (it will be used as a sample holder);
+\item place the second lens, with the diffraction grating (5), at a small distance from the first lens; the diffraction grating must face the first lens;
+\item the grating lines must be vertical;
+\item place the screen (3) at the focus of the second lens.
+\end{itemize}
+
+\phimg[380pt]{figs/e1_scheme.png}
+\figcap{Fig.~2}
+
+On the screen, in the zeroth maximum, you should see an image of the lamp filament. In the first maximum you should see the lamp radiation dispersed into a spectrum. The vertical size of the spectrum should not exceed 3--4~mm. If the spectrum is not thin, check the assembly of the setup.
+
+Attach the sensor (16) to the screen. The sensor is attached to the screen by magnets. Position the sensitive elements of the sensor (in the middle of the chip) so that all the radiation dispersed into the spectrum (first order) falls on them. The sensor is attached to the screen with the wires pointing down. In this configuration, make the red light fall on the right part of the sensor. Since the sensor has a considerable thickness, shift the screen slightly so that the sensor (rather than the plane of the screen) is now at the focus of the second lens. In the program running on the computer (17), press the ``Get data'' button. You should obtain a graph similar to the one shown in the figure below.
+
+\phimg[300pt]{figs/e1_minima.png}
+\figcap{Fig.~3}
+
+\parthead{Working with the program}
+
+\phimg[440pt]{figs/e1_program.png}
+\figcap{Fig.~4}
+
+This program reads the intensity of light falling on the sensitive elements of the sensor (a CCD array) and performs certain operations on the data obtained.
+
+\begin{itemize}[leftmargin=14pt]
+\item \emph{Main elements of the program}: intensity graph, main axes, auxiliary axis for the ratio graph, first graph, second graph, ratio graph, graph-plotting widget, averaging bar, sensor sensitivity, ``smart'' cursor, widget for setting up the ``smart'' cursor, buttons for plotting the ratio of the first and second graphs, block for setting up the wavelength display mode, button for switching the wavelength display mode on/off, saving and loading block, field for specifying the port used.
+
+\item \emph{Procedure for starting work with the program}: connect the reading device to the computer with the cable. In the ``Port in use'' panel (16) select COM3. The green text ``Port active'' should light up below it. If this does not happen, call an invigilator and report the problem.
+
+\item \emph{Reading data}: to read new data, press the ``Get data'' button in the data acquisition widget (7). There are two slots for storing data: the first and the second. In (7) you can choose into which one new measurements are put; the old data stored in that slot are irretrievably lost (unless you saved them beforehand; see the section below). You can choose the degree of averaging (8). The number you choose in this widget shows how many measurements are made before they are averaged. Averaging helps to avoid artefacts and noise. To read signals of different intensity you can change the sensitivity (9). The number entered must be a divisor of 50000.
+
+\item \emph{Working with the graph, the ratio graph, the ``smart'' cursor}: from 0 to 3 graphs (4, 5, 6) can be displayed simultaneously on the coordinate grid (1): 2 graphs from the data slots (4, 5) and a third one (6), the ratio graph, which is a function of the first two: each point of this graph is obtained by dividing the value from the first data set by the second or vice versa. Since the characteristic values of the ratio graph differ from the main ones by several orders of magnitude, an additional ordinate axis (3) has been added. You can plot this graph with the buttons ``Divide first graph by second'' and ``Divide second graph by first'' (12). When new data are taken, the ratio graph disappears. For your convenience a ``smart'' cursor (10) has been added to the program. This cursor ``crawls'' along the selected graph and displays the coordinates of the current point. The ``smart'' cursor is set up in widget (11). There you can switch the cursor on/off with the button of the same name, and also choose whether the ``smart'' cursor works with the first or the second graph. When the ratio graph is active, the cursor automatically moves to it.
+
+\item \emph{Wavelength display mode}: in the main mode the pixel numbers of the array are displayed along the X axis. However, with the ``Plot versus wavelength'' button (14) you can replot your data taking into account the calibrated wavelengths. To rebuild the X axis you need to enter 3 ``pixel number -- wavelength'' pairs into the corresponding widget (13). The plot is built by the least-squares method. If you need to rebuild the graph using only two reference wavelengths, you can enter, instead of the third point, the values of one of the first two or any linear combination of them.
+
+The parameters of the calibration dependence obtained are displayed at the bottom of the widget.
+
+\item \emph{Saving and loading data}: to save and load previously saved data, use widget (15). With the buttons ``First'' and ``Second'' you can choose into which slot data will be loaded or from which slot they will be saved. Data are saved to a file with the extension .dat. The ratio graph cannot be saved.
+
+\item \emph{Artefacts}: sometimes vertical stripes can be seen on the graphs. This happens when your signal is very low. It can be fixed by increasing the sensitivity (9) and switching on averaging (8).
+\end{itemize}
+
+\parthead{Part A. Wavelength calibration}
+
+\noindent To be able to work with quantitative values of wavelengths later, the assembled spectrometer must be calibrated, i.e.\ each pixel of the sensor must be assigned a wavelength. In this problem the known reference values are the wavelengths at which the emission intensity of the LEDs is maximal.
+
+The general idea of the calibration procedure is as follows: set the lamp and the sensor in their working positions, replace the lamp by the LED, and record where the first diffraction order of the LED radiation is. In this way a certain pixel can be assigned a certain wavelength.
+
+Calibration procedure:
+\begin{itemize}
+\item mount and switch on the lamp (8), place the sensor in the first diffraction order;
+\item the zeroth maximum must also be visible on the screen (3);
+\item stick masking tape (21) on the zeroth maximum and mark its position; this will be important for the further calibration procedure;
+\item switch off and remove the lamp, and mount the holder with the LED (7) in its place (the LED is positioned relative to the post in the same way as the lamp filament);
+\item on the power supply (18), turn the current and voltage controls down to 0;
+\item connect the LED (7) to the power supply: the red plug to ``$+$'', any of the black ones to ``$-$'' (the LED package contains three emitting elements);
+\item apply a voltage of 3--4~V to the LED; it should light up (do not exceed 4.5~V across the LED; burnt-out LEDs are not replaced);
+\item adjust the height and rotation angle of the LED so that the zeroth maximum coincides with the mark on the masking tape corresponding to the zeroth maximum of the lamp;
+\item the spot of the first diffraction order should be visible on the sensor (16);
+\item in the program running on the computer (17), press the ``Get data'' button;
+\item you should see the emission spectrum of the LED, similar to the one shown in Fig.~5;
+\item if the signal is too weak, increase the voltage across the LED (without exceeding 4.5~V) or increase the sensitivity in the program;
+\item if the signal is too strong (off scale), decrease the voltage across the LED or decrease the sensitivity in the program;
+\item determine the position of the maximum (in pixels) and write this number down, together with the wavelength of the corresponding LED (Fig.~5);
+\item without changing the positions of the equipment, switch the LED to another colour (replace the black plug with another one) and determine the position of the maximum;
+\item the radiation of different colours in the LED is generated at slightly different heights, and the first diffraction order may shift slightly; this is normal, and you need not move the sensor as long as at least part of each coloured spot falls on it;
+\item repeat the procedure for the third LED;
+\item ``pixel number -- wavelength'' pairs can be entered in the corresponding fields of the program, and the graph will automatically be replotted in the coordinates ``intensity (wavelength)'';
+\item you can put the lamp back, checking its position by the zeroth maximum.
+\end{itemize}
+
+\phimg[300pt]{figs/e1_leds.png}
+\figcap{Fig.~5}
+
+Spectra of the LEDs according to the technical documentation. Emission maxima: blue, $\lambda_B = 470~\text{nm}$; green, $\lambda_G = 528~\text{nm}$; red, $\lambda_R = 627~\text{nm}$.
+
+\qbox{A1}{Calibrate the spectrometer. Set the lamp voltage to 12~V. Determine the wavelengths corresponding to the minima indicated in Fig.~3.}{2.0}
+
+When the positions of key parts of the setup (lamp, lenses, screen, sensor) are changed, the spectrometer must of course be recalibrated.
+
+\textbf{Important!} Throughout the rest of the work, the samples studied should be placed directly behind the lamp (gap between the lamp housing and the sample 5--7~mm). It is important that all the light of the lamp that later reaches the diffraction grating passes through the sample. Otherwise the spectrum on the sensor will be a superposition of the spectrum of the object studied and the spectrum of the lamp itself. To restrict the path of unwanted rays even more, you can make diaphragms. You may attach your diaphragms \textbf{only} to the lens housings. They must not be attached to cuvettes, sample holders, the photonic crystal, etc.
+
+\parthead{Studying the transmission of radiation}
+
+\noindent In the following parts of the problem we will study the absorption of various objects/solutions/substances at different parameters. For these objects the notion of the transmission coefficient $t$ can be introduced. It is a function of the wavelength $\lambda$. The study of the properties and structure of substances is based on the analysis of the function $t(\lambda)$.
+
+If radiation of wavelength $\lambda$ and intensity $I_0$ is incident on a sample, and the intensity of the transmitted radiation at the same wavelength is $I_t$ (Fig.~6), then the transmission coefficient is
+\[t(\lambda)=\cfrac{I_t}{I_0}.\]
+
+Technically, to find the transmission coefficient $t(\lambda)$ you need to record in the program the spectrum of the incident radiation $I_0(\lambda)$ in the ``first'' graph, then place the sample in the light path and record the spectrum of the transmitted radiation $I_t(\lambda)$ in the ``second'' graph. For your convenience the program has the buttons ``Divide first graph by second'' and vice versa. With well-recorded data you will directly calculate, and can read off point by point, the dependence of the transmission coefficient on the pixel number (or on the wavelength if the calibration has been done). The division buttons work purely formally, i.e.\ they divide the intensities pixel by pixel and show the result (excluding only values that are too large, off scale). Take this into account if your data are ``noisy'' or have a significant background. In such cases it is recommended to process the data by hand.
+
+Of course, the transmission coefficient $t$ depends on a number of parameters: the concentration of the substance $n$, the thickness $b$ of the layer of substance through which the light passes, and a characteristic quantity, the extinction coefficient $\varepsilon(\lambda)$ (the Bouguer--Lambert--Beer law):
+\[t=\exp{(-n\varepsilon b)}.\]
+
+Remember that the spectrum of the lamp is not flat. Remember that the cuvette also has optical properties. Therefore, if you are interested only in the absorption of a solution/substance, the reference signal must be the light that has passed through an empty cuvette (or cuvettes).
+
+\phimg[225pt]{figs/e1_transm.png}
+\figcap{Fig.~6}
+
+\parthead{Part B. Photonic crystal (or APhO-17 in 20 minutes)}
+
+\noindent In this part of the problem we will study the photonic crystal you have been given. A photonic crystal is a structure in which the refractive index of the material varies periodically on scales of the order of the wavelength of light. Because of this structure, photonic crystals at certain wavelengths practically stop transmitting light and only reflect it. It is known from wave optics that if the structure of such a crystal in the direction of incidence of the light (angle of incidence $\theta = 0$) has a spatial period $D$, then a noticeable change in transmission can be observed only at wavelengths $\lambda$ determined by the equality
+\[2Dn=m\lambda,\]
+the so-called \textbf{Bragg--Snell law}, where $m$ is a natural number and $n$ is the refractive index of the material (dispersion can be neglected).
+
+\qbox{B0}{\begin{minipage}[t]{466pt}The photonic crystal you have been given (see equipment (S1)) is very fragile. Insert the magnetic holder (4) into a post (2). Mount the photonic crystal holder (11) on the magnetic holder (4). Take the photonic crystal (S1) out of the Petri dish and mount it on the holder (11). Do not drop or poke the crystal. Damaging the crystal leads to disqualification from this round.\end{minipage}}{{\llap{$-$20}.00}}
+
+The photonic crystal you have been given is made so that it has 4 deep transmission minima in the visible range. (Kirill S. Napolskii, Alexey A. Noyan, Sergey E. Kushnir. Control of high-order photonic band gaps in one-dimensional anodic alumina photonic crystals // Optical Materials 109 (2020) 110317)
+
+\qbox{B1}{Record the spectrum of the incident radiation. Place the photonic crystal in its holder in the light path of the system (Fig.~2). Record the spectrum of the transmitted radiation. Observe four deep transmission minima. Determine the wavelengths $\lambda$ at which the transmission minima are observed. Determine which values of $m$ they correspond to. Determine the corresponding values of $t$.}{1.6}
+
+It follows from the Bragg--Snell law that intensity minima must also exist at larger values of $m$.
+
+\qbox{B2}{Find one more transmission minimum of the photonic crystal. What $\lambda$, $m$ and $t$ correspond to it? Save the graph used in solving this question to the folder Plots.``Surname'' with the name ``B2''. The graph must show the minimum found and at least one more obtained earlier. \textbf{If the file is missing, the question will not be marked!}}{0.4}
+
+Similarly, transmission minima must also be observed at smaller $m$. It turns out that in total 7 transmission minima can be found in the wavelength range emitted by the lamp.
+
+\qbox{B3}{Find the sixth minimum. Describe how you do it. What $\lambda$, $m$ and $t$ correspond to it? Save the graph used in solving this question to the folder Plots\_``Surname'' with the name ``B3''. The graph must show the minimum found and at least one more obtained earlier. \textbf{If the file is missing, the question will not be marked.}}{0.5}
+
+\qbox{B4}{Find the seventh minimum. Describe how you do it. Find the corresponding $\lambda$ and $m$. Find the transmission coefficient $t$. Save the graph used in solving this question to the folder Plots\_``Surname'' with the name ``B4''. The graph must show the minimum found and at least one more obtained earlier. \textbf{If the file is missing, the question will not be marked.}}{1.0}
+
+\qbox{B5}{Using the Bragg--Snell law, find the quantity $Dn$ for the photonic crystal you have been given.}{0.5}
+
+\parthead{Part C. Band-pass optical filter (or how badly IPhO-05 lies)}
+
+\noindent When studying various samples, it is often necessary to create radiation with a narrow spectrum. Tunable-wavelength lasers are very expensive, and when monochromaticity and coherence of the radiation are not needed, a combination of filters can be used. Filters select a narrow range from a continuous spectrum. In this part of the problem two substances (solutions of aniline orange and copper sulfate) will play the role of a short-wave and a long-wave filter, and their mixture that of a band-pass filter.
+
+In this part of the work you will need the solutions of aniline orange and copper sulfate (S2). They must be poured into cuvettes (13) with the pipette (12). If you need to draw up another solution with the pipette, rinse it with water (10) first. Close the cuvettes with lids so that the liquid does not spill. For spectroscopic study of the solutions, insert the cuvette(s) into the holder (14) and attach it to the magnetic holder (4) in the post (2) (Fig.~7). If there is little solution in the cuvette or the incident light affects the measurements, think about making limiting diaphragms out of cardboard (19). The cuvettes can also be rinsed. Pour dirty water into the container (9). The same actions must be performed in Parts \textbf{D} and \textbf{E}.
+
+\phimg[180pt]{figs/e1_cellholder.jpg}
+\figcap{Fig.~7}
+
+\qbox{C1}{Fill a spectrometric cuvette with aniline orange solution (about 3~ml). Record the dependence of the transmission coefficient of aniline orange $t_a(\lambda)$. Plot the graph on the spectroscopic template $\langle\rangle$ in the answer sheet. The wavelength and transmission scales have been drawn for you. State what kind of filter aniline orange is: short-wave (transmits short waves) or long-wave (transmits long waves).}{0.5}
+
+\qbox{C2}{Fill a spectrometric cuvette with copper sulfate solution (about 3~ml). Record the dependence of the transmission coefficient of copper sulfate $t_{Cu}(\lambda)$. Plot the graph on the same spectroscopic template $\langle\rangle$ in the answer sheet. The wavelength and transmission scales have been drawn for you. State what kind of filter the copper sulfate solution is: short-wave (transmits short waves) or long-wave (transmits long waves).}{0.5}
+
+\qbox{C3}{Fill a spectrometric cuvette with a mixture of the aniline orange and copper sulfate solutions in the ratio 1:1 (i.e.\ 1.5~ml of each). Record the dependence of the transmission coefficient of the mixture $t_f(\lambda)$. Plot the graph on the spectroscopic template ``SpC3'' in the answer sheet. The wavelength and transmission scales have been drawn for you. Save the graph used in solving this question to the folder Plots\_``Surname'' with the name ``C3''. \textbf{If the file is missing, the question will not be marked!}}{0.5}
+
+\qbox{C4}{Find theoretically how $t_a$, $t_{Cu}$ and $t_f$ are related.}{1.0}
+
+\qbox{C5}{Calculate the values of $t_f^\text{theor}(\lambda)$ using the formula you proposed in question C4. Plot the graph of $t_f^\text{theor}(\lambda)$ on the same spectroscopic template $\langle\rangle$ in the answer sheet. Draw a conclusion about the validity of your formula from question C4. Draw a conclusion: is it possible to obtain a band-pass filter using a short-wave and a long-wave filter?}{1.5}
+
+\parthead{Part D. What colour is brilliant green? (or an old chestnut from Kvant)}
+
+\noindent Read carefully once more, at the beginning of Part \textbf{C}, how to handle the solutions and cuvettes.
+
+\qbox{D1}{Take test tube $Z$ (see equipment S4, the test tube wrapped in film) containing a solution of tetraethyl-4,4-diaminotriphenylmethane oxalate. Depending on the tilt, a liquid layer of different thickness can be created. Take the lamp out of its stand (carefully! the lamp is hot!) and lay it horizontally on the bench. Look at the lit lamp through a liquid layer of maximum thickness. State the colour you observe. Look at the lit lamp through a thin liquid layer. State the colour. How does the colour change with thickness?}{0.5}
+
+\qbox{D2}{Using the dilute solution of brilliant green (see equipment S3), record the transmission spectra of brilliant green as a function of the thickness of the liquid layer. The concentration of the dilute solution is 10~mg/l, which is 1000 times less than in test tube $Z$. Plot these transmission spectra on one graph. Save the graphs used in solving this question to the folder Plots\_``Surname'' with the names ``D3\_N'', where N is the thickness of the liquid layer in millimetres. \textbf{If the files are missing, the question will not be marked!}}{2.0}
+
+\qbox{D3}{For two wavelengths ($\lambda_1=480~\text{nm}$ and $\lambda_2=790~\text{nm}$) write in the table the dependence of the transmission coefficient on the path travelled by the light. Determine the extinction coefficients $\varepsilon_1$ and $\varepsilon_2$ for these two wavelengths.}{2.0}
+
+\qbox{D4}{Explain the effect you observed in question D1.}{0.5}
+
+\parthead{Part E. pH indicator (and this one we will give to the IJSO people later)}
+
+\noindent The hydrogen index (pH, minus the logarithm of the concentration of protons in a solution) is a very important parameter of various chemical and biological liquids. To determine it, special substances, indicators, are used whose transmission spectrum is sensitive to the concentration of protons. One such indicator is thymol blue.
+
+In this part of the problem you need to record the dependence of the transmission spectra on the pH of solutions. Draw 3~ml of a solution with some pH value (see equipment S2) into a cuvette. With the pipette add 2 (two) drops of thymol blue (S2) to the cuvette. Pour the excess thymol back into its test tube or into the waste container. Rinse the pipette with water (10). Immerse the pipette in the cuvette with the mixture of solution and thymol. By drawing the liquid into the pipette and releasing it, stir the solution. The solution is ready for spectroscopic measurements. When moving to another solution, try to draw the same amount of it and to add the same drops of thymol in the same volume, i.e.\ try to keep the concentration of thymol constant. Otherwise some normalization will be required (if needed, it can be done using the data in the IR range).
+
+Read carefully once more, at the beginning of Part \textbf{C}, how to handle the solutions and cuvettes.
+
+\qbox{E1}{Record the transmission spectra for 8 pH values of the solutions. Plot all these spectra on one spectroscopic template $\langle\rangle$.}{1.6}
+
+\qbox{E2}{State the wavelength $\lambda_{ch}$ in the visible range at which thymol blue is most sensitive to pH. State the wavelength $\lambda_{iso}$ in the visible range at which thymol blue is least sensitive to pH.}{0.6}
+
+\qbox{E3}{For the wavelength at which thymol blue is most sensitive to pH, plot the graph of the extinction coefficient versus pH. Express the extinction coefficient in arbitrary units.}{2.0}
+
+\qbox{E4}{Propose a way of determining spectrally the pH value of a solution to which some amount of thymol blue has been added. What minimal set of data might be needed?}{0.8}
+
+\end{document}

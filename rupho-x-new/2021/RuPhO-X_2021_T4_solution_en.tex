@@ -1,0 +1,288 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Double Dumbbell}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Motion on the surface (2 points)}
+\qbox{A1}{Find the angular velocity vector of the second rod at the initial moment. Express the answer in terms of $\vec\omega$.}{0.3}
+At the moment rotation starts, the ball at the end of the second rod is at rest. Therefore the rods begin to rotate in opposite directions. Since the balls are at rest and the rods have equal lengths,
+
+\[\vec{\omega}_2=-\vec{\omega}_1\]
+
+\qbox{A2}{At the initial moment, find the angular velocity vector $\vec\omega_{\text{rel}0}$ of the second rod in the reference frame attached to the first rod. Express the answer in terms of $\vec\omega$.}{0.2}
+From the law of addition of angular velocities
+
+\[\vec{\omega}_{\text{rel}}=\vec{\omega}_2-\vec{\omega}_1\]
+
+Combining this equality with the result of question \textbf{A1},
+
+\[\vec{\omega}_{\text{rel}}=-2\vec{\omega}\]
+
+\qbox{A3}{Find the potential energy of the load in the field of the centrifugal force at a distance $r$ from the axis of rotation, up to an arbitrary constant. Express the answer in terms of $m$, $\omega$, $r$.}{0.5}
+The potential energy can be obtained as the potential energy of a spring with stiffness $-m{\omega}^2$. Hence
+
+\[W_p=-\frac{m{\omega}^2r^2}{2}+C\]
+
+From now on we take the constant to be zero.
+
+\qbox{A4}{Let the second rod turn through an angle $\varphi$ relative to the first. Find its angular velocity $\vec\omega_\text{rel}$ in this position. Express the answer in terms of $\vec\omega$ and $\varphi$.}{0.5}
+As stated earlier, the Coriolis force does not change the kinetic energy of the system. Then the law of conservation of mechanical energy holds:
+
+\[W_k+W_p=E\]
+
+At the initial moment
+
+\[2m{\omega}^2L^2=W_k\]
+
+\[-2m{\omega}^2L^2=W_p\]
+
+Thus
+
+\[E=0\]
+
+At an arbitrary moment
+
+\[W_k=\frac{m{\omega_{\text{rel}}}^2L^2}{2}\]
+
+\[W_p=-2m{\omega}^2L^2\cos^2\left(\frac{\varphi}{2}\right)\]
+
+Whence
+
+\[\vec{\omega}_{\text{rel}}=-2\vec{\omega}\cos\left(\frac{\varphi}{2}\right)\]
+
+\qbox{A5}{Find the velocity of the load in the fixed reference frame. Express the answer in terms of $\omega$, $L$, $\varphi$.}{0.5}
+One component of the velocity is directed along the second rod and the other perpendicular to it. We obtain
+
+\[v_1={\omega}L\sin(\varphi)\]
+
+\[v_2={\omega}L(1+\cos(\varphi))-{\omega_{\text{rel}}}L\]
+
+For the square of the speed we obtain
+
+\[v^2={v_1}^2+{v_2}^2=(2\omega{L})^2\left(\left(\cos^2\left(\frac{\varphi}{2}\right)-\cos\left(\frac{\varphi}{2}\right)\right)^2+\sin^2\left(\frac{\varphi}{2}\right)\cos^2\left(\frac{\varphi}{2}\right)\right)\]
+
+whence, after simple transformations,
+
+\[v=2{\omega}L\sqrt{2\left(\cos^2\left(\frac{\varphi}{2}\right)-\cos^3\left(\frac{\varphi}{2}\right)\right)}\]
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Motion in a vertical plane (4.2 points)}
+\qbox{B1}{Denote the tension force of the rods by $T$.\newline
+Find the accelerations of the loads $a_{1\text{l}}$, $a_{1\text{r}}$ projected on the $OX$ axis and the acceleration of the hinge $a_2$ projected on the $OY$ axis. Express the answers in terms of $m$, $g$, $T$ and $\varphi$.}{0.4}
+\[a_{1\text{l}x}=\frac{T\cos(\varphi)}{m}\]
+
+\[a_{1\text{r}x}=-\frac{T\cos(\varphi)}{m}\]
+
+\[a_{2y}=-\left(\frac{T\sin(\varphi)}{m}+g\right)\]
+
+\qbox{B2}{In the position described, find the speeds of the loads $v_1$ and the speed of the hinge $v_2$.}{0.6}
+From the law of conservation of mechanical energy
+
+\[\frac{2m}{2}({v_1}^2+{v_2}^2)=2m\left(\frac{{v_0}^2}{2}-gL\sin(\varphi)\right)\]
+
+The kinematic constraint equation is
+
+\[{v_1}={v_2}\tan(\varphi)\]
+
+Whence
+
+\[v_1=\sqrt{{v_0}^2-2gL\sin(\varphi)}\sin(\varphi)\]
+
+\[v_2=\sqrt{{v_0}^2-2gL\sin(\varphi)}\cos(\varphi)\]
+
+\qbox{B3}{Write the equation of motion of the hinge relative to either of the loads, relating $v_1$, $v_2$, $a_1$, $a_2$, $L$ and $\varphi$.}{1.0}
+Relative to the loads the hinge moves along a circle. Hence
+
+\[\frac{v^2_{\text{rel}}}{L}={a_{1\text{l}x}}\cos(\varphi)-{a_{2y}}\sin(\varphi)\]
+
+Since the velocities of the hinge and the loads are perpendicular,
+
+\[v^2_{\text{rel}}={v_1}^2+{v_2}^2\]
+
+and finally
+
+\[\frac{{v_1}^2+{v_2}^2}{L}={a_{1\text{l}x}}\cos(\varphi)-{a_{2y}}\sin(\varphi)\]
+
+\qbox{B4}{Find the tension force $T$ from the equation obtained in question \textbf{B3}. Express the answer in terms of $m$, $v_0$, $g$, $L$, $\varphi$.}{0.7}
+Combining the results of the first three questions,
+
+\[\left(\frac{{v_0}^2}{L}-2g\sin(\varphi)\right)=\frac{T}{m}+g\sin(\varphi)\]
+
+whence
+
+\[T=m\left(\frac{{v_0}^2}{L}-3g\sin(\varphi)\right)\]
+
+\qbox{B5}{Suppose that at some moment the loads leave the surface.\newline
+Find the value of the angle $\varphi_\text{sep}$ at this moment.}{1.0}
+The condition for the loads to leave the surface is
+
+\[T\sin(\varphi)=mg\]
+
+Substituting the answer to question \textbf{B4},
+
+\[m\left(\frac{{v_0}^2}{L}-3g\sin(\varphi)\right)\sin(\varphi)=mg\]
+
+whence
+
+\[3\sin^2(\varphi)-\frac{{v_0}^2}{gL}\sin(\varphi)+1=0\]
+
+We find the roots of the quadratic equation:
+
+\[\sin(\varphi)=\frac{\frac{{v_0}^2}{gL}\pm\sqrt{\left(\frac{{v_0}^2}{gL}\right)^2-12}}{6}\]
+
+The smaller root is reached first, so the final answer is
+
+\[\sin(\varphi)=\frac{\frac{{v_0}^2}{gL}-\sqrt{\left(\frac{{v_0}^2}{gL}\right)^2-12}}{6}\]
+
+\qbox{B6}{Find the minimum value of $v_0$ at which the loads leave the surface, and the value of the angle $\varphi'$ at the moment of separation.}{0.5}
+The discriminant of the quadratic equation must be non-negative, whence
+
+\[v_0\geq{\sqrt{2\sqrt{3}gL}}\]
+
+The minimum is reached when the discriminant is zero, so
+
+\[\sin(\varphi_{max})=\frac{1}{\sqrt{3}}\]
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Loads in light elastic shells (3.8 points)}
+\qbox{C1}{For what values of $R$ does the collision of the shells occur before they are lifted off the surface by the rods? Express the answer in terms of $L$, $\varphi_\text{sep}$.}{0.2}
+The condition for the collision to occur before separation is
+
+\[R\geq{L}\cos(\varphi)\]
+
+\qbox{C2}{Let the projections of the velocity of a load on the $OX$ and $OY$ axes immediately after the collision be $v_{1x}$ and $v_{1y}$ respectively.\newline
+Express the projection of the velocity of the hinge on the vertical axis $v_{2y}$ in terms of $v_{1x}$, $v_{1y}$ and $\varphi_0$.}{1.0}
+The load moves along a circle relative to the hinge, so
+
+\[\pm{v_{1x}}=(v_{1y}-v_{2y})\tan(\varphi_0)\]
+
+\[v_{2y}=v_{1y}\pm{\frac{v_{1x}}{\tan(\varphi_0)}}\]
+
+\qbox{C3}{Find the speed of the hinge $v_2$ immediately after the collision. Express the answer in terms of $v_0$, $g$, $L$, $R$.}{1.3}
+We solve the problem in the centre-of-mass frame. Let $v_x$ and $v_y$ be the magnitude of the relative velocity of the loads and the magnitude of the vertical velocity of a load relative to the hinge, respectively. Then the kinetic energy in the centre-of-mass frame is
+
+\[\frac{m{v_x}^2}{4}+\frac{m{v_y}^2}{2}=W_k\]
+
+This also holds after the collision.
+
+From the kinematic constraint equation
+
+\[\frac{v_x}{v_y}=\tan(\varphi_0)\]
+
+This relation also holds immediately after the collision. Therefore it follows from the law of conservation of energy that after the collision the magnitudes of the relative velocities remain the same. This means that the loads exchange their horizontal velocity components with each other, and the hinge exchanges vertical velocity components with them. Thus, in the collision the hinge stops.
+
+\[v_{2}=0\]
+
+\qbox{C4}{Find the magnitude of the speeds of the loads $v_1$ immediately after the collision. Express the answer in terms of $v_0$, $g$, $L$, $R$.}{1.3}
+All the kinetic energy is transferred to the loads. From the law of conservation of energy we obtain the answer
+
+\[v_{1}=\sqrt{{v_0}^2-2g\sqrt{L^2-R^2}}\]
+
+
+\end{document}

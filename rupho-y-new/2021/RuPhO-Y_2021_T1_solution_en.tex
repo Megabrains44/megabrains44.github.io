@@ -1,0 +1,305 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Relativistic Motion in a Gravitational Field}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Warm-up}
+\qbox{A1}{Express the energy of the body $E$ in terms of $r$, the radial velocity $v_r=dr/dt$, the angular momentum $L$ and the parameters of the system ($G$, $M$, $m$).}{0.5}
+The angular momentum of the particle is
+
+\[L = m r^2 \frac{d \varphi}{dt}\]
+
+To calculate the kinetic energy, we split the velocity into the radial ($v_r$) and angular ($v_\theta$) components:
+
+\[T= \frac{m v_r^2}{2}+ \frac{m v_\theta^2}{2} = \frac{mv_r^2}{2} + \frac{L^2}{2 mr^2}.\]
+
+Then the total energy is
+
+\ans{\[E = T+U =  \frac{mv_r^2}{2} + \frac{L^2}{2 mr^2} - \frac{GMm}{r}.\]}
+
+\qbox{A2}{Introduce the variable $w = 1/r$. Express the radial velocity $v_r$ in terms of the derivative of this variable with respect to the angle, $dw/ d\varphi$, and also $L$, $m$, $w$, and substitute this expression into the energy conservation law.}{0.5}
+\[v_r = \frac{dr}{dt} =\frac{d\varphi}{dt}  \frac{d}{d\varphi}\left( \frac{1}{w}\right) = -\frac{L}{m}\frac{dw}{d\varphi}.\]
+
+Substituting into the result of the previous question, we obtain (the prime denotes the derivative with respect to the angle)
+
+\ans{\[E = \frac{L^2}{2m}(w'^2+w^2)  - GMmw\]}
+
+\qbox{A3}{By differentiating the energy conservation law with respect to $\varphi$, obtain a second-order equation for $w(\varphi)$. Derive from it that
+\[r(\varphi) = \frac{p}{1-e \cos(\varphi - \varphi_0)}\]
+for some constants $p$, $e$, $\varphi_0$.}{0.5}
+Differentiating, we find
+
+\[\frac{L^2}{m} (w'w''+ww') - GMmw' = 0,\]
+
+whence
+
+\[w''+w = \frac{GMm^2}{L^2}.\]
+
+The solutions of this equation are
+
+\[w =  \frac{GMm^2}{L^2} + A \cos (\varphi - \varphi_0),\]
+
+whence
+
+\[r = \frac{L^2/GMm^2}{1 - e \cos(\varphi - \varphi_0)}.\]
+
+The value $e = -AL^2/GMm^2$ is determined by the initial conditions.
+
+\ans{\[w''+w = \frac{GMm^2}{L^2}.\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Derivation of the equations of motion}
+\qbox{B1}{Using the relation between the proper time of the particle $d \tau$ and the change of its coordinates, obtain an equation relating the squares of the derivatives $dr/d\tau$, $dt/d\tau$, $d\varphi/d\tau$.}{0.5}
+\ans{\[c^2 \left(1- \frac{r_g}{r} \right) \left( \frac{dt}{d \tau}\right)^2 - \frac{1}{1- r_g/r}\left( \frac{dr}{d \tau}\right)^2 - r^2 \left( \frac{d\varphi}{d \tau}\right)^2 = c^2\]}
+
+\qbox{B2}{Using the laws of conservation of energy and angular momentum, and also the relation found in the previous question, obtain an expression of the form
+\[\left(\frac{dr}{d\tau}\right)^2 = \frac{E^2}{m^2 c^2} - c^2 V(r).\]
+Here $V(r)$ is some effective potential, which may contain $L$, $r_g$ and fundamental constants.}{0.5}
+We substitute the expressions for the energy and angular momentum:
+
+\[c^2 \left(1- \frac{r_g}{r} \right)\left( \frac{E}{mc^2}\right)^2 \left(1- \frac{r_g}{r} \right)^{-2} - \left(1- \frac{r_g}{r} \right)^{-1}\left( \frac{dr}{d \tau}\right)^2 -\]
+
+\[-r^2 \left( \frac{L}{mr^2}\right)^2 = c^2.\]
+
+From this we express the derivative of $r$.
+
+\ans{\[\left( \frac{dr}{d\tau}\right)^2 = \frac{E^2}{m^2 c^2} - 
+ c^2 \left(1+ \frac{L^2}{m^2 c^2 r^2} \right)\left( 1- \frac{r_g}{r}\right).\]}
+
+\qbox{B3}{Show that in the non-relativistic case, i.e.\ for $r \gg r_g$ and $v \ll c$, the relation from the previous question turns into the standard energy conservation law for motion in a central potential.}{1.0}
+In the non-relativistic case $dr/d\tau \approx dr/dt= v_r$. Also $L \sim m vr \ll mcr$, so both factors in $V(r)$ are close to 1. Using these facts and substituting $E = mc^2 + E_1$, we obtain
+
+\[v_r^2 \approx \frac{m^2 c^4 + 2E_1 m c^2 }{m^2 c^2} - c^2 \left( 1+ \frac{L^2}{m^2 c^2 r^2}-\frac{r_g}{r}\right);\]
+
+\[v_r^2 = \frac{2 E_1 }{m} - \frac{L^2}{m^2 r^2} + c^2 \frac{r_g}{r}.\]
+
+Multiplying by $m/2$ and using the definition of the gravitational radius, we obtain the standard energy conservation law
+
+\ans{\[\frac{m v_r^2}{2} + \frac{L^2}{2 mr^2} - \frac{GMm}{r} = E_1.\]}
+
+\qbox{B4}{Introduce the dimensionless variable $u = r_g/ r$ and the dimensionless angular momentum $l = L/ m c r_g$. Using the definition of angular momentum, express $dr/d\tau$ in terms of $d u/d \varphi$, and also $l$, $m$, $r$, $r_g$. Substitute the resulting expression into the result of B2. You should obtain an equation containing $u'^2$, $u$ and the integrals of motion ($l$, $E$).}{0.5}
+\[\frac{dr}{d\tau} = \frac{d\varphi}{d \tau} \frac{dr}{d \varphi} = \frac{L}{mr^2}\frac{d}{d \varphi}\left( \frac{r_g}{u}\right) =- \frac{Lu^2}{mr_g^2} \frac{r_g}{u^2} \frac{du}{d\varphi} = -lc \frac{du}{d\varphi}.\]
+
+We substitute this into the energy conservation law:
+
+\ans{\[l^2 c^2 u'^2 = \frac{E^2}{m^2 c^2} - c^2 (1+l^2 u^2)(1-u).\]}
+
+\qbox{B5}{By differentiating the result of B4 with respect to $\varphi$, obtain a second-order equation for $u(\varphi)$. It is analogous to the equation from A3 and contains relativistic corrections to the shape of the orbit.}{0.5}
+Consider the energy conservation law in the form
+
+\[l^2 c^2 (u')^2 = E^2/m^2 c^2 - c^2 + c^2u - l^2 c^2 u^2 + l^2 c^2 u^3.\]
+
+We differentiate it with respect to the angle and divide by $u'$:
+
+\ans{\[u'' = \frac{1}{2l^2} - u +\frac{3}{2}u^2.\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Precession of the orbit}
+\qbox{C1}{Let the body move with angular momentum $l$ along a circular orbit. Find the possible values of the orbit radius $a$. Express the answer in terms of $r_g$ and $l$.}{0.8}
+The radius of the orbit is constant, so $u = \text{const}$, $u''=0$.
+
+Hence
+
+\[3 u^2 - 2 u + 1/ l^2 =0;\]
+
+\[u = \frac{1}{3} \left( 1 \pm \sqrt{1- \frac{3}{l^2}}\right); \qquad a = \frac{3 r_g}{1 \pm \sqrt{1 - 3/l^2}}.\]
+
+The non-relativistic case $r \gg r_g$ corresponds to the minus sign. Then we must have $l \gg 1$ and
+
+\[r = 2 r_g l^2 = \frac{L^2}{2m^2 c^2 r_g} = \frac{L^2 }{GM m^2},\] 
+
+which coincides with the standard expression for the radius of the orbit.
+
+\ans{\[a = \frac{3 r_g}{1 \pm \sqrt{1 - 3/l^2}}\]}
+
+\qbox{C2}{Using the equation from B5, obtain a linear equation for the deviation of the orbit from a circular one and find the angular distance $\Delta \varphi$ between two neighbouring maxima of $u(\varphi)$. Through what angle $\delta \varphi$ does the position of the perihelion shift in one period? Express the answer in terms of $G$, $M$, $c$, $a$.}{1.0}
+The linearized equation for a small displacement is
+
+\[\delta u'' = - \delta u + 3 u_0 \delta u.\]
+
+This is the equation of harmonic oscillations with frequency $\omega_\varphi =\sqrt{1-3 u_0}$.
+
+Hence the distance between neighbouring maxima (or minima) is
+
+\[\Delta \varphi = \frac{2 \pi }{\sqrt{1- 3 u_0}}.\]
+
+The shift of the perihelion in one period is
+
+\ans{\[\delta \varphi = 3 \pi u_0 = \frac{6 \pi GM}{c^2 a}.\]}
+
+\qbox{C3}{Through what angle does the perihelion of Mercury shift in one century? The orbit of Mercury can be considered circular, its radius $a = 57.9 \cdot 10^9~\text{m}$, the period of revolution of Mercury around the Sun $T = 88$ days, the mass of the Sun $M = 1.99\cdot 10^{30}~\text{kg}$, the gravitational constant $G = 6.67\cdot 10^{-11}~\text{m}^3/(\text{kg} \cdot \text{s}^2)$, the speed of light $c = 2.998\cdot 10^8~\text{m/s}$.}{0.5}
+The shift per century is expressed in terms of the shift per period as
+
+\[\delta \varphi_1 = \delta\varphi \frac{T_1}{T} =  \frac{6 \pi GM}{c^2 a} \frac{T_1}{T} \approx 2.0 \cdot 10^{-4}~\text{rad} \approx 41''.\]
+
+\ans{\[\delta \varphi_1 \approx 2.0 \cdot 10^{-4}~\text{rad}\approx 41''\]}
+
+\qbox{C4}{Find the minimum radius of a stable circular orbit for a particle moving in the field of a black hole. Express the answer in terms of $r_g$.}{1.0}
+A circular orbit is stable if small deviations from it do not grow with time. We use the equation for small deviations from C2 (its derivation did not actually use the condition $u_0 \ll 1$). Small deviations do not grow if the oscillation frequency is real. For this it is necessary that $1 - 3 u_0 > 0$, i.e.\ $u_0  \ge 1/3$. Hence the minimum radius of the orbit is $r = 3 r_g$. Using the formula for the radius of the orbits, we see that it is reached in the limit of large angular momenta $l \gg 1$. For finite values of the angular momentum, the radii of the orbits are always larger than this limiting value.
+
+\ans{\[r = 3 r_g\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part D. Deflection of light}
+\qbox{D1}{Write down the equation describing the shape of the trajectory $u(\varphi)$ of the ultrarelativistic particle, taking into account the condition $l \gg 1$. Use the result of B5.}{0.2}
+In the result of B5 we set $l \to \infty$. Then all the parameters disappear from the equation and we obtain
+
+\ans{\[u''(\varphi) + u = \frac{3}{2} u^2.\]}
+
+\qbox{D2}{Neglect the terms nonlinear in $u(\varphi)$ in the equation from D1. Find the solution $u = u_0(\varphi)$ that describes a particle passing at the minimum distance $b$ from the star, the minimum corresponding to the angle $\varphi = 0$.}{0.4}
+We neglect the nonlinear term in the equation for $u$. Then we have to solve the equation
+
+\[u''+u =0.\]
+
+The solution with a maximum at $\varphi =0$, corresponding to the minimum distance, is
+
+\[u = A \cos \varphi.\] 
+
+The amplitude $A$ is related to the minimum distance by
+
+\[A = \frac{r_g}{b}\]
+
+\ans{\[u_0(\varphi) = \frac{r_g}{b} \cos \varphi.\]}
+
+\qbox{D3}{Treating the nonlinear term in D1 as a small correction, replace $u(\varphi)$ in it by $u_0(\varphi)$. Obtain in this way the correction $u_1(\varphi)$ to the solution from D1. Thus the approximate solution of the nonlinear equation has the form $u(\varphi) =u_0(\varphi)+u_1(\varphi)$.}{0.6}
+We replace $u$ by $u_0$ on the right-hand side of the equation. The correction $u_1$ satisfies the equation
+
+\[u_1''+u_1 = \frac{3}{4} A^2 (1+ \cos 2 \varphi).\]
+
+This is a linear inhomogeneous equation; we look for a solution in the form
+
+\[u_1 = A_1 + A_2 \cos 2 \varphi.\]
+
+Substituting into the equation, we find the coefficients
+
+\[A_1 = \frac{3 A^2}{4}; \qquad A_2 = - \frac{A^2}{4}\]
+
+\ans{\[u_1(\varphi) = \frac{A^2}{4} \left( 3 - \cos 2\varphi\right)\]}
+
+\qbox{D4}{The particle goes off to infinity when $u(\varphi) =0$. Using the approximate solution from the previous question, find the angle of deflection of the particle from rectilinear propagation. Express the answer in terms of $G$, $M$, $c$, $b$.}{1.0}
+We need to determine at what angles the particle goes off to infinity. As $r \to \infty$, $u =0$, so we have to solve the equation
+
+\[A \cos \varphi + \frac{A^2}{4} (3 - \cos 2 \varphi) = 0.\]
+
+Since $A$ is a small parameter, the solutions differ little from the case of infinitesimal $A$, when $\cos \varphi = 0$ and $\varphi = \pm \pi/2$.
+
+Then we may approximately take $\cos 2 \varphi \approx \cos \pi = -1$. We obtain the equation
+
+\[\cos \varphi = - A,\]
+
+from which, for small $A$, we find
+
+\[\varphi = \pm \left( \frac{\pi}{2} +A\right).\]
+
+The difference of these two values is $\pi + 2A$, and its deviation from $\pi$ is the angle of deflection of the ray by the gravitational field. The ray of light is deflected by
+
+\ans{\[\delta \varphi = 2A = \frac{2 r_g}{b} = \frac{4 GM}{c^2 b}.\]}
+
+
+\end{document}

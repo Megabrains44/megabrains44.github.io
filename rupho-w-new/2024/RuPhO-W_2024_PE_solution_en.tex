@@ -10,6 +10,7 @@
 \usepackage{eso-pic}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage{multicol}
 \usepackage{microtype}
 \usepackage{needspace}
 \usepackage{lastpage}
@@ -97,6 +98,7 @@
 \providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
 % figure with caption: \figc{file}{caption}{space-above}
 \newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
 \begin{document}
 \setlength{\emergencystretch}{12pt}
 
@@ -106,11 +108,12 @@
 \end{center}
 \vspace{13.4pt}
 
+\Needspace{10\baselineskip}
 \parthead{Part A. Shimansky equation (5.5 points)}
 \qbox{A1}{Write down the equation that allows the quantity $\dfrac{T_c}{L_0}$ to be found by the simple iteration method, and the equations from which the quantities $T_c$ and $L_0$ themselves can then be found.}{1.0}
-\[\begin{gathered}\left\{\begin{array}l\dfrac{L_1}{L_0}=\operatorname{th}\left[\dfrac{L_1T_\mathrm c}{L_0T_1}\right]\\\dfrac{L_2}{L_0}=\operatorname{th}\left[\dfrac{L_2T_\mathrm c}{L_0T_2}\right]\end{array}\right.\implies L_1\operatorname{th}\left[\dfrac{L_2T_\mathrm c}{L_0T_2}\right]=L_2\operatorname{th}\left[\dfrac{L_1T_\mathrm c}{L_0T_1}\right]\implies\\\implies\frac{T_\mathrm c}{L_0}=\frac{T_2}{L_2}\operatorname{arth}\left[\frac{L_2}{L_1}\operatorname{th}\left[\frac{L_1}{T_1}\frac{T_\mathrm c}{L_0}\right]\right]\\\implies L_0=L_1\Bigg/\operatorname{th}\left[\frac{L_1}{T_1}\frac{T_\mathrm c}{L_0}\right],\quad T_\mathrm c=L_0\times\frac{T_\mathrm c}{L_0}\end{gathered}\]
+\[\begin{gathered}\left\{\begin{array}l\dfrac{L_1}{L_0}=\tanh\left[\dfrac{L_1T_\mathrm c}{L_0T_1}\right]\\\dfrac{L_2}{L_0}=\tanh\left[\dfrac{L_2T_\mathrm c}{L_0T_2}\right]\end{array}\right.\implies L_1\tanh\left[\dfrac{L_2T_\mathrm c}{L_0T_2}\right]=L_2\tanh\left[\dfrac{L_1T_\mathrm c}{L_0T_1}\right]\implies\\\implies\frac{T_\mathrm c}{L_0}=\frac{T_2}{L_2}\operatorname{arctanh}\left[\frac{L_2}{L_1}\tanh\left[\frac{L_1}{T_1}\frac{T_\mathrm c}{L_0}\right]\right]\\\implies L_0=L_1\Bigg/\tanh\left[\frac{L_1}{T_1}\frac{T_\mathrm c}{L_0}\right],\quad T_\mathrm c=L_0\times\frac{T_\mathrm c}{L_0}\end{gathered}\]
 
-\ans{\[\begin{gathered}\frac{T_\mathrm c}{L_0}=\frac{T_2}{L_2}\operatorname{arth}\left[\frac{L_2}{L_1}\operatorname{th}\left[\frac{L_1}{T_1}\frac{T_\mathrm c}{L_0}\right]\right],\\ L_0=L_1\Bigg/\operatorname{th}\left[\frac{L_1}{T_1}\frac{T_\mathrm c}{L_0}\right],\quad T_\mathrm c=L_0\times\frac{T_\mathrm c}{L_0}\end{gathered}\]}
+\ans{\[\begin{gathered}\frac{T_\mathrm c}{L_0}=\frac{T_2}{L_2}\operatorname{arctanh}\left[\frac{L_2}{L_1}\tanh\left[\frac{L_1}{T_1}\frac{T_\mathrm c}{L_0}\right]\right],\\ L_0=L_1\Bigg/\tanh\left[\frac{L_1}{T_1}\frac{T_\mathrm c}{L_0}\right],\quad T_\mathrm c=L_0\times\frac{T_\mathrm c}{L_0}\end{gathered}\]}
 
 \qbox{A2}{For each pair of points find the quantities $T_c$ and $L_0$.}{4.0}
 \ans{\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|}\hline
@@ -140,9 +143,10 @@ $t_1,~{}^\circ\mathrm C$ & $L_1,~\frac{\text{kJ}}{\text{kg}}$ & $t_2,~{}^\circ\m
 \qbox{A3}{Find the arithmetic means of the values you obtained, $\overline{T}_c$ and $\overline{L}_0$.}{0.5}
 \ans{\[\overline T_\mathrm c=655.3~\text{K},\quad\overline L_0=2404~\frac{\text{kJ}}{\text{kg}}\]}
 
+\Needspace{10\baselineskip}
 \parthead{Part B. Critical point of water (4.5 points)}
 \qbox{B1}{Write down the formula that allows $L\left(\dfrac1T\right)$ to be found by the simple iteration method from the values $\overline{L}_0$ and $\overline{T}_c$ obtained in the previous part.}{0.3}
-\ans{\[L=\overline L_0\operatorname{th}\left[\frac{\overline T_\mathrm c}{\overline L_0} L\frac1T\right]\]}
+\ans{\[L=\overline L_0\tanh\left[\frac{\overline T_\mathrm c}{\overline L_0} L\frac1T\right]\]}
 
 \qbox{B2}{Using this formula, find the dependence $L\left(\dfrac1T\right)$ in the temperature range from $t=100~^\circ$C to $T_c$.\par\smallskip
 \textbf{Note:} Recalculate at least 20 points, trying to cover the range uniformly. This will increase the accuracy of your further calculations.}{2.0}

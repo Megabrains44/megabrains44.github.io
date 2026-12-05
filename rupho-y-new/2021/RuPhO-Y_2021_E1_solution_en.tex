@@ -1,0 +1,239 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Polarization}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Stoletov's stack (7.0 points)}
+\qbox{A1}{Calculate Brewster's angle theoretically (taking $n = 1.5$ as known).}{1.0}
+If the beam falls at Brewster's angle, the reflected beam is perpendicular to the transmitted one, and hence $\tan\alpha = n$.
+
+\qbox{A2}{Determine Brewster's angle experimentally. Draw a diagram of your experimental setup, give the results of the measurements and your answer.}{1.5}
+If the plate is placed so that the beam falls on it at Brewster's angle, the reflected light is completely polarized. Using a polarizer we can check whether the light is completely polarized or not: if it is completely polarized, there is a position of the polarizer at which no light at all passes through it.
+
+\phimg[220pt]{sfigs/s1.jpg}
+
+\qbox{A3}{Draw a diagram of your experimental setup.}{1.0}
+\phimg[200pt]{sfigs/s2.jpg}
+
+\qbox{A4}{As you may have noticed, if partially polarized light is viewed through a polarizer, the observed light intensity depends on the orientation of the polarizer. The degree of polarization is the quantity $P=\cfrac{I_{max}-I_{min}}{I_{max}+I_{min}}$, where the minimum and maximum intensities correspond to certain positions of the polarizer.\newline
+For each size of Stoletov's stack (from 1 to 10 plates), determine the degree of polarization of the light transmitted through it.}{2.0}
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+Number of plates & $U_{min}$, mV & $U_{max}$, mV & $P$\\ \hline
+1 & 680 & 727 & 0.033\\ \hline
+2 & 545 & 644 & 0.083\\ \hline
+3 & 442 & 537 & 0.097\\ \hline
+4 & 351 & 469 & 0.144\\ \hline
+5 & 300 & 425 & 0.172\\ \hline
+6 & 249 & 391 & 0.222\\ \hline
+7 & 192 & 334 & 0.270\\ \hline
+8 & 179 & 319 & 0.281\\ \hline
+9 & 144 & 283 & 0.326\\ \hline
+10 & 118 & 245 & 0.350\\ \hline
+\end{tabular}\end{center}
+
+\phimg[340pt]{sfigs/s4.png}
+
+\qbox{A5}{What number of plates must be used to obtain a degree of polarization of $95\%$?}{1.5}
+It is incorrect to describe the dependence $P(n)$ obtained by a straight line, even though the measurements made in a narrow range of degrees of polarization lie on a straight line. Linear extrapolation to large $n$ can give a degree of polarization $P>1$, which is unphysical. It is more reasonable to approximate the dependence by some increasing function that tends to unity as $n \to \infty$. For example, a reasonable assumption is $P = 1 - q^n$, where $q$ shows what fraction of the light remains unpolarized after passing through one plate. To determine $q$, plot the graph of $\ln(1-P)$ versus $n$. Extrapolating this graph, one can obtain the value of $n$ at which $P = 0.95$:
+
+\phimg[340pt]{sfigs/s5.png}
+
+$n_{0.95} \approx 67$
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Saccharimeter (4.0 points)}
+\qbox{B1}{Measure the dependence of the rotation of the plane of polarization on the thickness of the syrup layer. Sketch your setup and give the results of all measurements. The measurements should be made with the solution illuminated both by the red and by the green laser (separately). Plot the points of both dependences on one graph.}{3.0}
+We assemble the following setup (see below). The laser is not completely polarized, so for more accurate measurements we place a polarizer after the laser. In the measurements, by rotating the second polarizer we find the angle at which the laser beam does not pass through it. The change of this angle as the sugar syrup is added shows how much the plane of polarization of the incident beam has rotated. We measure this angle at different heights of the syrup column for the red and green lasers. We plot a graph and determine the values of both slopes.
+
+\phimg[230pt]{sfigs/s6.jpg}
+
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$h$, cm & angle (red laser), $^\circ$ & $h$, cm & angle (green laser), $^\circ$\\ \hline
+1.4 & 0 & 0.7 & 0\\ \hline
+3.5 & 6 & 2.6 & 4\\ \hline
+4.8 & 8 & 4.5 & 14\\ \hline
+7.4 & 15 & 6.4 & 18\\ \hline
+9.7 & 20 & 8.9 & 29\\ \hline
+10.9 & 27 & 11.5 & 41\\ \hline
+14.5 & 37 & 15.3 & 57\\ \hline
+18.6 & 47 & 18.4 & 64\\ \hline
+22.2 & 55 & 21.0 & 72\\ \hline
+26.5 & 61 & 27.1 & 97\\ \hline
+\end{tabular}\end{center}
+
+\phimg[340pt]{sfigs/s8.png}
+
+\qbox{B2}{Determine the parameters of the dependences obtained for the different lasers.}{1.0}
+\ans{\[\left(\frac{\partial\varphi}{\partial h}\right)_\text{red} = 2.4~\frac{1^\circ}{\text{cm}}\]
+
+\[\left(\frac{\partial\varphi}{\partial h}\right)_\text{green} = 3.7~\frac{1^\circ}{\text{cm}}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Wave plates (9.0 points)}
+\qbox{C1}{Sketch and describe an experiment that allows $\lambda/2$ and $\lambda/4$ plates to be distinguished from each other.}{0.5}
+For each plate we first determine the direction of the axis (and of the line perpendicular to it). To do this, we place the plate between crossed polarizers and find the positions of the plate at which light does not pass through this system, just as in the absence of the plate. These positions correspond to one of the distinguished directions of the plate coinciding with the allowed direction of the first polarizer. If the plate is then rotated by $45^\circ$, then in the case of $\lambda/2$ we obtain linearly polarized light at the exit of the plate, and in the case of $\lambda/4$ circularly polarized light. Linear polarization is easily distinguished from circular polarization by rotating the second polarizer.
+
+\phimg[205pt]{sfigs/s9.png}
+
+\phimg[204pt]{sfigs/s10.png}
+
+\phimg[184pt]{sfigs/s11.png}
+
+\qbox{C2}{Sketch and describe an experiment that allows a single-mode half-wave plate $\left(\Delta n \cdot l = \dfrac{1}{2} \lambda\right)$ to be distinguished from a multi-mode one $\left(\Delta n \cdot l = \left( m + \dfrac{1}{2} \right) \lambda\right)$.}{1.0}
+A $\lambda/2$ plate works correctly for light of a certain wavelength. However, there exist, among others, wavelengths for which the plate turns into a $\lambda$ plate, i.e.\ it does not act as a crystal plate. For example, such wavelengths do not pass through a system of crossed polarizers with the plate between them tilted at $45^\circ$. To detect such spectral regions, for which the plate is a multiple of $\lambda$, the system of polarizers and the plate should be illuminated with lamp light dispersed by a diffraction grating. With a multi-mode plate a ``spotted rainbow'' will be seen (with minima at the wavelengths sought), while with a single-mode plate there will be no minima, because the wavelength $\lambda_1$ required for them must differ from the design wavelength $\lambda_0$ by at least a factor of $2$: $\Delta n \cdot l = \cfrac{1}{2}\lambda_0 = \lambda_1$. And the visible spectrum does not contain wavelengths differing by a factor of $2$.
+
+\phimg[274pt]{sfigs/s12.png}
+
+\qbox{C3}{In the table in the answer sheet, mark which types of plates plates No.~1 and No.~2 correspond to. For each plate, determine and write in the table the direction of the optical axis (up to rotation by a multiple of $90^{\circ}$). If there are multi-mode plates among them, calculate the numbers $m$ for them. Describe all your actions and observations, give the results of all measurements and justifications of all answers.}{5.0}
+Plate No.~1 is a multi-mode half-wave plate; its optical axis passes through the $30^\circ$ mark. Plate No.~2 is a multi-mode quarter-wave plate; its optical axis passes through $120^\circ$. The scheme of the setup that allows $m$ to be calculated is shown in the figure. The zeroth maximum of the diffraction grating is moved off the axis, and the first-order spectrum is viewed through the polarizers and the plate. The photograph of the screen shows the picture typical of both plates: a ``spotted rainbow''.
+
+\phimg[110pt]{sfigs/s13.jpg}
+
+\phimg[307pt]{sfigs/s14.png}
+
+Let $\lambda_0\approx 532~\text{nm}$ be the wavelength corresponding to the dark spot in the green part of the ``spotted rainbow'', and $(\lambda_0 + \delta\lambda)$ the wavelength of the neighbouring dark spot. Then for these two wavelengths we can write:
+
+\[\Delta n \cdot l = m\lambda_0 = (m-1)(\lambda_0+\delta\lambda)\] \[\lambda_0=(m-1)\delta\lambda\]
+
+Alternatively, to increase the accuracy of measuring the distance between the spots, non-neighbouring ones can be chosen.
+
+\phimg[328pt]{sfigs/s15.png}
+
+The grating period should be determined in a separate simple experiment: $d=\cfrac{1}{500}~\text{mm}$. We derive the relation between the distance between the spots on the screen and the spectral distance $\delta\lambda$ between the corresponding wavelengths (see the figure above):
+
+\[\sin\varphi+\sin\psi=\cfrac{\lambda}{d};\] \[d\psi\cdot \cos \psi = \cfrac{\delta\lambda}{d},\]
+
+and $\psi \ll 1$, so $\cos\psi \approx 1$. Let $F$ be the focal length of the lens that focuses the ``spotted rainbow'' on the screen. Then:
+
+\[\cfrac{dx}{F} = d\psi = \cfrac{\delta\lambda}{d}.\]
+
+Combining the two relations obtained:
+
+\[\cfrac{dx}{F}=\cfrac{\lambda_0}{(m-1)d}.\]
+
+The final working formula is:
+
+\[m=\cfrac{\lambda_0 \cdot F}{d \cdot dx}+1.\]
+
+The experimentally determined $m$ for both plates: $m_{\lambda/2}=m_{\lambda/4}=17.$
+
+\qbox{C4}{Using the table given, state the substance of which, in your opinion, the plates are made if their thickness is $l \approx 1~\text{mm}$.}{0.5}
+$\Delta n = \cfrac{\left( 17+\cfrac{1}{2}\right) \cdot 532~\text{nm}}{1~\text{mm}}\approx 0.009$, which corresponds to quartz. The material of the quarter-wave plate is also quartz.
+
+\qbox{C5}{Suggest the simplest possible construction of 3D glasses No.~1. Propose a technology for creating a stereoscopic (seemingly three-dimensional) image with a flat screen using these glasses.}{1.0}
+Glasses No.~1 are designed to transmit waves of different circular polarizations. The outer side of each of their ``eyes'' is a $\lambda/4$ plate with its axes tilted at $45^\circ$ to the vertical, the plates in the two ``eyes'' being turned by $90^\circ$ relative to each other. The inner side of each ``eye'' is a linear polarizer with a horizontal allowed direction. Both quarter-wave plates convert light polarized in one of the circular directions into linearly polarized light, which then passes through the polarizer in only one of the ``eyes'' of the glasses. The other circular polarization passes through the other ``eye''.
+
+For the illusion of depth, the two eyes must be shown pictures that differ in their viewpoint (this is how binocular vision works). Therefore, in 3D cinemas for which glasses No.~1 are intended, the screen must create these two pictures by emitting (either line by line or alternately) waves with different circular polarizations.
+
+\qbox{C6}{Suggest the simplest possible construction of 3D glasses No.~2. Propose a technology for creating a stereoscopic (seemingly three-dimensional) image with a flat screen using these glasses.}{1.0}
+Glasses No.~1 transmit waves of different linear polarizations. In these glasses the outer side of each ``eye'', as is easily found experimentally, is a polarizer tilted at $45^\circ$ to the vertical, the polarizers in the two ``eyes'' being crossed. However, putting a polarizer against the inner side of the glasses does not give complete darkening: near the crossed position, alternate darkening of different parts of the spectrum is observed. Thus, apparently, in the ``eyes'' of the glasses some crystal plates adjoin the polarizers on the inner side; in their action they are most similar to $\lambda$ plates.
+
+In 3D cinemas for which glasses No.~2 are intended, the screen emits waves with different linear polarizations for the different eyes. The polarizations of these waves are perpendicular to each other and directed at $45^\circ$ to the vertical. The allowed directions of the polarizers in the glasses must coincide with these directions, so this technology is more sensitive to head tilt than the other one, which uses circular polarization, and is considered more outdated.
+
+\end{document}

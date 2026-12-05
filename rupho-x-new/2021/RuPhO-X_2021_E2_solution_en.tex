@@ -1,0 +1,372 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\usepackage{longtable}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Nut and Ruler on a Bifilar Suspension}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Geometry of helical lines (1 point)}
+\qbox{A1}{Let the curve make one turn around a cylinder of radius $R<\frac{l}{2\pi}$ (i.e.\ $\varphi_B-\varphi_A=2\pi$).\newline
+Find the angle between the tangent to the curve and the axis of symmetry of the cylinder.}{0.2}
+\ans{The angle of inclination is constant, so ``unrolling'' the helical line we obtain
+
+\[l \sin \theta = 2\pi R\] 
+
+whence
+
+\[\theta = \arcsin \frac{2\pi R}{l}\]}
+
+\qbox{A2}{Let $\varphi_B-\varphi_A=\Delta{\varphi}$.\newline
+Express $z_B-z_A$ in terms of $l$, $R$ and $\Delta{\varphi}$.}{0.4}
+\ans{The length of a piece $d\varphi$ of the helical line is, by Pythagoras' theorem,
+
+\[dl = \sqrt{(R\,\tan \theta\, d\varphi)^2 + (Rd\varphi)^2}=d\varphi \sqrt{R^2\,\tan ^2\theta\, +R^2}\]
+
+Therefore the total length is $l = R\Delta \varphi \sqrt{\,\tan^2 \theta\, +1}$, from which we obtain $\tan \theta\, =\sqrt{(\frac{l}{R\Delta \varphi})^2-1}$ and
+
+\[\Delta z = z_B - z_A = R\,\tan \theta\,  \Delta \varphi = \sqrt{l^2 - (R\Delta \varphi)^2}\]}
+
+\qbox{A3}{For $\frac{R\Delta{\varphi}}{l}\ll1$ show that
+\[z_B-z_A=l-\frac{(R\Delta{\varphi})^2}{2l}\]}{0.4}
+\ans{Expanding the previous formula in a Taylor series, we obtain the answer.}
+
+\qbox{B1}{Measure the mass $m$ of a nut.}{0.1}
+\ans{We weigh the nut on the scales. The spread of the masses of the nuts is rather large. Answer: $m = 10.0 \pm 0.4~\text{g}$.}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Preparatory (4 points)}
+\qbox{B2}{Measure the radius of the thread $r_1$ by the method of rows (winding).}{0.9}
+\ans{We measure the radius by tightly winding the thread around the ruler $N$ times. If the length of the wound part is $D$, the radius of the thread is $r = \frac{D}{2N}$. We obtain $N = 60$, $D = 12\pm 1~\text{mm}$ and $r = 0.10\pm0.01~\text{mm}$.}
+
+\qbox{B3}{Measure the moment of inertia of a nut about its principal axis.\newline
+Take $g = 9.8~\text{m}/\text{s}^2$.}{3.0}
+\ans{We assemble a bifilar suspension (see the figure). The nut must be kept parallel to the floor. From theory, the period of torsional oscillations is
+
+\[T = 2\pi \sqrt{\frac{IL}{mgaR}}\] 
+
+From this we find
+
+\[I=\frac{mgaRT^2}{4\pi^2L}\]
+
+Numerically, $I = (5.1 \pm 0.5) \cdot 10^{-7}~\text{kg}\cdot\text{m}^2$.
+
+To increase the accuracy of measuring $a$, it should be taken fairly large, but such that one can still ``catch'' the period $T$.
+
+To measure $R$ accurately, one can roll the nut along the ruler. When rolling from one face to the next, the nut slips on the ruler. This can be eliminated by sticking a very thin layer of adhesive putty on the corners of the nut. If the nut has travelled a distance $l$ in $N$ rolls, its radius is
+
+\[R = \frac{\sqrt{3}}{2} \frac{l}{N}\]}
+
+\phimg[140pt]{sfigs/s1.png}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Twisting the nut}
+\qbox{C1}{Record the distance $L$ from the point of suspension to the joining point for your setup.}{}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\qbox{C2}{When the threads are twisted by an angle $\varphi$, the nut rises by a height $h$. Measure the dependence $h(\varphi)$ over the widest possible range (up to angles of the order of $500\pi$), twisting the nut anticlockwise when viewed from above. In what follows we shall call this direction of twisting right-handed. Make sure that the segments of the threads below the joining point do not get twisted. No knots or fluff balls should appear on the threads.}{1.7}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\qbox{C3}{Measure the analogous dependence for twisting in the other direction. Make sure that the setup is asymmetric.}{1.1}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\qbox{C4}{Derive the theoretical dependence $h(\varphi)$. Using it, linearize the dependence obtained in question C2.}{0.3}
+\ans{The system of two twisted threads can be regarded as two helical lines of non-zero ``thickness''. The points of contact of the two threads lie on one straight line, which is the axis of the helical line. Therefore the radius of the helical line equals the radius of the threads $r$. Using the result of A3, we obtain
+
+\[h = \frac{(r\varphi)^2}{2L}\]}
+
+\qbox{C5}{For right-handed twisting of the thread, plot the graph of $h(\varphi)$ in coordinates in which it is linear. From the slope, determine the radius of the thread $r_2$ once more.}{1.2}
+\ans{As follows from the previous question, the dependence $h(\varphi^2)$ must be linear. We plot the graph in these axes and obtain a straight line. From theory, its slope is
+
+\[k = \frac{r^2}{2L}\]
+
+from which we find $r_2 = \sqrt{2Lk}$.}
+
+\qbox{C6}{Obtain the theoretical dependence of $\tau$ on the parameters of the setup, where $\tau(h)$ is the time in which the nut stops if it is released from height $h$.}{0.7}
+\ans{We write the law of conservation of energy:
+
+\[E = mgh + \frac{I\omega^2}{2} = mg\frac{(r\varphi)^2}{2L} + \frac{I\dot{\varphi}^2}{2}=\text{const}\]
+
+Differentiating this with respect to time, we obtain
+
+\[0=mg\frac{r^2\varphi \dot{\varphi}}{L}+I\dot{\varphi}\ddot{\varphi}\]
+
+whence
+
+\[\ddot{\varphi} + \frac{mgr^2}{IL}\varphi=0.\]
+
+This is the equation of harmonic oscillations with frequency $\omega_0 = \sqrt{\frac{mgr^2}{IL}}$.
+
+The time until the first stop equals half the period, i.e.
+
+\[\tau = \frac{1}{2} \frac{2\pi}{\omega_0} = \pi \sqrt{\frac{IL}{mgr^2}}\]}
+
+\qbox{C7}{For right-handed twisting, obtain the dependence $\tau(h)$ experimentally.}{1.0}
+\ans{Measuring $\tau(h)$, we find that it is constant to within a random error of $\approx 1~\text{s}$, which corresponds to harmonic oscillations: the period does not depend on the amplitude.}
+
+\qbox{C8}{Measure the dependence $\tau(L)$. Plot a linearized graph.}{2.5}
+\ans{From question C6, \[\tau = \pi \sqrt{\frac{IL}{mgr^2}}.\] We plot the graph in the axes $\tau(\sqrt{L})$. It is linear, which confirms the theoretical formula for $\tau$.}
+
+\qbox{C9}{The torsion modulus $f$ of a uniform rod is the proportionality coefficient in the formula $M = f \cdot \varphi$, where $M$ is the twisting moment of the forces applied to the base of the rod and $\varphi$ is the angle of rotation of the base of the rod. Determine the coefficient $C$ in the dependence $f = C/L$, where $f$ is the intrinsic torsion modulus of one thread and $L$ is the length of the thread. Describe the method. Estimate the ratio $\frac{C}{mgr^2}$. Make sure that the effect considered has almost no influence on the results obtained.}{1.2}
+\ans{We suspend the nut on a single thread so that the taut thread lies on the axis of rotational symmetry of the nut. It is known from theory that harmonic oscillations then occur with period \[T_f = 2\pi \sqrt{\frac{I}{f}}\]
+
+Thus: \[f = 4\pi^2 \frac{I}{T_{f}^{2}} = \frac{C}{L} \Leftrightarrow T_{f}^{2} = 4\pi^2 \frac{I}{C} L\]
+
+We measure $T_{f}(L)$ and plot the graph in the coordinates $T_{f}^2(L)$. From the slope we determine $C$: \[C = (1.9 \pm 0.3) \cdot 10^{-9} ~\text{N}\cdot\text{m}\]}
+
+\qbox{C10}{Notice that the nut spins up to angular velocities indistinguishable by eye. Estimate the order of magnitude of the maximum angular velocity with which it rotates.}{0.3}
+\ans{The energy of the system is
+
+\[E = \frac{I \dot{\varphi}^2}{2} + mgh = \frac{I \dot{\varphi}^2}{2} + \frac{mgr^2}{2L}\varphi^2\]
+
+We equate the energy of the system at the upper and lower points:
+
+\[\frac{I\omega^2}{2}=mgh\]
+
+whence
+
+\[\omega = \sqrt{\frac{2mgh}{I}}\]
+
+Taking $h = 30~\text{mm}$ and substituting the numbers, we obtain $\omega_{max} \approx 160~\text{rad/s}$.}
+
+\Needspace{10\baselineskip}
+\parthead{Part D. Twisting the ruler (5 points)}
+\qbox{D1}{Taking it as known that when the ruler is deflected by an angle $\varphi$ from the equilibrium position the change in its height can be written as
+\[h=A{\varphi},\]
+express $A$ in terms of $R_0$, $H_0$ and $r$.}{1.2}
+\ans{On passing from the straight part of the thread to the helical line, its angle of inclination does not change. ``Unrolling'' the thread and writing Pythagoras' theorem, we obtain
+
+\[H^2+(R_0+r\varphi)^2={H_0}^2+{R_0}^2\]
+
+Differentiating this with respect to $\varphi$, we obtain
+
+\[2{H_0}\frac{dH}{d\varphi}+2{R_0}r=0\]
+
+(here we have neglected the term $2r^2\varphi$).
+
+Hence
+
+\[H=H_0-\frac{R_0}{H_0}r\varphi\]}
+
+\qbox{D2}{Obtain the theoretical dependence $\tau'(\varphi_0)$, where $\tau'$ is the time from the start of the motion of the ruler until its first stop, and $\varphi_0$ is the initial angle of twisting of the threads.}{0.8}
+\ans{The ruler can be considered a long uniform rod; then its moment of inertia is $I=\frac{1}{3}mR_0^2$.
+
+We write the law of conservation of energy:
+
+\[E = mgh + \frac{I\dot{\varphi}^2}{2}=mgA\varphi+\frac{I\dot{\varphi}^2}{2}=\text{const}\]
+
+Differentiating this with respect to time:
+
+\[0 = mgA\dot{\varphi} + I\dot{\varphi}\ddot{\varphi}\]
+
+whence
+
+\[\ddot{\varphi}=-\frac{mgA}{I}=\text{const}\] 
+
+This is the equation of uniformly accelerated motion. The time until the stop is twice the time of travel from the extreme position to the equilibrium position:
+
+\[\tau' = 2 \sqrt{\frac{2I\varphi_0}{mgA}}=2\sqrt{\frac{2R_0^2\varphi_0}{3gA}}=2\sqrt{\frac{2H_0R_0\varphi_0}{3gr}}\]}
+
+\qbox{D3}{Measure the dependence $\tau'(\varphi_0)$, where $\tau'$ is the time from the start of the motion of the ruler until its first stop, and $\varphi_0$ is the initial angle of twisting of the threads. Carry out the measurements in the range $\varphi_0 \in [\pi; 10\pi]$.}{1.5}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\qbox{D4}{Plot a linearized graph and determine the radius of the thread $r_3$ for the third time.}{1.5}
+\ans{Taking D2 into account, we plot the graph in the coordinates $\tau'(\sqrt{\varphi_0})$. It is linear. From theory, its slope is $k=2\sqrt{\frac{2H_0R_0}{3gr}}$. From this we find $r_3=\frac{8H_0R_0}{3gk^2}$.}
+
+
+\newpage\parthead{Marking scheme}
+
+{\small\renewcommand{\arraystretch}{0.95}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{|c|p{380pt}|c|}\hline
+\multicolumn{2}{|l|}{\textbf{A1}} & \textbf{0.20}\\ \hline
+1 & $\varphi_0=\arcsin\left(\frac{2{\pi}R}{l}\right)$ & 0.20\\ \hline
+\multicolumn{2}{|l|}{\textbf{A2}} & \textbf{0.40}\\ \hline
+1 & $l^2=(z_B-z_A)^2+(R\Delta{\varphi})^2 $ & 0.20\\ \hline
+2 & $z_B-z_A=\sqrt{l^2-(R\Delta{\varphi})^2} $ & 0.20\\ \hline
+\multicolumn{2}{|l|}{\textbf{A3}} & \textbf{0.40}\\ \hline
+1 & $(1+x)^{\frac{1}{2}}=1+\frac{x}{2} $ & 0.20\\ \hline
+2 & $z_B-z_A=l-\frac{(R\Delta{\varphi})^2}{2l}$ & 0.20\\ \hline
+\multicolumn{2}{|l|}{\textbf{B1}} & \textbf{0.10}\\ \hline
+1 & $m \in [9.6; 10.4]$~g & 0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{B2}} & \textbf{0.90}\\ \hline
+1 & At least 50 turns are used & 0.30\\ \hline
+2 & Wide range: $r_1 \in [0.08; 0.14]$~mm & 0.20\\ \hline
+3 & Narrow range: $r_1 \in [0.10; 0.12]$~mm & 0.40\\ \hline
+4 & The diameter is given instead of the radius & $-$0.20\\ \hline
+\multicolumn{2}{|l|}{\textbf{B3}} & \textbf{3.00}\\ \hline
+1 & A bifilar suspension is used & 0.70\\ \hline
+2 & The theoretical period of oscillations is calculated correctly: $T = 2\pi \sqrt{\frac{IL}{mgab}}$ & 0.80\\ \hline
+3 & A sufficiently large value is used: $a >4$ cm & 0.20\\ \hline
+4 & An accurate method of measuring $R$ is devised & 0.20\\ \hline
+5 & The measurement of $T$ deviates from the theoretical value by no more than 20\%. & 0.40\\ \hline
+6 & $I \in [4.6; 5.6] \cdot 10^{-7}$ $\text{kg}\cdot\text{m}^2$ & 0.70\\ \hline
+\multicolumn{2}{|l|}{\textbf{C2}} & \textbf{1.70}\\ \hline
+1 & Points measured & 8 $\times$ 0.20\\ \hline
+2 & There are points with $\varphi > 480\pi$ & 0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{C3}} & \textbf{1.10}\\ \hline
+1 & Points measured & 5 $\times$ 0.20\\ \hline
+2 & The height to which the nut rises is greater than in C2 & 0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{C4}} & \textbf{0.30}\\ \hline
+1 & $h(\varphi)=\frac{(r\varphi)^2}{2L}$ & 0.20\\ \hline
+2 & Correct linearization: $h(\varphi^2)$, $\sqrt{h}(\varphi)$ etc. & 0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{C5}} & \textbf{1.20}\\ \hline
+1 & Points plotted on the graph & 8 $\times$ 0.05\\ \hline
+2 & A straight line is drawn & 0.20\\ \hline
+3 & Wrong scale & $-$0.10\\ \hline
+4 & Axes not labelled & $-$0.10\\ \hline
+5 & Axes not numbered or numbered incorrectly & $-$0.10\\ \hline
+6 & Correct slope & 0.30\\ \hline
+7 & $r_2 \in [0.06; 0.11]$~mm & 0.30\\ \hline
+\multicolumn{2}{|l|}{\textbf{C6}} & \textbf{0.70}\\ \hline
+1 & $\frac{I\dot{\varphi}^2}{2}+\frac{mg(r\varphi)^2}{2L}=E $ & 0.20\\ \hline
+2 & ${\omega_0}^2=\frac{mgr^2}{IL} $ & 0.20\\ \hline
+3 & $\tau={\pi}\sqrt{\frac{IL}{mgr^2}} $ & 0.20\\ \hline
+4 & $\tau(h)=\text{const}$ & 0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{C7}} & \textbf{1.00}\\ \hline
+1 & Points measured & 5 $\times$ 0.10\\ \hline
+2 & The points deviate from the mean by no more than 6\%. & 5 $\times$ 0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{C8}} & \textbf{2.50}\\ \hline
+1 & Points measured & 8 $\times$ 0.25\\ \hline
+2 & Linearization $T(\sqrt{L})$, $T^2(L)$ & 0.20\\ \hline
+3 & Points plotted on the graph & 8 $\times$ 0.05\\ \hline
+4 & A straight line is drawn & 0.10\\ \hline
+5 & Wrong scale & $-$0.10\\ \hline
+6 & Axes not labelled & $-$0.10\\ \hline
+7 & Axes not numbered or numbered incorrectly & $-$0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{C9}} & \textbf{1.20}\\ \hline
+1 & Points measured & 8 $\times$ 0.08\\ \hline
+2 & A graph is plotted or the least-squares method is used & 0.10\\ \hline
+3 & The slope is found & 0.10\\ \hline
+4 & Answer $C \in [10^{-9}; 10^{-8}]$ $\text{N}\cdot\text{m}^2$ & 0.20\\ \hline
+5 & Estimate $\frac{C}{mgr^2} \approx 1$ & 0.16\\ \hline
+\multicolumn{2}{|l|}{\textbf{C10}} & \textbf{0.30}\\ \hline
+1 & Answer $\omega \in [50; 1000]$~rad/s & 0.30\\ \hline
+\multicolumn{2}{|l|}{\textbf{D1}} & \textbf{1.20}\\ \hline
+1 & $H^2+(R_0+r\varphi)^2={H_0}^2+{R_0}^2 $ & 0.60\\ \hline
+2 & $2{H_0}\frac{dH}{d\varphi}+2{R_0}r=0 $ & 0.40\\ \hline
+3 & $A=\frac{R_0}{H_0}r $ & 0.20\\ \hline
+\multicolumn{2}{|l|}{\textbf{D2}} & \textbf{0.80}\\ \hline
+1 & $E= \frac{I\dot{\varphi}^2}{2}+mgh=\frac{m{R_0}^2\dot{\varphi}^2}{6}+mgA\varphi$ (any of the formulas) & 0.10\\ \hline
+2 & Motion with constant angular acceleration & 0.20\\ \hline
+3 & $\ddot{\varphi}=\frac{mgA}{I}=\frac{3gA}{{R_0}^2}$ (any of the formulas) & 0.20\\ \hline
+4 & $\tau'=2R_0\sqrt{\frac{2\varphi_0}{3gA}}=2\sqrt{\frac{2\varphi_0H_0R_0}{3gr}} $ (any of the formulas) & 0.30\\ \hline
+\multicolumn{2}{|l|}{\textbf{D3}} & \textbf{1.50}\\ \hline
+1 & The setup is drawn & 0.06\\ \hline
+2 & Points measured & 8 $\times$ 0.18\\ \hline
+\multicolumn{2}{|l|}{\textbf{D4}} & \textbf{1.50}\\ \hline
+1 & Linearization: $T(\sqrt{\varphi_0})$, $T^2(\varphi)$ etc. & 0.20\\ \hline
+2 & Points plotted on the graph & 8 $\times$ 0.05\\ \hline
+3 & A straight line is drawn & 0.10\\ \hline
+4 & Wrong scale & $-$0.10\\ \hline
+5 & Axes not labelled & $-$0.10\\ \hline
+6 & Axes not numbered or numbered incorrectly & $-$0.10\\ \hline
+7 & Slope & 0.50\\ \hline
+8 & Radius of the thread $r_3 \in [0.07; 0.16]$~mm & 0.30\\ \hline
+\end{longtable}}
+
+\end{document}

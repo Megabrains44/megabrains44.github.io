@@ -1,0 +1,207 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Nonlinear Oscillations}
+\end{center}
+\vspace{4pt}
+
+\noindent\textbf{In this problem you do not need to estimate uncertainties!} This problem is accompanied by the program PE2.
+
+Problems about oscillations are easy to solve analytically if they are described by linear equations. Finding nonlinear corrections is already much harder. In this problem we study them numerically.
+
+The following setup can be used for the experimental observation of nonlinear oscillations. A magnetic bar with moment of inertia $I = 5 \cdot 10^{-5}~\text{kg} \cdot \text{m}^2$ is fixed at the centre of an elastic cord. When the bar is deflected from equilibrium by an angle $x$ (in radians), it is acted on by the restoring torque
+$M(x) = k_1 x + k_3 x^3$, where $k_1 = 6 \cdot 10^{-2} ~\text{N} \cdot \text{m}$, $k_3 = 4 \cdot 10^{-2}~\text{N} \cdot \text{m}$. To excite oscillations, the bar can be acted on by the magnetic field created by coils with current (see the figure).
+
+\phimg[300pt]{figs/pe2_setup.png}
+
+In this problem we will study oscillations by solving the corresponding differential equations numerically. A program is provided for this. In it you can set the parameters of the equation and the initial conditions. When you press the button ``Construct numerical solution'', it displays a graph of the solution, the dependence of the coordinate on time, for the corresponding part of the problem. Individual parts of this graph can be enlarged (to do this, press the button under the graph with the magnifying glass icon and the pop-up label Zoom to Rectangle, and then select the required part of the graph) in order to read off values with the required accuracy. To return to the previous view of the graph, press the arrow ($\leftarrow$); if this does not work, construct the numerical solution again.
+
+Numerical data can be entered into the program using the windows on the right. The block common to all parts allows you to set the initial value of the coordinate ($x_0$) and of its time derivative (the velocity $v_0$).
+
+In addition, you can set the total time $T$ (in seconds) on which the solution is defined (the solution will then be found on the time interval $0 < t < T$) and the time step (also in seconds) used in finding the solution. It is almost always recommended to use the default time step ($0.001~\text{s}$). If you need to increase the accuracy of the solution, you can decrease the step. However, the time needed to find the solution will then increase.
+
+In each part of the problem you can set the parameters of the corresponding equation. The meaning of these parameters is explained in the corresponding parts. The names of the variables are given next to the corresponding fields (Omega -- $\Omega$, omega -- $\omega$, Epsilon -- $\varepsilon$, w0 -- $\omega_0$, Gamma -- $\gamma$, mu -- $\mu$).
+
+\parthead{Part A. Free oscillations (4 points)}
+
+\qbox{A1}{Write the equation of oscillations of the bar without friction and external forces in the form
+\[\ddot{x} + \omega_0 ^2 x + \varepsilon x^3 = 0.\]
+Give the numerical values of the frequency of free harmonic oscillations of small amplitude $\omega_0$ and of the nonlinearity parameter $\varepsilon$.}{0.2}
+
+\textbf{From now on in this part we will study the equation written above with the parameters you have found!}
+
+\qbox{A2}{Record the dependence of the period on the amplitude of oscillations, $T(A)$. Describe the method (which initial conditions and times you used, by which formulas you determined the period). Study the range of amplitudes in which the period changes by no more than 10\%. Make at least 15 measurements at different values of the amplitude.}{1.0}
+
+\qbox{A3}{At sufficiently small amplitudes the dependence of the period on the amplitude has the form
+\[T = T_0 (1 + \alpha A^n).\]
+Here $T_0$ is the period of oscillations of small amplitude.\newline
+Determine the parameters $\alpha$, $n$ from your data.}{0.8}
+
+\qbox{A4}{At a sufficiently small amplitude of oscillations, the dependence of the angle on time has the form
+\[x = a \cos \omega t + b \cos 3 \omega t.\]
+Study the dependence of the amplitude $b$ of the third harmonic on the amplitude of oscillations $A$. Study the same range of amplitudes $A < 0.5$ and determine as accurately as possible the value of $b$ for 5 different amplitudes.\newline
+\textit{Note:} The effect under study is rather small. Make sure that you carry out calculations and measurements with sufficient accuracy to observe it qualitatively. If necessary, you can decrease the time step of the numerical solution.}{1.5}
+
+\qbox{A5}{It is known that at small amplitudes $b = \beta A^3$. Determine the coefficient $\beta$ from your data.}{0.5}
+
+\parthead{Part B. Forced oscillations (3.5 points)}
+
+\noindent Now let the magnetic bar be acted on by an external torque whose amplitude is set by the parameter $f$ and whose frequency is $\Omega$. Then the equation of motion has the form
+\[\ddot{x} + 2 \gamma \dot {x}+ \omega_0^2 x + \varepsilon x^3 = f \cos \Omega t.\]
+Here we also take into account viscous friction, whose magnitude is set by the constant $\gamma$.
+
+In this part the values of the parameters $\omega_0$, $\gamma$ and $\varepsilon$ are unknown to you, but you can adjust the amplitude $f$ and the frequency of the applied external torque, as well as the initial conditions.
+
+\qbox{B1}{Determine the values of $\omega_0$, $\varepsilon$, $\gamma$ as accurately as possible.}{1.0}
+
+Suppose that the resulting steady-state oscillation can be described with reasonable accuracy by the function
+\[x(t) = A \cos (\Omega t + \varphi).\]
+Then the quantity $\varphi$ will be called the phase shift of the oscillations (relative to the external action). Without loss of generality we may assume that $- \pi < \varphi \leq \pi$.
+
+\qbox{B2}{Choose the value $f = 25 ~\text{s}^{-2}$. Plot the graphs of the dependence of the amplitude of oscillations and of the phase shift on frequency. For comparison, plot on the same graphs the analogous theoretical dependences without taking the nonlinearity into account.}{1.5}
+
+When the amplitude $f$ of the external torque is large enough, the nonlinear terms become significant. Because of this, in the region near resonance one set of parameters $f$, $\Omega$ can correspond to several values of the amplitude of oscillations. Which steady-state oscillation actually establishes itself depends on the initial conditions. This is analogous to the phenomenon of hysteresis in magnetism.
+
+\qbox{B3}{Choose the value $f = 80 ~\text{s}^{-2}$. Plot the graph of the dependence of the amplitude of the resulting oscillations on frequency. Indicate the frequency range in which hysteresis is observed (that is, two values of the amplitude at the same frequency).}{1.0}
+
+\parthead{Part C. Parametric oscillations (4.5 points)}
+
+\noindent Consider oscillations whose frequency changes slightly with time (that is, $\mu \ll 1$); they are described by the equation
+\[\ddot{x} +\omega_0^2 (1 + \mu \cos \Omega t)x = 0.\]
+For certain values of $\mu$ and $\Omega$ the amplitude of oscillations grows exponentially, for others it remains bounded.
+
+In this part use the numerical value $\omega_0 = 20 ~\text{s}^{-1}$. Up to question C5 assume that there is no friction and no nonlinearity ($\varepsilon = 0$, $\gamma = 0$ in the parameters of the equation in the program).
+
+\qbox{C1}{The fastest growth of the amplitude of oscillations is observed at the frequency $\Omega \approx 2 \omega_0$.\newline
+Define the deviation from the resonant frequency $\delta = \Omega - 2 \omega_0$.\newline
+The amplitude of oscillations grows if $\delta$ is not too large.\newline
+On the $\delta$, $\mu$ plane draw the region in which the amplitude of oscillations grows.\newline
+Consider the region $\mu \ll 1$, $\delta \ll \omega_0$.}{1.0}
+
+\qbox{C2}{Determine the equation of the boundary of the region, $\delta(\mu)$. Write down the equation and find its parameters.}{0.5}
+
+\qbox{C3}{In the region of parametric resonance the dependence of the amplitude on time has the form $A \sim e^{s t}$. Determine the dependence of the parameter $s$ on the relative change of frequency $\mu$ and on the frequency detuning $\delta$. Using numerical data, find the form of the dependence $s(\mu,\, \delta)$ and determine its parameters.\newline
+\textit{Hint:} it may be useful to study the dependence $s (\mu)$ at constant frequency $\delta$ for several values of $\delta$. The dependence of $s^2$ on $\mu^2$ then has a very simple form.}{1.5}
+
+\qbox{C4}{The amplitude of oscillations also grows near the region $\Omega \approx \omega_0$, for sufficiently small $\delta = \Omega - \omega_0$. Find the boundaries of the region in which growth of the amplitude is possible, $\delta ( \mu)$. Draw this region on the $\delta$, $\mu$ plane. Determine the equation of this boundary. (\textit{Hint:} the dependence $\delta (\mu)$ is a power law.)}{1.0}
+
+In the region of resonance, in the linear approximation, the amplitude of oscillations grows without bound. Therefore the amplitude of the steady-state oscillations is determined by the nonlinear terms, and we need to consider the full equation
+\[\ddot{x} +2 \gamma \dot{x} + \omega_0^2 (1 + \mu \cos \Omega t)x + \varepsilon x^3 = 0.\]
+
+\qbox{C5}{Let $\gamma = 0.2 ~\text{s}^{-1}$, $\varepsilon = 450 ~ \text{s} ^{-2}$. Draw on the $\mu$, $\delta = \Omega - 2 \omega_0$ plane the region in which the amplitude of oscillations grows. For $\delta = 0$ and $\mu = 0.05$ find the amplitude of the steady-state oscillations, and also estimate the time in which they are established.}{0.5}
+
+\parthead{Part D. Pendulum with viscous friction (1 point)}
+
+\noindent A simple pendulum is a load fixed on a weightless rod. The rod can rotate freely about some axis. A certain constant torque is applied to the pendulum. Then the angle $x$ of deflection of the pendulum from equilibrium satisfies the equation
+\[\ddot{x} + 2 \gamma \dot{x} + \omega_0^2 \sin x = f.\]
+Here $\omega_0 = 20~\text{s}^{-1}$ is the frequency of small oscillations, and the quantity $f$ is proportional to the external torque.
+
+At sufficiently large values of $\gamma$, a mode of motion is possible in which the pendulum rotates with a constant mean angular velocity.
+
+\qbox{D1}{In the case $\gamma = \omega_0/ 2$, find the minimum value $f_0$ at which such motion is possible. (Take the initial angle of deflection and the initial angular velocity of the pendulum equal to zero.)\newline
+For $f- f_0 \ll f_0$ the dependence of the mean angular velocity on the applied torque has the form $\langle \omega \rangle \sim (f - f_0)^\alpha$. Find the value of the constant $\alpha$.}{1.0}
+
+\end{document}

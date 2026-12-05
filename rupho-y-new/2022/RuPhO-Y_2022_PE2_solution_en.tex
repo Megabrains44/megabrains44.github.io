@@ -1,0 +1,255 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Nonlinear Oscillations}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Free oscillations (4 points)}
+\qbox{A1}{Write the equation of oscillations of the bar without friction and external forces in the form
+\[\ddot{x} + \omega_0 ^2 x + \varepsilon x^3 = 0.\]
+Give the numerical values of the frequency of free harmonic oscillations of small amplitude $\omega_0$ and of the nonlinearity parameter $\varepsilon$.}{0.2}
+The equation of oscillations is
+
+\[I \ddot{x} = - k_1 x - k_3 x^3\]
+
+\ans{\[\omega_0 = \sqrt{\frac{k_1}{I}} = 34.64~\text{s}^{-1}; \quad \varepsilon = \frac{k_3}{I} = 800~ \text{s}^{-2}.\]}
+
+\qbox{A2}{Record the dependence of the period on the amplitude of oscillations, $T(A)$. Describe the method (which initial conditions and times you used, by which formulas you determined the period). Study the range of amplitudes in which the period changes by no more than 10\%. Make at least 15 measurements at different values of the amplitude.}{1.0}
+\ans{\phimg[340pt]{sfigs/s_A2.png}}
+
+Take as the initial condition $x_0 = A, \; v_0 = 0$; then the amplitude of oscillations equals $A$. The period of oscillations can be determined by measuring the position of one of the subsequent maxima or zeros of the dependence $x(t)$. The graph of the dependence of the period on the amplitude is given above.
+
+\qbox{A3}{At sufficiently small amplitudes the dependence of the period on the amplitude has the form
+\[T = T_0 (1 + \alpha A^n).\]
+Here $T_0$ is the period of oscillations of small amplitude.\newline
+Determine the parameters $\alpha$, $n$ from your data.}{0.8}
+We plot the graph of $\ln( (T_0 -T)/T_0)$ versus $\ln A$. From it we find
+
+\ans{$n \approx 2, \alpha -0.25$}
+
+Note that the quadratic dependence of the period on the amplitude holds the more accurately, the smaller the amplitude. If too large amplitudes are used, the effective value of the exponent will be smaller.
+
+\qbox{A4}{At a sufficiently small amplitude of oscillations, the dependence of the angle on time has the form
+\[x = a \cos \omega t + b \cos 3 \omega t.\]
+Study the dependence of the amplitude $b$ of the third harmonic on the amplitude of oscillations $A$. Study the same range of amplitudes $A < 0.5$ and determine as accurately as possible the value of $b$ for 5 different amplitudes.\newline
+\textit{Note:} The effect under study is rather small. Make sure that you carry out calculations and measurements with sufficient accuracy to observe it qualitatively. If necessary, you can decrease the time step of the numerical solution.}{1.5}
+Using the formula $\cos 3 \omega t = 4 \cos^3 \omega t - 3 \cos \omega t$, we write the dependence of the coordinate on time as
+
+\[x = (a - 3 b) \cos \omega t + 4 b \cos^3 \omega t.\]
+
+Thus the dependence of $x/\cos \omega t$ on $\cos^2 \omega t$ is linear, the slope of the graph being $4b$. For the linearization one needs to know accurately the value of the frequency of oscillations at the given amplitude $A = a + b$. Here one may assume $b \ll a$, so $a \approx A$.
+
+For the amplitudes $A = 0.1;\, 0.2;\, 0.3;\, 0.4;\, 0.5$ we accurately measure several points in the first quarter of the period of the dependence $x(t)$ and obtain from them the values of $b$.
+
+\ans{\begin{center}\begin{tabular}{|c|c|}\hline
+$A$ & $b$\\ \hline
+0.1 & 0.0000205\\ \hline
+0.2 & 0.000163\\ \hline
+0.3 & 0.000537\\ \hline
+0.4 & 0.00123\\ \hline
+0.5 & 0.00231\\ \hline
+\end{tabular}\end{center}}
+
+\qbox{A5}{It is known that at small amplitudes $b = \beta A^3$. Determine the coefficient $\beta$ from your data.}{0.5}
+We plot the dependence found in the previous question in coordinates in which it is linear (for example, $b$ versus $A^3$). From this we find $\beta = 0.019$.
+
+For comparison, the theoretical value is $\beta = \varepsilon /32 \omega_0^2 \approx 0.0208$. The difference is due primarily to the fact that at finite amplitudes one must take into account higher-order corrections, which at $A = 0.5$ are no longer quite negligible.
+
+\ans{\[\beta = 0.019\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Forced oscillations (3.5 points)}
+\qbox{B1}{Determine the values of $\omega_0$, $\varepsilon$, $\gamma$ as accurately as possible.}{1.0}
+The value $\omega_0 = 2\pi/T_0$ can be found by measuring the period of free oscillations (setting the external torque equal to zero), and the coefficient $\gamma$ from the damping of the oscillations (the amplitude must be chosen so that the oscillations can be considered linear). The amplitude of oscillations depends on time as $A = A_0 e^{- \gamma t}$, $\gamma = - \frac{1}{t} \ln \frac{A}{A_0}$.
+
+To determine the coefficient of the nonlinear term, we apply a force of zero frequency (that is, a constant one) and find the steady-state value of the displacement $A$. Then $\varepsilon = \frac{f - \omega_0 A}{A^3}$.
+
+\ans{\[\omega_0= 26.3 ~\text{s}^{-1}; \quad \gamma = 0.85 ~\text{s}^{-1}; \quad \varepsilon = 360  ~\text{s}^{-2}.\]}
+
+\qbox{B2}{Choose the value $f = 25 ~\text{s}^{-2}$. Plot the graphs of the dependence of the amplitude of oscillations and of the phase shift on frequency. For comparison, plot on the same graphs the analogous theoretical dependences without taking the nonlinearity into account.}{1.5}
+We set different values of the frequency of the external torque and measure the corresponding values of the amplitude of oscillations and the phase. The amplitude can be measured directly. To measure the phase, we accurately determine the times $t_n$ of several maxima.
+
+The dependence of the displacement on time has the form
+
+\[x = A \cos \omega (t - t_n),\]
+
+so the phase of the oscillations is $\varphi = - \omega t_n$. Subtracting an integer multiple of $2 \pi$ from this, one can obtain the phase in the range specified in the problem. We plot the graphs of the dependences obtained and see that, because of the nonlinearity, the position of the resonance maximum has shifted to higher frequencies and its shape has become distorted.
+
+\ans{\phimg[320pt]{sfigs/s_B2amp.png}}
+
+\phimg[320pt]{sfigs/s_B2amp_cmp.png}
+
+\ans{\phimg[320pt]{sfigs/s_B2ph.png}}
+
+\phimg[320pt]{sfigs/s_B2ph_cmp.png}
+
+\qbox{B3}{Choose the value $f = 80 ~\text{s}^{-2}$. Plot the graph of the dependence of the amplitude of the resulting oscillations on frequency. Indicate the frequency range in which hysteresis is observed (that is, two values of the amplitude at the same frequency).}{1.0}
+As in the previous question, we measure the dependence of the amplitude on frequency. If we go towards increasing frequency (and use a large value of $x_0$), we notice that at some frequency the amplitude changes abruptly. If instead we go from the side of high frequencies and use small initial $x_0$, then at some frequency the amplitude increases abruptly. There is a frequency range in which, depending on the initial conditions, there are two possible values of the amplitude. For the value of $f$ given in the problem, this range is approximately $\Omega \in [30.5,\, 33] ~\text{s}^{-1}$.
+
+\ans{\phimg[340pt]{sfigs/s_B3.png}}
+
+\ans{Hysteresis region:
+
+$\Omega \in [30.5,\, 33] ~\text{s}^{-1}$}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Parametric oscillations (4.5 points)}
+\qbox{C1}{The fastest growth of the amplitude of oscillations is observed at the frequency $\Omega \approx 2 \omega_0$.\newline
+Define the deviation from the resonant frequency $\delta = \Omega - 2 \omega_0$.\newline
+The amplitude of oscillations grows if $\delta$ is not too large.\newline
+On the $\delta$, $\mu$ plane draw the region in which the amplitude of oscillations grows.\newline
+Consider the region $\mu \ll 1$, $\delta \ll \omega_0$.}{1.0}
+We set different values of $\delta$ (and hence of $\Omega$) and of $\mu$. In the region near resonance the exponential growth of the amplitude is clearly visible, while at large frequency deviations the amplitude changes periodically.
+
+For each value of $\mu$ one can find the corresponding boundary frequency and thus construct the boundary of the resonance region.
+
+\ans{The region bounded by the two straight lines $\delta = \pm \mu \omega_0/2$.}
+
+\qbox{C2}{Determine the equation of the boundary of the region, $\delta(\mu)$. Write down the equation and find its parameters.}{0.5}
+From the figure in the previous question it can be seen that the boundary consists of two straight lines. By measuring the coordinates of several points on these lines, we find their equations.
+
+\ans{\[\delta = \pm (\omega_0 /2) \mu = \pm 10 \mu\]}
+
+\qbox{C3}{In the region of parametric resonance the dependence of the amplitude on time has the form $A \sim e^{s t}$. Determine the dependence of the parameter $s$ on the relative change of frequency $\mu$ and on the frequency detuning $\delta$. Using numerical data, find the form of the dependence $s(\mu,\, \delta)$ and determine its parameters.\newline
+\textit{Hint:} it may be useful to study the dependence $s (\mu)$ at constant frequency $\delta$ for several values of $\delta$. The dependence of $s^2$ on $\mu^2$ then has a very simple form.}{1.5}
+For several values of $\delta$ we plot the graphs of $s^2$ versus $\mu^2$. We see that these dependences are linear, the slopes of the graphs being the same (and equal to $\omega_0^2/4 = 100 ~\text{s} ^{-1}$), and the constant term equal to $- \delta ^2$.
+
+\ans{\[s = \sqrt{\omega_0^2 \mu^2 /4 - \delta^2} = \sqrt{100 \mu^2 - \delta^2}\]}
+
+\qbox{C4}{The amplitude of oscillations also grows near the region $\Omega \approx \omega_0$, for sufficiently small $\delta = \Omega - \omega_0$. Find the boundaries of the region in which growth of the amplitude is possible, $\delta ( \mu)$. Draw this region on the $\delta$, $\mu$ plane. Determine the equation of this boundary. (\textit{Hint:} the dependence $\delta (\mu)$ is a power law.)}{1.0}
+As in question C1, we observe that there is a region in which the amplitude of oscillations grows exponentially. The boundaries of this region are now not straight lines. By measuring the coordinates of several points on them we make sure that the boundaries are parabolas. Their equations have the form $\delta = \mu^2 \omega_0/32$ and $\delta = - 5 \mu^2 \omega_0 /32$.
+
+\ans{The region bounded by two parabolas.}
+
+\qbox{C5}{Let $\gamma = 0.2 ~\text{s}^{-1}$, $\varepsilon = 450 ~ \text{s} ^{-2}$. Draw on the $\mu$, $\delta = \Omega - 2 \omega_0$ plane the region in which the amplitude of oscillations grows. For $\delta = 0$ and $\mu = 0.05$ find the amplitude of the steady-state oscillations, and also estimate the time in which they are established.}{0.5}
+The amplitude grows if the growth rate due to the frequency modulation exceeds the damping rate due to friction, that is, $s > \gamma$.
+
+So this region is bounded by the hyperbola
+
+\[\mu^2 \omega_0^2/4 - \delta^2 > \gamma^2.\]
+
+This can be understood from the result of question C3 or observed numerically.
+
+Growth of the amplitude of oscillations is observed only if the initial amplitude is small enough. For the parameters given in the problem, the steady-state amplitude of oscillations $A \approx 0.13$ is established in a time $t \approx 50 ~\text{s}$ (the exact time depends on the initial conditions).
+
+\ans{\[A \approx 0.13 ;\; t \approx 50 ~\text{s}.\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part D. Pendulum with viscous friction (1 point)}
+\qbox{D1}{In the case $\gamma = \omega_0/ 2$, find the minimum value $f_0$ at which such motion is possible. (Take the initial angle of deflection and the initial angular velocity of the pendulum equal to zero.)\newline
+For $f- f_0 \ll f_0$ the dependence of the mean angular velocity on the applied torque has the form $\langle \omega \rangle \sim (f - f_0)^\alpha$. Find the value of the constant $\alpha$.}{1.0}
+Increasing the value of $f$, we notice that linear growth of the deflection angle begins at $f_0 = 400 ~\text{s}^{-2}$. (One can also show theoretically that the growth begins at $f_0 = \omega_0^2$.)
+
+We record the dependence of the mean frequency on $f$ near the threshold value $f_0$.
+
+Note that the angular velocity abruptly acquires a finite value $\langle \omega \rangle \approx 10~\text{s}^{-1}$ and depends rather weakly on the applied force. Therefore the exponent $\alpha \approx 0$.
+
+\ans{\[f_0 = 400 ~\text{s}^{-2} ;\quad \alpha \approx 0.\]}
+
+
+\end{document}

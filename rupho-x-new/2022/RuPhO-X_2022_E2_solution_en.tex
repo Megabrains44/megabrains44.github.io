@@ -1,0 +1,549 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\usepackage{longtable}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Trifilar Suspension and the Inertia Ellipsoid}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Assembling the torsion pendulum (2 points)}
+\qbox{A1}{At fixed $R$, make precise measurements of the period $T(r)$. Write down which values of $r$ and $z_0$ you choose when assembling the setup for this question, and the value of $R$ you measured. Plot a linearized graph and determine $\beta$.}{1.7}
+We assemble the setup with $z_0 = 50.0~\text{cm}$ and after each change of $r$ we correct the length of the threads so that $z_0$ stays the same. We measure the distance from the upper ends of the threads to the axis of the setup: $R = 5.0~\text{cm}$. For each of the available $r$ we measure the total time of $N$ oscillations. Since the dependence $T(r)$ has the form described in the problem, $T=C \cdot R^\alpha r^\beta$, to linearize it we plot the graph of $\ln T (\ln r)$. Its slope equals $\beta$.
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|}\hline
+$r$, cm & $N\cdot T(r)$, s & $N$ & $T(r)$, s & $\ln(r/\text{cm})$ & $\ln(T/\text{s})$\\ \hline
+5 & 33.87 & 50 & 0.6774 & 1.61 & $-0.39$\\ \hline
+4 & 38.30 & 50 & 0.766 & 1.39 & $-0.27$\\ \hline
+3 & 43.30 & 50 & 0.866 & 1.10 & $-0.14$\\ \hline
+2 & 53.40 & 50 & 1.068 & 0.69 & 0.07\\ \hline
+1 & 78.70 & 50 & 1.574 & 0.00 & 0.45\\ \hline
+\end{tabular}\end{center}
+
+\phimg[340pt]{sfigs/s_A1graph.png}
+
+From the graph we find $\beta = -0.52 \approx -0.5$.
+
+\qbox{A2}{What is $\alpha$? Explain your answer.}{0.3}
+\ans{$\alpha = \beta = -0.5$.}
+
+To justify this equality, any of the following arguments can be given:
+
+1. The geometry of the setup is determined by the quantities $R$ and $r$ on an equal footing. For example, the height by which the lower disc rises when it is turned through a fixed angle depends on both radii, and the height does not change if the setup is ``turned upside down''. Thus $R$ and $r$ must enter the formula for $T$ symmetrically, and the formula must not change under the replacement $R\leftrightarrow r$.
+
+2. Let us try to ``guess'' the approximate form of the formula $T (R, r, z_0, I, m, g)$. By analogy with the period of a simple pendulum, and taking into account the value $\beta = -0.5$ found, we have $T \propto \sqrt{\cfrac{z_0}{gr}}$. For the dimension of mass to cancel, the formula must contain the ratio $I/m$. Also, according to the problem, $T \propto R^\alpha$. Moreover, it is clear that the period increases when the moment of inertia increases and when $R$ decreases. Thus we have
+\[T \propto \sqrt{\cfrac{z_0}{gr} \cdot \left( \cfrac{I}{m} \right)^\gamma}\cdot \cfrac{1}{R^{|\alpha|}},\]
+where $\gamma>0$.
+
+We apply dimensional analysis:
+\[\text{s} = \sqrt{\cfrac{\text{s}^2}{\text{m}} \cdot \left(\text{m}^2 \right) ^\gamma}\cdot \cfrac {1}{\text{m}^{|\alpha|}}\]
+
+We obtain a condition on the exponents: $2\gamma = 1+2|\alpha|$. The simplest solution of this equation is $\alpha = -0.5$, $\gamma = 1$. To support the choice of this pair of roots, one can, for example, draw an analogy with the formula for the oscillations of a rod suspended on two threads.
+
+3. The explicit formula that will be obtained in question B3 confirms the coefficient $\beta = -0.5$ found earlier and gives $\alpha = -0.5$.
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Theory (2 points)}
+\qbox{B1}{Introduce a Cartesian coordinate system and write down the coordinates of the upper and lower ends of one of the threads. Express the distance $L$ between them in terms of $R$, $r$, $z_0$, $h$, $\varphi$.}{0.6}
+\phimg[260pt]{sfigs/s_coords.png}
+
+We introduce a coordinate system, for example one tied to the upper radius vector, with the $z$ axis directed downwards (see the figure).
+
+Coordinates of the upper end of the thread marked in the figure:
+
+$X=R$
+
+$Y=0$
+
+$Z=0$
+
+Lower end of the thread:
+
+$x=r\cdot \cos\varphi$
+
+$y=r\cdot \sin\varphi$
+
+$z=z_0-h$
+
+By Pythagoras' theorem we express the length of the thread:
+
+\ans{$L = \sqrt{(R-r\cos{\varphi})^2 + (r\sin{\varphi})^2 + (z_0-h)^2}$}
+
+\qbox{B2}{The threads are inextensible and always taut during the oscillations. Using this, express $h$ in terms of $R$, $r$, $z_0$, $\varphi$. Recall that the angle $\varphi$ is small.}{0.6}
+In the equilibrium position $\varphi = 0$ and $h = 0$, and the length of the thread is $L_0 = \sqrt{(R-r)^2 + z_0^2}$. The threads are inextensible and always taut during the oscillations, so $L=L_0$:
+\[(R-r\cos{\varphi})^2 + (r\sin{\varphi})^2 + (z_0-h)^2 = (R-r)^2 + z_0^2\]
+\[(R-r\cos{\varphi})^2 + (r\sin{\varphi})^2 - (R-r)^2 = z_0^2 -  (z_0-h)^2\]
+\[-2Rr\cos{\varphi} + 2Rr = 2z_0h - h^2\]
+\[2Rr~(1-\cos{\varphi}) = 2z_0h - h^2\]
+
+For $\varphi \ll 1$ and $h \ll z_0$ we can drop all orders of smallness except the first non-zero ones:
+\[2Rr \cdot \cfrac{\varphi^2}{2} =  2z_0h\]
+
+Finally:
+
+\ans{\[h=\cfrac{Rr\varphi^2}{2z_0}\]}
+
+\qbox{B3}{Using the law of conservation of energy for torsional oscillations, obtain an expression for $T$ in terms of $R$, $r$, $z_0$, $I$, $m$, $g$.}{0.8}
+We write the law of conservation of energy, neglecting the vertical motion of the centre of mass:
+\[\cfrac{I\left(\dot \varphi \right)^2}{2} + mgh = \text{const}\]
+\[\cfrac{I\left(\dot \varphi \right)^2}{2} + mg\cfrac{Rr}{z_0} \cfrac{\varphi^2}{2} = \text{const}\]
+
+We differentiate this equation with respect to time:
+\[\cfrac{I \cdot 2 \dot \varphi \ddot \varphi}{2} + mg\cfrac{Rr}{z_0} \cfrac{2\varphi \dot \varphi}{2} = 0\]
+
+and cancel the function $\dot \varphi (t)$, which is not identically zero:
+\[I \ddot \varphi + mg\cfrac{Rr}{z_0} \varphi = 0\]
+\[\ddot \varphi = - \cfrac{mgRr}{z_0I} \varphi\]
+
+We have obtained the equation of harmonic oscillations, from which their period is easily found:
+
+\ans{\[T=2\pi\sqrt{\cfrac{I}{m}\cdot \cfrac{z_0}{gRr}}\]}
+
+We see that the results $\alpha = \beta = -\cfrac{1}{2}$ obtained in Part \textbf{A} agree with the theory.
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Nuts (4 points)}
+\qbox{C1}{Using a lever, determine the ratios $m_A/m_0$ and $m_B/m_0$ as accurately as possible.}{0.2}
+We make a symmetric lever out of the ruler. We hang the disc of the trifilar suspension on threads from one end of the ruler, and on the other arm we ``weigh'' both nuts in turn. Balancing the lever in both cases, we obtain the ratios:
+
+\ans{$m_A/m_0 = 5.86$,
+
+$m_B/m_0 = 8.79$.}
+
+\qbox{C2}{Make precise measurements of the periods of oscillation of the nuts.\newline
+Determine $a$ and $b$.\newline
+Describe the measurements you make. Give their results, including the geometric parameters of the nuts, and present all the theoretical derivations and calculations you use. Write down which values of $r$ and $z_0$ you choose when assembling the setup for this question.}{3.8}
+We use $z_0 \approx 49~\text{cm}$ and $r = R = 5.0~\text{cm}$. The threads stretch slightly under the load placed on the trifilar suspension, so we check the exact values of $z_0$ for each separate experiment. The table gives the results of measuring the period of torsional oscillations both of the empty platform of the trifilar suspension and of the platform with each of the nuts. As before, the total time of $N$ oscillations is measured. We also measure with the ruler the distance $3.5~\text{cm}$ between opposite sides of the hexagonal nut; hence the side of the hexagon is $s = \cfrac{3.5~\text{cm}}{\sqrt 3} = 2.02~\text{cm}$.
+
+\begin{center}\begin{tabular}{|l|c|c|c|c|}\hline
+ & $T\cdot N$, s & $N$ & $T$, s & $z_0$, m\\ \hline
+without nut & 52.16 & 50 & 1.043 & 0.492\\ \hline
+with nut A & 28.50 & 50 & 0.570 & 0.497\\ \hline
+with nut B & 24.54 & 50 & 0.491 & 0.499\\ \hline
+\end{tabular}\end{center}
+
+We derive the theoretical formulas that allow $a$ and $b$ to be calculated.
+
+The mass of the nut is expressed in terms of the side of the hexagon $s$ and the radius of the hole $a$ as follows:
+\[m_A=\rho\cdot \left( \cfrac{3\sqrt{3}}{2}s^2 H - \pi a^2 H\right)\]
+
+To calculate the moment of inertia of the nut, we first calculate the moment of inertia of a flat triangle with side $s$ about its centre. To do this, we divide the triangle by its midlines into 4 smaller triangles: the mass of each of them is $m_\Delta/4$ and the side of each is $s/2$. If the moment of inertia of the large triangle is $\alpha \cdot m_\Delta s^2$ (from dimensional considerations), where $\alpha$ is some numerical coefficient, then the moment of inertia of each of the smaller triangles about its own centre is $\alpha \cdot \cfrac{m_\Delta}{4} {\left(\cfrac{s}{2}\right)}^2$. Their total moment of inertia, which on the one hand equals $\alpha \cdot m_\Delta s^2$, can on the other hand be expressed in terms of the moments of inertia of the smaller triangles (taking into account the Huygens--Steiner terms):
+\[I_\Delta = \alpha m_\Delta s^2 = 3\cdot \left( \alpha \cfrac{m_\Delta}{4} {\left(\cfrac{s}{2}\right)}^2 + \cfrac{m_\Delta}{4} {\left( \cfrac{s}{2\sqrt 3} \right)}^2 \right) + \alpha \cfrac{m_\Delta}{4} {\left(\cfrac{s}{2}\right)}^2.\]
+
+After cancelling $(m_\Delta s^2)$:
+\[\alpha = 3\cdot \left( \alpha \cfrac{1}{16} + \cfrac{1}{48} \right) + \alpha \cfrac{1}{16},\]
+whence $\alpha = \cfrac{1}{12}$. In total, for a triangle about its centre: $I_\Delta=\cfrac{1}{12}m_\Delta s^2$. Then about a vertex: $I_\Delta=\cfrac{5}{12}m_\Delta s^2$. The same expression holds for the moment of inertia of a triangular prism rotating about an axis coinciding with one of its lateral edges.
+
+The moment of inertia of the nut, if it is approximated by a hexagonal prism (consisting of six triangular ones) with a cylindrical hole, is expressed as follows:
+\[I_A = \rho \left( \cfrac{5}{12} s^2 H \cfrac {3\sqrt{3}}{2}s^2 - \cfrac{1}{2} \pi a^2 H a^2 \right).\]
+
+Combining the unknown radius of the hole $a$ and the measured quantities into one equation, we obtain a biquadratic equation for $a$:
+\[a^{4} -2 \kappa a^{2}+\frac{3 \sqrt{3}}{\pi} \cdot s^{2} \left(\kappa-\frac{5}{12} s^{2}\right)=0,\]
+where
+\[\kappa=Rr g \left( \left(\frac{T_A}{2 \pi}\right)^{2} \cdot \frac{\frac{m_{0}}{m_A}+1}{z_{0A}}- \left( \frac{T_{0}}{2 \pi} \right) ^2 \cdot \frac{\frac{m_{0}}{m_A}}{z_{0}}\right).\]
+Here $T_0$ denotes the period of oscillation of the suspension without the nut, $T_A$ with the nut, $m_0$ the mass of the ruler, $z_0$ the length of the threads of the suspension, and $z_{0A}$ the length of the threads of the suspension stretched under the weight of the nut.
+
+The analogous equation for nut B can be obtained from this one by replacing $a$ by $b$ and changing the indices $A \to B$.
+
+Calculations by these formulas for nut A give two answers:
+
+$a_1 = \sqrt{a_1^2} = 1.2~\text{cm}$ and $a_2 = \sqrt{a_2^2} = 1.8~\text{cm}$.
+
+Note that the distance from the centre of the nut to the middle of its face (for $s = 2.0~\text{cm}$) is $1.7~\text{cm}$, which is less than the hole implied by the second answer, so $a_2$ corresponds to a case not realizable in practice, and we have to choose the answer $a_1$.
+
+\textit{Note.} The number obtained agrees well with the mean radius $1.15~\text{cm}$ of the metric thread cut in the nut.
+
+For nut B one of the answers is rejected for the same reason, leaving $b_1 = 3.9~\text{mm}$. In fact, when nut B was made, a piece of threaded rod of the corresponding diameter was screwed into it, so it has no hole at all. Small deviations of the calculated radius $b$ from zero can arise for several reasons: a loose thread, scatter in the length of the cut pieces of rod, neglecting the mass of the nut holders, inaccurate measurement of its sides.
+
+\ans{From the calculations:
+
+$a = 1.2~\text{cm}$; $b = 3.9~\text{mm}$.
+
+\textit{Note.} From direct measurements of the disassembled setup:
+
+$a = 1.15~\text{cm}$; $b = 0$.}
+
+\Needspace{10\baselineskip}
+\parthead{Part D. Block (3 points)}
+\qbox{D1}{Make precise measurements of the periods of oscillation when the block with plates is placed on a face with plates ($T_y$), and also when it is placed on one of the other faces ($T_x$ or $T_z$). Write down which values of $r$ and $z_0$ you choose when assembling the setup for this question.}{0.4}
+\emph{(In the source the following text is placed under D1; it is the solution of question D3. No separate solution text is given for D2 and D3.)}
+
+We begin with the full calculation, i.e.\ we do part b).
+
+The system of equations takes the form
+\[\begin{pmatrix}A & B \\ D & E\end{pmatrix}\cdot\begin{pmatrix} M_\text{bl}/m_0 \\ 4M_\text{pl}/m_0\end{pmatrix}=\begin{pmatrix}C \\ F\end{pmatrix},\]
+where the coefficients are calculated as follows:
+\begin{align*}
+A &= \left( \cfrac{1}{12}(b^2+c^2) - \left( \cfrac{T_x}{2\pi} \right)^2 \cfrac{gRr}{z'_0} \right) = -299\cdot 10^{-6}~\text{m}^2\\
+B &= \left( \left( \cfrac{1}{12}\Big(c^2+(2d)^2\Big) + \Big(\cfrac{b}{2}+d \Big) ^2 \right) - \left( \cfrac{T_x}{2\pi} \right)^2 \cfrac{gRr}{z'_0} \right) = 44\cdot 10^{-6}~\text{m}^2\\
+C &= \left( \left( \cfrac{T_x}{2\pi} \right)^2 \cfrac{gRr}{z'_0} - \left( \cfrac{T_0}{2\pi} \right)^2 \cfrac{gRr}{z_0} \right) = -769\cdot 10^{-6}~\text{m}^2\\
+D &= \left( \cfrac{1}{12}(a^2+c^2) - \left( \cfrac{T_y}{2\pi} \right)^2 \cfrac{gRr}{z'_0} \right) = -65\cdot 10^{-6}~\text{m}^2\\
+E &= \left( \cfrac{1}{12}(a^2+c^2) - \left( \cfrac{T_y}{2\pi} \right)^2 \cfrac{gRr}{z'_0} \right) = -65\cdot 10^{-6}~\text{m}^2\\
+F &= \left( \left( \cfrac{T_y}{2\pi} \right)^2 \cfrac{gRr}{z'_0} - \left( \cfrac{T_0}{2\pi} \right)^2 \cfrac{gRr}{z_0} \right) = -836\cdot 10^{-6}~\text{m}^2
+\end{align*}
+
+The required mass ratio is found by solving the system by Cramer's rule (or, after calculating the numbers $A \dots F$, by substituting the equations into each other):
+\[\cfrac{M_\text{pl}}{M_\text{bl}} \Bigg|_{xy} = \cfrac{1}{4} \cfrac{4M_\text{pl}}{m_0} : \cfrac{M_\text{bl}}{m_0} = \cfrac{1}{4}\cfrac{\begin{vmatrix} A & C \\ D & F \end{vmatrix}}{\begin{vmatrix} C & B \\ F & E \end{vmatrix}} = \mathbf{0.573}.\]
+
+One can repeat the calculations by analogy, obtain the expression
+\[I_z =m_\text{bl}\cdot \cfrac{1}{12}(b^2+a^2) + 4m_\text{pl}\cdot \left( \cfrac{1}{12}\Big(a^2+(2d)^2\Big) + \Big(\cfrac{b}{2}+d \Big) ^2 \right)\]
+and calculate the required ratio $M_\text{pl}/M_\text{bl}$ again, using the measurements of $T_y$, $T_z$ and $T_0$. We obtain
+\[\cfrac{M_\text{pl}}{M_\text{bl}} \Bigg|_{yz} = \mathbf{0.564}.\]
+
+\textit{Note.} The answers obtained by both methods agree well both with each other and with the value calculated by weighing the parts of the disassembled setup: $\cfrac{M_\text{pl}}{M_\text{bl}} \Bigg|_\text{weighed} = \mathbf{0.569}$.
+
+\ans{Answer for part b), i.e.\ taking the disc into account: $\cfrac{M_\text{pl}}{M_\text{bl}} \approx 0.569$.}
+
+Now we do the calculations for part a). We neglect $I_0$ and $m_0$ and take into account only the block.
+\[T_x= 2\pi\sqrt{\cfrac{\cfrac{I_x}{m_0}+\cfrac{I_0}{m_0}}{\cfrac{M_\text{bl}}{m_0}+\cfrac{4M_\text{pl}}{m_0} + 1}\cdot \cfrac{z'_0}{gRr}} \xrightarrow[m_0 \to 0; \ I_0 \to 0]{} 2\pi\sqrt{\cfrac{\cfrac{I_x}{m_0}}{\cfrac{M_\text{bl}}{m_0}+\cfrac{4M_\text{pl}}{m_0}}\cdot \cfrac{z'_0}{gRr}}\]
+
+This simplification of the formula corresponds to setting the right-hand sides of both equations of the system to zero: $C=F=0$. Then the required ratio $\cfrac{M_\text{pl}}{M_\text{bl}} \Bigg|_\text{neglected} = \cfrac{1}{4} \cfrac{4M_\text{pl}}{m_0} : \cfrac{M_\text{bl}}{m_0} = -\cfrac{1}{4}\cfrac{A}{B} = \mathbf{1.69}$ from the first equation of the system, $\mathbf{-0.25}$ from the second equation, and $\mathbf{1.24}$ from the measurements of $T_z$.
+
+\ans{Thus, when the disc is neglected, the answer differs unpredictably from the correct one; the disc must under no circumstances be neglected.}
+
+\qbox{D2}{Express theoretically the moments of inertia $I_x$, $I_y$, $I_z$ (see the figure above) of the block with plates in terms of its sides $a$ and $b=c$, the thickness of a metal plate $d=1.8~\text{mm}$, and also $M_\text{pl}$, $M_\text{bl}$. Obtain a system of equations from which the ratio $M_\text{pl}/M_\text{bl}$ can be found.}{2.4}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\qbox{D3}{Calculate the value of $M_\text{pl}/M_\text{bl}$ numerically.\newline
+Do this in two ways:\newline
+a) neglecting the mass and moment of inertia of the disc and taking into account only the block with plates;\newline
+b) taking the disc into account.\newline
+Compare the results of these calculations. Is the loss of accuracy significant when the disc is neglected?}{0.2}
+\emph{(See the text under D1 above; see also the marking scheme below.)}
+
+\Needspace{10\baselineskip}
+\parthead{Part E. Inertia ellipsoid (4 points)}
+\qbox{E1}{Make precise measurements of the period of torsional oscillations of the holder. Calculate the ratio $\cfrac{I}{m}$. Find the ratio $m_\text{s}/m_0$.}{1.0}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\qbox{E2}{For each of the 6 axes in section $\alpha$, make precise measurements of the period of oscillation and calculate the quantity $\cfrac{1}{\sqrt{I/m}}$.\newline
+For each of the axes, on the diagram given in the answer sheet (which coincides with section $\alpha$ and is drawn with the correct proportion of the sides), lay off from the centre a segment equal to $\cfrac{1}{\sqrt{I/m}}$ in both directions along the direction of the corresponding axis. Draw a single closed curve through the resulting 12 ``outer'' ends of the segments.}{1.0}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\qbox{E3}{Repeat the same steps for the axes lying in plane $\beta$. Give all the results of measurements and calculations. Draw the corresponding diagram in the answer sheet.}{1.0}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\qbox{E4}{Repeat the same steps for the axes lying in plane $\gamma$. Give all the results of measurements and calculations. Draw the corresponding diagram in the answer sheet.}{1.0}
+\emph{(No solution text is given in the source; see the marking scheme below.)}
+
+\Needspace{10\baselineskip}
+\parthead{Part F. Viscous friction (3.3 points)}
+\qbox{F1}{Write down which value of $z_0$ you choose when assembling the setup. Measure and write down $r_1$ and $r_2$, the outer and inner radii of the washer respectively. Calculate theoretically the numerical value of the quantity $\cfrac{I}{m}$ for the washer.}{0.3}
+We measure the quantities $z_0 = 46.0~\text{cm}, \ r_1 = 1.3~\text{cm}, \ r_2 = 3.5~\text{cm}$.
+
+The moment of inertia of the washer (ring) can be calculated theoretically as follows ($\rho$ is the density of steel, $h$ the thickness of the washer):
+\[\cfrac{I}{m} = \cfrac{\cfrac{\rho (h\pi r_2^2)r_2^2}{2} - \cfrac{\rho (h\pi r_1^2)r_1^2}{2}}{\rho (h\pi r_2^2) - \rho (h\pi r_1^2)} = \cfrac{r_1^2 + r_2^2}{2} = 6.97\cdot10^{-4}~\text{m}^2.\]
+
+\ans{$\cfrac{I}{m} = 6.97\cdot10^{-4}~\text{m}^2$.}
+
+\qbox{F2}{Make precise measurements of the period of torsional oscillations of the washer in water. Calculate the effective acceleration due to gravity $g_\text{eff}$.}{0.4}
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$T\cdot N$, s & $N$ & $T$, s & $z_0$, m\\ \hline
+9.28 & 10 & 0.928 & 0.460\\ \hline
+\end{tabular}\end{center}
+
+The period of oscillation is given by the same formula as before: $T=2\pi\sqrt{\cfrac{I}{m}\cdot \cfrac{z_0}{g_\text{eff}Rr_2}}$. Therefore $g_\text{eff} = \cfrac{I}{m} \cdot \cfrac{z_0}{Rr_2} \left(\cfrac{2\pi}{T}\right)^2 = 8.4~\cfrac{\text{m}}{\text{s}^2}$.
+
+\textit{Note.} A similar result is obtained if one takes $\rho_\text{washer} = \rho_\text{steel} = 7800~\cfrac{\text{kg}}{\text{m}^3}$ and takes into account the buoyant force: $g_\text{eff} = \cfrac{\rho_\text{steel} - \rho_\text{water}}{\rho_\text{steel}} = 8.6~\cfrac{\text{m}}{\text{s}^2}$.
+
+\ans{$g_\text{eff}= 8.4~\cfrac{\text{m}}{\text{s}^2}$.}
+
+\qbox{F3}{Solve a theoretical problem. Let a thin washer with inner and outer radii $r_1$ and $r_2$ respectively oscillate in the bulk of the water, setting in motion, through viscous friction, layers of water at depths from $(H-h)$ to $(H+h)$ with some speeds, where $H$ is the depth to which the washer is immersed and $h$ is the nominal total thickness of the moving layers. The viscosity of water is $\eta=8.9\cdot 10^{-4}~\text{Pa}\cdot\text{s}$, the acceleration due to gravity is $g=9.81~\text{m} / \text{s}^2$.\newline
+What torque of the viscous friction forces $M$ acts on the washer at the moment when it rotates with angular velocity $\dot{\varphi}$? Express $M$ in terms of $\dot{\varphi}$, $\eta$, $h$, $r_1$, $r_2$.\newline
+Express the logarithmic decrement $d$ of the oscillations with viscous friction in terms of $\eta$, $h$, $r_1$, $r_2$, $m$, $T$.}{1.3}
+Let the water rotate ``in layers'': the angular velocity $\omega$ is common to a whole layer and decreases linearly with height from $\omega(0) = \dot \varphi$ to $\omega(h)=0$ (symmetrically above and below the washer).
+
+On the upper surface of the washer we pick out a ring of radius $r$ and width $dr$. The torque of the resistance forces acting on it is $dM = r \cdot \eta \cdot 2\pi rdr \cdot \cfrac{\dot \varphi r}{h}$, and (taking into account the lower surface of the washer) the total torque is $M = 2 \int \limits_{r_1}^{r_2} r \cdot \eta \cdot 2\pi rdr \cdot \cfrac{\dot \varphi r}{h} = \cfrac{4\pi \eta \dot \varphi}{h} \int \limits_{r_1}^{r_2} r^3dr = \dot \varphi \cdot \cfrac{\eta\pi (r_2^4-r_1^4)}{h}$.
+
+\ans{$M=\dot \varphi \cdot \cfrac{\eta\pi (r_2^4-r_1^4)}{h}$.}
+
+It is known that an equation of the form $\ddot \varphi + 2\gamma\dot\varphi + \omega_0^2 \varphi = 0$ has a solution of the form $\varphi(t) = \varphi_0 \cdot e^{-\gamma t} \cdot \cos\left(\sqrt{\omega_0^2 - \beta^2}\cdot t + \psi\right)$. The logarithmic decrement is then calculated as follows: $d=\ln\cfrac{\varphi_i}{\varphi_{i+1}} = \ln (e^{\gamma T}) = \gamma T$, where $T = \cfrac{2\pi}{\omega} \approx \cfrac{2\pi}{\omega_0}$ is the period of oscillation.
+
+In our case the equation of oscillations including viscosity takes the form $I\ddot \varphi + \cfrac{\eta\pi (r_2^4-r_1^4)}{h}\dot\varphi + mg\cfrac{Rr}{z_0} \varphi = 0$. Therefore $d = \gamma T = \cfrac{\eta\pi (r_2^4-r_1^4)}{2Ih} T = \cfrac{\eta\pi (r_2^4-r_1^4)}{2m\cfrac{r_1^2 + r_2^2}{2}h} T = \cfrac{T\eta\pi (r_2^2-r_1^2)}{hm}$.
+
+\ans{$d=\cfrac{T\eta\pi (r_2^2-r_1^2)}{hm}$.}
+
+\qbox{F4}{As you have noticed, the oscillations are damped rather quickly. Let $\varphi(i)$ be the amplitude of the $i$-th oscillation. Record the dependence $\varphi(i)$. This may require starting the oscillations several times with the same initial conditions. Plot a linearized graph and use it to calculate the logarithmic decrement $d$.}{1.0}
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+$\varphi_i$, $^\circ$ & $i$ & $\ln(\varphi_i/^\circ)$\\ \hline
+50 & 0 & 3.91\\ \hline
+40 & 1 & 3.69\\ \hline
+40 & 2 & 3.69\\ \hline
+35 & 3 & 3.56\\ \hline
+30 & 4 & 3.40\\ \hline
+25 & 5 & 3.22\\ \hline
+25 & 6 & 3.22\\ \hline
+20 & 7 & 3.00\\ \hline
+15 & 10 & 2.71\\ \hline
+10 & 13 & 2.30\\ \hline
+5 & 21 & 1.61\\ \hline
+\end{tabular}\end{center}
+
+\phimg[340pt]{sfigs/s_F4graph.png}
+
+The definition of the logarithmic decrement $d=\ln\cfrac{\varphi_i}{\varphi_{i+1}}$ transforms into the expression $\ln\varphi_i = \ln\varphi_0 - id$. Therefore the graph of $\ln \varphi_i (i)$ must be linear with slope $(-d)$.
+
+From the slope of the linearized graph we find $d = 0.11$.
+
+\ans{$d = 0.11$.}
+
+\qbox{F5}{Using $d$, estimate the thickness $h$ of the moving layers of water.}{0.3}
+Earlier we obtained the expression $d= \cfrac{T\eta\pi (r_2^2-r_1^2)}{hm}$. We use the measured and calculated quantities, and also the value $m = 80~\text{g}$ given in the problem, to calculate $h = \cfrac{T\eta\pi (r_2^2-r_1^2)}{md} = 0.31~\text{mm}$.
+
+\ans{$h = 0.31~\text{mm}$.}
+
+\textit{Note.} The problem deliberately gave $m = 80~\text{g}$ instead of the true value of $120~\text{g}$. This was done to rule out the possibility of solving Part \textbf{C} successfully by simply weighing the nuts on the lever. If the true value of $m$ is used in the calculations, a somewhat different estimate is obtained: $h = 0.21~\text{mm}$.
+
+\Needspace{10\baselineskip}
+\parthead{Part G. Magnetic friction (1.7 points)}
+\qbox{G0}{Write down which value of $z_0$ you choose when assembling the setup. If you did not do question F1, do it now.}{}
+\ans{$z_0 = 45.5~\text{cm}$}
+
+\qbox{G1}{Make precise measurements of the period of torsional oscillations of the washer above the board with magnets. Calculate the effective acceleration due to gravity $g_\text{eff}$.}{0.4}
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+$T\cdot N$, s & $N$ & $T$, s\\ \hline
+8.4 & 12 & 0.70\\ \hline
+\end{tabular}\end{center}
+
+\ans{$g_\text{eff} = \cfrac{I}{m} \cdot \cfrac{z_0}{Rr_2} \left(\cfrac{2\pi}{T}\right)^2 = 14.6~\cfrac{\text{m}}{\text{s}^2}$}
+
+\qbox{G2}{As in the previous part, the oscillations are damped. Record the dependence $\varphi(i)$. This may require starting the oscillations several times with the same initial conditions. Plot a linearized graph and use it to calculate the logarithmic decrement $d$.}{1.0}
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+$\varphi_i$, $^\circ$ & $i$ & $\ln(\varphi_i/^\circ)$\\ \hline
+50 & 0 & 3.91\\ \hline
+46 & 1 & 3.83\\ \hline
+43 & 2 & 3.76\\ \hline
+40 & 3 & 3.69\\ \hline
+40 & 4 & 3.69\\ \hline
+35 & 5 & 3.56\\ \hline
+35 & 6 & 3.56\\ \hline
+30 & 7 & 3.40\\ \hline
+25 & 10 & 3.22\\ \hline
+20 & 12 & 3.00\\ \hline
+15 & 15 & 2.71\\ \hline
+\end{tabular}\end{center}
+
+\phimg[340pt]{sfigs/s_G2graph.png}
+
+\ans{$d=0.078$.}
+
+\qbox{G3}{Calculate numerically the proportionality coefficient in the relation $M_\text{magn. fr.}=k\cdot \omega$ between the torque of the magnetic friction forces and the angular velocity.}{0.3}
+This time the equation of oscillations looks like this: $I\ddot \varphi + k\dot\varphi + mg\cfrac{Rr}{z_0} \varphi = 0$. The logarithmic decrement corresponds to the quantity $d=\cfrac{k}{2I}T$. Therefore the coefficient $k$ can be expressed and calculated as follows: $k = \cfrac{d\cdot 2I}{T} = \cfrac{2d\cfrac{I}{m}m}{T} = 1.24\cdot 10^{-5}~\cfrac{\text{kg}\cdot \text{m}^2}{\text{s}}$.
+
+\textit{Note.} As in Part \textbf{F}, this value should actually be corrected if the true $m = 120~\text{g}$ is taken into account: then $k = 1.87\cdot 10^{-5}~\cfrac{\text{kg}\cdot \text{m}^2}{\text{s}}$.
+
+\ans{$k=1.24\cdot 10^{-5}~\cfrac{\text{kg}\cdot \text{m}^2}{\text{s}}$.}
+
+\parthead{Marking scheme}
+
+{\small
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\renewcommand{\arraystretch}{1.3}\begin{longtable}{|c|p{380pt}|c|}\hline
+\multicolumn{2}{|l|}{\textbf{A1}} & \textbf{1.70}\\ \hline
+1 & Measurements of $T(r)$ for 5 different radii: credited only for those $r$ for which each measurement is over $\geq20$ oscillations & $5\times0.20$\\ \hline
+3 & Linearized graph (for example, $\ln T(\ln r)$): convenient scale; axes labelled; axes correctly numbered; points plotted (up to 5) & $8\times0.05$\\ \hline
+4 & $\beta$ found from the graph differs from that calculated using the check table by $\leq5\%$ & 0.10\\ \hline
+5 & $\beta$ recalculated from the table $\in [-0.52; -0.48]$ & 0.20\\ \hline
+\multicolumn{2}{|l|}{\textbf{A2}} & \textbf{0.30}\\ \hline
+1 & Answer: $\alpha=\beta$, or $\alpha=-0.5$. Credited regardless of whether a proof is given and whether it is correct & 0.20\\ \hline
+2 & Explanation: the formula must be symmetric under the replacement $R\leftrightarrow r$; or via dimensional analysis; or a reference to the formula $T(R, r, \ldots)$ obtained in B3; or there are no references and explanations, but B3 is fully credited and the previous criterion is credited; or measurements with the discs interchanged. & 0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{B1}} & \textbf{0.60}\\ \hline
+1 & (The criterion is credited automatically if the next one is credited.) If the coordinate system is tied to the upper radius vector and the $z$ axis points downwards, then the upper end of the thread: $X=R$, $Y=0$, $Z=0$; the lower end of the thread: $x=r\cos\varphi$, $y=r\sin\varphi$, $z=z_0-h$ & $6\times0.05$\\ \hline
+2 & Answer: $L=\sqrt{(R-r\cos\varphi)^2+(r\sin\varphi)^2+(z_0-h)^2}$, or the condition $\varphi \ll 1$ is applied and the expression is expanded up to $\varphi^2$ & 0.30\\ \hline
+\multicolumn{2}{|l|}{\textbf{B2}} & \textbf{0.60}\\ \hline
+1 & Answer: $h=\cfrac{Rr\varphi^2}{2z_0}$ (credited even if the condition $\varphi \ll 1$ is applied not here but later) & 0.60\\ \hline
+\multicolumn{2}{|l|}{\textbf{B3}} & \textbf{0.80}\\ \hline
+1 & The energy conservation law is written: $\cfrac{I(\dot\varphi)^2}{2}+mgh=\text{const}$ & 0.20\\ \hline
+2 & Answer: $T=2\pi\sqrt{\cfrac{I}{m}\cdot \cfrac{z_0}{gRr}}$ & 0.60\\ \hline
+3 & The factor $2\pi$ is lost, or $\omega$ is given in the answer instead of $T$ & $-0.40$\\ \hline
+\multicolumn{2}{|l|}{\textbf{C1}} & \textbf{0.20}\\ \hline
+1 & $m_A/m_0\in [5.7; 6.0]$ & 0.10\\ \hline
+2 & $m_B/m_0\in [8.5; 9.1]$ & 0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{C2}} & \textbf{3.80}\\ \hline
+1 & Measurements of $T_A$ and $T_B$: credited only for those nuts for which each measurement is over $\geq50$ oscillations. The item is credited only if $r\approx5~\text{cm}$ & $2\times0.10$\\ \hline
+2 & Measurements of $T_A$ and $T_B$: $z_0$ is chosen so that the period $T>0.40~\text{s}$ for all measurements. The item is credited only if $r\approx5~\text{cm}$ & $2\times0.10$\\ \hline
+3 & (Credited automatically if the biquadratic equation is credited.) Expression for the mass of the nut, for example in terms of the side of the hexagon $s$: $m_\text{nut}=\rho\cdot \left( \cfrac{3\sqrt{3}}{2}s^2 H - \pi a^2 H\right)$ & 0.20\\ \hline
+4 & (Credited automatically if the next item is credited, and also if the biquadratic equation is credited.) Moment of inertia of a triangle with side $s$ about its centre: $I_\Delta=\cfrac{1}{12}m_\Delta s^2$, or about a vertex: $I_\Delta=\cfrac{5}{12}m_\Delta s^2$. Credited even without derivation. & 0.30\\ \hline
+5 & (Credited automatically if the biquadratic equation is credited.) Expression for the moment of inertia, for example: $I_A = \rho \left( \cfrac{5}{12} s^2 H \cfrac {3\sqrt{3}}{2}s^2 - \cfrac{1}{2} \pi a^2 H a^2 \right)$. May be credited if correctly expressed in terms of a moment of inertia of the triangle $I_\Delta$ obtained with an error & 0.70\\ \hline
+6 & The final biquadratic equation for $a$ or $b$ is set up, for example: $a^{4} -2 \kappa a^{2}+\frac{3 \sqrt{3}}{\pi} s^{2} \left(\kappa-\frac{5}{12} s^{2}\right)=0$, where $\kappa=Rr g \left( \left(\frac{T_A}{2 \pi}\right)^{2} \frac{\frac{m_{0}}{m_A}+1}{z_{0A}}- \left( \frac{T_{0}}{2 \pi} \right) ^2 \frac{\frac{m_{0}}{m_A}}{z_{0}}\right)$ & 1.00\\ \hline
+7 & The numerical answers $a$ and $b$ differ from those calculated using the check table by $\leq5\%$ & $2\times0.10$\\ \hline
+8 & Answer: wide range $a \in [10.0; 13.0]~\text{mm}$ & 0.20\\ \hline
+9 & Answer: narrow range $a \in [11.0; 12.0]~\text{mm}$ (if the answer falls in the narrow range, the wide range must also be credited) & 0.30\\ \hline
+10 & Answer: $b \in [0.0; 4.0]~\text{mm}$ & 0.50\\ \hline
+\multicolumn{2}{|l|}{\textbf{D1}} & \textbf{0.40}\\ \hline
+1 & Measurements of $T_y$ and ($T_x$ or $T_z$): each measurement over $\geq50$ oscillations. The item is credited only if $r\approx5~\text{cm}$ & 0.10\\ \hline
+2 & Measurements of $T_y$ and ($T_x$ or $T_z$): each measurement over $\geq50$ oscillations. The item is credited only if $r\approx5~\text{cm}$ & 0.10\\ \hline
+3 & Measurements of $T_y$ and ($T_x$ or $T_z$): $z_0$ is chosen so that the period $T>0.40~\text{s}$ for all measurements. The item is credited only if $r\approx5~\text{cm}$ & 0.20\\ \hline
+\multicolumn{2}{|l|}{\textbf{D2}} & \textbf{2.40}\\ \hline
+1 & It is stated separately, or used at least once, that for an $a\times b$ rectangle the moment of inertia about the centre is $I_{a\times b} = \cfrac{1}{12} m \left(a^2+b^2 \right)$ & 0.30\\ \hline
+2 & Expression for $I_y$, for example: $I_y = (M_\text{bl}+4M_\text{pl})\cdot \cfrac{1}{12} (a^2+c^2)$ (may differ by the replacement $b \leftrightarrow c$) & 0.70\\ \hline
+3 & Expressions for $I_x$ and $I_z$. Any one of them is enough. For example: $I_x = M_\text{bl}\cdot \cfrac{1}{12}(b^2+c^2) + 4M_\text{pl}\cdot \left( \cfrac{1}{12}\Big(c^2+(2d)^2\Big) + \Big(\cfrac{b}{2}+d \Big) ^2 \right)$, $I_z =M_\text{bl}\cdot \cfrac{1}{12}(b^2+a^2) + 4M_\text{pl}\cdot \left( \cfrac{1}{12}\Big(a^2+(2d)^2\Big) + \Big(\cfrac{b}{2}+d \Big) ^2 \right)$ (may differ by the replacement $b \leftrightarrow c$) & 0.70\\ \hline
+4 & A correct system of equations for finding $M_\text{pl}/M_\text{bl}$ is written, taking $I_0$ and $m_0$ into account & 0.70\\ \hline
+\multicolumn{2}{|l|}{\textbf{D3}} & \textbf{0.20}\\ \hline
+1 & $M_\text{pl}/M_\text{bl} \big|_b \in [0.40; 1.00]$ & 0.05\\ \hline
+2 & $M_\text{pl}/M_\text{bl} \big|_a$ is calculated and agrees with that calculated using the check table & 0.05\\ \hline
+3 & Conclusion: they differ substantially; the disc must not be neglected & 0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{E1}} & \textbf{1.00}\\ \hline
+1 & Measurements of $T$: each measurement over $\geq20$ oscillations & \\ \hline
+2 & Measurements of $T$: each measurement over $\geq50$ oscillations & \\ \hline
+3 & Theoretical derivation: $I\approx 3m_\text{s} R_\text{s}^2 + m_0 R^2$, where $R_\text{s}$ is the distance from the axis of the holder to the points where the spacers are attached, and $R=r$. & \\ \hline
+4 & Theoretical expression for $m_\text{s}/m_0$ in terms of $T$: $\cfrac{m_\text{s}}{m_0} = \cfrac{R^2-2\Big( \cfrac{T}{2\pi} \Big) ^2 \cdot \cfrac {gR^2}{z_0}}{3 \Big( \cfrac{T}{2\pi} \Big) ^2 \cdot \cfrac {gR^2}{z_0}-3R_\text{s} ^2}$ & \\ \hline
+5 & The numerical answer $m_\text{s}/m_0$ differs from that calculated using the check table by $\leq5\%$ & \\ \hline
+6 & $m_\text{s}/m_0 \in [0.12; 0.20]$ & \\ \hline
+\multicolumn{2}{|l|}{\textbf{E2}} & \textbf{1.00}\\ \hline
+1 & Measurements for at least 4 substantially different axes: each measurement over $\geq20$ oscillations & \\ \hline
+2 & Measurements for at least 4 substantially different axes: each measurement over $\geq50$ oscillations & \\ \hline
+3 & Diagram: the scale is marked & \\ \hline
+4 & Diagram: at least 1 point is plotted for each of 4 substantially different axes & \\ \hline
+5 & Diagram: a curve is drawn that looks like an ellipse & \\ \hline
+6 & If an ellipse is drawn, the ratio of its semi-axes, calculated from the table or diagram using the check table, must deviate from the author's by $\leq 5\%$ & \\ \hline
+\multicolumn{2}{|l|}{\textbf{E3}} & \textbf{1.00}\\ \hline
+1 & Measurements for at least 4 substantially different axes: each measurement over $\geq20$ oscillations & \\ \hline
+2 & Measurements for at least 4 substantially different axes: each measurement over $\geq50$ oscillations & \\ \hline
+3 & Diagram: the scale is marked & \\ \hline
+4 & Diagram: at least 1 point is plotted for each of 4 substantially different axes & \\ \hline
+5 & Diagram: a curve is drawn that looks like an ellipse & \\ \hline
+6 & If an ellipse is drawn, the ratio of its semi-axes, calculated from the table or diagram using the check table, must deviate from the author's by $\leq 5\%$ & \\ \hline
+\multicolumn{2}{|l|}{\textbf{E4}} & \textbf{1.00}\\ \hline
+1 & Measurements for at least 4 substantially different axes: each measurement over $\geq20$ oscillations & \\ \hline
+2 & Measurements for at least 4 substantially different axes: each measurement over $\geq50$ oscillations & \\ \hline
+3 & Diagram: the scale is marked & \\ \hline
+4 & Diagram: at least 1 point is plotted for each of 4 substantially different axes & \\ \hline
+5 & Diagram: a curve is drawn that looks like an ellipse & \\ \hline
+6 & If an ellipse is drawn, the ratio of its semi-axes, calculated from the table or diagram using the check table, must deviate from the author's by $\leq 5\%$ & \\ \hline
+\multicolumn{2}{|l|}{\textbf{F1}} & \textbf{0.30}\\ \hline
+1 & Formula $\cfrac{I}{m}=\cfrac{r_1^2 + r_2^2}{2}$ & 0.20\\ \hline
+2 & Numerical calculation: $\cfrac{I}{m} \in [6.90; 7.04]~\text{cm}^2$ & 0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{F2}} & \textbf{0.40}\\ \hline
+1 & Measurement of $T$: no measurements over fewer than $10$ oscillations & 0.20\\ \hline
+2 & The numerical answer $g_\text{eff}$ differs from that calculated using the check table by $\leq5\%$ & 0.10\\ \hline
+3 & $g_\text{eff} \in [8.34; 8.74]~\text{m/s}^2$ & 0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{F3}} & \textbf{1.30}\\ \hline
+1 & A model is described or implied: the velocity distribution is linear from $\omega(H)=\dot\varphi$ to $\omega(H\pm h)=0$ & 0.20\\ \hline
+2 & Answer: $M=\dot \varphi \cdot \cfrac{\eta\pi (r_2^4-r_1^4)}{h}$ & 0.50\\ \hline
+3 & Answer: $d=\cfrac{T\eta\pi (r_2^2-r_1^2)}{hm}$. Credited even with an error of a factor of 2 due to the water on the other side of the washer not being taken into account & 0.60\\ \hline
+\multicolumn{2}{|l|}{\textbf{F4}} & \textbf{1.00}\\ \hline
+1 & Measurements of $\varphi_i(i)$ for $\geq7$ different $i$ & 0.50\\ \hline
+2 & Linearized graph (for example, $\ln\varphi_i (i)$): convenient scale; axes labelled; axes correctly numbered; all measured points plotted & $4\times0.05$\\ \hline
+3 & $d$ found from the graph differs from that calculated using the check table by $\leq5\%$ & 0.10\\ \hline
+4 & $\cfrac{d}{\sqrt{z_0}} \in [0.14; 0.19]~\cfrac{1}{\sqrt {\text{m}}}$ & 0.20\\ \hline
+\multicolumn{2}{|l|}{\textbf{F5}} & \textbf{0.30}\\ \hline
+2 & $h \in [0.2; 0.4]~\text{mm}$ & 0.30\\ \hline
+\multicolumn{2}{|l|}{\textbf{G1}} & \textbf{0.40}\\ \hline
+1 & Measurement of $T$: no measurements over fewer than $10$ oscillations & 0.20\\ \hline
+2 & The numerical answer $g_\text{eff}$ differs from that calculated using the check table by $\leq5\%$ & 0.10\\ \hline
+3 & $g_\text{eff} \in [12;17]~\text{m/s}^2$ & 0.10\\ \hline
+\multicolumn{2}{|l|}{\textbf{G2}} & \textbf{1.00}\\ \hline
+1 & Measurements of $\varphi_i(i)$ for $\geq7$ different $i$ & 0.50\\ \hline
+2 & Linearized graph (for example, $\ln\varphi_i (i)$): convenient scale; axes labelled; axes correctly numbered; all measured points plotted & $4\times0.05$\\ \hline
+3 & $d$ found from the graph differs from that calculated using the check table by $\leq5\%$ & 0.10\\ \hline
+4 & $\cfrac{d}{\sqrt{z_0}} \in [0.08; 0.16]~\cfrac{1}{\sqrt {\text{m}}}$ & 0.20\\ \hline
+\multicolumn{2}{|l|}{\textbf{G3}} & \textbf{0.30}\\ \hline
+1 & $k \in [0.9; 1.7]\cdot 10^{-5}~\cfrac{\text{kg}\cdot \text{m}^2}{\text{s}}$ & 0.30\\ \hline
+\end{longtable}}
+
+\end{document}

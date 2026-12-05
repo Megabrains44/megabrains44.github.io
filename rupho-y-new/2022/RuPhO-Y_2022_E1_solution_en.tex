@@ -1,0 +1,304 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\usepackage{url}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Spectroscopy}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Wavelength calibration}
+\qbox{A1}{Calibrate the spectrometer. Set the lamp voltage to 12~V. Determine the wavelengths corresponding to the minima indicated in Fig.~3.}{2.0}
+We carry out the calibration according to the instructions. We identify the dips in the lamp spectrum and obtain the following answers:
+
+$\lambda_1 = 683~\text{nm}$
+
+$\lambda_2 = 608~\text{nm}$
+
+$\lambda_3 = 551~\text{nm}$
+
+$\lambda_4 = 506~\text{nm}$
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Photonic crystal (or APhO-17 in 20 minutes)}
+\qbox{B0}{\begin{minipage}[t]{466pt}The photonic crystal you have been given (see equipment (S1)) is very fragile. Insert the magnetic holder (4) into a post (2). Mount the photonic crystal holder (11) on the magnetic holder (4). Take the photonic crystal (S1) out of the Petri dish and mount it on the holder (11). Do not drop or poke the crystal. Damaging the crystal leads to disqualification from this round.\end{minipage}}{{\llap{$-$20}.00}}
+\emph{(No solution is required for this item.)}
+
+\qbox{B1}{Record the spectrum of the incident radiation. Place the photonic crystal in its holder in the light path of the system (Fig.~2). Record the spectrum of the transmitted radiation. Observe four deep transmission minima. Determine the wavelengths $\lambda$ at which the transmission minima are observed. Determine which values of $m$ they correspond to. Determine the corresponding values of $t$.}{1.6}
+To solve this part, a sufficient resolving power of the setup must be ensured. This can be achieved by moving the lenses a sufficiently large distance apart on the optical bench, which makes it possible to check the parallelism of the beam with high accuracy without reassembling the setup after each change of lamp and LEDs. In addition, a diaphragm must be made from the cardboard provided (cut a thin slit in it; a width of $2-3~\text{mm}$ is sufficient), which must then be attached to the lens with the diffraction grating; this greatly reduces the effect of the beam divergence caused by the inevitable imperfection of the alignment.
+
+We calibrate the spectrometer as described in Part \textbf{A}. We record the lamp spectrum with and without the photonic crystal, and then divide these graphs by each other. The result should look like the picture below (regular ``ripple'' of the spectrum between neighbouring dips indicates an alignment accuracy sufficient for the measurements).
+
+\phimg[375pt]{sfigs/s1.png}
+
+It follows from the Bragg--Snell law that the values of $m$ can be judged from the intercept of the dependence $\lambda^{-1}(l)$, where $l$ is the number of the transmission dip of the crystal. The transmission is found by the method described in the introduction to this part. The final answers are given in the table below.
+
+\ans{\begin{center}\begin{tabular}{|c|c|c|}\hline
+$\lambda,~\text{nm}$ & $m$ & $t$ \\ \hline
+$688$ & $7$ & $0.36$ \\ \hline
+$601$ & $8$ & $0.24$ \\ \hline
+$537$ & $9$ & $0.26$ \\ \hline
+$483$ & $10$ & $0.30$ \\ \hline
+\end{tabular}\end{center}}
+
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$m$ & $\lambda,~\text{nm}$ (wide range) & $\lambda,~\text{nm}$ (narrow range) & $t$ \\ \hline
+$7$ & $[658,718]$ & $[673,703]$ & $[0.20,0.64]$ \\ \hline
+$8$ & $[571,631]$ & $[586,616]$ & $[0.06,0.40]$ \\ \hline
+$9$ & $[507,567]$ & $[522,552]$ & $[0.07,0.42]$ \\ \hline
+$10$ & $[453,513]$ & $[468,498]$ & $[0.12,0.48]$ \\ \hline
+\end{tabular}\end{center}
+
+\qbox{B2}{Find one more transmission minimum of the photonic crystal. What $\lambda$, $m$ and $t$ correspond to it? Save the graph used in solving this question to the folder Plots.``Surname'' with the name ``B2''. The graph must show the minimum found and at least one more obtained earlier. \textbf{If the file is missing, the question will not be marked!}}{0.4}
+Having found the transmission minima of the photonic crystal with sufficiently high accuracy, one need not use the LEDs for calibration any more, which saves considerable time and effort. In questions \textbf{B2}--\textbf{B4} we will use a calibration based on the three (or two, as in \textbf{B4}) dips adjacent to the one studied. For the minimum lying in the UV range we obtain the graph shown below. The parameters of the minimum are found in the same way.
+
+\phimg[375pt]{sfigs/s2.png}
+
+\ans{\[m=11,\quad\lambda=441~\text{nm},\quad t=0.86.\]}
+
+\qbox{B3}{Find the sixth minimum. Describe how you do it. What $\lambda$, $m$ and $t$ correspond to it? Save the graph used in solving this question to the folder Plots\_``Surname'' with the name ``B3''. The graph must show the minimum found and at least one more obtained earlier. \textbf{If the file is missing, the question will not be marked.}}{0.5}
+We proceed as in the previous question. For the nearest minimum in the IR we obtain the graph below. The parameters of the minimum are found in the same way.
+
+\phimg[375pt]{sfigs/s3.png}
+
+\ans{\[m=6,\quad\lambda=801~\text{nm},\quad t=0.39\]}
+
+\qbox{B4}{Find the seventh minimum. Describe how you do it. Find the corresponding $\lambda$ and $m$. Find the transmission coefficient $t$. Save the graph used in solving this question to the folder Plots\_``Surname'' with the name ``B4''. The graph must show the minimum found and at least one more obtained earlier. \textbf{If the file is missing, the question will not be marked.}}{1.0}
+We proceed as in the previous questions. For the next minimum in the IR we obtain the graph below. The parameters of the minimum are found in the same way.
+
+\phimg[375pt]{sfigs/s4.png}
+
+\ans{\[m=5,\quad\lambda=961~\text{nm},\quad t=0.52\]}
+
+\qbox{B5}{Using the Bragg--Snell law, find the quantity $Dn$ for the photonic crystal you have been given.}{0.5}
+It follows from the Bragg--Snell law that the dependence $\lambda^{-1}(m)$ is linear with slope $\frac1{2Dn}$. This slope can be found from the experimental data using a graph or the least-squares method. The data are given in the table below.
+
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+$m$ & $\lambda,~\text{nm}$ & $\lambda^{-1},~10^6~\text{m}^{-1}$ \\ \hline
+$5$ & 961 & 1.04 \\ \hline
+$6$ & 801 & 1.25 \\ \hline
+$7$ & 688 & 1.45 \\ \hline
+$8$ & 601 & 1.66 \\ \hline
+$9$ & 537 & 1.86 \\ \hline
+$10$ & 483 & 2.07 \\ \hline
+$11$ & 441 & 2.27 \\ \hline
+\end{tabular}\end{center}
+
+From them we find $\frac{\mathrm d\lambda^{-1}}{\mathrm dm}=2.05\cdot10^5~\text{m}^{-1}$, whence $Dn=\frac1{2\frac{\mathrm d\lambda^{-1}}{\mathrm dm}}=2.44~\mu\text{m}.$
+
+\ans{\[Dn=2.44\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Band-pass optical filter (or how badly IPhO-05 lies)}
+\qbox{C1}{Fill a spectrometric cuvette with aniline orange solution (about 3~ml). Record the dependence of the transmission coefficient of aniline orange $t_a(\lambda)$. Plot the graph on the spectroscopic template $\langle\rangle$ in the answer sheet. The wavelength and transmission scales have been drawn for you. State what kind of filter aniline orange is: short-wave (transmits short waves) or long-wave (transmits long waves).}{0.5}
+Since aniline orange is orange in colour, one may suppose that it transmits the red (long-wave) part of the spectrum. This is confirmed by the experimental data.
+
+\phimg[340pt]{sfigs/s5.png}
+
+\qbox{C2}{Fill a spectrometric cuvette with copper sulfate solution (about 3~ml). Record the dependence of the transmission coefficient of copper sulfate $t_{Cu}(\lambda)$. Plot the graph on the same spectroscopic template $\langle\rangle$ in the answer sheet. The wavelength and transmission scales have been drawn for you. State what kind of filter the copper sulfate solution is: short-wave (transmits short waves) or long-wave (transmits long waves).}{0.5}
+Since copper sulfate is blue in colour, one may suppose that it transmits the blue (short-wave) part of the spectrum. This is confirmed by the experimental data.
+
+\qbox{C3}{Fill a spectrometric cuvette with a mixture of the aniline orange and copper sulfate solutions in the ratio 1:1 (i.e.\ 1.5~ml of each). Record the dependence of the transmission coefficient of the mixture $t_f(\lambda)$. Plot the graph on the spectroscopic template ``SpC3'' in the answer sheet. The wavelength and transmission scales have been drawn for you. Save the graph used in solving this question to the folder Plots\_``Surname'' with the name ``C3''. \textbf{If the file is missing, the question will not be marked!}}{0.5}
+\phimg[340pt]{sfigs/s6.png}
+
+\qbox{C4}{Find theoretically how $t_a$, $t_{Cu}$ and $t_f$ are related.}{1.0}
+When the solutions of aniline orange and copper sulfate are mixed, their concentrations are halved compared with the initial ones:
+\[n_{af}=n_a/2, \quad n_{Cuf}=n_{Cu}/2.\]
+
+If two different types of molecules are present in the solution, only what would have passed through both substances is transmitted. Therefore the transmission coefficients are multiplied for each wavelength.
+
+From this we obtain the answer:
+\[t_f = t_{af} t_{Cuf} = e^{-n_a \varepsilon b/2} e^{-n_{Cu} \varepsilon b/2}  = \sqrt{t_{a} t_{Cu}}.\]
+
+\qbox{C5}{Calculate the values of $t_f^\text{theor}(\lambda)$ using the formula you proposed in question C4. Plot the graph of $t_f^\text{theor}(\lambda)$ on the same spectroscopic template $\langle\rangle$ in the answer sheet. Draw a conclusion about the validity of your formula from question C4. Draw a conclusion: is it possible to obtain a band-pass filter using a short-wave and a long-wave filter?}{1.5}
+The formula obtained holds quite well.
+
+Using a short-wave and a long-wave filter, a band-pass filter can be obtained.
+
+The copper sulfate solution was mixed from dry powder for household use. The concentration is unknown; the solution was mixed by eye until the desired effect was achieved.
+
+The aniline orange solution was mixed from a 1\% stock solution. It was diluted about 50 times, 3~ml per 150~ml of final volume.
+
+\Needspace{10\baselineskip}
+\parthead{Part D. What colour is brilliant green? (or an old chestnut from Kvant)}
+\qbox{D1}{Take test tube $Z$ (see equipment S4, the test tube wrapped in film) containing a solution of tetraethyl-4,4-diaminotriphenylmethane oxalate. Depending on the tilt, a liquid layer of different thickness can be created. Take the lamp out of its stand (carefully! the lamp is hot!) and lay it horizontally on the bench. Look at the lit lamp through a liquid layer of maximum thickness. State the colour you observe. Look at the lit lamp through a thin liquid layer. State the colour. How does the colour change with thickness?}{0.5}
+Tetraethyl-4,4-diaminotriphenylmethane oxalate, also known as brilliant green, is used in everyday life as a 1\% alcohol solution for external use as an antiseptic.
+
+If one looks through a thick layer of brilliant green, the lamp light is red; if through a thin one, blue-green. Accordingly, as the thickness of the solution increases, the colour changes from blue-green to red.
+
+\qbox{D2}{Using the dilute solution of brilliant green (see equipment S3), record the transmission spectra of brilliant green as a function of the thickness of the liquid layer. The concentration of the dilute solution is 10~mg/l, which is 1000 times less than in test tube $Z$. Plot these transmission spectra on one graph. Save the graphs used in solving this question to the folder Plots\_``Surname'' with the names ``D3\_N'', where N is the thickness of the liquid layer in millimetres. \textbf{If the files are missing, the question will not be marked!}}{2.0}
+We place 7 cuvettes in front of the first lens, right in front of the lamp. To obtain data specifically for the transmission of brilliant green, we take the following measures.
+
+First, we place all 7 cuvettes at once, so that the background data take into account the absorption of the cuvette material.
+
+Second, we fill them with water, so that the background is measured for the system with water; then the only difference will be the appearance of brilliant green, which is what we need.
+
+Third, after the cuvettes, on the first lens, we make a diaphragm such that only light that has passed through the cuvettes reaches the detector.
+
+We measure the intensity level $I_0(\lambda)$ for this system. In the course of the experiment the intensity level will only decrease. Therefore the sensitivity must be set so that the signal level is close to saturation. Note that at a high sensitivity the recorded level of external stray light with the lamp off also increases. To remove this level, one can use the box with which the whole setup can be covered.
+
+After measuring the background level, we replace the water in the cuvettes by the brilliant green solution one by one and measure the intensity level $I_x(\lambda)$, where $x=\{1,\ldots,7\}$ is the number of cuvettes with brilliant green.
+
+We find the transmission coefficient by dividing one by the other for each $x$:
+\[t(\lambda) = \frac{I_x(\lambda)}{I_0(\lambda)}.\]
+
+\phimg[375pt]{sfigs/s7.png}
+
+\qbox{D3}{For two wavelengths ($\lambda_1=480~\text{nm}$ and $\lambda_2=790~\text{nm}$) write in the table the dependence of the transmission coefficient on the path travelled by the light. Determine the extinction coefficients $\varepsilon_1$ and $\varepsilon_2$ for these two wavelengths.}{2.0}
+We enter the transmission data for the specified wavelengths in the table. We plot the graph in the coordinates $\ln(t)$ versus $b$. The slope and the extinction coefficient are related by the formula
+\[\frac{d \ln(t)}{db} = - \varepsilon n.\]
+
+We obtain the following values of the extinction coefficients:
+
+$\varepsilon_1 = 9~\text{ml}^2/\text{mg}$
+
+$\varepsilon_2 = 5~\text{ml}^2/\text{mg}$
+
+\qbox{D4}{Explain the effect you observed in question D1.}{0.5}
+The extinction coefficient for green is larger than for red. When the layer of brilliant green is thick, the fraction of green light transmitted is small compared with red, so the solution looks red. When the layer is thin, both red and green are largely transmitted; however, the sensitivity of the eye is high in the green, while the red is transmitted only at the very end of the visible range. This explanation is sufficient to get the points for this question.
+
+A more detailed explanation is given in the book ``Experiments in the home laboratory. Kvant Library, Issue 4'', executive editor Academician I.~K.~Kikoin, Moscow: Nauka, 1981: \url{http://physiclib.ru/books/item/f00/s00/z0000060/st026.shtml}
+
+A 1\% alcohol solution of brilliant green was purchased (\url{https://www.rlsnet.ru/mnn_index_id_3463.htm}). For the problem a 1000-fold dilution was used. It is important to prepare the solution just before the round, since an aqueous solution is known to decompose under light.
+
+\Needspace{10\baselineskip}
+\parthead{Part E. pH indicator (and this one we will give to the IJSO people later)}
+\qbox{E1}{Record the transmission spectra for 8 pH values of the solutions. Plot all these spectra on one spectroscopic template $\langle\rangle$.}{1.6}
+\phimg[375pt]{sfigs/s8.png}
+
+\qbox{E2}{State the wavelength $\lambda_{ch}$ in the visible range at which thymol blue is most sensitive to pH. State the wavelength $\lambda_{iso}$ in the visible range at which thymol blue is least sensitive to pH.}{0.6}
+$\lambda_{ch} = 585~\text{nm}$
+
+$\lambda_{iso} = 460~\text{nm}$
+
+\qbox{E3}{For the wavelength at which thymol blue is most sensitive to pH, plot the graph of the extinction coefficient versus pH. Express the extinction coefficient in arbitrary units.}{2.0}
+\phimg[375pt]{sfigs/s9.png}
+
+It is known from the statement that in the infrared range the transmission does not depend on pH. Therefore one can normalize to the transmission values in this range. Then the value of the extinction coefficient in arbitrary units can be calculated as
+\[\varepsilon = - \ln t\]
+
+\phimg[375pt]{sfigs/s10.png}
+
+\qbox{E4}{Propose a way of determining spectrally the pH value of a solution to which some amount of thymol blue has been added. What minimal set of data might be needed?}{0.8}
+To determine the pH of a solution with an unknown concentration of thymol blue, the intensities must be measured at two wavelengths: the isosbestic point $\lambda_{iso}$, and one more wavelength at which there are changes (best of all at $\lambda_{ch}$).
+
+From the ratio of the transmission coefficients $t(\lambda_{ch})/t(\lambda_{iso})$ the pH value can be determined unambiguously.
+
+The solutions were obtained as follows. 1~M citric acid (\url{https://en.wikipedia.org/wiki/Citric_acid}) was added to 1~M Tris (\url{https://en.wikipedia.org/wiki/Tris}) until the required pH value in the range 8.0--10.4 was obtained. The stock solutions have pH of about 11 and 3, so little acid and a lot of base are needed. The stocks were then diluted with water 30 times, i.e.\ to a concentration of 33~mM. Solutions at this concentration were given to the participants.
+
+Thymol blue was mixed as follows. Per 50~ml:
+
+50~mg of dry thymol blue
+
+10~ml of alcohol (distilled medical 96\% alcohol)
+
+430~$\mu$l of 0.5~M NaOH
+
+water up to 50~ml
+
+This stock solution was then given to the participants in an amount of 1~ml.
+
+\end{document}

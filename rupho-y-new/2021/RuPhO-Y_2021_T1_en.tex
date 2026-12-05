@@ -1,0 +1,190 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Relativistic Motion in a Gravitational Field}
+\end{center}
+\vspace{4pt}
+
+\noindent In this problem we consider the motion of a particle in a gravitational field taking relativistic corrections into account. In general, describing relativistic effects in gravity requires general relativity (GR). However, if the gravitational field is spherically symmetric, the problem can be solved using only conservation laws.
+
+In all parts of the problem we consider the motion of a light body of mass $m$ in the gravitational field of a much more massive body of mass $M$ -- a star, which we consider to be at rest. The star is characterized by its gravitational radius $r_g = 2GM/c^2$. At distances $r \gg r_g$ the gravitational field is described by Newton's theory; at smaller distances relativistic corrections must be taken into account.
+
+The position of the particle at some moment of time $t$ is given by three spherical coordinates $r$, $\theta$, $\varphi$. Without loss of generality, we assume that the motion takes place in the equatorial plane $\theta = \pi/2$. The time $t$ is measured by the clock of an observer located at a large distance from the star.
+
+Because of GR effects, the values of distance and time measured by stationary observers near the star differ from the standard ones.
+
+The distance between two nearby points (taking into account $\theta = \pi/2 = \text{const}$) is
+\[dl^2 = \frac{1}{1-r_g/r} dr^2 + r^2  d\varphi^2.\]
+
+The time interval measured by the clock of an observer at the point with coordinate $r$ is
+\[dT^2 = \left(1- \frac{r_g}{r}\right) dt^2.\]
+
+The proper time of the particle is defined by the standard expression $d\tau^2 = dT^2 - dl^2/c^2$. It equals the reading of the clock of the particle moving in the gravitational field.
+
+The laws of conservation of energy and angular momentum have the form
+\[E = mc^2 \left(1- \frac{r_g}{r}\right) \frac{dt}{d\tau} = \text{const};\]
+\[L = m r^2 \frac{d\varphi}{d\tau} = \text{const}.\]
+
+Here the derivatives are taken with respect to the proper time of the particle.
+
+All the expressions here apply only for $r>r_g$. The radius of normal stars is larger than $r_g$. If matter is compressed to a size smaller than the gravitational radius corresponding to its mass, a black hole forms. Any body that reaches $r= r_g$ inevitably falls into the black hole.
+
+\parthead{Part A. Warm-up}
+
+\noindent Consider the non-relativistic motion of a body of mass $m$ in the gravitational field of a star of mass $M \gg m$. The motion takes place in a plane; the position of the body is given by the polar coordinates $r$, $\varphi$, and the star is at the origin. In this part, relativistic effects must not be taken into account!
+
+\qbox{A1}{Express the energy of the body $E$ in terms of $r$, the radial velocity $v_r=dr/dt$, the angular momentum $L$ and the parameters of the system ($G$, $M$, $m$).}{0.5}
+
+\qbox{A2}{Introduce the variable $w = 1/r$. Express the radial velocity $v_r$ in terms of the derivative of this variable with respect to the angle, $dw/ d\varphi$, and also $L$, $m$, $w$, and substitute this expression into the energy conservation law.}{0.5}
+
+\qbox{A3}{By differentiating the energy conservation law with respect to $\varphi$, obtain a second-order equation for $w(\varphi)$. Derive from it that
+\[r(\varphi) = \frac{p}{1-e \cos(\varphi - \varphi_0)}\]
+for some constants $p$, $e$, $\varphi_0$.}{0.5}
+
+\parthead{Part B. Derivation of the equations of motion}
+
+\noindent From this part on we deal with the relativistic problem. The formulas for the energy and angular momentum from the introduction must be used.
+
+\qbox{B1}{Using the relation between the proper time of the particle $d \tau$ and the change of its coordinates, obtain an equation relating the squares of the derivatives $dr/d\tau$, $dt/d\tau$, $d\varphi/d\tau$.}{0.5}
+
+\qbox{B2}{Using the laws of conservation of energy and angular momentum, and also the relation found in the previous question, obtain an expression of the form
+\[\left(\frac{dr}{d\tau}\right)^2 = \frac{E^2}{m^2 c^2} - c^2 V(r).\]
+Here $V(r)$ is some effective potential, which may contain $L$, $r_g$ and fundamental constants.}{0.5}
+
+\qbox{B3}{Show that in the non-relativistic case, i.e.\ for $r \gg r_g$ and $v \ll c$, the relation from the previous question turns into the standard energy conservation law for motion in a central potential.}{1.0}
+
+\qbox{B4}{Introduce the dimensionless variable $u = r_g/ r$ and the dimensionless angular momentum $l = L/ m c r_g$. Using the definition of angular momentum, express $dr/d\tau$ in terms of $d u/d \varphi$, and also $l$, $m$, $r$, $r_g$. Substitute the resulting expression into the result of B2. You should obtain an equation containing $u'^2$, $u$ and the integrals of motion ($l$, $E$).}{0.5}
+
+\qbox{B5}{By differentiating the result of B4 with respect to $\varphi$, obtain a second-order equation for $u(\varphi)$. It is analogous to the equation from A3 and contains relativistic corrections to the shape of the orbit.}{0.5}
+
+\parthead{Part C. Precession of the orbit}
+
+\qbox{C1}{Let the body move with angular momentum $l$ along a circular orbit. Find the possible values of the orbit radius $a$. Express the answer in terms of $r_g$ and $l$.}{0.8}
+
+Suppose that the motion of the particle is non-relativistic, i.e.\ it is at a distance $r \gg r_g$ from the star. The shape of the orbit is close to circular. GR effects cause the position of the perihelion (the point of the orbit closest to the star) to change slowly with time. Let $u = u_0 + \delta u$, where $u_0 = r_g/a \ll 1$ ($a$ is the radius of the circular orbit), and $\delta u (\varphi) \ll u_0$ is a small deviation from the circular orbit.
+
+\qbox{C2}{Using the equation from B5, obtain a linear equation for the deviation of the orbit from a circular one and find the angular distance $\Delta \varphi$ between two neighbouring maxima of $u(\varphi)$. Through what angle $\delta \varphi$ does the position of the perihelion shift in one period? Express the answer in terms of $G$, $M$, $c$, $a$.}{1.0}
+
+\qbox{C3}{Through what angle does the perihelion of Mercury shift in one century? The orbit of Mercury can be considered circular, its radius $a = 57.9 \cdot 10^9~\text{m}$, the period of revolution of Mercury around the Sun $T = 88$ days, the mass of the Sun $M = 1.99\cdot 10^{30}~\text{kg}$, the gravitational constant $G = 6.67\cdot 10^{-11}~\text{m}^3/(\text{kg} \cdot \text{s}^2)$, the speed of light $c = 2.998\cdot 10^8~\text{m/s}$.}{0.5}
+
+\qbox{C4}{Find the minimum radius of a stable circular orbit for a particle moving in the field of a black hole. Express the answer in terms of $r_g$.}{1.0}
+
+\newpage
+\parthead{Part D. Deflection of light}
+
+\noindent Now let an ultrarelativistic particle, whose energy is much greater than its rest energy, $E \gg mc^2$, fly past the star. If the gravitational field were not taken into account, the particle would move in a straight line and would pass at a minimum distance $b \gg r_g$ from the star. Then its angular momentum is $L = p b \approx E b/ c$, and hence $l  \approx Eb/ mc^2 r_g \gg 1$.
+
+\qbox{D1}{Write down the equation describing the shape of the trajectory $u(\varphi)$ of the ultrarelativistic particle, taking into account the condition $l \gg 1$. Use the result of B5.}{0.2}
+
+If the particle passes far enough from the star, the quantity $u(\varphi)$ is small all the time. Therefore the nonlinear terms in the resulting equation can be treated as a small correction. So we first solve the linear equation and then study the deviation caused by the nonlinearity.
+
+\qbox{D2}{Neglect the terms nonlinear in $u(\varphi)$ in the equation from D1. Find the solution $u = u_0(\varphi)$ that describes a particle passing at the minimum distance $b$ from the star, the minimum corresponding to the angle $\varphi = 0$.}{0.4}
+
+\qbox{D3}{Treating the nonlinear term in D1 as a small correction, replace $u(\varphi)$ in it by $u_0(\varphi)$. Obtain in this way the correction $u_1(\varphi)$ to the solution from D1. Thus the approximate solution of the nonlinear equation has the form $u(\varphi) =u_0(\varphi)+u_1(\varphi)$.}{0.6}
+
+\qbox{D4}{The particle goes off to infinity when $u(\varphi) =0$. Using the approximate solution from the previous question, find the angle of deflection of the particle from rectilinear propagation. Express the answer in terms of $G$, $M$, $c$, $b$.}{1.0}
+
+\end{document}

@@ -1,0 +1,497 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Spherical Aberrations}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Direct construction of aberrations (0.75 points)}
+\qbox{A1}{Construct accurately the path of rays in the plano-convex lenses and in the plano-concave lens. The radii of curvature of the surfaces are $R=5~\text{cm}$, the refractive index of the glass is $n=1.5$. Indicate the point $F'$ of convergence (divergence) of a parallel paraxial beam.}{0.45}
+Note that the radius of the lens is 4 cm, the thickness of the lens is 2 cm, and the incident rays are drawn every centimetre from the optical axis of the lens.
+
+For the plano-convex (first) and plano-concave (third) lenses, refraction occurs at only one surface. We mark the position of the focus for the first and third lenses using the thin-lens formula:
+
+\[F = \frac{R}{n-1} = 10~\text{cm}.\]
+
+This distance is measured from the curved surface.
+
+For the convex-plano (second) lens, refraction occurs at both surfaces. To find the position of the focus, we take into account that such a lens is thick. After the first refraction the rays inside the glass would converge at a distance $\frac{n}{n-1}R=15~\text{cm}$ from the curved surface, i.e.\ at a distance of 13 cm from the flat surface. On refraction at the flat surface the image becomes $n$ times closer, i.e.\ at a distance of 8.67 cm. In total, we obtain the focus at a distance of 10.67 cm from the curved surface.
+
+To construct the refraction of the rays, we use a protractor, a ruler and Snell's law:
+
+$n_1 \sin \alpha = n_2 \sin \beta,$
+
+where $\alpha$ is the angle of incidence, $\beta$ the angle of refraction, and $n_1$ and $n_2$ the refractive indices of the media on either side of the boundary.
+
+\ans{%IMG
+\phimg[255pt]{sfigs/img1.png}}
+
+\ans{%IMG
+\phimg[255pt]{sfigs/img2.png}}
+
+\ans{%IMG
+\phimg[255pt]{sfigs/img3.png}}
+
+\qbox{A2}{Measure the maximum spherical aberration $\delta s'$ for all the constructions. Write down the results (in mm) on the answer sheet.}{0.3}
+From the constructions we measure the maximum aberration. For the convex-plano lens the effect of aberrations turns out to be smaller. Below are the results, accurate to tenths of a mm, obtained by calculation.
+
+\ans{Plano-convex $\delta s'_{\max}= - 51.8~\text{mm}$
+
+Convex-plano $\delta s'_{\max}= - 11.5~\text{mm}$
+
+Plano-concave $\delta s'_{\max}= - 51.8~\text{mm}$}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Calculating aberrations ``head-on'' (3.75 points)}
+\qbox{B1}{What is the focal length $f'$ of a thin plano-convex lens?}{0.25}
+For a thin lens
+
+\[\frac{1}{f'} = (n-1) \left(\frac{1}{R_1}+\frac{1}{R_2} \right),\]
+
+in our case $R_1 = \infty$, $R_2 = R$. Hence we obtain the answer.
+
+\ans{$f'=\cfrac{R}{n-1}$}
+
+\qbox{B2}{For this lens, find the dependence of the longitudinal spherical aberration $\delta s'$ on the half-width of the beam $h$. Express the answer in terms of $R$, $n$ and $h$. Write down an approximate expression for $\delta s'(h)$, expanding the answer in a Taylor series in powers of $h$ up to $h^2$.\newline
+Draw a schematic graph of the dependence obtained.}{1.5}
+According to the geometry (Fig. B2) and Snell's law:
+
+\[n \sin \alpha = \sin (\alpha+\beta).\]
+
+Let us express the angles in terms of the segments and the refractive index:
+
+\[\alpha = \arcsin \frac{h}{R}, \quad \alpha+\beta = \arcsin \frac{nh}{R}.\]
+
+The distance $l$ along the optical axis from the point of refraction to the point of intersection with the optical axis:
+
+\[l = h \, \cot \beta = h \, \cot \left( \mathrm{arcsin} \left(\frac{n h}{R} \right)- \mathrm{arcsin} \left(\frac{h}{R} \right) \right).\]
+
+Refraction occurs at a point displaced by
+
+\[\delta x = R-\sqrt{R^2-h^2}.\]
+
+Let us express $\delta s'$:
+
+\[\delta s' = l -\delta x -f'.\]
+
+Substituting $l$ and $\delta x$ found above and $f'$ from B1, we obtain the answer.
+
+%IMG
+\phimg[375pt]{sfigs/img4.png}
+
+\ans{Answer for $\delta s'$
+
+\[\delta s'=\cfrac{\sqrt{R^2-n^2h^2}\sqrt{R^2-h^2}+nh^2}{n\sqrt{R^2-h^2}-\sqrt{R^2-n^2h^2}}-\cfrac{nR}{n-1}+\sqrt{R^2-h^2}\]
+
+or
+
+\[\delta s'=\frac{n \sqrt{R^2-h^2 n^2}+\sqrt{R^2-h^2}}{n^2-1}-\cfrac{nR}{n-1}+\sqrt{R^2-h^2}\]
+
+or
+
+\[h \cot \left( \mathrm{arcsin} \left(\frac{n h}{R} \right)- \mathrm{arcsin} \left(\frac{h}{R} \right) \right)-\cfrac{nR}{n-1}+\sqrt{R^2-h^2}.\]}
+
+\ans{Expansion: $\delta s' = -\frac{h^2 n^2}{2R(n-1)}$}
+
+\ans{%IMG
+\phimg[375pt]{sfigs/img5.png}}
+
+\qbox{B3}{Find the transverse spherical aberration $\delta g'$. Express the answer in terms of $\delta s'$, $f'$ and $h$.}{0.5}
+From the similarity of triangles (Fig. B2) we obtain
+
+\[\frac{h}{l}=\frac{\delta g'}{|\delta s '|}.\]
+
+Considering the aberrations small $(l=f')$, we express the answer.
+
+\ans{From the similarity of triangles:
+
+\[\delta g'=|\delta s'|\,\cfrac{h}{f'}\]}
+
+\qbox{B4}{Divide the circle of confusion into rings of radii $0.2\delta g'$, $0.4\delta g'$, $0.6\delta g'$, $0.8\delta g'$.\newline
+From what fraction (in \%) of the cross-sectional area of the incident beam are the rays collected into the central circle (of radius $0.2\delta g'$)?\newline
+From what fraction (in \%) of the cross-sectional area of the incident beam are the rays collected into the subsequent rings (between $0.2\delta g'$ and $0.4\delta g'$, and so on, respectively)? What fraction of the area of the circle of confusion does each ring occupy? Collect all the calculations in a table on the answer sheet.\newline
+Draw a schematic graph of the dependence of the light intensity on the radial coordinate in the circle of confusion.}{1.5}
+We calculate the area fractions of each ring:
+
+\[0 \div 0.2\delta g' : \quad 0.2^2-0^2 = 0.04 = 4\%;\]
+
+\[0.2\delta g' \div 0.4\delta g' : \quad 0.4^2-0.2^2 = 0.12 = 12\%;\]
+
+\[0.4\delta g' \div 0.6\delta g' : \quad 0.6^2-0.4^2 = 0.20 = 20\%;\]
+
+\[0.6\delta g' \div 0.8\delta g' : \quad 0.8^2-0.6^2 = 0.28 = 28\%;\]
+
+\[0.8\delta g' \div 1.0\delta g' : \quad 1.0^2-0.8^2 = 0.36 = 36\%;\]
+
+From question B2 we obtain $|\delta s'| \sim h^2$. Taking question B3 into account, we obtain $\delta g' \sim h^3.$
+
+We calculate the area fractions of the rings in the incident beam:
+
+\[0 \div 0.2\delta g' : \quad 0.2^{2/3}-0^{2/3} = 0.34 = 34\%;\]
+
+\[0.2\delta g' \div 0.4\delta g' : \quad 0.4^{2/3}-0.2^{2/3} = 0.20 = 20\%;\]
+
+\[0.4\delta g' \div 0.6\delta g' : \quad 0.6^{2/3}-0.4^{2/3} = 0.17 = 17\%;\]
+
+\[0.6\delta g' \div 0.8\delta g' : \quad 0.8^{2/3}-0.6^{2/3} = 0.15 = 15\%;\]
+
+\[0.8\delta g' \div 1.0\delta g' : \quad 1.0^{2/3}-0.8^{2/3} = 0.14 = 14\%;\]
+
+Dividing the area fraction in the incident ring by the area fraction of the ring in the focal plane, we obtain a quantity proportional to the intensity. Qualitatively, the graph is $I\sim r^{-4/3}$.
+
+\ans{\begin{center}\begin{tabular}{|c|c|c|}\hline
+Ring & Beam fraction & Fraction of circle area \\ \hline
+0.0 -- 0.2 & 34\% & 4\% \\ \hline
+0.2 -- 0.4 & 20\% & 12\% \\ \hline
+0.4 -- 0.6 & 17\% & 20\% \\ \hline
+0.6 -- 0.8 & 15\% & 28\% \\ \hline
+0.8 -- 1.0 & 14\% & 36\% \\ \hline
+\end{tabular}\end{center}}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Theory of aberrations (1 point)}
+\qbox{C1}{Using the law of sines for the triangles $MSC$ and $MS'C$, and also Snell's law of refraction, obtain an invariant of the form $n\cdot f(r,s,p)=n'\cdot f(r,s',p')=\mathrm{inv}$.}{0.3}
+The law of sines for triangle $MSC$ (see Fig. 2 of the problem):
+
+\[\frac{\sin \theta}{p} = \frac{\sin \angle SMC}{r-s}.\]
+
+The law of sines for triangle $MS'C$:
+
+\[\frac{\sin \theta}{p'} = \frac{\sin \angle S'MC}{r-s'}.\]
+
+The law of refraction:
+
+\[n \sin \angle SMC = n' \sin \angle S'MC.\]
+
+Expressing $\sin \angle SMC$ and $\sin \angle S'MC$ from the law of sines and substituting into the law of refraction, we obtain the invariant
+
+\ans{$\cfrac{n(r-s)}{p}=\mathrm{inv}$}
+
+\qbox{C2}{Using the law of cosines in triangle $MSC$, change in the invariant from the quantity $p$ to the angle $\theta$.\newline
+Considering the angle $\theta$ small, expand the factors in the form of roots in a Taylor series up to the first term with a nonzero power of $\theta$.\newline
+Divide the approximate value obtained by ``$-r$'' and obtain the reduced value of the invariant.}{0.1}
+The law of cosines
+
+\[p^2 = r^2 + (r-s)^2 - 2 r (r-s) \cos \theta.\]
+
+Using the expansion of the cosine and completing the square
+
+\[p^2 = (r - (r-s))^2 + 2 r(r-s) \cdot \frac{ \theta^2 }{ 2}.\]
+
+Substituting into the invariant, we obtain:
+
+\[\cfrac{n(r-s)}{\sqrt{s^2+r(r-s)\theta^2}}=\cfrac{n(r-s)}{s} \left( 1 - \frac{r(r-s)}{2s^2} \right).\]
+
+Dividing by ``$-r$'', we obtain the answer.
+
+\ans{$\cfrac{n(r-s)}{\sqrt{s^2+r(r-s)\theta^2}}=\mathrm{inv}$
+
+$n\left(\cfrac{1}{r}-\cfrac{1}{s}\right)\left(1-\cfrac{r(r-s)\theta^2}{2s^2}\right)=\mathrm{inv}$}
+
+\qbox{C3}{Writing down the invariant from question \textbf{C2} for paraxial rays before and after refraction, show that the quantity $Q(s_0)$ is invariant.}{0.1}
+Set $\theta = 0$ in the invariant of question C2.
+
+\ans{$n\left(\cfrac{1}{r}-\cfrac{1}{s_0}\right)=n'\left(\cfrac{1}{r}-\cfrac{1}{s_0'}\right)=Q(s)=\mathrm{inv}$}
+
+\qbox{C4}{The left-hand side of the invariant obtained in \textbf{C2} is a function $f$ of $s$ and $\theta$. Find the value $f(s,\theta)-f(s_0,\theta)$. Consider $\delta s$ and $\theta$ to be small parameters.}{0.1}
+The invariant is a function of $s$ and of $\theta$:
+
+\[f(s,\theta) = n\left(\cfrac{1}{r}-\cfrac{1}{s}\right)\left(1-\cfrac{r(r-s)\theta^2}{2s^2}\right).\]
+
+We find the value of the difference, taking into account that $\theta$ is the same:
+
+\[f(s,\theta)-f(s_0,\theta) = \frac{\partial f}{\partial s}ds.\]
+
+Since $\theta$ is also small, 
+
+\[\frac{\partial f}{\partial s} = n \frac{1}{s^2}\]
+
+\ans{\[\frac{n \delta s}{s_0^2}\]}
+
+\qbox{C5}{Using the results of the previous questions and expressing the small angle $\theta$ in terms of the radius of curvature of the surface and the small height $h$, obtain the required relation:
+\[\frac{n'\delta s'}{s_0'^2}-\frac{n\delta s}{s_0^2}=-\frac{h^2}{2}Q^2(s_0)\left(\frac{1}{n's'_0}-\frac{1}{ns_0}\right).\]}{0.2}
+Let us express the angle $\theta$ in terms of $h$:
+
+\[\theta = \frac{h}{r}.\]
+
+Let us write the expression in terms of $Q(s)$:
+
+\[\cfrac{r(r-s)\theta^2}{2s^2}=\cfrac{(r-s)h^2}{2s^2 r}=n\left(\frac{1}{s}-\frac{1}{r} \right) \frac{h^2}{2ns}=Q(s) \frac{h^2}{2ns}.\]
+
+The following quantities are invariant:
+
+\[f(s, \theta) = f(s', \theta),\]
+
+\[f(s_0, \theta) + \frac{n \delta s_0}{s_0^2} = f(s'_0, \theta) + \frac{n' \delta s'}{{s'}_0^2},\]
+
+\[n\left(\cfrac{1}{r}-\cfrac{1}{s_0}\right)\left(1-\cfrac{r(r-s_0)\theta^2}{2s_0^2}\right) + \frac{n \delta s}{s_0^2} = n\left(\cfrac{1}{r}-\cfrac{1}{s'_0}\right)\left(1-\cfrac{r(r-s'_0)\theta^2}{2{s'}_0^2}\right) + \frac{n' \delta s'}{{s'}_0^2},\]
+
+\[Q(s_0) - \frac{h^2}{2ns_0}Q^2(s_0) + \frac{n \delta s}{s_0^2} = Q(s'_0) - \frac{h^2}{2n's'_0}Q^2(s'_0) + \frac{n' \delta s'}{{s'}_0^2}\]
+
+Using $Q(s_0)=Q(s'_0)$, we obtain the expression
+
+\[\cfrac{n'\delta s'}{s'^2_0}-\cfrac{n\delta s}{s^2_0}=-\cfrac{h^2}{2} Q^2(s_0)\left(\cfrac{1}{n's'_0}-\cfrac{1}{ns_0}\right).\]
+
+\ans{Q.E.D.}
+
+\qbox{C6}{Show that the aberrations of the object and of the image after the $k$-th refracting surface are related by
+\[n'_k\delta s'_k\alpha_k'^2-n_1\delta s_1\alpha_1^2=-\frac12\sum_{i=1}^{k}h_i^4Q_i^2(s)\left(\frac{1}{n'_is'_i}-\frac{1}{n_is_i}\right).\]
+In other words, to calculate the total aberration one must add up over all the surfaces the right-hand sides of the proved relation multiplied by $h_i^2$.}{0.2}
+Let us change from $s_i$ to angles on the left-hand side of the formula from C5:
+
+\[\alpha_i = \frac{h_i}{s_i}, \quad \alpha '=\frac{h_i}{s_i'}.\]
+
+As the ray passes between the refracting surfaces, the distance from the ray to the optical axis changes, but the angle of inclination is preserved: 
+
+\[\alpha_i'=\alpha_{i+1},\]
+
+\[n'_i = n_{i+1},\]
+
+\[\delta s'_i = \delta s_{i+1}.\]
+
+Adding up such expressions
+
+\[n_i'\, \delta s_i' \, \alpha_i'^2 - n_i\, \delta s_i\, \alpha_i^2=-\cfrac{h_i^4}{2} Q_i^2(s_i)\left(\cfrac{1}{n'_is'_i}-\cfrac{1}{n_i s_i}\right).\]
+
+only two terms remain on the left-hand side: one corresponds to the rays entering the optical system, the other to their exit from it. In this way aberrations can be calculated for complex systems.
+
+\ans{Q.E.D.}
+
+\Needspace{10\baselineskip}
+\parthead{Part D. Optimal converging lens (3.5 points)}
+\qbox{D1}{Find the spherical aberration $\delta s'_2$ of a thin converging lens for an incident parallel beam of light. Apply the result of question \textbf{C6} for two refracting surfaces and the thin-lens formula, leaving the dependence only on the radius of curvature of the first surface (onto which the original beam of light falls). Express the answer in terms of the refractive index $n$ and the reciprocal quantities $\rho=1/r$ and $\varphi=1/f'$.}{2.0}
+We use the sign convention as in Part C. Then
+
+\[s_1 = \infty, \quad s'_2 = -f.\]
+
+The position of the image after the first refraction:
+
+\[s'_1=s_2 = r \frac{n}{n-1}.\]
+
+The thin-lens formula allows us to find the radius of curvature $r_2$ of the second surface for a given focal length $f$ and radius of the first surface $r$:
+
+\[\frac{1}{f} = (n-1)\left( -\frac{1}{r} + \frac{1}{r_2} \right).\]
+
+Since the lens is thin, $h_1=h_2=h$.
+
+The left-hand side of the formula from C6:
+
+\[n_2'\, \delta s_2' \, \alpha_2'^2 - n_1\, \delta s_1\, \alpha_1^2 = \delta s_2' \, \left( \frac{h}{f} \right)^2.\]
+
+\[Q_1=\frac{1}{r} = \rho.\]
+
+\[Q_2 =  \frac{1}{r_2} - \frac{1}{-f} = \frac{n}{n-1}\varphi + \rho.\]
+
+Putting everything together:
+
+\[\delta s_2' = -\frac{h^2}{2 \varphi^2} \left( Q_1^2\frac{n-1}{n^2}\rho + Q_2^2 \left(-\varphi -\frac{n-1}{n^2}\rho \right) \right)\]
+
+we obtain the answer.
+
+\ans{$\delta s_2'=\cfrac{h^2}{2}\left[\cfrac{\rho^2}{\varphi}\cfrac{n+2}{n}+\rho\,\cfrac{2n+1}{n-1}+\varphi\,\cfrac{n^2}{(n-1)^2} \right]$}
+
+\qbox{D2}{Find the value $\rho^*$ at which the spherical aberration $\delta s'_2$ is minimal. Express the answer in terms of $n$ and $\varphi$.}{0.5}
+The expression in square brackets in D1 is a parabola in $\rho$ opening upwards. The minimum aberration (in magnitude) corresponds to the vertex. Hence we obtain the value of $\rho^*$.
+
+Note that this reasoning is valid only when the parabola does not cross the horizontal axis; if it does, zero aberration can in general be obtained. Suppose that it does. Then the discriminant must be non-negative:
+
+\[D=\frac{1-4 n}{(n-1)^2}\ge0,\]
+
+\[n\le1/4.\]
+
+But for a converging lens $n>1$, so in fact the parabola does not cross the horizontal axis under our conditions.
+
+\ans{$\rho^*=-\cfrac{\varphi}{2}\,\cfrac{2n+1}{n-1}\,\cfrac{n}{n+2}$}
+
+\qbox{D3}{Calculate the radii of curvature of the surfaces of the lens. Draw (qualitatively) your calculated lens on the answer sheet.}{0.5}
+\ans{$R_1=-5.83~\text{cm}$, $R_2=+35~\text{cm}$, i.e.\ the lens is biconvex, with the smaller radius of curvature facing the incident beam of light.}
+
+\ans{%IMG
+\phimg[375pt]{sfigs/img6.png}}
+
+\qbox{D4}{Draw schematically the graph of the dependence of the magnitude of the longitudinal spherical aberration $\delta s'_2$ for the lenses shown in Figure 4.}{0.5}
+%IMG
+\phimg[375pt]{sfigs/img7.png}
+
+\Needspace{10\baselineskip}
+\parthead{Part E. Correcting aberrations by defocusing (3 points)}
+\qbox{E1}{In which direction and by what distance must the observation plane be shifted from the focal plane so that the circle of confusion is of minimum size?}{1.5}
+We use the fact from Part B that the aberration is quadratic in the distance $h$ of the ray from the optical axis:
+
+\[\delta s = \frac{h^2}{\varepsilon}, \quad \delta s' = \frac{H^2}{\varepsilon},\]
+
+where $\varepsilon$ is some coefficient (with the dimension of length). Here $H$ is the radius of the lens (the farthest ray) and $h$ an arbitrary ray. Similarly, $\delta s'$ is the maximum aberration, and $\delta s$ the point where ray $h$ crosses the optical axis. Note that here $\delta s$ and $\delta s'$ are positive and are measured from the focus towards the lens.
+
+The distance $r$ from the axis to the point, at a distance $x$ from the focus, of the ray that before refraction travels at a distance $h$ from the axis can be found from similarity (Fig. E1):
+
+\[\frac{r}{x-\delta s} = \frac{h}{f}.\]
+
+Thus $r$ is a function of the observation plane $x$ and the ray $h$:
+
+\[r(x, h) =\frac{1}{f}\left (xh - \frac{h^3}{\varepsilon}\right).\]
+
+We find for which $h$, at some fixed $x$, there is a maximum:
+
+\[h_1 = \sqrt{\frac{\varepsilon}{3}}x^{1/2}.\]
+
+The maximum radius of the beam as a function of the observation plane is
+
+\[r_{\mathrm{max}}(x) = \frac{2 \varepsilon^{1/2} x^{3/2}}{3^{3/2}f}.\]
+
+This is an envelope obtained by looking at the rays that do not cross the optical axis. The closer to the focus, the smaller the circle these rays give. However, there are also rays that cross the optical axis and increase the size of the circle as one approaches the focus.
+
+The dependence of the distance from the axis for the opposite marginal ray on the coordinate is
+
+\[y(x) = \frac{H}{f}(\delta s' - x).\]
+
+The minimum circle is where these effects are equal, $r_{\mathrm{max}}(x) = y(x)$:
+
+\[\frac{2 \varepsilon^{1/2} x^{3/2}}{3^{3/2}f} = \frac{H}{f}(\delta s' - x),\]
+
+\[\frac{2  }{3^{3/2}} \left( \frac{x}{\delta s'} \right)^{3/2} = \left(1 - \frac{x}{\delta s'} \right).\]
+
+Solving this equation, we obtain the answer
+
+\[x = \frac{3}{4} \delta s'.\]
+
+%IMG
+\phimg[375pt]{sfigs/img8.png}
+
+\ans{Towards the lens, by the distance $\cfrac{3}{4}|\delta s'|$.}
+
+\qbox{E2}{Draw a schematic graph of the dependence of the light intensity on the radial coordinate in the minimum circle of confusion. For this, perform steps analogous to question \textbf{B4}.}{1.5}
+First let us answer the question: how is the radius of a circle ($r$) in the plane of E1 related to the radius of a circle ($h$) in the beam incident on the lens?
+
+From the previous question it turns out that they are related as follows:
+
+\[r = h |3-4h^2|,\]
+
+here $r$ is normalised to the maximum radius of the spot $ \left( \frac{1}{4} \frac{\delta s' H}{f} \right)$ in the plane under consideration, and $h$ to the beam radius $H$.
+
+In general, one radius in the observation plane corresponds to as many as three radii in the incident beam. The area fraction of the circle turns out to be the same as before. To find the beam fraction, one must add the area fractions of three rings, i.e.\ quantities of the form $h_2^2-h_1^2$. To find $h_1$ and $h_2$ for each ring, one must solve a cubic equation.
+
+{\small\begin{center}\begin{tabular}{|ccc|cc|cc|cc|cc|}\hline
+\multicolumn{3}{|c|}{observation plane} & \multicolumn{2}{c|}{first ring} & \multicolumn{2}{c|}{second ring} & \multicolumn{2}{c|}{third ring} & & \\
+$r_2$ & $r_1$ & $r_2^2-r_1^2$ & $h_2$ & $h_1$ & $h_2$ & $h_1$ & $h_2$ & $h_1$ & beam fraction & intensity \\ \hline
+1 & 0.8 & 0.36 & 0.5 & 0.3042 & 0.6729 & 0.5 & 1 & 0.9771 & 0.40553236 & 1.12647878 \\
+0.8 & 0.6 & 0.28 & 0.3042 & 0.2129 & 0.7397 & 0.6729 & 0.9771 & 0.9526 & 0.18885056 & 0.67446629 \\
+0.6 & 0.4 & 0.2 & 0.2129 & 0.1367 & 0.7895 & 0.7397 & 0.9526 & 0.9262 & 0.152394 & 0.76197 \\
+0.4 & 0.2 & 0.12 & 0.1367 & 0.0671 & 0.8305 & 0.7895 & 0.9262 & 0.8976 & 0.13276516 & 1.10637633 \\
+0.2 & 0 & 0.04 & 0.0671 & 0 & 0.8660 & 0.8305 & 0.8976 & 0.8660 & 0.12045792 & 3.011448 \\ \hline
+\end{tabular}\end{center}}
+
+\ans{\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+Ring & Beam fraction & Fraction of circle area & ~Intensity \\ \hline
+0.0 -- 0.2 & 12\% & 4\% & 3.01 \\ \hline
+0.2 -- 0.4 & 13\% & 12\% & 1.11 \\ \hline
+0.4 -- 0.6 & 15\% & 20\% & 0.76 \\ \hline
+0.6 -- 0.8 & 19\% & 28\% & 0.67 \\ \hline
+0.8 -- 1.0 & 41\% & 36\% & 1.13 \\ \hline
+\end{tabular}\end{center}}
+
+\end{document}

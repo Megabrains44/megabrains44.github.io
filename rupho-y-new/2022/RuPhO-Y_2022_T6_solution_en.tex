@@ -1,0 +1,317 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Holography}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Diffraction (4 points)}
+\qbox{A1}{Let a plane wave of amplitude $E_0$ propagate in the $xz$ plane at an angle $\theta$ to the $z$ axis.\newline
+Write down the expression for the complex amplitude $f(\vec{r})$.}{0.2}
+\ans{\[f(\vec{r}) = E_0 e^{i k z \cos \theta + i k x \sin \theta}\]}
+
+\qbox{A2}{Let the complex amplitude in the plane $z = 0$ have the form $f = E_0 e^{i u x}$. Find the expression for the complex amplitude in a plane with an arbitrary coordinate $z$.\newline
+The answer must contain the wave number $k$ of the wave.\newline
+Obtain an approximate expression for the case $u \ll k$.\newline
+Look for the solution in the form of a plane wave propagating at an acute angle to the $z$ axis.}{0.5}
+Since the wave is known to be plane, the projection of its wave vector on the $x$ axis can be determined: $k_x  = u$. Taking into account the direction of propagation, $k_z = \sqrt{k^2 - u^2} \approx k - \frac{u^2}{2k}$. Thus the wave propagates at an angle $\arcsin \frac{u}{k}$ to the $z$ axis. The formulas apply under the condition $u \ll k$.
+
+\ans{\[f(\vec{r}) = E_0 e^{i \sqrt{k^2 -u^2} z + i u x } \approx E_0 e^{i k z  - i \frac{u^2}{2 k}z + i u x}\]}
+
+\qbox{A3}{Let a diffraction grating be located in the plane $z = 0$, its (amplitude) transmission coefficient having the form
+\[\tau (x) = \alpha + \beta \cos u x.\]
+A plane electromagnetic wave with wave number $k$ and amplitude $E_0$ is incident normally on the grating.\newline
+Find the expression for the complex amplitude of the wave in a plane with $z>0$.\newline
+Use the result of the previous question and the superposition principle.}{0.7}
+The amplitude of the wave in the plane $z = 0$ immediately after passing the diffraction grating is 
+
+\[f = E_0 (\alpha + \beta \cos ux) = E_0 \alpha + \frac{E_0 \beta}{2} \left( e^{i u x} + e^{-i ux}\right).\]
+
+We obtain 3 terms, each of which is similar to the one considered in the previous question. Hence, by the superposition principle, 3 plane waves propagate behind the grating, and the complex amplitude has the form
+
+\ans{\[f = \alpha E_0 e^{i k z} + \frac{\beta E_0}{2}  e^{i \sqrt{k^2 -u^2} z + i u x } + \frac{\beta E_0}{2}  e^{i \sqrt{k^2 -u^2} z - i u x }\]}
+
+\qbox{A4}{A lens with focal length $F$ is placed behind the diffraction grating of the previous question. What image will be in the focal plane of this lens? Give its characteristic dimensions.}{0.6}
+The lens collects each of the plane waves into one point. Therefore the image in the focal plane consists of 3 points, one of which lies on the optical axis, and the other two are displaced by the distance 
+
+\[d = F \tan \theta = F \frac{u}{\sqrt{k^2 - u^2}} \approx F \frac{ u}{k}\]
+
+\ans{3 points separated by the distance $F \frac{ u}{k}$.}
+
+\qbox{A5}{It turns out that at some distance from a periodic structure the intensity distribution is exactly the same as on the structure itself.\newline
+(This phenomenon is called self-imaging.)\newline
+For which values of the coordinate $z$ does this happen?}{0.5}
+3 plane waves propagate behind the periodic structure. The intensity distribution depends on their relative phases, so the original image is restored if the same phase relations between the waves are restored as in the plane $z = 0$. The phase of the central wave depends on the coordinate as $k z$, and that of the side waves as $\sqrt{k^2 -u^2} z$, so the phases line up under the condition
+
+\[z (k - \sqrt{k^2 -u^2}) = 2 \pi m.\]
+
+where $m$ is an integer.
+
+\ans{\[z  = \frac{2 \pi m}{k - \sqrt{k^2 -u^2}} \approx \frac{4 \pi m  k}{u^2}.\]}
+
+\qbox{A6}{Assuming that $k h n_1 \ll 1$, write down the expression for the complex amplitude of the wave between the lens and the diffraction grating.\newline
+What will the image in the focal plane of the lens ($z = 3F$) look like?}{0.5}
+The diffraction grating creates an additional phase for the transmitted wave
+
+\[e^{i n_1 k h \cos ux} \approx 1 + i n_1 k h \cos u x .\]
+
+We ignore the constant phase $e^{i k n_0 h}$, since it does not affect the intensity distribution.
+
+Then the amplitude of the wave immediately after the grating is 
+
+\[f = E_0 (1  + i n_1 k h \cos u x ) = E_0 + \frac{ i n_1 k h E_0}{2} \left( e^{i u x} + e^{-i ux} \right)\]
+
+That is, we again obtain 3 plane waves, so the image in the focal plane of the lens consists of 3 points, as in A4.
+
+\ans{\[f = E_0 (1  + i n_1 k h \cos u x ) = E_0 + \frac{ i n_1 k h E_0}{2} \left( e^{i u x} + e^{-i ux} \right)\]}
+
+\qbox{A7}{On the optical axis in the focal plane of the lens ($z = 3F$) we place a small plate (smaller than the size of the image in the focal plane, so that only its central part changes) which introduces an additional phase delay of $\pi/2$. What does the image at a distance $2F$ from the lens (in the plane $z = 4F$) look like now? Write down the dependence of the intensity on $x$.}{0.5}
+If the plate is added, the phase of the central wave increases by $\pi /2$, and its amplitude is multiplied by $i$. Since without the plate the amplitude distribution in the plane $z = 4F$ is known to be the same as in the plane of the grating (the lens introduces no additional phase difference), the amplitude with the plate can be obtained by multiplying the amplitude of the central wave by $i$, 
+
+\[f = i E_0 (1  +  n_1 k h \cos u x)\]
+
+and hence the intensity is
+
+\ans{\[I = E_0^2 (1  +  n_1 k h \cos u x)^2 \approx E_0^2 (1 +  2n_1 k h \cos u x )\]}
+
+\qbox{A8}{Now, instead of the transparent plate introducing a phase shift, an opaque screen of the same size is placed. Write down the dependence of the intensity on $x$ in this case.}{0.5}
+If the screen is placed at the centre, the central wave disappears and only the cosine term remains, and the amplitude in the image is
+
+\[f = i E_0   n_1 k h \cos u x\]
+
+\ans{\[I = (E_0   n_1 k h)^2 \cos^2 ux.\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Hologram (4.5 points)}
+\qbox{B1}{Let a single plane wave of amplitude $E_1$ come from the object at an angle $\alpha$ to the $z$ axis, and let the reference wave of amplitude $E_0$ be incident at an angle $-\theta$ to the $z$ axis (the sign $-$ means that the angle is measured in the opposite direction, with $\theta > 0$). The photographic plate is located in the plane $z = 0$. Find the intensity distribution $I(x)$ on the plate.}{0.2}
+The amplitude in the plane of the plate is 
+
+\[f = E_1 e^{i k \alpha x} + E_0 e^{ - i k \theta x}.\]
+
+\ans{\[I = E_0^2 + E_2^2 + 2 E_1 E_0 \cos k x (\alpha + \theta)\]}
+
+\qbox{B2}{Let only the reference wave (at the same angle as in the previous question) be incident on the hologram obtained in this way. As a result of diffraction there will be several plane waves behind the plate. Find at which angles to the $z$ axis they will propagate.}{0.5}
+The transmission coefficient of the plate is 
+
+\[\tau(x) = 1 - \gamma (E_0^2 + E_1^2) - 2 \gamma E_0 E_1  \cos k x (\alpha + \theta)\]
+
+In reconstruction, the amplitude of the wave immediately behind the plate is
+
+\[f = E_0 e^{- ik \theta x} \tau(x) =\]
+
+\[E_0 (1 - \gamma (E_0^2 + E_1^2) ) - \gamma E_0 ^2 E_1 e^{i k \alpha} - \gamma E_0 ^2 E_1 e^{i k (- \alpha - 2 \theta)}\]
+
+Hence 3 waves propagate behind the plate, at the angles $\alpha, \, -\theta, \, -\alpha - 2 \theta$.
+
+\ans{\[\varphi = \alpha, \, -\theta, \, -\alpha - 2 \theta.\]}
+
+\qbox{B3}{Now let two plane waves of amplitudes $E_1$ and $E_2$ come from the object at close angles $\alpha_1$ and $\alpha_2$ respectively.\newline
+The reference wave still comes at an angle $\theta$ to the normal; its amplitude is $E_0$.\newline
+Find the intensity distribution in the plane $z=0$.}{0.8}
+The amplitude in the plane $z = 0$ is
+
+\[f(x) = E_1 e^{i k \alpha_1 x} + E_2 e^{i k \alpha_2 x} + E_0 e^{ - i k \theta x}\]
+so the intensity distribution is
+
+\[I (x)  = E_0^2 + E_1^2 + E_2^2 + 2 E_1 E_2 \cos k x(\alpha_1 - \alpha_2) + 2 E_0 E_1 \cos k x (\alpha_1 + \theta) +\]
+
+\[+2 E_0 E_2 \cos k x (\alpha_2 + \theta)\]
+
+\ans{\[I (x)  = E_0^2 + E_1^2 + E_2^2 + 2 E_1 E_2 \cos k x(\alpha_1 - \alpha_2) + 2 E_0 E_1 \cos k x (\alpha_1 + \theta) +\]
+
+\[+2 E_0 E_2 \cos k x (\alpha_2 + \theta)\]}
+
+\qbox{B4}{Now let the hologram be illuminated only by the reference wave. How many waves will propagate behind the hologram, at what angles and with what amplitudes?\newline
+Assume that $\Delta \alpha = \alpha_1 - \alpha_2  \ll \alpha \ll 1$ and $\theta \ll 1$.}{1.2}
+In reconstruction, the amplitude distribution of the wave over the hologram is
+
+\[f = E_0 e^{- i k x \theta } (1 - \gamma I(x)) =\]
+
+\[E_0 e^{- i k x \theta }  (1 - \gamma ( E_0^2 + E_1^2 + E_2^2)) - \gamma E_0 E_1 E_2 (e^{ i k x (-\theta + \alpha_1 - \alpha_2) }   + e^{ i k x (-\theta + \alpha_2 - \alpha_1) } )\]
+
+\[- \gamma E_0^2 E_1 ( e^{i k \alpha_1 x} + e^{i k (-\alpha_1 - 2 \theta) x} ) 
+ -\gamma E_0^2 E_2 ( e^{i k \alpha_2 x} + e^{i k (-\alpha_2 - 2 \theta) x} )\]
+
+Hence the reconstructed wave consists of 7 plane waves propagating at the angles
+
+\[\varphi = - \theta, - \theta + \alpha_1 - \alpha_2, - \theta + \alpha_2 - \alpha_1, \alpha_1, \alpha_2, - \alpha_1 - 2 \theta, - \alpha_2 - 2 \theta\]
+
+Their amplitudes are respectively
+
+\[A = E_0 (1 - \gamma (E_0^2 + E_1^2 + E_2^2)), \gamma E_0 E_1 E_2, \gamma E_0^2 E_1,  \gamma E_0^2 E_2\]
+
+There is one wave with the first amplitude and two waves with each of the others.
+
+\ans{\[\varphi = - \theta, - \theta + \alpha_1 - \alpha_2, - \theta + \alpha_2 - \alpha_1, \alpha_1, \alpha_2, - \alpha_1 - 2 \theta, - \alpha_2 - 2 \theta\]
+
+\[A = E_0 (1 - \gamma (E_0^2 + E_1^2 + E_2^2)), \gamma E_0 E_1 E_2, \gamma E_0^2 E_1,  \gamma E_0^2 E_2\]}
+
+\qbox{B5}{Some of the waves of the previous question can be grouped into images of the object. How many images of the object will there be and where will they be located?}{0.5}
+\ans{One image is formed by the two waves travelling at the angles $\alpha_1$, $\alpha_2$, the other by the waves travelling at the angles $-\alpha_1 - 2 \theta$, $-\alpha_2 - 2 \theta$.}
+
+\qbox{B6}{Let the hologram have a finite width $D$. What minimum angular separation $\Delta \alpha$ between rays can be resolved in the image it forms?}{0.3}
+Because of the finite size of the hologram, a plane wave acquires a finite angular width after diffraction 
+
+\[\Delta \varphi \approx \frac{\lambda}{D}.\]
+
+This determines the minimum angular size that can be resolved
+
+\ans{\[\Delta \alpha \approx \frac{\lambda}{D}\]}
+
+\qbox{B7}{So far we have considered only monochromatic radiation. Now let a reconstructing wave with a finite spectral width $\Delta \lambda$ be incident on the hologram of question B4. Because of this the angular width of the image increases. Estimate the maximum spectral width $\Delta \lambda$ at which an object of angular size $\Delta \alpha$ can be reconstructed. Express the answer in terms of the wavelength $\lambda$ and the angles $\alpha$ and $\theta$.}{1.0}
+Take the hologram of question B2 and illuminate it with a reconstructing wave with a slightly different wave number $k^\prime$.
+
+Then the amplitude in the plane of the hologram has the form
+
+\[f = E_0 e^{- i k^\prime x } (1 - \gamma (E_0^2 + E_1^2) - 2 \gamma E_0 E_1  \cos k x (\alpha + \theta))\]
+
+As before, after expanding the cosine we obtain 3 plane waves.
+
+We choose the one corresponding to the wave propagating at an angle close to $\alpha$. Its amplitude has the form
+
+\[- 2 \gamma E_0^2 E_1 e^{- i k ^\prime x\theta + i k x (\alpha + \theta)}\]
+
+so this wave propagates at the angle 
+
+\[\alpha^\prime = -\theta + \frac{k}{k^\prime} (\alpha + \theta),\]
+
+i.e.\ the image is displaced by the angle 
+
+\[\Delta \alpha = \alpha^\prime - \alpha = \frac{k - k^\prime}{k^\prime} (\alpha +\theta) \approx \frac{\Delta k }{k} (\alpha +\theta) .\]
+
+Hence the maximum spectral width is 
+
+\[\frac{\Delta \lambda}{\lambda} \approx \frac{\Delta k}{k} = \frac{\Delta \alpha}{\alpha + \theta}\]
+
+\ans{\[\Delta \lambda = \lambda \frac{\Delta \alpha}{\alpha + \theta}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Volume hologram (1.5 points)}
+\qbox{C1}{A wave from a source is incident on the plate at an angle $\alpha$, and the reference wave is incident on the plate normally. Then volume interference fringes arise inside the plate. Find the distance $d$ between the planes in which the intensity is maximal, and also the angle $\beta$ between these planes and the $z$ axis.}{0.8}
+The positions of the interference maxima are given by the equations
+
+\[(1 - \cos \alpha) z - \sin \alpha x = m \lambda\]
+
+They are planes turned by the angle $\alpha/2$ to the $z$ axis (and perpendicular to the $xz$ plane).
+
+The distance between the planes along the $x$ axis is $\lambda/\sin \alpha$, and along their normal it is $\frac{\lambda}{\sin \alpha} \cos \frac{\alpha}{2} = \frac{\lambda}{2 \sin (\alpha/2)}$.
+
+\ans{\[\frac{\alpha}{2}, \quad  d= \frac{\lambda}{ 2 \sin (\alpha/2)}\]}
+
+\qbox{C2}{Radiation incident on the hologram is specularly reflected from the planes of maximum intensity. Let the plate be illuminated by white light incident on it normally. Under what condition on the wavelength will the intensity of the reflected light be maximal? At what angle $\alpha^\prime$ is the reflected wave directed?}{0.7}
+After specular reflection the wave propagates at the angle $\alpha^\prime = \alpha$ to the $z$ axis.
+
+From the Bragg condition $2 d \sin \frac{\alpha}{2} = m \lambda^\prime$ we find the wavelengths for which the reflection is maximal
+
+\[\lambda^\prime = \frac{\lambda}{m}\]
+
+Thus among the reconstructed waves there is a wave with the same wavelength as the original one, propagating at the same angle.
+
+\ans{\[\alpha^\prime = \alpha, \;\lambda^\prime = \frac{\lambda}{m}\]}
+
+
+\end{document}

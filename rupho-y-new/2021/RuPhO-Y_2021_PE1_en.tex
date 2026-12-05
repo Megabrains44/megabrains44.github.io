@@ -1,0 +1,206 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Half-Empty Bottle}
+\end{center}
+\vspace{4pt}
+
+\noindent When we push a half-empty bottle of water along a plane, the oscillations of the liquid inside it cause an abrupt, jerky motion of the system. In this problem we will study this process and construct a theory explaining this phenomenon. For a first acquaintance, we give the results of an experiment in which we push a bottle of water and see how its position depends on time. In all the experiments throughout the problem the same bottle is used, so its parameters given in one part can be used in another.
+
+\phimg[260pt]{figs/f1.png}
+
+\parthead{Part A. Kinematics of the water in the bottle}
+
+\noindent First, let us consider how water sloshes inside a cylindrical vessel. To study this experimentally, we fix a bottle of radius $R=5.0~\text{cm}$ on a horizontal axis and, by small translational oscillations of the axis, create oscillations of the water level, and then wait until the system goes over into some sufficiently stable steady state of oscillation of the liquid inside the vessel.
+
+To measure the flow velocity of the liquid, we fill it with polystyrene beads (density $1.06~\text{g}/\text{cm}^3$, diameter $0.7~\text{mm}$) and photograph the steady state of the system with a camera with an exposure time (the exposure time is the time interval during which light falls on the light-sensitive material or sensor) $T_\text{e}=1/10~\text{s}$; this time is less than half the period of oscillation of the water in the vessel.
+
+\phimg[240pt]{figs/f2.png}
+
+The angular momentum of the water about the axis of the bottle is related to the angular velocity of rotation of the water surface $\dot{\theta}$ and the characteristics of the system through some dimensionless coefficient $\alpha$:
+\[ L_\text{w} = \alpha \cdot \pi \rho R^4 L \dot{\theta}, \]
+where $\rho$ is the density of water, $R$ the radius of the bottle and $L$ its length.
+
+\qbox{A1}{What is the theoretical value $\alpha_\text{solid}$ if the water is replaced by a solid body of uniform density equal to the density of water?}{0.2}
+
+\qbox{A2}{Determine the coefficient $\alpha$ in the experiment carried out. Specify the points at which you measure the velocity by a pair of numbers $r, \varphi$ in polar coordinates centred on the axis of the bottle.}{4.5}
+
+\qbox{A3}{Plot a graph characterizing your measurements in the coordinates $r/R$ vs $\varphi/\pi$.}{0.5}
+
+\qbox{A4}{Compare the $\alpha$ obtained with the theoretical estimate
+\[ \alpha_\text{theory} = \frac{4}{\pi^2} - \frac{1}{4},  \]
+obtained in the 19th century by Lord Rayleigh.}{0.2}
+
+Now we measure how the angle $\theta$ depends on time in steady oscillations. Then we apply the Fourier transform to the dependence $\theta(t)$ obtained, i.e.\ we obtain the spectral characteristic of the free oscillations of the liquid inside the bottle. Denote the distance from the centre of mass of the half-cylinder to its axis by $a$.
+
+\phimg[300pt]{figs/f3.png}
+
+\qbox{A5}{From the data shown in the figure, estimate the natural frequency of oscillation of the system $\omega_0$ and its quality factor $1/\zeta$.}{0.3}
+
+\qbox{A6}{Estimate $\alpha$ from the spectral characteristic of the oscillations.}{0.7}
+
+\parthead{Part B. Dynamics of the system}
+
+\noindent In the previous part we concluded that the oscillations of the water in the bottle can, with acceptable accuracy, be approximated by the oscillations of a solid half-cylinder with moment of inertia $I_0 = \alpha \cdot \pi \rho R^4 L$ and mass $m=\dfrac{\pi}{2} \rho R^2 L$ about its axis. Thus the bottle of water can be represented as a system of rings of total mass $M$ and a half-cylinder coaxial with them. The rings of mass $M$ roll without slipping on the plane, and the half-cylinder is suspended from the axis of the rings and does not interact with the plane.
+
+\phimg[330pt]{figs/f4.png}
+
+The whole system can move along the horizontal $x$ axis perpendicular to the axis of rotation of the system. The parameters of our system are the pair of variables $x$ and $\theta$, so write all equations in the answers in terms of these variables and their time derivatives, for example $\ddot{x}$.
+
+\qbox{B1}{Write Newton's second law for the whole system and the equation of rotational motion for the rings.}{0.3}
+
+\qbox{B2}{From the equations of the previous question, obtain an equation containing only constants, the parameters of our system and their derivatives.}{0.2}
+
+\qbox{B3}{Write the equation of the dynamics of rotational motion for the half-cylinder as a second-order differential equation.}{0.3}
+
+\qbox{B4}{Find the angular frequency of oscillation of the system $\Omega$. Write down the solution of the resulting system of two equations that describes how the bottle rolls jerkily along the plane.}{0.5}
+
+To confirm this theory, we carry out the following experiment. We accelerate the system translationally to the speed $v_0$ and make it collide with a wall. In our case the mass of water is $m=2.780~\text{kg}$, $M=0.910~\text{kg}$, $L=70~\text{cm}$.
+
+Since the mass of the water is several times the mass of the bottle, we shall assume that a fraction $\eta$ of the kinetic energy before the impact goes into the energy of oscillation, and the rest is dissipated. The scheme below shows how this happens.
+
+\qbox{B5}{Let the amplitude of the oscillations of the bottle's velocity after rebounding from the wall be $\gamma v_0$. Express $\gamma$ in terms of known quantities and $\eta$.}{0.3}
+
+The results of measuring $\dot{x}/v_0$ vs $t$ are given below.
+
+\phimg[180pt]{figs/f5.png}
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+$t,~\text{s}$ & $\dot{x}/v_0$ & ~ & $t,~\text{s}$ & $\dot{x}/v_0$ & ~ & $t,~\text{s}$ & $\dot{x}/v_0$ \\ \hline
+-0.75 & -0.96 & ~ & 0.55 & 0.42 & ~ & 1.42 & 0.41 \\ \hline
+-0.66 & -0.98 & ~ & 0.58 & 0.26 & ~ & 1.47 & 0.23 \\ \hline
+-0.53 & -0.96 & ~ & 0.61 & 0.10 & ~ & 1.51 & 0.08 \\ \hline
+-0.41 & -0.96 & ~ & 0.63 & 0.03 & ~ & 1.55 & -0.09 \\ \hline
+-0.31 & -0.96 & ~ & 0.64 & 0.04 & ~ & 1.60 & 0.00 \\ \hline
+-0.19 & -0.97 & ~ & 0.70 & 0.20 & ~ & 1.65 & 0.29 \\ \hline
+-0.18 & -0.51 & ~ & 0.73 & 0.34 & ~ & 1.67 & 0.42 \\ \hline
+-0.14 & 0.00 & ~ & 0.76 & 0.47 & ~ & 1.71 & 0.45 \\ \hline
+-0.08 & 0.01 & ~ & 0.78 & 0.52 & ~ & 1.74 & 0.38 \\ \hline
+-0.02 & 0.01 & ~ & 0.83 & 0.50 & ~ & 1.79 & 0.14 \\ \hline
+0.04 & 0.07 & ~ & 0.90 & 0.25 & ~ & 1.84 & 0.00 \\ \hline
+0.07 & 0.19 & ~ & 0.92 & 0.04 & ~ & 1.86 & -0.03 \\ \hline
+0.08 & 0.31 & ~ & 0.95 & -0.07 & ~ & 1.92 & 0.07 \\ \hline
+0.13 & 0.44 & ~ & 0.96 & -0.05 & ~ & 1.93 & 0.22 \\ \hline
+0.17 & 0.57 & ~ & 1.02 & 0.13 & ~ & 1.96 & 0.37 \\ \hline
+0.23 & 0.47 & ~ & 1.05 & 0.26 & ~ & 2.03 & 0.52 \\ \hline
+0.26 & 0.34 & ~ & 1.07 & 0.41 & ~ & 2.06 & 0.43 \\ \hline
+0.28 & 0.18 & ~ & 1.10 & 0.41 & ~ & 2.08 & 0.30 \\ \hline
+0.31 & 0.08 & ~ & 1.16 & 0.22 & ~ & 2.15 & 0.06 \\ \hline
+0.33 & 0.05 & ~ & 1.21 & -0.04 & ~ & 2.18 & 0.02 \\ \hline
+0.36 & 0.13 & ~ & 1.24 & -0.12 & ~ & 2.18 & 0.21 \\ \hline
+0.39 & 0.33 & ~ & 1.31 & 0.09 & ~ & 2.18 & 0.03 \\ \hline
+0.43 & 0.50 & ~ & 1.34 & 0.26 & ~ & 2.27 & 0.36 \\ \hline
+0.49 & 0.59 & ~ & 1.37 & 0.37 & ~ & 2.31 & 0.51 \\ \hline
+0.50 & 0.57 & ~ & 1.40 & 0.41 & ~ & --- & --- \\ \hline
+\end{tabular}\end{center}
+
+\qbox{B6}{Plot the graph of $\dot{x}/v_0$ vs $t$.}{1.5}
+
+\qbox{B7}{Find the experimental value of $\Omega$ and compare it with the theoretical one.}{0.2}
+
+\qbox{B8}{Find the value of $\eta$.}{0.3}
+
+\end{document}

@@ -1,0 +1,316 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Adhesion of a Liquid Jet}
+\end{center}
+\vspace{4pt}
+
+\parthead{Introduction}
+
+\noindent\textbf{Attention!} In this experiment you do not need to calculate uncertainties, except in Part \textbf{A}.
+
+In everyday life we often observe that a liquid stream ``sticks'' to a solid surface. This effect is usually called the ``teapot effect'', and it occurs in the following processes: inkjet printing and extrusion, i.e.\ making products by forcing a viscous melt of a material or a thick paste through a shaping opening. In this experiment we will study quantitatively the ``teapot effect'' that shows up in the interaction of a cylindrical glass tube with a stream of water, and as a result we will obtain a spiral of liquid wound around the tube.
+
+\parthead{Equipment}
+
+\begin{multicols}{2}
+\begin{enumerate}[leftmargin=22pt,itemsep=1pt,topsep=2pt]
+\item Mariotte bottle with an outlet in the form of a hose with a nozzle and a tap
+\item Tap on the hose
+\item Three stands
+\item Four clamps
+\item Four bosses
+\item Large container
+\item Paper towels
+\item 6 test tubes of different diameters
+\item Sheets of graph paper
+\item Sheet of cardboard
+\item Protractor
+\item Measuring beaker
+\item Scissors
+\item Stopwatch
+\item U-shaped pointer
+\item Screen with parallel lines
+\item Clips
+\end{enumerate}
+\end{multicols}
+
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+ & Outer diameter & Inner diameter \\ \hline
+1 & 2.05 & 1.82 \\ \hline
+2 & 1.59 & 1.37 \\ \hline
+3 & 1.37 & 1.16 \\ \hline
+4 & 1.20 & 1.03 \\ \hline
+5 & 0.98 & 0.81 \\ \hline
+6 & 0.96 & 0.77 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[360pt]{figs/e1_setup.jpg}
+
+\parthead{Part A. Kinematics of the jet}
+
+\noindent The jet leaving the nozzle is deflected from the straight direction by gravity. We can use this fact to find the initial speed of the flow $U_{0}$. Denote the trajectory of the water droplets by $z(x)$, where $z$ is the vertical coordinate and $x$ is the horizontal coordinate in the plane of the curve.
+
+\qbox{A1}{Investigate the dependence $z(x)$ experimentally. Make at least 15 measurements. Describe the method in detail.}{1.3}
+
+\phimg[200pt]{figs/e1_jet.png}
+
+\qbox{A2}{Determine $U_{0}$.}{0.8}
+
+\qbox{A3}{Determine the inner cross-sectional area $A_0$ of the nozzle and the diameter $D_j$ of the jet at its exit.}{0.5}
+
+\parthead{Part B. Spiral}
+
+\noindent Fix a test tube vertically and direct the stream of water as shown in the figure. Make the stream wind as many turns as possible around the surface of the tube; to do so you may change the vertical position of the needle to increase or decrease the flow speed, and move the tube so that the stream of water is directed as close as possible to the tangent.
+
+\textbf{Attention!}
+
+1. In Parts \textbf{B} and \textbf{C} the jet must hit the tube \textbf{horizontally}.
+
+2. In Parts \textbf{B} and \textbf{C} the same initial conditions must be maintained with high accuracy. As a possible solution of this problem it is suggested to set the needle horizontally and to bring it as close as possible to the tube, which will guarantee a constant value of $U_0$.
+
+3. After measuring the last point, place the U-shaped pointer as shown in the photograph below and close the tap. Do not move any of the stands until you have completed all the measurements in Parts \textbf{B} and \textbf{C}.
+
+4. In this experiment the laminarity of the water flow is very important, so make sure that at the height you are studying the jet is laminar over 20 centimetres. This is achieved by choosing the height at which the needle is fixed.
+
+5. A Mariotte bottle is meant to be airtight, so as water flows out, characteristic sounds (gurgling) should be heard from time to time. If this does not happen within 10 minutes after both taps are opened, ask the invigilator.
+
+\phimg[220pt]{figs/e1_spiral.png}
+
+Now close the tap for a while. For a quantitative description we introduce the following notation. Let a jet of liquid of density $\rho$ with volume flow rate $Q$ move with speed $U$ along a spiral wound around the surface of a vertical cylinder. The angle between the vertical and the direction of the jet is called $\psi$. Let the width of the jet be $W$ and its cross-sectional area $A$.
+
+Because of viscosity there is some velocity distribution across the thickness of the jet, so the speed $U$ introduced above is in a sense a fictitious quantity, which simply relates the volume flow rate $Q$ and the area of the jet $A$ by the formula $Q = AU$.
+
+We describe the spiral by the coordinates $(X(s), z(s))$, where $s$ is the natural (arc-length) parameter, i.e.\ $ds^2 = dX^2 +dz^2$. In Cartesian coordinates the spiral then has the form:
+\[\vec{r} (s) = \left( \begin{array}{c} R \sin{ \left( \frac{X(s)}{R} \right)} \\ R \cos{\left( \frac{X(s)}{R} \right)} \\ z(s) \end{array} \right)\]
+
+\phimg[362pt]{figs/e1_coords.png}
+
+You are asked to investigate the dependence $z(X)$ experimentally. The following method is suggested: make additional marks on a sheet of graph paper to make orientation easier, then roll it up and insert it into the test tube so that the sheet fits tightly against it.
+
+\phimg[220pt]{figs/e1_paper.jpg}
+
+\qbox{B1}{Obtain the dependence $z(X)$ experimentally; make at least 30 measurements. Read the warning below.}{1.5}
+
+\textbf{Attention!}
+
+1.) In Parts \textbf{B} and \textbf{C} the jet must hit the tube \textbf{horizontally}.
+
+2.) In Parts \textbf{B} and \textbf{C} the same initial conditions must be maintained with high accuracy. As a possible solution of this problem it is suggested to set the needle horizontally and to bring it as close as possible to the tube, which will guarantee a constant value of $U_0$.
+
+3.) After measuring the last point, place the U-shaped pointer as shown in the photograph below and close the tap. Do not move any of the stands until you have completed all the measurements in Parts \textbf{B} and \textbf{C}.
+
+4.) In this experiment the laminarity of the water flow is very important, so make sure that at the height you are studying the jet is laminar over 20 centimetres.
+
+5.) A Mariotte bottle is meant to be airtight, so when the taps are open characteristic sounds should be heard from the bottle from time to time. If this does not happen within 10 minutes after both taps are opened, you must ask the invigilator.
+
+\phimg[220pt]{figs/e1_pointer.jpg}
+
+\qbox{B2}{Plot the graph of the dependence $z(X)$.}{0.8}
+
+\qbox{B3}{Calculate $\psi (s)$ and plot the graph of this dependence.}{1.3}
+
+\parthead{Part C. Dependence of the shape of the jet on the radius of the tube}
+
+\noindent The theory that we will develop in Part \textbf{D} predicts a \textit{counter-intuitive} dependence of $z(X)$ on the radius $R$ of the tube for fixed initial conditions $U_{0}$, $\psi_0$. However, for convenience in carrying out the experiment, we suggest measuring before the theoretical calculations how $R$ affects the jet parameter $\lambda$, the height by which the water flowing along the spiral descends in one full turn.
+
+When you try to obtain a spiral on a tube of smaller radius, you may get simply a jet deflected by some angle. In that case you may bring the jet closer to the tube, i.e.\ ignore the requirement that the jet must be as close as possible to tangent to the tube.
+
+\phimg[190pt]{figs/e1_lambda.jpg}
+
+\qbox{C1}{For all the test tubes measure $\lambda (R)$ with the same initial conditions.}{0.8}
+
+\qbox{C2}{Plot the points corresponding to the experimental data obtained in the previous question on the graph of $z(X)$. On this basis draw a conclusion about the validity of the statement: ``The radius $R$ of the tube does not affect the dependence $z(X)$ for the same initial conditions $(U_{0}, \psi_0)$''.}{0.5}
+
+\parthead{Part D. Theoretical calculation of the shape of the jet}
+
+\noindent In this part of the experiment it is suggested that all numerical calculations be carried out using the necessary data from Part \textbf{B}.
+
+For the further work with the theory it is suggested to approximate the dependence $\psi (s)$ by a parabola. We now describe how to do this in the case when the extremum is far from $x = 0$.
+
+1. Describe the set of pairs $\{x_i; y_i\}$ by the formula $y = ax^2 + bx + c$.
+
+2. Write down the deviation function:
+\[\sigma (a, b, c, \{x_i, y_i \}) = \sum \limits_i (y(x_i) - y_i)^2 =  \sum \limits_i (ax_i^2 + bx_i + c - y_i)^2\]
+
+3. Set the partial derivatives equal to zero: $\frac{\partial \sigma}{\partial a} = \frac{\partial \sigma}{\partial b} = \frac{\partial \sigma}{\partial c} = 0$. The solution of this system of equations is the minimum of the function $\sigma (a; b; c; \{x_i, y_i \} )$, since it is a quadratic form with respect to $a$, $b$ and $c$, and letting $a \rightarrow \infty$, $b \rightarrow \infty$ or $c \rightarrow \infty$ obviously makes $\sigma \rightarrow \infty$.
+
+4. From the resulting system of linear equations find $a$, $b$ and $c$. The optimality of the coefficients $a$, $b$ and $c$ is guaranteed by the minimality of the error function.
+
+\qbox{D1}{Obtain the coefficients $a$, $b$ and $c$ of the parabolic approximation of the dependence $\psi (s) = as^2 + bs + c$.}{2.0}
+
+To build the theory we will use the following statements:
+
+1. The ``pressing'' of the water stream against the tube is provided by the pressure difference $\Delta P$ between the inner and outer parts of the jet.
+
+2. The jet is acted on by a viscous friction force with viscosity coefficient $\eta$. We define viscosity through the force acting on unit area of the liquid due to some gradient of the velocity component parallel to this surface:
+\[F_{\text{visc}} = \eta S  \cdot \frac{dv}{dz}.\]
+
+Let us leave our spiral for a moment to solve a small auxiliary question.
+
+\qbox{D2}{Suppose that a layer of water of height $H$ flows steadily and uniformly over a flat surface of a solid body. One may assume that the pressure difference between points lying on different ends of the same streamline does not depend on the streamline, since otherwise the streamlines would be curved. Find the velocity distribution $u(h)$ inside this layer, where $h$ is the height above the surface. Express the answer in terms of the speed of the water at the surface $U_{\text{surf}}$, $h$ and $H$. Express the viscous friction force $F_{\text{visc, 1}}$ exerted by the surface on a section of the layer of width $W$ and length $L$ in terms of $U_{\text{surf}}$, $A$, $W$, $L$, $\eta$, where $A = WH$ is the cross-sectional area.}{0.7}
+
+\phimg[264pt]{figs/e1_layer.png}
+
+We will assume that the distribution $u(h)$ inside our jet coincides with the one described in question B1. The difference of the cross-section geometry from a rectangle is simply taken into account as a constant dimensionless factor $C$, i.e.\ if in D2 you obtained the answer $F_{\text{visc, 1}} = f(U_{\text{surf}}, H, W, L, \eta)$, then a section of the jet of length $L$ is acted on by the force $F_{\text{visc, 2}} = C \cdot f(U_{\text{surf}}, H, W, L, \eta)$. We will also assume that the width of the jet $W$ does not change as it moves along the spiral and equals the diameter of the jet $W = D_j$ at the exit from the source.
+
+\textit{Note:} If you did not do question A3, take $D_j = (2.00 \pm 0.04)~\text{mm}$ as known.
+
+\qbox{D3}{Express $U_{\text{surf}}$ in terms of $U$.\newline \textit{Recall} that $U$ is a characteristic quantity defined by the expression $Q = AU$.}{0.6}
+
+\phimg[375pt]{figs/e1_forces.png}
+
+In questions D4--D8 we will describe the dynamics of a section of the water spiral of length $ds$.
+
+\qbox{D4}{Formulate the law of conservation of mass for this piece. Express the answer in terms of $U$, $A$, $ds$, $\rho$.}{0.2}
+
+\qbox{D5}{Write Newton's second law in vector form in terms of momentum. Take as the basis the orthonormal triple of vectors $\left(\vec{t} (s), \vec{n} (s), \vec{b} (s) \right)$: $\vec{t}$ is directed along the jet; $\vec{n}$ is directed perpendicular to the surface of the tube, away from it; $\vec{b}$ is their orthogonal complement (in the tangent plane, perpendicular to $\vec{t}$). When writing the change in momentum of the jet, neglect the velocity distribution inside it and consider it a flow uniform over the cross-section moving with speed $U(s)$; this approximation can be used because taking into account the non-uniformity of the velocity in this term gives a correction factor very close to 1. Use question D4 to simplify this expression.}{1.5}
+
+\qbox{D6}{Eliminate time from the equation using the identity of the operators
+\[\frac{d}{dt} \equiv U \cdot \frac{d}{ds}\]}{0.2}
+
+\qbox{D7}{Find the projections of $\cfrac{d}{ds} ( U \vec{t} )$ onto $\vec t$ and $\vec{b}$. Express the answers in terms of functions of $U$, $\psi$ and their derivatives with respect to $s$.}{0.6}
+
+\qbox{D8}{Using the results of questions D4--D7, obtain a system of two differential equations for $U$ and $\psi$ of the form
+\[\begin{cases}
+ \cfrac{dU}{ds} = - \alpha_1 U^2 + \cfrac{\alpha_2 \cos \psi}{U} \\[8pt]
+ \cfrac{d \psi}{ds} = -  \cfrac{\beta \sin \psi}{U^2},
+ \end{cases}\]
+where $\alpha_1$, $\alpha_2$ and $\beta$ are some positive constants. Express them in terms of the following constants: $\eta$, $U_0$, $D_j$, $\rho$, $g$, $C$.}{0.6}
+
+\qbox{D9}{Calculate the value of $U$ at the experimental points using the parabolic approximation of $\psi (s)$ (question D1). The uncertainty of $U$ need not be estimated. Plot the graph of $U(s)$.}{1.2}
+
+\qbox{D10}{Estimate the value of $C$.}{0.8}
+
+To check the obtained value of $C$, we solve the system of equations obtained in question D8 numerically by iteration:
+\[\begin{cases}
+ U(s + \Delta s) \approx U(s) + \cfrac{dU}{ds} \Delta s \\[8pt]
+ \psi (s + \Delta s) \approx \psi (s) + \cfrac{d\psi}{ds} \Delta s
+ \end{cases}\]
+
+\qbox{D11}{Solve the differential equations approximately numerically. Find the ``theoretical'' dependences $U_t(s)$, $\psi_t(s)$, $X_t(z)$ at no fewer than 15 points.}{1.2}
+
+\qbox{D12}{On the graphs of $z(X)$, $\psi (s)$, $U(s)$ mark the points of the theoretical modelling $z_t(X)$, $\psi_t(s)$, $U_t(s)$.}{0.9}
+
+\parthead{Part E. Observability of the spiral}
+
+\noindent We will investigate the observability of the spiral depending on the initial flow speed $U_0$. Consider the situation when the flow speed is so large that no spiral forms, and the stream of water is simply deflected by some angle $\alpha$ from its initial direction. Try to make the stream of water as close as possible to horizontal when it touches the tube, and its initial direction as close as possible to the tangent.
+
+\phimg[210pt]{figs/e1_alpha.jpg}
+
+\qbox{E1}{Investigate the dependence $\alpha (U_0)$ experimentally and plot its graph. Make at least 13 measurements. Describe the method in detail.}{1.5}
+
+\qbox{E2}{At what maximum $U_{\text{crit}}$ is a spiral observed?}{0.5}
+
+\parthead{Constants}
+
+\noindent$\rho  = 1.00~\text{kg/m}^3$
+
+\noindent$\eta = 8.9 \cdot 10^{-4}~\text{Pa} \cdot \text{s}$
+
+\noindent$g = 9.8~\text{m/s}^2$
+
+\end{document}

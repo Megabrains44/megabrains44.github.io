@@ -1,0 +1,215 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Hydrodynamic Focusing}
+\end{center}
+\vspace{4pt}
+
+In some applications it is necessary to obtain extremely narrow streams of liquid. A narrow stream greatly speeds up the mixing of a substance with its surroundings, which makes it possible to study fast chemical reactions. Narrow streams also make it possible to reduce the amount of substance used.
+
+If a narrow stream is created with a piston forcing liquid through a narrow opening, the resulting flow turns out to be highly turbulent. This makes experiments very difficult. Manufacturing sufficiently narrow channels is also rather laborious.
+
+These difficulties can be avoided by compressing the stream, surrounding it with a stream of another liquid. Depending on the parameters of the flow, the width of the central part of the stream can decrease considerably. This phenomenon is called hydrodynamic focusing. In this problem we consider the simplest models of hydrodynamic focusing.
+
+\parthead{Part A. Flow of one liquid (2.7 points)}
+
+\noindent It is known that if the velocity of a liquid depends only on the coordinate $x$ and is directed along the $y$ axis, then a force
+\[F = \eta S \frac{dv}{dx}\]
+acts between two layers of the liquid, where $S$ is the contact area of the layers. The force acting on the more slowly moving layer is directed in the direction of its motion.
+
+Consider the flow of a liquid in a gap between two parallel planes. The distance between the two planes is $d$, the width of the planes $w$, their length $L$. The pressure difference at the ends of the system is $\Delta P$. The viscosity of the liquid is $\eta$. The $x$ axis is directed perpendicular to the planes, the $y$ axis in the direction of flow of the liquid. We assume that $d\ll w$, so edge effects can be neglected and the flow velocity can be considered to depend only on $x$ and to be directed everywhere along the $y$ axis. The flow is everywhere considered steady, i.e.\ the velocity distribution does not depend on time.
+
+\qbox{A1}{Let $v(x)$ be the flow velocity of the liquid in the gap. The origin of the $Ox$ axis is midway between the planes, and the planes bounding the flow are at $x = \pm d/2$. The pressure difference at opposite ends of the gap is $\Delta P$. Considering the forces acting on an infinitesimally thin layer of liquid of thickness $dx$, obtain a differential equation for $v(x)$. Find $v(x)$ from it. The velocity vanishes at the walls of the gap.\newline
+Find the mean flow velocity of the liquid $\langle v \rangle$ (express it in terms of $\Delta P$, $L$, $\eta$, $d$). Find the flux of liquid through the gap (the flux is the volume of liquid flowing through the gap per unit time). Express the answer in terms of $\Delta P$, $L$, $\eta$, $d$, $w$.}{1.0}
+
+\qbox{A2}{Now consider the flow of a liquid through a long round tube of length $L$ and radius $r$.\newline
+By symmetry, the velocity of flow through the tube depends only on the distance from its axis. The velocity vanishes at the boundary of the tube. Find the dependence of the velocity on the distance $\rho$ from the axis. The pressure difference between the ends of the tube is $\Delta P$, the viscosity of the liquid $\eta$.\newline
+Find the volume flow rate $q$ of the liquid through the tube. Express the answer in terms of $\Delta P$, $L$, $r$, $\eta$.}{0.8}
+
+Both for flow through the gap and for flow through the tube, the flux is proportional to the pressure difference at the ends. The dependence of the flux on the pressure can be written as $q = \Delta P/ R$, where $R$ is the hydrodynamic resistance of the tube (or gap).
+
+\qbox{A3}{Find the hydrodynamic resistances of the gap $R_s$ and of the tube $R_t$. Express the answers in terms of the geometric dimensions given in questions A1 and A2 respectively and the viscosity of the liquid $\eta$.}{0.2}
+
+\qbox{A4}{A liquid of viscosity $\eta$ flows through a tube of radius $r$ and length $L$ under the action of a pressure difference $\Delta P$ (as in A2). Find the power of the viscous friction forces.}{0.7}
+
+\parthead{Part B. Two kinds of liquid (1.4 points)}
+
+\noindent Now let two kinds of liquid flow between the planes.
+
+In the central region flows the sample we are interested in (all quantities relating to it will be denoted by the index 1). The width of its stream is $w_1$. The rest of the stream (at the edges) is occupied by liquid 2, which compresses the sample (see the figure). In the following parts of the problem we will be interested in the ratio of the width of the sample to the total width of the stream, $w_1/w$.
+
+We assume that the width of the stream is much greater than the thickness of the gap, $w_1 \gg d$. Then the influence of the contact region of the liquids on the flow can be neglected, and the velocity of the liquid at each point can be considered to depend only on its properties and on the coordinate $x$ (the $Ox$ axis is perpendicular to the planes). At the boundaries of the gap, $x = \pm d/2$, the velocity vanishes as in Part \textbf{A}.
+
+\phimg[200pt]{figs/t6_flow.jpg}
+
+\qbox{B1}{Let the volume flow rates $q_1$ and $q_2$ of liquids 1 and 2 be given, as well as their mean velocities $\langle v_1\rangle$ and $\langle v_2\rangle$. Find the relative width of the sample stream $w_1/w$.}{0.4}
+
+\qbox{B2}{Let the viscosities of the liquids $\eta_1$ and $\eta_2$ be given, and their mean velocities be determined by the results of Part \textbf{A}. Express $w_1/w$ in terms of $q_1$, $q_2$, $\eta_1$ and $\eta_2$. Effects occurring at the boundary between liquids 1 and 2 can be neglected, since they are important only in a region of width of order $d \ll w$.}{0.4}
+
+Liquids 1 and 2 come from two reservoirs located at heights $h_1$ and $h_2$ under the action of gravity. These reservoirs are connected to the main part of the setup by a system of tubes. It can be assumed that the flux of liquid through each tube does not depend on time and is proportional to the pressure difference at its ends,
+\[q_i = \Delta P_i/R_i.\]
+Here $R_i$ is the hydrostatic resistance of the tube.
+
+This resistance depends on the parameters of the tube and on the properties of the liquid. The pressure difference at the ends of the tube is created by gravity.
+
+To make the flow independent of the parameters of the gap, the resistances of the tubes must be much greater than the resistance of all the other parts of the circuit.
+
+For this purpose special very narrow cylindrical capillaries, rheostats, are added to the tubes.
+
+In what follows we assume that the whole resistance of the supply tubes is determined by the resistance of these rheostats.
+
+Suppose that the geometric dimensions of the rheostats (their radii and lengths) are the same for the sources of both liquids.
+
+\qbox{B3}{Find the ratio of the fluxes $q_1/q_2$ if the densities of the liquids ($\rho_1$ and $\rho_2$), their viscosities ($\eta_1$ and $\eta_2$) and the heights $h_1$ and $h_2$ to which the reservoirs are raised are given.}{0.3}
+
+\qbox{B4}{Find the corresponding ratio of the widths of the streams $w_1/w$.}{0.3}
+
+\parthead{Part C. Taking gravity into account (2.8 points)}
+
+\noindent Experiments show that when liquids 1 and 2 have different densities, the focused stream is most stable when the direction of flow is vertical. In this case the width of the stream can change under the action of gravity.
+
+\qbox{C1}{Again consider the flow of one liquid between the planes. But now the velocity is created not only by the pressure difference but also by gravity. The geometry is the same as in question A1; gravity is directed along the $y$ axis. The flow of the liquid is in the same direction as gravity. Find the mean velocity of the liquid. Express the answer in terms of $\rho$, $g$, $\eta$, $d$, $\Delta P$, $L$.}{0.4}
+
+\qbox{C2}{Now let two kinds of liquid flow between the planes, as in Part \textbf{B}. Writing the expressions for the mean velocities of liquids 1 and 2, eliminate from them the pressure difference (it is the same for both liquids) and find the ratio $\langle v_1 \rangle / \langle v_2 \rangle$. Express the answer in terms of $\langle v_2 \rangle$, $\eta_1$, $\eta_2$, $d$, $g$, $\rho_1$, $\rho_2$.}{0.8}
+
+\qbox{C3}{Substitute the expressions for the mean velocities into the formula for the relative width of the focused stream from B1. Obtain an equation for determining the width of the form
+\[\frac{w}{w_1} = \dots\]
+The right-hand side may contain the ratio $\frac{w_1}{w}$ and the dimensionless parameters $\alpha = q_2 \eta_2/q_1 \eta_1$, $\beta = (\rho_1 - \rho_2)q_G/ \rho_2 q_2$. Here $q_G= \rho_2 g d^3 w/12\eta_2$ is a quantity with the dimension of a liquid flux characterizing the influence of gravity.}{1.0}
+
+\qbox{C4}{Solve this equation and find the relative width of the focused stream $w_1/w$. Express the answer in terms of the dimensionless quantities $\alpha$, $\beta$.}{0.6}
+
+\parthead{Part D. Experiment (3.1 points)}
+
+\noindent In the experiment one can directly control not the flux of liquid but the height at which the corresponding reservoir is placed.
+
+The acceleration due to gravity is $g = 9.8~\text{m/s}^2$.
+
+Water is used as liquid 2; it is always supplied from the height $h_2 = 0.5~\text{m}$.
+
+The density of water is $\rho_2 = 10^3~\text{kg/m}^3$.
+
+The viscosity of water is $\eta = 8.9 \cdot10^{-4}~\text{kg/(m} \cdot \text{s)}$.
+
+A rheostat is a capillary of radius $r= 130~\mu\text{m}$ and length $L=0.5~\text{m}$.
+
+A gap of length $l = 43~\text{mm}$, width $w= 3~\text{mm}$ and $d = 175~\mu\text{m}$ is used.
+
+\qbox{D1}{Find the hydrodynamic resistance of each rheostat if water flows through it. Let a salt solution with density $\rho_1 = 1.15 \cdot 10^3~\text{kg/m}^3$ and viscosity equal to that of water be used as liquid 1. Find $q_G$ for this gap.}{0.6}
+
+\qbox{D2}{Find the relative width $w_1/w$ of the stream of liquid 1 (the salt solution) for the cases when liquid 1 is supplied from the heights $h_1 = 0.25~\text{m},\, 0.5~\text{m},\,1.0~\text{m}$.}{0.3}
+
+\qbox{D3}{How does the width of the stream change if the influence of gravity is neglected? Calculate the relative width of the stream for the same parameters $h_1 = 0.25~\text{m},\, 0.5~\text{m},\,1.0~\text{m}$ as in the previous question, without taking gravity into account.}{0.3}
+
+\qbox{D4}{Now let some liquid 1 with density $\rho_1^\prime = 0.8 \cdot 10^3~\text{kg/m}^3$ and viscosity equal to that of water flow in the centre.\newline
+Find the ratio $w_1/w$ for $h_1 = 0.25~\text{m},\, 0.5~\text{m},\,1.0~\text{m}$.}{0.3}
+
+\qbox{D5}{Sketch qualitatively on one graph the dependences of $w_1/w$ on $h_2/h_1$ for three cases: a) no gravity, b) the salt solution flows in the centre, c) the liquid with density $\rho_1^\prime$ flows in the centre. All parameters are as in the previous questions; the height $h_2$ is fixed and only $h_1$ changes.}{0.8}
+
+\qbox{D6}{In all the calculations we assumed that the fluxes did not depend on time.\newline
+Let the reservoir for water (liquid 2) be a cylinder of radius $r_r = 20~\text{mm}$.\newline
+Estimate the time during which the water level in the reservoir decreases by $\delta h_2 = 10~\text{cm}$. If the experiment is carried out in a time of this order, the change in the water level in the reservoir will have practically no effect on it. The initial level is $h_2 = 0.5~\text{m}$.}{0.8}
+
+\end{document}

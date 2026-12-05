@@ -1,0 +1,407 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Two Pendulums}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. One pendulum (2.9 points)}
+\qbox{A1}{Find the tension of the pendulum thread averaged over a period, $\langle T\rangle$. Express the answer in terms of the angular amplitude of oscillations $\alpha$ and the parameters of the pendulum.}{0.50}
+If the current deflection angle of the bob is $\varphi$ and the speed of the bob is $v = l \dot{\varphi}$, the tension of the thread is
+
+\[T = mg \cos \varphi + \frac{m v^2}{l} \approx mg\left(1 - \frac{\varphi^2}{2} \right) + ml \dot{\varphi}^2.\]
+
+The mean squares of the angle and of its derivative for harmonic oscillations are expressed in terms of the amplitude $\alpha$ as
+
+\[\langle \varphi^2\rangle = \frac{\alpha^2}{2}, \quad \langle \dot{\varphi}^2\rangle = \frac{\alpha^2 \omega^2}{2},\]
+
+where $\omega^2 = g/l$ is the angular frequency of oscillation squared.
+
+Hence we obtain
+
+\[\langle T \rangle = mg \left(1 - \frac{\langle \varphi^2 \rangle}{2} \right) + ml \langle \dot{\varphi}^2 \rangle = mg \left( 1 + \frac{\alpha^2}{4}\right).\]
+
+\ans{\[\langle T \rangle = mg \left( 1 + \frac{\alpha^2}{4}\right)\]}
+
+\qbox{A2}{Now let the length of the pendulum thread be changed slowly, so that the relative change in length during one period of oscillation is small. What work is done on the bob if the length of the thread changes by $\Delta l \ll l$? Express the answer in terms of the angular amplitude of oscillations $\alpha$ (considering it constant) and the parameters of the pendulum.}{0.20}
+The work of the tension force equals the product of the average tension and the displacement. Note that when the length of the thread increases, the displacement is directed opposite to the force, so the work is negative. One can also take into account the work of gravity $mg \Delta l$ acting on the bob; then the total work equals $A = - mg \Delta l \alpha^2/4$.
+
+\ans{\[A = - mg \Delta l \left(1 + \frac{\alpha^2}{4} \right)\]}
+
+\qbox{A3}{At the initial moment the length is $l_0$ and the energy of oscillations is $W_0$. Find the energy of oscillations $W_1$ when the length of the thread becomes $l_1$. The potential energy is always measured from the lowest position of the bob, i.e.\ the zero of potential energy shifts as the length of the thread changes!}{0.80}
+The change in the energy of the bob equals the work done on it by external forces when the length of the thread changes. The first term in the work, $- mg \Delta l$, corresponds to the change in the potential energy of the bob in the equilibrium position. We measure the potential energy from the equilibrium position, so this term need not be taken into account further. The energy of oscillations is expressed in terms of their amplitude:
+
+\[W = m g l \frac{\alpha^2}{2}.\]
+
+The rate of change of energy is
+
+\[\frac{dW}{dt} = - mg \frac{\alpha^2}{4} \frac{dl}{dt}.\]
+
+Let us express the amplitude here in terms of the energy:
+
+\[\frac{dW}{dt} = -\frac{W}{2l}\frac{dl}{dt}.\]
+
+Hence
+
+\[\frac{dW}{W} = - \frac{1}{2} \frac{dl}{l}, \quad \ln W = -\frac{1}{2} \ln l + const,\]
+
+and therefore
+
+\[W  \sim l^{-1/2}\]
+
+It follows from this relation that when the length of the pendulum thread changes slowly, the ratio $W/\omega \approx const$ remains constant. It is called the adiabatic invariant.
+
+\ans{\[W_1 = W_0 \sqrt{\frac{l_0}{l_1}}\]}
+
+\qbox{A4}{Under the conditions of the previous question, find the amplitude $\alpha_1$ when the length of the pendulum becomes $l_1$. At the initial moment the length of the thread is $l_0$ and the amplitude of oscillations is $\alpha_0$.}{0.40}
+The amplitude of oscillations is determined by the energy,
+
+\[W \sim l \alpha^2,\]
+
+therefore
+
+\[\alpha \sim W^{1/2}l^{-1/2} \sim l^{-3/4}.\]
+
+Then the final amplitude is
+
+\ans{\[\alpha_1 = \alpha_0 \left( \frac{l_1}{l_0}\right)^{3/4}\]}
+
+\qbox{A5}{Now let the pendulum have a charge $q >0$ and be placed in an external electric field $E$ directed vertically ($E>0$ when the field is directed downwards). This electric field changes slowly with time. Let the field be zero at the initial moment and the amplitude of oscillations of the bob be $\alpha_0$. Consider this system in the same way as in questions A1--A4. Find the amplitude of oscillations of the bob $\alpha_2$ when the electric field becomes $E_1$. Assume that the field changes slowly enough that the change in amplitude during one period is small. The length of the pendulum is constant and equal to $l$.}{1.00}
+If the electric field is constant and equal to $E$, the pendulum moves in the same way as in an equivalent gravitational field with free-fall acceleration $g_1 = g + qE/m$. When the field changes, the frequency of oscillation $\omega =\sqrt{g_1/l}$ also changes. Since the field varies, its work over a period is not zero, even though the bob returns to its initial point. Let the electric field change by $\Delta E$ during a period of oscillation $T$. Let us find the corresponding work; it equals the change in the kinetic energy of the bob. It is important that we consider an interval that begins when the bob passes through the equilibrium position. Then all the energy of the bob at the beginning and at the end is kinetic, and hence the work equals the increase in the energy of oscillation.
+
+The dependence of the deflection angle of the pendulum on time has the form $\varphi  =  \alpha \sin \omega t$, and the vertical coordinate of the pendulum is $z = l(1- \cos \varphi) \approx l \varphi^2/2$ (the $z$ axis points upwards).
+
+Then the work of the electric field is
+
+\[dA = -q E dz =  -q El \varphi d \varphi = - q E l \alpha \sin\omega t \omega \alpha \cos\omega t dt = -q El \omega \alpha ^2 \sin \omega t \cos \omega t dt.\]
+
+The electric field is $E = E_0 + \Delta E\frac{t}{T}$, and only the varying part of the field contributes to the work over a period, so the total work is
+
+\[A =  -q l \omega \alpha ^2\frac{\Delta E}{T} \int_0^T dt\, t \sin \omega t \cos \omega t\]
+
+Let us calculate the integral:
+
+\[\int_0^T dt\, t \sin \omega t \cos \omega t = \frac{1}{2}\int_0^T tdt\, \sin 2 \omega t =   \frac{1}{2}\int_0^T td \left(- \frac{\cos 2 \omega t}{2 \omega} \right) =\]
+
+\[\left.- \frac{t \cos 2\omega t}{ 4 \omega }\right|_0^T + \frac{1}{4 \omega}\int_0^T dt \cos 2 \omega t = - \frac{T}{4 \omega}.\]
+
+\[A = \frac{1}{4}q l  \alpha ^2\Delta E\]
+
+Then the rate of change of energy is
+
+\[\frac{dW}{dt} = \frac{A}{T} = \frac{1}{4}q l  \alpha ^2 \frac{dE}{dt}.\]
+
+The energy of oscillations is expressed in terms of the amplitude:
+
+\[W = (mg + qE)l \alpha^2/2\]
+
+\[\frac{dW}{dt} = \frac{qW}{2(mg +qE)} \frac{dE}{dt}\]
+
+\[\frac{dW}{W} = \frac{1}{2} \frac{q dE}{q E + mg}, \quad \ln W = \frac{1}{2} \ln(qE + mg) + const\]
+
+Thus we obtain
+
+\[W \sim \sqrt{g+ qE/m}\]
+
+i.e.\ again the adiabatic invariant $W/\omega$ is conserved.
+
+Hence the amplitude is
+
+\[\alpha \sim \left( g + \frac{qE}{m}\right)^{-1/4}\]
+
+\ans{\[\alpha_2 = \alpha_0 \left( 1 + \frac{qE_1}{mg}\right)^{-1/4}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Two pendulums (4.2 points)}
+\qbox{B1}{Let $m_1 = m + \delta m$, $m_2 = m$, $\delta m \ll m$. The initial speed of bob $m_1$ is zero, the initial amplitude of oscillations of the second bob is $\alpha_0$, and the length of the right section of the thread is $l_0$.\newline
+Find the average acceleration $a_0$ of the left bob at the initial moment. The averaging is over the period of oscillation of the right bob. Take $a_0 >0$ if the acceleration is directed upwards.}{0.90}
+The average tension of the thread equals $T = m_2 g (1 + \alpha_0^2/4) - m_2 a_0$; here the first term is the average tension of the thread from the previous part, and the last contribution arises from the acceleration of the second bob along the thread.
+
+Newton's second law for the first bob (after averaging over the motion of the second one):
+
+\[m_1 a_0  = - m_1 g + m_2 g (1 + \alpha_0^2/4) - m_2 a_0.\]
+
+Substituting the values of the masses, we obtain
+
+\[(m_1+m_2) a_0 = - (m + \delta m)g + mg + mg \alpha_0^2/4 = - \delta m g + m g \alpha_0^2/4.\]
+
+All the terms on the right-hand side are small, so on the left we can neglect the difference between $m_1$ and $m$; then the acceleration is
+
+\ans{\[a_0 = -\frac{\delta m}{2m} g + g \frac{\alpha_0^2}{8}\]}
+
+\qbox{B2}{For which value $\delta m_0$ will the left bob on average not move?}{0.20}
+The average acceleration vanishes when
+
+\ans{\[\delta m = m\frac{\alpha_0^2}{2}\]}
+
+\qbox{B3}{Let $\delta m = \delta m_0$. Find the maximum displacement $z_{max}$ of bob $m_1$ from its initial position.}{1.00}
+Let us write the equation of motion of bob $m_1$; denote its coordinate by $z$, the initial value of the coordinate is zero, and the $z$ axis points upwards.
+
+\[m_1 \ddot{z} =  - m_1 g + T.\]
+
+To a first approximation the left bob does not affect the motion of the right one. Then the law of motion of the right bob is
+
+\[\varphi(t) = \alpha_0 \cos \omega t, \quad \omega = \sqrt{\frac{g}{l_0}},\]
+
+and the tension of the thread is
+
+\[T = m_2( g \cos \varphi + l_0 \dot{\varphi}^2)  - m_2 \ddot{z}= m\left( g - g\frac{\varphi^2}{2}+ l _0\dot{\varphi}^2 \right) - m_2\ddot{z};\]
+
+\[T = mg\left(1 -  \frac{\alpha_0^2}{2} \cos^2 \omega t + \alpha_0^2 \sin^2 \omega t  \right) - m \ddot{z}.\]
+
+The equation of motion is
+
+\[2m \ddot{z} = - (m + \delta m)g + mg\left(1 -  \frac{\alpha_0^2}{2} \cos^2 \omega t + \alpha_0^2 \sin^2 \omega t  \right).\]
+
+Substituting the value $\delta m = \delta m_0$:
+
+\[2m \ddot{z}= mg \alpha_0^2\left(- \frac{1}{4} -\frac{1}{2} \cos^2 \omega t +  \sin^2 \omega t\right) = \frac{3 m g \alpha_0 ^2}{4} \left( 1 - 2 \cos^2 \omega t\right)=- \frac{3 m g \alpha_0 ^2}{4}\cos 2 \omega t.\]
+
+The solution of this equation with the given initial conditions is
+
+\[z = \frac{3 g \alpha_0^2}{32 \omega^2}\left( \cos2 \omega t -1\right).\]
+
+The displacement is maximal when $\cos 2\omega t = -1$; then
+
+\[z = - \frac{3 g \alpha_0^2}{16 g/l_0} = - \frac{3}{16} l_0 \alpha_0^2;\]
+
+the minus sign means that the bob moves downwards. We see that the displacement of the bob is indeed small, so the motion of the right bob does not change.
+
+\ans{\[z_{max} =  \frac{3}{16} \alpha_0^2 l_0\]}
+
+\qbox{B4}{If the value of $\delta m$ does not differ very much from $\delta m_0$, bob $m_1$ will oscillate with an angular frequency much smaller than the frequency of oscillation of the right bob. Find this frequency $\Omega$ and also the amplitude $B$ of the oscillations. For which values of $\Delta m = \delta m - \delta m_0$ can these oscillations be considered harmonic?}{1.30}
+Again we write the equation of motion of the left bob averaged over a period. Let the amplitude of oscillation of the right bob at the current moment be $\alpha(t)$; then
+
+\[\ddot{z} =  - \frac{\delta m}{2m} g + \frac{1}{8} g \alpha^2(t).\]
+
+During the motion the length of the right thread changes, and according to A4 the amplitude of oscillation also changes:
+
+\[\alpha(t) = \alpha_0\left( \frac{l_0}{l(t)}\right)^{3/4}.\]
+
+The current length of the right thread is expressed in terms of the displacement of the left bob, $l(t) = l_0 + z$. Then the equation of motion takes the form
+
+\[\ddot{z} = - \frac{\delta m}{2m} g + \frac{1}{8} g \alpha_0^2 \left( \frac{l_0}{l_0 + z}\right)^{3/2}\]
+
+We write $\delta m= \delta m_0 + \Delta m$ and expand the right-hand side of the equation to first order in $z$:
+
+\[\ddot{z} = -\frac{\delta m_0}{2m}g - \frac{\Delta m}{2m} g + \frac{1}{8} g \alpha_0^2 \left( 1 - \frac{3}{2} \frac{z}{l_0}\right) = - \frac{\Delta m}{2m} g - \frac{3g \alpha_0^2}{16 l_0} z.\]
+
+This is the equation of harmonic oscillations with frequency
+
+\[\Omega = \alpha_0\sqrt{\frac{3 g}{16 l_0}}\]
+
+Because of the constant term on the right-hand side, the solution of the equation is the sum of a constant displacement and a harmonic oscillation. Taking into account that the displacement is zero at the initial moment, the law of motion has the form
+
+\[z = - \frac{\Delta m}{m} \frac{8 l_0}{3  \alpha_0^2} (1 - \cos \Omega t) = -B(1 - \cos \Omega t).\]
+
+The coefficient in front of the cosine is the amplitude of the oscillations.
+
+We obtained the equation of harmonic oscillations by expanding the equation of motion in $z/l_0$. The approximation works if the amplitude of the oscillations is small, $B \ll l_0$, i.e.
+
+\[\frac{\Delta m}{m} \ll \alpha_0^2.\]
+
+\ans{\[\Omega = \alpha_0\sqrt{\frac{3 g}{16 l_0}}\]
+
+\[B = \frac{\Delta m}{m} \frac{8 l_0}{3 \alpha_0^2}\]
+
+\[\frac{\Delta m}{m} \ll \alpha_0^2.\]}
+
+\qbox{B5}{Now let the value $\delta m  \ll m$ be arbitrary. Find the maximum and minimum lengths of the right section of the thread during the subsequent motion.}{0.80}
+The initial energy of oscillation of the right bob is
+
+\[W_0 = m g l_0 \frac{\alpha_0^2}{2}.\]
+
+If at some moment the length of the right thread equals $l$, the energy of oscillation at this moment is
+
+\[W = W_0 \frac{l_0^{1/2}}{l^{1/2}}.\]
+
+The change in potential energy in the gravitational field is
+
+\[\Delta U = \delta m g (l - l_0).\]
+
+Let us write the law of conservation of energy, taking into account that at the extreme points the kinetic energy of the vertical motion of the bobs is zero:
+
+\[W_0 = W + \delta m g (l - l_0) = W_0 \frac{l_0^{1/2}}{l^{1/2}} + \delta m g (l - l_0).\]
+
+Introduce the notation
+
+\[x^2 = \frac{l}{l_0}, \quad \xi = \frac{W_0}{\delta m g l_0} = \frac{m \alpha_0^2 }{2 \delta m};\]
+
+then we obtain an equation for $x$:
+
+\[\xi \left( 1 - \frac{1}{x}\right) =  x^2 -1.\]
+
+This equation always has the solution $x=1$, corresponding to the initial position of the bobs. We transform it:
+
+\[\xi = \frac{x^2-1}{1-1/x} =  x(x+1).\]
+
+The roots of this equation are
+
+\[x = \pm \sqrt{\xi + 1/4} - 1/2.\]
+
+Only positive solutions make sense, so further we consider only the plus sign in front of the root.
+
+It corresponds to the length of the thread
+
+\[l_1 = l_0 \left(\sqrt{\frac{m \alpha_0^2 }{2 \delta m} + \frac{1}{4}}- \frac{1}{2}\right)^2.\]
+
+For $\xi >2$, $l_1 >l_0$ (i.e.\ $ \alpha_0^2 > 4 \delta m/m$), and $l_1$ is the maximum length of the thread, while the minimum is $l_0$. If $\xi <2$, $l_1$ is the minimum, and the maximum is $l_0$.
+
+Note that the boundary value $\xi = 2$ corresponds exactly to the value $\delta m/m = \alpha_0^2/4$ at which the left bob does not move on the whole. If the mass of the left bob is greater than the critical one, it moves down and the length of the right thread decreases. If the mass is less than the critical one, the left bob moves up and the length of the thread increases.
+
+\ans{For $\delta m/m > \alpha_0^2/4$: $l_{min} = l_1$, $l_{max} = l_0$.
+
+For $\delta m/m > \alpha_0^2/4$: $l_{min} = l_0$, $l_{max} = l_1$.
+
+\[l_1 = l_0 \left(\sqrt{\frac{m \alpha_0^2 }{ \delta m} + \frac{1}{4}}- \frac{1}{2}\right)^2\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Electric circuit (0.9 points)}
+\qbox{C1}{Consider an oscillating circuit consisting of an inductor $L$ and a parallel-plate capacitor with vacuum between its plates. The distance between the capacitor plates is changed slowly. Let the initial capacitance of the capacitor be $C_0$ and the initial current amplitude in the circuit be $I_0$. Consider the system in the same way as in questions A1--A4. Find the current amplitude $I_1$ at the moment when the capacitance of the capacitor becomes $C_1$.}{0.90}
+Let the amplitude of oscillation of the charge on the capacitor at some moment be $Q$; then the energy of oscillation in the circuit is
+
+\[W = \frac{Q^2}{2 C},\]
+
+where the capacitance of a capacitor with distance $d$ between the plates is
+
+\[C = \frac{\varepsilon_0 S}{d}.\]
+
+If at a given moment the charge of the capacitor plates is $q$, the electric field in it is
+
+\[E = \frac{q}{\varepsilon_0 S},\]
+
+the plates attract each other with a force
+
+\[F = \frac{q^2}{2 \varepsilon_0 S},\]
+
+and the average force of attraction is
+
+\[\langle F \rangle = \frac{Q^2}{4 \varepsilon_0 S}.\]
+
+Then if, over a time much longer than the period of oscillation, the distance between the plates is changed by $\Delta d \ll d$, the work done is
+
+\[A = \langle F \rangle \Delta d = \frac{Q^2}{4 \varepsilon_0 S} \Delta d = \frac{C}{2 \varepsilon_0 S} W \Delta d = \frac{1}{2} W \frac{\Delta d}{d}.\]
+
+Thus the rate of change of the energy of oscillation is
+
+\[\frac{dW}{dt} = \frac{1}{2} \frac{d}{dt} d,\]
+
+whence we obtain
+
+\[\ln W = \frac{1}{2}\ln d + const, \quad W \sim d^{1/2} \sim C^{-1/2}.\]
+
+This dependence of the energy on the capacitance corresponds to the adiabatic invariant $W/\omega = const$, since $\omega \sim C^{-1/2}$. The invariant has the same form as in mechanics.
+
+The energy is expressed in terms of the current amplitude:
+
+\[W = \frac{LI^2}{2},\]
+
+so $I \sim W^{1/2}$, and therefore
+
+\ans{\[I_1 = I_0 \left( \frac{C_0}{C_1}\right)^{1/4}.\]}
+
+\end{document}

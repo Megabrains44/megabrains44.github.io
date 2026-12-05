@@ -1,0 +1,266 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Maxwell's ``Fish-Eye'' (12 points)}
+\end{center}
+\vspace{-6pt}
+
+\noindent\absfig{432.2pt}{103.8pt}{\includegraphics[width=69.64pt]{figs/f1_c.png}}%
+\begin{minipage}[t]{344pt}
+\setlength{\parindent}{15pt}
+\indent A stigmatic image is an image each point of which corresponds to exactly one point of the object being imaged.
+
+An optical system that forms a stigmatic image of a three-dimensional region is called absolute. To form a stigmatic image, it is necessary that the rays emitted by each point of the optical object intersect at exactly one point after passing through the optical system. As a consequence, such systems are free from aberration and diffraction of light. An example of an absolute optical system is Maxwell's ``fish-eye'', which is an inhomogeneous spherically symmetric medium.
+
+In this problem you will first describe the optical parameters of the ``fish-eye'' and then analyse the images obtained using this system.
+
+\vspace{6pt}
+\noindent{\bfseries\fontsize{12}{14.4}\selectfont Part A. Refractive index of the ``fish-eye'' (3.5 points)}\par\vspace{4pt}
+\noindent First consider a medium with an arbitrary dependence $n(r)$.
+
+Denote the centre of the medium by $O$ and a point of the ray trajectory by $A$, with $OA = r$.
+
+Also introduce the angle $\alpha$ between the wave vector of the ray $\vec{k}$ and the vector $\overrightarrow{OA}$.
+\end{minipage}\par\vspace{38pt}
+
+\qbox{A1}{The curvature $\rho$ of a plane curve is the reciprocal of the radius of curvature of the trajectory. It can be found as follows:
+\[\rho=\frac{d\theta}{dl}\]
+where $dl$ is an element of length of the curve and $d\theta$ is the angle of rotation of the tangent to the curve. Express the curvature of the ray trajectory $\rho$ in terms of $r$, $\alpha$ and $\dfrac{d\alpha}{dr}$.}{0.3}
+
+\vspace{9pt}\qbox{A2}{Consider an arbitrary ray trajectory. Let the refractive index at $OA_0=r_0$ be $n(r_0)=n_0$ and the angle $\alpha(r_0)=\alpha_0$.\newline
+Express the curvature of the ray trajectory at $OA=r$ in terms of $n_0$, $r_0$, $\alpha_0$, $r$, $n(r)$ and $\dfrac{dn(r)}{dr}$.}{1.0}
+
+\vspace{4pt}Maxwell's ``fish-eye'' has the following property: any ray emitted at some point of it moves along a line of constant curvature.
+
+\vspace{8pt}\qbox{A3}{Using the result of question \textbf{A2}, show that the curvature of the trajectory of any ray is constant provided that
+\[n(r)=\frac{n_1}{1+\left(\dfrac{r}{a}\right)^2}\]
+where $n_1$ and $a$ are some positive constants.\newline
+In all the other questions of Part \textbf{A} these constants are considered known.\newline
+Express the curvature of the ray trajectory $\rho$ in terms of $a$, $r_0$ and $\alpha_0$.}{0.4}
+
+\vspace{16pt}\qbox{A4}{What is the maximum possible curvature of the ray trajectory $\rho_{max}$ for arbitrary values of $r_0$ and $\alpha_0$?\newline
+Express the answer in terms of $a$.}{0.2}
+
+\qbox{A5}{Show that the trajectories of all rays emitted from a point $A$ at a distance $r_0$ from the point $O$ indeed pass through one common point $B$.\newline
+Also find the distance $AB=L$. Express the answer in terms of $r_0$ and $a$.}{0.8}
+
+\newpage
+
+\qbox{A6}{It follows from Fermat's principle that the travel time of all rays from point $A$ to point $B$ is the same.\newline
+Find the time $T$ after the flash of the rays at which they are focused.\newline
+Express the answer in terms of $n_1$, $r_0$, $a$ and the speed of light in vacuum $c$.\newline
+\textit{Note:} you may need the following integral:
+\[\int\frac{dx}{1+k\cos x}=\frac{2}{\sqrt{1-k^2}}\arctan\left(\sqrt{\frac{1-k}{1+k}}\tan\frac{x}{2}\right)+\text{const}\quad\text{for}\quad  -1<{k}<1\]}{0.8}
+
+\parthead{Part B. Sources on the surface of the ``fish-eye'' (2.5 points)}
+\noindent In 1905 Robert Wood realized the idea of the ``fish-eye'', using a ball of radius $R$ whose refractive index $n$ depended on the distance $r$ from the centre of the ball according to the law
+\[n(r)=\frac{2}{1+\left(\dfrac{r}{R}\right)^2}\]
+
+In this part of the problem you are asked to study the images of point light sources on the surface of the ``fish-eye'' in a system consisting of it and an ideal converging lens.
+
+Two point light sources are located on the surface of the ``fish-eye''. The figure on graph paper shows the positions of the point light sources $S_1$ and $S_2$, their images $S'_1$ and $S'_2$ in the system consisting of the ``fish-eye'' and the ideal converging lens (it is not known whether the source and the image with the same index correspond to each other), and also the principal optical centre of the lens $O$.
+
+The figure is drawn to some scale; $L=10~\text{cm}$ is the side of a square cell. The ``fish-eye'' lies entirely beyond the focal plane of the lens.
+
+\absfig{51pt}{421.1pt}{\includegraphics[width=496.1pt]{figs/f2.png}}%
+
+\newpage
+
+\qbox{B1}{Find the radius $R$ of the ``fish-eye''.}{1.2}
+
+\qbox{B2}{Does the image $S'_1$ correspond to the source $S_1$? Justify your answer.}{0.1}
+
+\qbox{B3}{Find the focal length $F$ of the lens.}{1.2}
+
+\parthead{Part C. Focal length of the ``fish-eye'' (2.0 points)}
+\noindent In this part of the problem you will describe the ``fish-eye'' as a lens in an optical system. In all questions of this part, work in the paraxial approximation.
+
+Consider a ball of radius $R$ whose refractive index $n$ depends on the distance $r$ from its centre according to the law
+\[n(r)=\frac{n_1}{1+\left(\dfrac{r}{a}\right)^2}\qquad n_1\geq{1+\left(\dfrac{R}{a}\right)^2}\]
+
+Recall that the optical centre of an optical system (if it exists) is a point $O$ such that any ray passing through it is neither refracted nor displaced. For the ``fish-eye'' this point is its centre.
+
+The focal length $F$ of an optical system is the distance between its optical centre $O$ and the focusing point $F'$ of a parallel beam of rays passing near the optical centre of the system, i.e.\ $F=OF'$.
+
+Consider a ray incident on the ``fish-eye'' at an angle of incidence $\alpha\ll{1}$. Denote the angles as shown in the figure:
+\begin{enumerate}[label=\arabic*.,leftmargin=26pt,itemsep=1pt,topsep=3pt]
+\item $\alpha$ is the angle of incidence of the ray;
+\item $\theta$ is the angle of refraction of the ray;
+\item $\Delta\varphi$ is the angle of rotation of the velocity vector of the ray during its motion inside the ``fish-eye'';
+\item $\Delta\alpha$ is the total angle of rotation of the velocity vector of the ray;
+\item $\beta=\angle{NOM}$ is the angle characterizing the point at which the ray leaves the ``fish-eye''.
+\end{enumerate}
+
+\absfig{185.7pt}{517.1pt}{\includegraphics[width=226.7pt]{figs/f3.png}}%
+
+\newpage
+
+In what follows, if the focusing point $F'$ lies to the left of point $O$, we shall consider the ``fish-eye'' a diverging lens, and if to the right, a converging one.
+
+\qbox{C1}{Find $\Delta{\varphi}$. Express the answer in terms of $\alpha$, $n_1$, $a$ and $R$.}{0.5}
+
+\qbox{C2}{$\Delta{\alpha}$ can be written as $\Delta{\alpha}=k\alpha$.\newline
+Find the proportionality coefficient $k$. Express the answer in terms of $n_1$, $R$ and $a$.}{0.3}
+
+\qbox{C3}{Express the focal length $F$ of the ``fish-eye'' in terms of $R$ and $k$.}{0.2}
+
+\qbox{C4}{For fixed values of $n_1$, state whether the lens is converging or diverging for different values of the parameter $a$. Justify your answer.\newline
+Plot the graphs of the focal length $F(x)$ versus the parameter $x=\dfrac{R}{a}$ for all its possible values for $n_1=1.5;\ 2.0;\ 2.5;\ 3.0;\ 4.0$ and $R=5$~a.u.}{1.0}
+
+\parthead{Part D. Determining the parameters of the ``fish-eye'' (4.0 points)}
+\noindent In this part of the problem the following optical system is analysed.
+
+The centre $O$ of a ``fish-eye'' of radius $R=15~\text{cm}$ is located on the principal optical axis of an ideal thin lens of some radius $r$, at a distance $L=20~\text{cm}$ from the centre of the lens $O'$. Behind the lens, at the same distance $L$ from it, there is a flat screen. A very narrow laser beam, parallel to the principal optical axis of the lens and at a height $h$ above it, is directed at the fish-eye; after passing through the optical system it hits the screen. The focal lengths of the lens and of the ``fish-eye'' are denoted $F$ and $F_0$ respectively.
+
+Recall that the focal length $F$ is an algebraic quantity, positive for a converging lens and negative for a diverging one.
+
+\absfig{58.1pt}{449.9pt}{\includegraphics[width=481.9pt]{figs/f4.png}}%
+\par\vspace*{318pt}
+
+The graph shows two dependences of the coordinate $y$ of the laser beam on the screen on the height $h$ of the laser above the principal optical axis. The blue (upper) dependence is obtained when the laser beam passes
+
+\newpage
+
+\noindent through the lens, and the red (lower) dependence is obtained if the laser beam falls directly on the screen, bypassing the lens. In the experiment with the lens of radius $r$, a jump in $y$ is observed at $h_1=2.10~\text{cm}$, and $y$ tends to infinity at $h_2=8.66~\text{cm}$.
+
+The derivative $\dfrac{dy}{dh}$ at zero in the experiment with the lens was found to be $k_1=8.62$.
+
+The lens was removed and the experiment was repeated, which is entirely represented by the lower (red) dependence.
+
+The derivative $\dfrac{dy}{dh}$ at zero in the experiment without the lens was found to be $k_2=5.80$.
+
+In all questions of this part, the notation for the angles is the same as introduced in Part \textbf{C}, i.e.\ $\Delta{\alpha}=k\alpha$.
+
+\absfig{51pt}{215pt}{\includegraphics[width=496.1pt]{figs/f5.png}}%
+
+\newpage
+
+In questions \textbf{D1--D5} work in the paraxial approximation.
+
+\qbox{D1}{Find the dependence of the coordinate $y$ of the beam on the screen on $h<h_1$ in the experiment with the lens. Express the answer in terms of $h$, $L$, $F_0$, $F$ and $R$.}{0.6}
+
+\qbox{D2}{Find the dependence of the coordinate $y$ of the beam on the screen on $h<h_1$ in the experiment without the lens. Express the answer in terms of $h$, $L$, $F_0$, $F$ and $R$.}{0.4}
+
+\qbox{D3}{Find, to three significant figures, the values of the focal length of the ``fish-eye'' $F_0$ and of the proportionality coefficient $k$.}{0.2}
+
+\qbox{D4}{Determine the numerical value of the radius of the lens $r$.}{0.3}
+
+\qbox{D5}{Find, to three significant figures, the numerical value of the focal length of the lens $F$. Is the lens converging or diverging?}{0.3}
+
+The proportionality coefficient $k$ is not enough to determine the parameters $n_1$ and $a$ of the ``fish-eye''. From the asymptotic tendency of $y$ to infinity at $h=h_2$ we obtain a second equation relating $n_1$ and $a$. For this, the ray trajectory in the ``fish-eye'' must be described exactly.
+
+Denote the angle of incidence of the beam at $h=h_2$ by $\alpha_0$.
+
+\qbox{D6}{Obtain an exact expression for $\Delta{\varphi}$. Express the answer in terms of $\alpha$, $n_1$, $a$, $R$.}{0.6}
+
+\qbox{D7}{Obtain an equation determining $n_1$. The equation must contain only $n_1$, $\alpha_0$ and $k$.}{0.6}
+
+The equation you have obtained cannot be solved on the calculator provided to you, since it cannot be entered into it as a whole. However, the angles $\theta$ and $\Delta{\varphi}$ can be found with the calculator.
+
+\qbox{D8}{Enter into the table in the answer sheet the values of the angles $\theta(n_1)$ and $\Delta{\varphi}(n_1)$, to hundredths of a degree, for the specified values of $n_1$. Find, to two significant figures, the values of $n_1$ and $a$.}{1.0}
+
+\end{document}

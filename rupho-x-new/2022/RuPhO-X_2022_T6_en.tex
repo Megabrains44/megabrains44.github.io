@@ -1,0 +1,142 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Oscillations in a Charged Cylinder}
+\end{center}
+\vspace{-6pt}
+
+\par\vspace{4pt}You may need the integral:
+\[\int\frac{\mathrm{d}x}{\sqrt{a^2+x^2}} = \operatorname{arctanh}\frac{x}{\sqrt{a^2+x^2}} + \text{const},\]
+where $\operatorname{arctanh}y$ denotes the inverse hyperbolic tangent of the number $y$.
+
+\par\vspace{0.30pt}\qbox{A1}{A disc of radius $R$ is charged with surface charge density $\sigma_R$. Determine the potential $\varphi(y)$ at a point on the axis at a distance $y$ from the centre of the disc. The potential is zero at infinity.}{0.5}
+
+\par\vspace{0.20pt}\qbox{A2}{Two such discs of radius $R$, charged with surface charge density $\sigma_R>0$, are parallel to each other. The distance between the centres of the discs is $2L$; the centres lie on the axis of the discs. A charge $q$ of mass $m$, which can move only along the axis of the discs, is in the equilibrium position. Determine the angular frequency $\omega_1$ of oscillations of this charge. What is the sign of the charge?}{1.0}
+
+\par\vspace{0.30pt}\qbox{A3}{Now this charge can move only in the perpendicular direction. Express the angular frequency $\omega_2$ of oscillations in this case in terms of $\omega_1$. What is the sign of the charge now?}{1.0}
+
+\par\vspace{0pt}\qbox{B1}{The lateral surface of a cylinder of radius $R$ and length $L$ is charged with surface charge density $\sigma_L$. Determine the potential at a point on the axis at a distance $z$ from the centre of one of the bases of the cylinder. The potential is zero at infinity.}{1.0}
+
+\absfig{225pt}{364pt}{\includegraphics{figs/f1.pdf}}%
+\par\vspace*{281pt}
+
+\par\vspace{0.70pt}\qbox{B2}{Two such cylinders (of radius $R$ and length $L$, surface charged with surface charge density $\sigma_L>0$) are placed end to end and have a common axis. A charge $q$ of mass $m$, which can move only along the axis of the cylinders, is in the equilibrium position. Determine the angular frequency $\omega_3$ of oscillations of this charge. What is the sign of the charge?}{1.0}
+
+\par\vspace{3.40pt}\qbox{B3}{Now this charge can move only in the perpendicular direction. Express the angular frequency $\omega_4$ of oscillations in this case in terms of $\omega_3$. What is the sign of the charge now?}{0.5}
+
+\newpage
+
+\par\vspace{-6.20pt}\qbox{C1}{A charged cylinder of radius $R$ and height $L=40R/9$ consists of the lateral surface and one base. The surface charge density of the lateral surface is $\sigma_L$, that of the base is $\sigma_R$. If a point charge is placed at the centre of the opposite base, it turns out to be in equilibrium. Determine the ratio $\sigma_L/\sigma_R$.}{1.5}
+
+\absfig{225pt}{122pt}{\includegraphics{figs/f2.pdf}}%
+\par\vspace*{300pt}
+
+\par\vspace{-4pt}\qbox{C2}{A charged cylinder of radius $R=28b$ and height $L=45b$ consists of the lateral surface and one base. The charge of the lateral surface is $\sigma_L=-8\sigma_0$, the charge of the base is $\sigma_R=25\sigma_0>0$. A particle with charge $q>0$ is placed on the axis of this system. Determine numerically (to 5 significant figures) the coordinates $z$ (in units of $b$) of the equilibrium positions if the particle can move only along the axis. The coordinate $z$ is measured as in the figure.}{2.5}
+
+\par\vspace{0.00pt}\qbox{C3}{Under the conditions of the previous question the particle is placed at the equilibrium position closest to the cylinder; its mass is $m$. Determine the angular frequency $\omega$ of small oscillations of the particle.}{1.0}
+
+\end{document}
