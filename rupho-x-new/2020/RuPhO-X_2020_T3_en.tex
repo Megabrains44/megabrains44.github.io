@@ -1,0 +1,176 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Physics of Flight}
+\end{center}
+\vspace{-6pt}
+
+\parthead{Part A. Aerodynamic force, gliding, flight}
+
+A body moving uniformly in a medium (for example, an aircraft wing in air) is acted upon by the aerodynamic force $F_A$. From general considerations it is clear that the magnitude of this force depends on the speed of the medium relative to the body $v$, the density of the medium $\rho$ and the size of the body $L$. That is, $F_A=c\rho^p v^q L^r$, where $c$ is some coefficient.
+
+\qbox{A1}{Find the exponents $p$, $q$, $r$.}{0.2}
+
+The aerodynamic force $F_A$ is usually decomposed into two components: the lift force $Y=c_y \rho^p v^q L^r$ is directed \textbf{perpendicular} to the velocity vector, and the drag force $X=c_x \rho^p v^q L^r$ is directed \textbf{along} the velocity vector (Fig.~1). Here we have introduced the dimensionless coefficients: $c_y$ is the lift coefficient and $c_x$ is the drag coefficient; they depend on the shape of the body and on the direction of the velocity relative to the body.
+
+\begin{center}
+\includegraphics[width=104pt]{figs/f1.png}
+\end{center}
+
+\qbox{A2}{For a certain aircraft in horizontal flight it turned out that $K=c_y/c_x =15$. Determine the thrust force $F$, directed horizontally, in this case, if the mass of the aircraft is $m=15~\text{t}$ and the free-fall acceleration is $g=9.8~\text{m/s}^2$.}{0.3}
+
+The coefficients $c_x$ and $c_y$ depend on the angle of attack, the angle between the plane of the wing and the direction of the velocity (Fig.~1). This dependence can be shown on a parametric graph, where different points of the curve correspond to different angles of attack, and $c_x$ and $c_y$ are plotted along the axes.
+
+\begin{center}
+\includegraphics[width=200pt]{figs/f2.pdf}
+\end{center}
+
+\qbox{A3}{Using this graph (Fig.~2), determine the maximum horizontal distance $S$ the aircraft can cover when gliding, if it descends vertically by $H=1~\text{km}$. When gliding, the engines of the aircraft are switched off, i.e.\ the thrust is zero, and the speed of the aircraft is constant.}{1.0}
+
+During the straight take-off run of the aircraft its velocity is directed horizontally, and a constant thrust force $F_T$ acts on it.
+
+\qbox{A4}{Knowing that the drag force is $X=c_x \rho^p v^q L^r=\beta v^q$, find how the speed of the aircraft $v$ depends on the distance travelled $s$. Assume that the speed is zero at the initial moment. Express the answer in terms of the thrust $F_T$, the coefficient $\beta$, the mass of the aircraft $m$ and the distance travelled $s$.}{1.5}
+
+The power of the aircraft engines $N$, the lift-to-drag ratio $K=c_y/c_x$, the mass flow rate of the fuel $\mu$, the free-fall acceleration $g$, the ratio of the final and initial masses of the aircraft $m_1/m_0$.
+
+\qbox{A5}{Determine the flight range $S$.}{1.5}
+
+\parthead{Part B. Flight stability}
+
+One wing is not enough for stable and controllable flight; one more horizontal aerodynamic surface is used: the stabilizer. On a passenger aircraft this is the small ``wing'' at the back. There are 4 basic aerodynamic configurations, which differ in the position (front/back) and in the angle of attack of the stabilizer (Fig.~3). Fig.~3 shows the equilibrium positions in horizontal flight for the different configurations.
+
+\begin{center}
+\includegraphics[width=375pt]{figs/f3.png}
+\end{center}
+
+\qbox{B1}{State which of these 4 configurations will be stable (tend to keep the horizontal position), unstable (deviate spontaneously from the horizontal position), or neutral (neither). Assume that $\left|\alpha_c\right|=\alpha$ and that the forces $Y$ and $y$ depend linearly on $\alpha$. Justify your answer with formulas, diagrams or drawings.}{1.2}
+
+\parthead{Part C. Flight in a rarefied atmosphere}
+
+Suppose that a flying vehicle moves at a high altitude (the mean free path of the molecules is much greater than the dimensions of the vehicle) and its speed $v_1$ is much greater than the thermal speeds of the molecules. Let its wing be a plane of area $S$ with angle of attack $\alpha$. The angle of attack is the angle between the plane of the wing and the velocity, which is horizontal.
+
+\qbox{C1}{Determine the lift force of the wing $Y$ if the density of the surrounding medium is $\rho$. Assume that the impacts of the molecules are perfectly elastic.}{1.0}
+
+\qbox{C2}{At what angle of attack of the wing $\alpha_M$ is the lift force maximal? Determine this maximum value of the lift force.}{0.5}
+
+One of the problems in creating an aerospace plane is protecting the vehicle from overheating during descent through the dense layers of the atmosphere. To solve this problem, ceramic heat-insulating materials are used with thermal conductivity $\lambda=0.01~\text{W/(m}\cdot\text{K)}$, density $\rho=100~\text{kg/m}^3$ and specific heat capacity $c=10^3~\text{J/(kg}\cdot\text{K)}$. The characteristic time during which the vehicle is in the dense layers of the atmosphere is $\tau=10^3~\text{s}$.
+
+\qbox{C3}{Estimate the order of magnitude of the thickness of the heat insulation $h$ required so that the temperature of the heat insulation (and of the vehicle) does not have time to equalize.}{0.5}
+
+\parthead{Part D. Magnus effect}
+
+A rotating cylinder moving with velocity $\vec{v}$ in a liquid or gas of density $\rho$ is acted upon by the force $\vec{F}=2\pi R^2 L\rho[\vec\omega\times\vec{v}]$. Here $R$ is the radius of the cylinder, $L$ is the length of the cylinder, and $\vec\omega$ is the angular velocity of rotation of the cylinder. The appearance of this force is called the Magnus effect.
+
+In this part of the problem neglect air drag, and assume that the angular velocity of rotation of the cylinder is constant.
+
+\qbox{D1}{Find the magnitude and direction of the velocity of the cylinder at which it moves horizontally without acceleration. The mass of the cylinder is $M$, the free-fall acceleration is $g$.}{0.3}
+
+\qbox{D2}{The rotating cylinder is released in the gravitational field with zero initial velocity. Give the dependences of the coordinates $x$ and $y$ on time $t$. Sketch qualitatively the trajectory of the cylinder.}{1.5}
+
+\qbox{D3}{Determine the maximum speed $v_{max}$ of the centre of the cylinder for the motion described in \textbf{D2}.}{0.5}
+
+\end{document}

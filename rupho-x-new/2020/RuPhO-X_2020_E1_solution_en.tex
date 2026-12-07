@@ -1,0 +1,189 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\usepackage{longtable}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Cryogenic Temperatures}
+\end{center}
+\vspace{13.4pt}
+
+No official solution has been published for this problem; the official marking scheme is given below.
+
+\parthead{Marking scheme}
+
+{\small\renewcommand{\arraystretch}{1.7}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{|c|p{380pt}|c|}\hline
+\multicolumn{2}{|l|}{\textbf{A1}} & \textbf{1.0}\\ \hline
+1 & Description of the measurement method, diagram of the set-up & 0.5\\ \hline
+2 & Density of nitrogen: $\rho=[0.7\div 0.9]~\text{g/m}^3$ & 0.5\\ \hline
+\multicolumn{2}{|l|}{\textbf{B1}} & \textbf{3.0}\\ \hline
+1 & Table of measurements (1 point) & 0.2\\ \hline
+2 & Table of measurements (2 points) & 0.4\\ \hline
+3 & Table of measurements (3 points) & 0.6\\ \hline
+4 & Table of measurements (4 points) & 0.8\\ \hline
+5 & Table of measurements (5 points) & 1.0\\ \hline
+6 & Table of measurements (6 points) & 1.2\\ \hline
+7 & Table of measurements (7 points) & 1.4\\ \hline
+8 & Measurement time longer than 7 minutes & 0.2\\ \hline
+9 & Graph: axes labelled, scale marked & 0.2\\ \hline
+10 & Graph: points plotted ($\ge 5$ points) & 0.3\\ \hline
+11 & Graph: slope found & 0.2\\ \hline
+12 & Evaporation rate, wide range: $\varphi=[10\div 25]~\text{mg/s}$ & 0.7\\ \hline
+\multicolumn{2}{|l|}{\textbf{C1}} & \textbf{1.0}\\ \hline
+1 & A method that is correct in principle is proposed (example: pouring water into nitrogen; methods that must take $C_\text{ice}$ into account are not suitable, since it is not known how $C_\text{ice}$ varies) & 0.5\\ \hline
+2 & A method with sufficient accuracy is proposed and properly described (the authors' method: nitrogen into water at $t=0~^\circ\mathrm{C}$) & 0.5\\ \hline
+\multicolumn{2}{|l|}{\textbf{C2}} & \textbf{2.0}\\ \hline
+1 & All the necessary measurements are carried out & 0.6\\ \hline
+2 & Latent heat of vaporization, wide range: $r_N=[100\div 260]~\text{J/g}$ & 0.7\\ \hline
+3 & Latent heat of vaporization, narrow range: $r_N=[140\div 220]~\text{J/g}$ & 0.7\\ \hline
+\multicolumn{2}{|l|}{\textbf{C3}} & \textbf{1.0}\\ \hline
+1 & Formula for calculating $r_\text{theor}$ (general idea) & 0.2\\ \hline
+2 & A formula that allows the graph to be used correctly & 0.4\\ \hline
+3 & Numerical answer $r_\text{theor}\approx[170\div 230]~\text{J/g}$ & 0.4\\ \hline
+\multicolumn{2}{|l|}{\textbf{C4}} & \textbf{0.2}\\ \hline
+1 & With correct $r_N$ and $r_\text{theor}$, the ratio is found and a conclusion is drawn & 0.2\\ \hline
+\multicolumn{2}{|l|}{\textbf{D1}} & \textbf{1.5}\\ \hline
+1 & A method of measuring $Q_\text{exp}$ is stated & 0.5\\ \hline
+2 & Measurements of $Q_\text{exp}$ are carried out & 0.5\\ \hline
+3 & Amount of heat $Q_\text{exp}$ (different for each nut) & 0.5\\ \hline
+\multicolumn{2}{|l|}{\textbf{D2}} & \textbf{1.5}\\ \hline
+1 & Heat capacity $C=\frac{\delta Q}{dT}$ & 0.5\\ \hline
+2 & Indefinite integral & 0.5\\ \hline
+3 & Theoretical value of the heat $Q_\text{theor}=\frac{3Rm\Theta_\text{E}}{\mu_{Fe}}\left[\exp\left(\frac{\Theta_\text{E}}{T}\right)-1\right]^{-1}$ & 0.5\\ \hline
+\multicolumn{2}{|l|}{\textbf{D3}} & \textbf{2.0}\\ \hline
+1 & Method of solving the equation & 0.4\\ \hline
+2 & A solution of the equation is obtained (a number) & 1.0\\ \hline
+3 & The number agrees with the Einstein temperature $\Theta_\text{E}=273~\text{K}$ & 0.6\\ \hline
+\multicolumn{2}{|l|}{\textbf{E1}} & \textbf{1.0}\\ \hline
+1 & A method that is correct in principle is proposed & 0.5\\ \hline
+2 & All the necessary quantities are calculated correctly (i.e.\ a formula is obtained) & 0.5\\ \hline
+\multicolumn{2}{|l|}{\textbf{E2}} & \textbf{1.5}\\ \hline
+1 & All the necessary measurements are carried out & 0.5\\ \hline
+2 & Thermal conductivity $\kappa=[20\div 80]~\text{mW/(m}\cdot\text{K)}$ & 1.0\\ \hline
+\multicolumn{2}{|l|}{\textbf{E3}} & \textbf{0.5}\\ \hline
+1 & Density $\rho\approx1.3~\text{kg/m}^3$ & 0.1\\ \hline
+2 & Heat capacity $C_V\approx\frac{5}{2}\frac{R}{\mu}=0.7~\text{kJ/(kg}\cdot\text{K)}$ & 0.1\\ \hline
+3 & Mean free path $\lambda=\frac{1}{\sigma n}\approx 10^{-7}~\text{m}$ & 0.1\\ \hline
+4 & Thermal speed $v_T=\sqrt{\frac{3RT}{\mu}}\approx 500~\text{m/s}$ & 0.1\\ \hline
+5 & Thermal conductivity $\kappa_\text{theor}=\frac{1}{3} \rho C_V\lambda v_T=20~\text{mW/(m}\cdot\text{K)}$ & 0.1\\ \hline
+\multicolumn{2}{|l|}{\textbf{E4}} & \textbf{0.3}\\ \hline
+1 & With correct $\kappa$ and $\kappa_\text{theor}$, the ratio is found and a conclusion is drawn & 0.3\\ \hline
+\multicolumn{2}{|l|}{\textbf{F1}} & \textbf{1.0}\\ \hline
+1 & The necessary measurements $R_{T=300~\text{K}}$ and $R_0=R_{T=273~\text{K}}$ & 0.5\\ \hline
+2 & Temperature coefficient of resistance $\alpha=[3\div 5]\cdot 10^{-3}~\text{K}^{-1}$ & 0.5\\ \hline
+\multicolumn{2}{|l|}{\textbf{F2}} & \textbf{1.0}\\ \hline
+1 & From the lamp parameters, the operating resistance is obtained: $R_{T=3000~\text{K}}=\frac{U^2}{W}=1380~\Omega$ & 0.6\\ \hline
+2 & From the linear dependence, $R_{T=3000~\text{K}}=R_0 (1+\alpha t)\approx 1320~\Omega$ is obtained & 0.2\\ \hline
+3 & A conclusion is drawn & 0.2\\ \hline
+\multicolumn{2}{|l|}{\textbf{F3}} & \textbf{1.5}\\ \hline
+1 & Diagram of the set-up & 0.4\\ \hline
+2 & Measurements at low temperatures: $R_{T_N}=[10\div 20]~\Omega$ & 0.4\\ \hline
+3 & From the linear dependence, $R_{T_N}=R_0 (1+\alpha t_N)\approx 32~\Omega$ is obtained & 0.3\\ \hline
+4 & A conclusion is drawn & 0.4\\ \hline
+\end{longtable}}
+
+\end{document}

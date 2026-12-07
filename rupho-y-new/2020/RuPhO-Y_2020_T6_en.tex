@@ -1,0 +1,174 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Wave Optics}
+\end{center}
+\vspace{4pt}
+
+\parthead{Part A. Polarization and crystal optics (2 points)}
+
+\noindent On passing through a polarizer $P$, natural light is converted into linearly polarized light whose plane of polarization is parallel to the axis of the polarizer. In this part of the problem we consider only monochromatic radiation.
+
+\phimg[330pt]{figs/f1.png}
+
+\qbox{A1}{Linearly polarized light of intensity $I_0$ is incident on an analyser $A$ whose polarization axis is rotated by an angle $\alpha$ with respect to the axis of the polarizer $P$. Determine the intensity of the light after it passes through the analyser. Neglect reflection and absorption.}{0.1}
+
+\qbox{A2}{The polarizer and the analyser are crossed, and no light passes through the analyser. If a third polarizer $P'$ is placed between the two elements, light begins to pass through the analyser. Find the intensity $I$ of the transmitted light in terms of the intensity of the incident light $I_0$ and the angle $\alpha$ that the axis of the polarizer $P'$ makes with the axis of the polarizer $P$. Find the maximum intensity of the transmitted light $I'$ and the angle $\alpha'$ at which it is reached.}{0.4}
+
+\phimg[340pt]{figs/f2.png}
+
+Now replace the polarizer $P'$ by a birefringent crystal. In such a crystal an incident ray splits into two. One of them propagates with the same speed in every direction, the so-called ``ordinary'' ray, and the other propagates with different speeds in different directions, the ``extraordinary'' ray. The figure shows the wavefronts of the ordinary ray (spherical) and of the extraordinary ray (ellipsoidal) for a point source located in the crystal. The direction in which the rays propagate with the same speed is called the axis of the crystal. The refractive index for the ordinary ray is $n_o$, while the refractive index for the extraordinary ray depends on the direction, and its value lies between $n_o$ and $n_e$.
+
+\phimg[420pt]{figs/f3.jpg}
+
+\qbox{A3}{Consider a crystal whose faces are parallel to the axis of the crystal. Linearly polarized light is incident normally on the surface of the crystal. The two rays propagate in the same direction but with different speeds. They are linearly polarized in mutually perpendicular directions. At the exit from the crystal a phase shift appears between the two rays. Express this phase shift $\delta$ in terms of the refractive indices $n_o$ and $n_e$, the wavelength of the radiation $\lambda$ and the thickness of the crystal $d$.}{0.3}
+
+\qbox{A4}{Let the amplitudes of both waves (ordinary and extraordinary) be equal to $E$. Find the relation between the electric field strength of the extraordinary wave $E_e$, the electric field strength of the ordinary wave $E_o$ and the phase shift $\delta$. Analyse the cases when the phase shift $\delta$ takes the values $\delta = 2\pi k$, $\delta=(2k+1)\pi$, $\delta=k\pi+\frac{\pi}{2}$, $k\in \mathbb{Z}$. For each case, state the polarization of the light leaving the crystal.}{1.2}
+
+\parthead{Part B. Electro-optics (4 points)}
+
+\noindent Some substances in an electric field acquire the properties of a uniaxial crystal, the optical axis being directed along the field. The electro-optic effect consists in a change of the refractive index of the medium in an electric field. If the refractive index depends linearly on the strength of the applied electric field, the phenomenon is called the Pockels effect, i.e.\ $n(E)=n_0+aE$, with $aE\ll n_0$. The constant is $a=-\cfrac{1}{2}rn_0^3$, where $r$ is the Pockels coefficient. For applied studies it is convenient to use the quantity $\eta=\cfrac{1}{n^2}$.
+
+\phimg[320pt]{figs/f4.png}
+
+\qbox{B1}{Find the approximate dependence $\eta(E)$.}{0.5}
+
+\qbox{B2}{A version of a Pockels cell is shown in the figure. The refractive index of the substance in the absence of the field is $n_0$, the dimensions of the cell are $L$ and $d$, the wavelength of the radiation used is $\lambda$, and the Pockels coefficient is $r$. What voltage must be applied for the cell to introduce a phase difference $\delta\phi=\phi-\phi_0=\pi$, where $\phi_0$ is the phase shift in the absence of the field and $\phi$ that in the presence of the field?}{0.5}
+
+\qbox{B3}{Let the two refractive indices of some anisotropic substance depend on the field strength as follows: $n_e=n_{e0}-\cfrac{1}{2}r_en_{e0}^3E$ and $n_o=n_{o0}-\cfrac{1}{2}r_on_{o0}^3E$. The crystal was cut so that in the absence of the field linearly polarized light was obtained at the exit. What minimum voltage must be applied to obtain at the exit linearly polarized light whose polarization is rotated by $90^\circ$ relative to that obtained at the exit in the absence of the voltage?}{1.0}
+
+If the dependence of the refractive index on the field strength is quadratic, the effect is called the Kerr effect. For a uniaxial crystal the refractive indices of the ordinary and extraordinary waves are then related by $n_e-n_o=\lambda BE^2$, where $B$ is the Kerr constant.
+
+\qbox{B4}{The figure shows a cell with nitrobenzene (which exhibits the Kerr effect) containing a capacitor. Two ideal polaroids adjoin the cell on both sides; their allowed directions are parallel and make an angle $\alpha=45^\circ$ with the direction of the field in the capacitor. The plates of the capacitor have length $l=5~\text{cm}$ and the distance between them is $d=5~\text{mm}$. A voltage $U=2910~\text{V}$ is applied to the capacitor. Determine the intensity $I$ of the light at the exit of the second polaroid if circularly polarized light of intensity $I_0$ is incident on the first polaroid. The Kerr constant of nitrobenzene is $B=2.2\cdot 10^{-12}~\text{m/V}^2$.}{2.0}
+
+\phimg[300pt]{figs/f5.png}
+
+\parthead{Part C. Interference of non-monochromatic radiation (5 points)}
+
+\noindent A two-beam interference arrangement is illuminated by the red line of cadmium, $\lambda_0=6438.8~\text{\AA}$, with spectral width $\lambda=1.2\cdot 10^{-3}~\text{\AA}$. In the frequency spectrum the intensity of the radiation has a rectangular shape. Let $L$ be the optical path difference between the two waves interfering at some observation point $M$, and $p\equiv L/\lambda_0$ the interference order at this point.
+
+\phimg[220pt]{figs/f6.jpg}
+
+\qbox{C1}{Express the intensity at the point $M$ in the form $I(M)=2I_0[1+V(p)\cos (2\pi p)]$. Find the visibility function $V(p)$ in terms of $\lambda_0$, $\Delta\lambda$ and $p$.}{1.0}
+
+\qbox{C2}{Find the coherence length $\Delta l$, defined as the minimum optical path difference at which the interference pattern is smeared out. Find the relation between the coherence time $\Delta t=\Delta l/c$ and the spectral width $\Delta\nu$.}{0.6}
+
+\qbox{C3}{Determine the largest interference order $p$ for which the visibility $V(p)$ of the observed fringes exceeds $90\%$.}{0.6}
+
+The experiment is repeated. Now the interference arrangement is illuminated by the sodium doublet ($\lambda_1=5890~\text{\AA}$, $\lambda_2=5896~\text{\AA}$, $\delta\lambda=0.11~\text{\AA}$). Denote by $\lambda_0$ the arithmetic mean of the wavelengths $\lambda_1$ and $\lambda_2$.
+
+\phimg[300pt]{figs/f7.jpg}
+
+\qbox{C4}{Express the intensity at the observation point $M$ of the interference pattern in a form similar to question C1. Find the visibility function $V(p)$ in terms of $\lambda_0$, $\delta\lambda$, $\Delta\lambda$ and $p$.}{1.0}
+
+\qbox{C5}{For what interference order $p_0$ will the intensity at the point $M$ be greatest?}{0.4}
+
+\qbox{C6}{For what interference order $p_1$ will the intensity of the light at the point $M$ first decrease to half of the greatest intensity?}{0.7}
+
+\qbox{C7}{Starting from what interference order $p_2$ does the contrast of the interference fringes begin to increase again after decreasing all the time?}{0.7}
+
+\end{document}

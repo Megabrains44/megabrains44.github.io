@@ -1890,6 +1890,118 @@ window.ruphoData = {
     ]
   },
   "rupho-x-new": {
+    "2020": [
+      {
+        "key": "E1",
+        "label": "E1",
+        "problem": "rupho-x-new/2020/RuPhO-X_2020_E1_en.pdf",
+        "solution": "rupho-x-new/2020/RuPhO-X_2020_E1_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2020/RuPhO-X_2020_E1_en.tex",
+        "solution_tex": "rupho-x-new/2020/RuPhO-X_2020_E1_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "E2",
+        "label": "E2",
+        "problem": "rupho-x-new/2020/RuPhO-X_2020_E2_en.pdf",
+        "solution": "rupho-x-new/2020/RuPhO-X_2020_E2_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2020/RuPhO-X_2020_E2_en.tex",
+        "solution_tex": "rupho-x-new/2020/RuPhO-X_2020_E2_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "E3",
+        "label": "E3",
+        "problem": "rupho-x-new/2020/RuPhO-X_2020_E3_en.pdf",
+        "solution": "rupho-x-new/2020/RuPhO-X_2020_E3_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2020/RuPhO-X_2020_E3_en.tex",
+        "solution_tex": "rupho-x-new/2020/RuPhO-X_2020_E3_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "PE",
+        "label": "PE",
+        "problem": "rupho-x-new/2020/RuPhO-X_2020_PE_en.pdf",
+        "solution": null,
+        "problem_tex": "rupho-x-new/2020/RuPhO-X_2020_PE_en.tex",
+        "solution_tex": null,
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T1",
+        "label": "T1",
+        "problem": "rupho-x-new/2020/RuPhO-X_2020_T1_en.pdf",
+        "solution": "rupho-x-new/2020/RuPhO-X_2020_T1_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2020/RuPhO-X_2020_T1_en.tex",
+        "solution_tex": "rupho-x-new/2020/RuPhO-X_2020_T1_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T2",
+        "label": "T2",
+        "problem": "rupho-x-new/2020/RuPhO-X_2020_T2_en.pdf",
+        "solution": "rupho-x-new/2020/RuPhO-X_2020_T2_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2020/RuPhO-X_2020_T2_en.tex",
+        "solution_tex": "rupho-x-new/2020/RuPhO-X_2020_T2_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T3",
+        "label": "T3",
+        "problem": "rupho-x-new/2020/RuPhO-X_2020_T3_en.pdf",
+        "solution": "rupho-x-new/2020/RuPhO-X_2020_T3_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2020/RuPhO-X_2020_T3_en.tex",
+        "solution_tex": "rupho-x-new/2020/RuPhO-X_2020_T3_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T4",
+        "label": "T4",
+        "problem": "rupho-x-new/2020/RuPhO-X_2020_T4_en.pdf",
+        "solution": "rupho-x-new/2020/RuPhO-X_2020_T4_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2020/RuPhO-X_2020_T4_en.tex",
+        "solution_tex": "rupho-x-new/2020/RuPhO-X_2020_T4_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T5",
+        "label": "T5",
+        "problem": "rupho-x-new/2020/RuPhO-X_2020_T5_en.pdf",
+        "solution": "rupho-x-new/2020/RuPhO-X_2020_T5_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2020/RuPhO-X_2020_T5_en.tex",
+        "solution_tex": "rupho-x-new/2020/RuPhO-X_2020_T5_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T6",
+        "label": "T6",
+        "problem": "rupho-x-new/2020/RuPhO-X_2020_T6_en.pdf",
+        "solution": "rupho-x-new/2020/RuPhO-X_2020_T6_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2020/RuPhO-X_2020_T6_en.tex",
+        "solution_tex": "rupho-x-new/2020/RuPhO-X_2020_T6_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T7",
+        "label": "T7",
+        "problem": "rupho-x-new/2020/RuPhO-X_2020_T7_en.pdf",
+        "solution": "rupho-x-new/2020/RuPhO-X_2020_T7_solution_en.pdf",
+        "problem_tex": "rupho-x-new/2020/RuPhO-X_2020_T7_en.tex",
+        "solution_tex": "rupho-x-new/2020/RuPhO-X_2020_T7_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      }
+    ],
     "2021": [
       {
         "key": "E1",
@@ -2586,6 +2698,118 @@ window.ruphoData = {
     ]
   },
   "rupho-y-new": {
+    "2020": [
+      {
+        "key": "E1",
+        "label": "E1",
+        "problem": "rupho-y-new/2020/RuPhO-Y_2020_E1_en.pdf",
+        "solution": "rupho-y-new/2020/RuPhO-Y_2020_E1_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2020/RuPhO-Y_2020_E1_en.tex",
+        "solution_tex": "rupho-y-new/2020/RuPhO-Y_2020_E1_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "E2",
+        "label": "E2",
+        "problem": "rupho-y-new/2020/RuPhO-Y_2020_E2_en.pdf",
+        "solution": "rupho-y-new/2020/RuPhO-Y_2020_E2_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2020/RuPhO-Y_2020_E2_en.tex",
+        "solution_tex": "rupho-y-new/2020/RuPhO-Y_2020_E2_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "E3",
+        "label": "E3",
+        "problem": "rupho-y-new/2020/RuPhO-Y_2020_E3_en.pdf",
+        "solution": "rupho-y-new/2020/RuPhO-Y_2020_E3_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2020/RuPhO-Y_2020_E3_en.tex",
+        "solution_tex": "rupho-y-new/2020/RuPhO-Y_2020_E3_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "PE",
+        "label": "PE",
+        "problem": "rupho-y-new/2020/RuPhO-Y_2020_PE_en.pdf",
+        "solution": "rupho-y-new/2020/RuPhO-Y_2020_PE_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2020/RuPhO-Y_2020_PE_en.tex",
+        "solution_tex": "rupho-y-new/2020/RuPhO-Y_2020_PE_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T1",
+        "label": "T1",
+        "problem": "rupho-y-new/2020/RuPhO-Y_2020_T1_en.pdf",
+        "solution": "rupho-y-new/2020/RuPhO-Y_2020_T1_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2020/RuPhO-Y_2020_T1_en.tex",
+        "solution_tex": "rupho-y-new/2020/RuPhO-Y_2020_T1_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T2",
+        "label": "T2",
+        "problem": "rupho-y-new/2020/RuPhO-Y_2020_T2_en.pdf",
+        "solution": "rupho-y-new/2020/RuPhO-Y_2020_T2_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2020/RuPhO-Y_2020_T2_en.tex",
+        "solution_tex": "rupho-y-new/2020/RuPhO-Y_2020_T2_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T3",
+        "label": "T3",
+        "problem": "rupho-y-new/2020/RuPhO-Y_2020_T3_en.pdf",
+        "solution": "rupho-y-new/2020/RuPhO-Y_2020_T3_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2020/RuPhO-Y_2020_T3_en.tex",
+        "solution_tex": "rupho-y-new/2020/RuPhO-Y_2020_T3_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T4",
+        "label": "T4",
+        "problem": "rupho-y-new/2020/RuPhO-Y_2020_T4_en.pdf",
+        "solution": "rupho-y-new/2020/RuPhO-Y_2020_T4_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2020/RuPhO-Y_2020_T4_en.tex",
+        "solution_tex": "rupho-y-new/2020/RuPhO-Y_2020_T4_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T5",
+        "label": "T5",
+        "problem": "rupho-y-new/2020/RuPhO-Y_2020_T5_en.pdf",
+        "solution": "rupho-y-new/2020/RuPhO-Y_2020_T5_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2020/RuPhO-Y_2020_T5_en.tex",
+        "solution_tex": "rupho-y-new/2020/RuPhO-Y_2020_T5_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T6",
+        "label": "T6",
+        "problem": "rupho-y-new/2020/RuPhO-Y_2020_T6_en.pdf",
+        "solution": "rupho-y-new/2020/RuPhO-Y_2020_T6_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2020/RuPhO-Y_2020_T6_en.tex",
+        "solution_tex": "rupho-y-new/2020/RuPhO-Y_2020_T6_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      },
+      {
+        "key": "T7",
+        "label": "T7",
+        "problem": "rupho-y-new/2020/RuPhO-Y_2020_T7_en.pdf",
+        "solution": "rupho-y-new/2020/RuPhO-Y_2020_T7_solution_en.pdf",
+        "problem_tex": "rupho-y-new/2020/RuPhO-Y_2020_T7_en.tex",
+        "solution_tex": "rupho-y-new/2020/RuPhO-Y_2020_T7_solution_en.tex",
+        "figures": null,
+        "answer_sheet": null
+      }
+    ],
     "2021": [
       {
         "key": "E1",

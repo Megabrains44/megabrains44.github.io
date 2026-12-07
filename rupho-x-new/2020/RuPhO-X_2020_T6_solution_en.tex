@@ -1,0 +1,210 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Halbach Magnetic Array}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Magnetic dipoles (0.5 points)}
+\qbox{A1}{The magnetic field weakens with increasing distance. For a given angle $\theta$, find the dependence of the magnetic field $B$ on the distance $r$ from the dipole.}{0.5}
+The dependence of the dipole field on $\vec r$:
+\[\vec B (\vec r) = \frac {\mu_0}{4\pi}\left(\frac{3\vec r (\vec m \cdot \vec r )} {r^5} - \frac { \vec m} {r^3}\right),\qquad \vec m \cdot \vec r = mr \cos \theta \;\Rightarrow\]
+\[\vec B (\vec r) = \frac {m \mu_0}{4\pi r^3}(3\cos \theta\, \hat{r} - \hat{y}).\]
+The magnitude of this vector can be found in various ways; for example, it is convenient to introduce an additional unit vector:
+\[\hat{\theta} = - \sin \theta \cdot \hat{y} + \cos \theta \cdot \hat{x},\qquad \hat{r}=\cos \theta \cdot \hat{y} +\sin \theta \cdot \hat{x},\]
+or, equivalently,
+\[\hat{y}=\cos\theta\cdot \hat{r} - \sin \theta \cdot \hat{\theta},\qquad \hat{x}= \sin \theta \cdot \hat{r} + \cos \theta \cdot \hat{\theta},\]
+\[3 \cos \theta\,\hat{r} - \hat{y} = 3 \cos \theta\,\hat{r} - (\cos \theta \cdot \hat{r} - \sin \theta \cdot \hat{\theta}) \;\Rightarrow\]
+\[\vec B (\vec r) = \frac {\mu_0 m} {4 \pi r^3} \left((2 \cos \theta)\, \hat{r} + (\sin \theta)\, \hat{\theta}\right) \;\Rightarrow\; B = \frac {\mu_0 m}{4\pi r^3} \sqrt{(2\cos \theta)^2+(\sin \theta)^2)}\]
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Magnetic washer (2.5 points)}
+\qbox{B1}{Express the magnetic field $B(y)$ along the axis perpendicular to the magnet at a distance $y$ from the centre.}{1.5}
+To find the answer to this question, we divide the magnet into infinitely thin rings and integrate. We obtain the following expression:
+\[\vec B (y) = \frac {\mu_0} {4\pi} \cdot \int ^R_0 2\pi x \cdot dx \cdot \sigma \cdot \frac {1} {(x^2+y^2)^{3/2}} \cdot \left(2 \cos \theta \cdot \cos \theta \cdot \hat{y} + \sin \theta \cdot \sin \theta \cdot (-\hat{y})\right).\]
+For convenience, we change to integration over the angle:
+\[R = y \cdot \tan \theta_{\max},\quad x=y\cdot \tan \theta,\quad dx=y\cdot \frac {d\theta}{\cos^2\theta},\quad \frac{y}{\cos\theta}=\sqrt{x^2+y^2}.\]
+Then
+\[B=\frac {\mu_0 \sigma}{2} \cdot \int^{\theta_{\max}}_0 y\cdot \tan \theta \cdot y \cdot \frac {d\theta} {\cos^2\theta} \cdot \frac{\cos^3 \theta}{y^3}\cdot \hat{y} \cdot (2\cos^2\theta-\sin^2\theta)
+=\frac{\mu_0\sigma \cdot \hat{y}}{2y} \cdot \int^{\theta_{\max}}_0 d\theta \cdot (2 \cos^2\theta \sin \theta - \sin^3 \theta)\]
+\[=\frac{\mu_0\sigma \cdot \hat{y}}{2y} \cdot \int^{\theta_{\max}}_0 d\theta \cdot (3\cos^2 \theta \sin\theta - \sin \theta)
+=\frac{\mu_0\sigma\cdot \hat{y}}{2y} \cdot \Big[-\cos^3\theta+\cos\theta\Big]^{\theta_{\max}}_0=\frac{\mu_0\sigma \cdot \hat{y}}{2y}\cdot\left[\cos \theta_{\max}- \cos^3 \theta_{\max}\right],\]
+\[\cos \theta_{\max} = \frac {y}{\sqrt{R^2+y^2}}.\]
+Simplifying, we obtain the final result:
+\[B(y)=\frac{\mu_0\sigma}{2}\cdot \frac{R^2}{(R^2+y^2)^{3/2}}.\]
+
+\qbox{B2}{Estimate the magnitude of the magnetic field near the surface of the magnet. Express the answer in terms of $t$, $D$, $\rho$, $\mu_0$.}{0.5}
+Since $t \ll D$, the magnet can be regarded as flat and its thickness can be neglected when finding the field at the surface:
+\[\sigma=\rho\cdot t,\qquad B(y)=\frac{\mu_0\sigma}{2}\cdot \frac {R^2}{(R^2+y^2)^{3/2}},\qquad y=0 \;\Rightarrow\; B_0 = \frac {\mu_0\rho t} {D},\]
+\[\frac{\mu_0\rho t}{D}=0.13~\text{T}\]
+
+\qbox{B3}{Obtain an expression and the numerical value for the force of interaction $F_0$ between the door and the magnet pressed against it, and also calculate the pressure $P_0$ of the magnet on the door.}{0.5}
+According to the statement, the volume energy density of the magnetic field is
+\[\frac{E}{V}=\frac {1}{2\mu_0} \cdot B^2.\]
+When the magnet is pulled away from the door by a small distance $y$,
+\[\Delta E = \pi (D/2)^2\cdot y\cdot \frac{1}{2\mu_0} \cdot B^2_0,\]
+\[F=\frac {\Delta E}{y} = \pi (D/2)^2 \cdot \frac {1}{2\mu_0}\cdot B^2_0= 2.2~\text{N}.\]
+Knowing the force and the contact area, the pressure is easily expressed:
+\[P=\frac{F}{S}=\frac{B^2_0}{2\mu_0} =6.9\cdot 10^3~\text{Pa}.\]
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Halbach magnetic array (7 points)}
+\qbox{C1}{Write down the expression for the field $\vec B(\vec r_0, y)$ created by the row of magnets. (For convenience the field is expressed in terms of both $\vec r_0$ and $y$, although technically $y = (\vec r_0)_y$.)}{2.0}
+According to the scheme below:
+\[r_0=\frac{y}{\cos \alpha},\quad x=y\tan \alpha,\quad \vec{r}_0 = y\hat{y} + x\hat{x} \;\Rightarrow\; r_0 = \hat{y}\cdot \cos \alpha +\hat{x} \cdot \sin \alpha,\]
+\[\frac{r_0}{r}=\cos \theta,\quad z=r_0 \tan \theta \;\Rightarrow\; dz =\frac{r_0\,d\theta}{\cos^2\theta},\qquad \vec r=x\hat{x}+y\hat{y}+(-z)\hat{z},\]
+\[\vec B(\vec{r}_0,y)=\frac{\mu_0}{4 \pi}\cdot \int^\infty_{-\infty}dz \cdot \rho_L\cdot\left[\frac{3}{r^4} \left(\frac{y\cdot \cos \theta}{r_0}\right) \cdot (\vec{r}_0-z\hat{z})-\frac{\hat{y}}{r^3}\right]\]
+\[=\frac{\mu_0\rho_L}{4\pi}\cdot \int^{\pi/2}_{-\pi/2}d\theta \cdot \frac{r_0}{\cos^2\theta}\cdot\left[ \frac{3y}{r_0^5}\cdot \cos^5\theta \cdot \vec{r}_0 - \frac {\hat{y}}{r_0^3} \cdot \cos^3\theta\right]\]
+\[=\frac{\mu_0\rho_L}{4\pi r_0^2}\cdot \int^{\pi/2}_{-\pi/2}d\theta\cdot\left[\frac{3y\cdot\vec{r}_0}{r_0^2} \cdot\cos^3\theta-\hat{y}\cdot\cos\theta\right]
+=\frac{\mu_0\rho_L}{4\pi r_0^2}\cdot \left[\frac{3y\cdot\vec{r}_0}{r_0^2} \cdot\left(\sin\theta-\frac{1}{3}\sin^3\theta\right)- \hat{y}\cdot\sin\theta\right]_{-\pi/2}^{\pi/2}\]
+\[=\frac {\mu_0\rho_L}{4\pi r_0^2}\cdot\left[\frac{4y\cdot\vec{r}_0}{r_0^2}-2\hat{y}\right]\]
+
+\qbox{C2}{Find the magnetic field on both sides of the array. Give the answer in the form of an integral.}{1.0}
+According to the scheme below:
+\[r_0=\frac{y_0}{\cos \alpha}=\frac{y}{\cos(\beta+\alpha)} \;\Rightarrow\; y=y_0\cdot \frac{\cos(\beta+\alpha)}{\cos\alpha},\]
+\[\hat{y}=\cos \beta \cdot \hat{y}_0 +\sin \beta \cdot \hat{x},\qquad \hat{r}_0=\cos \alpha \cdot \hat{y}_0 - \sin \alpha \cdot \hat{x},\]
+\[\vec B = \int_{-\infty}^{\infty} dx \cdot \frac {\mu_0\sigma}{4\pi y_0^2} \cdot \cos^2 \alpha \cdot \Big[4\cos(\beta+\alpha)\left[\cos\alpha \cdot \hat{y}_0-\sin\alpha\cdot\hat{x}\right]- 2\left[\cos \beta \cdot \hat{y}_0+\sin \beta \cdot \hat{x}\right] \Big].\]
+After simple mathematical transformations we obtain
+\[\frac{\mu_0\sigma}{2\pi y_0}\cdot \int_{-\pi/2}^{\pi/2} d\alpha\cdot \left[\hat{y}_0\cdot \cos(\beta+2\alpha)-\hat{x}\cdot\sin(\beta+2\alpha)\right].\]
+We substitute the dependence of $\beta$:
+\[\beta=\beta_0+kx_0+ky_0\cdot\tan \alpha.\]
+We obtain
+\[\frac{\mu_0\sigma}{2\pi y_0}\cdot \int_{-\pi/2}^{\pi/2}d\alpha\cdot \left[\hat{y}_0\cdot\cos(\beta_0+kx_0+ky_0\cdot\tan\alpha +2\alpha)-\hat{x}\cdot\sin(\beta_0+kx_0+ky_0\cdot\tan\alpha+2\alpha)\right].\]
+
+\qbox{C3}{Show that on one side of an ideal array the magnetic field tends to zero.}{1.0}
+Let us look carefully at the expression obtained:
+\[\cos(\beta_0+kx_0+ky_0\cdot\tan\alpha+2\alpha) =\cos(ky_0\cdot\tan\alpha+2\alpha)-\sin(\beta_0+kx_0) \sin(ky_0\cdot\tan\alpha+2\alpha),\]
+\[\cos(ky_0\cdot\tan\alpha+2\alpha)=\cos(ky_0\cdot\tan \alpha)\cos(2\alpha)-\sin(ky_0\cdot\tan\alpha)\sin (2\alpha).\]
+According to the statement,
+\[\int_{-\pi/2}^{\pi/2} dx\cdot\cos(2x)\cos(c\cdot \tan x)=\frac{c\cdot\pi}{e^c}= \int^{\pi/2}_{-\pi/2}dx\cdot\sin(2x)\cdot \sin(c\cdot\tan x).\]
+It is easy to see that this is exactly our integral if we take $ky_0$ as $c$.
+
+\qbox{C4}{Write down the expression for the field on the other side.}{1.0}
+On going over to the other side of the array, some signs in the equation change to the opposite:
+\[\vec{B}=-\frac{\mu_0\sigma}{2\pi y_0} \cdot \int^{\pi/2}_{-\pi/2} d\alpha \cdot \left[\hat{y}_0\cdot \left[\cos(\beta_0+kx_0)\cdot \cos(-ky_0\cdot\tan\alpha+2\alpha)-\sin(\ldots)\sin(\ldots)\right]\right.\]
+\[\left.\qquad -\hat{x}\cdot\left[\sin(\beta_0+kx_0)\cos(-ky_0\cdot \tan\alpha+2\alpha)+\cos(\ldots)\sin(\ldots)\right] \right].\]
+The integrals of odd functions vanish by symmetry; the even functions remain:
+\[\vec B=- \frac{\mu_0\sigma}{2\pi y_0} \cdot \int^{\pi/2}_{-\pi/2}d\alpha\cdot\Big[\hat{y}_0\cdot\left[\cos(\beta_0+kx_0-ky_0\cdot\tan\alpha+2\alpha)\right]\]
+\[\qquad-\hat{x}\cdot\left[\sin(\beta_0+kx_0)\cos(-ky_0\cdot\tan\alpha+2\alpha)+\cos(\ldots)\sin(\ldots)\right] \Big]\]
+\[=-\frac{\mu_0\sigma}{2\pi y_0}\cdot\int^{\pi/2}_{-\pi/2}d\alpha\cdot\Big[\hat{y}_0\cdot\cos(\beta_0+kx_0)\cdot\left(\cos(2\alpha)\cos(ky_0\cdot\tan\alpha)+\sin(\ldots)\sin(\ldots)\right)\Big]\]
+\[\qquad-\hat{x}\cdot\left[\sin(\beta_0+kx_0)\cdot(\ldots)\right] \Big]\]
+\[=-\frac{\mu_0\sigma}{2\pi y_0}\cdot \left[\hat{y}_0\cdot\cos(\beta_0+kx_0)-\hat{x}\cdot \sin(\beta_0+kx_0)\right]\cdot 2 \cdot\frac{ky_0\pi}{e^{ky_0}}\]
+\[=-\mu_0\sigma k\cdot e^{-ky_0}\cdot\left[\hat{y}_0 \cdot\cos(\beta_0+kx_0)-\hat{x}\cdot \sin(\beta_0+kx_0)\right].\]
+
+\qbox{C5}{Using the expression for the field, find the average pressure $P$ of such a magnet on a refrigerator door. Take the following parameters: thickness $t=0.5~\text{mm}$, volume density of magnetic dipole moment $\rho = 2 \cdot 10^5~\frac {\text{T} \cdot \text{m}} {\text{H}}$, pitch of the array $\lambda=5~\text{mm}$.}{1.5}
+The force and the pressure are found in the same way as in question B3:
+\[y_0 \rightarrow 0 \;\Rightarrow\; \vec B = -\mu_0\sigma k \cdot\left[\hat{y}_0\cdot\cos(\beta_0+kx_0) -\hat{x}\cdot\sin(\beta_0+kx_0)\right] \;\Rightarrow\]
+\[B^2=(\mu_0\sigma k)^2,\qquad P=\frac{1}{2\mu_0}\cdot B^2,\qquad \sigma=\rho t \;\Rightarrow\]
+\[B=(1.257\cdot 10^{-6}~\text{H/m}) \cdot(2\cdot 10^5~ \text{T}\cdot\text{m}/\text{H}) \cdot(5\cdot10^{-4}~\text{m}) \cdot \frac{2\cdot 3.14}{5\cdot 10^{-3}~\text{m}} =0.16~\text{T},\]
+\[P=\frac{1}{2\mu_0}\cdot B^2=\frac{1}{2\cdot 1.257 \cdot 10^{-6}~\text{H/m}} \cdot (0.16~\text{T}^2)=10~\text{kPa}\]
+
+\qbox{C6}{Find the ratio of the pressure created by a Halbach magnetic array to the pressure created by an ordinary magnet of the same material with the same radius and thickness. Here too, neglect the effects at the edge of the disc and the thickness of the magnet.}{0.5}
+Using the formulas obtained earlier:
+\[\eta=\frac{P}{P_0}=\left(\frac{B}{B_0}\right)^2 \left(\frac{\mu_0\rho tk}{\mu_0\rho t/2R}\right)^2= \left(\frac{4\pi R}{\lambda}\right)^2.\]
+
+\end{document}

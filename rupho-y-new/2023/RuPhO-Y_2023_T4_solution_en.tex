@@ -10,6 +10,7 @@
 \usepackage{eso-pic}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage{multicol}
 \usepackage{microtype}
 \usepackage{needspace}
 \usepackage{lastpage}
@@ -73,8 +74,9 @@
   \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
     % origin = first baseline of the text, x = text left edge (page x 51.06)
     \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
-    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
-    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
     \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
@@ -172,7 +174,7 @@ The formula of the previous question shows that the pressure $p_1$ becomes infin
 
 \parthead{Part B. Propagation of a detonation combustion wave (4.0 points)}
 \qbox{B1}{Write the law of conservation of energy for the detonation wave. Obtain from it an equation relating the parameters $p_0$, $\rho_0$, $p_1$, $\rho_1$, the speed $c$ of the wave front, the specific heat effect of the reaction $q$, and the adiabatic indices $\gamma_0$ and $\gamma_1$.}{0.6}
-The law of conservation of energy is analogous to question \textbf{A2}, but the released heat $q\,dm$ must be added to the work of the pressure forces, and one must take into account that the molar heat capacities of the initial gas and of the reaction products differ: 
+The law of conservation of energy is analogous to question \textbf{B3}, but the released heat $q\,dm$ must be added to the work of the pressure forces, and one must take into account that the molar heat capacities of the initial gas and of the reaction products differ: 
 
 \[p_0 \frac{dm}{\rho_0} -p_1 \frac{dm}{\rho_1} + q dm = \left( \frac{u^2}{2}  -\frac{c^2}{2}\right) dm + C_{V1} \frac{dm}{R}  \frac{p_1}{\rho_1} - C_{V0} \frac{dm}{R} \frac{p_0}{\rho_0}.\]We express the heat capacities of the gases through the adiabatic indices and the gas speed $u$ through the wave-front speed, and regroup the terms as in Part \textbf{A}:
 

@@ -74,8 +74,9 @@
   \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
     % origin = first baseline of the text, x = text left edge (page x 51.06)
     \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
-    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
-    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
     \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
@@ -150,7 +151,7 @@ The amount of heat required to evaporate a mass $m$ is:
 
 \[Q=U_\text{v}-U_\text{l}+A\]
 
-Since the volume of the water can be neglected:
+Since the density of the water can be neglected:
 
 \[A=pV=\displaystyle\frac{mRT}{\mu}\]
 

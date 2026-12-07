@@ -74,8 +74,9 @@
   \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
     % origin = first baseline of the text, x = text left edge (page x 51.06)
     \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
-    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
-    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
     \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
@@ -137,7 +138,7 @@ from which, after dividing by $v$, the required formula follows.
 \qbox{A3}{Prove that the equations of motion have the form
 \[\begin{gathered}\dot v = - \mu g\cdot  f \left( \frac{v}{\omega r} \right) \\
  \dot \omega r = - \mu g \cdot f \left( \frac{ \omega r}{v} \right)\end{gathered}\]}{0.1}
-The vector sum of the forces is always parallel to the velocity, so $| \dot{\vec{v}} | =  \dot{|v|} $, i.e.\ the normal (centripetal) acceleration is zero. Then the equations of motion take the form
+The vector sum of the forces is always parallel to the velocity, so $| \dot{\vec{v}} | =  \dot{|v|} $, i.e.\ the tangential acceleration is zero. Then the equations of motion take the form
 
 \[\begin{gathered}m \dot v = - \mu mg f \left( \frac{v}{\omega r} \right) \\
  m \dot \omega r^2 = - \mu m g r f \left( \frac{\omega r}{v} \right),\end{gathered}\]
@@ -225,7 +226,7 @@ The last expression can be analysed in several ways, for example by taking the p
 
 \[\frac{\partial}{\partial a} \Big( P(a, E) \Big) = \mu g \sqrt{2 mE}\; \: \frac{1 - a^2}{1+a^2} \; \cdot \int \limits_0^{2 \pi} \frac{\sin \theta}{\sqrt{1 +a^2 - 2a \sin \theta}} \frac{d\theta}{2 \pi}\]
 
-where the integral on the right-hand side coincides with the integral in \textbf{B2} and is positive for any $a$. Since for $a<1$ the function $|P|$ decreases and for $a>1$ it increases, its minimum is reached at $a_0=1$.
+where the integral on the right-hand side coincides with the integral in \textbf{B2} and is positive for any $a$. Since for $a<1$ the function $P$ decreases and for $a>1$ it increases, its minimum is reached at $a_0=1$.
 
 Since the power $P$ is always negative and tends to $P \rightarrow 0$ only as $E \rightarrow 0$, it is clear that the motion can end only at $E = 0$. Note also that motion with $a = 1$ is stable, so for $a_0 = 1$ the whole motion occurs with the minimum possible power, i.e.\ it lasts the maximum possible time for the given initial energy $E = E_0$.
 

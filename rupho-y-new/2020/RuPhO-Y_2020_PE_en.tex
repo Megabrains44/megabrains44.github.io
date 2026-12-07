@@ -1,0 +1,171 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Semiconductor Plates}
+\end{center}
+\vspace{0pt}
+
+\parthead{Part A. The van der Pauw method (6 points)}
+
+\noindent\absfig{377.0pt}{113.3pt}{\includegraphics[width=170.1pt]{figs/f1.png}}%
+\begin{minipage}[t]{316pt}
+Determining the resistivity of flat objects is an important practical problem. Since the shape of the objects is arbitrary, it is difficult to calculate the current lines in them. In 1958 Leo van der Pauw solved this problem for plates of arbitrary geometric shape. Four contacts $A$, $B$, $C$ and $D$ are connected to the central part of the side surface of a plate of thickness $d$ (see fig.). First, a current $I_{AB}$ is passed through the nodes $A$ and $B$, and the voltage $U_{CD}$ between the nodes $C$ and $D$ is measured. The resistance $R_{\text{AB,CD}}$ is calculated as $\cfrac{U_{CD}}{I_{AB}}$. Then a current $I_{BC}$ is passed through the nodes $B$ and $C$, and the voltage $U_{DA}$ between the nodes $D$ and $A$ is measured. The resistance $R_{\text{BC,DA}}$ is calculated as $\cfrac{U_{DA}}{I_{BC}}$.
+\end{minipage}
+
+\vspace{4pt}
+It can be shown theoretically that the resistivity of the material is calculated by the following formula
+\[\rho=\cfrac{{\pi}d}{\ln2} ({R_{\text{AB,CD}}}+{R_{\text{BC,DA}}}) \cfrac{f\left(\frac{R_{\text{AB,CD}}}{R_{\text{BC,DA}}}\right)}{2},\]
+\noindent where $f$ is a certain function that cannot be expressed analytically. In this problem you are to find the values of this function numerically at several points and then calculate the resistivity of the plate.
+
+Let us denote $y=\cfrac{R_{\text{AB,CD}}}{R_{\text{BC,DA}}}$; then the expression for the resistivity takes the form
+\[\rho=\cfrac{{\pi}d}{\ln2} {R_{\text{BC,DA}}} (y+1) \frac{f(y)}{2}\]
+\noindent From theoretical calculations one can obtain that the function $f(y)$ satisfies the relation
+\[\cfrac{y-1}{y+1}=\cfrac{f(y)}{\ln2}~\operatorname{arccosh} \left(\cfrac{1}{2}\exp\left(\cfrac{\ln2}{f(y)}\right)\right)\]
+\noindent Denoting for convenience $x=\cfrac{\ln2}{f(y)}$, one can obtain an equivalent system of equations for finding the resistivity, which is to be used in the further solution of the problem
+\[\rho={{\pi}d} {R_{\text{BC,DA}}} (y+1) \frac{1}{2x},\]
+\[\cfrac{y-1}{y+1}=\cfrac{1}{x} \operatorname{arccosh}\left(\cfrac{\text{e}^x}{2}\right).\]
+
+\textit{Note:} The hyperbolic and inverse hyperbolic functions are defined by the following formulas: \[\sinh x=\cfrac{\text{e}^x-\text{e}^{-x}}{2},\quad\cosh x=\cfrac{\text{e}^x+\text{e}^{-x}}{2},\] \[\operatorname{arcsinh} x=\ln\left(x+\sqrt{x^2+1}\right),\quad\operatorname{arccosh} x=\ln\left(x+\sqrt{x^2-1}\right).\]
+
+\vspace{20pt}
+\qbox{A1}{Obtain the values of $I_{AB}$, $U_{CD}$, $I_{DA}$ and $U_{BC}$ for 15 different connections to the plate.}{0.0}
+
+\qbox{A2}{Calculate $R_{\text{AB,CD}}$, $R_{\text{BC,DA}}$ and $y$ for each of the connections. Round the values of all quantities to 4 significant figures.}{0.9}
+
+\newpage
+
+\qbox{A3}{The formula $\cfrac{y-1}{y+1}=\cfrac{1}{x} \operatorname{arccosh}\left(\cfrac{\text{e}^x}{2}\right)$ can be transformed to the form $\text{e}^x=\text{e}^{\alpha x} + \text{e}^{\beta x}$. Find $\alpha$ and $\beta$. Express the answer in terms of $y$.}{0.1}
+
+\qbox{A4}{The equation $\text{e}^x=\text{e}^{\alpha x} + \text{e}^{\beta x}$ is transcendental and cannot be solved analytically. Solve it numerically, i.e.\ for each $y$ find $\text{e}^x$ (to 4 significant figures).}{3.0}
+
+\qbox{A5}{By plotting a graph in suitable coordinates, determine the numerical value of $\rho$ of the semiconductor. Round the answer to 3 significant figures. Take the thickness of the material to be $d=1~\text{mm}$.}{2.0}
+
+\vspace{6pt}
+\parthead{Part B. Impurity semiconductor (4 points)}
+
+\noindent Semiconductors are of two types: intrinsic and impurity semiconductors. The criterion for distinguishing them is as follows: whereas in intrinsic semiconductors conduction is carried out primarily by the motion of the intrinsic electrons, in an impurity semiconductor the conductivity is affected by the impurity atoms.
+
+In this part of the problem we consider an $n$-type semiconductor, in which the conductivity is affected by donors. Depending on the temperature of the semiconductor, the donors can be either the main or a weak source of conductivity.
+
+As the temperature increases, processes of ionisation of donors and of transition of intrinsic electrons from the valence band to the conduction band take place in the semiconductor. At low temperatures $kT\ll{E_d}$ ($E_d$ is the ionisation energy of a donor), the transition of electrons to the conduction band can be neglected. Therefore the main source of conductivity is the ionised donors. The concentration of ionised donors in this regime depends on temperature as follows
+\[n={C_1}T^{3/4}\exp\left(-\frac{{E_d}}{2kT}\right)\]
+\noindent The transition from low to high temperatures is accompanied by a depletion region, in which practically all the impurity atoms are ionised and the concentration of free charge carriers remains constant over a wide range of temperatures. The temperature of transition to the depletion region is called $T_i$.
+
+In the region of high temperatures the intrinsic electrons acquire enough energy to pass to the conduction band, and the concentration of free electrons begins to increase sharply. In this temperature region, called the region of intrinsic conductivity, the main contribution to the conductivity is made by the intrinsic electrons. The temperature of transition to the region of intrinsic conductivity is denoted $T_s$. The concentration of free electrons in the region of intrinsic conductivity depends on temperature according to the following law
+\[n={C_2}T^{3/2}\exp\left(-\frac{\Delta{E_g}}{2kT}\right),\]
+\noindent where $\Delta{E_g}$ is the band gap.
+
+\qbox{B1}{Measure the dependence $n(T)$.}{0.0}
+
+\qbox{B2}{Plot the graph of the dependence $\ln n~(\frac{1}{T})$. Approximate three sections of this graph by straight lines and determine the values of $T_i$ and $T_s$. Estimate the errors of the obtained quantities.}{1.6}
+
+\qbox{B3}{Find $E_d$.}{1.2}
+
+\qbox{B4}{Find $\Delta{E_g}$.}{1.2}
+
+\end{document}

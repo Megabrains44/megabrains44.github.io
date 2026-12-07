@@ -10,6 +10,7 @@
 \usepackage{eso-pic}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage{multicol}
 \usepackage{microtype}
 \usepackage{needspace}
 \usepackage{lastpage}
@@ -73,8 +74,9 @@
   \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
     % origin = first baseline of the text, x = text left edge (page x 51.06)
     \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
-    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
-    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
     \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
@@ -424,17 +426,17 @@ we find:
 \qbox{E2}{Sketch qualitative graphs of the dependence $\dot r^2(\theta)$ for different values of $v_0$.}{0.6}
 Depending on the value of $v_0$, the functions are divided into three types:
 
-1) those crossing the horizontal axis at $\theta<\cfrac{\pi}{2}$;
+1) those crossing the ordinate axis at $\theta<\cfrac{\pi}{2}$;
 
-2) those not crossing the horizontal axis;
+2) those not crossing the ordinate axis;
 
-3) those touching the horizontal axis at $\theta<\cfrac{\pi}{2}$.
+3) those touching the ordinate axis at $\theta<\cfrac{\pi}{2}$.
 
 \phimg[375pt]{sfigs/img2.png}
 
 \qbox{E3}{Assuming all quantities except $v_0$ to be constant, obtain a system of equations that allows the quantity $v_\text{crit}$ to be determined.\par\smallskip
 The system of equations may contain $m$, $R$, $b$, $\lambda$, the electric constant $\varepsilon_0$, $\theta_\text{max}$ and $v_\text{crit}$.}{0.6}
-At sufficiently large velocities (a function of type 1) the graph crosses the horizontal axis. At the moment of crossing $\dot{r}$ changes sign, since $\dot{r}^2>0$.
+At sufficiently large velocities (a function of type 1) the graph crosses the ordinate axis. At the moment of crossing $\dot{r}$ changes sign, since $\dot{r}^2>0$.
 
 At sufficiently low velocities (a function of type 2) the value of $\dot{r}^2$ at the extremum is positive, so the ball falls onto the wire.
 

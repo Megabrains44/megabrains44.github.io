@@ -1,0 +1,234 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Physics of Flight}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Aerodynamic force, gliding, flight}
+\qbox{A1}{Find the exponents $p$, $q$, $r$.}{0.2}
+By dimensional analysis we obtain: $p=1$, $q=r=2$.
+
+\qbox{A2}{For a certain aircraft in horizontal flight it turned out that $K=c_y/c_x =15$. Determine the thrust force $F$, directed horizontally, in this case, if the mass of the aircraft is $m=15~\text{t}$ and the free-fall acceleration is $g=9.8~\text{m/s}^2$.}{0.3}
+The force of gravity is balanced by the lift force, and the thrust by the drag force.
+
+\[F=X=\frac{Y}{K}=\frac{mg}{K}=9.8~\text{kN}\]
+
+\qbox{A3}{Using this graph (Fig.~2), determine the maximum horizontal distance $S$ the aircraft can cover when gliding, if it descends vertically by $H=1~\text{km}$. When gliding, the engines of the aircraft are switched off, i.e.\ the thrust is zero, and the speed of the aircraft is constant.}{1.0}
+Three forces act on the aircraft: the force of gravity $mg$ (downwards), the drag force $X$ (at an angle to $\gamma$ the horizontal, opposite to the velocity), and the lift force $Y$ (at an angle $\gamma$ to the vertical, perpendicular to the velocity). Relation between the distances and the forces:
+
+\[\frac{L}{H} = \tan \gamma = \frac{Y}{X} = \frac{c_y}{c_x}.\]
+
+To fly the maximum distance, it is necessary to maximize the ratio of $c_y$ to $c_x$. We draw on the graph the tangent with the maximum slope and find $L \approx 26~\text{km}$
+
+\qbox{A4}{Knowing that the drag force is $X=c_x \rho^p v^q L^r=\beta v^q$, find how the speed of the aircraft $v$ depends on the distance travelled $s$. Assume that the speed is zero at the initial moment. Express the answer in terms of the thrust $F_T$, the coefficient $\beta$, the mass of the aircraft $m$ and the distance travelled $s$.}{1.5}
+The law of conservation of energy
+
+\[dK=Fds-\beta v^2 ds,\]
+
+\[\frac{ d(\beta v^2 ) }{ F-\beta v^2 } = \frac{2 \beta}{m} ds\]
+
+\[v(s) = \sqrt{ \frac{F}{\beta} \left[1 - \exp \left(  \frac{-2\beta}{m} l \right) \right]  }\]
+
+\qbox{A5}{Determine the flight range $S$.}{1.5}
+Relation between the quantities
+
+\[N = Xv = \frac{Y}{K} v = \frac{mg}{K} \frac{dS}{dt} = \frac{-mg}{K}  \frac{dS}{dm} \mu.\]
+
+After integration we obtain the answer
+
+\[S = \frac{NK}{\mu g} \ln \left( \frac{m_0}{m_1} \right) .\]
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Flight stability}
+\qbox{B1}{State which of these 4 configurations will be stable (tend to keep the horizontal position), unstable (deviate spontaneously from the horizontal position), or neutral (neither). Assume that $\left|\alpha_c\right|=\alpha$ and that the forces $Y$ and $y$ depend linearly on $\alpha$. Justify your answer with formulas, diagrams or drawings.}{1.2}
+Consider the torque about the centre of mass that arises when the aircraft deviates from the horizontal position by some angle $\delta \alpha$. We take clockwise rotation as positive.
+
+Configurations a and c (neutral equilibrium):
+
+\[\delta M_a = \frac{Y}{\alpha} \delta \alpha \cdot l - \frac{y}{\alpha}\delta \alpha \cdot l_c = \frac{Y l - y l_c}{\alpha} \delta \alpha = 0.\]
+
+Configuration b (stable equilibrium):
+
+\[\delta M_b = - \frac{Y}{\alpha} \delta \alpha \cdot l + \frac{y}{\alpha} (-\delta \alpha) \cdot l_c = -\frac{Y l + y l_c}{\alpha} \delta \alpha < 0.\]
+
+Configuration d (unstable equilibrium):
+
+\[\delta M_d = + \frac{Y}{\alpha} \delta \alpha \cdot l - \frac{y}{\alpha} (-\delta \alpha) \cdot l_c = +\frac{Y l + y l_c}{\alpha} \delta \alpha > 0.\]
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Flight in a rarefied atmosphere}
+\qbox{C1}{Determine the lift force of the wing $Y$ if the density of the surrounding medium is $\rho$. Assume that the impacts of the molecules are perfectly elastic.}{1.0}
+The change in the momentum of a molecule upon impact (projection onto the direction perpendicular to the wing):
+
+\[\Delta p = -2mv_1  \sin \alpha,\]
+
+where $m$ is the mass of a molecule.
+
+Per unit time $n v_1 S \sin \alpha$ molecules hit the wing, where $n$ is the concentration of molecules. The force with which the molecules act on the wing:
+
+\[F = 2\rho v_1^2 S \sin^2 \alpha.\]
+
+The lift force is the projection of the force onto the vertical axis:
+
+\[Y = 2 \rho v_1^2 S \sin^2 \alpha  \cos \alpha.\]
+
+\qbox{C2}{At what angle of attack of the wing $\alpha_M$ is the lift force maximal? Determine this maximum value of the lift force.}{0.5}
+The maximum of the function $\sin^2 \alpha  \cos \alpha$ is reached at
+
+\[\alpha_M = \arctan \sqrt{2}.\]
+
+It equals
+
+\[Y_M = \frac4{3\sqrt{3}} \rho v_1^2 S = 0.77 \rho v_1^2 S.\]
+
+\qbox{C3}{Estimate the order of magnitude of the thickness of the heat insulation $h$ required so that the temperature of the heat insulation (and of the vehicle) does not have time to equalize.}{0.5}
+From dimensional considerations
+
+\[\tau = \frac{\rho c h^2}{\lambda}.\]
+
+Hence
+
+\[h = \sqrt{ \frac{\lambda \tau }{ \rho c } }= 1~\text{cm}.\]
+
+\Needspace{10\baselineskip}
+\parthead{Part D. Magnus effect}
+\qbox{D1}{Find the magnitude and direction of the velocity of the cylinder at which it moves horizontally without acceleration. The mass of the cylinder is $M$, the free-fall acceleration is $g$.}{0.3}
+The magnitude of the velocity from the equality of forces:
+
+\[v=\frac{Mg}{2\pi R^2 L \rho \omega }.\]
+
+The velocity is directed to the right.
+
+\qbox{D2}{The rotating cylinder is released in the gravitational field with zero initial velocity. Give the dependences of the coordinates $x$ and $y$ on time $t$. Sketch qualitatively the trajectory of the cylinder.}{1.5}
+Equation of motion for the horizontal axis:
+
+\[a_x=k \omega v_y, \quad k=\frac{ 2\pi R^2 L \rho }{m}.\]
+
+Equation of motion for the vertical axis:
+
+\[a_y=g - k \omega v_x.\]
+
+The dependence of the coordinates on time is obtained by integrating the equations
+
+\[x(t) = \frac{g}{k \omega} t - \frac{g}{ k^2 \omega^2 }  \sin k \omega t, \quad y(t) = \frac{g}{ k^2 \omega^2 } - \frac{g}{ k^2 \omega^2 } \cos k \omega t.\]
+
+Thus one can say that a rotational motion with angular frequency
+
+\[\Omega = k \omega = \frac{2 \pi R^2 L \rho \omega}{m},\]
+
+is superimposed on a translational motion with drift velocity
+
+\[v = \frac{g}{ k \omega} = \frac{mg}{ 2 \pi R^2 L \rho \omega}.\]
+
+\qbox{D3}{Determine the maximum speed $v_{max}$ of the centre of the cylinder for the motion described in \textbf{D2}.}{0.5}
+The maximum speed is at the lowest point of the trajectory, which lies $2 \frac{g}{ k^2 \omega^2 }$ lower. From energy conservation
+
+\[v_{\max} = \frac{2g}{k \omega} = \frac{mg}{ \pi R^2 L\rho \omega}.\]
+
+\end{document}

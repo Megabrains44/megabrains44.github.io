@@ -1,0 +1,260 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Gradient Optics}
+\end{center}
+\vspace{4pt}
+
+Gradient optics is the branch of optics that studies the optical properties of materials whose refractive index varies with position.
+
+An example of gradient optics is the mirage of a puddle on a road on a hot day. In reality, the puddle is an image of the sky on the road, because the light rays are refracted (bent) away from their normal straight-line path. This happens because of the change in refractive index between the warm, less dense air near the road surface and the denser, colder air above it. Another well-known example is the optical fibre, in which light propagates along a harmonic path as a function of the longitudinal coordinate.
+
+The experimental problem consists of three independent parts, which nevertheless share common equipment. In each part you will create refractive-index gradients in a substance and investigate them.
+
+\textbf{Equipment}
+
+\phimg[440pt]{figs/f1.jpg}
+
+\begin{multicols}{3}
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Power supply
+\item Screen
+\item 4 holders
+\item Tape measure
+\item ``Sandwich''
+\item Red laser (dot)
+\item Screwdriver (for adjusting the holder clamps)
+\item Ruler
+\item Knife blade
+\item Syringes with jelly
+\item Adhesive putty
+\item Transparent plates
+\item Lid on which to cut the jelly
+\item Torch
+\item Vessel with water
+\item Pair of mirrors
+\item Test tubes with salt solutions
+\item Test tube with distilled water
+\item Red laser (line)
+\item Pipette
+\item Stopwatch
+\item Cell
+\item Stand for the cell
+\end{enumerate}
+\end{multicols}
+
+\parthead{Part A. Temperature gradient in plexiglass (5 points)}
+
+\emph{Equipment used in this part:} power supply (1), screen (2), laser holder (3), tape measure (4), ``sandwich'' (5), laser (6), screwdriver (7), ruler (8), pair of mirrors (16).
+
+The refractive index of a material depends on temperature as follows:
+\[n(T)=n_0 + \alpha (T-T_0),\]
+where we take $T_0$ to be room temperature, $n_0$ the refractive index at room temperature, and $\alpha$ the temperature coefficient of the refractive index.
+
+Plexiglass (acrylic glass) has a comparatively large temperature coefficient of the refractive index, so with the available equipment one can observe effects related to the measurement of the refractive index along one of the axes.
+
+By heating the plexiglass from two sides, a temperature gradient can be created inside it. In the steady state one may assume with good accuracy that the temperature varies linearly along the $y$ axis. The path of the beam is shown in the figure below. When solving the problem, use the notation shown in the figure.
+
+\phimg[380pt]{figs/f2.png}
+
+For the experiment, the plexiglass is placed between two pairs of Peltier elements. A Peltier element creates a temperature difference between its two flat surfaces. In the assembled ``sandwich'', when the voltage source is connected correctly, the side with the radiator cools the surface of the plexiglass to which it is glued. The opposite side (without the radiator) correspondingly heats the surface of the plexiglass.
+
+When plexiglass is heated above $70~{}^\circ\mathrm{C}$, irreversible changes occur in its structure. Therefore fuses rated at $0.75~\mathrm{A}$ are built into the wires leading to the Peltier elements. Do not exceed a current of $0.75~\mathrm{A}$ through the Peltier elements. When the upper and lower pairs of Peltier elements are connected in parallel, the reading of the power supply must accordingly not exceed $1.5~\mathrm{A}$.
+
+\emph{If you blow a fuse, your points for this question will be cancelled.}
+
+For the assembled ``sandwiches'', the graph below shows the temperature difference between the surfaces of the plexiglass as a function of the current through each pair of Peltier elements. The characteristic time for the steady temperature distribution to be established in the ``sandwiches'' is about 3 minutes.
+
+\phimg[250pt]{figs/f3.png}
+
+Pay attention to the side faces of the plexiglass. The short sides are polished much better than the long ones, so use the short sides to study the effect. If necessary, you may use the pair of mirrors to increase the distances over which you observe the effect.
+
+\qbox{A1}{Draw a diagram of the set-up for determining the refractive-index gradient, corresponding to the scheme above. Indicate on it all the quantities that need to be measured.}{0.5}
+
+\qbox{A2}{Connect the two pairs of Peltier elements in parallel to the voltage source. Measure the vertical displacement~$h$ of the laser beam as a function of the current~$I$ through the source.}{2.0}
+
+To process the data you may need the equation of the beam trajectory inside the plexiglass. Assuming that the refractive index depends on $y$ as $n(y)=n(0)-ky$, the coordinates of the trajectory are related by
+\[x=\cfrac{n(0)}{k}\ln\left(1-\cfrac{ky}{n(0)}+\sqrt{\left(1-\cfrac{ky}{n(0)}\right)^2-1}\right).\]
+The directions of the axes are shown in the figure.
+
+\phimg[300pt]{figs/f4.png}
+
+\qbox{A3}{Plot the vertical displacement of the beam as a function of the temperature difference between the surfaces of the plexiglass, $h(\Delta T)$. Determine the parameters of the fitted line.}{1.0}
+
+\qbox{A4}{Give the formula relating the parameters determined in question A4 to the temperature coefficient $\alpha$ of the refractive index of plexiglass. Find the numerical value of $\alpha$ and estimate its uncertainty.}{1.5}
+
+\parthead{Part B. Diffusion of salt (10 points)}
+
+In this part of the problem you will study the gradient that forms at the boundary between two solutions: a concentrated salt solution and distilled water. The refractive index of the liquid depends on the salt concentration. Thus the diffusion process can be studied optically from the deflection of a laser beam from straight-line propagation.
+
+No uncertainty estimates are required in this part of the problem.
+
+\emph{Equipment used in this part of the problem:} screen (2), laser holder (3), tape measure (4), screwdriver (7), ruler (8), test tubes with salt solutions (17), test tube with water (18), red laser, line (19), pipette (20), stopwatch (21), cell (22), stand for the cell (23), bucket (24).
+
+The diagram of the set-up for this part of the problem is shown in the figure.
+
+\phimg[440pt]{figs/f5.png}
+
+To determine the refractive-index gradient as a function of the (vertical) coordinate, one needs the correspondence between the coordinate $\xi_i$ on the screen and the coordinate $Y_i$ in the cell, as well as the correspondence between the vertical deflection $\delta$ and the local refractive-index gradient $dn/dY$. From the geometry of the set-up one obtains $Y_i=\cfrac{\xi_i Z_0}{Z_0+d+Z}$. One can also show that $\left(\cfrac{dn}{dY}\right)_i=\cfrac{\delta_i}{Zd}$.
+
+Assemble the set-up according to the diagram above. In this part of the problem you must use the red laser that produces an image in the form of a straight line. Depending on the distances you work at, the laser beam may need focusing. This is done by rotating the front lens. Obtain the minimum line thickness for your set-up.
+
+Place the empty cell in the path of the laser beam. On the screen you should obtain the image of an inclined line. Pour the salt solution into the cell, up to the level of the first divider. Pour the salt solution into the wide part of the cell carefully, along the side wall. Then add the distilled water, drop by drop, into the narrow part of the cell. After passing the interface, the laser beam on the screen should be deflected.
+
+Record the time during which the diffusion process takes place. The dip should be observed in the centre of the screen so that the pattern can be traced later.
+
+After 30 minutes, trace the laser line on the graph paper attached to the screen. The experiment must be carried out for three salt concentrations. Label which concentration each sheet corresponds to. The conical test tubes contain salt solutions of the following concentrations: $C_1=153~\text{g/L}$, $C_2=187~\text{g/L}$, $C_3=220~\text{g/L}$.
+
+\qbox{B1}{On the graph paper, trace the image of the laser line described above, 30 minutes after the start of diffusion, for all three salt concentrations.}{1.2}
+
+\qbox{B2}{Record the parameters of the set-up $Z, d, Z_0$. Read from the graph paper the values $\xi_i$ and $\delta_i$ (where $i=1,\dots,20$ numbers the points horizontally) for all three salt concentrations. The values must be expressed in millimetres.}{1.5}
+
+\qbox{B3}{Calculate $Y_i$ and $\left(\cfrac{dn}{dY}\right)_i$ for all $i$. Plot $\left(\cfrac{dn}{dY}\right)_i$ as a function of $Y_i$.}{1.5}
+
+\qbox{B4}{For each salt concentration, determine the $Y_i$ for which $\left(\cfrac{dn}{dY}\right)_i$ is maximal. Denote this value by $h$.}{0.3}
+
+The curves obtained in question B3 can be described by the following equations:
+\[\left(\cfrac{dn}{dY}\right)_i=\left(\cfrac{dn}{dC}\right)~\left(\cfrac{dC}{dY}\right)_i\quad\quad\quad\quad \left(\cfrac{dC}{dY}\right)_i=\cfrac{C_0}{2\sqrt{\pi Dt}}~\exp\left(-\cfrac{(h-Y_i)^2}{4Dt}\right),\]
+where $C$ is the salt concentration in the solution, $C_0$ is the initial salt concentration, $D$ is the diffusion coefficient, $t$ is the diffusion time, and $h$ is the value of $Y_i$ at which the refractive-index gradient $dn/dY$ is maximal. Note that $dn/dC$ is a constant.
+
+\qbox{B5}{Using the equations above, find functions $f(\cfrac{dn}{dY})$ and $g(Y)$ such that $f(\cfrac{dn}{dY})$ depends linearly on $g(Y)$.}{0.9}
+
+\qbox{B6}{Recalculate the data of question B3 to obtain the linearized dependence. Plot the linearized dependences.}{1.8}
+
+\qbox{B7}{Determine the diffusion coefficients from the linear portions of the graphs plotted in question B6.}{1.5}
+
+\qbox{B8}{From the measurements for the three concentrations, determine $dD/dC$.}{1.3}
+
+\parthead{Part C. Robert Wood's pseudo-lens (5 points)}
+
+\emph{Equipment used in this part of the problem:} screen (2), torch holder (3), tape measure (4), screwdriver (7), ruler (8), knife blade (9), syringes with jelly (10), adhesive putty (11), transparent plates (12), lid for cutting the jelly (13), torch (14), vessel with water (15).
+
+Lenses with a variable refractive index are now used in centimetre-wave radio engineering. For the optical range of electromagnetic waves it is rather difficult to make such a lens that could compete with ordinary ones. However, many years before the first radar stations appeared, and hence before centimetre radio waves came into wide use, the outstanding American experimental physicist Robert Wood proposed a simple model of an optical lens with a variable refractive index, which he called a pseudo-lens. Today you will make such a pseudo-lens from gelatin.
+
+The main idea is as follows. The syringes are filled with a jelly made from gelatin and glycerol. When the gelatin cylinder is placed in clean water, water begins to diffuse into the cylinder and glycerol out of it. Since the refractive indices of glycerol and water differ, after soaking a variable refractive index is formed in the cylinder.
+
+The procedure for making the pseudo-lens is as follows:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Squeeze part of the gelatin cylinder out of the syringe and cut off a piece of the length you need.
+\item Place the cylinder between two transparent plates. Try not to deform the cylinder. If necessary, adhesive putty can be placed at the corners of the plates so that the plates do not slide apart. In the figure below: 1 is the adhesive putty, 2 is the gelatin cylinder, 3 are the plates.
+\item Place the cylinder with the plates in the vessel with water for $t=(13.0\pm0.5)~\text{min}$.
+\item Take the cylinder out of the water. It is ready for measurements.
+\end{enumerate}
+
+\phimg[230pt]{figs/f6.png}
+
+\qbox{C1}{Sketch the set-up with which you will determine the focal length of the pseudo-lens you have made. Use letters to indicate the quantities you will measure. They must correspond to the columns in your table of measurements.}{0.5}
+
+\qbox{C2}{Obtain the focal length $F$ for at least 5 values of the cylinder length $l$ (do not forget to give the data of the direct measurements). The cylinder length must be between 2 and 6~mm. For each length, make at least three measurements. Average the focal lengths, give the statistical spread, and estimate the uncertainty in the focal length.}{2.5}
+
+One may assume that, for a pseudo-lens of radius $R$, the optical paths from a source at infinity to the focus are equal for the rays passing through the centre and through the edge of the lens.
+
+\qbox{C3}{Express $\Delta n$, the difference between the refractive index~$n(0)$ at the centre and the refractive index $n(R)$ at the edge of the lens, in terms of the lens thickness $l$, the focal length $F$ and the lens radius~$R$. Assume that $\Delta n \ll n$; the inner diameter of the syringe from which the cylinders are squeezed is $D=8.8~\text{mm}$.}{1.0}
+
+\qbox{C4}{Using the result of question C3, plot a linearized dependence of $F$ on $d$. Find $\Delta n$. Estimate its uncertainty.}{1.0}
+
+\end{document}

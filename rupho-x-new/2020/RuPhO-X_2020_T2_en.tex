@@ -1,0 +1,165 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-27pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Gas Quadrilateral}
+\end{center}
+\vspace{-6pt}
+
+\parthead{Part A. Motion of a gas along a pipe of variable cross-section (5 points)}
+\noindent In this part of the problem a gas of molar mass $\mu$ moves steadily along a straight horizontal pipe without friction against its walls. Consider the inlet parameters of the gas $v_0$, $T_0$, $S_0$, $\rho_0$, as well as $C_p$, to be given. Also consider every cross-section to be symmetric and neglect the velocity components perpendicular to the axis of symmetry.
+
+\absfig{157.3bp}{152.5bp}{\includegraphics[width=283.5bp]{figs/f1.png}}%
+\par\vspace*{110pt}
+
+\qbox{A1}{Let the pipe be adiabatically insulated. Obtain the dependence of the speed of the gas on its temperature.}{0.8}
+
+\qbox{A2}{Show that for the flow of the gas the following relation holds\\[3pt]\hspace*{\fill}$\displaystyle v\frac{\mathrm{d}v}{\mathrm{d}x}=-\frac{1}{\rho}\frac{\mathrm{d}P}{\mathrm{d}x}.$\hspace*{\fill}}{0.7}
+
+\qbox{A3}{Now a heating power $N=kL$ is supplied to any section of the pipe of length $L$. Obtain an expression for the speed of the gas as a function of $x$ and $T$.}{0.5}
+
+\qbox{A4}{Now the temperature of the gas also depends linearly on $x$ according to the law $T=T_0+\alpha x$. Show that the gas moves along the pipe with uniform acceleration and find this acceleration $a$.}{0.5}
+
+\qbox{A5}{Obtain the equation of a polytropic process with constant molar heat capacity $C$ in the coordinates $(P,\rho)$.}{0.5}
+
+\qbox{A6}{Show that under the conditions of question \textbf{A4} the gas moves as if it were undergoing a polytropic process.}{1.2}
+
+\qbox{A7}{Obtain an expression for the density of the gas as a function of $x$.}{0.8}
+
+\vspace{8pt}\parthead{Part B. Closed pipe (5 points)}
+\noindent\absfig{377.0bp}{599.1bp}{\includegraphics[width=170.1bp]{figs/f2.png}}%
+\begin{minipage}[t]{316bp}\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+Consider a quadrilateral $abcd$ along which a certain mass of gas moves steadily. We introduce the notation: $ab=L_1$, $bc=L_2$, $cd=L_3$, $da=L_4$. On the section $ab$:
+\[\frac{\mathrm{d}T}{\mathrm{d}x}=A,\quad \frac{\mathrm{d}N}{\mathrm{d}x}=\alpha;\]
+on the section $bc$:
+\[\frac{\mathrm{d}T}{\mathrm{d}x}=B,\quad \frac{\mathrm{d}N}{\mathrm{d}x}=\beta;\]
+consider $v_a$, $S_a$, $T_a$, $\rho_a$, $\mu$, $C_P$, $\alpha$ and $A$ to be given. For the section $cd$:
+\[\frac{\mathrm{d}T}{\mathrm{d}x}=-A,\quad \frac{\mathrm{d}N}{\mathrm{d}x}=-\alpha\]
+and for $da$:
+\[\frac{\mathrm{d}T}{\mathrm{d}x}=-B,\quad \frac{\mathrm{d}N}{\mathrm{d}x}=-\beta.\]
+\end{minipage}
+
+For each pipe the $x$ axis is directed from the first point of the section to the second (for example, for $ab$ from $a$ to $b$).
+
+\newpage
+
+\qbox{B1}{Find the mass flow rate of the gas $\dot{m}$.}{0.1}
+
+\qbox{B2}{Find the amounts of heat $\delta Q_{ab}$, $\delta Q_{bc}$, $\delta Q_{cd}$, $\delta Q_{da}$ received by a portion of gas of mass $\mathrm{d}m$ on these sections of the quadrilateral. The answers may be expressed in terms of $v_a$, $S_a$, $T_a$, $\rho_a$, $\mu$, $C_P$, $\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$ and $\mathrm{d}m$.}{0.8}
+
+\qbox{B3}{Obtain $\beta$ and $B$ in terms of $v_a$, $S_a$, $T_a$, $\rho_a$, $\mu$, $C_P$, $\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$.}{1.0}
+
+\qbox{B4}{Prove that for such a system to be steady it is necessary that the molar heat capacity of the gas be constant throughout the whole cycle.}{1.5}
+
+\qbox{B5}{Find the accelerations $a_{ab}$ and $a_{bc}$ in terms of $v_a$, $S_a$, $T_a$, $\rho_a$, $\mu$, $C_P$, $\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$.}{0.7}
+
+\qbox{B6}{Find the speeds $v_b$, $v_c$ and $v_d$ in terms of $v_a$, $S_a$, $T_a$, $\rho_a$, $\mu$, $C_P$, $\alpha$, $A$, $L_1$, $L_2$, $L_3$, $L_4$.}{0.5}
+
+\qbox{B7}{Find the minimum time $t$ after which the gas returns to its initial position. Express the answer in terms of the speeds at the junctions of the pipes and the accelerations in the pipes (this question is not marked unless \textbf{B5} and \textbf{B6} are done).}{0.2}
+
+\qbox{B8}{Find the mass of the gas in the pipe. Express the answer in terms of $\dot{m}$ and $t$ (this question is not marked unless \textbf{B5} and \textbf{B6} are done).}{0.2}
+\end{document}

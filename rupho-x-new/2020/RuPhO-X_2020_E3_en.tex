@@ -1,0 +1,177 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Astigmatic Lenses}
+\end{center}
+\vspace{13.4pt}
+
+\noindent\textbf{No error estimation is required in this work!}
+
+\parthead{Introduction}
+
+There is a defect of vision --- astigmatism --- in which the crystalline lens is curved differently in different directions and therefore cannot focus a wide beam of rays into one point. To correct such deviations, so-called astigmatic lenses are used when selecting spectacles and contact lenses.
+
+The technology of their manufacture is complicated and usually implies that one of the surfaces of the lens is given the shape of a portion of the surface of a torus, while the other surface is made spherical, as in the grinding of ordinary lenses. However, within this problem we will not study the actual shape of the surface of such lenses; instead we will concentrate on investigating the action of the lenses on light beams incident on them. From this point of view a thin astigmatic lens is equivalent to a combination of an ordinary spherical thin lens and a cylindrical thin lens placed close together. They are characterized by their focal lengths $F_\text{sph}$ and $F_\text{cyl}$ and optical powers $D_\text{sph}$ and $D_\text{cyl}$ respectively.
+
+\phimg[300pt]{figs/img1.png}
+
+The plane of a thin cylindrical lens contains two distinguished directions, and two corresponding segments passing through the centre of the lens --- we will call them ``distinguished diameters''. The cylinder has no curvature in one of the distinguished directions, and therefore rays refracted in the lens keep their angle with this direction. The second direction is perpendicular to the first, and a narrow beam of parallel rays perpendicular to the lens and incident at different points of the corresponding distinguished diameter is collected by the lens at a point at the distance $F_\text{cyl}$ from the lens.
+
+\parthead{Equipment}
+
+\phimg[260pt]{figs/img2.png}
+
+\begin{itemize}
+\item Three different astigmatic lenses in mounts for placing on the table
+\item A flashlight in a holder
+\item A cardboard slit diaphragm (and 2 binder clips for attaching it to the lens?)
+\item Cardboard with graph paper fixed on it, for use as a screen
+\item A measuring tape
+\item A ruler
+\end{itemize}
+
+\textbf{Attention! }Do not soil the glass surfaces of the lenses by touching them with your fingers! \textbf{Attention!} It is forbidden to make marks on the lenses, their mounts and the protractors fixed on them. \textbf{Attention! When drawing a lens in a diagram of the setup, always mark the side on which the protractor is fixed!}
+
+\parthead{Part A. Parameters of the lenses}
+
+\phimg[300pt]{figs/img3.jpg}
+
+The presence of distinguished directions of the cylindrical lens explains the presence of distinguished directions of the astigmatic lens. Let the rays of one of the narrow parallel beams be incident at different points of one distinguished diameter of the astigmatic lens, and the rays of another beam at points of the other distinguished diameter. The focal lengths of the lens for these two beams of rays differ --- we denote the smaller and the larger of them by $F_{\min}$ and $F_{\max}$ respectively.
+
+\qbox{A1}{Express theoretically $F_{\min}$ and $F_{\max}$ in terms of $D_\text{sph}$ and $D_\text{cyl}$.}{0.2}
+
+\qbox{A2}{For each lens, determine experimentally the positions of its two distinguished directions. Using figures and diagrams, explain how you do this.}{0.4}
+
+\qbox{A3}{Determine which of the three lenses is equivalent to a cylindrical lens (i.e.\ has $D_\text{sph}=0$). Write the number of this lens on the answer sheet, and also give a justification of your choice.}{0.4}
+
+\qbox{A4}{For each lens, determine experimentally the focal lengths for its two distinguished directions: $F_{\min}$ and $F_{\max}$. On the answer sheet you must describe in detail the sequence of actions and measurements, with diagrams of the setups used and an indication of all the elements used. Calculate the pairs of values $D_\text{sph}$ and $D_\text{cyl}$. Enter all the numbers obtained in the table on the answer sheet.}{2.0}
+
+\parthead{Part B. Shape of the spot}
+
+\qbox{B1}{Assemble a setup in which light falls on lens No.\,1 as a parallel beam with a circular cross-section. On the answer sheet, draw a diagram of the setup and label all the elements used. Describe how you check that the beam is parallel.}{0.3}
+
+\qbox{B2}{Place the screen behind lens No.\,1 and, moving only the screen, observe how the shape of the light spot on it depends on the position of the screen. On the answer sheet, sketch several characteristic figures and write down the distances $d$ from lens No.\,1 to the screen at which they were obtained.}{1.6}
+
+\qbox{B3}{Determine at which $d=d_{exp}~(d_{exp} > 10~\text{cm})$ the light spot on the screen has equal sizes $h_{exp}$ along the two distinguished directions of lens No.\,1. Write the values $d_{exp}$ and $h_{exp}$ on the answer sheet. The shape of the light spot corresponding to the distance $d_{exp}$ must be among the figures you drew on the answer sheet for the previous question.}{0.3}
+
+\qbox{B4}{Measure the diameter of the lens $2R$ and write the result on the answer sheet. Calculate theoretically (using geometric constructions) the quantity $d_{th}$ equal to the distance between lens No.\,1 and the screen for obtaining on it a light spot having equal sizes $h_{th}$ along the two distinguished directions of lens No.\,1. You may use the information given in the introduction about the path of rays incident on the lens at points of its distinguished diameters. Write the calculated values $d_{th}$ and $h_{th}$ on the answer sheet.}{0.8}
+
+\parthead{Part C. Rotation of the segment}
+
+In this question, as in the previous one, lens No.\,1 must be illuminated by a parallel light beam of circular cross-section. Insert the cardboard slit diaphragm into the mount of lens No.\,1, using the grooves of its mount that are free from the lens. The slit must be horizontal. Turn the lens so that its side with the diaphragm faces the source.
+
+\textbf{Attention! }New diaphragms will not be issued!
+
+\qbox{C1}{Place the screen behind lens No.\,1 and, moving only the screen, observe how the inclination of the illuminated segment on the screen depends on the position of the screen. On the answer sheet, sketch several characteristic pictures and write down the distances $d$ from lens No.\,1 to the screen at which they were obtained. In a separate drawing, show how, in your opinion, the segment will be positioned on an infinitely distant screen.}{1.0}
+
+\qbox{C2}{Measure two distances ($d_{\min}$ and $d_{\max}$) at which the direction of the segment on the screen coincides with one or the other distinguished direction of lens No.\,1. Do these measured values coincide with $F_{\min}$ and $F_{\max}$ determined earlier?}{0.4}
+
+\qbox{C3}{For the experimental setup you have assembled (with a parallel beam of light incident on the astigmatic lens with the slit diaphragm), describe theoretically the observed dependence of the inclination of the segment on the screen on the position of the screen. Obtain theoretically the value of the angle $\beta_{inf}$ by which the segment on an infinitely distant screen is rotated relative to the horizontal. Through what angle $\beta_{total}$ should the segment rotate during the whole motion of the screen from $d = 0$ to $d = +\infty$ for such a mutual arrangement of the slit and the distinguished directions of the lens as in our setup?}{2.0}
+
+\qbox{C4}{Prove theoretically that the image of the segment is a segment, i.e.\ that all intermediate rays after refraction arrive at the screen at points lying on one straight line with the points from the extreme rays.}{0.6}
+
+\end{document}

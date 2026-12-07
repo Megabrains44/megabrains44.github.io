@@ -1,0 +1,252 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Cryogenic Temperatures}
+\end{center}
+\vspace{4pt}
+
+The main results of this work are estimates, and therefore the uncertainties need not be evaluated.
+
+In this experimental work you are to investigate some properties of liquid nitrogen, as well as features of the behaviour of substances at low temperatures (down to the boiling point of liquid nitrogen). To carry out the work you may need the following equipment (see the figure):
+
+\phimg[330pt]{figs/img1.jpg}
+
+two expanded-polystyrene cups with a heat-insulating lid (water and nitrogen can be poured into them);
+
+a thick-walled foam cup with a lid (thermostat) for liquid nitrogen;
+
+water, ice (on request);
+
+liquid nitrogen (on request);
+
+steel nuts of different masses;
+
+electronic scales;
+
+a digital stopwatch;
+
+a multimeter with leads;
+
+a halogen incandescent lamp with a tungsten filament;
+
+a stand with a clamp;
+
+a plastic cup for pouring away used water;
+
+a plastic spoon;
+
+paper towels or napkins (on request);
+
+thread;
+
+a ruler;
+
+a vernier caliper, scissors (on request).
+
+Liquid nitrogen is a cryogenic liquid: at atmospheric pressure the boiling point of liquid nitrogen is about $-196~^\circ\mathrm{C}$! Nitrogen poured into the foam cup (thermostat) evaporates owing to heat exchange with the surroundings through the walls of the thermostat, and its mass decreases at a certain rate. If, to carry out the necessary measurements, a sample (a nut, the halogen lamp) whose initial temperature is considerably higher than the temperature of liquid nitrogen is immersed in the nitrogen, vigorous boiling begins and continues until the sample cools down to the boiling point of nitrogen. A sign that the cooling of the sample is complete is a brief ejection of an additional portion of gaseous nitrogen from the thermostat. This is due to the disappearance of the gas layer between the cooling sample and the liquid nitrogen. Do not forget that during and after the cooling of the sample the nitrogen also evaporates owing to the heat supplied through the walls of the thermostat.
+
+\textbf{Be especially careful when working with liquid nitrogen!}
+
+\textbf{Avoid contact of liquid nitrogen with exposed parts of the body and with clothing!}
+
+On request, liquid nitrogen will be issued to you no more than twice, in a volume of no more than 100~ml each time. Nitrogen is issued within 5 minutes of the request. Nitrogen is poured into your thick-walled foam cup.
+
+Reference data, constants:
+
+Density of water: $\rho_0 = 1~\text{g/cm}^3$;
+
+Specific latent heat of fusion of ice: $\lambda_0 = 334~\text{J/g}$;
+
+Universal gas constant: $R = 8.31~\text{J/(mol}\cdot\text{K)}$;
+
+Avogadro constant: $N_A = 6.02\cdot 10^{23}~\text{mol}^{-1}$;
+
+Molar mass of molecular nitrogen ($N_2$): $\mu_N = 28~\text{g/mol}$;
+
+Molar mass of air: $\mu_\text{air} = 29~\text{g/mol}$;
+
+Molar mass of iron: $\mu_{Fe} = 56~\text{g/mol}$;
+
+Gas-kinetic diameter of air molecules: $d \sim 3\cdot 10^{-8}~\text{cm}$;
+
+Boiling point of liquid nitrogen at normal pressure: $T_N = 77.4~\text{K}$;
+
+Normal atmospheric pressure: $P_0 = 0.1013~\text{MPa}$;
+
+Triple point of nitrogen: $T_\text{tr} = 63.15~\text{K}$, $P_\text{tr} = 12.53~\text{kPa}$.
+
+The figure below shows the complete phase $(T,P)$ diagram of nitrogen:
+
+\phimg[280pt]{figs/img2.png}
+
+You may also need the values of the temperature and the atmospheric pressure in the room in which you are carrying out the experiment:
+
+atmospheric pressure today $P_\text{atm} = 760~\text{mmHg}$ ($1~\text{mmHg} \approx 133~\text{Pa}$); room temperature $t_\text{room} = 24~^\circ\mathrm{C}$.
+
+\parthead{Part A. Density of liquid nitrogen}
+
+\qbox{A1}{Determine the density $\rho_N$ of liquid nitrogen. Describe the method; record the results of the measurements and calculations on the answer sheet.}{1.0}
+
+\parthead{Part B. Evaporation rate of liquid nitrogen}
+
+Pour liquid nitrogen into the thermostat, cover it with the lid and place it on the scales (the amount of nitrogen must be such that the scales do not go ``off scale'').
+
+\qbox{B1}{Record the dependence $m(t)$ of the mass of the thermostat with nitrogen on time and, from the graph of $m(t)$, determine the average evaporation rate of nitrogen $\varphi = \Delta m_N/\Delta t$ over a measurement time $t \sim 7-10~\text{min}$.}{3.0}
+
+\parthead{Part C. Latent heat of vaporization of liquid nitrogen}
+
+\qbox{C1}{Propose a method for determining the specific latent heat of vaporization of liquid nitrogen. Explain your actions with the help of figures, diagrams and formulas.}{1.0}
+
+\qbox{C2}{Carry out the measurements and calculate the value of the specific latent heat of vaporization of liquid nitrogen $r_N$.}{2.0}
+
+It is known that the temperature $T$ of a first-order phase transition (melting, boiling) depends on the external pressure $P$. This dependence is expressed by the Clapeyron--Clausius equation, which determines the slope of the tangent at each point of the equilibrium curve of two phases on the phase $(T,P)$ diagram (see the figure):
+\[\frac{dP}{dT} = \frac{q_{12}}{T(v_2 - v_1)},\]
+where $q_{12}$ is the specific latent heat of the phase transition $1\rightarrow 2$, and $v_1$ and $v_2$ are the specific volumes of phases 1 and 2, respectively.
+
+\qbox{C3}{Using the Clapeyron--Clausius equation, the reference data and the data of the phase $(T,P)$ diagram of nitrogen, make a theoretical estimate of the specific latent heat of vaporization of liquid nitrogen $r_\text{theor}$, assuming it to be constant in the temperature range from the triple point to $\sim 100~\text{K}$. Record on the answer sheet the working formula for calculating $r_\text{theor}$ and its numerical value.}{1.0}
+
+\qbox{C4}{Compare the theoretical value of the latent heat of vaporization of nitrogen with the experimental one. Present the result of the comparison on the answer sheet as the ratio $r_N/r_\text{theor}$. Draw a conclusion.}{0.2}
+
+\parthead{Part D. Einstein temperature of steel (iron)}
+
+Whereas at room temperature (and above) the heat capacity of a solid is practically constant, at low temperatures a strong dependence of the heat capacity on temperature is observed; moreover, as is well known, at absolute zero the heat capacities of all bodies tend to zero. According to the Einstein model, which works well in practice, the temperature dependence of the molar heat capacity of a body can be written as
+\[C(T)=3R\,\left(\frac{\Theta_\text{E}}{T}\right)^2\frac{e^{\Theta_\text{E}/T}}{\left(e^{\Theta_\text{E}/T}-1\right)^2},\]
+where $\Theta_\text{E}$ is the characteristic Einstein temperature, which is different for different bodies. Usually the Einstein temperature is several hundred kelvins.
+
+\qbox{D1}{Determine experimentally the amount of heat $Q_\text{exp}$ received by a steel nut when it is heated from the nitrogen temperature $T_N$ to the temperature $T_0$ of melting ice.}{1.5}
+
+\qbox{D2}{Using Einstein's formula for the heat capacity, obtain the theoretical value $Q_\text{theor}$. In the calculations, assume that $e^{\Theta_\text{E}/T_N} \gg e^{\Theta_\text{E}/T_0} > 1$.}{1.5}
+
+\qbox{D3}{Choose the value of the Einstein temperature $\Theta_\text{E}$ for which the equality $Q_\text{exp} = Q_\text{theor}$ is best satisfied.}{2.0}
+
+\parthead{Part E. Thermal conductivity of foam plastic}
+
+The heat flux through a flat wall of thickness $\delta$ in the steady state is determined by Fourier's law of heat conduction:
+\[j = - \kappa \frac{\Delta T}{\delta},\]
+where $j$ is the heat flux density (the heat flowing per unit time through a unit area perpendicular to the flow), $\Delta T$ is the temperature difference, and $\kappa$ is the thermal conductivity of the substance (in our case, foam plastic).
+
+\qbox{E1}{With the help of figures, diagrams and formulas, describe a method for estimating the thermal conductivity $\kappa$ of foam plastic for a temperature difference from room temperature $T_\text{room}$ to the boiling point of liquid nitrogen $T_N$.}{1.0}
+
+\qbox{E2}{Carry out the measurements and estimate the thermal conductivity $\kappa$ of foam plastic.}{1.5}
+
+\qbox{E3}{Determine the thermal conductivity of air under room conditions by calculating it with the gas-kinetic formula $\kappa_\text{air}=\frac{1}{3}\rho c_V \lambda v_T$, where $\rho$ is the density of air, $c_V$ is the specific heat capacity of air at constant volume, $\lambda$ is the mean free path of air molecules, and $v_T$ is the speed of thermal motion of the molecules.}{0.5}
+
+\qbox{E4}{Compare the thermal conductivity of foam plastic with the thermal conductivity of air under room conditions.}{0.3}
+
+\parthead{Part F. Electrical resistance of tungsten at high and low temperatures}
+
+To carry out the tasks of this part you may need some characteristics of the G4-base halogen incandescent lamp included in your equipment: operating voltage of the lamp $U = 220~\text{V}$; rated power of the lamp $W = 35~\text{W}$; temperature of the filament in the operating mode $T_\text{op} \approx 3000~^\circ\mathrm{C}$.
+
+It is known that the resistance of metals in a sufficiently wide temperature range varies according to a linear law: $R(t) = R_0(1 + \alpha t)$, where $R_0$ is the resistance at a temperature of $0~^\circ\mathrm{C}$, $\alpha$ is the temperature coefficient of resistance, and $t$ is the temperature on the Celsius scale.
+
+\qbox{F1}{Estimate the temperature coefficient of resistance $\alpha$ of tungsten by measuring the resistance $R(t_\text{room})$ of the lamp filament at room temperature and the resistance $R_0$ at the temperature of melting ice. Explain how you do this with the help of figures, diagrams and formulas.}{1.0}
+
+\qbox{F2}{By extrapolating the linear dependence with the obtained value of $\alpha$ to high temperatures, find out whether the linear dependence $R(t)$ ``works'' up to the operating temperature of the lamp $\sim T_\text{op}$. Explain how you check this with the help of figures, diagrams and formulas.}{1.0}
+
+\qbox{F3}{By extrapolating the linear dependence with the obtained value of $\alpha$ to low temperatures, find out whether the linear dependence $R(t)$ ``works'' at low temperatures (down to the nitrogen temperature $\sim T_N$). Explain how you check this with the help of figures, diagrams and formulas.}{1.5}
+
+\end{document}

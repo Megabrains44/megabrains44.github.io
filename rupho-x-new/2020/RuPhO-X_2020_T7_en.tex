@@ -1,0 +1,201 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Elevator}
+\end{center}
+\vspace{4pt}
+
+At the 1854 World's Fair in New York, to the applause of the public, Elisha Otis demonstrated for the first time the safety mechanism of his elevator. Elisha rode the elevator up to the height of the fourth floor, while his assistant cut the rope holding the elevator --- all this while Elisha himself was inside the elevator!
+
+Fortunately, the safety mechanism worked and the elevator stopped after a short fall. Thus the safety mechanism saved the life of its inventor several times in a row.
+
+In this problem we consider two elevator safety mechanisms.
+
+\parthead{Part A. Emergency brake}
+
+The part that was demonstrated so dramatically at the fair was the emergency brake.
+
+\begin{center}
+\includegraphics[width=185pt]{figs/img1.png}\hfill\includegraphics[width=300pt]{figs/img2.png}
+\end{center}
+
+Operating principle of the mechanism:
+
+In the normal state the rope holding the elevator is strongly tensioned and compresses two springs (each with spring constant $k=30~\text{kN/m}$).
+
+When the rope is cut, the springs are released and a beam weighing $m = 10~\text{kg}$ moves down relative to the elevator. The beam, in turn, makes the safety catches rotate so that their ends enter the notches in the rails on both sides of the elevator. The notches are spaced at equal distances $h_p=0.15~\text{m}$ along the entire height of the rails. The moment of inertia of each safety catch (about its axis of rotation) is $I_p=3~\text{kg}\cdot\text{m}^2$. The distance from the axis to the point where the beam presses on the safety catch is $r=0.3~\text{m}$. For a safety catch to enter the opposite notch, it must rotate by an angle $\theta =6^{\circ}$ from its initial position.
+
+If a safety catch were rotated by the angle $12^{\circ}=2\theta \ll 90^{\circ}$, the springs would be completely undeformed.
+
+The mass of the empty elevator is $M=300~\text{kg}$, and the mass of Otis together with his belongings is $m_1=200~\text{kg}$.
+
+The free-fall acceleration is $g=10~\text{m/s}^2$.
+
+\qbox{A1}{The elevator is at rest with Otis inside. At some moment the rope is cut. What is the maximum height $\Delta y$ through which the elevator falls before the safety mechanism is triggered and stops the elevator?}{2.0}
+
+\qbox{A2}{Consider a different situation: the rope is not cut, but the transmission between it and the motor breaks. As a result, the tension force is smaller than the force that holds the elevator at rest. What is the maximum acceleration $a_1$ with which the elevator can move downwards in this situation? (Otis is still inside.)}{1.5}
+
+\qbox{A3}{What is the maximum acceleration $a_2$ with which the elevator can move if the elevator is empty?}{0.5}
+
+\parthead{Part B. Speed governor}
+
+From the previous questions it is clear that the elevator should be equipped with additional means of protection against falling at high speed. The speed governor is the mechanism that provides such protection.
+
+The parameters shown in the figure are:
+\[R_T=1.1~\text{m},\quad R_G=0.4~\text{m},\quad \mu_G=0.3,\quad L=0.5~\text{m},\quad m=12~\text{kg},\quad \eta=6.\]
+
+The speed governor consists of several parts:
+
+-- A rotating drum around which the rope is wound. The elevator hangs on one side of the rope and a counterweight on the other. The drum is very rough, so there is no slipping between it and the rope.
+
+-- A gear train with gear ratio $\eta$, which connects the rotating drum to a fast-rotating shaft.
+
+-- A fast-rotating shaft with two pins (rods) hinged to it, with weights at their lower ends. The pins can swing out from the shaft depending on the angular velocity with which they move.
+
+-- A hollow drum inside which the pins rotate.
+
+Thanks to the gear train, the weights move with a greater angular velocity than the rotating drum. This angular velocity is high enough for the weights to swing out and touch the inner walls of the hollow drum, and the friction between the weights and the drum can limit the speed of the elevator so that it does not become too large.
+
+\phimg[300pt]{figs/img3.png}
+
+\phimg[300pt]{figs/img4.png}
+
+\qbox{B1}{Write down an expression for, and calculate, the critical speed $\upsilon_0$ of the elevator at which the weights of the speed governor touch the drum.}{1.0}
+
+\qbox{B2}{Calculate the maximum speed $\upsilon_{max}$ with which the elevator can move against the governor when the elevator is fully loaded, the counterweight is disconnected and the motor is also disconnected.}{1.0}
+
+\parthead{Part C. Energy consumption}
+
+Modern elevators are designed to operate with the lowest possible electricity consumption. Let us investigate the energy consumption of an elevator in a modern office building.
+
+The height of the building is $H=43~\text{m}$.
+
+The mass of the empty elevator is $M_E=800~\text{kg}$; in addition, the elevator can carry at most $M_{max}=1200~\text{kg}$.
+
+The rated speed of the elevator is $\upsilon=1.25~\text{m/s}$ and the rated acceleration of the elevator is $a=1.0~\text{m/s}^2$. The mass of the counterweight is $M_c=1300~\text{kg}$.
+
+The efficiency of the electric motor of the elevator is $\eta=0.83$.
+
+\qbox{C1}{What is the maximum power $P_{max}$ consumed by the motor that drives the elevator?}{1.0}
+
+The fraction of the day during which the elevator is moving is $D=10\%$.
+
+For simplicity, assume that half of the time the elevator travels fully loaded and half of the time it travels empty. On each trip the elevator travels the full height of the building, and the number of ascents equals the number of descents.
+
+In this model the elevator acts exclusively as an energy consumer, i.e.\ it brakes using brakes that convert all the kinetic energy of the elevator's motion into heat. Also, when the elevator descends fully loaded, the motor does not supply electricity, but the brakes must operate during the descent.
+
+\qbox{C2}{What is the average power $P_{avg}$ consumed by the elevator motor over a day?}{1.0}
+
+The average electricity tariff is $\frac{C}{E}=6~\frac{\text{RUB}}{\text{kW}\cdot \text{h}}$.
+
+\qbox{C3}{What amount $C_{mon}$ for the operation of the elevator will appear in the monthly electricity bill of this building?}{1.0}
+
+To reduce these costs, one can buy an elevator with an energy storage system (for example, with a battery, a flywheel, or supercapacitors), which makes it possible to use less energy. In such a system the electric motor that drives the elevator acts as a generator whenever the mechanical energy of the elevator decreases (for example, when the elevator descends fully loaded). The efficiency of the generator equals the efficiency of the electric motor: $\eta_{gen}=\eta=0.83$.
+
+\qbox{C4}{Obtain an optimistic estimate of the monthly cost $C_1$ of operating the energy-saving model of the elevator.}{1.0}
+
+\end{document}

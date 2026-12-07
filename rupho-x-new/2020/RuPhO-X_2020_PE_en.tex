@@ -1,0 +1,208 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Patch-clamp}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Introduction}
+
+\noindent\textbf{Cellular ion channels}
+
+Living cells are covered by a membrane whose structural basis is a double layer of lipids, weakly permeable to water and practically impermeable to ions. Every cell must exchange various substances, and in particular ions, with the external medium. The transport of ions across the membrane plays an important role in the processes of cell excitation and signal transmission. Ions enter the cell and leave it through proteins built into the membrane --- channels. Channels are proteins that perform the function of membrane pores, since they form openings through which ions can pass. Membrane channels are selective --- permeable only to certain substances. The selectivity is due to the radius of the pores and the distribution of charged functional groups in them. There are channels that selectively pass sodium ions (sodium channels), as well as potassium, calcium and chloride channels. (see Fig.\,1)
+
+\phimg[225pt]{figs/img1.png}
+
+There are light-sensitive ion channels --- channelrhodopsins. These channels pass from the closed state, in which they are impermeable to ions, to the open state by absorbing photons of a certain wavelength (see Fig 2). Then the protein passes through several intermediate states in order to return from the open state to the closed one (in what follows we will assume that in the intermediate states the channel is also impermeable to any ions).
+
+\phimg[225pt]{figs/img2.png}
+
+\noindent\textbf{Biophysical methods of studying channels: Patch-clamp}
+
+Owing to the free passage of charged particles (ions), channels in the open state effectively increase the electrical conductance of the cell membrane. To study the electrical properties of the membrane and the properties of ion channels there is the method of local potential fixation (Patch-clamp). The method consists in a glass pipette forming a contact with the cell membrane with a resistance of several gigaohms --- the so-called gigaohm contact. An electrode is placed in the pipette filled with electrolyte, and the second electrode is placed extracellularly, in the bathing liquid. In order to measure the current flowing through the whole cell membrane, its piece enclosed inside the pipette is ruptured by excess pressure. This measurement method is called Whole-cell patch-clamp (literally ``whole-cell patch-clamp'', see Fig.\,3). The effective electrical circuit is as follows: one of the electrodes is outside the cell, and the second one is inside.
+
+\phimg[225pt]{figs/img3.png}
+
+\parthead{Part A. Current--voltage characteristics of the channels}
+
+One of the characteristics that can be measured for channels is their current--voltage characteristic (I--V curve). The I--V curve of a channelrhodopsin is the dependence of the steady-state current on the voltage applied to the cell membrane by means of the electrodes. The I--V curve depends on the composition of the solutions in which the measurements are made.
+
+In this part you will process experimental data recorded for a channelrhodopsin that passes positive monovalent ions: sodium, potassium and hydrogen.
+
+The Appendix gives the time dependences of the current passing through the membrane channelrhodopsins when the light is switched on, for three different solutions bathing the cell being measured. The concentrations of ions in the extracellular liquid in the three cases are:
+
+1. $\mathrm{[H]}$ = $10^{-7.5}$ mol/L (pH=7.5), $\mathrm{[Na]}$ = 140 mmol/L, $\mathrm{[K]}$ = 0 mmol/L, $\mathrm{[Cl]}$ = 140 mmol/L
+
+2. $\mathrm{[H]}$ = $10^{-7.5}$ mol/L (pH=7.5), $\mathrm{[Na]}$ = 0 mmol/L, $\mathrm{[K]}$ = 140 mmol/L, $\mathrm{[Cl]}$ = 140 mmol/L
+
+3. $\mathrm{[H]}$ = $10^{-6.0}$ mol/L (pH=6.0), $\mathrm{[Na]}$ = 0 mmol/L, $\mathrm{[K]}$ = 0 mmol/L, $\mathrm{[Cl]}$ = 140 mmol/L
+
+The intracellular solution is set by the solution poured into the pipette. It is the same in all three experiments:
+
+$\mathrm{[H]}$ = $10^{-7.5}$ mol/L (pH=7.5), $\mathrm{[Na]}$ = 110 mmol/L, $\mathrm{[K]}$ = 0 mmol/L, $\mathrm{[Cl]}$ = 110 mmol/L
+
+\textbf{The voltage at which the plus is inside the cell is considered positive. The current at which positively charged particles flow from inside the cell to the outside is considered positive.}
+
+\qbox{A1}{Plot the I--V curves of the channelrhodopsin in the three experiments.}{1.5}
+
+Another characteristic describing channelrhodopsins that can be measured is the permeability to different ions. The permeabilities to $\mathrm{Na}, \mathrm{K}$ and protons will be denoted by $P_\mathrm{Na}; P_\mathrm{K}; P_\mathrm{H}$. The permeability is a characteristic of the membrane with channels: it depends on the number of channels but does not depend on the solutions bathing the membrane. The ratio of the permeabilities to two different ions, however, does not depend on the number of channels and is the most fundamental characteristic of channelrhodopsins.
+
+The permeability enters the Goldman--Hodgkin--Katz equation, which relates the current through the membrane to the voltage across it:
+
+\[J(u)=\cfrac{z^2e^2u}{kT} \cfrac{P_{out}c_{out}-P_{in}c_{in}\,\mathrm{exp}\left(\cfrac{zeu}{kT}\right)}{1-\mathrm{exp}\left(\cfrac{zeu}{kT}\right)}\]
+
+where $J$ is the current, $u$ is the voltage applied to the membrane, $e$ is the elementary charge, $z$ is the charge number of the transmitted ion, $k$ is the Boltzmann constant, $T = 24~{}^\circ\mathrm{C}$ is the temperature during the experiment, $P_{out}$ and $c_{out}$ are the permeability and concentration for the ion that is in the extracellular solution, $P_{in}$ and $c_{in}$ are the permeability and concentration for the ion that is inside the cell.
+
+Assume that during the experiment the compositions of the solutions outside and inside the cell remain unchanged.
+
+\qbox{A2}{Plot graphs and use them to determine the ratios $\cfrac{P_\mathrm{K}}{P_\mathrm{Na}}$ and $\cfrac{P_\mathrm{H}}{P_\mathrm{Na}}$.}{4.0}
+
+\parthead{Part B. Action spectrum of channelrhodopsins}
+
+Another fundamental characteristic of channelrhodopsins is their action spectrum. The action spectrum is the dependence of the charge passing through the cell membrane with channels on the wavelength of the exciting light.
+
+To measure the action spectrum of a channelrhodopsin, the cell under study is irradiated with ultrashort laser flashes (of duration 5 ns; the pulses contain the same number of photons per flash for different wavelengths) and the current is measured (see Fig 4).
+
+The charge q passing through the membrane is calculated over the half-decay time of the current. The obtained dependence $q(\lambda)$ is normalized to the maximum value of the charge $q_{\max} = q (\lambda_{\max})$.
+
+\phimg[375pt]{figs/img4.png}
+
+\qbox{B1}{Plot the action spectrum of the channelrhodopsin. Determine the position of the maximum of the spectrum $\lambda_{\max}$.}{2.5}
+
+\parthead{Part C. Parameters of the photocycle}
+
+In the introduction it was said that the channel, on absorbing photons, passes through several intermediate states and return to the initial closed state. All these states together are called the photocycle (see Fig 5, which shows a photocycle in which one intermediate state $I, C$ and $O$ -- the closed and open states respectively). Transitions between these states occur with a certain probability. The transition from the closed state to the open one is impossible without absorption of light. In the presence of light this transition also occurs with a certain probability. The probability of a transition between two states $A$ and $B$ is described by the quantity $\tau$ -- the characteristic time of the transition from $A$ to $B$. This time is defined as the inverse of the time derivative of the transition probability: $\tau_{AB}=\left(\cfrac{dp}{dt}\right)^{-1}$ (that is, the probability of the transition during the time $dt$ is equal to $dp$).
+
+\phimg[150pt]{figs/img5.png}
+
+\qbox{C1}{Using all the experimental data obtained above, determine the parameters of the photocycle of the channelrhodopsin $\tau_{OI}$ and $\tau_{IC}$.}{1.0}
+
+\parthead{Part D. Selectivity of the channelrhodopsin}
+
+One of the most important characteristics of channelrhodopsins is their selectivity. Selectivity is the ability to pass ions of only a certain type. The selectivity can be different: the channel may pass only positive or only negative ions, or it may pass, for example, only sodium (or potassium, or any other ion). The selectivity is determined by the internal structure of the protein.
+
+Consider an experiment with a different channelrhodopsin (see Fig.\,6, the graphs given in questions A--C have nothing to do with it).
+
+In this experiment the compositions of the solutions are as follows:
+
+Bathing: pH=7.5, $\mathrm{[Na]}$ = 200 mmol/L, $\mathrm{[K]}$ = 0 mmol/L, $\mathrm{[Cl]}$ = 200 mmol/L
+
+Intracellular: pH=7.5, $\mathrm{[Na]}$ = 100 mmol/L, $\mathrm{[K]}$ = 0 mmol/L, $\mathrm{[Cl]}$ = 100 mmol/L
+
+\phimg[250pt]{figs/img6.png}
+
+\qbox{D1}{From the I--V curve, determine whether this channelrhodopsin passes positive or negative ions. Using diagrams and figures, explain how you determined the selectivity.}{1.0}
+
+\parthead{Appendix}
+
+\phimg[375pt]{figs/img7.png}
+
+\phimg[375pt]{figs/img8.png}
+
+\phimg[375pt]{figs/img9.png}
+
+\end{document}

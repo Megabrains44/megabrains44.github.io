@@ -74,8 +74,9 @@
   \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
     % origin = first baseline of the text, x = text left edge (page x 51.06)
     \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
-    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
-    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
     \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
@@ -165,7 +166,7 @@ Then the amplitude of the wave immediately after the grating is
 
 \[f = E_0 (1  + i n_1 k h \cos u x ) = E_0 + \frac{ i n_1 k h E_0}{2} \left( e^{i u x} + e^{-i ux} \right)\]
 
-That is, we again obtain 3 plane waves, so the image in the focal plane of the lens consists of 3 points, as in A4.
+That is, we again obtain 3 plane waves, so the image in the plane of the lens consists of 3 points, as in A4.
 
 \ans{\[f = E_0 (1  + i n_1 k h \cos u x ) = E_0 + \frac{ i n_1 k h E_0}{2} \left( e^{i u x} + e^{-i ux} \right)\]}
 
@@ -179,7 +180,7 @@ and hence the intensity is
 \ans{\[I = E_0^2 (1  +  n_1 k h \cos u x)^2 \approx E_0^2 (1 +  2n_1 k h \cos u x )\]}
 
 \qbox{A8}{Now, instead of the transparent plate introducing a phase shift, an opaque screen of the same size is placed. Write down the dependence of the intensity on $x$ in this case.}{0.5}
-If the screen is placed at the centre, the central wave disappears and only the cosine term remains, and the amplitude in the image is
+If a plate is placed at the centre, the central wave disappears and only the cosine term remains, and the amplitude in the image is
 
 \[f = i E_0   n_1 k h \cos u x\]
 

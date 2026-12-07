@@ -74,8 +74,9 @@
   \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
     % origin = first baseline of the text, x = text left edge (page x 51.06)
     \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
-    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
-    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
     \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
@@ -289,7 +290,7 @@ For a polar dielectric the contributions of the induced and intrinsic dipoles ad
 
 This dependence can be linearized in the coordinates $\varepsilon-1$ versus $1/T$; then the slope is
 
-\[\frac{d(\varepsilon-1)}{d(1/T)} = \frac{n p_0^2}{3 \varepsilon_0 k} = 1.5052~\text{K},\]
+\[\frac{d(\varepsilon-1)}{d(1/T)} = \frac{n p_0^2}{3 \varepsilon_0 k} = 1.5052~\text{K}^{-1},\]
 
 and the intercept is
 

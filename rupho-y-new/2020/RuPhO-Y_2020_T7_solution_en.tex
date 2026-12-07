@@ -1,0 +1,208 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\usepackage{longtable}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Spring, Block and Board}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Marking scheme}
+
+{\small\renewcommand{\arraystretch}{1.7}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{|c|p{380pt}|c|}\hline
+\multicolumn{2}{|l|}{\textbf{A1}} & \textbf{0.8}\\ \hline
+1 & $\Delta L_1 = \frac{2F}{k}$ & 0.5\\ \hline
+2 & $t_1=\pi \sqrt{\frac{m}{k}}$ & 0.3\\ \hline
+\multicolumn{2}{|l|}{\textbf{A2}} & \textbf{0.8}\\ \hline
+1 & $v_{max1}=\frac{F}{\sqrt{km}}$ & 0.5\\ \hline
+2 & $t_2=\frac{\pi}{2} \sqrt{\frac{m}{k}}$ & 0.3\\ \hline
+\multicolumn{2}{|l|}{\textbf{A3}} & \textbf{0.4}\\ \hline
+1 & $a_{max1}=\frac{F}{m}$ & 0.2\\ \hline
+2 & $t_3=0$ & 0.2\\ \hline
+\multicolumn{2}{|l|}{\textbf{B1}} & \textbf{3.0}\\ \hline
+1 & It is obtained that for $F > \mu (m+M) g$ the motion occurs with constant slipping. & 0.3\\ \hline
+2 & $\Delta L_2 = \frac{2\mu mg}{k}$ & 0.1\\ \hline
+3 & $t_4=\pi \sqrt{\frac{m}{k}}$ & 0.1\\ \hline
+4 & It is obtained that for $F < \mu mg \frac{m+M}{m+2M}$ the motion occurs without slipping. & 0.3\\ \hline
+5 & $\Delta L_2 = \frac{2F}{k}$ & 0.1\\ \hline
+6 & $t_4=\pi \sqrt{\frac{m+M}{k}}$ & 0.1\\ \hline
+7 & It is stated that for $ \mu mg \frac{m+M}{m+2M} < F < \mu (m+M) g$ the motion starts without slipping, and then the block begins to slide relative to the stick & 0.2\\ \hline
+8 & The point where slipping begins is found: \newline $x_\text{sl}=\frac{\mu m g}{k}\left( 1 + \frac{m}{M} \right) - \frac{F m}{k M}$ & 0.1\\ \hline
+9 & Energy conservation from the initial position to the point where slipping begins: \newline $\frac{F^2}{2k}= \frac{(m+M) v_\text{sl}^2}{2}+\frac{k}{2} \left( \frac{F}{k} - x_\text{sl} \right) ^2$ & 0.3\\ \hline
+10 & Energy conservation from the point where slipping begins to the point of maximum displacement: \newline $\frac{kA^2}{2}= \frac{k}{2} \left( \frac{\mu m g}{k} - x_\text{sl} \right) ^2+\frac{m v_\text{sl}^2}{2}$ & 0.3\\ \hline
+11 & $A = \sqrt{\left( \frac{\mu m g}{k} - \frac{F}{k} \right) ^2 \left( \frac{m}{M} \right)^2+\frac{m v_\text{sl}^2}{k}}$ \newline $v_\text{sl}^2= \frac{k}{M+m} \left( \frac{F}{k} \left( 2 + \frac{m}{M} \right) - \frac{\mu m g}{k} \left( 1 + \frac{m}{M} \right) \right) \left( - \frac{F}{k} \frac{m}{M} + \frac{\mu m g}{k} \left( 1 + \frac{m}{M} \right) \right)$ & 0.3\\ \hline
+12 & $\Delta L_2= \frac{ \mu m g }{k} +A$ & 0.3\\ \hline
+13 & $t_4 = \sqrt{ \frac{m+M}{k}} \arccos\left(1-\frac{k x_\text{sl}}{F}\right) +\sqrt{ \frac{m}{k}} \left( \arcsin\left(\frac{ \frac{ \mu m g }{k} - x_\text{sl}}{A}\right) + \frac{\pi}{2}\right)$ & 0.5\\ \hline
+\multicolumn{2}{|l|}{\textbf{B2}} & \textbf{2.5}\\ \hline
+\multicolumn{3}{|l|}{$\mu mg \frac{m+M}{m+2M} < F < \mu (m+M) g$}\\ \hline
+2 & $u_1=\sqrt{\frac{k}{m}} A$ & 0.2\\ \hline
+3 & $u_2=\sqrt{\frac{k}{m+M}} \frac{F}{k}$ & 0.2\\ \hline
+4 & The analysis is carried out and it is obtained that $v_{max2}=u_2$ for $\mu mg \frac{m+M}{m+2M} < F < \mu mg $ & 0.3\\ \hline
+5 & The analysis is carried out and it is obtained that $v_{max2}=u_{1}$ for $ \mu m g < F <\mu (m+M)g $ & 0.3\\ \hline
+6 & $t_5^{(1)} = \sqrt{ \frac{m+M}{k}} \arccos\left(1-\frac{k x_\text{sl}}{F}\right) +\sqrt{ \frac{m}{k}} \arcsin \left(\frac{ \frac{ \mu m g }{k} - x_\text{sl}}{A}\right)$ & 0.5\\ \hline
+7 & $t_5^{(2)} = \frac{\pi}{2}\sqrt{ \frac{m+M}{k}}$ & 0.2\\ \hline
+\multicolumn{3}{|l|}{$\mu (m+M) g < F$}\\ \hline
+9 & $v_{max2}=\mu g \sqrt {\frac{m}{k}}$ & 0.2\\ \hline
+10 & $t_5=\frac{\pi}{2} \sqrt{\frac{m}{k}}$ & 0.2\\ \hline
+\multicolumn{3}{|l|}{$F < \mu mg \frac{m+M}{m+2M}$}\\ \hline
+12 & $v_{max2}= \frac{F}{\sqrt{k(M+m)}}$ & 0.2\\ \hline
+13 & $t_5=\frac{\pi}{2} \sqrt{\frac{m+M}{k}}$ & 0.2\\ \hline
+\multicolumn{2}{|l|}{\textbf{B3}} & \textbf{1.5}\\ \hline
+\multicolumn{3}{|l|}{$\mu (m+M)g < F$}\\ \hline
+2 & $a_{max3} = \mu g$ & 0.2\\ \hline
+3 & $t_6 = 0$ & 0.1\\ \hline
+\multicolumn{3}{|l|}{$F < \mu mg \frac{m+M}{m+2M}$}\\ \hline
+5 & $a_{max} = \frac{F}{m+M}$ & 0.2\\ \hline
+6 & $t_6 = 0$ & 0.1\\ \hline
+\multicolumn{3}{|l|}{$\mu mg \frac{m+M}{m+2M} < F < \mu (M+m) g$}\\ \hline
+8 & $a_{max2}=a_1, \quad\text{if}~~a_1 > a_2$ \newline {\footnotesize $a_1=\frac{k}{m} \sqrt{\left( \frac{\mu m g}{k} - \frac{F}{k} \right) ^2 \left( \frac{m}{M} \right)^2+\frac{m}{k} \left( \frac{k}{M+m} \left( \frac{F}{k} \left( 2 + \frac{m}{M} \right) - \frac{\mu m g}{k} \left( 1 + \frac{m}{M} \right) \right) \left( - \frac{F}{k} \frac{m}{M} + \frac{\mu m g}{k} \left( 1 + \frac{m}{M} \right) \right)\right)^2}$} \newline $a_2= \frac{F}{m+M}$ & 0.2\\ \hline
+9 & $t_6 = t_4 = \sqrt{ \frac{m+M}{k}} \arccos \left(1-\frac{k x_\text{sl}}{F}\right) +\sqrt{ \frac{m}{k}} \left( \arcsin\left(\frac{ \frac{ \mu m g }{k} - x_\text{sl}}{A}\right) + \frac{\pi}{2}\right)$ & 0.4\\ \hline
+10 & $a_{max2}=a_2, \quad\text{if}~~a_1 < a_2$ \newline {\footnotesize $a_1=\frac{k}{m} \sqrt{\left( \frac{\mu m g}{k} - \frac{F}{k} \right) ^2 \left( \frac{m}{M} \right)^2+\frac{m}{k} \left( \frac{k}{M+m} \left( \frac{F}{k} \left( 2 + \frac{m}{M} \right) - \frac{\mu m g}{k} \left( 1 + \frac{m}{M} \right) \right) \left( - \frac{F}{k} \frac{m}{M} + \frac{\mu m g}{k} \left( 1 + \frac{m}{M} \right) \right)\right)^2}$} \newline $a_2= \frac{F}{m+M}$ & 0.2\\ \hline
+11 & $t_6=0$ & 0.1\\ \hline
+\multicolumn{2}{|l|}{\textbf{C1}} & \textbf{1.5}\\ \hline
+1 & It is obtained that for $3 \mu g < a$ the motion occurs with constant slipping & 0.1\\ \hline
+2 & $\Delta L_3 = \frac{\mu m g}{ k}$ & 0.1\\ \hline
+3 & $t_7=\pi \sqrt{\frac{m}{2k}}$ & 0.1\\ \hline
+4 & It is stated that for $a<3\mu g$ the motion starts without slipping, and then the points of the cylinder touching the board begin to slip relative to it & 0.1\\ \hline
+5 & The point where slipping begins is found: \newline $x_\text{sl}=\frac{m}{2k} \left( 3\mu g - a \right)$ & 0.1\\ \hline
+6 & It is noted that for \newline $a<\frac{3}{2}\mu g$ slipping does not begin & 0.1\\ \hline
+7 & $\Delta L_3=\frac{ma}{2k}$ & 0.1\\ \hline
+8 & $t_7=\pi \sqrt{\frac{3m}{4k}}$ & 0.1\\ \hline
+9 & Energy conservation from the initial position to the point where slipping begins: \newline $\frac{1}{2} \frac{4k}{3}\left(\frac{ma}{4k}\right)^2= \frac{m v_\text{sl}^2}{2}+\frac{1}{2}\frac{4k}{3} \left( \frac{ma}{4k} - x_\text{sl} \right) ^2$ & 0.1\\ \hline
+10 & Energy conservation from the point where slipping begins to the point of maximum displacement: \newline $\frac{2kA^2}{2}= \frac{2k}{2} \left( \frac{\mu m g}{2k} - x_\text{sl} \right) ^2+\frac{m v_\text{sl}^2}{2}$ & 0.1\\ \hline
+11 & $A=\sqrt{\left( \frac{\mu m g}{2 k}-\frac{m}{2k} \left( 3\mu g - a \right)\right)^2+\frac{m v_\text{sl}^2}{2k}}$ \newline $v_\text{sl}^2=\frac{2m}{3k}\left( 3\mu g - a\right) \left( a - \frac{3}{2} \mu g \right)$, note that this expression shows the range of values of $a$ for the case considered & 0.2\\ \hline
+12 & $\Delta L_3=\frac{\mu mg}{2k} + A$ & 0.1\\ \hline
+13 & $t_7 = \arccos \left(3-\frac{6\mu g}{a}\right)\sqrt{\frac{3m}{4k}} + \sqrt{\frac{m}{2k}}\arcsin\left(\frac{m\left(a-2\mu g\right)}{4kA}\right) + \frac{\pi}{2}\sqrt{\frac{m}{2k}}$ & 0.2\\ \hline
+\multicolumn{2}{|l|}{\textbf{C2}} & \textbf{1.0}\\ \hline
+\multicolumn{3}{|l|}{$\frac{3}{2} \mu g \ < a < 3\mu g$}\\ \hline
+2 & $u_1=\sqrt{\frac{2k}{m}} A$ & 0.1\\ \hline
+3 & $u_2=\sqrt{\frac{4k}{3m}} \frac{ma}{4k}$ & 0.1\\ \hline
+4 & The analysis is carried out and it is obtained that $v_{max3}=u_2$ for $ \frac{3}{2}\mu g < F < 2\mu g $ & 0.1\\ \hline
+5 & The analysis is carried out and it is obtained that $v_{max3}=u_{1}$ for $ 2\mu g < F < 3\mu g $ & 0.1\\ \hline
+6 & $t_8^{(1)}= \arccos \left(3-\frac{6\mu g}{a}\right)\sqrt{\frac{3m}{4k}} + \sqrt{\frac{m}{2k}}\arcsin\left(\frac{m\left(a-2\mu g\right)}{4kA}\right)$ & 0.1\\ \hline
+7 & $t_8^{(2)} = \frac{\pi}{2}\sqrt{ \frac{3m}{4k}}$ & 0.1\\ \hline
+\multicolumn{3}{|l|}{$3\mu g< a$}\\ \hline
+9 & $v_{max3}=\mu g \sqrt {\frac{m}{k2}}$ & 0.1\\ \hline
+10 & $t_8=\frac{\pi}{2} \sqrt{\frac{m}{2k}}$ & 0.1\\ \hline
+\multicolumn{3}{|l|}{$a < \frac{3}{2}\mu g$}\\ \hline
+12 & $v_{max3}= \sqrt{\frac{m}{12k}}a$ & 0.1\\ \hline
+13 & $t_8=\frac{\pi}{2} \sqrt{\frac{3m}{4k}}$ & 0.1\\ \hline
+\multicolumn{2}{|l|}{\textbf{C3}} & \textbf{0.5}\\ \hline
+\multicolumn{3}{|l|}{$3\mu g < a$}\\ \hline
+2 & $a_{max_c} = \mu g$ & 0.1\\ \hline
+3 & $t_9 = 0$ & 0.1\\ \hline
+\multicolumn{3}{|l|}{$a < \frac{3}{2} \mu g$}\\ \hline
+5 & $a_{max_c} = \frac{1}{3} a$ & \\ \hline
+6 & $t_9 = 0$ & \\ \hline
+\multicolumn{3}{|l|}{$\frac{3}{2} \mu g < a < 3 \mu g$}\\ \hline
+8 & $a_{max_c}=a_1, \quad\text{if}~~a_1 > a_2$ \newline $a_1=\frac{2k}{m}A$ \newline $a_2= \mu g$ & 0.1\\ \hline
+9 & $t_9 = t_7 = \arccos \left(3-\frac{6\mu g}{a}\right)\sqrt{\frac{3m}{4k}} + \sqrt{\frac{m}{2k}}\arcsin\left(\frac{m\left(a-2\mu g\right)}{4kA}\right) + \frac{\pi}{2}\sqrt{\frac{m}{2k}}$ & 0.1\\ \hline
+10 & $a_{max_c}=a_2, \quad\text{if}~~a_1 < a_2$ \newline $a_1=\frac{2k}{m}A$ \newline $a_2= \mu g$ & 0.1\\ \hline
+11 & $t_9=0$ & 0.1\\ \hline
+\end{longtable}}
+\end{document}

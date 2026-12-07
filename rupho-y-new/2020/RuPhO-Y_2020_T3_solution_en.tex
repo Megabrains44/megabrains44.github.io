@@ -1,0 +1,258 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Kapitza's Pendulum}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{A1}{The system has one degree of freedom, the angle~$\varphi$, and the position of the pendulum can be described as a function of this angle. Express the Cartesian coordinates of the body $x(t)$ and $y(t)$ as functions of the angle $\varphi(t)$ and time.}{0.5}
+\ans{\[x(t)=l\sin\varphi,\qquad y(t)=a\cos\omega t-l\cos\varphi\]}
+
+\qbox{A2}{Find the velocity components $v_x$ and $v_y$ of the body. Express the answer in terms of the angular velocity $\frac{d\varphi}{dt}$ and time.}{0.5}
+\ans{\[v_x=\frac{dx}{dt}=l\cos\varphi\,\frac{d\varphi}{dt},\qquad v_y=\frac{dy}{dt}=l\sin\varphi\,\frac{d\varphi}{dt}-\omega a\sin\omega t\]}
+
+\qbox{A3}{Find the kinetic energy of the body. Express the answer in terms of the angle $\varphi$, the angular velocity $\frac{d\varphi}{dt}$ and time.}{0.5}
+\[E_k=\frac{m}{2}\left(\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2\right)\]
+
+\ans{\[E_k=\frac{m}{2}\left(\left(l\frac{d\varphi}{dt}\right)^2+\left(\omega a\sin\omega t\right)^2-2\omega a l\sin\omega t\,\sin\varphi\,\frac{d\varphi}{dt}\right)\]}
+
+\qbox{A4}{Obtain an expression for the instantaneous power $N$ of the force applied to the pivot of the pendulum. Express the answer in terms of $m, g, l, a, \omega, \varphi, \frac{d\varphi}{dt}, \frac{d^2\varphi}{dt^2}$ and time.}{1.0}
+Denote the pivot of the pendulum by $o$. Then the power is
+
+\[N=\vec F_o\cdot\vec v_o=F_{oy}\frac{dy_o}{dt}.\]
+
+From the law of change of momentum for the body,
+
+\[F_{oy}=mg+m\frac{d^2y}{dt^2},\qquad \frac{dy_o}{dt}=-\omega a\sin\omega t,\]
+\[\frac{d^2y}{dt^2}=-\omega^2a\cos\omega t+l\left(\sin\varphi\,\frac{d^2\varphi}{dt^2}+\cos\varphi\left(\frac{d\varphi}{dt}\right)^2\right).\]
+
+The final answer is
+
+\ans{\[N=-m\omega a\sin\omega t\left(g-\omega^2a\cos\omega t+l\left(\sin\varphi\,\frac{d^2\varphi}{dt^2}+\cos\varphi\left(\frac{d\varphi}{dt}\right)^2\right)\right)\]}
+
+\qbox{A5}{Show that the equation of motion is as follows:
+\[\cfrac{d^2\varphi}{dt^2}=-\cfrac{1}{l}(g-a~\omega^2\cos \omega t)\sin \varphi.\]}{1.0}
+The simplest way to show that this relation holds is to go over to the non-inertial frame attached to the pivot. In this frame, in addition to the reaction force of the rod and gravity, the body is acted upon by the vertical inertial force $F_{\mathrm{in},y}=-m\dfrac{d^2y_o}{dt^2}=m\omega^2a\cos\omega t$.
+
+From the law of change of angular momentum about the pivot,
+
+\[ml^2\frac{d^2\varphi}{dt^2}=(F_{\mathrm{in},y}-mg)\,l\sin\varphi.\]
+
+These equations give the required relation
+
+\[\cfrac{d^2\varphi}{dt^2}=-\cfrac{1}{l}(g-a\,\omega^2\cos \omega t)\sin \varphi.\]
+
+One can also answer the question more formally, by differentiating the law of change of the mechanical energy of the body in the fixed frame:
+
+\[N=\frac{dE}{dt}=mgl\sin\varphi\,\frac{d\varphi}{dt}+m\frac{dy}{dt}\frac{d^2y}{dt^2}+m\frac{dx}{dt}\frac{d^2x}{dt^2},\]
+\[\frac{d^2x}{dt^2}=l\left(\cos\varphi\,\frac{d^2\varphi}{dt^2}-\sin\varphi\left(\frac{d\varphi}{dt}\right)^2\right).\]
+
+After substituting all the quantities obtained earlier, we arrive at the required relation.
+
+\qbox{B1}{Show that the expression for the fast component, $\beta=-\frac{a}{l}~\sin\gamma \cos\omega t$ (for an arbitrary value of~$\gamma$), is an approximate solution of the equation of motion from question A5 under the above conditions. Consider the oscillation regime in which $g$ is negligibly small compared with $a\omega^2$, i.e.\ $a\omega^2\gg g$.}{1.0}
+Since $\beta$ is the fast component,
+
+\[\frac{d^2\beta}{dt^2}=\frac{d^2\varphi}{dt^2},\]
+\[\frac{d^2\beta}{dt^2}=-\frac{1}{l}(g-a\,\omega^2\cos \omega t)\sin (\gamma +\beta).\]
+
+Since $\beta \ll \gamma$ and $g \ll a\omega^2$, the equation takes the form
+
+\[\frac{d^2\beta}{dt^2}=\frac{\omega^2 a}{l} \sin\gamma \cos \omega t=-\omega^2A\cos\omega t,\qquad\text{where}\quad A=-\frac{a}{l}\sin\gamma.\]
+
+Integrating this expression for the second derivative $\frac{d^2\beta}{dt^2}$, we obtain
+
+\[\beta(t)=A\cos\omega t=-\frac{a}{l}\sin\gamma \cos \omega t.\]
+
+\qbox{B2}{Combining the equation of motion from question A5 with the decomposition $\varphi=\gamma+\beta$ and with the expression from the previous question, find the expression for $\frac{d^2\gamma}{dt^2}$ that describes the dynamics of the slow component~$\gamma$, averaging over a large number of fast oscillations with frequency~$\omega$ and neglecting only terms of order $a^n$, where $n>2$. Express $\frac{d^2\gamma}{dt^2}$ in terms of $g, a, \omega, l$ and $\gamma$. Simplify the final expression assuming $l\omega^2\gg a\omega^2\gg g$.}{2.5}
+When averaging over a large number of fast oscillations,
+
+\[\frac{d^2\varphi}{dt^2}=\frac{d^2\gamma}{dt^2},\]
+\[\frac{d^2\gamma}{dt^2}=-\frac{1}{lt}\int\limits_0^{t} (g-a\omega^2\cos \omega t)\sin \varphi\left(\sin\gamma\cos\beta+\cos\gamma\sin\beta\right)dt.\]
+
+To neglect all terms of order higher than $a^2$ the following expansions suffice:
+
+\[\sin\beta=\beta\quad\text{and}\quad\cos\beta=1-\frac{\beta^2}{2}.\]
+
+After the expansions and opening the brackets the expression takes the form
+
+\[\frac{d^2\gamma}{dt^2}=-\frac{1}{lt}\int\limits_0^{t} \left(g\sin\gamma\left(1-\frac{a^2\sin\gamma}{l^2}\cos^2\omega t\right)+a\omega^2\left(\frac{a^2\sin^2\gamma}{2l^2}\cos^3\omega t +\frac{a\sin 2\gamma}{2l}\cos^2\omega t\right)\right)dt.\]
+
+In the integration we take into account the smallness of $\frac{a^2}{l^2}$, and also that over a long averaging time the mean values of trigonometric functions raised to odd powers vanish; this lets us discard most of the terms at once:
+
+\[\frac{d^2\gamma}{dt^2}=-\frac{1}{lt}\int\limits_0^{t} \left(g\sin\gamma+\frac{a^2\omega^2\sin 2\gamma}{4l}(1+\cos 2\omega t)\right)\Bigr)dt.\]
+
+We obtain the answer
+
+\ans{\[\frac{d^2\gamma}{dt^2}=-\frac{1}{l}\left(g\sin\gamma+\frac{a^2\omega^2\sin 2\gamma}{4l}\right)\]}
+
+\qbox{B3}{Obtain an expression for the time-averaged torque $M_O$ of all the forces acting on the pendulum about the pivot. Express the answer in terms of $m, g, l, a, \omega$ and $\gamma$.}{0.7}
+Returning to question A5,
+
+\[ml^2\frac{d^2\varphi}{dt^2}=M.\]
+
+Taking into account that, when averaged over a long time interval,
+
+\[\frac{d^2\varphi}{dt^2}=\frac{d^2\gamma}{dt^2},\]
+
+the time-averaged torque of all the forces is
+
+\ans{\[M_o=-ml\left(g\sin\gamma+\frac{a^2\omega^2\sin 2\gamma}{4l}\right)\]}
+
+\qbox{B4}{Let us call the effective potential a scalar function $V(\gamma)$ whose derivative with respect to the angle $\gamma$ equals the averaged torque from the previous question taken with a minus sign. Obtain an expression for the effective potential $V(\gamma)$ up to an arbitrary constant. Express the answer in terms of $m, g, l, a, \omega$ and $\gamma$.}{0.7}
+Integrate the average torque $M_o$ over the angle $\gamma$:
+
+\[V(\gamma)=ml\int \left(g\sin\gamma+\frac{a^2\omega^2\sin 2\gamma}{4l}\right)d\gamma,\]
+
+\ans{\[V(\gamma)=-mgl\cos\gamma-\frac{ma^2\omega^2\cos^2\gamma}{4}+C\]}
+
+\qbox{B5}{Show that for $(a\omega)^2>2gl$ this potential has several minima: the minimum at $\gamma=0$, which appears in the case of free oscillations of the pendulum, and an additional minimum at $\gamma=\pi$. Show that both positions satisfy the conditions of stable equilibrium.}{1.0}
+The dependence obtained is a parabola in $\cos\gamma$, whose maximum is reached at
+
+\[\cos\gamma=-\frac{b}{2a}=-\frac{2gl}{(a\omega)^2}.\]
+
+Two roots can exist only if $\cos\gamma > -1$ at the vertex of the parabola, which immediately gives the required inequality
+
+\[(a\omega)^2>2gl.\]
+
+The conditions of stable equilibrium are
+
+\[1)~\frac{dV}{d\gamma}=M_o=0,\]
+
+\[2)~\frac{d^2V}{d\gamma^2}>0.\]
+
+Find the first derivative:
+
+\[\frac{dV}{d\gamma}=ml\left(g\sin\gamma+\frac{a^2\omega^2\sin 2\gamma}{4l}\right).\]
+
+At $\gamma=0;\pi$ the derivative $\frac{dV}{d\gamma}$ is equal to zero.
+
+Find the second derivative:
+
+\[\frac{d^2V}{d\gamma^2}=ml\left(g\cos\gamma+\frac{a^2\omega^2\cos 2\gamma}{2l}\right).\]
+
+At $\gamma=0$
+
+\[\frac{d^2V}{d\gamma^2}=ml\left(g+\frac{a^2\omega^2}{2l}\right).\]
+
+At $\gamma=\pi$
+
+\[\frac{d^2V}{d\gamma^2}=ml\left(-g+\frac{a^2\omega^2}{2l}\right).\]
+
+The last expression is positive under the condition that we proved at the beginning of this question. Thus both positions satisfy the conditions of stable equilibrium.
+
+\qbox{B6}{Find the periods of oscillation $T_0$ and $T_\pi$ of the quantity $\gamma$ corresponding to the positions from question B5.}{0.6}
+The equation of oscillations for $\gamma=0$:
+
+\[\frac{d^2\gamma}{dt^2}=-\frac{\gamma}{l}\left(g+\frac{a^2\omega^2}{2l}\right).\]
+
+The equation of oscillations for $\gamma=\pi$:
+
+\[\frac{d^2\gamma}{dt^2}=-\frac{(\gamma-\pi)}{l}\left(-g+\frac{a^2\omega^2}{2l}\right).\]
+
+\ans{\[T_o=\frac{2\pi}{\sqrt{\dfrac{g}{l}+\dfrac{a^2\omega^2}{2l^2}}},\qquad T_{\pi}=\frac{2\pi}{\sqrt{-\dfrac{g}{l}+\dfrac{a^2\omega^2}{2l^2}}}\]}
+
+\end{document}

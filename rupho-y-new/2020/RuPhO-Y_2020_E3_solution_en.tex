@@ -1,0 +1,278 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Black Box, Capacitor with Movable Plates}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Calibration (1.3 points)}
+\qbox{A1}{Assemble an oscillatory $RLC$ circuit by connecting the inductor, a known capacitance and the resistor in series. Measure the dependence of the resonance frequency of this circuit on the capacitance used. Check the applicability of the theoretical relation between them. Estimate $C_0$, the irremovable capacitance of the wires and other components of the circuit.}{1.0}
+We assemble the circuit so that the oscilloscope displays the voltage across the resistor, and we look for the maximum of the amplitude of this voltage (and, correspondingly, the maximum of the amplitude of the current in the circuit) by adjusting the frequency of the generator. The maximum corresponds to the frequency at which the voltages across the coil and the capacitor oscillate in antiphase and cancel each other, i.e.\ the impedance consists only of the ohmic resistances of the resistor and the coil and takes its minimum value: \[f(C)=\cfrac{1}{2\pi \sqrt{LC}}\]
+
+Thus, from the experimentally determined resonance frequency one can calculate the corresponding value of the capacitance (the inductance of the coil is known and equals $15.0~\text{mH}$):
+
+\[C_{\text{exp}}=\left( \cfrac{1}{2\pi \cdot f_{\text{exp}}} \right)^2 \cdot \cfrac{1}{L}\]
+
+Note that if, instead of the voltage across the resistor, one measures, for example, the voltage across the capacitor and looks for the maximum of its amplitude (at a fixed amplitude of the generator), the theoretical value of the corresponding frequency will differ from the one given by the formula above. So without corrections for this theoretical difference, applying the same formula will give erroneous results.
+
+The table below lists the measured resonance frequencies for circuits containing capacitances of various known nominal values (including those obtained by parallel/series connection of the available capacitors). From the resonance frequencies, the total capacitance of the circuit is calculated for each configuration. It can be seen that its difference from the nominal capacitance of the capacitors used is insignificant. Thus, the estimate for the irremovable capacitance is $C_0 \leqslant 10~\text{pF}$, which is much smaller than all the characteristic capacitances.
+
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$C_\text{nom}$, pF & $f_\text{exp}$, kHz & $C_\text{exp}$, pF & $(C_\text{exp} - C_\text{nom})$, pF \\ \hline
+76.7 & 139.7 & 87 & 10.3 \\ \hline
+100 & 126.7 & 105 & 5 \\ \hline
+330 & 71.1 & 334 & 4 \\ \hline
+430 & 62.7 & 430 & 0 \\ \hline
+\end{tabular}\end{center}
+
+The resonance frequency was determined with an accuracy of the order of $\Delta f \approx 0.3~\text{kHz}$, i.e.\ $\varepsilon_f \approx 0.3~\%$. The error of the calculation of $C_{\text{exp}}$ for each set of known capacitors is equally low; however, one should also take into account the manufacturing tolerance of the stated nominal values of the coil and the capacitors, as well as the statistically obtained possible deviation of $C_{\text{exp}}$ from $C_{\text{nom}}$ of the order of $5~\text{pF}$. We can conclude that $C_{\text{exp}}$ and $C_{\text{nom}}$ coincide within the errors of their determination.
+
+\qbox{A2}{Assemble an oscillatory $RLC$ circuit using the capacitor of unknown capacitance $C_1$. Find the resonance frequency $f_1$ of this circuit. Determine $C_1$.}{0.3}
+We use the same circuit, replacing the known capacitors with the unknown $C_1$. We find the resonance frequency experimentally: $f_{\text{exp}} = (85.6 \pm 0.3)~\text{kHz}$. Using the same formula as before, we calculate the required value of the capacitance: $C_1 = 230~\text{pF}$.
+
+Taking into account the manufacturing tolerances and the statistical spread of $C_{\text{exp}}$ that we estimated, we can finally write $C_1 = (230 \pm 10)~\text{pF}$.
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Determination of the shape of the capacitor plates (7.2 points)}
+\qbox{B1}{For each plate shape, sketch a qualitative graph of the expected dependence of $C$ on the position $x$ of the upper plate.}{1.6}
+The figure shows qualitative graphs of the expected dependences $C(x)$ for the different plate shapes. It is taken into account that there is some ``background'' capacitance, which, owing to edge effects and the proximity of the conductors, does not vanish even when the conducting parts of the plates are not directly opposite each other. The ``background'' gradually decreases, and the ``bursts'' (noticeable when the conducting parts approach each other) decrease in amplitude as the number of nearby teeth decreases. There should be no excess over the ``background'' in the intervals in which the teeth of the lower and upper plates do not overlap at all.
+
+\begin{center}
+\includegraphics[width=245pt]{sfigs/s1.png}\hspace{6pt}\includegraphics[width=245pt]{sfigs/s2.png}\\[4pt]
+\includegraphics[width=245pt]{sfigs/s3.png}\hspace{6pt}\includegraphics[width=245pt]{sfigs/s4.png}
+\end{center}
+
+\qbox{B2}{Having assembled an oscillatory $RLC$ circuit, measure the dependence $f(x)$ of the resonance frequency on the position of the upper plate. Perform these measurements for both black boxes.}{2.4}
+As in Part A, we assemble a series circuit (with the black box as the unknown capacitance) and, by adjusting the generator frequency, obtain the maximum of the voltage across the resistor. The results of the measurements of the resonance frequencies for both black boxes are given in the table below. The measurement accuracy is $\Delta f \approx 0.3~\text{kHz}$, $\Delta x \approx 0.5~\text{mm}$.
+
+\qbox{B3}{Calculate $C(x)$ for each of the boxes. Plot these dependences on the same sheet of graph paper. Determine the numbers of the plate shapes corresponding to the boxes.}{1.2}
+The capacitance corresponding to the resonance frequency is calculated in the same way as in Part A: \[C=\left( \cfrac{1}{2\pi \cdot f} \right)^2 \cdot \cfrac{1}{L}\].
+
+The results of the calculations are presented in the table.
+
+\begin{center}{\small\setlength{\tabcolsep}{4pt}\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}\hline
+x, mm & $f_A$, kHz & $C_A$, pF & $f_B$, kHz & $C_B$, pF & x, mm & $f_A$, kHz & $C_A$, pF & $f_B$, kHz & $C_B$, pF \\ \hline
+0 & 127.7 & 103.55 & 168.6 & 59.41 & 52 & 125.3 & 107.56 & 176.7 & 54.08 \\ \hline
+2 & 121.7 & 114.02 & 165.7 & 61.5 & 54 & 120.7 & 115.91 & 176.8 & 54.02 \\ \hline
+4 & 114.5 & 128.81 & 165 & 62.03 & 56 & 115.9 & 125.71 & 178.8 & 52.82 \\ \hline
+6 & 107.9 & 145.05 & 164.2 & 62.63 & 58 & 111.4 & 136.08 & 181.3 & 51.38 \\ \hline
+8 & 102.5 & 160.73 & 164.7 & 62.25 & 60 & 108.7 & 142.92 & 184.6 & 49.55 \\ \hline
+10 & 98.09 & 175.51 & 165.7 & 61.5 & 62 & 111.6 & 135.59 & 190 & 46.78 \\ \hline
+12 & 95.7 & 184.38 & 168.4 & 59.55 & 64 & 116.6 & 124.21 & 196.1 & 43.91 \\ \hline
+14 & 98 & 175.83 & 171.8 & 57.21 & 66 & 123.1 & 111.44 & 206.3 & 39.68 \\ \hline
+16 & 102.1 & 161.99 & 176.2 & 54.39 & 68 & 129.1 & 101.32 & 215.1 & 36.5 \\ \hline
+18 & 107.4 & 146.4 & 181.4 & 51.32 & 70 & 135.2 & 92.38 & 220.1 & 34.86 \\ \hline
+20 & 114.8 & 128.13 & 190.7 & 46.44 & 72 & 143.7 & 81.78 & 224.9 & 33.39 \\ \hline
+22 & 121.9 & 113.64 & 201.3 & 41.67 & 74 & 142.3 & 83.39 & 227.2 & 32.71 \\ \hline
+24 & 127.1 & 104.53 & 207.5 & 39.22 & 76 & 137.9 & 88.8 & 227.8 & 32.54 \\ \hline
+26 & 124.3 & 109.3 & 210.5 & 38.11 & 78 & 131 & 98.4 & 227.6 & 32.6 \\ \hline
+28 & 118 & 121.28 & 213.2 & 37.15 & 80 & 127 & 104.7 & 226.4 & 32.95 \\ \hline
+30 & 112.5 & 133.43 & 214.2 & 36.81 & 82 & 122.8 & 111.98 & 221.1 & 34.54 \\ \hline
+32 & 107.7 & 145.59 & 213.1 & 37.19 & 84 & 120.6 & 116.11 & 217.1 & 35.83 \\ \hline
+34 & 103.2 & 158.56 & 210.4 & 38.15 & 86 & 122.5 & 112.53 & 213.1 & 37.19 \\ \hline
+36 & 101.4 & 164.24 & 206.5 & 39.6 & 88 & 128.5 & 102.27 & 209.5 & 38.48 \\ \hline
+38 & 104.3 & 155.23 & 199.3 & 42.51 & 90 & 134.7 & 93.07 & 205.9 & 39.83 \\ \hline
+40 & 108.3 & 143.98 & 192.7 & 45.48 & 92 & 142.8 & 82.81 & 204.9 & 40.22 \\ \hline
+42 & 114.7 & 128.36 & 186.6 & 48.5 & 94 & 150.7 & 74.36 & 203.8 & 40.66 \\ \hline
+44 & 121.6 & 114.2 & 182.9 & 50.48 & 96 & 157.8 & 67.82 & 204.2 & 40.5 \\ \hline
+46 & 128.4 & 102.43 & 179.6 & 52.35 & 98 & 159 & 66.8 & 204.7 & 40.3 \\ \hline
+48 & 134.6 & 93.21 & 177.5 & 53.6 & 100 & 153.5 & 71.67 & 205.5 & 39.99 \\ \hline
+50 & 132.3 & 96.48 & 176.4 & 54.27 & & & & & \\ \hline
+\end{tabular}}\end{center}
+
+\phimg[375pt]{sfigs/s5.png}
+
+The basic shape of the graphs tells us that the plates in black box A correspond to shape No.\,1, and those in box B to shape No.\,4.
+
+\qbox{B4}{For each of the boxes, determine the values of $b$ and $w$ that characterise the shape of the teeth. The distance $d$ between the upper and lower plates is $1.00~\text{mm}$. The dielectric between the plates has permittivity $\varepsilon=2.9$. The electric constant is $\varepsilon_0=8.85\cdot 10^{-12}~\text{F/m}$.}{1.4}
+Let us process each of the graphs.
+
+The coordinates corresponding to the maxima on the graph, i.e.\ to the moments of the greatest coincidence of the patterns of the upper and lower plates, can be determined with high accuracy. The maxima turn out to be practically equidistant from each other, so the values of $w$ for both boxes can be determined very accurately, especially by applying the method of series. For box $B$ the red dashed lines also mark the points at which the convexity of the curve changes and which in the ideal case (in the absence of edge effects) would already have to belong to the straight-line segments constructed in Fig. 4. These points divide the intervals between neighbouring peaks into three approximately equal parts, as should be the case for plates of shape No.\,4.
+
+\phimg[375pt]{sfigs/s6.png}
+
+\phimg[375pt]{sfigs/s7.png}
+
+Drawing on each graph a straight line through the capacitance minima, one can regard the points lying on it as the ``background'', and for the calculations take as the capacitance of the plates only the excess of the measured capacitance over the ``background''. By this graphical method the capacitances corresponding to several numbers of coinciding teeth of the plates were determined: the maximum number, 1 less, 2 less, and so on. The results are entered in Table 3, and from the averaged difference between neighbouring maximum capacitances the capacitance of one pair of coinciding teeth was calculated.
+
+Let us derive theoretically the capacitance of one pair of coinciding teeth. Let the area of the coinciding parts of the teeth be $S_{\text{tooth}}$. For plates of shape No.\,1: $S_{\text{tooth}}=bw$, for plates of shape No.\,4: $S_{\text{tooth}} = \cfrac{b \cdot 2w}{4} = \cfrac{bw}{2}$ (see Fig. 8). Then $C_{\text{tooth}}=\cfrac{S_{\text{tooth}} \varepsilon \varepsilon_0}{d}$. Substituting one of the above expressions for $S_{\text{tooth}}$, one can obtain the calculation formulas for $C_{\text{tooth}}$ of boxes $A$ and $B$. The results of the calculations are given in Table 4 below. Note that their reliability is extremely low: the error of calculating $C$ from $f$ is compounded by the need to approximate the ``background'' capacitance and subtract it, after which the difference of two close, roughly determined quantities is considered.
+
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+(background subtracted) & box A & box B \\ \hline
+$N*C_\text{tooth}$, pF & 76 ± 2 & 24 ± 1 \\ \hline
+$(N-1)*C_\text{tooth}$, pF & 68 ± 2 & 20 ± 1 \\ \hline
+$(N-2)*C_\text{tooth}$, pF & 59 ± 2 & \\ \hline
+$(N-3)*C_\text{tooth}$, pF & 51 ± 5 & \\ \hline
+$C_\text{tooth}$ & 8.3 ± 2.8 & 4.0 ± 1.4 \\ \hline
+$N_\text{extr}$, pcs. & 9 & 6 \\ \hline
+\end{tabular}\end{center}
+
+\phimg[145pt]{sfigs/s8.png}
+
+Since the maximum capacitance decreases linearly with the number of coinciding teeth, one can extrapolate the dependence and obtain (for the next question) the value $N_{\text{extr}}$ (see Table 4), an upper estimate of the number of teeth on one plate. Again, the reliability of this estimate is very low.
+
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+& box A & box B \\ \hline
+shape & No.\,1 & No.\,4 \\ \hline
+$6w$, mm & 72 ± 1 & 90 ± 2 \\ \hline
+$w$, mm & 12.0 ± 0.2 & 15.0 ± 0.3 \\ \hline
+$C_\text{tooth}$, pF & 8.3 ± 2.8 & 4.0 ± 1.4 \\ \hline
+$b_\text{exp}$, mm & 27 ± 9 & 21 ± 8 \\ \hline
+$b_\text{full}$, mm & 68 ± 5 & 42 ± 8 \\ \hline
+$b_1$, mm & 101 ± 7 & 109 ± 8 \\ \hline
+$N_\text{extr}$, pcs. & 9 & 6 \\ \hline
+$N_\text{geom}$, pcs. & 6 & 3 \\ \hline
+\end{tabular}\end{center}
+
+Another method of calculating the value of $b$ is possible: from the decrease of the absolute (without subtracting the ``background'') value of the capacitance from one peak of the graph to another. The necessary data are given in Table 5 below, and the calculated values $b_{\text{full}}$ are added to Table 4.
+
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+(absolute values) & box A & box B \\ \hline
+$N*C_\text{tooth}$, pF & 186 ± 1 & 63 ± 1 \\ \hline
+$(N-1)*C_\text{tooth}$, pF & 165 ± 1 & 55 ± 1 \\ \hline
+$(N-2)*C_\text{tooth}$, pF & 144 ± 1 & \\ \hline
+$(N-3)*C_\text{tooth}$, pF & 123 ± 3 & \\ \hline
+$C_\text{tooth}$ & 21 ± 1 & 8.0 ± 1.4 \\ \hline
+\end{tabular}\end{center}
+
+\qbox{B5}{For each of the boxes, estimate the number of teeth on one plate of the parallel-plate capacitor. (In each box the number of teeth on the lower plate is the same as on the upper one.)}{0.6}
+One way of estimating the number of teeth on one plate was discussed above and was very rough. Another way is to estimate how many teeth of known width (the value of $w$ could be determined very accurately) could fit (with the corresponding intervals between the teeth) on a plate whose length, judging by the visible construction of the box, does not exceed $26~\text{cm}$. One should take into account that one can look at the lower surface of the sliding plate and see that there are no teeth on the accessible part of the plate (its length is $10~\text{cm}$), i.e.\ they can be located only on the remaining $\leq 16~\text{cm}$. We obtain the values $N_{\text{geom}}$ entered in Table 4. The geometric limitations turned out to be stricter than the extrapolation estimate, so we will not take $N_{\text{extr}}$ into account in further calculations. Note that the number of peaks observed on the graph does not exceed the value $N_{\text{geom}}$, so the geometric calculation does not underestimate the maximum number of teeth
+
+A more accurate method of calculating the parameter $b$ is to assume that the maximum measured capacitance corresponds to the coincidence of all teeth of the plates, and to take $N_{\text{geom}}$ as the number of teeth. Then:
+
+\[C_{max} = \cfrac{S_{\text{all}} \varepsilon \varepsilon_0}{d} = \cfrac{S_{\text{tooth}} \cdot N_{\text{geom}} \varepsilon \varepsilon_0}{d},\]
+
+and the values $S_{\text{tooth}}$ are expressed in terms of the plate parameters in the same way as before.
+
+The dimensions $b_1$ calculated from this formula are given in Table 4 and correspond better to the real width of the sliding plate ($10~\text{cm}$, most of which should be occupied by the teeth).
+
+Table 6 below lists, for comparison, the geometric parameters used in manufacturing the plates. The large differences between the values of $b$ calculated by different methods and the real ones are explained, first, by a possible uncontrolled difference of the distance between the plates from $d=1~\text{mm}$ and, second, by significant edge effects.
+
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+& box A & box B \\ \hline
+$w$, mm & 12 & 15 \\ \hline
+$b_\text{manuf}$, mm & 90 & 85 \\ \hline
+$N_\text{manuf}$, pcs. & 6 & 3 \\ \hline
+\end{tabular}\end{center}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Resolution of a digital displacement meter (1.5 points)}
+\qbox{C1}{Let our black box marked $A$ be a displacement meter. For a frequency in the vicinity of $f=120~\text{kHz}$, using the experimental data from Part \textbf{B}, estimate the resolution of the set-up: the minimum distance $\Delta x$ that can be measured. An estimate of the error of the final result is not required.}{1.5}
+From the original measurements one can plot the dependence of the resonance frequency $f$ on the coordinate $x$. It can be seen that a frequency of about $120~\text{kHz}$ is realised, for example, for coordinates in the vicinity of $43~\text{mm}$.
+
+\phimg[375pt]{sfigs/s9.png}
+
+As follows from the graph, for small displacements from this position the frequency depends linearly on the displacement. Drawing the tangent to the relevant part of the graph gives the numerical relation:
+
+\[\cfrac{d f}{d x} = 3.36~\cfrac{\text{kHz}}{\text{mm}}.\]
+
+The resonance frequency is tuned and read with an accuracy of the order of $\Delta f \approx 0.3~\text{kHz}$. That is, a displacement of the plate will noticeably affect the resonance frequency when
+
+\[\Delta x \geq \Delta f \cdot \left( \cfrac{df}{dx} \right) ^{-1} = \cfrac{0.3}{3.36}~\text{mm} \approx 90~\mu\text{m}.\]
+
+\end{document}

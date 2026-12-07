@@ -1,0 +1,199 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-21.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Halbach Magnetic Array}
+\end{center}
+\vspace{-6pt}
+
+A Halbach magnetic array is a special configuration of permanent magnets characterized by the fact that the magnetic field on one of its sides is almost completely absent, owing to the special arrangement of the elements of the array. In this problem we investigate this phenomenon.
+
+\vspace{6pt}
+\parthead{Part A. Magnetic dipoles (0.5 points)}
+\noindent\absfig{405.4pt}{162.7pt}{\includegraphics[width=141.7pt]{figs/f1.png}}%
+\begin{minipage}[t]{344pt}
+\setlength{\parindent}{15pt}
+\noindent A dipole is a point-like magnetic element (for example, a small current loop; its dipole moment is $I\vec S$, where $I$ is the current flowing in the loop and $\vec S$ is the oriented area). The field created by a magnetic dipole is described by the following formula:
+\[\vec B (\vec r) = \frac {\mu_0}{4\pi} \left(\frac{3\vec r (\vec m \cdot \vec r )} {r^5} - \frac { \vec m} {r^3}\right),\]
+where $m$ is the dipole moment and $\vec r$ is the position vector of a point in space relative to the dipole. $\mu_0=4\pi\cdot 10^{-7}~\text{H/m}$. The figure shows the dipole, the vector and the angle between them.
+\end{minipage}\par
+\vspace{7.5pt}
+
+\qbox{A1}{The magnetic field weakens with increasing distance. For a given angle $\theta$, find the dependence of the magnetic field $B$ on the distance $r$ from the dipole.}{0.5}
+
+\vspace{4.5pt}
+\parthead{Part B. Magnetic washer (2.5 points)}
+\vspace{8pt}
+\noindent\absfig{405.4pt}{338.9pt}{\includegraphics[width=141.7pt]{figs/f2.png}}%
+\begin{minipage}[t]{344pt}
+\noindent Consider a light magnet in the form of a flat cylinder of radius $R$ and thickness $h \ll R$ with surface density of magnetic moment $\vec\sigma$. The surface density vector is directed along the axis of the disc.
+\end{minipage}\par
+\vspace{16pt}
+
+\qbox{B1}{Express the magnetic field $B(y)$ along the axis perpendicular to the magnet at a distance $y$ from the centre.}{1.5}
+
+If a small round magnet is brought close to the metal door of a refrigerator, the magnet is attracted to it with a force that depends on the size and type of material of the magnet and on the thickness of the door. In this question, consider the thickness of the door to be much greater than the linear dimensions of the magnet. Consider a cylindrical magnet with volume density of dipole moment $\rho = 1.05 \cdot 10^6~\frac {\text{T} \cdot \text{m}}{\text{H}}$, thickness $t=2~\text{mm}$ and diameter $D=20~\text{mm}$.
+\vspace{-6pt}
+
+\qbox{B2}{Estimate the magnitude of the magnetic field near the surface of the magnet. Express the answer in terms of $t$, $D$, $\rho$, $\mu_0$.}{0.5}
+
+\vspace{9.7pt}
+\noindent\absfig{334.5pt}{563.3pt}{\includegraphics[width=212.6pt]{figs/f3.png}}%
+\begin{minipage}[t]{273pt}
+\setlength{\parindent}{15pt}
+\indent To determine the force of interaction between the magnet and the refrigerator door, one must use the law of conservation of energy. When the magnet is pulled off the door, a field arises between them that is approximately equal to the field on the other side of the magnet. The rest of the field (including that inside the door) hardly changes. The expression for the volume energy density of the magnetic field in air is $w=\frac{B^2}{2\mu_0}$.
+\end{minipage}\par
+\vspace{11.5pt}
+
+\qbox{B3}{Obtain an expression and the numerical value for the force of interaction $F_0$ between the door and the magnet pressed against it, and also calculate the pressure $P_0$ of the magnet on the door.}{0.5}
+
+\newpage
+\vspace*{-14.3pt}
+\parthead{Part C. Halbach magnetic array (7 points)}
+\vspace{8pt}
+\noindent\absfig{405.4pt}{55.6pt}{\includegraphics[width=141.7pt]{figs/f4.png}}%
+\begin{minipage}[t]{344pt}
+\noindent To obtain the expression for the magnetic field of a Halbach array, we find the field of a long row of magnets, as shown in the figure. The linear density of the dipole moment of the row is $\rho_L$, directed along the $y$ axis.
+\end{minipage}\par
+\vspace{16pt}
+
+\qbox{C1}{Write down the expression for the field $\vec B(\vec r_0, y)$ created by the row of magnets. (For convenience the field is expressed in terms of both $\vec r_0$ and $y$, although technically $y = (\vec r_0)_y$.)}{2.0}
+
+\noindent\absfig{405.4pt}{203.2pt}{\includegraphics[width=141.7pt]{figs/f5.png}}%
+\begin{minipage}[t]{344pt}
+\setlength{\parindent}{15pt}
+\indent In a planar Halbach magnetic array the direction of polarization of a small area element rotates continuously. It changes according to the formula
+\[\beta(x,z)=\beta_0+k\cdot x,\quad k=2\pi/\lambda,\quad t\ll\lambda.\]
+Here $\beta$ is the angle between the direction of the dipole and the normal to the plane; this angle rotates in the $xy$ plane. The length $\lambda$ is the pitch of the array and $t$ is the thickness of the array.
+\end{minipage}\par
+\vspace{15pt}
+
+\qbox{C2}{Find the magnetic field on both sides of the array. Give the answer in the form of an integral.}{1.0}
+\vspace{-6pt}
+
+One of these integrals is needed to solve this question:
+\[\int_{-\pi/2}^{\pi/2} dx\cdot\cos(2x)\cdot\cos(c\cdot\tan x)=\frac{c \cdot \pi} {e^c}=\int^{\pi/2}_{-\pi/2}dx\cdot\sin(2x)\cdot\sin(c\cdot\tan x)\]
+\[\frac{\pi}{e^d} = \int_{-\infty}^{\infty} dx\cdot\frac{\cos x}{d^2+x^2}\]
+\[\frac{\pi}{a\cdot e^a}= \int^{\infty}_{-\infty} dx\cdot \frac {2x\cdot\sin(2x)} {(a^2+x^2)^2}\]
+\[\frac {(b+1)\pi}{e^b}= \int^{\infty}_{-\infty}dx \cdot \frac{2b^3x\cdot \cos(x)}{(b^2+x^2)^2}\]
+
+\vspace{9pt}
+\qbox{C3}{Show that on one side of an ideal array the magnetic field tends to zero.}{1.0}
+
+\qbox{C4}{Write down the expression for the field on the other side.}{1.0}
+
+\qbox{C5}{Using the expression for the field, find the average pressure $P$ of such a magnet on a refrigerator door. Take the following parameters: thickness $t=0.5~\text{mm}$, volume density of magnetic dipole moment $\rho = 2 \cdot 10^5~\frac {\text{T} \cdot \text{m}} {\text{H}}$, pitch of the array $\lambda=5~\text{mm}$.}{1.5}
+
+\qbox{C6}{Find the ratio of the pressure created by a Halbach magnetic array to the pressure created by an ordinary magnet of the same material with the same radius and thickness. Here too, neglect the effects at the edge of the disc and the thickness of the magnet.}{0.5}
+
+\newpage
+\vspace*{-13.1pt}
+You might think that the Halbach array is used in nothing more innovative than fridge magnets. However, the company Hendo built a whole hoverboard on it (the very one from the film ``Back to the Future''). Using a ring-shaped Halbach array of electromagnets, Hendo achieved a lifting force sufficient to raise a person of average mass above the ground! But only above copper.
+
+\absfig{86.5pt}{142.1pt}{\includegraphics[width=425.2pt]{figs/f6.jpg}}%
+
+\end{document}
