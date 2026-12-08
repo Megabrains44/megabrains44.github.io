@@ -1,0 +1,275 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Phase Transitions in Solutions}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{A1}{At what temperature does water boil in Switzerland on the Dufour peak at an altitude of $4634~\text{m}$, if the pressure there is $430~\text{mm Hg}$. Normal pressure is $760~\text{mm Hg}$. Under normal conditions water boils at $100^{\circ}\text{C}$.}{0.2}
+We will denote the liquid by index 1 and the gas by index 2. Since the specific volume of the gas is much greater than the specific volume of the liquid,
+\begin{equation*}
+v_2 - v_1 \approx v_2 = \frac{R T}{p}.
+\end{equation*}Substituting into the Clapeyron--Clausius equation and integrating it, we obtain
+\begin{equation*}
+\Delta \ln P = -\frac{q}{R} \Delta \frac{1}{T}.
+\end{equation*}Here $q$ is the heat per 1 mole, i.e. $q = q_{m} \mu$, where $q_{m} \approx 2.3\cdot10^6~\text{J}/\text{kg}$ is the same heat per 1 kg, $\mu$ is the molar mass of water.
+
+Expressing $T_1$ from this, we obtain
+
+\ans{\begin{equation*}
+T_1 = 85 ^{\circ}\text{C}.
+\end{equation*}}
+
+\qbox{A2}{Find the Laplace pressure in the case of a cylindrical surface --- the pressure difference on opposite sides of the curved surface of the liquid. Express the answer in terms of $\sigma$, $K$, $p_a$ (atmospheric pressure) and physical constants.}{0.1}
+Consider a portion of the surface which, in cylindrical coordinates, is enclosed between the angles $\varphi$ and $\varphi + d\varphi$, of height $h$. It is acted on by the surface tension forces $h \sigma$, the angle between which is $d\varphi$. Their resultant will be equal to $h \sigma d \varphi$ and directed towards the axis of the cylinder. It must be balanced by the pressure force $P_L h R \, d\varphi = P_L h \, d\varphi / K$, whence
+
+\ans{\begin{equation*}
+P_L = \sigma K.
+\end{equation*}}
+
+\qbox{A3}{Find the Laplace pressure in the case of a spherical surface. Express the answer in terms of $\sigma$, $K$, $p_a$ (atmospheric pressure) and physical constants.}{0.1}
+Consider a portion of a spherical surface given by the equation $\theta \leq d\theta$ ($\theta$ is the angle with an arbitrary axis, for example $z$). The projection of the surface tension force onto the $z$ axis will be equal to
+\begin{equation*}
+F_{\sigma} = - 2\pi R \sigma \, d\theta \cdot d\theta = -2 \pi R \sigma d\theta^2.
+\end{equation*}It must be balanced by the pressure force:
+\begin{equation*}
+F_p = P_L \cdot \pi \left( R d\theta \right)^2.
+\end{equation*}From this we find
+
+\ans{\begin{equation*}
+P_L = \frac{2 \sigma}{R} = 2 \sigma K.
+\end{equation*}}
+
+\qbox{A4}{Consider a bubble in a liquid. Where is the pressure greater: inside (IN) the bubble or outside (OUT)?}{0.1}
+As is clear from the previous questions, the pressure is greater inside the bubble.
+
+\ans{\begin{equation*}
+IN.
+\end{equation*}}
+
+\qbox{A5}{Express $h$ in terms of $\sigma$, $K$, $v_L$, $v_G$, $T$, $\mu$ and physical constants ($\mu$ is the molar mass).}{0.2}
+Let us denote the pressure directly above the surface $AB$ by $P_1$. Then the pressure directly above the surface $CD$ will be less by the pressure of a gas column of height $h$:
+\begin{equation*}
+P_2 \equiv P_{\text{above CD}} = P_1 - \frac{g h}{v_G}.
+\end{equation*}Similarly, we can express the pressure directly under the surface $CD$:
+\begin{equation*}
+P_{\text{under CD}} = P_1 - \frac{g h}{v_L}.
+\end{equation*}The difference of these pressures must be equal to $P_{\text{under CD}} - P_{\text{above CD}} = 2 \sigma K$, whence we find $h$:
+
+\ans{\begin{equation*}
+h = \frac{2 \sigma K}{g} \frac{1}{1/v_L - 1/v_G}.
+\end{equation*}}
+
+\qbox{A6}{Let the liquid wet the walls of the vessel. Express the pressure difference $p_2-p_1$ in terms of $\sigma$, $K$, $v_L$, $v_G$, $T$, $\mu$ and physical constants.}{0.4}
+Using the answer to the previous question,
+
+\ans{\begin{equation*}
+P_2 - P_1 = - \frac{g h}{v_G} = - 2 \sigma K \frac{v_L}{v_G - v_L}.
+\end{equation*}}
+
+\qbox{A7}{What will the answer be if the liquid does not wet the walls of the vessel? Express the answer in terms of $\sigma$, $K$, $v_L$, $v_G$, $T$, $\mu$ and physical constants.}{0.1}
+In the case of non-wetting the surface $CD$ will be lower than $AB$ by $|h|$, in the sense that it is sufficient to change the sign of the answer (or to assume that $K$ changes sign):
+
+\ans{\begin{equation*}
+P_2 - P_1 = + 2 \sigma K \frac{v_L}{v_G - v_L}.
+\end{equation*}}
+
+\qbox{A8}{At large curvature ($\sigma K\gg|P_2-P_1 |$) $\sigma K\gg{\left|p_2-p_1\right|}$ of the surface the density of the vapour can no longer be considered constant. What will the pressure difference $p_2-p_1$ be in this case? Express the answer in terms of $\sigma$, $K$, $v_L$, $v_G$, $T$, $\mu$ and physical constants.}{0.4}
+In the case of a variable vapour density the pressures $P_2$ and $P_1$ are related as
+\begin{equation*}
+P_2 = P_1 \exp \left( -\frac{\mu g h}{R T} \right).
+\end{equation*}Considering the pressure difference, as before, gives
+\begin{equation*}
+2 \sigma K + P_1 - P_2 = \frac{g h}{v_L}.
+\end{equation*}Neglecting the pressure difference $P_1 - P_2$ compared with $\sigma K$, we find from this $h$ and the required difference:
+
+\ans{\begin{equation*}
+P_2 - P_1 = - \frac{RT}{\mu v_G} \left[ 1 - \exp\left(-\frac{2 \mu \sigma K v_L}{R T} \right) \right].
+\end{equation*}}
+
+\newpage
+\qbox{B1}{Express the osmotic pressure $p_{os}$ for a weak solution (a solution with a small concentration of the dissolved substance). Express the answer in terms of $p_a$, $n$, $n_s$, $T$ and physical constants.}{0.5}
+\ans{\begin{equation*}
+P_{os} = n_s k T.
+\end{equation*}}
+
+\qbox{B2}{Express the difference $p-p_0$ in terms of $v_L$, $v_G$, $p_{os}$ and physical constants.}{0.5}
+The hydrostatic pressure of the additional liquid column must be equal to the osmotic pressure:
+\begin{equation*}
+\frac{g h}{v_L} = P_{os}.
+\end{equation*}Then the required difference
+
+\ans{\begin{equation*}
+P - P_0 = - \frac{g h}{v_G} = -\frac{v_L}{v_G} P_{os}.
+\end{equation*}}
+
+\qbox{B3}{Express the difference $p-p_0$ in terms of $p_0$, $n$, $n_s$ and physical constants.}{0.3}
+Let us substitute the expression for the osmotic pressure:
+\begin{equation*}
+P - P_0 = -\frac{v_L}{v_G} n_s k T.
+\end{equation*}We note that $\frac{k T}{v_G} = P_0$ is the gas pressure if $v_G$ refers to one molecule. But then $v_L$ can be rewritten as $1/n$:
+
+\ans{\begin{equation*}
+P - P_0 = -P_0 \frac{n_s}{n}.
+\end{equation*}}
+
+\qbox{C1}{Assuming the difference between $p$ and $p_0$ to be small, find the change in the boiling temperature of the liquid when some substance is dissolved in it. Express the answer in terms of $\mu$, $T$, $q_{12}$, $n_s$, $n$ and physical constants.}{2.0}
+Consider a gas bubble inside the liquid. As we saw in questions B2 and B3, the vapour pressure above the solution will be less by $P_0 n_s/n$. Then, for the vapour in the solution to reach the same pressure as in the pure liquid, the temperature of the solution must be higher by $\Delta T = \frac{dT}{dP} P_0 n_s/n$, where the derivative is found from the Clausius equation:
+
+\ans{\begin{equation*}
+\Delta T = \frac{n_s}{n} \frac{R T^2}{\mu |q_{12}|}.
+\end{equation*}}
+
+\qbox{C2}{What is the sign of the change in the boiling temperature of the liquid when something is dissolved in it?}{0.3}
+Since $dP_{sat}/dT > 0$,
+
+\ans{\begin{equation*}
+\Delta T>0.
+\end{equation*}}
+
+\qbox{C3}{Express $q_{23}$ in terms of $q_{13}$ and $q_{21}$ at the triple point.}{1.5}
+The heat of transition $q_{21}$ can be expressed as the difference of the internal energy between the phases + the work:
+\begin{equation*}
+q_{21} = U_1 - U_2 + p \left( V_1 - V_2 \right).
+\end{equation*}We can write similar expressions for $q_{13}$ and $q_{23}$:
+\begin{equation*}
+q_{13} = U_3 - U_1 + p \left( V_3 - V_1 \right),
+\end{equation*}\begin{equation*}
+q_{23} = U_3 - U_2 + p \left( V_3 - V_2 \right).
+\end{equation*}It is seen that
+
+\ans{\begin{equation*}
+q_{23} = q_{21} + q_{13}.
+\end{equation*}}
+
+\qbox{C4}{In the coordinates ($p$,$T$) sketch qualitatively the equilibrium curves between all three phases near the triple point. Assume that $v_G\gg{v_L}$ and $v_G\gg{v_s}$ (the specific volume of the solid).}{1.0}
+\ans{\phimg[260pt]{sfigs/s1.png}}
+
+\newpage
+\qbox{C5}{Find the change in the freezing temperature of the liquid when some substance is dissolved in it. Express the answer in terms of $\mu$, $T$, $q_{13}$, $n_s$, $n$ and physical constants.}{2.0}
+\phimg[260pt]{sfigs/s2.png}
+
+Let $C$ be the triple point before dissolution, $C'$ after (see fig.). Similarly to the reasoning of question C1, the liquid--gas line goes down by
+\begin{equation*}
+\Delta P = P_0 \frac{n_s}{n}.
+\end{equation*}From the figure it is clear that
+\begin{equation*}
+|\Delta T| \left( \left( \frac{dP}{dT} \right)_{\text{vap-sol}} - \left( \frac{dP}{dT} \right)_{\text{vap-liquid}} \right) = |\Delta P|.
+\end{equation*}Taking into account that the volume of the gas is much greater than both the volume of the liquid and the volume of the solid, the expression in brackets can be simplified using the Clausius equation, and we obtain
+
+\ans{\begin{equation*}
+|\Delta T| = \frac{n_s}{n} \frac{R T^2}{\mu q_{13}}.
+\end{equation*}}
+
+\qbox{C6}{What is the sign of the change in the freezing temperature of the liquid when something is dissolved in it?}{0.3}
+As seen from the figure, $C'$ lies to the left of $C$, i.e. $\Delta T < 0$.
+
+\ans{\begin{equation*}
+\Delta T<0.
+\end{equation*}}
+
+\end{document}

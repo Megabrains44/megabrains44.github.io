@@ -1,0 +1,140 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont The First Days of the Solar System}
+\end{center}
+\vspace{13.4pt}
+
+According to one of the models, in the first ``days'' of our solar system the Sun of mass $M$ and diameter $D$ was surrounded by a large stationary spherical gas cloud. For simplicity we will assume that the gas was monatomic and ideal (molecular mass of the gas $\mu$), and that the total mass of all the gas was much smaller than $M$.
+
+In this problem you are asked to determine the distribution of the gas as a function of the distance $r$ from the Sun. We will assume that $r \gg D$.
+
+\qbox{A1}{At this stage consider the temperature in the cloud to be constant everywhere and equal to $T_0$, and the distribution of the gas density in the cloud to be $\rho=\rho_0 e^{\alpha/r}$. Determine the value of the parameter $\alpha$.}{}
+
+\qbox{A2}{There is a significant drawback in the stated distribution of the gas density in the cloud. Indicate it.}{}
+
+\qbox{A3}{In an improved model, suppose that the Sun emits $J_0$ of thermal energy per second. Also assume that there are no heat losses, i.e.\ all the energy of the solar radiation is transferred to the gas and the temperature distribution is stationary. Determine the thermal energy flux density at a distance $r$ from the Sun.}{}
+
+\qbox{A4}{The thermal energy flux density $I(r)$ in item A3 is proportional to the temperature gradient, i.e.
+
+\[ I(r) = -\sigma \frac{dT}{dr}  ,\]where $\sigma$ is a positive constant called the thermal conductivity. The minus sign arises because heat is transferred from a region of higher temperature to a region of lower temperature. Determine the temperature $T$ at a distance $r$ from the Sun.}{}
+
+\qbox{A5}{Now we will assume that the pressure in the cloud varies according to the law:
+
+\[p = p_0 \left( \frac{r}{r_0} \right)^{-\beta}.\]Determine the parameter $\beta$ and the distribution of the gas density.}{}
+
+\qbox{A6}{It follows from item A4 that at some distance $r_1$ from the Sun the temperature of the cloud will become lower than the melting temperature of ice on the Earth under normal conditions. Estimate $r_1$. The mean orbital radius of which planet of the Solar System is closest to $r_1$? The luminosity of the Sun is $J_0=8.846 \cdot 10^{26}~\text{W}$, $\sigma =5 \cdot 10^{11}~\text{W}/(\text{m} \cdot \text{K})$. The mean distances from the Sun to the planets are given in the table.}{}
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|c|c|}\hline
+Planet & Mercury & Venus & Earth & Mars & Jupiter & Saturn & Uranus & Neptune \\ \hline
+$r, 10^6~\text{km}$ & 58 & 108 & 150 & 228 & 778 & 1430 & 2870 & 4500 \\ \hline
+\end{tabular}\end{center}
+
+The following formulas may be useful:
+
+\[\int x^n dx = \frac{x^{n+1}}{n+1} + C, \quad \text{where } n \neq -1\]\[ \int x^{-1} dx = \ln |x| + C \]
+\end{document}

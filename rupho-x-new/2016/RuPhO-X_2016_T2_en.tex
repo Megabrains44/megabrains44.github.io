@@ -1,0 +1,166 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Cooling of Non-ideal Gases}
+\end{center}
+\vspace{4pt}
+
+\noindent For real gases the Mendeleev--Clapeyron equation $pV=\nu RT$ holds approximately, and the more accurately the lower the density of the gas and the higher its temperature. In real gases forces act between the molecules; at short distances these are repulsive forces, and at large distances attractive ones. One of the simple equations that take into account the interaction of the molecules is the van der Waals equation of state:
+
+\[\left(p+\frac{a\nu^2}{V^2}\right)\left(V-\nu b\right)=RT\]
+
+Where $a$ and $b$ are the positive van der Waals coefficients, which in this problem can be considered constant. The term $\frac{a\nu^2}{V^2}$ describes the decrease of the gas pressure due to the mutual attraction of the molecules, and $\nu b$ takes into account the finite size of the molecules. Note that the van der Waals equation of state can qualitatively describe both the behaviour of a gas and the behaviour of a liquid.
+
+The van der Waals equation of state is an equation of the third degree in the coordinates ($p$,$V$). Fig.~1 shows a number of isotherms of one mole of a van der Waals gas. A real isotherm differs from a van der Waals isotherm by a straight segment $AB$ with a constant pressure $p_{LG}$, located along the volume axis between $V_L$ and $V_G$, on which the equilibrium of the liquid (denoted by the index $L$) and the gas (denoted by the index $G$) is realized. Using the second law of thermodynamics, J.~Maxwell showed that the pressure $p_{LG}$ must be chosen in such a way that the areas I and II shown in Fig.~2 are equal.
+
+Also, the internal energy of a van der Waals gas depends not only on the temperature, but also on the volume:
+
+\[U=\nu C_V T-\frac{a\nu^2}{V}\]
+
+\phimg[375pt]{figs/f1.png}
+
+\noindent$\textit{Note:}$ in all parts of the problem one mole of the substance is used.
+
+\qbox{A1}{One of the industrial methods of cooling (and subsequent liquefaction) is the adiabatic and quasistatic expansion of gases. Let a gas expand from an initial volume $V_1$ to a final volume $V_2$. For a gas obeying the van der Waals equation of state, the temperature in this process falls by $\Delta{T}_W$, and for an ideal gas by $\Delta{T}_I.$ Take the heat capacity $C_V$ of the van der Waals gas equal to the heat capacity of the ideal gas $C_V$ at constant volume. Find the ratio $\Delta{T}_W/\Delta{T}_I$. Express the answer in terms of $V_1$, $V_2$, $a$, $b$, $C_V$ and $R$. In which case is the cooling greater?}{0.7}
+
+\qbox{A2}{A gas can also be cooled by letting it expand adiabatically into vacuum. Let the gas initially be in a vessel, occupying a volume $V_1$ in it. After the partition is removed, the gas gets the opportunity to expand freely to a volume $V_2$. Considering the vessel thermally insulated, find the change in temperature for the cases of a van der Waals gas $\Delta{T}_W$ and an ideal gas $\Delta{T}_I$. Express the answer in terms of $V_1$, $V_2$, $a$, $b$, $C_V$ and $R$. In which case is the cooling greater?}{0.4}
+
+\qbox{A3}{A gas can be converted into the liquid state by compressing it isothermally. However, for this the gas must first be cooled below a certain temperature $T_C$. Above this temperature the gas cannot be converted into a liquid. Using the van der Waals equation of state, find this temperature $T_C$. Express the answer in terms of $a$, $b$ and $R$.}{0.9}
+
+In 1852 an effect was discovered that was subsequently widely used in industry for cooling and liquefying gases. The Joule--Thompson effect is the change in temperature of a gas in adiabatic throttling --- the slow flow of a gas under a constant pressure difference through a porous partition (a throttle), as shown in Fig.~3. To the left of the throttle there is gas at a pressure $p_1$ (it is kept constant); after flowing through the throttle the gas the pressure of the gas becomes equal to $p_2<p_1$ (it is also kept constant).
+
+\phimg[240pt]{figs/f2.png}
+
+\qbox{B1}{Consider a portion of gas of volume $V_1$ located to the left of the throttle. Having passed through the throttle, this portion of gas occupies a volume $V_2$. Using the first law of thermodynamics, show that the function $W=U+pV$ (the enthalpy) is conserved in the process under consideration, that is, its values are the same for the same portion of gas to the right and to the left of the partition. Assume that there is no heat exchange with the surroundings.}{0.7}
+
+\qbox{B2}{Let an ideal gas be used in the Joule--Thompson process. Find the decrease of its temperature $\Delta{T}_I$. The heat capacity of the gas is $C_V$.}{0.3}
+
+In the questions of $\mathrm C$ of the problem the so-called integral Joule--Thompson effect is considered. This is the effect that is realized at large pressure differences on the two sides of the throttle. The following can be used as a model of the integral effect: to the left of the throttle the gas is at a high pressure and is described by the van der Waals equation of state, and after passing through the throttle the gas can be considered ideal.
+
+\qbox{C1}{Find the decrease of the gas temperature $\Delta{T}_W$ in such a process. The heat capacity of the gas is $C_V$. Express the answer in terms of $a$, $b$, $R$, $C_V$, $T_1$ and $V_1$.}{1.0}
+
+\qbox{C2}{If the initial state of the gas is represented on a ($T_1$,$V_1$) diagram, then a curve can be drawn on it that divides the plane into two regions: the points of one region correspond to $\Delta{T}_W<0$ (the gas is cooled), and those of the other to $\Delta{T}_W>0$ (the gas is heated). This curve is called the inversion curve of the integral Joule--Thompson effect. Find the equation of this curve, i.e. express $T^l_{inv}$ in terms of $a$, $b$, $R$, $C_V$ and $V_1$. Draw the curve on a graph, indicate the characteristic features of the curve. On the graph indicate the regions where the gas is cooled and heated.}{0.8}
+
+\qbox{C3}{However, it is more convenient to draw the inversion curve of the Joule--Thompson effect in the coordinates ($p_1$, $T_1$), since it is these parameters of the gas that lend themselves to direct measurement. Find the equation of this curve, i.e. express $T^l_{inv}$ in terms of $a$, $b$, $R$, $C_V$ and $p_1$ (or $p_1$ in terms of $a$, $b$, $R$, $C_V$ and $T^l_{inv}$). Draw the curve on a graph, indicate the characteristic features of the curve. On the graph indicate the regions where the gas is cooled and heated.}{1.0}
+
+In Part $\mathrm D$ of the problem the Joule--Thompson effect is considered in the general case. In this case the gas on both sides of the partition is described by the van der Waals equation of state.
+
+If the gas to the left of the partition is at the inversion temperature, then in throttling the temperature of the gas does not change.
+
+\qbox{D1}{Obtain an expression for the inversion temperature $T_{inv}$ of the Joule--Thompson effect in the general case. Express it in terms of $a$, $b$, $R$, $C_V$, $V_1$ and $V_2$.}{1.0}
+
+\qbox{D2}{The differential Joule--Thompson effect is realized at small pressure differences. For it one may assume that $V_1\approx{V_2}$. Under this condition, obtain an expression for the inversion temperature $T^D_{inv}$ of the differential Joule--Thompson effect. Express it in terms of $a$, $b$, $R$, $C_V$ and $V_1$.}{0.2}
+
+\qbox{D3}{Find the equation of the inversion curve of the differential Joule--Thompson effect, i.e. express $T^D_{inv}$ in terms of $a$, $b$, $R$, $C_V$ and $p_1$ (or $p_1$ in terms of $a$, $b$, $R$, $C_V$ and $T^D_{inv}$). Sketch the curve on a ($p_1$, $T_1$) graph, indicate the characteristic features of the curve. On the graph indicate the regions where the gas is cooled and heated.}{1.5}
+
+In Part $\mathrm E$ the relation between the integral and the differential Joule--Thompson effect is considered.
+
+\qbox{E1}{Sketch the inversion curves for both effects on one graph in the coordinates ($p_1$, $T_1$). Indicate the regions where the gas is cooled and heated for both effects. Explain the existence of regions where the change in temperature has a different sign for the integral and the differential effect.}{0.5}
+
+\qbox{E2}{For the industrial use of the integral Joule--Thompson effect, for a given temperature $T_1$ it is important to choose a pressure $p_1$ such that the cooling of the gas in the process is maximal. These relations can also be represented on a ($p_1$, $T_1$) graph. Sketch this dependence. On the same graph, sketch the inversion curves for the differential and integral effect on one graph.}{1.0}
+
+\end{document}

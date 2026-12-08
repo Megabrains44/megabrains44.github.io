@@ -1,0 +1,161 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\newcommand{\phfig}[3]{\par\vspace{6pt}\noindent\begin{minipage}{\textwidth}\centering\includegraphics[width=#1]{#2}\par\vspace{4pt}{\fontsize{10}{12}\selectfont #3\par}\end{minipage}\par\vspace{8pt}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Inclined Planes}
+\end{center}
+\vspace{4pt}
+
+\parthead{Part A. A train on an inclined section}
+
+\noindent A stretch of railway consists of 3 sections: the 1st and 3rd sections are horizontal,
+
+and the 3rd one is located lower than the 1st by $h$. The second section, located between the 1st and the 3rd, has a constant slope. The length of the 2nd section is $L$ (Fig.~1). The junctions between the sections are smooth (there are no impacts).
+
+\phfig{440pt}{figs/f1.png}{Fig.~1}
+
+A train of cars of length $S$ ($S > L$), moving from far away by inertia, passed along the stretch. The lengths of the 1st and 3rd sections are much greater than $S$. The friction acting on the train is negligibly small, the mass of the train is distributed uniformly along its length, and the length of a car is much smaller than $L$. While the train was entirely on the 1st section, its speed was $v$.
+
+\qbox{A1}{During what time did the train move on the stretch with an acceleration $a$ constant in magnitude and not equal to zero?}{1.0}
+
+\qbox{A2}{What is this acceleration $a$ equal to?}{1.0}
+
+\qbox{A3}{During what time $\Delta t_1$ did the first car move along the inclined section of the track?}{2.0}
+
+\qbox{A4}{During what time $\Delta t_2$ did the last car move along the inclined section of the track?}{2.0}
+
+\parthead{Part B. An ice sled on a hill}
+
+\noindent An ice sled slides down from a high straight hill of height $h = 30~\text{m}$. Having passed a rounding, which is much smaller in size than the hill and comparable in size to the sled, it travels another $L = 60~\text{m}$ horizontally. The trajectory of the sled on the rounding section is an arc of a circle of small radius (Fig.~2). The horizontal distance from the projection of the top of the hill to the beginning of the horizontal section is $d = 40~\text{m}$.
+
+\phfig{330pt}{figs/f2.png}{Fig.~2}
+
+\qbox{B1}{Find the coefficient of sliding friction $\mu$ between the sled and the ice.
+
+\emph{Hint: }You may obtain an equation for $\mu$ that cannot be solved analytically. Think of a way to determine $\mu$ to an accuracy of two significant figures.}{}
+
+\parthead{Part C. Luggage on an inclined panel}
+
+\noindent In the control zone of an airport, in front of the conveyor belt, there is a panel with cylinders that can rotate freely about their axes (Fig.~3). A box of mass $M$ and length $L$ moves along solid cylinders of mass $m$ ($m \ll M$) and radius $r$ ($r \ll L$), which are located very close to each other but do not touch each other. The horizontal distance between the conveyor belt and the beginning of the panel is $d$ ($d \gg L$).
+
+\phfig{360pt}{figs/f3.png}{Fig.~3}
+
+\begin{enumerate}
+\item Calculate the average force of resistance to the motion of the box (the component of the force directed against the velocity of the box) in the case of a horizontal panel.
+\item Calculate the time of motion of the box along the horizontal panel if it was launched with an initial velocity~.
+\item Now consider a longer panel installed at an angle~$\alpha$~to the horizontal, the distance~$d$~being unchanged (Fig.~4). The box starts moving from rest. Assume that, since~$d \gg L$, the steady regime (if it is possible) is reached quickly. At what angle~$\alpha$~will the time of motion of the box be minimal?
+\end{enumerate}
+
+\phfig{360pt}{figs/f4.png}{Fig.~4}
+
+\qbox{C1}{Answer questions 1, 2, 3 if the coefficient of friction is $\mu=0$.}{0.7}
+
+\qbox{C2}{Answer questions 1, 2, 3 if the coefficient of friction is $\mu \to \infty$.}{2.1}
+
+\qbox{C3}{Answer questions 1 and 3 if the coefficient of friction $\mu$ is some known quantity comparable to 1. Assume that at any moment $v \ll \dfrac{Mr}{m} \sqrt{\frac{\mu g}{L}}$.}{3.0}
+
+\end{document}

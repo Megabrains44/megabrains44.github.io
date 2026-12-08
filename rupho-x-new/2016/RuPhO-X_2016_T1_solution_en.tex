@@ -1,0 +1,238 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Investigation of Bacteriorhodopsin}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{A1}{Let flat pieces of membranes containing bacteriorhodopsin be illuminated by sufficiently powerful light. What current $I_{bR}$ flows through $1~\text{mm}^2$ of such membranes (in $\mu\text{A}/\text{mm}^2$)? From the investigation of these membranes by electron microscopy it is known that the density of protein molecules in them is $9\cdot{10^{12}~\text{cm}^{-2}}$}{0.5}
+From the photocycle it is clear that one proton is pumped by the protein in $\tau = 15$ ms. Therefore \[I_{bR} = \cfrac{nSe}{\tau}\]
+
+\ans{\[I_{bR}=0.96~\mu\text{A}/\text{mm}^2\]}
+
+\qbox{B1}{Draw the simplest equivalent electrical circuit of the membrane that describes the obtained results well. Draw the equivalent electrical circuit of the experiment described above.}{0.5}
+On the graphs we see a decay resembling an exponential, as well as a steady current at a constant voltage. Therefore the system contains a capacitor $C_m$ and a resistance $R_m$ connected in parallel to it.
+
+\ans{In the circuit the capacitor $C_m$ and the resistor $G_m$ are connected in parallel.}
+
+\ans{So, the membrane
+
+\phimg[130pt]{sfigs/s1.png}}
+
+\ans{The setup
+
+\phimg[202pt]{sfigs/s2.png}}
+
+\qbox{B2}{Using Figs.~6 and 7, estimate the capacitance $C_m$ of the membrane. Explain your solution with the help of formulas, graphs and diagrams}{1.0}
+\phimg[375pt]{sfigs/s3.png}
+
+From the decay of the graph in Fig.~6 and the rise in Fig.~7, it is seen that $\tau = RC$ are different, even though the $C \ -$ are the same. Hence these characteristic times are due to the resistance of the source $r$, which is $r \ll R_m$.
+
+One more explanation could be $r \sim R_m$, but a source resistance of $10$ G$\Omega$ $-$ is unrealistic.
+
+Assuming $r \ll R_m$, let us write the current for the linearly increasing direction
+
+\[U = \alpha t = U_c + Ir \ \rightarrow U_c = \alpha t - Ir\]\[I =  C_m \cfrac{dU_c}{dt} = C_m \left(\alpha - r \cfrac{dI}{dt} \right)\]\[\cfrac{I}{C_m} = \alpha - r \cfrac{dI}{dt} \ \rightarrow \cfrac{dI}{C_m \alpha - I} = \cfrac{dt}{rC_m} \rightarrow I = \alpha C_m(1-e^{-t/rC})\]From the equation it is seen that the steady current is related to the capacitance $C_m$ and the rate of change of the voltage. From Fig.~7
+
+\[\alpha = \cfrac{0.4\ \text{mV}}{0.2\,\text{s}} = 2 \ \text{mV/s}\]\[I_{cr} = 20\ \text{pA}\]
+
+\phimg[202pt]{sfigs/s4.png}
+
+\ans{\[C_m = \cfrac{I_{cr}}{\alpha} = \cfrac{20\,\text{pA}}{2\,\text{mV/s}} = 10\ \text{nF}\]}
+
+\qbox{B3}{Using Figs.~6 and 7, estimate the conductance $G_m$ of the membrane. Explain your solution with the help of formulas, graphs and diagrams.}{0.5}
+From Fig.~6 it is seen that with time the current through the ammeter becomes steady. At the same time $U=50$ mV is applied to the membrane. The steady current is $I_{cr} = 5$ pA, whence $R_m = \cfrac{U}{I_{cr}} = \cfrac{50\,\text{mV}}{5\,\text{pA}} = 10$ G$\Omega$
+
+\ans{$G_m = \cfrac{1}{R_m} = 0.1$ nS}
+
+\qbox{C1}{Let the described system of membranes be illuminated by sufficiently powerful light, such that the total current created by all the proteins is constant and equal to $I_p$, and a current $I$ flows through the ammeter. Draw the equivalent electrical circuit for such an experiment.}{0.5}
+After being pumped, the protons get directly to the black membrane. Therefore the current Source is connected in parallel to the membrane with the protein.
+
+Note that the membranes with current are a \textbf{current} source, not a voltage source.
+
+\ans{\phimg[225pt]{sfigs/s5.png}}
+
+\qbox{C2}{Obtain the theoretical expression for the photocurrent $I(t)$ measured by the ammeter as a function of time. Express the answer in terms of the total current of the proteins $I_p$, the electrical characteristics of the membrane with the protein $C_p$ and $G_p$, and the electrical characteristics of the black lipid membrane $C_m$ and $G_m$. Take the origin of time $t=0$ at the moment the light is switched on.}{2.0}
+Let the voltage across the membrane with the protein be $U_p$, and across the black membrane $- \ U_m$
+
+Then Kirchhoff's law:
+
+\[U_p + U_m = 0\]\[I = I_p + U_p G_p + C_p \cfrac{U_p}{dt} = U_m G_m + C_m  \cfrac{dU_m}{dt}\]Let us denote $C_0 = C_p + C_m$ and $G_0 = G_p + G_m$, $\tau_0 = \cfrac{C_0}{G_0}$, solve the system and find $U_p \ \text{or} \ U_m$
+
+\[I_p + U_pG_0 = - C_0 \cfrac{dU_p}{dt}\]\[-\cfrac{dt}{C_0} = \cfrac{dU_p}{I_p + U_p G_0}\]Assuming $I_p = const$ and $U_p(0) = 0$, we integrate
+
+\[-\cfrac{t}{C_0} = \cfrac{1}{G_0} \ln \cfrac{I_p+U_pG_0}{I_p}\]\[U_m=-U_p = - \cfrac{I_p}{G_0}(1-e^{-t/\tau_0})\]Let us substitute $U_m$ into the equation for the current
+
+\[I = -I_p \cfrac{G_m}{G_0}+I_p\left(\cfrac{G_m}{G_0} - \cfrac{C_m}{C_0} \right) e^{-t/\tau_0}\]
+
+\ans{\[I(t)=I_p \left[\cfrac{G_m}{G_m+G_p} +\left(\cfrac{C_m}{C_m+C_p}-\cfrac{G_m}{G_m+G_p} \right)e^{-t \frac{G_m+G_p}{C_m+C_p}}\right]\]}
+
+\qbox{C3}{Using Fig.~9 and the numerical data obtained earlier, estimate the conductance $G_p$ of the membranes with the protein. Explain your solution with the help of formulas, graphs and diagrams.}{0.5}
+\phimg[375pt]{sfigs/s6.png}
+
+From the above formula it is seen that there must exist a steady current at $t \rightarrow \infty$ $I=I_p \cfrac{G_m}{G_m+G_p}$, but it is vanishingly small $\left( \cfrac{G_m}{G_m+G_p} \ll 1 \ \ \text{since} \ G_m \ll G_p \right)$, therefore the current can be described as
+
+\[I(t) = I_p \cfrac{C_m}{C_m+C_p}e^{-t\frac{G_p}{C_m+C_p}}\]Having found the characteristic time $\tau = \cfrac{C_m+C_p}{G_p}$, we will be able to find $G_p$. From the graph we find $\tau \approx 0.7 \ \text{s}$. Knowing $C_m$ from B3, we obtain
+
+\ans{\[G_p \approx \cfrac{60\,\text{nF}}{0.7\,\text{s}} = 85 \ \text{nS}\]}
+
+\qbox{C4}{Calculate the ratio of the conductance of the black lipid membrane and of the membranes with the protein, i.e. find $G_m/G_p$.}{0.2}
+\ans{\[\cfrac{G_m}{G_p} = \cfrac{0.1}{85} \approx 10^{-3} \ll 1\]}
+
+\qbox{C5}{Using Fig.~9 and the numerical data obtained earlier, estimate the total current $I_p$ created by the proteins. Explain your solution with the help of formulas, graphs and diagrams.}{0.5}
+The current from the proteins $I_p$ is obtained from the value at $t = 0$
+
+\ans{\[I_p = I(0) \cfrac{C_m + C_p}{C_m} = 48\ \text{nA}\]}
+
+\qbox{C6}{Calculate what fraction $\alpha$ of the membranes was oriented in the preferential way on the black membrane. Find the ratio of the number of proteins pumping protons towards the membrane to their total number.}{0.3}
+Knowing the current from the membrane from question A1, let us write the total current $I_p$
+
+\[I_p = \alpha I_{bR}- (1- \alpha)I_{bR}\]\[\cfrac{I_p}{I_{bR}}=2\alpha -1\]
+
+\ans{\[\alpha = \cfrac{1}{2}\left(1+\cfrac{I_p}{I_{bR}}\right) \approx 0.525\]}
+
+\qbox{D1}{Using the result of question $\mathrm C4$ and making the necessary approximations, draw the equivalent electrical circuit of the experiment.}{0.2}
+\phimg[375pt]{sfigs/s7.jpg}
+
+\qbox{D2}{Obtain an expression for the current created by the proteins, $I_p (t)$, assuming the photocurrent $I(t)$ measured by the ammeter to be known. Express the answer in terms of the photocurrent $I(t)$ and the electrical characteristics of the membranes with the protein and of the black membrane. Take the origin of time $t=0$ at the moment the light is switched on.}{1.0}
+Similarly to C2, let us write Kirchhoff's law:
+
+\[U_p + U_m = 0\]\[I = I_p + U_pG_p + C_p \cfrac{dU_p}{dt} = C_m \cfrac{dU_m}{dt}\]Taking into account that $U_m(0)=0$ and $U_m = -U_p$
+
+\[U_m = \cfrac{1}{C_m}\int\limits_0^{t} I(t)dt\]\[I_p = I-U_pG_p-C_p\cfrac{dU_p}{dt}\]
+
+\ans{\[I_p(t) = \cfrac{C_p + C_m}{C_m}I(t)+\cfrac{G_p}{C_m}\int\limits_0^{t}I(t)dt\]}
+
+\qbox{D3}{Using the result of question $\mathrm D2$ and Fig.~10, construct numerically the graph of the dependence of the current $I_p$ on time $t$. Up to a proportionality factor, this will be the graph of the dependence of the intensity of the incident light on time}{1.3}
+We will need to integrate the graph $I(t)$/ numerically
+
+The calculation formula for
+
+\[I_p(t) = 6\cdot I(t)+ 8.5\frac{1}{\text{s}} \int\limits_0^{t}I(t)dt\]
+
+\phimg[375pt]{sfigs/s8.png}
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|c|c|}\hline
+$t$, s & 0.4 & 1.0 & 1.4 & 2.0 & 2.4 & 3.0 & 3.4 \\ \hline
+$I(t)$, nA & 1.15 & 0.8 & 0.7 & 0.65 & 0.61 & 0.6 & 0.6 \\ \hline
+$\int I(t)dt$, cells & 28.5 & 56.5 & 71.5 & 91.5 & 104 & 122 & 134 \\ \hline
+$\int I(t)dt$, nA$\cdot$s & 0.57 & 1.12 & 1.43 & 1.83 & 2.08 & 2.44 & 2.68 \\ \hline
+$I_p$, nA & 11.7 & 14.3 & 16.4 & 19.5 & 21.3 & 24.3 & 26.4 \\ \hline
+\end{tabular}\end{center}
+
+\ans{\phimg[375pt]{sfigs/s9.png}}
+
+\qbox{E1}{Under the conditions of the experiment of Part $\mathrm C$ of this problem, but with the increased conductance of the black lipid membrane, redraw Fig.~9. That is, sketch the dependence of the photocurrent $I^{GR}(t)$ on time $t$, assuming that the fraction of membranes with the protein oriented in the preferential way remained the same, and that the power of the incident light is sufficient for all the proteins to pump protons.}{1.0}
+Using the result of C2, we may say that now $G_m \sim G_p$, therefore we will see a steady current under illumination, i.e.
+
+\[I_{st} = I_p \cfrac{G_m}{G_m+G_p}\]
+
+\ans{\[I_{st}=24 \ \text{pA}\]}
+
+\phimg[375pt]{sfigs/s10.png}
+
+\end{document}

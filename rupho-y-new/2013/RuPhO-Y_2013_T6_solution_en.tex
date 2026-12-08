@@ -1,0 +1,197 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Soliton}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Mathematical pendulum}
+\qbox{A1}{Express the constants $a$ and $b$ in terms of $g$ and $l$.}{1.0}
+During the motion $\phi$ changes from $0$ to $2\pi$. $\phi(-\infty)=0$, and $\phi(+\infty)=a\pi/2$ $\Rightarrow a=4$. For the lowest point we can write:
+
+\[ \dot \varphi(t)=\frac{4 b e^{bt}}{1+e^{2bt}}=\frac{\sqrt{4 g L}}{L}, \]
+
+whence at $t=0$ we obtain $b=\sqrt{g/L}=\omega_0$.
+
+\ans{\[ a = 4,\quad b = \sqrt{g/L}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Dynamics of a soliton}
+\qbox{B1}{Write the equation of motion for $\varphi(x,t)$.}{1.0}
+\[ I \frac{\partial^2 \varphi_i}{\partial t^2}=-m g d \sin {\varphi_i}+K(\varphi_{i+1}+\varphi_{i-1}-2\varphi_{i}). \]
+
+Since $\lambda\gg b$, we can write $K(\varphi_{i+1}+\varphi_{i-1}-2\varphi_{i})\approx Kb^2 (\partial^2 \varphi/\partial x^2)$. Thus, the equation of motion for $\varphi(x,t)$:
+
+\ans{\[ K b^2\frac{\partial^2 \varphi}{\partial x^2}-I \frac{\partial^2 \varphi}{\partial t^2}= m g d \sin {\varphi}. \]}
+
+\qbox{B2}{Sketch a qualitative graph of $\varphi(x)$ for a soliton at rest.}{0.5}
+\ans{\\[2pt]\centerline{\includegraphics[width=300pt]{sfigs/s1.png}}}
+
+\qbox{B3}{Find the maximum speed $v_{cr}$ with which such a soliton can propagate.}{2.0}
+Since $\varphi(x,t)=\varphi(x\pm vt)$, we have $(\partial^2 \varphi/\partial x^2)=(1/v^2)(\partial^2 \varphi/\partial t^2)$, and therefore
+
+\[ \left(\frac{K b^2}{v^2}-I\right) \frac{\partial^2 \varphi}{\partial t^2}=m g d \sin {\varphi}. \]
+
+For the existence of a soliton-like solution described in part A, it is necessary that $(Kb^2/v^2-I)>0$.
+
+\ans{\[v_{cr}=b\sqrt{K/I}\]}
+
+\qbox{B4}{Let the characteristic size of the soliton at zero speed be $\lambda_0$. Find the size $\lambda$ of a soliton moving with speed $v$.}{2.0}
+If $\lambda$ is the characteristic size of the soliton, then $\tau=\lambda/v$ is the characteristic time it takes to pass a mark. Since $\phi$ at a given point depends only on $\omega t$, we have $\lambda \sim (v/\omega)$. From equation (4) we find that
+
+\[ \omega=\sqrt{\frac{mgd}{(\frac{Kb^2}{v^2}-I)}} \sim \sqrt{\frac{1}{\frac{v_{cr}^2}{v^2}-1}}. \]
+
+Hence we obtain $\lambda \sim \sqrt{v_{cr}^2-v^2}$, and therefore
+
+\ans{\[ \lambda=\lambda_0 \sqrt{1-\frac{v^2}{v_{cr}^2}}. \]}
+
+\qbox{B5}{Let the energy of a soliton at rest be $E_0$. Find the energy of a soliton moving with speed $v$.}{2.0}
+The total energy of the soliton
+
+\[ E=\sum_{i} \frac{I\ddot \varphi_i^2}{2}+\sum_{i} \frac{K(\varphi_{i+1}-\varphi_i)^2}{2}+\sum_{i} m g d(1-\cos{\varphi_i}) \sim \int_{-\infty}^{\infty}\varepsilon d x, \]
+
+where
+
+\[ \varepsilon=\frac12\left(\frac{\partial \varphi}{\partial x}\right)^2\frac{(I v^2+K b^2)}{b}+\frac{m g d}{b}(1-\cos{\varphi}). \]
+
+is the energy density. If $\lambda$ is the characteristic size of the soliton, then
+
+\[ \int_{-\infty}^{+\infty} \left(\frac{\partial \varphi}{\partial x}\right)^2 dx \sim \frac{1}{\lambda} \]
+
+and
+
+\[ \int_{-\infty}^{+\infty} (1-\cos{\varphi})  dx \sim \lambda. \]
+
+Consider a soliton at rest. Then $E_0=\dfrac{A}{\lambda_0}+B \lambda_0$, where $A$ and $B$ are some constants. Since the energy of a soliton at rest must take its minimum value,
+
+\[ -\frac{A}{\lambda_0^2}+B=0, \]
+
+i.e.\ $\lambda_0=\sqrt{B/A}$. For a soliton moving with speed $v$ the energy is written as
+
+\[ E=\frac{A}{\lambda}\frac{I v^2+K b^2}{K b^2}+B \lambda=\frac{A}{\lambda_0 \sqrt{1-\frac{v^2}{v_{cr}^2}}}(\frac{v^2}{v_{cr}^2}+1)+B \lambda_0 \sqrt{1-\frac{v^2}{v_{cr}^2}}=\frac{\frac{A}{\lambda_0}(\frac{v^2}{v_{cr}^2}+1)+B \lambda_0 (1-\frac{v^2}{v_{cr}^2})}{\sqrt{1-\frac{v^2}{v_{cr}^2}}}. \]
+
+Using the fact that $A/\lambda_0=B\lambda_0$ and $(A/\lambda_0)+B \lambda_0=E_0$, we obtain
+
+\ans{\[ E=\frac{E_0}{\sqrt{1-\frac{v^2}{v_{cr}^2}}}. \]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Interaction of solitons}
+\qbox{C1}{State whether solitons at rest with opposite charges attract or repel each other.}{0.5}
+From energy considerations a) they repel b) they attract.
+
+\qbox{C2}{Consider stationary solitons with opposite charges located at a distance $R\gg \lambda$ from each other. Estimate the character of the interaction force between the solitons.}{1.0}
+Note that the angle $\varphi(x,t=0)=4 \arctan {e^{\pm \omega x/v}}$ at large (in absolute value) values of x is equal to $4 e^{-\omega |x|/v}$. Hence, taking into account that
+
+\[ \frac{\omega}{v}=\frac{1}{v} \sqrt{\frac{mgd}{(\frac{Kb^2}{v^2}-I)}}=\sqrt{\frac{mgd}{(Kb^2-Iv^2)}}, \]
+
+the energy density of a soliton at rest at distant points is
+
+\[ \varepsilon=\frac{Kb}2\left(\frac{\partial \phi}{\partial x}\right)^2+\frac{m g d}{b}(1-\cos{\phi})\approx \frac{Kb}2\frac{\omega_0^2}{v^2}(\varphi)^2+\frac{m g d}{2b}(\varphi)^2=16\frac{mgd}{b}e^{-\sqrt{\frac{mgd}{Kb^2}}x}\sim e^{-2x/l}, \]
+
+where $l=\sqrt{\frac{mgd}{Kb^2}}$. Thus the energy density falls off exponentially fast with distance. Therefore, when we have two solitons, the influence of one on the energy density of the other is significant only starting from the middle of the distance between them. To find the force we use the method of virtual displacements: $F \Delta x \approx \varepsilon_M \Delta x$, where $\varepsilon_M\approx\varepsilon(R/2)$ is the characteristic energy density at the ``boundary of influence''. Thus we conclude that the interaction force falls off exponentially with distance, and to leading order $F \sim e^{-R/l}$.
+\end{document}

@@ -1,0 +1,155 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Soliton}
+\end{center}
+\vspace{13.4pt}
+
+A soliton is a structurally stable solitary wave propagating in a nonlinear medium. In this problem we will obtain some characteristic properties of these objects.
+
+\parthead{Part A. Mathematical pendulum}
+
+The solution of the equation of a mathematical pendulum (a weight on a weightless rod in a uniform field) cannot in general be expressed in elementary functions. Therefore one usually considers small oscillations near the equilibrium position. However, there is a special case, namely when at the lowest point the weight has speed $v=\sqrt{4gL}$ for a rod of length $L$. In this case the solution can be written in the form:
+
+\[ \varphi(t)=a \arctan {e^{bt}}, \]
+
+where $\varphi$ is the angle between the vertical axis and the rod (at the lowest point $\varphi=\pi$, and the moment $t=0$ corresponds to passing through the lowest point).
+
+\qbox{A1}{Express the constants $a$ and $b$ in terms of $g$ and $l$.}{1.0}
+
+\parthead{Part B. Dynamics of a soliton}
+
+Consider a long rigid horizontal string, to which identical spokes, positioned vertically, are soldered at equal intervals $b$. The mass of a spoke is $m$, the distance from the centre of mass of a spoke to the string is $d$, and the moment of inertia about the axis passing through the string is $I$. When one spoke is deflected from the neighbouring one by an angle $\Delta\varphi$, the string produces a torque $K\Delta\varphi$. If the spokes on one half of the string are turned through a full revolution, a soliton forms at the boundary (Fig.\,1). One may assume that the characteristic size of the soliton is $\lambda\gg b$. So assume that the angular coordinate at the point $x$ is given by a continuous function $\varphi(x,t)$ (the distant spokes on one half of the string have the coordinate $\varphi(-\infty,t)=2 \pi$, and on the other $\varphi(+\infty,t)=0$).
+
+\phimg[300pt]{figs/f1.png}
+\centerline{\fontsize{10}{12}\selectfont Fig.\,1. Soliton.}
+\vspace{4pt}
+
+\qbox{B1}{Write the equation of motion for $\varphi(x,t)$.}{1.0}
+
+A soliton can propagate with a constant speed $v$. In this case $\varphi(x,t)=f(x\pm vt)$ depending on the direction of propagation.
+
+\qbox{B2}{Sketch a qualitative graph of $\varphi(x)$ for a soliton at rest.}{0.5}
+
+\qbox{B3}{Find the maximum speed $v_{cr}$ with which such a soliton can propagate.}{2.0}
+
+In what follows you may use $v_{cr}$ in your answers.
+
+\qbox{B4}{Let the characteristic size of the soliton at zero speed be $\lambda_0$. Find the size $\lambda$ of a soliton moving with speed $v$.}{2.0}
+
+\qbox{B5}{Let the energy of a soliton at rest be $E_0$. Find the energy of a soliton moving with speed $v$.}{2.0}
+
+\emph{Note:} Take the zero of the potential energy in the gravitational field to be the level of the straight line passing through the centres of mass of the spokes located sufficiently far from the soliton.
+
+\parthead{Part C. Interaction of solitons}
+
+The results obtained in the previous part show that a soliton is very similar to a particle. Moreover, we can consider an antisoliton, whose spokes are twisted in the other direction. We will say that such a soliton has the opposite charge.
+
+\qbox{C1}{State whether solitons at rest with opposite charges attract or repel each other.}{0.5}
+
+\qbox{C2}{Consider stationary solitons with opposite charges located at a distance $R\gg \lambda$ from each other. Estimate the character of the interaction force between the solitons.}{1.0}
+\end{document}
