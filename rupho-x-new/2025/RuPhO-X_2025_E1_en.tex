@@ -10,11 +10,13 @@
 \usepackage{eso-pic}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage{multicol}
 \usepackage{microtype}
 \usepackage{needspace}
 \usepackage{lastpage}
 \usepackage[export]{adjustbox}
 \newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
 \newcommand{\qptsize}{12}
 \newcommand{\qneedlines}{1}
 
@@ -35,7 +37,7 @@
   \begin{tikzpicture}[overlay,remember picture]
     \node[anchor=base west, inner sep=0pt, text=headgray,
           font=\ptsans\fontsize{40}{40}\selectfont]
-      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
     \node[anchor=base east, inner sep=0pt, text=black,
           font=\ptsans\fontsize{15}{15}\selectfont]
       at ([shift={(574.3pt,-818.1pt)}]current page.north west)
@@ -72,8 +74,9 @@
   \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
     % origin = first baseline of the text, x = text left edge (page x 51.06)
     \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
-    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
-    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
     \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
@@ -226,7 +229,7 @@ The characteristic time obtained in question \textbf{A2} is small, so assume tha
 
 \par\vspace{5.90pt}\qbox{B4}{Express the voltage across the wire $U$ in terms of $I , \alpha , L, T(U)$ and the radius of the conducting part of the wire $r(t)$.}{0.1}
 
-\par\vspace{-1.50pt}\qbox{B5}{Using the results of questions \textbf{B3} and \textbf{B4}, obtain the theoretical dependence $r(t)$. Express the answer in terms of $I,L, \alpha, \beta, T_0, r_0, t, \gamma(I), U_0$.}{0.7}
+\par\vspace{5.20pt}\qbox{B5}{Using the results of questions \textbf{B3} and \textbf{B4}, obtain the theoretical dependence $r(t)$. Express the answer in terms of $I,L, \alpha, \beta, T_0, r_0, t, \gamma(I), U_0$.}{0.7}
 
 \par\vspace{6.70pt}\qbox{B6}{Expand the obtained $r(t)$ in a Taylor series in powers of $t$ up to the linear term: $r(t) = r_0 - \delta t$. Express $\delta$ in terms of $r_0, \gamma(I), \alpha, T_0, L, I, U_0$.}{0.5}
 

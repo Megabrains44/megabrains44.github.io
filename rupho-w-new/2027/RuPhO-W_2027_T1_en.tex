@@ -10,6 +10,7 @@
 \usepackage{eso-pic}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage{multicol}
 \usepackage{microtype}
 \usepackage{needspace}
 \usepackage{lastpage}
@@ -73,8 +74,9 @@
   \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
     % origin = first baseline of the text, x = text left edge (page x 51.06)
     \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
-    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
-    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
     \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
@@ -128,7 +130,7 @@ The ideal Otto cycle consists of four processes:
 \noindent\textbf{Throughout the problem assume that the amount of fuel and combustion products is negligible compared with the amount of air. Therefore the working substance throughout the cycle can be considered to be only an ideal gas with a constant amount of substance!} At the point number $i$ the pressure, volume and temperature are denoted by $p_i$, $V_i$ and $T_i$, respectively. An important physical characteristic of the Otto cycle is the \textbf{compression ratio} --- the ratio of the maximum and minimum volumes of the working substance in the cycle, $n=\dfrac{V_\text{max}}{V_\text{min}}$. In practice this quantity is limited, since on compression the temperature in the combustion chamber rises sharply. Exceeding a certain permissible temperature in the chamber leads to detonation.
 
 \par\vspace{13.60pt}\qbox{A1}{Determine the gas temperature $T_2$ immediately after the end of compression. Express the answer in terms of $T_1$, $\gamma$ and $n$.}{0.5}
-\par\vspace{-11.80pt}\qbox{A2}{Determine the work $A'_{12}$ done \textbf{on the gas} in the adiabatic compression. Express the answer in terms of $p_2$, $V_2$, $\gamma$ and $n$.}{0.8}
+\par\vspace{-0.50pt}\qbox{A2}{Determine the work $A'_{12}$ done \textbf{on the gas} in the adiabatic compression. Express the answer in terms of $p_2$, $V_2$, $\gamma$ and $n$.}{0.8}
 \par\vspace{0.10pt}\qbox{A3}{Determine the gas pressure $p_3$ immediately after the combustion of the fuel in the chamber. Express the answer in terms of $p_2$, $V_2$, $\gamma$, $n$ and $Q_\text{in}$.}{0.7}
 \par\vspace{0.60pt}\qbox{A4}{Determine the efficiency $\eta$ of this cycle. Express the answer in terms of $\gamma$ and $n$. Calculate the numerical value for $\gamma=1.4$, $n=9$.}{1.5}
 

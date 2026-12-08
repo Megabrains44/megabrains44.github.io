@@ -74,8 +74,9 @@
   \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
     % origin = first baseline of the text, x = text left edge (page x 51.06)
     \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
-    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
-    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
     \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
@@ -146,7 +147,7 @@
 
 \par\vspace{3.30pt}\qbox{A3}{Estimate the contact potential difference $U_\text{c}$.}{0.3}
 
-\par\vspace{-7.80pt}\qbox{A4}{Determine the contact resistance $r_\text{c}$.}{0.5}
+\par\vspace{-0.50pt}\qbox{A4}{Determine the contact resistance $r_\text{c}$.}{0.5}
 
 \par\vspace{0.00pt}\qbox{A5}{Calculate the conductivity $\sigma$ of the three-percent solution of sodium chloride in water.}{0.2}
 

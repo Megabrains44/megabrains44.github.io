@@ -10,6 +10,7 @@
 \usepackage{eso-pic}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage{multicol}
 \usepackage{microtype}
 \usepackage{needspace}
 \usepackage{lastpage}
@@ -73,8 +74,9 @@
   \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
     % origin = first baseline of the text, x = text left edge (page x 51.06)
     \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
-    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
-    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
     \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
@@ -165,7 +167,7 @@ When liquids \textbf{A} and \textbf{C} with initial volumes $V_A$ and $V_C$ are 
 \[c=\frac{V_C}{V_A+V_C}.\]
 
 \par\vspace{16.30pt}\qbox{B1}{Measure as accurately as possible the refractive indices $n_A$ and $n_C$ of the liquids. Describe the method of measurement.}{1.2}
-\par\vspace{-11.80pt}\qbox{B2}{Measure the dependence of the refractive index $n$ of the mixture of liquids on the volume fraction $c$ in the range $c\in(0,1)$ with a step of $0.1$.\newline
+\par\vspace{-0.50pt}\qbox{B2}{Measure the dependence of the refractive index $n$ of the mixture of liquids on the volume fraction $c$ in the range $c\in(0,1)$ with a step of $0.1$.\newline
 \textbf{Each measured solution must be handed in in an individual jar. Fill in the table of correspondence between the jar number N and the concentration $c$. At least 40 ml of liquid must remain in each jar handed in. Otherwise the measurements are not graded.}}{4.0}
 \par\vspace{0.20pt}\qbox{B3}{Plot the graph of $n$ versus $c$.}{0.6}
 

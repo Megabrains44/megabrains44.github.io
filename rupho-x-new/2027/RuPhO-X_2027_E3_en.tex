@@ -10,6 +10,7 @@
 \usepackage{eso-pic}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage{multicol}
 \usepackage{microtype}
 \usepackage{needspace}
 \usepackage{lastpage}
@@ -73,8 +74,9 @@
   \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
     % origin = first baseline of the text, x = text left edge (page x 51.06)
     \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
-    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
-    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
     \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
@@ -147,7 +149,7 @@
 \textbf{If the invigilator sees that you have removed Chua's diode or its power circuit from the board, your work will be cancelled!}}{$-12$}
 \par\vspace{0.70pt}\qbox{A1}{In the voltage range $[-8.0,+8.0]$ V measure the dependence of the current $I$ through Chua's diode on the voltage $U$ applied to it. Take 7 measurements for each linear section.\newline
 The voltage across the diode is positive when the ``plus'' of the voltage is connected to the contact Nd on the diode.}{2.4}
-\par\vspace{-11.80pt}\qbox{A2}{Plot the current--voltage graph of Chua's diode. Determine $E$, $E_+$, $E_-$, $G_a$, $G_b$, $G_{c+}$ and $G_{c-}$.}{1.6}
+\par\vspace{-0.50pt}\qbox{A2}{Plot the current--voltage graph of Chua's diode. Determine $E$, $E_+$, $E_-$, $G_a$, $G_b$, $G_{c+}$ and $G_{c-}$.}{1.6}
 
 \par\vspace{10.70pt}\parthead{Part B. Chua's circuit (8 points)}
 \noindent\begin{minipage}[t]{258pt}

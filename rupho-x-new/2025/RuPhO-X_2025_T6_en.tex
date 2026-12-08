@@ -10,11 +10,13 @@
 \usepackage{eso-pic}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage{multicol}
 \usepackage{microtype}
 \usepackage{needspace}
 \usepackage{lastpage}
 \usepackage[export]{adjustbox}
 \newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
 \newcommand{\qptsize}{12}
 \newcommand{\qneedlines}{1}
 
@@ -35,7 +37,7 @@
   \begin{tikzpicture}[overlay,remember picture]
     \node[anchor=base west, inner sep=0pt, text=headgray,
           font=\ptsans\fontsize{40}{40}\selectfont]
-      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
     \node[anchor=base east, inner sep=0pt, text=black,
           font=\ptsans\fontsize{15}{15}\selectfont]
       at ([shift={(574.3pt,-818.1pt)}]current page.north west)
@@ -72,8 +74,9 @@
   \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
     % origin = first baseline of the text, x = text left edge (page x 51.06)
     \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
-    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
-    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
     \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
@@ -168,7 +171,7 @@ To begin with, we neglect the influence of the atmosphere.
 
 \par\vspace{5.90pt}\qbox{D2}{Determine the coordinates $x$, $y$ and $z$ of the point of the horizon corresponding to the angle $\varphi$. Express the answer in terms of $\theta$, $R$, $\varphi$.}{0.4}
 
-\par\vspace{-1.50pt}\qbox{D3}{Prove that the coordinates $X$, $Y$ are related to the coordinates $x$, $y$ and $z$ by:
+\par\vspace{5.20pt}\qbox{D3}{Prove that the coordinates $X$, $Y$ are related to the coordinates $x$, $y$ and $z$ by:
 \[\cfrac{X}{x} = \cfrac{Y}{y} = \cfrac{L}{z}.\]\vspace*{-10pt}}{0.2}
 
 \newpage

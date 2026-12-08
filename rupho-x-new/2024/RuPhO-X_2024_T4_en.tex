@@ -10,6 +10,7 @@
 \usepackage{eso-pic}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage{multicol}
 \usepackage{microtype}
 \usepackage{needspace}
 \usepackage{lastpage}
@@ -73,8 +74,9 @@
   \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
     % origin = first baseline of the text, x = text left edge (page x 51.06)
     \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
-    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
-    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
     \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
@@ -217,9 +219,9 @@ In questions \textbf{C2} and \textbf{C3} assume that $k_1=k_2=k=5\cdot10^{-12}~\
 
 \par\vspace{0.00pt}\qbox{C2}{Determine the dependence of the displacement $S$ of the front on time $t$. Express the answer in terms of $p_1$, $p_2$, $L$, $\eta_1$, $\eta_2$, $k$ and $t$}{0.9}
 
-\par\vspace{-5.70pt}\qbox{C3}{Determine the total time $\tau$ of displacement of oil from the deposit. Express the answer in terms of $p_1$, $p_2$, $L$, $\eta_1$, $\eta_2$ and $k$, and calculate it.}{0.5}
+\par\vspace{3.0pt}\qbox{C3}{Determine the total time $\tau$ of displacement of oil from the deposit. Express the answer in terms of $p_1$, $p_2$, $L$, $\eta_1$, $\eta_2$ and $k$, and calculate it.}{0.5}
 
-\par\vspace{5.80pt}\qbox{C4}{Under what condition on the parameters of the system will the motion of the boundary be stable, that is, for a small deviation of the shape of the boundary from flat this deviation will not grow? Write the stability condition in terms of $\eta_1$, $\eta_2$, $k_1$ and $k_2$.
+\par\vspace{0.0pt}\qbox{C4}{Under what condition on the parameters of the system will the motion of the boundary be stable, that is, for a small deviation of the shape of the boundary from flat this deviation will not grow? Write the stability condition in terms of $\eta_1$, $\eta_2$, $k_1$ and $k_2$.
 
 Is the liquid flow considered in questions \textbf{C2} and \textbf{C3} stable?}{0.8}
 

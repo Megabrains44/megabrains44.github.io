@@ -10,11 +10,13 @@
 \usepackage{eso-pic}
 \usepackage{array}
 \usepackage{enumitem}
+\usepackage{multicol}
 \usepackage{microtype}
 \usepackage{needspace}
 \usepackage{lastpage}
 \usepackage[export]{adjustbox}
 \newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
 \newcommand{\qptsize}{12}
 \newcommand{\qneedlines}{1}
 
@@ -35,7 +37,7 @@
   \begin{tikzpicture}[overlay,remember picture]
     \node[anchor=base west, inner sep=0pt, text=headgray,
           font=\ptsans\fontsize{40}{40}\selectfont]
-      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {Road to IPhO};
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
     \node[anchor=base east, inner sep=0pt, text=black,
           font=\ptsans\fontsize{15}{15}\selectfont]
       at ([shift={(574.3pt,-818.1pt)}]current page.north west)
@@ -72,8 +74,9 @@
   \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
     % origin = first baseline of the text, x = text left edge (page x 51.06)
     \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
-    \useasboundingbox (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
-    \draw[line width=2pt] (-35.86pt,14.2pt) rectangle (529.04pt,\qbot);
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
     \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
     \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
@@ -192,7 +195,7 @@ Consider a circle of area $\delta S$ whose centre coincides with the centre of a
 
 \par\vspace{6.30pt}\qbox{A5}{Linearize the dependence of $\alpha$ on $N$ from question A1 and plot its graph. Determine the parameters of the straight line.}{0.7}
 
-\par\vspace{-4.00pt}\qbox{A6}{Linearize the dependence of $\alpha$ on $\Delta V$ from question A2 and plot its graph. Find the parameters of the straight line.}{0.8}
+\par\vspace{5.20pt}\qbox{A6}{Linearize the dependence of $\alpha$ on $\Delta V$ from question A2 and plot its graph. Find the parameters of the straight line.}{0.8}
 
 The scattering area $\delta S$ is related to the wave nature of light and is described by Rayleigh's formula for the scattering of light of wavelength $\lambda$ by a ball of radius $r$:
 \[\delta S = \frac{8\pi}{3}\left(\frac{2\pi}{\lambda}\right)^4\left(\frac{n_b^2-n_0^2}{n_b^2+2n_0^2}\right)^2r^6,\]
