@@ -1,0 +1,141 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\newcommand{\phfig}[3]{\par\vspace{6pt}\noindent\begin{minipage}{\textwidth}\centering\includegraphics[width=#1]{#2}\par\vspace{4pt}{\fontsize{10}{12}\selectfont #3\par}\end{minipage}\par\vspace{8pt}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Superfluid Helium in Aerogel}
+\end{center}
+\vspace{4pt}
+
+\noindent The superfluidity of $^3\rm He$ was discovered in 1972 -- since then the phenomenon has been studied extensively, and modern theory describes the properties of pure superfluid $^3\rm He$ well.
+
+The superfluidity of $^3\rm He$ with impurities is an important problem of modern physics, but its solution is complicated by the fact that superfluid $^3\rm He$ is intrinsically a very pure substance. At temperatures of the order of $1~\text{mK}$, when $^3\rm He$ becomes superfluid, all impurities freeze out, and the isotope $^4\rm He$ practically no longer dissolves in $^3\rm He$. It became possible to solve this problem experimentally with the help of aerogels -- special substances with high porosity ($\sim{98\text{\%}}$). In such experiments the aerogel particles play the role of impurities on which the $^3\rm He$ particles are scattered.
+
+An aerogel is a solid substance made of intertwined thin strands. The distance between the strands is much larger than their diameter. Moreover, by deforming the aerogel one can make the strands line up along one straight line. Such alignment makes the material anisotropic. The anisotropy of the aerogel is visible to the naked eye (see Fig.~1).
+
+\phfig{375pt}{figs/img1.png}{Fig.~1. Appearance of an ``ordered'' aerogel in the direction along (B) and across (A) the strands. The micrographs obtained by electron microscopy show sections of the aerogel in the plane parallel to the axis of the strands (C) and perpendicular to it (D)}
+
+Consider the two-dimensional motion of $^3\rm He$ atoms in the plane perpendicular to the axis of the aerogel. You may consider the aerogel sample to be infinite, the radius of the strands is $r=1~\text{nm}$, and their ``concentration'' per unit area is $n=10^{-4}~\text{nm}^{-2}$. The strands can be considered stationary and randomly located. The size of the $^3\rm He$ atoms can be neglected, and the collisions of the atoms with the aerogel strands can be considered perfectly elastic -- the $^3\rm He$ atoms keep the magnitude of their velocity $v=500~\text{m}/\text{s}$ in a collision, while the change in the direction of motion is given by the geometrical law of reflection. The interaction between the helium atoms can be neglected.
+
+Consider $N=10^{10}$ $^3\rm He$, whose positions and directions of motion at the initial moment are chosen randomly.
+
+\qbox{A1}{How many $F_1(t)$ $^3\rm He$ atoms manage to collide at least once with the aerogel strands during a time $t\in{\left[1~\text{fs}; 1~\text{ps}\right]}$? Calculate $F_1(10~\text{fs})$}{1.0}
+
+\qbox{A2}{How many collisions $G(t)$ on average does a $^3\rm He$ atom undergo during the time $t$?}{1.0}
+
+\qbox{A3}{How many $F_2(t)$ $^3\rm He$ atoms will not collide even once with the aerogel strands during a time $t\in{\left[1~\text{fs}; 0.1~\mu\text{s}\right]}$? Calculate $F_2(10~\text{ns})$.}{1.0}
+
+\qbox{A4}{What number $S(\phi,\Delta\phi)$ of $^3\rm He$ atoms will change the direction of their velocity in the first collision by an angle $\alpha\in{\left[\phi; \phi+\Delta{\phi}\right]}$, where $\Delta{\phi}\in{\left[10^{-5}{;}10^{-3}\right]}$, $\phi\in{\left[10^{-1}-\pi;10^{-1}\right]\cup\left[10^{-1}{;}\pi-10^{-1}\right]}$. Consider the angle positive when the direction changes counterclockwise. Calculate $S(\pi/2,10^{-4})$.}{2.0}
+
+\qbox{A5}{What mean distance $\langle \lambda\rangle$ will a $^3\rm He$ atom travel before its first collision with an aerogel strand? Give the formula and the numerical answer.}{1.0}
+
+\qbox{A6}{What is the mean square of this distance, $\langle\lambda^2\rangle$? Give the formula and the numerical answer.}{1.0}
+
+\qbox{A7}{What is the mean square displacement $\langle r^2\rangle$ of a $^3\rm He$ atom during a time $t\in{\left[1~\mu\text{s}; 1~\text{ms}\right]}$ from the moment of launch? Calculate $\langle{r}^2\rangle(10~\mu\text{s})$.}{3.0}
+
+Prefixes: femto -- $10^{-15}$, pico -- $10^{-12}$, nano -- $10^{-9}$, micro -- $10^{-6}$, milli -- $10^{-3}$.
+
+\end{document}

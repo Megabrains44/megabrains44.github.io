@@ -1,0 +1,186 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Ball and Cart}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{A1}{What is the minimum possible length $L_{min}$ of the cart?}{1.5}
+Just before the impact, the velocity of the centre of the ball is directed vertically downwards and equals:
+
+\[v_0=\sqrt{2gh}{.}\]Let us introduce a coordinate system $xy$, where the $x$ axis is directed to the right and the $y$ axis vertically upwards.
+
+Since the impact is elastic, the components of the velocity of the centre of the ball perpendicular to the plane of the cart just before the collision and immediately after it are equal in magnitude. Then the change of the momentum of the ball in projection onto the $y$ axis is:
+
+\[\Delta{p}_y=2mv_0=2m\sqrt{2gh}=\int\limits_{0}^{\tau}Ndt{.}\]Since the ball was slipping over the cart all the time, the projection onto the $x$ axis of the friction force acting on the ball is always equal to $\mu N$. Thus, the change of the momentum of the ball in projection onto the $x$ axis is:
+
+\[\Delta{p}_x=mv_x=\int\limits_{0}^{\tau}\mu Ndt=\mu\int\limits_{0}^{\tau}Ndt=\mu\Delta{p}_x=2\mu m\sqrt{2gh}\Rightarrow v_x=2\mu\sqrt{2gh}{.}\]Since rolling friction can be neglected, the law of conservation of momentum in projection onto the $x$ axis holds for the system consisting of the cart and the ball:
+
+\[mv_x+Mu_x=0\Rightarrow u_x=-\cfrac{mv_x}{M}{.}\]Let us go over to the reference frame attached to the cart after the collision. In this frame, immediately after the collision, the centre of the ball moves with a velocity whose components are:
+
+\[v_{\text{rel}(y)}=v_y=\sqrt{2gh}\qquad v_{\text{rel}(x)}=v_x-u_x=v_x\left(1+\cfrac{m}{M}\right)=2\mu\sqrt{2gh}\left(1+\cfrac{m}{M}\right){.}\]The length $L$ of the cart must satisfy the condition:
+
+\[\cfrac{L}{2}\geq v_{\text{rel}(x)}t_\text{fl}{,}\]where $t_\text{fl}$ is the time of flight of the ball between the collisions, for which we have:
+
+\[t_\text{fl}=\cfrac{2v_0}{g}{.}\]Thus:
+
+\[L_{min}=\cfrac{4v_{\text{rel}(x)}v_0}{g}{.}\]Substituting $v_{\text{rel}(x)}$, we find:
+
+\ans{\[L_{min}=16\mu h\left(1+\cfrac{m}{M}\right)=2{.}8~\text{m}{.}\]}
+
+\newpage
+\qbox{A2}{What is the minimum possible initial angular velocity $\omega_{min}$ of the ball?}{1.5}
+Let $\omega'$ be the angular velocity of the ball immediately after the collision. Since the ball was slipping over the cart during the whole time of the collision, the value of $\omega'$ must be such that the projection onto the $x$ axis of the velocity of the cart is always not less than the corresponding projection of the velocity of the point of the ball at which it touches the cart:
+
+\[v_x-\omega' R\operatorname{<}u_x\Rightarrow \omega'\geq\cfrac{v_x}{R}\left(1+\cfrac{m}{M}\right){.}\]Let us write down the equation of the dynamics of rotational motion about the centre of mass of the ball:
+
+\[I\dot\omega=-F_{\text{fr}(x)}R\Rightarrow I(\omega-\omega')=\cfrac{2mR^2(\omega-\omega')}{5}=\int\limits_{0}^{\tau}\mu NRdt=R\Delta{p}_x=mv_xR{,}\]whence:
+
+\[\omega'=\omega-\cfrac{5v_x}{2R}\Rightarrow \omega\geq \cfrac{v_x}{R}\left(\cfrac{7}{2}+\cfrac{m}{M}\right){.}\]The minimum angular velocity is reached when the equality holds and is:
+
+\ans{\[\omega_{min}=\cfrac{2\mu\sqrt{2gh}}{R}\left(\cfrac{7}{2}+\cfrac{m}{M}\right)=19{.}5~\text{rad}/\text{s}{.}\]}
+
+\qbox{A3}{Determine the losses of mechanical energy in the first and second collisions, $\Delta{E}_1$ and $\Delta{E}_2$ respectively.}{1.5}
+From the law of conservation of mechanical energy we obtain:
+
+\[\cfrac{mv^2_{y(0)}}{2}+\cfrac{I\omega^2_{min}}{2}=\cfrac{mv^2_x}{2}+\cfrac{mv^2_y}{2}+\cfrac{I\omega^2_y}{2}+\cfrac{Mu^2_x}{2}+\Delta{E}_1{.}\]In the impact the square of the vertical component is conserved, therefore:
+
+\[\Delta{E}_1=\cfrac{I\omega^2_{min}}{2}-\cfrac{I\omega^2}{2}-\cfrac{mv^2_x}{2}-\cfrac{Mu^2_x}{2}{.}\]Substituting the quantities obtained earlier, we find:
+
+\ans{\[\Delta{E}_1=4\mu^2mgh\left(\cfrac{2}{5}\left(\cfrac{7}{2}+\cfrac{m}{M}\right)^2-\cfrac{2}{5}\left(1+\cfrac{m}{M}\right)^2-1-\cfrac{m}{M}\right)=4\mu^2mgh\left(\cfrac{7}{2}+\cfrac{m}{M}\right)=156~\text{J}{.}\]}
+
+Since in the second impact there is no slipping, the energy losses are zero, because the impact is elastic.
+
+\ans{\[\Delta{E}_2=0{.}\]}
+
+\qbox{A4}{Find the work done by the friction forces acting from the ball on the cart, $A_{\text{bc}}$, and from the cart on the ball, $A_{\text{cb}}$.}{1.5}
+From the work--energy theorem:
+
+\[A_\text{bc}=K_\text{c}=\cfrac{Mu^2_x}{2}{.}\]Thus:
+
+\ans{\[A_\text{bc}=\cfrac{4\mu^2m^2gh}{M}=16~\text{J}{.}\]}
+
+From the work--energy theorem for the ball:
+
+\[A_\text{cb}=K_\text{b}-K_{\text{b}(0)}=\cfrac{I\omega^2}{2}+\cfrac{m^2v^2_x}{2}-\cfrac{I\omega^2_{min}}{2}{.}\]The last relation can also be obtained from the total work of the internal forces:
+
+\[A_\text{bc}+A_\text{cb}=-\Delta{E}_1=\cfrac{I\omega^2}{2}+\cfrac{mv^2_x}{2}+\cfrac{Mu^2_x}{2}-\cfrac{I\omega^2_{min}}{2}{.}\]Thus:
+
+\ans{\[A_\text{cb}=-4\mu^2mgh\left(\cfrac{7}{2}+\cfrac{2m}{M}\right)=-172~\text{J}{.}\]}
+
+\qbox{A5}{What translational kinetic energy, $K_\text{b}$ and $K_\text{c}$, did each of the bodies acquire during the collision?}{1.0}
+Since the cart does not rotate, its kinetic energy is equal to the energy of translational motion, therefore:
+
+\ans{\[K_\text{c}=\cfrac{4\mu^2m^2gh}{M}=16~\text{J}{.}\]}
+
+During the collision the kinetic energy of translational motion of the ball changes by:
+
+\[K_\text{b}=\cfrac{mv^2_x}{2}{,}\]whence:
+
+\ans{\[K_\text{b}=4\mu^2mgh=40~\text{J}{.}\]}
+
+\end{document}

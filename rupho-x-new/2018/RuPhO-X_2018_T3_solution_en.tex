@@ -1,0 +1,255 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Bubble Oscillations}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{A1}{Find the restoring pressure force acting on a small area $dS$ of the surface of the bubble when its radius changes adiabatically from $R$ to $R+x$, ($x\ll{R}$).}{0.7}
+Since the process for the gas in the bubble is adiabatic, and the change of the radius is small, the Poisson equation holds:
+
+\[pV^\gamma=p_0V^{\gamma}_0=const\quad \gamma=\cfrac{C_p}{C_V}=\cfrac{7}{5}\]Since $V=4\pi(R+x)^3/3$, the Poisson equation can be rewritten in the following form:
+
+\[p(R+x)^{3\gamma}=p_0R^{3\gamma}=const\Rightarrow dpR^{3\gamma}+3\gamma pR^{3\gamma-1}x=0\Rightarrow dp=-\cfrac{3\gamma p_0x}{R}\]For the restoring force we obtain:
+
+\[dF=(p_0-p)dS\approx -dpdS\]or finally:
+
+\ans{\[dF=\cfrac{3\gamma p_0xdS}{R}=\cfrac{21p_0xdS}{5R}\]}
+
+\qbox{A2}{Find the energy needed to change $x$ from $0$ to some small value $x_0$.}{1.0}
+\textbf{First solution: }To change $x$ from $0$ to $x_0$, work $\delta{A}$ must be done on an element of the surface of the bubble, equal to:
+
+\[\delta{A}=\int\limits_{0}^{x_0}dFdx=\cfrac{3\gamma p_0dS}{R}\int\limits_{0}^{x_0}xdx=\cfrac{3\gamma p_0x^2_0dS}{2R}\]
+
+The total area $S$ of the bubble is $4\pi{R}^2$, therefore:
+
+\[A=6\pi\gamma p_0Rx^2\]
+
+Since the work done $A$ is equal to the required energy, we obtain:
+
+\ans{\[W=6\pi\gamma p_0Rx^2=\cfrac{42\pi p_0Rx^2}{5}\]}
+
+\textbf{Second solution: }The change of the internal energy of the bubble consists of the required energy $W$ and the work done by the pressure force of the water:
+
+\[\Delta{U}=W+p_0(V_0-V)\Rightarrow W=p_0(V-V_0)+\Delta{U}\]
+
+Let us find the internal energy $U$ of the gas in the bubble as a function of its volume:
+
+\[U=\cfrac{pV}{\gamma-1}=\cfrac{p_0V_0}{\gamma-1}\left(\cfrac{V}{V_0}\right)^{1-\gamma}\]
+
+Thus:
+
+\[W=\cfrac{4\pi{R}^3p_0}{3}\left((1+\alpha)^3-1+\cfrac{(1+\alpha)^{3(1-\gamma)}-1}{\gamma-1}\right)\]
+
+where $\alpha=x/R$.
+
+Let us expand the functions $(1+\alpha)^3$ and $(1+\alpha)^{3(1-\gamma)}$ in a Taylor series up to $\alpha^2$:
+
+\[(1+\alpha)^3=1+3\alpha+3\alpha^3+\alpha^3\approx 1+3\alpha+3\alpha^2\]
+
+\[(1+\alpha)^{3(1-\gamma)}\approx 1+\left(\cfrac{d(1+\alpha)^{3(1-\gamma)}}{d\alpha}\right)_0\alpha+\left(\cfrac{d^2(1+\alpha)^{3(1-\gamma)}}{d\alpha^2}\right)_0\cfrac{\alpha^2}{2}\]
+
+Calculating the derivatives:
+
+\[(1+\alpha)^{3(1-\gamma)}\approx 1+3(1-\gamma)\alpha+\cfrac{3(1-\gamma)(2-3\gamma)\alpha^2}{2}\]
+
+Thus:
+
+\[W\approx \cfrac{4\pi{R}^3p_0}{3}\left(1+3\alpha+3\alpha^2-1+\cfrac{1+3(1-\gamma)\alpha+\cfrac{3(1-\gamma)(2-3\gamma)\alpha^2}{2}-1}{\gamma-1}\right)=6\pi\gamma p_0R^3\alpha^2\]
+
+Substituting $\alpha$, we obtain:
+
+\ans{\[W=6\pi\gamma p_0Rx^2=\cfrac{42\pi p_0Rx^2}{5}\]}
+
+\qbox{A3}{The radial velocity of the water at the surface of the bubble is $dx/dt$. Taking into account that water is incompressible, find the radial velocity of the water at a distance $r$ ($r>R$) from the centre of the bubble.}{1.0}
+Since water is incompressible, its mass in the gap between concentric spheres of radii $R$ and $r{>}R$ must remain constant. Then the volumes of water flowing into and out of this region per unit time must be equal:
+
+\[4\pi{R}^2\cfrac{dx}{dt}=4\pi{r}^2v(r)\]whence:
+
+\ans{\[v(r)=\cfrac{R^2}{r^2}\cfrac{dx}{dt}\]}
+
+\qbox{A4}{Find the total kinetic energy of the water.}{1.0}
+The kinetic energy of the water located in the gap between spheres of radii $r$ and $r+dr$ is:
+
+\[dE_k=\cfrac{dmv^2(r)}{2}=\cfrac{4\pi\rho{r}^2dr\cdot v^2(r)}{2}=2\pi\rho{R}^4\left(\cfrac{dx}{dt}\right)^2\cfrac{dr}{r^2}\]The total kinetic energy of the water is given by the expression:
+
+\[E_k=2\pi\rho{R}^4\left(\cfrac{dx}{dt}\right)^2\int\limits_{R}^{\infty}\cfrac{dr}{r^2}\]Calculating the integral, we obtain:
+
+\ans{\[E_k=2\pi\rho R^3\left(\cfrac{dx}{dt}\right)^2\]}
+
+\qbox{A5}{If the mass of the air is neglected, the kinetic energy found in the previous question is the kinetic energy of the oscillating bubble. Find the frequency of oscillations.}{0.5}
+For the kinetic and potential energies of the system we have:
+
+\[W_p=Ax^2=6\pi\gamma p_0Rx^2 \qquad E_k=B\dot{x}^2=2\pi\rho R^3\dot{x}^2\]whence:
+
+\[A=6\pi\gamma p_0R\qquad B=2\pi\rho R^3\]For the angular frequency of oscillations we find:
+
+\ans{\[\omega=\sqrt{\cfrac{3\gamma p_0}{\rho R^2}}=\sqrt{\cfrac{21p_0}{5\rho R^2}}\]}
+
+\qbox{B1}{Find the contribution of surface tension to the energy needed to create a bubble of radius $R$ in water.}{0.2}
+\ans{\[W_\sigma=4\pi{R}^2\sigma\]}
+
+\qbox{B2}{Find the frequency of oscillations of the bubble, taking into account the effect of the surface tension of water. Consider the pressure outside the bubble to be equal to $p_0$.}{1.6}
+Let us denote by $p_1$ the pressure inside the bubble in the equilibrium state and determine it from the Laplace formula:
+
+\[p_1=p_0+p_\text{L}=p_0+\cfrac{2\sigma}{R}\]Let us write down the Poisson equation for the air inside the bubble:
+
+\[p(R+x)^{3\gamma}=p_1R^{3\gamma}\]Further, one can again proceed in two ways.
+
+\textbf{First solution: }Let us differentiate the Poisson equation:
+
+\[dpR^{3\gamma}+3\gamma p_1R^{3\gamma-1}x=0\Rightarrow dp=-\cfrac{3\gamma p_1x}{R}=-\cfrac{3\gamma x}{R}\left(p_0+\cfrac{2\sigma}{R}\right)\]
+
+The change of the Laplace pressure is then:
+
+\[dp_\text{L}=-\cfrac{2\sigma x}{R^2}\]
+
+Then for the restoring force acting on a small area element $dS$ of the surface of the bubble we have:
+
+\[dF=(p_0+p_\text{L}-p)dS=(-dp+dp_\text{L})dS=\left(\cfrac{3\gamma p_0}{R}+\cfrac{2\sigma(3\gamma-1)}{R^2}\right)xdS\]
+
+Similarly to question $\mathrm{A2}$:
+
+\[dW=\left(\cfrac{3\gamma p_0}{R}+\cfrac{2\sigma(3\gamma-1)}{R^2}\right)dS\int\limits_{0}^{x_0}xdx=\left(\cfrac{3\gamma p_0}{R}+\cfrac{2\sigma(3\gamma-1)}{R^2}\right)\cfrac{x^2_0dS}{2}\]
+
+whence:
+
+\[W=2\pi{R}^2\left(\cfrac{3\gamma p_0}{R}+\cfrac{2\sigma(3\gamma-1)}{R^2}\right)x^2_0\]
+
+The expression for the kinetic energy remains the same as in part $A$:
+
+\[E_k=2\pi\rho{R}^3\dot{x}^2\]
+
+Thus:
+
+\ans{\[\omega=\sqrt{\cfrac{3\gamma p_0}{\rho{R}^2}+\cfrac{2\sigma(3\gamma-1)}{\rho{R}^3}}=\sqrt{\cfrac{21p_0}{5\rho R^2}+\cfrac{32\sigma}{5\rho{R}^3}}\]}
+
+\textbf{Second solution: }Similarly to question $\mathrm{A2}$:
+
+\[W-p_0(V-V_0)=\Delta{U}+\Delta{W}_\sigma\Rightarrow W=p_0(V-V_0)+\Delta{U}+\Delta{W}_\sigma\]
+
+whence:
+
+\[W=\cfrac{4\pi p_0R^3}{3}\left((1+\alpha)^3-1+\left(1+\cfrac{2\sigma}{p_0R}\right)\cfrac{(1+\alpha)^{3(1-\gamma)}-1}{\gamma-1}\right)+4\pi R^2\sigma((1+\alpha)^2-1)\]
+
+Using the expansions obtained in question $\mathrm{A2}$:
+
+\[W\approx \cfrac{4\pi p_0{R}^3}{3}\left(3\alpha+3\alpha^2+\left(1+\cfrac{2\sigma}{p_0R}\right)\left(-3\alpha+\cfrac{3(3\gamma-2)\alpha^2}{2}\right)\right)+4\pi{R}^2\sigma(2\alpha+\alpha^2)\]
+
+After transformation we have:
+
+\[W\approx 6\pi\gamma p_0R^3\alpha^2+4\pi(3\gamma-2)R^2\sigma\alpha^2=\left(6\pi\gamma p_0R+4\pi(3\gamma-2)\sigma\right)x^2\]
+
+The expression for the kinetic energy remains the same as in part $A$:
+
+\[E_k=2\pi\rho{R}^3\dot{x}^2\]
+
+Thus:
+
+\ans{\[\omega=\sqrt{\cfrac{3\gamma p_0}{\rho{R}^2}+\cfrac{2\sigma(3\gamma-1)}{\rho{R}^3}}=\sqrt{\cfrac{21p_0}{5\rho R^2}+\cfrac{32\sigma}{5\rho{R}^3}}\]}
+
+\end{document}

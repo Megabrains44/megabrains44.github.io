@@ -1,0 +1,179 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Electric Arc}
+\end{center}
+\vspace{13.4pt}
+
+Electric discharge has struck the imagination of mankind since ancient times; the most impressive were lightning bolts. Many kinds of electric discharges are studied at the micro- or macro-level. In this problem we will consider the electric arc discharge. An electric arc is an autonomous (self-sustaining) discharge in a gas, characterised by:
+\begin{enumerate}
+\item a very high current density;
+\item a low voltage drop across the arc;
+\item a dependence of the cross-sectional area of the arc on the current;
+\item a nonlinear current--voltage characteristic of the arc
+\end{enumerate}
+
+The discharge is a quasi-neutral plasma ``cord'' of radius $R$, in which charged particles produced by ionisation of the gas (mainly electrons) move. High pressures associated with the magnetic field created by the currents in the cord limit its radius. Also, high temperatures of the order of $10000~\text{K}$ are reached in the cord. The graph shows an approximate dependence of the potential on the coordinate along the cord. Complicated edge effects lead to near-electrode voltage drops, which build up over very small distances
+
+\phimg[375pt]{figs/f1.png}
+
+\parthead{Part A}
+
+First we will consider the simplest model that allows us to explain the nonlinearity of the current--voltage characteristic of the arc. Let the current density $j$ be constant over the cross-section of the cord; the temperature $T$ and the concentration $n$ of electrons on the axis of the cord do not depend on the applied voltage. We take the edge effects into account by subtracting some constant quantity $U_0$ from the total applied voltage. The length of the cord is $d$.
+
+\qbox{A1}{Write down the conditions of mechanical equilibrium for the plasma cord and find the dependence of the pressure on the radial coordinate $p(r)$.}{1.0}
+
+\qbox{A2}{Assuming that the pressure at the boundary of the cord is negligibly small, obtain the dependence of the radius of the cord on the voltage, using the relation $j=\lambda E$, where $E$ is the electric field strength and $\lambda$ is the conductivity of the medium (consider it constant). The relation above is Ohm's law written in differential form}{0.5}
+
+In 1902 Hertha Ayrton proposed the following equation for the current--voltage characteristic of the arc: $U=a+b/I$, where $U$ is the potential difference between the electrodes, $I$ is the current, and $a$ and $b$ are positive coefficients that are functions of the length of the arc.
+
+\qbox{A3}{Show that a dependence of similar form follows from the results of questions A1 and A2. Find the values of $a$ and $b$ in terms of the given parameters of the arc and physical constants.}{0.5}
+
+\parthead{Part B}
+
+Now let us consider the behaviour of the arc discharge as an element of an electric circuit. An arc arises between two electrodes when they are brought close together and the gas in the space between them is ionised. If the electrodes are connected, the arc disappears. If the electrodes are separated again, the arc appears again. The arc disappears when the distance between the electrodes exceeds a certain
+
+critical value. However, it should be noted that if one simply increases the voltage between the contacts continuously (the distance between which is less than the critical one), an arc discharge may arise, but, generally speaking, it may be unstable and disappear at small fluctuations of the current in the circuit.
+
+In this part of the problem the length of the arc gap is kept constant. In what follows assume that the arc gap is connected to a generator with emf $\mathcal{E}$ and internal resistance $r$.
+
+The discharge mode can be stabilised by means of a resistor of resistance $R$. It can be connected either in series or in parallel with the arc gap.
+
+\phimg[375pt]{figs/f2.png}
+
+\qbox{B1}{Plot the current--voltage characteristics for the whole circuit (except the source) for each of the cases. Mark on the graph the points at which a discharge can arise.}{1.0}
+
+In the case of parallel connection, owing to the ambiguity of the current--voltage characteristic, it is difficult to analyse the stability of the discharge. Therefore in what follows we will consider the series connection.
+
+\qbox{B2}{Using circuits, graphs and formulas, analyse the possibilities of obtaining a stable discharge. Indicate all the points where a stable and an unstable discharge are obtained.}{2.0}
+
+\qbox{B3}{Find the values of the current in the discharge (the so-called operating points) in terms of $\mathcal{E}$, $R$, $r$, $a$, $b$.}{0.5}
+
+\qbox{B4}{Find the condition for stability of the discharge current. Express the answer in terms of $R$, $r$ and $b$.}{1.5}
+
+\qbox{B5}{Find the maximum value of the resistance $R$ for which a steady discharge can be obtained for a given source $\left(\mathcal{E}{,}r\right)$.}{0.5}
+
+\qbox{B6}{Draw on one graph the dependence of the released power on the current $P=f(I)$ for each element of the circuit and for the circuit as a whole. Mark on the graph the points at which the arc can burn.}{1.0}
+
+\parthead{Part C}
+
+Now let us study the dependence of the current--voltage characteristic on the length of the arc gap. It should be noted that the model used in Part \textbf{A} does not take into account many factors, and in experiment we may have deviations from the predicted dependences; therefore we turn to experimental data.
+
+The graphs show the dependence of the voltage $U$ across the arc on the current $I$ for various values of the arc length $d$.
+
+\phimg[375pt]{figs/f3.png}
+
+\qbox{C1}{Determine the form of the dependence of the coefficients $a$ and $b$ on the length of the arc and the numerical values of the characteristic parameters.}{1.0}
+
+\qbox{C2}{The following experiment is carried out with the arc studied in question C1. After a stable discharge has been obtained, the length of the arc gap begins to increase, while the emf in the circuit is changed so as to keep the current through the arc constant and equal to $I=5~\text{A}$. The total ohmic resistance of the circuit (without the arc) is $R=2~\Omega$. Determine:
+
+\begin{enumerate}
+\item at what length of the arc the discharge becomes non-steady;~
+\item what the emf of the source will be at that moment.
+\end{enumerate}}{0.5}
+
+\end{document}

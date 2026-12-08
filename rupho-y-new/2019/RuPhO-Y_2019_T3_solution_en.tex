@@ -1,0 +1,230 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Magnetic Separation}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Magnetic susceptibility of materials}
+\qbox{A1}{Find the mean value $\langle p_z\rangle$ of the component along the $z$ axis of the magnetic moment of an atom $X$ located in a magnetic field $\vec{B}$ at temperature $T$, as a function of the parameter $\alpha=\frac{g_j\mu_BB}{kT}$.}{1.1}
+The energy of a magnetic dipole $\vec{p}$ in a magnetic field $\vec{B}$ is $-\vec{p} \cdot \vec{B}$, therefore $U_B = -p_z B$.
+
+The probability that $m$ of a particular atom takes some value must be equal to 1, therefore
+
+\[ \sum_{m=-j}^{j} A e^{\frac{g_j\mu_BB}{kT}m}=A \sum_{m=-j}^{j} e^{\alpha m} = A e^{-\alpha j} \frac{e^{(2j+1)\alpha} - 1}{e^{\alpha} - 1} = A\frac{\sinh \left(j+\frac{1}{2}\right)\alpha}{\sinh \frac{\alpha}{2}} = 1.\]Let us find the mean value $\langle p_z \rangle$ by definition:
+
+\[ \langle p_z \rangle = \sum p_z W(p_z) =  A g_j \mu_B \sum_{m=-j}^{j} m e^{\alpha m}. \]The sum $\sum\limits_{m=-j}^{j} m e^{\alpha m}$ can be found as
+
+\[\sum\limits_{m=-j}^{j} m e^{\alpha m} = \frac{d}{d\alpha} \left( \sum\limits_{m=-j}^{j} e^{\alpha m} \right) = \frac{\left( j + \frac{1}{2} \right) \cosh \left[ \left( j + \frac{1}{2} \right)  \alpha \right] \sinh \frac{\alpha}{2} - \frac{1}{2} \cos \frac{\alpha}{2} \sinh \left[ \left( j + \frac{1}{2} \right)\alpha \right]}{\sinh^2 \frac{\alpha}{2}}.\]
+
+In total,
+
+\[  \langle p_z \rangle = g_j \mu_B \left( \left(j+\frac{1}{2} \right) \coth \left[ \left(j + \frac{1} {2} \right) \alpha \right] - \frac{1}{2} \coth \frac{\alpha}{2}\right) \]
+
+\ans{\[  \langle p_z \rangle = g_j \mu_B \left( \left(j+\frac{1}{2} \right) \coth \left[ \left(j + \frac{1} {2} \right) \alpha \right] - \frac{1}{2} \coth \frac{\alpha}{2}\right) \]}
+
+\qbox{A2}{Give the expression for $\langle p_z\rangle$ in the limiting case $\alpha\to{0}$ (that is, for the cases when the magnetic energy is much smaller than the thermal energy). Also consider the case $\alpha\to{\infty}$. Give a schematic graph of the dependence of $\langle p_z\rangle$ on the parameter $\alpha$.}{1.1}
+For $\alpha \to 0$ we use the formula $\coth x \simeq 1/x+x/3$ and obtain
+
+\[\left(j+\frac{1}{2} \right) \coth \left[ \left(j + \frac{1} {2} \right) \alpha \right] - \frac{1}{2} \coth \frac{\alpha}{2} \simeq \frac{\alpha}{3}j(j+1)\]that is, for $\alpha \to 0$
+
+\[\langle p_z \rangle \simeq \frac{j(j+1)}{3} \alpha g_j \mu_B. \]
+
+For $\alpha \to \infty$ we use the formula $\coth x \simeq 1 + e^{-2x}$ and obtain (for $j \neq 0$)
+
+\[\left(j+\frac{1}{2} \right) \coth \left[ \left(j + \frac{1} {2} \right) \alpha \right] - \frac{1}{2} \coth \frac{\alpha}{2} \simeq j - \frac{1}{2} e^{-\alpha}\]that is, for $\alpha \to \infty$
+
+\[\langle p_z \rangle \simeq g_j \mu_B \left( j - \frac{1}{2} e^{-\alpha} \right). \]
+
+\phimg[300pt]{sfigs/img1.png}
+
+\ans{\[\langle p_z \rangle \simeq \begin{cases} \frac{j(j+1)}{3} \alpha g_j \mu_B, \quad &\alpha \to 0\\ jg_j \mu_B, \quad &\alpha \to \infty \end{cases} \]}
+
+\qbox{A3}{Calculate the magnetic susceptibility $\chi$. Express the answer in terms of the concentration of atoms $n$, the temperature $T$, the Land\'e factor $g_j$, the parameter $j$, and fundamental constants.}{0.9}
+By definition, $M$ is the magnetization per unit volume, that is, $M = n \langle p_z \rangle$. Thus
+
+\[ \chi \simeq \frac{j(j+1)}{3} \frac{n \mu_0 g_j^2 \mu^2_B}{kT} \]
+
+\ans{\[ \chi \simeq \frac{j(j+1)}{3} \frac{n \mu_0 g_j^2 \mu^2_B}{kT} \]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. The magnetic separator}
+\qbox{B1}{Using the data in the table, determine the numerical values of the parameters $B_0$ and $a$ from equation (1). Write down the formulae by which you determined them.}{0.8}
+The dependence of $\ln (B/\text{T})$ on $r$ must be linear:
+
+\[ \ln \frac{B}{\text{T}} = \ln \frac{B_0}{\text{T}} - \frac{r}{a}.\]Recalculating the points and finding the coefficients by the least-squares method leads to the following results:
+
+\[ B_0 = 1.0~\text{T}, \quad a=2.25~\text{mm}\]
+
+\qbox{B2}{What is the energy of a particle in the field $\vec{B}$? Express the answer in terms of the magnetic induction $B$, the magnetic susceptibility of the material of the particle $\chi_1$ and its volume $V$.}{0.8}
+The magnetic moment of the particle:
+
+\[P = VM = V \frac{\chi_1 B}{\mu_0}.\]The change in the energy of the particle when the external field increases:
+
+\[ dE = -V \frac{\chi_1}{\mu_0} B dB,\]therefore
+
+\[E = -\frac{V \chi_1 B^2}{2\mu_0}\]
+
+\ans{\[E = -\frac{V \chi_1 B^2}{2\mu_0}\]}
+
+\qbox{B3}{Find an expression for the position $x$ of the tray at which it collects the mineral particles. Find the numerical value of $x$.}{1.1}
+Let us find the force $F$ with which the particle interacts with the roller:
+
+\[ F = -\frac{dE}{dr} = -\frac{dE}{dB} \frac{dB}{dr} \bigg|_{r=R_0} = -V \frac{\chi_1 B_0^2}{\mu_0 a} e^{-2R_0/a},\]where the minus sign indicates attraction.
+
+At the moment of separation the normal reaction force is zero, therefore the separation condition is:
+
+\[ F = mg \cos \alpha + m \omega^2\frac{D}{2}.\]
+
+\phimg[220pt]{sfigs/img2.png}
+
+Then the angle $\alpha$ corresponding to separation:
+
+\[ \cos \alpha = \frac{\chi_1B_0^2}{\mu_0 a \rho_1 g} e^{-2R_0/a} -  \frac{\omega^2D}{2g}  > 1, \tag{1}\]hence separation occurs at $\alpha=0$.
+
+We will neglect $D$ compared with $d$. Then, for any $\alpha$, on the scale of $d$ the particle flies out of a single point at an angle $\alpha$ to the horizontal at the moment of separation. Let us find the time of flight $t$:
+
+\[ d = \frac{\omega D}{2} \sin \alpha t + \frac{gt^2}{2} \quad \Rightarrow \quad t = -\frac{\omega D}{2g} \sin \alpha + \sqrt{\frac{\omega^2 D^2}{4g^2} \sin^2 \alpha + \frac{2d}{g}} \tag{2}\]We use the fact that $(\omega D / g)^2 \ll d/g$: $t=\sqrt{2d/g}$. Then, taking into account $\alpha = 0$,
+
+\[ x = \frac{D}{2} \sin \alpha - \frac{\omega D}{2} \cos \alpha \sqrt{\frac{2d}{g}} =-\frac{\omega D}{2} \sqrt{\frac{2d}{g}}\]
+
+\ans{\[x =-\frac{\omega D}{2} \sqrt{\frac{2d}{g}}=-22.7~\text{cm}\]}
+
+\qbox{B4}{Find an expression and the numerical value for the width $\Delta_0$ of the beam of particles in the direction of the $x$ axis near the tray.}{1.1}
+For particles of different sizes, $\cos \alpha$ and the effective diameter $D$ may differ. For the specified range of sizes all the particles separate at the lowest point, while $D$ varies in the range $[D+1.8R_0,D+2.2R_0]$. The size of the particles themselves also contributes to the width of the beam
+
+\[\Delta_0 = \left|\frac{dx}{dD}\right| \cdot 0.4R_0 + 2R_0 = 2.1~\text{mm}\]
+
+\ans{\[\Delta_0 = \left|\frac{dx}{dD}\right| \cdot 0.4R_0 + 2R_0 = 2.1~\text{mm}\]}
+
+\qbox{B5}{Find an expression for the angular velocity $\omega$ of the magnetic roller at which the particles of the two types can be obtained separately. Find the numerical value of $\omega$. Consider the width $\Delta$ of both trays to be known.}{1.1}
+According to equation (1), the maximum value of $\cos \alpha$, that is, the minimum angle $\alpha_\text{min}$ at which separation occurs, is given by the expression
+
+\[ \cos \alpha_\text{min}= \frac{\chi B_0^2}{\mu_0 a \rho g} e^{-2R_0/a} \quad \Rightarrow \quad \cos \alpha_\text{min,1}=2.44, \quad \cos \alpha_\text{min,2}=0.29,\]thus particles of the 1st type can separate anywhere on the disc, while particles of the 2nd type separate at $\alpha \geq \alpha_\text{min,2}=\arccos 0.29$.
+
+We obtain the lower bound on the angular velocity in the case when particles of the first type separate at the very bottom, while particles of the second type separate at some $\alpha_2$.
+
+We obtain the upper bound on the angular velocity in the case when particles of the first type separate at some $\alpha_1$, while particles of the second type separate slightly lower.
+
+We set the distance $\Delta x$ between the particles of the two types equal to $\Delta$, taking this as the separation criterion.
+
+For the first case, let us find the angle $\alpha_1$ at which particles of the 2nd type must separate (particles of the 1st type separate at $\alpha=0$):
+
+\[ \left( \frac{D}{2} \sin \alpha - \frac{\omega D}{2} \cos \alpha \sqrt{\frac{2d}{g}} \right) - \left(-\frac{\omega D}{2}  \sqrt{\frac{2d}{g}}\right)  = \Delta \]for the analysis it is more convenient to express $\omega$ from equation (1) and substitute it:
+
+\[ \sin \alpha + \left(1 - \cos \alpha \right) \sqrt{\frac{d}{D}} \sqrt{ \frac{\chi_2 B_0^2}{\mu_0 a \rho_2 g}e^{-2R_0/a}-\cos \alpha} = 1.\]This equation has no solutions, therefore the lower bound is realized in the case when $\alpha_2=\pi/2$:
+
+\[\frac{D}{2} + \frac{\omega D}{2} \sqrt{\frac{2d}{g}}=\Delta, \quad \omega_\text{min} = \left( \frac{2 \Delta}{D} - 1 \right) \sqrt{\frac{g}{2d}}=2\pi \cdot 190 ~ \text{min}^{-1}\]For the second case
+
+\[ \frac{D}{2} - \left( \frac{D}{2} \sin \alpha - \frac{\omega D}{2} \cos \alpha \sqrt{\frac{2d}{g}} \right)   = \Delta.\]Let us also express $\omega$ in terms of $\alpha$ using equation (1), which describes separation:
+
+\[ \sin \alpha - \cos \alpha \sqrt{\frac{d}{D}} \sqrt{ \frac{\chi_2 B_0^2}{\mu_0 a \rho_2 g}e^{-2R_0/a}-\cos \alpha} = 1 - \frac{2\Delta}{D}.\]This equation also has no solutions, so we must stop working in the approximation $(\omega D/g)^2 \ll d/g$, that is, replace $\sqrt{2d/g}$ by $\frac{\omega D}{2g} \sin \alpha + \sqrt{\frac{\omega^2 D^2}{4g^2} \sin^2 \alpha + \frac{2d}{g}}$ according to (2). Then the numerical solution gives $\alpha_1=0.629$ and $\omega_\text{max}=2\pi \cdot 270~\text{min}^{-1}$.
+
+\ans{\[ \omega_\text{min} = \left( \frac{2 \Delta}{D} - 1 \right) \sqrt{\frac{g}{2d}}=2\pi \cdot 190 ~ \text{min}^{-1}\]\[\omega_\text{max}=2\pi \cdot 270~\text{min}^{-1}\]}
+
+\end{document}

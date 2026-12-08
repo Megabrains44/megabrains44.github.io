@@ -1,0 +1,240 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Super-Resolution Microscopy}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. The Abbe limit (1 point)}
+\qbox{A1}{Express the resolution limit~$\Delta_0=AB$ in terms of $\lambda$ (the wavelength of light in vacuum), $D$, $n$, $n'$ and~$\sin{u}$ (the angle $u$ is marked in Fig.~2). In the derivation use the paraxial approximation.}{0.7}
+Because the wavelength is shortened in the substance,
+
+\[D = 1.22 \sin \phi \frac{\lambda}{n'},\]while considering the refraction of a ray passing through the centre of the lens gives the equation
+
+\[\frac{AB}{x}=\frac{A'B'}{x'}n'.\]As a result,
+
+\[\Delta_0 = AB = \frac{xn'}{x'n}A'B' = 1.22 \frac{\lambda x}{nD} = \frac{0.61 \lambda}{n \sin u}\]
+
+\ans{\[\Delta_0 = \frac{0.61 \lambda}{n \sin u}\]}
+
+\qbox{A2}{Initially the system is in vacuum,~$n=n'=1$. The experimenter can fill the space to the left or to the right of the lens (Fig.~2) with oil. Where should the oil be added to improve the resolution?}{0.3}
+The resolution limit is affected by $n$ on the sample side, so the correct answer is a)
+
+\ans{a) on the sample side}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. The concept of fluorescence}
+\qbox{B1}{Let radiation of intensity $I_1$ and wavelength $\lambda_1$ begin to fall on an ensemble of~$N_0\gg{1}$, initially in the state~$S$. How many molecules $N^*$ on average will be in the state $S^*$ when the system reaches dynamic equilibrium?}{0.5}
+Let us equate the transition probabilities:
+
+\[ (N_0 - N^*) \sigma_1 I_1 = \frac{N^*}{\tau_{fl}},\]then
+
+\[N^* = N_0 \frac{\sigma_1 I_1}{\frac{1}{\tau_{fl}} + \sigma_1 I_1}\]
+
+\ans{\[N^* = N_0 \frac{\sigma_1 I_1}{\frac{1}{\tau_{fl}} + \sigma_1 I_1}\]}
+
+\qbox{B2}{Plot the graph of the dependence~$N^*(I_1)$ obtained in question \textbf{B1}, and obtain an approximation for small~$I_1$.}{0.5}
+In the approximation of small $I_1$
+
+\[N^* \simeq N_0 \tau_{fl} \sigma I_1\]
+
+\ans{\phimg[300pt]{sfigs/img1.png}}
+
+\qbox{B3}{For what radius of the plate~$r_0$ is the intensity minimum of $\lambda_3$ on the sample equal to zero?}{0.5}
+If diffraction at the edges of the lens is neglected, the waves after it converge in phase at the focal point; therefore, if the area of the plate $\pi r_0^2$ is half of the area of the lens $\pi D^2/4$, then the amplitudes of the waves whose phases differ by $\pi$ coincide, and the intensity at the focus turns out to be zero.
+
+\ans{\[r_0 = \frac{D}{2\sqrt{2}}\]}
+
+\qbox{B4}{Transform the formula above using the approximation~$y\ll{\Delta_0}$.}{0.5}
+\ans{\[ I_3(y) \simeq I_{3,\text{max}} \cdot \frac{\pi^2 y^2}{4\Delta_0^2}\]}
+
+\qbox{B5}{Let the sample be illuminated simultaneously by two lasers, $I_1$ (intensity distribution $(1)$) and $I_3$ (intensity distribution from question \textbf{B4}). The fraction $N^*/N_0$ of molecules in the state $S^*$ can be written as \[\dfrac{N^*}{N_0}=A\exp\left(-\dfrac{y^2}{\Delta^2_\text{cwSTED}}\right)\] In practice the power $I_{3,\text{max}}$ is large, and $\sigma_3I_{3,\text{max}}\gg{\sigma_1I_1(0)}$. Find the parameters $A$ and $\Delta_\text{cwSTED}$.~
+
+~
+
+\textbf{Note:} Use the approximation $\dfrac{1}{1+x}\approx{1-x}\approx{e^{-x}}$, $x\ll{1}$.}{1.0}
+Equilibrium condition:
+
+\[ \sigma_1I_1 N^* = (N_0 - N^*) (\sigma_3 I_3 + \tau_{fl}^{-1}). \]Substituting the form of the dependence on $y$ leads to the result:
+
+\[ N^* = N_0 \frac{\sigma_1 I_1(0) e^{-y^2/\Delta_0^2}}{\sigma_1 I_1(0) e^{-y^2/\Delta_0^2} + \sigma_3 I_{3,\text{max}}\frac{1}{2} \left(1 - \cos \frac{\pi y}{\Delta_0} \right) + \tau_{fl}^{-1}} \simeq N_0 \tau_{fl} \sigma_1 I_1(0)  e^{-\frac{y^2}{\Delta_0^2} \left( 1+ \frac{\pi^2}{4} \tau_{fl} \sigma_3 I_{3,\text{max}} \right)}\]
+
+\ans{\[ A= \tau_{fl} \sigma_1 I_1(0) \]\[\Delta_\text{cwSTED} = \frac{\Delta_0}{\sqrt{1+ \frac{\pi^2}{4} \tau_{fl} \sigma_3 I_{3,\text{max}}}}\]}
+
+\qbox{B6}{On one graph, sketch the qualitative dependences~$I_1(y)$, $I_3(y)$ and~$N^*(y)/N_0$.}{0.5}
+\phimg[300pt]{sfigs/img2.png}
+
+\qbox{B7}{Determine at what~$I_{3,\text{max}}$ a tenfold gain in resolution is achieved, i.e. $\Delta_\text{cwSTED}=\Delta_0/10$.}{0.5}
+\ans{\[I_{3,\text{max}}=\frac{396}{\pi^2 \tau_{fl} \sigma_3 }\]}
+
+\qbox{B8}{Now let the sample be illuminated for a time~$\tau_1\ll{\tau_{fl}}$ by the laser $I_1$ (intensity distribution $(1)$), and after that for a time $\tau_3$ by the laser $I_3$ (intensity distribution from question \textbf{B4}). The fraction~$N^*/N_0$ of molecules in the state $S^*$ can be written as \[\dfrac{N^*}{N_0}=A\exp\left(-\dfrac{y^2}{\Delta^2_\text{pgtSTED}}\right)\] In practice the power $I_{3,\text{max}}$ is large, and~$\sigma_3I_{3,\text{max}}\gg{\sigma_1I_1(0)}$. Find the parameters $A$ and~$\Delta_\text{pgtSTED}$.}{1.0}
+After the pulse $\lambda_1$ is switched on, the number of molecules in the excited state is $N_1(y)=N_0 \sigma_1 \tau_1 I_1(y)$. After the pulse $\lambda_3$ is switched on, their number decreases to
+
+\[ N^*(y) = N_1(y) e^{-\sigma_3 I_3(y) \tau_3}.\]Substitution leads to the result
+
+\[ N^*(y) = N_0 \sigma_1 \tau_1 I_1(0) e^{-\frac{y^2}{\Delta_0^2}\left[ 1 + \frac{\pi^2 }{4} \sigma_3 \tau_3 I_{3,\text{max}} \right]}\]
+
+\ans{\[A=\tau_1\sigma_1I_1(0)\]\[ \Delta_\text{pgtSTED}=\frac{\Delta_0}{\sqrt{1+\frac{\pi^2}{4} \tau_3 \sigma_3 I_{3,\text{max}}}}\]}
+
+\qbox{B9}{The fraction $N^*/N_0$ of molecules in the state~$S^*$ can be written as \[\dfrac{N^*}{N_0}=A\exp\left(-\dfrac{y^2}{\Delta^2_\text{GSD}}\right).\] Find the parameters $A$ and~$\Delta_\text{GSD}$.}{2.0}
+The time $\tau_{ISC} \gg \tau_{fl}, 1/(\sigma_1 I_1)$, therefore the transition $S^* \to T$ can be regarded as a ``perturbation'' of the equilibrium state of $S$ and $S^*$. At each moment of time, the equilibrium between the number of molecules $N$ in the state $S$ and the number of molecules $N^*$ in the state $S^*$ is given by the relation
+
+\[ \frac{N^*}{\tau_{fl}} = N \sigma_1 I_1' \quad \Rightarrow \quad N^* = (N+N^*) \frac{\tau_{fl}\sigma_1I_1'}{\tau_{fl}\sigma_1I_1' + 1}\]while the total number of molecules in the states $S$ and $S^*$ changes only because of the transition $S^* \to T$, i.e. $\dot{(N+N^*)} = - \frac{N^*}{\tau_{ISC}}$. After illumination by the light $I_1'(y)$ during $\tau_1'$ we have
+
+\[ \begin{split} N^*(y,\tau_1')+ N(y,\tau_1') = N_0 e^{-\frac{\tau_1'}{\tau_{ISC}} \frac{\tau_{fl}\sigma_1I_1'(y)}{\tau_{fl}\sigma_1I_1'(y) + 1}} \simeq N_0 e^{-\frac{\tau_1'}{\tau_{ISC}} \tau_{fl}\sigma_1I_{1,\text{max}}' \frac{\pi^2}{4 \Delta_0^2}y^2} \end{split} \]
+
+During illumination by the light $I_1(y)$ for the time $\tau_1$, exactly the same process will occur, and
+
+\[ \begin{split} N^*(y) &= N_0 \frac{\tau_{fl}\sigma_1I_1(y)}{\tau_{fl}\sigma_1I_1(y) + 1} e^{-\frac{\tau_1'}{\tau_{ISC}} \tau_{fl}\sigma_1I_{1,\text{max}}' \frac{\pi^2}{4 \Delta_0^2}y^2} e^{-\frac{\tau_1}{\tau_{ISC}} \frac{\tau_{fl}\sigma_1I_1(y)}{\tau_{fl}\sigma_1I_1(y) + 1}} \simeq\\&\simeq N_0 \tau_{fl}\sigma_1I_1(0) e^{-\frac{y^2}{\Delta_0^2}} e^{-\frac{\tau_1'}{\tau_{ISC}} \tau_{fl}\sigma_1I_{1,\text{max}}' \frac{\pi^2}{4 \Delta_0^2}y^2} e^{-\frac{\tau_1}{\tau_{ISC}} \tau_{fl}\sigma_1I_1(0)} \end{split} \]
+
+\ans{\[ A=\tau_{fl}\sigma_1I_1(0) e^{-\frac{\tau_1}{\tau_{ISC}} \tau_{fl}\sigma_1I_1(0)} \]
+
+\[\Delta_{GSD} = \frac{\Delta_0}{\sqrt{1+\frac{\pi^2 \tau_1' \tau_{fl}}{4\tau_{ISC}} \sigma_1 I'_{1,\text{max}}}}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Interference $4\pi$ microscopy and improvement of the axial resolution (3 points)}
+\qbox{C1}{Let the intensities of the signals collected by each of the objectives be equal to~$I_0$. Find the intensities of the beams obtained as a result of interference at the detectors $1$, $2$, $3$ and~$4$.}{2.0}
+Let us consider the complex amplitude of the field at different points relative to the amplitude of the field after each of the objectives.
+
+\begin{center}{\small\renewcommand{\arraystretch}{1.6}\begin{tabular}{|c|c|c|}\hline
+~ & Arrives from above & Arrives from below \\ \hline
+Left prism & $e^{ikz+i\varphi_a}$ & $e^{-ikz}$ \\ \hline
+Upper prism & - & $\frac{1}{\sqrt{2}} \left( e^{ikz+i\varphi_a+i\pi/2}  +e^{-ikz} \right)$ \\ \hline
+Lower prism & $\frac{1}{\sqrt{2}} \left( e^{ikz+i\varphi_a}  +e^{-ikz+i\pi/2} \right)$ & - \\ \hline
+Right prism & $\frac{1}{2} \left( e^{ikz+i\varphi_a+i\pi/2}  +e^{-ikz} \right) e^{i\pi/2}e^{i \varphi_b}$ & $\frac{1}{2} \left( e^{ikz+i\varphi_a}  +e^{-ikz+i\pi/2} \right) e^{i\pi/2}$ \\ \hline
+\end{tabular}}\end{center}
+
+\begin{center}{\small\renewcommand{\arraystretch}{1.6}\begin{tabular}{|c|c|c|}\hline
+~ & Leaves upwards & Leaves downwards \\ \hline
+Left prism & $\frac{1}{\sqrt{2}} \left( e^{ikz+i\varphi_a+i\pi/2}  +e^{-ikz} \right)$ & $\frac{1}{\sqrt{2}} \left( e^{ikz+i\varphi_a}  +e^{-ikz+i\pi/2} \right)$ \\ \hline
+Upper prism & $E_2=\frac{1}{2} \left( e^{ikz+i\varphi_a+i\pi/2}  +e^{-ikz} \right)$ & $\frac{1}{2} \left( e^{ikz+i\varphi_a+i\pi/2}  +e^{-ikz} \right) e^{i\pi/2}$ \\ \hline
+Lower prism & $\frac{1}{2} \left( e^{ikz+i\varphi_a}  +e^{-ikz+i\pi/2} \right) e^{i\pi/2}$ & $E_4=\frac{1}{2} \left( e^{ikz+i\varphi_a}  +e^{-ikz+i\pi/2} \right)$ \\ \hline
+Right prism & $E_1$ & $E_3$ \\ \hline
+\end{tabular}}\end{center}
+
+Directly from the table
+
+\[ E_2 = \frac{1}{2} \left( e^{ikz+i\varphi_a+i\pi/2}  +e^{-ikz} \right) = \cos{kz}\]\[I_2/I_0 = |E_2|^2 = \cos^2 kz = \frac{1}{2} \left( 1 + \cos 2kz \right)\]and
+
+\[ E_4 = \frac{1}{2} \left( e^{ikz+i\varphi_a}  +e^{-ikz+i\pi/2} \right) = \sin kz\]\[I_4/I_0 = |E_4|^2 = \sin^2 kz = \frac{1}{2} \left( 1 - \cos 2kz \right).\]Adding, with the phase taken into account, the fields of the waves arriving at the right prism from above and from below, we obtain
+
+\[ E_1 = \frac{1}{2\sqrt{2}} \left( e^{ikz+i\varphi_a+i\pi/2}  +e^{-ikz} \right) e^{i\pi/2}e^{i \varphi_b}e^{i\pi/2} + \frac{1}{2\sqrt{2}} \left( e^{ikz+i\varphi_a}  +e^{-ikz+i\pi/2} \right) e^{i\pi/2}  = \frac{i}{\sqrt{2}} \left(\cos kz + \sin kz\right) \]\[ I_1/I_0=  |E_1|^2 = \frac{1}{2} \left(1 + \sin 2 kz\right) \]and
+
+\[ E_3 = \frac{1}{2\sqrt{2}} \left( e^{ikz+i\varphi_a+i\pi/2}  +e^{-ikz} \right) e^{i\pi/2}e^{i \varphi_b}+ \frac{1}{2\sqrt{2}} \left( e^{ikz+i\varphi_a}  +e^{-ikz+i\pi/2} \right) e^{i\pi/2}e^{i\pi/2}   = \frac{1}{\sqrt{2}} \left(\cos kz-\sin kz \right) \]\[ I_3/I_0=  |E_3|^2 = \frac{1}{2} \left(1 - \sin 2 kz\right) \]
+
+\ans{\[I_1 = \frac{I_0}{2} \left(1 + \sin \frac{4\pi z}{\lambda}\right) \]\[I_2 = \frac{I_0}{2} \left( 1 + \cos \frac{4\pi z}{\lambda} \right)\]\[I_3 = \frac{I_0}{2} \left(1 - \sin \frac{4\pi z}{\lambda} \right) \]\[I_4 = \frac{I_0}{2} \left( 1 - \cos \frac{4\pi z}{\lambda} \right)\]}
+
+\qbox{C2}{Plot the graphs of the dependences found in \textbf{C1}.}{0.5}
+\ans{\phimg[300pt]{sfigs/img3.png}}
+
+\qbox{C3}{Express $z$ in terms of the ratios~$I_1/I_3$ and~$I_2/I_4$, and state for what shift $z\to{z+\Delta{z}}$ these ratios remain unchanged.}{0.5}
+\[\frac{I_1}{I_3} = \frac{1 + \sin \frac{4\pi z}{\lambda}}{1 - \sin \frac{4\pi z}{\lambda}}, \quad \frac{I_2}{I_4} = \frac{1 + \cos \frac{4\pi z}{\lambda}}{1 - \cos \frac{4\pi z}{\lambda}} \]
+
+\ans{For a shift by $\Delta z = \lambda/2$ the ratios remain unchanged.}
+
+\end{document}

@@ -1,0 +1,174 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Ship Waves}
+\end{center}
+\vspace{4pt}
+
+\parthead{Part A. Phase and group velocity}
+
+\noindent Oscillations and waves are one of the most interesting and widespread branches of physics.
+
+Wave processes occur in all areas, in mechanics, in thermodynamics and in electrodynamics, and optics is entirely a science of waves. In this problem we will consider the ship waves familiar to everyone, which have some very interesting and non-obvious features.
+
+However, let us first consider the general properties of waves. The simplest type of waves propagating in a linear medium are plane monochromatic waves, that is, waves with a definite frequency and wavelength. The dependence of their amplitude on time and coordinate (for now we consider the one-dimensional case) is described as follows:
+
+\[A(t{,}x)=A_0\cos\theta=A_0\cos(kx-\omega t+\varphi_0)\]
+
+\qbox{A1}{Find the speed of propagation of a constant phase of a monochromatic wave (the phase velocity).}{1.0}
+
+However, in reality pure monochromatic waves never exist. In fact, waves propagate in wave packets -- superpositions of many waves of close frequencies. Unlike a monochromatic wave, a wave packet is localized in some region of space and propagates not with the phase velocity but with the so-called group velocity. The group velocity is usually interpreted as the velocity of the maximum of the amplitude envelope of a quasi-monochromatic wave packet. As an example, consider a wave packet of two monochromatic waves close in frequency and wave vector:
+
+\[A(t{,}x)=A_0\cos(k_1x-\omega_1t-\varphi_1)+A_0\cos(k_2x-\omega_2t-\varphi_2)\]
+
+\qbox{A2}{Assuming that there is some functional dependence $\omega(k)$, find the group velocity in terms of this function at the point $k\approx{k_1}\approx{k_2}$.}{1.0}
+
+The above-mentioned function $\omega(k)$ is called the dispersion relation for waves of a given type, and it is precisely this function that completely determines their behaviour. That is why the study of any linear waves begins with finding this dependence.
+
+\parthead{Part B. The dispersion relation for waves on water}
+
+\noindent The propagation of waves on water is determined by two physical effects: surface tension and the gravitational field of the Earth. The first effect gives rise to the so-called capillary waves with a small wavelength, which we will not consider. Gravity, on the other hand, leads to the existence of the so-called gravity waves.
+
+So, consider a wave propagating as in the figure. Assume that in the undisturbed region the water is at rest, while in the disturbed region all the water moves with some velocity.
+
+\phimg[209pt]{figs/img1.png}
+
+\qbox{B1}{Find the speed of propagation of the wave $v_{ph}$ if the depth of the water is $h$.}{1.0}
+
+If the depth of the water is much greater than the wavelength $\lambda$, then effectively the water moves only in a layer of thickness $\lambda/2\pi$.
+
+\qbox{B2}{Find the speed of propagation of a wave on deep water. The speed found is the phase velocity of the wave.}{1.0}
+
+Now, knowing the phase velocity of the wave as a function of the wavelength, we can easily find the dispersion relation $\omega(k)$, and from it, using the result of B2, also the group velocity of the waves.
+
+\qbox{B3}{Find the dispersion relation and the group velocity of waves on shallow water $v_g(k)$.}{1.0}
+
+\qbox{B4}{Find the dispersion relation and the group velocity of waves on deep water $v_g(k)$.}{1.0}
+
+\parthead{Part C. The divergence angle of ship waves}
+
+\noindent It is easy to notice that for waves on deep water the remarkable relation $v_g=v_{ph}/2$ holds for waves of any wavelength. This leads to interesting effects. Consider ordinary ship waves, which everyone could have observed. It is known that they form a cone along whose boundaries the waves run. For emitters moving with a speed higher than the speed of propagation of waves in a medium with linear dispersion, the effect of the formation of a Mach cone with opening angle $\arcsin(c/v)$ is widely known.
+
+However, for a non-linear dispersion law finding the angle becomes more difficult; its value is determined by the constructive interference of monochromatic waves.
+
+So, consider a plane monochromatic wave propagating at an angle $\psi$ to the velocity of the source. The water is at rest.
+
+\phimg[141pt]{figs/img2.png}
+
+\qbox{C1}{Find the relation between the phase velocity and the speed of the source if it must remain at a point of constant phase of the wave.}{1.0}
+
+Imagine that at some moment of time the source emitted a broad spectrum of waves. Consider a wave train with a narrow spectrum such that its phase velocity corresponds to propagation at the angle $\psi$.
+
+\qbox{C2}{Find the point at which the wave train will be after a time $dt$.}{1.0}
+
+\qbox{C3}{Find the locus of points for wave trains emitted at all possible angles.}{1.0}
+
+Now imagine that such ``elementary waves'' from question C3 are emitted at every moment of time.
+
+\qbox{C4}{Find the opening angle of the cone that bounds all the propagating waves}{1.0}
+
+\end{document}

@@ -1,0 +1,192 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\newcommand{\phfig}[3]{\par\vspace{6pt}\noindent\begin{minipage}{\textwidth}\centering\includegraphics[width=#1]{#2}\par\vspace{4pt}{\fontsize{10}{12}\selectfont #3\par}\end{minipage}\par\vspace{8pt}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Magnetic Separation}
+\end{center}
+\vspace{4pt}
+
+\noindent To separate materials with different magnetic properties, the method of magnetic separation is used. For example, titanium ore deposits contain such minerals as zircon ($\rm ZrSiO_4$), monazite ($\rm \left[Ce{,}La{,}Th\right]PO_4$), ilmenite ($\rm FeTiO_3$) and rutile ($\rm TiO_2$), among which the economic importance of the titanium-bearing minerals can hardly be overestimated. Rutile and ilmenite are used in the production of non-toxic pigments applied in inks, plastics, ceramics and much else. Therefore, rutile and ilmenite must be separated from titanium ores. Magnetic separation uses magnetic forces to separate magnetic materials.
+
+The operating principle of a magnetic separator is shown in Fig.~1.
+
+\phfig{330pt}{figs/img1.png}{Fig.~1: (1) hopper; (2) non-magnetic roller $L_1$; (3) magnetic roller $L_2$; (4) conveyor belt; (5) magnetic particles; (6) collecting trays.}
+
+The main part of the magnetic separator consists of two rollers $L_1$ and $L_2$ (diameter $D$) connected by a conveyor belt (Fig.~1). The thickness of the belt can be neglected compared with the radius of the rollers. The roller $L_1$ is non-magnetic. The roller $L_2$ is magnetic, and the magnetic field around it varies according to the following law
+
+\[B(r)=\left|\vec{B}\right|=B_0e^{-r/a}\]where $r$ is the distance from the surface of the roller in the radial direction and $a$ is a constant. The magnetic roller rotates with angular velocity $\omega$, which is maintained by an electric motor. The mineral particles come from the hopper onto the conveyor belt, and along it to the magnetic roller. The friction between the belt and the magnetic roller is large enough to prevent slipping between them
+
+The following mathematical formulae may be useful:
+
+\[\coth{x}=\cfrac{e^x+e^{-x}}{e^x-e^{-x}}= \begin{cases} 1+e^{-2x}\quad\text{for}\quad x\to{\infty}\\ \cfrac{1}{x}+\cfrac{x}{3}-\cfrac{x^3}{45}\quad\text{for}\quad x\to{0} \end{cases},\]\[e^x=\sum\limits_{n=0}^{\infty}\cfrac{x^n}{n!}\approx{1+\cfrac{x}{1!}+\cfrac{x^2}{2!}+\cfrac{x^3}{3!}+{...}}\]
+
+In this part we will discuss a model of this magnetic separator, taking into account only magnetic and gravitational forces.
+
+\parthead{Part A. Magnetic susceptibility of materials}
+
+\noindent Let us study the properties of paramagnetic materials.
+
+Consider a mineral consisting of magnetic atoms $X$ with concentration $n$, each atom having a magnetic moment $p$ . The concentration is low, so the interaction of the magnetic moments of the atoms with each other can be neglected. In the absence of an external magnetic field the magnetic moments of the atoms are oriented randomly, and as a result the magnetization $\vec{M}$ is zero. The magnetization of a substance is the magnetic moment of a unit volume of the substance. In an external magnetic field the atoms become ordered along the direction of the external magnetic field $\vec{B}$, the material acquires a magnetic moment, and a non-zero magnetization results.
+
+According to quantum mechanics, the projection of the magnetic moment of an atom onto the direction of the field (let us choose the $z$ axis along it) is:
+
+\[p_z=g_j\mu_Bm\]where $m$ is a number that takes values from the set $\{j,j-1,j-2,\dots,-j\}$, where $j$ is a non-negative integer or half-integer number characterizing the atom $X$, $\mu_B=0{.}93\cdot{10^{-23}}~\text{A}\cdot{\text{m}^2}$ is the Bohr magneton, and $g_j$ is the so-called Land\'e factor. The probability $W(p_z)$ that the projection of the magnetic moment onto the direction of the magnetic field takes the value $p_z$ is
+
+\[W(p_z)=Ae^{-\frac{U_B}{kT}}\]where $A$ is a normalization constant, $U_B$ is the energy of the magnetic moment in the magnetic field, $T$ is the temperature, and $k$ is the Boltzmann constant. It can be shown that the mean values of the projections of the magnetic moment onto the $x$ and $y$ axes are zero.
+
+\qbox{A1}{Find the mean value $\langle p_z\rangle$ of the component along the $z$ axis of the magnetic moment of an atom $X$ located in a magnetic field $\vec{B}$ at temperature $T$, as a function of the parameter $\alpha=\frac{g_j\mu_BB}{kT}$.}{1.1}
+
+\qbox{A2}{Give the expression for $\langle p_z\rangle$ in the limiting case $\alpha\to{0}$ (that is, for the cases when the magnetic energy is much smaller than the thermal energy). Also consider the case $\alpha\to{\infty}$. Give a schematic graph of the dependence of $\langle p_z\rangle$ on the parameter $\alpha$.}{1.1}
+
+The magnetic susceptibility $\chi$ characterizes the magnetic properties of a substance. In a weak magnetic field $\vec{B}$ the susceptibility is defined as $\chi=\frac{\mu_0M}{B}$, where $M$ is the magnetization and $\mu_0$ is the magnetic permeability of vacuum. Consider the magnetic field to be weak, that is, the parameter $\alpha\ll{1}$.
+
+\qbox{A3}{Calculate the magnetic susceptibility $\chi$. Express the answer in terms of the concentration of atoms $n$, the temperature $T$, the Land\'e factor $g_j$, the parameter $j$, and fundamental constants.}{0.9}
+
+\parthead{Part B. The magnetic separator}
+
+\noindent Let us consider the model of magnetic separators described above.
+
+The dependence of the magnetic induction $B$ at a point on the distance $r$ from this point to the surface of the magnetic roller along the radial direction is given in the table:
+
+\begin{center}\begin{tabular}{|c|c|c|c|c|c|}\hline
+$r,~\text{mm}$ & $B,~\text{T}$ & $r,~\text{mm}$ & $B,~\text{T}$ & $r,~\text{mm}$ & $B,~\text{T}$ \\ \hline
+1 & 0.606 & 5 & 0.098 & 9 & 0.024 \\ \hline
+2 & 0.415 & 6 & 0.070 & 10 & 0.014 \\ \hline
+3 & 0.262 & 7 & 0.045 & 11 & 0.008 \\ \hline
+4 & 0.144 & 8 & 0.030 & 12 & 0 \\ \hline
+\end{tabular}\end{center}
+
+\qbox{B1}{Using the data in the table, determine the numerical values of the parameters $B_0$ and $a$ from equation (1). Write down the formulae by which you determined them.}{0.8}
+
+\Needspace{7\baselineskip}
+Here and in what follows, use the following numerical values of the parameters of the problem for calculations:
+
+\begin{center}\begin{tabular}{|c|c|c|c|}\hline
+$D=0.04~\text{m}$ & $R_0=0.5 \cdot 10^{-3}~\text{m}$ & $a=3.0 \cdot 10^{-3}~\text{m}$ & $B_0=1.0~\text{T}$ \\ \hline
+$d=1.0~\text{m}$ & $\omega_0=2\pi \cdot 240~\text{min}^{-1}$ & $\rho_1=5.0 \cdot 10^{3}~\text{kg}/\text{m}^3$ & $\rho_2=4.3\cdot10^{3}~\text{kg}/\text{m}^3$ \\ \hline
+$\chi_1=6.3\cdot 10^{-4}$ & $\chi_2=6.5\cdot 10^{-5}$ & $\Delta=0.2~\text{m}$ & ~ \\ \hline
+\end{tabular}\end{center}
+
+Consider particles of a single paramagnetic mineral with mean magnetic susceptibility $\chi_1$ and density $\rho_1$. Consider the particles to be spherical. Also assume that the magnetic moments of the particles placed in the magnetic field of the roller are located at their centres.
+
+The radius of the particles is $R_0$. The collecting tray is located below the magnetic roller at a distance $d$ from it (Fig.~1). The angular velocity of the roller is $\omega_0$. The interaction between the magnetic moments of the particles can be neglected. The magnetic force acting on the particles that have left the roller can also be neglected.
+
+When the magnetic induction changes by a small amount $dB$, the change in the energy of the particle is written as $dE=-\vec{P} \cdot d\vec{B}$, where $\vec{P}$ is the magnetic moment of the particle.
+
+\qbox{B2}{What is the energy of a particle in the field $\vec{B}$? Express the answer in terms of the magnetic induction $B$, the magnetic susceptibility of the material of the particle $\chi_1$ and its volume $V$.}{0.8}
+
+\qbox{B3}{Find an expression for the position $x$ of the tray at which it collects the mineral particles. Find the numerical value of $x$.}{1.1}
+
+Suppose that the mineral particles are spheres of different radii. The relative deviation of the radius from the mean does not exceed $10\%$, that is, $\left|\frac{R_0-R}{R_0}\right|\leq{0.1}$, where $R$ and $R_0$ are the radius of a particular particle and the mean radius of all the particles, respectively. The angular velocity of the roller is $\omega_0$.
+
+\qbox{B4}{Find an expression and the numerical value for the width $\Delta_0$ of the beam of particles in the direction of the $x$ axis near the tray.}{1.1}
+
+A mixture of particles consisting of two different minerals with magnetic permeabilities $\chi_1$ and $\chi_2$ and densities $\rho_1$ and $\rho_2$, respectively. Consider the mean radii of the particles of the two different minerals to be equal to $R_0$.
+
+\qbox{B5}{Find an expression for the angular velocity $\omega$ of the magnetic roller at which the particles of the two types can be obtained separately. Find the numerical value of $\omega$. Consider the width $\Delta$ of both trays to be known.}{1.1}
+
+\end{document}

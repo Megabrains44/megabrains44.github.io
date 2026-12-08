@@ -1,0 +1,204 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\newcommand{\phfig}[3]{\par\vspace{6pt}\noindent\begin{minipage}{\textwidth}\centering\includegraphics[width=#1]{#2}\par\vspace{4pt}{\fontsize{10}{12}\selectfont #3\par}\end{minipage}\par\vspace{8pt}}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Patch-clamp}
+\end{center}
+\vspace{4pt}
+
+\noindent Living cells are covered by a membrane whose structural basis is a double layer of lipids, weakly permeable to water and practically impermeable to ions. Every cell must exchange various substances, and in particular ions, with the external medium. The transport of ions across the membrane plays an important role in the processes of cell excitation and signal transmission. Ions enter the cell and leave it through proteins built into the membrane --- channels.
+
+Channels are proteins that perform the function of membrane pores, since they form openings through which ions can pass. Membrane channels are selective --- permeable only to certain substances. The selectivity is due to the radius of the pores and the distribution of charged functional groups in them. There are channels that selectively pass sodium ions (sodium channels), as well as potassium, calcium and chloride channels. (see Fig 1.)
+
+\phfig{207pt}{figs/img1.png}{Figure 1. A cell with channels permeable to different substances}
+
+\parthead{Part A. Single channel \& Whole cell patch clamp}
+
+\noindent There are light-sensitive ion channels -- channelrhodopsins. These channels pass from the closed state, in which they are impermeable to ions, to the open state by absorbing photons of a certain wavelength (see Fig. 2).
+
+\phfig{176pt}{figs/img2.png}{Figure 2. Photocycle of a channelrhodopsin,\\consisting of three states}
+
+Then the protein passes through several intermediate states in order to return from the open state to the closed one (in what follows we will assume that in the intermediate states the channel is also impermeable to any ions). All these states together are called the photocycle (see Fig 3., which shows a photocycle with one intermediate state $I$, $C$ and $O$ being the closed and open states, respectively). Transitions between these states occur with some probability.
+
+The transition from the closed state to the open state is impossible without absorption of light. In the presence of light this transition also occurs with some probability.
+
+\phfig{220pt}{figs/img3.png}{Figure 3. Closed and open states of the channel}
+
+The probability of a transition between two states $A$ and $B$ is described by the quantity $\tau$, the characteristic time of the transition from $A$ to $B$. This time is defined as the inverse of the time derivative of the transition probability: $\tau_{AB}=\left(\frac{dp}{dt}\right)^{-1}$ (that is, the probability of a transition during the time $dt$ is $dp$).
+
+\qbox{A1}{Consider a protein for which only two states $A$ and $B$ are possible. Let a direct transition from the state $A$ to the state $B$ be possible with a known characteristic time $\tau_{AB}$, while the reverse transition does not occur (in fact this means that $\tau_{BA}\to{\infty}$).
+
+Consider a sample containing $N$ such proteins. Let all of them be in the state $A$ at the initial moment. Find the dependence of the number of proteins in each of the states on time, $N_A(t)$ and $N_B(t)$. Express the answers in terms of $\tau_{AB}$ and $N$.}{0.5}
+
+Owing to the free passage of charged particles (ions), channels in the open state effectively increase the electrical conductance of the cell membrane. To study the electrical properties of the membrane and the properties of ion channels there is the method of local potential fixation (Patch-clamp). The method consists in a glass pipette forming a contact with the cell membrane with a resistance of several gigaohms -- the so-called gigaohm contact. An electrode is placed in the pipette filled with electrolyte, and the second electrode is placed extracellularly, in the bathing liquid
+
+\phfig{375pt}{figs/img4.png}{Figure 4. The Patch-clamp method. Formation of the gigaohm contact}
+
+To measure the conductances of single channels, the pipette together with the fragment of the cell membrane that is inside it is detached from the rest of the cell. Such a small part of the membrane remains in the narrow tip of the pipette that no more than one channel can be built into it. In the case of light-sensitive proteins, the current flowing through the membrane fragment is measured: jumps in the current when the light is switched on indicate the opening of a light-sensitive channel. This method is called Single Channel Patch Clamp. (see fig 5. obtaining a membrane fragment; the right picture is the isolated fragment with one channel).
+
+\phfig{375pt}{figs/img5.png}{Figure 5. The steps following Fig.~4 for obtaining a membrane fragment on the pipette. Left picture: the Whole cell method (the whole cell is attached to the pipette); right picture: the Single channel method.}
+
+Consider measurements by the Single Channel Patch Clamp method for three channels. All three channels have photocycles consisting of three states: $C$ (closed), $O$ (opened) and $I$ (intermediate). The channels have the following characteristic transition times:
+\begin{enumerate}
+\item $\tau_{CO}=10~\text{ms}$, $\tau_{OI}=10~\text{ms}$, $\tau_{IC}=0{.}1~\text{ms}$~
+\item $\tau_{CO}=1~\text{ms}$, $\tau_{OI}=10~\text{ms}$, $\tau_{IC}=30~\text{ms}$
+\item $\tau_{CO}=1~\text{ms}$, $\tau_{OI}=10~\text{ms}$, $\tau_{IC}=1000~\text{ms}$.
+\end{enumerate}
+
+The graphs show $10$ recorded dependences of current on time for each of the channels (the green line shows the time when the light is on).
+
+\phimg[460pt]{figs/img6.png}
+
+\qbox{A2}{State which belong to which of the channels? The height of the step is the same everywhere and equal to $I=1.4~\text{pA}$.}{0.5}
+
+When measuring the conductance of single channels, the current is very small and difficult to detect. To avoid these difficulties, a method is used in which the membrane fragment inside the pipette is ruptured by excess pressure, while the cell remains attached to the pipette. Thus it turns out that the electrode inside the pipette is separated from the electrode in the bathing liquid by the whole membrane of the cell. In this case the solution inside the cell becomes the one that was poured into the pipette. This method is called Whole Cell Patch Clamp (see fig 5, in the left picture a Whole Cell contact is obtained; see fig 6, which shows the whole cell), and it makes it possible to measure the currents caused by the conductance of all the channels in the cell membrane together.
+
+\phfig{214pt}{figs/img7.png}{Figure 6. Whole-cell connection.}
+
+\qbox{A3}{Consider 3 cells into whose membranes the channels described in the previous question are built.
+
+The membrane of each cell contains many ($\gg{1}$) channels, all of the same type. Measurements are made by the Whole Cell Patch Clamp method. The light is switched on, and in all three cases one waits until the current readings become steady, after which the light is switched off.
+
+Sketch qualitatively the dependences of the current on time for all three cells. What is the steady-state current for each of the cells, if the voltage applied between the electrodes and the solutions in the pipette and in the bathing liquid were left unchanged after the experiment in question A2. Express the answers in terms of the number of channels in the cell $N=1000$, $\tau_{CO}$, $\tau_{OI}$ and $\tau_{IC}$.}{1.0}
+
+\parthead{Part B. The Nernst--Planck equation}
+
+\noindent When a channel opens, ions can pass through it both under the action of an external electric field and as a result of thermal diffusion.
+
+\qbox{B1}{Find the total flux $J$ of potassium ions through a selective potassium channel. Express the answer in terms of the diffusion coefficient $D$, the molar concentration of potassium outside the cell $c$ and its derivative along the channel $\frac{dc}{dx}$, the mobility of potassium ions $\mu$, the elementary charge $e$ and the electric field strength $E$.
+
+\emph{Note:} the mobility is the coefficient of proportionality between the drift velocity of particles and the force acting on them: $\mu F=v$.}{2.0}
+
+The relation between the diffusion coefficient $D$, the mobility $\mu$ and the temperature $T$ was discovered independently by Einstein and Smoluchowski in the study of the Brownian motion of particles. The Einstein--Smoluchowski relation:
+
+\[D=\mu kT,\]where $k$ is the Boltzmann constant.
+
+\qbox{B2}{Find at what voltage $U_\text{rev}$ across the cell membrane (the membrane potential) the flux through an open potassium channel becomes zero at the temperature $T=20^{\circ}\text{C}$. Express the answer in terms of $T$, $c_\text{out}=4~\text{mmol}/\text{L}$ and $c_\text{in}=155~\text{mmol}/\text{L}$, the concentrations of potassium outside and inside the cell, and fundamental physical constants.
+
+\emph{Note:} The membrane potential is considered positive if the plus is on the inner surface of the cell membrane.}{2.0}
+
+\parthead{Part C. Normalization and determination of the selectivity of the channel}
+
+\noindent When carrying out a real electrophysiological experiment, statistics must be accumulated, so the dependence of the current on time is measured for different voltages applied to the cell, and the experiment is also repeated on other cells with the same channels in the membrane. But all cells have different sizes, because of which different numbers of channels get into their membranes. Therefore the recorded current readings are normalized to a quantity proportional to the number of proteins in the cell membrane. In electrophysiology it is customary to normalize the current to the electrical capacitance of the cell (because the capacitance is proportional to the membrane area, $C \propto S \propto N$).
+
+\phfig{225pt}{figs/img8.png}{Figure 7. Whole-cell connection and the equivalent circuit of the cell.}
+
+Other electrical characteristics of the cell ($R_M$, the electrical resistance of the cell membrane (when all channels are closed), and $R_S$, the so-called ``access'' resistance to the cell) also affect the signal recorded in whole-cell patch clamp measurements. The equivalent circuit of the cell is shown in Figure 7.
+
+\qbox{C1}{From the data shown in the graphs, determine the electrical characteristics of the cell membrane: $R_M$, $R_S$, $C_M$. All three graphs show the dependence of the current through the cell membrane on time for one and the same point (this is all one experiment; different time intervals are shown). The different lines from bottom to top correspond to the voltages applied to the membrane: $\text{−120 mV}$, $\text{−80 mV}$, $\text{ −40 mV}$, $\text{0 mV}$, $\text{40 mV}$, $\text{80 mV}$, $\text{120 mV}$. The green line at the top indicates the time when the light is on.}{3.0}
+
+\phimg[375pt]{figs/img9.png}
+
+\phimg[375pt]{figs/img10.png}
+
+\phimg[375pt]{figs/img11.png}
+
+\qbox{C2}{Determine which ion passes freely through the channel built into the membrane of this cell?
+
+The concentrations of all the ions in the pipette and bathing solutions are shown in Figure 7.}{1.0}
+
+\end{document}

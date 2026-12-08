@@ -1,0 +1,192 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Why Does a Boomerang Come Back?}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{A1}{Find the total hydrodynamic force $\langle F\rangle$ acting on the boomerang, averaged over time during one revolution. Express the answer in terms of $v$, $\omega$, $R$, $a$ and $\gamma$.}{2.5}
+Let the blade be rotated relative to the velocity vector $\vec{v}$ of the centre of the boomerang by an angle $\varphi$ in the counterclockwise direction, and let $x$ be the distance from the centre of the boomerang to a point $P$ of the blade. Then for the component of the velocity of the point $P$ perpendicular to the edge of the blade we have:
+
+\[v_{\perp P}=\omega x-v\sin\varphi{.}\]For the force $dF_\text{b}$ acting on an element of the blade of length $dx$ we have:
+
+\[dF_\text{b}=\gamma v^2_{\perp P}\Delta{A}=\gamma v^2_{\perp P}adx=\gamma (\omega x-v\sin\varphi)^2adx{.}\]Let us integrate the obtained expression:
+
+\[F_\text{b}=\gamma a\int\limits_{0}^R(\omega^2x^2-2\omega v\sin\varphi x+v^2\sin^2\varphi)dx=\gamma a\left(\cfrac{\omega^2R^3}{3}-\omega v\sin\varphi R^2+v^2\sin^2\varphi R\right){.}\]Since the angular velocity is constant, averaging over time is equivalent to averaging over the angle $\varphi$:
+
+\[\langle F_\text{b}\rangle=\gamma a\left(\cfrac{\omega^2R^3}{3}-\omega vR^2\langle \sin\varphi\rangle+v^2R\langle \sin^2\varphi\rangle\right){.}\]Let us carry out the corresponding averaging:
+
+\[\langle\sin\varphi\rangle=\cfrac{1}{2\pi}\int\limits_{0}^{2\pi}\sin\varphi d\varphi=0{.}\]\[\langle \sin^2\varphi\rangle=\cfrac{1}{2\pi}\int\limits_{0}^{2\pi}\sin^2\varphi d\varphi=\cfrac{1}{2\pi}\int\limits_{0}^{2\pi}\cfrac{1-\cos 2\varphi}{2}d\varphi=\cfrac{1}{2}{.}\]Thus:
+
+\[\langle F_\text{b}\rangle=\gamma aR\left(\cfrac{\omega^2R^2}{3}+\cfrac{v^2}{2}\right){.}\]Since there are four blades and the average value of the force is the same for each of them:
+
+\[\langle F\rangle=4\langle F_\text{b}\rangle{.}\]Thus:
+
+\ans{\[\langle F\rangle=\gamma aR\left(2v^2+\cfrac{4\omega^2R^2}{3}\right){.}\]}
+
+\qbox{A2}{Find the total moment of the hydrodynamic forces $\langle\vec{\tau}\rangle$ acting on the boomerang about its centre. The moment must be averaged over time during one revolution. Express the answer in terms of $v$, $\omega$, $R$, $a$ and $\gamma$. Indicate how the averaged moment is directed relative to the direction of the velocity vector of its centre.}{2.5}
+Let $\vec{e}_r$ and $\vec{e}_\varphi$ be the unit vectors of a cylindrical coordinate system with origin at the centre of the boomerang. Then for the element of the moment of force $d\vec{\tau}$ about the centre of the boomerang we have:
+
+\[d\vec{\tau}_\text{b}=\bigl[\vec{r}\times d\vec{F}_\text{b}\bigr]=\bigl[\vec{e}_z\times\vec{e}_r\bigr]xdF_\text{b}=\vec{e}_\varphi xdF_\text{b}=\vec{e}_\varphi\gamma(\omega x-v\sin\varphi)^2adx\cdot x{.}\]Let us integrate the obtained expression:
+
+\[\vec{\tau}_\text{b}=\vec{e}_\varphi\gamma a\int\limits_{0}^R(\omega^2x^2-2\omega v\sin\varphi x+v^2\sin^2\varphi)xdx=\vec{e}_\varphi\gamma aR^2\left(\cfrac{\omega^2R^2}{4}-\cfrac{2\omega Rv\sin\varphi}{3}+\cfrac{v^2\sin^2\varphi}{2}\right){.}\]Now let us introduce an $xy$ coordinate system such that the $x$ axis is directed along the direction $\varphi=0$, and the $y$ axis along the direction $\varphi=\pi/2$. Then we have:
+
+\[\tau_{\text{b}x}=-\tau_\text{b}\sin\varphi\qquad\tau_{\text{b}y}=\tau_\text{b}\cos\varphi{.}\]Let us carry out the averaging over time.
+
+\[\langle\tau_{\text{b}x}\rangle=-\cfrac{\gamma aR^2}{2\pi}\int\limits_{0}^{2\pi}\left(\cfrac{\omega^2R^2}{4}-\cfrac{2\omega Rv\sin\varphi}{3}+\cfrac{v^2\sin^2\varphi}{2}\right)\sin\varphi d\varphi{.}\]The integrals of trigonometric functions in odd powers vanish, since these functions are odd; the integral of $\sin^2\varphi$ over a period was calculated in the previous part and is equal to $\pi$.
+
+Thus:
+
+\[\langle\tau_{\text{b}x}\rangle=\cfrac{\gamma a\omega vR^3}{3}{.}\]\[\langle\tau_{\text{b}y}\rangle=\cfrac{\gamma aR^2}{2\pi}\int\limits_{0}^{2\pi}\left(\cfrac{\omega^2R^2}{4}-\cfrac{2\omega Rv\sin\varphi}{3}+\cfrac{v^2\sin^2\varphi}{2}\right)\cos\varphi d\varphi{.}\]Since $\cos\varphi d\varphi=d\sin\varphi=dt$, this expression can be rewritten as follows:
+
+\[\langle\tau_{\text{b}y}\rangle=\cfrac{\gamma aR^2}{2\pi}\int\limits_{0}^{0}\left(\cfrac{\omega^2R^2}{4}-\cfrac{2\omega Rvt}{3}+\cfrac{v^2\sin^2t^2}{2}\right)dt=0{.}\]Note that the vector $\vec{e}_x$ is directed along the velocity vector $\vec{v}$, therefore:
+
+\[\langle\vec{\tau}_\text{b}\rangle=\cfrac{\gamma a\omega R^3\vec{v}}{3}{.}\]The average moment of force acting on one blade is the same for each of them, and since there are $4$ of them:
+
+\[\langle\vec{\tau}\rangle=4\langle\vec{\tau}_\text{b}\rangle{.}\]Thus:
+
+\ans{\[\langle\vec{\tau}\rangle=\cfrac{4\gamma a\omega R^3\vec{v}}{3}{.}\]}
+
+\qbox{A3}{What must the ratio $v/(\omega R)$ be at the moment the boomerang is thrown so that during the subsequent motion the centre of the boomerang moves along a horizontal circular trajectory?
+
+Assume that the rotation period of the boomerang $2\pi/\omega$ is much smaller than the period of the circular motion of the centre of mass. This allows you to use the previously found period-averaged quantities $\langle F\rangle$ and $\langle\vec{\tau}\rangle$.}{3.0}
+The force $\vec{F}$ acting on the boomerang is directed perpendicular to its plane, therefore during the motion along a circular trajectory the magnitude of the velocity of the boomerang remains constant. Hence the angular velocity $\vec{\Omega}$ of the motion of the centre of the boomerang along the circular trajectory also remains constant.
+
+It is important to note that since the force is always directed perpendicular to the plane of the boomerang, its plane must also rotate with the constant angular velocity $\vec{\Omega}$. Let us determine the magnitude of the angular velocity $\Omega$:
+
+\[M\langle\dot{\vec{v}}\rangle=\langle\vec{F}\rangle\Rightarrow M\Omega v=\langle F\rangle=\gamma aR\left(2v^2+\cfrac{4\omega^2R^2}{3}\right)\Rightarrow \Omega=\cfrac{\gamma aR}{Mv}\left(2v^2+\cfrac{4\omega^2R^2}{3}\right){.}\]
+
+Since the average moment of force $\langle\vec{\tau}\rangle$ is directed along the velocity of the centre of the boomerang, and the angular velocity of rotation of the plane of the boomerang must remain constant and equal to $\vec{\Omega}$, the moment of force $\vec{\tau}$ is perpendicular to the angular momentum $\vec{L}$ of the boomerang about its centre, which rotates under the action of this moment of force with the same angular velocity $\vec{\Omega}$.
+
+Thus, the law of change of the angular momentum about the centre of the boomerang has the following form:
+
+\[\langle\vec{\tau}\rangle=\langle\dot{\vec{L}}\rangle=\bigl[\vec{\Omega}\times\vec{L}\bigr]=\Omega L_z\vec{e}_v=I_z\omega\Omega\vec{e}_v{,}\]or:
+
+\[\Omega=\cfrac{\langle\tau\rangle}{I_z\omega}{.}\]The moment of inertia of the boomerang about the $z$ axis is $I_z=MR^2/3$, since the boomerang is formed by four rods of length $R$ with a common point at the centre of the boomerang, whence:
+
+\[\Omega=\cfrac{4\gamma avR}{M}{.}\]Equating the expressions for $\Omega$, we obtain:
+
+\[4v^2=2v^2+\cfrac{4\omega^2R^2}{3}{,}\]whence:
+
+\ans{\[\cfrac{v}{\omega R}=\sqrt{\cfrac{2}{3}}{.}\]}
+
+\qbox{A4}{Express the radius $r$ of the trajectory of the centre of mass of the boomerang in terms of $\gamma$ and the parameters of the boomerang.}{1.5}
+For the radius of the circular trajectory $r$ we have:
+
+\[r=\cfrac{v}{\Omega}{,}\]Using the expression for $\Omega$ obtained from the equation of the dynamics of rotational motion, we find:
+
+\ans{\[r=\cfrac{M}{4\gamma aR}{.}\]}
+
+\qbox{A5}{Suppose that we have made two similar boomerangs of the same material such that every dimension of one of them is half the corresponding dimension of the other. What is the ratio of the radii $r_2/r_1$ of their circular trajectories?}{0.5}
+For the ratio of the radii $r_2/r_1$ we have:
+
+\[\cfrac{r_2}{r_1}=\cfrac{M_2}{M_1}\cfrac{a_1R_1}{a_2R_2}{.}\]Since $M\sim R^3$ and $a\sim R$, we have:
+
+\[\cfrac{r_2}{r_1}=\cfrac{R_2}{R_1}{,}\]or
+
+\ans{\[\cfrac{r_2}{r_1}=\cfrac{1}{2}\]}
+\end{document}

@@ -1,0 +1,201 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Superfluid Helium in Aerogel}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{A1}{How many $F_1(t)$ $^3\rm He$ atoms manage to collide at least once with the aerogel strands during a time $t\in{\left[1~\text{fs}; 1~\text{ps}\right]}$? Calculate $F_1(10~\text{fs})$}{1.0}
+During the time $t$ a $\rm ^3He$ atom travels a distance $vt$. Let us estimate the lower and upper bounds for $vt$: $vt \in [5 \cdot 10^{-4}, 0.5] ~\text{nm}$.
+
+A circle of radius $r$ intersects a straight segment of length $vt$ if its centre lies inside a figure of area $\pi r^2 + 2rvt$. Here one must subtract the area $\pi r^2$ corresponding to the centres of the circles that cross the initial point.
+
+\phimg[220pt]{sfigs/img1.png}
+
+Then the probability $p$ that a strand was met on the path of the atom is $p=n \cdot 2 rvt \ll 1$. Hence their number is $F_1(t) = 2 rvt n N$
+
+\ans{\[ F_1(t) = 2rvtnN, \quad F_1(10~\text{fs}) \approx 10^4 \]}
+
+\qbox{A2}{How many collisions $G(t)$ on average does a $^3\rm He$ atom undergo during the time $t$?}{1.0}
+Consider an area $\frac{N_0}{n}$ over which all $N_0$ aerogel strands are uniformly distributed. Then the probability $p_k(t)$ that during the time $t$ the atom collided with $k$ strands is given by the expression:
+
+\[ p_k = \frac{N_0!}{(N_0-k)! \, k!} \left( \frac{2 rvt n}{N_0} \right)^k \left(1 - \frac{2 rvt n}{N_0} \right)^{N_0-k} = \frac{N_0!}{(N_0-k)! \, k!} \frac{\left( \frac{2 rvt n}{N_0} \right)^k}{\left(1 - \frac{2 rvt n}{N_0} \right)^{k}} \left(1 - \frac{2 rvt n}{N_0} \right)^{N_0} \]
+
+known as the Bernoulli distribution.
+
+Let us take the limit $N_0 \to \infty$:
+
+\[ p_k(t) \to \frac{N_0^k}{\left( \frac{N_0}{2rvtn}-1 \right)^k} \frac{e^{-2rvtn}}{k!} = (2rvtn)^k  \cdot \frac{e^{-2rvtn}}{k!}\]and we obtain the well-known expression for the Poisson distribution if we introduce the notation $2rvn = \lambda$:
+
+\[ p_k(t) = \frac{(\lambda t)^k}{k!} e^{-\lambda t} \]The mean number of collisions during the time $t$ is then given by the expression:
+
+\[ G(t) = \sum_1^\infty k p_k = \sum_1^\infty k \frac{ (\lambda t)^k}{k!} e^{-\lambda t} = \lambda t \, e^{-\lambda t} \sum_0^\infty \frac{(\lambda t)^{k}}{k!} = \lambda t \]
+
+\ans{\[ G(t) = 2rvn t \]}
+
+\qbox{A3}{How many $F_2(t)$ $^3\rm He$ atoms will not collide even once with the aerogel strands during a time $t\in{\left[1~\text{fs}; 0.1~\mu\text{s}\right]}$? Calculate $F_2(10~\text{ns})$.}{1.0}
+In terms of the previous question, $F_2(t) = N p_0(t) = N e^{-\lambda t}$
+
+\ans{\[ F_2(t) = N e^{-2rvn t}, \quad F_2(10~\text{ns}) \approx 0.36 \cdot 10^{10} \]}
+
+\qbox{A4}{What number $S(\phi,\Delta\phi)$ of $^3\rm He$ atoms will change the direction of their velocity in the first collision by an angle $\alpha\in{\left[\phi; \phi+\Delta{\phi}\right]}$, where $\Delta{\phi}\in{\left[10^{-5}{;}10^{-3}\right]}$, $\phi\in{\left[10^{-1}-\pi;10^{-1}\right]\cup\left[10^{-1}{;}\pi-10^{-1}\right]}$. Consider the angle positive when the direction changes counterclockwise. Calculate $S(\pi/2,10^{-4})$.}{2.0}
+Let the atom approach the strand from the right at a distance $h$ from the centre. The direction of its velocity changes by the angle $\alpha=-\pi + 2 \arcsin \frac{h}{R}$ for $h>0$ and by the angle $\alpha=\pi - 2 \arcsin \frac{h}{R}$ for $h<0$.
+
+If the atom approaches the strand from the left, then for $h>0$ the angle is $\alpha = \pi -2 \arcsin \frac{h}{R} $, and for $h<0$ the angle is $\alpha = -\pi + 2 \arcsin \frac{h}{R}$.
+
+The height $h$ takes with equal probability any value from $0$ to $R$, that is, $p_{\Delta h} = \frac{\Delta h}{R}$ is the probability that the height $h$ lies inside some segment of length $\Delta h$ contained in the segment $[0, R]$.
+
+A change in the direction of the velocity by the angle $\phi$ ($\phi > 0$) corresponds to $h = R \sin \frac{\pi - \phi}{2} = \cos \frac{\phi}{2}$. Hence a change in the direction of the velocity by the angle $\phi + \Delta \phi$ corresponds to $h - \Delta h = R \cos \frac{\phi + \Delta \phi}{2}$. We use the fact that $\Delta \phi \ll \phi$:
+
+\[ \Delta h = R \sin \frac{\phi}{2} \cdot \frac{\Delta \phi}{2} \]Then the probability $p$ that $\alpha \in [\phi, \phi + \Delta \phi]$ is:
+
+\[ p =\frac{1}{2} p_{\Delta h} = \frac{\Delta \phi}{4} \sin \frac{\phi}{2}.\]The cases $\phi < 0$ are covered by the substitution $\phi \to |\phi|$. As a result, $S(\phi,\Delta \phi) = \frac{N \Delta \phi}{4} \sin \frac{|\phi|}{2}$.
+
+\ans{\[ S(\phi,\Delta \phi) = \frac{N \Delta \phi}{4} \sin \frac{\phi}{2}, \quad S(\pi/2,10^{-4}) \approx 0.177 \cdot 10^6\]}
+
+\qbox{A5}{What mean distance $\langle \lambda\rangle$ will a $^3\rm He$ atom travel before its first collision with an aerogel strand? Give the formula and the numerical answer.}{1.0}
+From question A2, the probability that one collision occurs during the time $t$ is given by the formula $p_1(t) = 2rvn \cdot e^{-2rvn t}$. In other terms, the probability $p$ that, having travelled the distance $l$, the atom has collided exactly once is $p(l) = 2rln \cdot e^{-2rln}$. This means that the probability $p(l,l+dl)$ that the collision occurred in the segment $[l, l + dl]$ is $p(l,l+dl)=e^{-2rln} \cdot 2rn \, dl$.
+
+Then, by the definition of the mean:
+
+\[ \langle \lambda \rangle = \int\limits_0^{\infty} l \, p(l,l+dl) = \frac{1}{2rn} \int\limits_0^\infty u e^{-u} du \]We take the integral $I=\int\limits_0^\infty u e^{-u} du$ by parts:
+
+\[ I  = -\int\limits_0^\infty u d\left( e^{-u}\right) = -u e^{-u} \bigg|_0^\infty + \int\limits_0^\infty e^{-u} du = 1. \]
+
+\ans{\[ \langle \lambda \rangle = \frac{1}{2rn} \approx 5~\mu\text{m}\]}
+
+\qbox{A6}{What is the mean square of this distance, $\langle\lambda^2\rangle$? Give the formula and the numerical answer.}{1.0}
+By the definition of the mean:
+
+\[ \langle \lambda^2 \rangle = \int\limits_0^{\infty} l^2 \, p(l,l+dl) = \frac{1}{4r^2n^2} \int\limits_0^\infty u^2 e^{-u} du. \]The integral obtained reduces to the one taken in the previous part:
+
+\[ \int\limits_0^\infty u^2 e^{-u} \, du = -u^2 e^{-u} \bigg|_0^\infty + 2 \int\limits_0^\infty u e^{-u} du = 2\]
+
+\ans{\[ \langle \lambda^2 \rangle = \frac{1}{2 r^2 n^2} = 50~\mu\text{m}^2 \]}
+
+\qbox{A7}{What is the mean square displacement $\langle r^2\rangle$ of a $^3\rm He$ atom during a time $t\in{\left[1~\mu\text{s}; 1~\text{ms}\right]}$ from the moment of launch? Calculate $\langle{r}^2\rangle(10~\mu\text{s})$.}{3.0}
+During a time $t \gg \dfrac{\langle \lambda \rangle}{v}$ the atom undergoes on average $m=\dfrac{vt}{\langle \lambda \rangle}$ collisions. That is, its position $\vec{r}$ will be given by the following sum:
+
+\[ \vec{r}  = \sum^m_{i=1} \vec{\lambda}_i\]where $\vec{\lambda}_i$ are the vectors between the collision points.
+
+Since the operations of summation and averaging commute, we obtain:
+
+\[ \langle \vec{r}^2 \rangle = \sum_{i=1}^m \langle  \vec{\lambda}_i^2 \rangle + \sum_{i \neq j} \langle \vec{\lambda}_i \cdot \vec{\lambda}_j \rangle = m \langle \lambda^2 \rangle + 2 \sum_{i=1}^m \sum_{p=1}^{m-i} \langle \vec{\lambda}_i \cdot \vec{\lambda}_{i+p} \rangle,\]where the lengths of the vectors $\vec{\lambda}_i$ and $\vec{\lambda}_{i+p}$ are independent variables. Thus we are interested in averages of the form $\langle \cos ( \vec{\lambda}_i \wedge \vec{\lambda}_{i+p} )\rangle$. Let us find them iteratively:
+
+\[ \begin{split} \langle \cos ( \vec{\lambda}_i \wedge \vec{\lambda}_{i+p} )\rangle  &= \langle \cos ( \vec{\lambda}_i \wedge \vec{\lambda}_{i+p-1}  + \vec{\lambda}_{i+p-1} \wedge \vec{\lambda}_{i+p}  ) \rangle =\\&= \langle \cos ( \vec{\lambda}_i \wedge \vec{\lambda}_{i+p-1}) \cos(\vec{\lambda}_{i+p-1} \wedge \vec{\lambda}_{i+p}  )  - \sin ( \vec{\lambda}_i \wedge \vec{\lambda}_{i+p-1}) \sin(\vec{\lambda}_{i+p-1} \wedge \vec{\lambda}_{i+p}  )  \rangle =\\&=  \langle \cos ( \vec{\lambda}_i \wedge \vec{\lambda}_{i+p-1}) \cos \phi  \rangle - \langle \sin ( \vec{\lambda}_i \wedge \vec{\lambda}_{i+p-1}) \sin \phi  \rangle \end{split} \]
+
+From the point of view of the angle $\phi$, the last collision does not depend in any way on the history of collisions, so the averages can be decoupled. Here
+
+\[ \langle \cos \phi \rangle = \int\limits_{-\pi}^{\pi} \cos u \frac{S(u, du)}{N} = 2 \int\limits_{0}^{\pi}  \frac{d u}{4} \cos u \sin \frac{u}{2} = -2 \int\limits_0^{\pi} \cos^2 \frac{u}{2} \, d \left(\cos \frac{u}{2} \right) + \int\limits_0^{\pi} d\left( \cos \frac{u}{2} \right) = -\frac{1}{3} \]\[ \langle \sin \phi \rangle = \int\limits_{-\pi}^{\pi} \sin u \frac{S(u, du)}{N} = 0, \]hence
+
+\[ \langle \cos ( \vec{\lambda}_i \wedge \vec{\lambda}_{i+p} )\rangle  = \left( -\frac{1}{3} \right) \langle \cos ( \vec{\lambda}_i \wedge \vec{\lambda}_{i+p-1})  \rangle = \left( -\frac{1}{3} \right)^p. \]Let us substitute this expression into the required sum:
+
+\[ \begin{split}\langle \vec{r}^2 \rangle &= \sum_{i=1}^m \langle  \vec{\lambda}_i^2 \rangle + 2\sum_{i \neq j} \langle \vec{\lambda}_i \cdot \vec{\lambda}_j \rangle = m \langle \lambda^2 \rangle + 2 \langle \lambda \rangle^2 \sum_{i=1}^m  (m-i) \cdot \left( -\frac{1}{3} \right)^i \simeq\\&\simeq m \langle \lambda^2 \rangle + 2\langle \lambda \rangle^2 m \frac{-\frac{1}{3}}{1+\frac{1}{3}} = m \left( \langle \lambda^2 \rangle - \frac{1}{2} \langle \lambda \rangle^2 \right),\end{split}\]
+
+\ans{\[ \langle r^2 \rangle (t) = vt \left( \frac{\langle \lambda^2 \rangle}{\langle \lambda \rangle} - \frac{\langle \lambda \rangle}{2} \right) = \frac{3vt}{4rn}, \quad \langle r^2 \rangle (10~\mu\text{s}) = 37500~\mu\text{m}^2\]}
+
+\end{document}

@@ -1,0 +1,205 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Stability of Various Systems}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Stabilisation by feedback (3.5 points)}
+\qbox{A1}{Express the angular acceleration of the rod $\ddot{\varphi}$ in terms of $\varphi$, $l$ and $g$. Show that the dependence of the angle of inclination $\varphi$ on time is given by the expression $\varphi=Ae^{t/\tau}+Be^{-t/\tau}$, where $A$ and $B$ are constants depending on the initial position and the initial angular velocity of the rod, and $\tau$ is the characteristic time of falling. Express $\tau$ in terms of $l$ and $g$.}{1.5}
+The equation of moments for the rod about the hinge:
+
+\[ I = M \ddot{\varphi},\]where $I=\frac{1}{3} ml^2$ is the moment of inertia of the rod about its end, and $M=mg \cdot \left(\frac{1}{2} l \sin \varphi \right) \simeq \frac{1}{2} mgl \varphi$ is the moment of gravity.
+
+\ans{$\ddot{\varphi}=\frac{3g}{2l} \varphi$.}
+
+Let us check that $\varphi =Ae^{t/\tau}+Be^{-t/\tau\tau}$ is a solution of the obtained equation: $\ddot{\varphi} = \frac{1}{\tau^2} \left(Ae^{t/\tau}+Be^{-t/\tau\tau} \right) =  \frac{\varphi (t)}{\tau^2}$.
+
+\ans{\[\tau=\sqrt{\frac{2l}{3g}}\]}
+
+\qbox{A2}{Now let a boy try to keep a long thin stick in the vertical position on his hand. As soon as the stick begins to fall, for example, to the left, he moves his hand to the left by an even greater distance so that the centre of mass of the stick ends up to the right of its point of support. As a result, the moment of gravity begins to rotate the stick to the right, reducing its rotational velocity directed to the left. Estimate the length of a stick that the boy can keep vertical if his reaction time is approximately equal to $\tau_r=0.2~\text{s}$. (The reaction time is the time delay between a command sent by the brain to the hands and the corresponding movement of the hands.)}{0.5}
+The reaction time of the boy $\tau_r$ must be of the order of the characteristic time of falling $\tau$. Using this, we find the length of the stick: $l_r=\tau_r^2  \frac{3g}{2}$.
+
+\ans{\[l_r=\tau_r^2  \frac{3g}{2}=0.59~\text{m}\]}
+
+\qbox{A3}{Humans and birds keep themselves in a standing position in a similar way. They move the point of support (the point at the bottom of the foot where the normal reaction force of the support is applied), for example, by changing the angle between the foot and the leg, in order to counteract the falling of the upper part of the body.\newline
+A small bird of height $l=6~\text{cm}$ can stand on its legs. Estimate from above its reaction time.}{0.5}
+The reaction time of the bird $\tau_b$ must be of the order of the characteristic time of falling $\tau$ Using this, we find the reaction time of the bird:
+
+$\tau_b=\sqrt{\frac{2 l_b}{3 g}}$.
+
+\ans{\[\tau_b=\sqrt{\frac{2 l_b}{3 g}}=0.065~\text{s}\]}
+
+\qbox{A4}{Balance on a bicycle is also maintained by shifting the point of support, which lies on the line between the points of contact of the wheels with the ground. This line can be moved by turning the handlebars while riding. Estimate the minimum speed of the cyclist $v_m$ at which he can keep his balance in this way. Assume that his characteristic time of falling is the same as that of a rod of length $L=2~\text{m}$; the distance between the axles of the wheels is $d=1~\text{m}$.}{1.0}
+The time $\tau_m$ during which the point of support of the cyclist can be shifted depends on the wheelbase $d$ of the bicycle and its speed $v_m$ as follows: $\tau_m=\frac{d}{v_m}$. This time must be of the order of the characteristic time of falling $\tau$. We find the speed $v_m=d\sqrt{\frac{3g}{2L}}$.
+
+\ans{\[v_m=d\sqrt{\frac{3g}{2L}}=2.7~\text{m}/\text{s}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Tightrope walker (3.5 points)}
+\qbox{B1}{Suppose that initially the tightrope walker stood in almost perfect equilibrium ($\alpha_1=\alpha_2=0$). Because of the instability of the equilibrium he slowly begins to fall clockwise. He notices this when $t=t_0$, $\alpha_1=\alpha_2=\alpha_0>0$. He quickly bends to stop falling. Assume that the angle $\beta$ instantly takes the value $\beta_0$. Express the new values of the angles $\alpha_1$ and $\alpha_2$ in terms of $\beta_0$ and $\alpha_0$.}{1.0}
+During the change of configuration the moment of gravity acts on the tightrope walker; however, this does not lead to a change of the angular momentum (the changes of the angles $\alpha_1$ and $\alpha_2$ occur with a very high speed over a short period of time). Let us write down the law of conservation of angular momentum about the point of support
+
+\[m(1.4H)^2 \dot{\alpha}_1+mH^2\dot{\alpha}_2 = 0\]taking into account that at the initial moment the tightrope walker is at rest. Integrating the obtained expression over time, we get $1.96(\alpha_1-\alpha_0) + (\alpha_2 - \alpha_0) = 0$. To this equation we add the condition $\alpha_1 - \alpha_2=\beta$ and solve the system of two linear equations.
+
+\ans{\[\alpha_1=\alpha_0+\frac{\beta_0}{2.96},\quad \alpha_2=\alpha_0-\frac{1.96 \beta_0}{2.96}\]}
+
+\qbox{B2}{Thus, the tightrope walker is now bent and maintains the same body shape ($\beta=\beta_0$) for a time $T_b$, after which he straightens up almost instantly ($\beta=0$). He wants to stand vertically again, $\alpha_1=\alpha_2=0$. Should he have bent clockwise ($\beta_0>0$) or counterclockwise ($\beta_0<0$)? Explain your answer.}{0.5}
+The moment of gravity is $M=mg (1.4H) \alpha_1+mgH\cdot\alpha_2$. Substituting here $\alpha_1$ and $\alpha_2$ from the previous question, we get
+
+\[ M=mgH(2.4 \alpha_0-\frac{7}{37} \beta_0 ) .\]In order for the tightrope walker to return to the initial position, he needs to reverse the acquired velocity; for this, $M<0$ is needed, i.e.\ $\beta_0>0$.
+
+\ans{\[\beta_0>0\]}
+
+\qbox{B3}{Now assume that $\alpha_0\ll{\beta_0}$. Immediately after he has straightened up, neither his angular velocity ($\dot{\alpha}_1=\dot{\alpha}_2$) nor the angle $\alpha_1$ is equal to zero (they will become zero much later). Find the value of the expression $\dot{\alpha}_1/\alpha_1$. Express the answer in terms of $H$ and $g$.}{1.0}
+The motion of the straightened tightrope walker is described by the equation $2.96mH^2 \ddot{\alpha}_1=2.4mgH\alpha_1$. We look for its solution in the form $\alpha_1=Ae^{t/\tau}+Be^{-t/\tau}$.
+
+In order for the tightrope walker to return to the initial position, $A=0$. Therefore $\frac{\dot{\alpha}_1}{\alpha_1} = - \frac{1}{\tau}$.
+
+\ans{\[\frac{\dot{\alpha}_1}{\alpha_1} = - \frac{1}{\tau}=-\sqrt{\frac{30g}{37H}}\]}
+
+\qbox{B4}{Find the time $T_b$ during which the tightrope walker is bent. Express the answer in terms of $\alpha_0$, $\beta_0$, $H$ and $g$. You may assume that $\alpha_0\ll{\beta_0}$.}{1.0}
+As shown above, the velocity of the tightrope walker immediately after straightening up (after the second change of shape) is $\dot{\alpha}_\text{f}=-\frac{\alpha}{\tau}$. The velocity immediately before bending is $\dot{\alpha}_\text{i}=\frac{\alpha_0}{\tau}$, since this this process is equivalent, up to a change of the sign of time, to the one described in the previous question.
+
+The change of angular momentum in the bent configuration:
+
+\[\Delta L=2.96mH^2\cdot(\alpha_\text{f}-\alpha_\text{i} )=-\frac{5.92mH^2 \alpha_0}{\tau}\]Taking into account the condition $\alpha_0 \ll \beta_0$, the moment of forces is $M\simeq-\frac{7}{37} mgH\beta_0$.
+
+The angular momentum changes due to the moment $M$ during the time $T_b=\frac{\Delta L}{M}$. From this we obtain the answer $T_b=28.18 \frac{\alpha_0}{\beta_0} \sqrt{\frac{H}{g}}$.
+
+\ans{\[T_b=28.18 \frac{\alpha_0}{\beta_0} \sqrt{\frac{H}{g}}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C.Kapitza's pendulum (4 points)}
+\qbox{C1}{Assume that at the moment $t=T/2$ the pendulum was at rest and tilted by a small angle $\varphi_0$. Sketch the graph of the dependence of the angle of inclination $\varphi$ on time, and determine the angular displacement of the pendulum $\Delta{\varphi}$ at the moment $t=T$, that is, $\Delta{\varphi}=\varphi(T)-\varphi(T/2)$. You may assume that $\Delta{\varphi}\ll{\varphi_0}$.}{1.5}
+When the acceleration is directed upwards (for example, $0 < t < T$), the inertial force is directed downwards. The equation of motion for this case:
+
+\[ \ddot{\varphi}=\frac{2v_0}{lT} \varphi.\]Since the displacements from the position $\varphi_0$ are small, the motion can be considered uniformly accelerated: $\ddot{\varphi}=\frac{2v_0}{lT} \varphi_0$.
+
+Taking into account the initial conditions $\dot{\varphi}\left(\frac{T}{2}\right)=0$, $\varphi\left( \frac{T}{2}\right)=\varphi_0$, we obtain the dependence $\varphi(t) = \varphi_0 + \frac{v_0}{lT} \left( t- \frac{T}{2} \right)^2$. After $t=T$ the moment of force changes direction, and the motion is described by a similar law. The amplitude of the change of the angle is $\Delta \varphi=\frac{v_0 T}{4 l } \varphi_0$.
+
+\ans{\phimg[375pt]{sfigs/s1.png}}
+
+\ans{\[\Delta \varphi=\frac{v_0 T}{4 l } \varphi_0\]}
+
+\qbox{C2}{Since we are still neglecting gravity, only the inertial force has a non-zero moment about the hinge. Find the time-averaged value of this moment of the inertial force over a time $2T$.}{1.5}
+Let us calculate the average moment ``head-on'':
+
+\[ \langle M \rangle = \langle ml a \varphi \rangle = ml \langle a \cdot \left[ \left(\varphi -\langle \varphi \rangle \right) + \langle \varphi \rangle \right] \rangle = ml \langle a (\varphi - \langle \varphi \rangle ) \rangle + ml \langle \varphi \rangle \langle a \rangle  = - mla_0 \langle |\varphi - \langle \varphi \rangle| \rangle + 0 \]
+
+Let us calculate the average of the absolute deviation:
+
+\[ \langle |\varphi(t) - \varphi| \rangle = \frac{2}{t} \int\limits_0^\frac{T}{2} \Delta \varphi\left( 1- \frac{4t^2}{T^2}\right) dt = \frac{2}{3} \Delta \varphi = \frac{v_0 T}{6 l} \varphi_0\]Then the expression for the average moment of force is $\langle M \rangle =-\frac{mv_0^2}{3} \varphi_0$
+
+\ans{\[\langle M \rangle =-\frac{mv_0^2}{3} \varphi_0\]}
+
+\qbox{C3}{Now let us take gravity into account. Write down the inequality that must be satisfied by $g$, $T$, $l$ and $v_0$ for the vertical position to exist.}{1.0}
+Gravity does not affect the value of the average moment of the inertial force obtained earlier. The moment of gravity, equal to $mgl \varphi_0$, is added. Then the equation of motion has the following form: $l^2 \ddot{\varphi} = \left( gl - \frac{v_0^2}{3} \right) \varphi_0$. The vertical position will be stable when the right-hand side is negative, that is, a restoring moment arises.
+
+\ans{\[v_0^2>3gl\]}
+\end{document}

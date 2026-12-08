@@ -1,0 +1,149 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-26.6pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Churyumov--Gerasimenko Comet (5 points)}
+\end{center}
+\vspace{-3.7pt}
+
+Comet 67P/Churyumov--Gerasimenko was discovered on 23 October 1969 by the Soviet astronomer Klim Churyumov in Kyiv on photographic plates of another comet taken by Svetlana Gerasimenko in September at the Alma-Ata Observatory. At first it was taken to be a fragment of 32P/Comas Solà, but then it turned out that the object moves along a completely different orbit.
+
+\par\vspace{4.40pt}\parthead{Part A. The present (1.6 points)}
+\noindent One of the possible ways of precisely studying an orbit is spectral analysis. The emission spectrum of the comet is shifted relative to the reference lines of atoms and radicals because of the Doppler effect. From this shift one can calculate the projection of the velocity of the comet onto the line of sight (the line connecting the observer and the comet), the radial velocity.
+
+\noindent\absfig{86.5pt}{220.2pt}{\includegraphics[width=425.2pt]{figs/f1.png}}\par
+\vspace*{268pt}
+
+The graph shows the dependence $v_r(r)$ of the radial velocity of the object 67P on its heliocentric distance $r$ (the observer is placed at the centre of the Sun).
+
+The mass of the Sun is $M_S$, the gravitational constant is $G$, $1~\text{AU}$ = the distance from the Earth to the Sun (\textbf{but the numerical values of these quantities are not given}).
+
+\par\vspace{0.00pt}\qbox{A1}{For an ellipse one can define the eccentricity parameter $e=\sqrt{1-b^2/a^2}$, where $a$ and $b$ are the semi-major and semi-minor axes of the ellipse respectively. Find the eccentricity $e$ of the orbit of comet Churyumov--Gerasimenko.}{0.3}
+
+\par\vspace{-0.50pt}\qbox{A2}{The total energy of a body moving along an elliptical orbit does not depend on its eccentricity, but depends only on the length of the semi-major axis $a$. Find the speed $v$ of the comet as a function of the distance $r$. Express the answer in terms of $a$, $r$ and physical constants.}{0.5}
+
+\par\vspace{0.60pt}\qbox{A3}{Find the radial velocity $v_r$ as a function of the distance $r$. Express the answer in terms of $a$, $r$, $e$ and physical constants.}{0.5}
+
+\par\vspace{-1.70pt}\qbox{A4}{Using the graph, find the value of the length of the semi-major axis $a$ of the orbit of the comet.}{0.3}
+
+\newpage
+\vspace*{-17.6pt}\parthead{Part B. The future (1.7 points)}
+\noindent On 10 February 2015 the Sun was exactly between comet Churyumov--Gerasimenko and the Earth, the distance between the latter two being $d_0=3.70~\text{AU}$. Just half a year later, on 13 August, the passage of the comet through the perihelion of its orbit was recorded.
+
+\par\vspace{-5.30pt}\qbox{B1}{When will the comet pass the perihelion next time?}{0.2}
+
+\par\vspace{0.70pt}\qbox{B2}{Estimate when the next close approach of the comet to the Earth can be expected (the distance at a close approach exceeds the minimum possible one by no more than 15\%). The planes of the orbits of the Earth and the comet coincide, as do the directions of the angular velocities. Consider the orbit of the Earth to be circular.}{1.5}
+
+\par\vspace{4.70pt}\parthead{Part C. The past (1.7 points)}
+\noindent The gravitational influence of the large planets of the Solar System can significantly change the orbits of other bodies. Computer simulation has shown that before 1959 the perihelion of comet 67P/Churyumov--Gerasimenko was at a distance $q_l=2.70~\text{AU}$ from the Sun. As a result of the interaction with Jupiter this distance decreased, while the eccentricity practically did not change. Since then the orbit has not been perturbed any more.
+
+\par\vspace{6.80pt}\qbox{C1}{Write down the current perihelion distance $q$ of the comet.}{0.2}
+
+\par\vspace{0.30pt}\qbox{C2}{Find the change $\Delta{(v^2)}$ of the square of the magnitude of the velocity of the comet in the interaction with Jupiter. Express the answer in terms of $q$, $q_l$, $v_{r_{max}}$, $e$. Also obtain the numerical value of $\Delta{(v^2)}$.}{1.0}
+
+\par\vspace{1.10pt}\qbox{C3}{Find the angle $\Delta{\psi}$ by which the velocity vector of the comet turned as a result of the described interaction, if it is known that it does not exceed $30^{\circ}$. Assume that Jupiter moves along a circular orbit of radius $R=5.20~\text{AU}$.}{0.5}
+\end{document}

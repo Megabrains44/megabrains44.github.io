@@ -1,0 +1,162 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Gravitational Lensing}
+\end{center}
+\vspace{4pt}
+
+\parthead{Part A. The deflection angle for a flyby past a massive body}
+
+\noindent This problem considers one of the effects of the general theory of relativity (hereafter GR), the theory describing relativistic gravity. It turns out that gravity acts not only on ordinary bodies but also on light. A light ray is deflected when it passes near a massive body.
+
+This effect served as one of the first confirmations of GR in 1919.
+
+\qbox{A1}{Consider a star of mass $M$. Let a body of small mass fly past it, initially having a large (but non-relativistic) speed $v$, with $v^2\gg{GM/R}$, where $R$ is the smallest distance between the centres of the bodies during the flight. Find the angle by which it is deflected from its initial direction.}{1.0}
+
+\qbox{A2}{Now consider a photon moving with the speed of light $c$. For it the relation $E=pc$ holds, where $E$, $p$ are the energy and momentum of the photon. Assume that the gravitational force acting on the photon is given by the law of universal gravitation, where the quantity $E/c^2$ is used instead of the mass. Find the deflection angle $\delta$ of the photon.}{0.3}
+
+\qbox{A3}{GR predicts a value exactly $2$ times larger than the one you found. Write down the expression for the deflection angle $\delta$ predicted by GR. In what follows, use precisely this value. Writing $\delta$ in the form $\delta=r_0/R$, express $r_0$ in terms of $G$, $M$ and $c$.}{0.2}
+
+\parthead{Part B. Theory of gravitational lensing.}
+
+\noindent An observer sees the light from a distant star (let us call it the source), which on its way passes by another star; let us call it the ``lens''. Consider the distances $a$ and $b$ to be known.
+
+\phimg[296pt]{figs/img1.png}
+
+\qbox{B1}{Assuming first that the Earth, the light source and the centre of the lens lie on one straight line ($\alpha=0$), find the angle $\theta_0$ at which the light arrives at the observer. What does the observer see in this case? The angle $\theta_0$ is called the Chwolson--Einstein angle after the people who developed the theory of lensing.}{1.0}
+
+\qbox{B2}{Find the numerical value of $\theta_0$ (in arcseconds), taking the masses of the source and lens stars equal to the mass of the Sun, $2\cdot{10^{30}~\text{kg}}$, their radii equal to the radius of the Sun, $R=7\cdot{10^8}~\text{m}$, and the distances $a=b=10~\text{kpc}$. One parsec is $1~\text{pc}=3\cdot{10^{16}}~\text{m}$, the speed of light is $c=3\cdot{10^8}~\text{m}/\text{s}$, and the gravitational constant is $G=6{.}67\cdot{10^{-11}}~(\text{N}\cdot{\text{m}}^2)/\text{kg}^2$.}{0.5}
+
+By analogy with the deflection of light rays by an ordinary lens, this phenomenon is usually called ``gravitational lensing''. However, this is simply common jargon. Gravitational lensing has nothing in common with an ordinary thin lens. \textbf{Analogies with geometrical optics are not applicable!}
+
+In what follows, the general case $\alpha\neq{0}$ is considered. The plane perpendicular to the plane of the figure and passing through the lens star perpendicular to the observer--lens line will be called the lens plane. Always assume that \textbf{the images lie in the lens plane.}
+
+\qbox{B3}{How many images will the observer see in the general case $\alpha\neq{0}$? Find the angle for each of them. Express it in terms of the angles $\alpha$, $\theta_0$.}{1.0}
+
+\qbox{B4}{Let the radius of the lens star be $R_L$. For the previous question, find the angle $\alpha_\text{max}$ at which all the images are still visible. Express $\alpha_\text{max}$ in terms of $a$, $R_L$ and $\theta_0$. Calculate it for the parameters given in question B2.}{1.0}
+
+\qbox{B5}{Find $\Gamma_\perp$, the linear magnification of the lens in the direction perpendicular to the plane of the figure. To do this, slightly displace the source in this direction and see by how much the image is displaced in the same direction.}{1.0}
+
+\qbox{B6}{Now find $\Gamma_\parallel$, the linear magnification in the direction lying in the plane of the figure and perpendicular to the line of sight.}{1.0}
+
+\qbox{B7}{Let the source have small but non-zero dimensions. Knowing $\Gamma_\perp$ and $\Gamma_\parallel$, find the total magnification of the gravitational lens $\Gamma$. By definition, this is the ratio of the area of the image (lying in the lens plane) to the area of the projection of the source onto the plane perpendicular to the line of sight.}{0.5}
+
+\qbox{B8}{As is well known, a converging lens focuses rays, increasing the energy flux. A gravitational lens has the same property. Let the observer's telescope receive an energy flux $N_0~\left[\text{W}\right]$ from the source in the absence of the lens. Find the factor $\mu$ by which the lens increases the received energy flux. Consider the light flux from the lens star to be negligibly small. Assume that the observer sees all possible images ($\alpha\neq{0}$) and sums the energy fluxes from them.}{1.5}
+
+\qbox{B9}{Find the value of $\mu$ for $\alpha=\theta_0$. Plot a qualitative graph of the dependence $\mu(y)$, where $y=\alpha / \theta_0$.}{0.5}
+
+\qbox{B10}{It follows from the formula obtained that $\mu\to{\infty}$ as $\alpha\to{0}$. What actually limits $\mu$?
+
+Using the numerical data of question B2, estimate the value of $\mu_{max}$.}{0.5}
+
+\parthead{Part C. Observation of microlensing}
+
+\noindent Lensing is usually observed when the light source and the lens are not stars but galaxies or clusters of galaxies, whose masses are enormous. In such cases the resulting angle $\theta_0$ can be of the order of $1$ arcsecond, which is accessible to observation with optical telescopes. But for the case of star--star lensing in our galaxy (also called microlensing the angle $\theta_0$ is so small that it is not possible to ``resolve'' the lensing picture, i.e. to see the lens and the images separately, by optical means. This can only be achieved with a system of several radio telescopes, which is an interferometer with an enormous baseline and can measure very small angles.
+
+\qbox{C1}{Nevertheless, microlensing can still be observed with optical telescopes. To do this one has to measure the energy flux from stars, which, as we have found out, changes during lensing, when one star passes behind another. The process of lensing of stars in the Galaxy lasts about $\tau=40~\text{days}$. If during this time we observe the star at least once, then, knowing its standard luminosity, we will understand that we are observing gravitational lensing. Assume that there are $N=2\cdot{10^{11}}$ stars in our Galaxy, their masses are approximately equal to the mass of the Sun, and the characteristic size of the Galaxy is $L=10~\text{kpc}$. Estimate how many stars $N_0$ must be observed monthly in order to find $k=10$ gravitational lensing events in $t=1~\text{year}$.}{1.0}
+
+\end{document}

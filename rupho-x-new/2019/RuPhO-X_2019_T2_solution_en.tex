@@ -1,0 +1,162 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Thermoelectricity and the Peltier Effect}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{A1}{Find the magnitude of the current in the circuit if the coefficients $\alpha$ and $\beta$ are given. Find the powers $P_1$ and $P_2$ released at both contacts.}{1.0}
+Let us write down the contact potential difference:
+
+\[\begin{cases} \varphi_1 - \varphi_2 = \beta + \alpha T_2 \\ (\varphi_1 - IR_1) - (\varphi_2 + IR_2) = \beta + \alpha T_1 \\ \end{cases}\]
+
+Then the current is $I=\alpha\frac{T_2 - T_1}{R_1 + R_2}$. Therefore
+
+\[P_1 = (\beta + \alpha T_1) \alpha\frac{T_2 - T_1}{R_1 + R_2}\]\[P_2 = - (\beta + \alpha T_2) \alpha\frac{T_2 - T_1}{R_1 + R_2}\]
+
+\phimg[225pt]{sfigs/s1.png}
+
+\qbox{A2}{From general thermodynamic considerations and the statement of the problem, indicate the sign of the coefficients $\alpha$ and $\beta$.}{1.0}
+The statement of the problem says ``At a contact the potential of conductor 1 is always higher than that of conductor 2'', which is possible only when $\alpha \geq 0 $ and $\beta > 0$
+
+\qbox{A3}{From general thermodynamic considerations and the statement of the problem, find the minimum possible value of the coefficient $\beta$.}{1.0}
+The circuit considered can be regarded as a heat engine whose useful power is the heat $P_\text{use}=I^2(R_1 + R_2)$ released in the load. The power supplied to the system is $-P_2 = (\beta + \alpha T_2) I$. The efficiency $\eta$ must not exceed the efficiency of the Carnot engine:
+
+\[ \eta = \frac{P_\text{use}}{P_1}=\frac{\alpha(T_2 - T_1)}{\beta + \alpha T_2} \leq \frac{T_2 - T_1}{T_2},\]therefore $\beta / \alpha \geq 0$. Therefore the minimum value is $\beta_\mathrm{min}=0$.
+
+\qbox{A4}{On the answer sheet, mark with a plus the contacts with the direct Peltier effect and with a minus those with the reverse one, and also indicate with an arrow the direction of the current in the circuit.}{0.5}
+\begin{center}\begin{tabular}{|c|c|c|}\hline
+Contact \#1 & + & For $T_2>T_1$ we get $P_1>0$, so the Peltier effect is direct \\ \hline
+Contact \#2 & - & For $T_2>T_1$ we get $P_2<0$, so the Peltier effect is reverse \\ \hline
+Direction of current & Anticlockwise & For $T_2>T_1$ we get $I>0$ \\ \hline
+\end{tabular}\end{center}
+
+\qbox{B1}{Find the temperatures $T_1$ and $T_2$ of the first and second vessels at the moment when the current in the system stops.}{1.5}
+The current in the system stops when the temperature difference becomes zero. Let us denote the heat capacity of the mass $m$ of water by $C$. We write the equations for the temperatures of the vessels:
+
+\[ \begin{cases} C \dot{T}_1 = P_1 = \alpha^2 T_1 \frac{T_2 - T_1}{R_1 + R_2} \\ -C \dot{T}_2 = P_2 = -\alpha^2 T_2 \frac{T_2 - T_1}{R_1 + R_2} \end{cases}.\]
+
+Dividing the first equation by $T_1$ and the second by $T_2$, we obtain
+
+\[ \frac{\dot{T}_1}{T_1} + \frac{\dot{T}_2}{T_2} = 0 \quad \Rightarrow \quad \ln \frac{T_\text{f}}{T_{1,0}} + \ln \frac{T_\text{f}}{T_{2,0}} = 0 \quad \Rightarrow \quad T_\text{f} = \sqrt{T_{1,0} \cdot T_{2,0}} = 46^\circ \text{C}\]
+
+\qbox{B2}{Find the heats $Q_1$ and $Q_2$ released in the resistors}{1.0}
+The same current flows through the resistors, therefore $Q_1/Q_2 = R_1/R_2$. The total heat $Q = Q_2 (1 + R_1/R_2)$ released in the resistors can be found from the law of conservation of energy for the whole system:
+
+\[Q + 2 C T_\text{f} = C T_{1,0} + C T_{2,0} \quad \Rightarrow \quad Q = C \left( T_{2,0}+T_{1,0}  - 2 \sqrt{T_{1,0} T_{2,0}}{}\right) = C \left( \sqrt{T_{2,0}} - \sqrt{T_{1,0}} \right)^2\]\[Q_1 =  cm \left( \sqrt{T_{2,0}} - \sqrt{T_{1,0}} \right)^2\frac{R_1}{R_1 + R_2} \quad Q_2 =  cm \left( \sqrt{T_{2,0}} - \sqrt{T_{1,0}} \right)^2\frac{R_2}{R_1 + R_2}\]
+
+\qbox{C1}{Find the maximum voltage $U_0$ delivered by such a battery if $\alpha=1000~\text{mV}/\text{K}$.}{0.5}
+The voltage of the battery is $U_0 = (R_1 + R_2) I = \alpha (T_2- T_1) = 196~\text{V}$
+
+\qbox{C2}{Assuming that the main heat losses occur in the wire between the two reservoirs (the left one), and neglecting losses in the wires leading to the load and also in the walls of the reservoir, find the value of the current $I_0$ at which the ratio of the useful work to the heat received by the nitrogen is maximal. Find the value of this maximum coefficient. Consider the thermal conductivity $\chi$ and resistivity $\rho$, as well as the cross-section $S$ and length $l$ of the left wire, to be given. The wire between the reservoirs runs mainly outside. Assume that $\frac{\alpha^2\Delta{T}}{\rho\chi}\gg{1}$.}{2.5}
+The useful power is equal to $P_\text{u} = I^2 R$. The power received by the nitrogen is:
+
+\[ P_\text{n} = \alpha T_1 I + \chi \frac{\Delta T S}{l}.\]Hence their ratio $\gamma$ is:
+
+\[\gamma = \frac{I^2 R}{\alpha T_1 I + \chi \frac{\Delta T S}{l}}, \quad \Rightarrow \quad \gamma' = \frac{2 IR \left(\alpha T_1I + \chi \frac{\Delta T S}{l}\right) - \alpha T_1 I^2 R }{\dots} \quad > 0 \]
+
+\end{document}

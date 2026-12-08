@@ -1,0 +1,218 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Electric Arc}
+\end{center}
+\vspace{13.4pt}
+
+\qbox{A1}{Write down the conditions of mechanical equilibrium for the plasma cord and find the dependence of the pressure on the radial coordinate $p(r)$.}{1.0}
+The magnetic field in the plasma cord at a distance $r$ from the centre (from the circulation theorem):
+
+\[B=\mu_0\dfrac{j\pi r^2}{2\pi r}=\dfrac{\mu_0 jr}{2}\]Let us single out a cylindrical layer of length $l$, radius r and thickness $\mathrm dr$, which contains $n (r) \cdot 2 \pi r\cdot  l\cdot \mathrm dr$ electrons moving with speed $v (r)$; the current density is $j=e nv$. The condition of mechanical equilibrium for it is written as:
+
+\[0=F_\text{L} -\mathrm dp \cdot 2 \pi r d ; \hspace{3.5 cm}\mathrm dp \cdot 2 \pi rl=-2\pi e nv Brl \mathrm dr=-\pi\mu_0 j^2 r^2 l \mathrm dr\]Integrating, we obtain the dependence:
+
+\[p(r)=p(0)-\mu_0 j^2 r^2/4\]Since we are given the temperature and concentration of the electron gas on the axis, we have $p(0)=nkT$.
+
+\ans{\[p(r)=nkT-\mu_0 j^2 r^2/4\]}
+
+\qbox{A2}{Assuming that the pressure at the boundary of the cord is negligibly small, obtain the dependence of the radius of the cord on the voltage, using the relation $j=\lambda E$, where $E$ is the electric field strength and $\lambda$ is the conductivity of the medium (consider it constant). The relation above is Ohm's law written in differential form}{0.5}
+Assuming that the pressure at the boundary is zero (negligibly small), we obtain the dependence of the radius of the cord on the current density:
+
+\[\mu_0 j^2 R^2=4nkT, \hspace{3cm} R=\sqrt{\dfrac{4nkT}{\mu_0 j^2}}\]On the other hand,
+
+\[E=\dfrac{U-U_0}{d}=\dfrac{j}{\lambda}\]Hence:
+
+\ans{\[R=\dfrac{d}{\lambda(U-U_0)}\sqrt{\dfrac{4nkT}{\mu_0}}\]}
+
+\qbox{A3}{Show that a dependence of similar form follows from the results of questions A1 and A2. Find the values of $a$ and $b$ in terms of the given parameters of the arc and physical constants.}{0.5}
+The total current in the arc:
+
+\[I=j\pi R^2=\dfrac{4\pi dnkT}{\lambda\mu_0(U-U_0)}\]Hence:
+
+\[U=U_0+\dfrac{4\pi dnkT}{\lambda\mu_0 I},\]which coincides with what is required
+
+\qbox{B1}{Plot the current--voltage characteristics for the whole circuit (except the source) for each of the cases. Mark on the graph the points at which a discharge can arise.}{1.0}
+For the series connection we have the current--voltage characteristic \[U=RI+a+\dfrac{b}{I};\] for the parallel one the current--voltage characteristic is ambiguous and is given by the formula
+
+\[U=Ir+\dfrac{a+IR\pm\sqrt{(a-IR)^2-4bR}}{2}\]
+
+\ans{\phimg[375pt]{sfigs/s1.png}}
+
+The points at which a discharge can arise are the intersections of the current--voltage characteristic with the horizontal line $U=\varepsilon$.
+
+\qbox{B2}{Using circuits, graphs and formulas, analyse the possibilities of obtaining a stable discharge. Indicate all the points where a stable and an unstable discharge are obtained.}{2.0}
+To analyse stability it is convenient to look for the intersections of the current--voltage characteristic of the arc with the load line $U=\varepsilon-RI$:
+
+\phimg[375pt]{sfigs/s2.png}
+
+Let us denote the points of intersection by A and B. If at the point A the current accidentally increases by some amount $\Delta I$, then the voltage across the ends of the arc $\varepsilon-rI$ decreases; however, for the arc to burn it must be even smaller, since the current--voltage characteristic lies below the load line; thus the voltage will continue to decrease, and the current to grow. At the point B, on the contrary, when the current increases the applied voltage decreases, whereas it should increase; to ensure this, the current decreases.
+
+In the general case the stability condition can be stated as follows: the total differential resistance of the circuit $\dfrac{\mathrm dU}{ \mathrm dI}$ is greater than zero.
+
+\qbox{B3}{Find the values of the current in the discharge (the so-called operating points) in terms of $\mathcal{E}$, $R$, $r$, $a$, $b$.}{0.5}
+We simply solve the quadratic equation:
+
+\[\varepsilon=( R+r) I +a+\dfrac{b}{I}\]We obtain two values of the current:
+
+\[I_{\pm}=\dfrac{\varepsilon-a\pm\sqrt{(\varepsilon-a)^2-4b(R+r)}}{2(R+r)}\]With a negative discriminant the load line and the current--voltage characteristic of the arc have no intersections.
+
+\ans{\[I_{\pm}=\dfrac{\varepsilon-a\pm\sqrt{(\varepsilon-a)^2-4b(R+r)}}{2(R+r)}\]}
+
+\qbox{B4}{Find the condition for stability of the discharge current. Express the answer in terms of $R$, $r$ and $b$.}{1.5}
+The condition of positive differential resistance looks
+
+like
+
+\[\dfrac{\mathrm d}{\mathrm dI}(a+\dfrac{b}{I}+I(R+r))=R+r-\dfrac{b}{I^2}>0\]Hence:
+
+\[I^2>\dfrac{b}{R+r}\]Note that the positive root of the equation from the previous question does indeed satisfy this condition.
+
+\ans{\[I^2>\dfrac{b}{R+r}\]}
+
+\qbox{B5}{Find the maximum value of the resistance $R$ for which a steady discharge can be obtained for a given source $\left(\mathcal{E}{,}r\right)$.}{0.5}
+The stable root disappears when the roots $I_{\pm}$ coincide, i.e.
+
+\[R=\dfrac{(\varepsilon-a)^2}{4b}-r\]
+
+\ans{\[R=\dfrac{(\varepsilon-a)^2}{4b}-r\]}
+
+\qbox{B6}{Draw on one graph the dependence of the released power on the current $P=f(I)$ for each element of the circuit and for the circuit as a whole. Mark on the graph the points at which the arc can burn.}{1.0}
+The power released in the active resistance
+
+\[P_1=I^2(R+r)\]and in the arc
+
+\[P_2=UI=a+bI\]All the powers, including the total one ($\varepsilon I$), are shown in the figure. Burning is possible at the points A and B
+
+\ans{\phimg[375pt]{sfigs/s3.png}}
+
+\qbox{C1}{Determine the form of the dependence of the coefficients $a$ and $b$ on the length of the arc and the numerical values of the characteristic parameters.}{1.0}
+Taking the dependence $U(l)$ at $I=\operatorname{const}$ for different currents, we see that the coefficients are a linear function of the discharge length. Subtracting the lines $U(l)$ for different currents, we can find that $b=c+dL$ and both coefficients $c$ and $d$; then we can find $a$ and make sure that it does not depend on $L$.
+
+Numerical answers:
+
+\[b=16.7~\text{W}+10~\dfrac{\text{W}}{\text{mm}}L, \hspace{3cm} a=39.3~\text{V}\]
+
+\ans{\[b=16.7~\text{W}+10~\dfrac{\text{W}}{\text{mm}}L, \hspace{3cm} a=39.3~\text{V}\]}
+
+\qbox{C2}{The following experiment is carried out with the arc studied in question C1. After a stable discharge has been obtained, the length of the arc gap begins to increase, while the emf in the circuit is changed so as to keep the current through the arc constant and equal to $I=5~\text{A}$. The total ohmic resistance of the circuit (without the arc) is $R=2~\Omega$. Determine:
+
+\begin{enumerate}
+\item at what length of the arc the discharge becomes non-steady;~
+\item what the emf of the source will be at that moment.
+\end{enumerate}}{0.5}
+In the previous questions it was obtained that the discharge is stable under the condition
+
+\[I^2>\dfrac{c+dL}{R};\]it follows that it ceases to be stable at
+
+\[L=\dfrac{I^2R-c}{d}\approx 3.3~\text{mm}\]From Kirchhoff's law, the total voltage in the circuit is then
+
+\[\varepsilon=a+IR+\dfrac{c+dL}{I}=a+2IR\approx 59~\text{V}\]
+
+\ans{\[L=\dfrac{I^2R-c}{d}\approx 3.3~\text{mm}\]\[\varepsilon=a+IR+\dfrac{c+dL}{I}=a+2IR\approx 59~\text{V}\]}
+
+\end{document}
