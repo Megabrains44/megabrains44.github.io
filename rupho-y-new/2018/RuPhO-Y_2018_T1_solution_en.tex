@@ -1,0 +1,325 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Plasmon Resonance and SERS}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Free electron gas (1.4 points)}
+\qbox{A1}{The electric field leads to a collective displacement $\vec{r}(t)$ of the electrons in the direction of the field. Determine the dependence $\vec r(t)$ and the polarization vector of the medium $\vec P(t)$ in the steady state.}{1.1}
+Let us write Newton's second law for an electron moving in the given field ($e > 0$):
+
+\[m \frac{d^2}{d t^2} \vec{r}(t)=-e \vec{E}_0 \sin (\omega t)\]
+
+Integrating the equation of motion with the conditions that the coordinate and the velocity are bounded as $t\to\infty$, we obtain the answer to the first question
+
+\ans{\[\vec{r}(t)=\cfrac{e\vec{E}_0}{m\omega^2}\sin\omega t\]}
+
+As a result of the redistribution of charges, the medium acquires a dipole moment. The dipole moment is directed opposite to the vector $\vec r$. Thus, the required polarization vector (as the dipole moment per unit volume) is equal to:
+
+\[\vec P=-\cfrac{\vec r\cdot e (nrS)}{rS}=-ne\vec r,\]
+
+where $S$ is the cross-sectional area in the plane perpendicular to $\vec r$. The final answer:
+
+\phimg[225pt]{sfigs/img1.jpg}
+
+\ans{\[\vec{P}(t)=-\cfrac{ne^2\vec{E}_0}{m\omega^2}\sin\omega t\]}
+
+\qbox{A2}{Calculate the permittivity of the metal $\varepsilon(\omega)$ and plot the graph of this dependence.}{0.3}
+Using the relations between the electric displacement, the field strength and the polarization vectors, we obtain:
+
+\[\varepsilon_0\varepsilon(\omega)\vec E_0=\varepsilon \vec E_0 + \vec P,\]
+
+taking into account the answer to question A1, we obtain the answer:
+
+\ans{\[\varepsilon(\omega)=1-\cfrac{ne^2}{\varepsilon_0m\omega^2}\]
+
+\phimg[161pt]{sfigs/img2.png}}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Plasmon resonance (7.9 points)}
+\qbox{B1}{Determine the field $\vec{E}_{in}$ inside the sphere and its dipole moment $\vec{d}_0$ .}{2.6}
+This question of the problem is the classical problem of finding the field inside a dielectric sphere placed in a constant electric field. One of the solutions is given below.
+
+Let us consider an auxiliary case: let us find the electric field inside a uniformly charged sphere. From symmetry considerations, the field must be directed along the radius. Let us write Gauss's theorem for a spherical surface of arbitrary radius inside the sphere:
+
+\[4\pi r^2E=\cfrac{4}{3}\pi r^3\rho\cfrac{1}{\varepsilon_0},\]
+
+whence
+
+\[E=\cfrac{\rho r}{3\varepsilon_0},\]
+
+or in vector form:
+
+\[\vec E=\cfrac{\rho}{3\varepsilon_0}\vec r.\]
+
+\phimg[225pt]{sfigs/img3.jpg}
+
+In accordance with the model proposed in the problem statement, let us consider the system as two uniformly charged spheres shifted relative to each other by a small vector $\vec\delta$ and placed in the external field $\vec E_0$. At an arbitrary point of the violet region we calculate the field:
+
+\[\vec E_{in}=\vec E_0 + \cfrac{-\rho}{3\varepsilon_0}\vec r_1 + \cfrac{\rho}{3\varepsilon_0}\vec r_2=\vec E_0 + \cfrac{\rho}{3\varepsilon_0}(\vec r_2 - \vec r_1)=\vec E_0 - \cfrac{\rho\vec\delta}{3\varepsilon_0}.\]
+
+\phimg[224pt]{sfigs/img4.png}
+
+Let us now write the boundary conditions at the point ``+'' of the sphere. The boundary condition for the jump of the field strength vector in the presence of a charge:
+
+\[\vec E_{in} + \cfrac{\vec\sigma}{\varepsilon_0} = \vec E_{out},\]
+
+where $\vec\sigma=\rho\vec\delta$ is the surface charge density multiplied by the unit vector directed along $\vec\delta$. It is convenient to write everything in vector form in this way.
+
+Since there are no free charges at the point ``+'', the normal component of the vector $\vec D$ is continuous, and taking into account the relation between the field strengths via the permittivity:
+
+\[\vec E_{out} = \varepsilon\vec E_{in}.\]
+
+Solving the system of the three equations given above for $\vec E_{in}, \vec E_{out}$ and $\vec\sigma$, we obtain:
+
+\phimg[225pt]{sfigs/img5.jpg}
+
+\ans{\[\vec{E}_{in}=\cfrac{3}{\varepsilon+2}\vec{E}_0\]}
+
+The dipole moment of the system is equal to the charge of the spheres multiplied by the vector $\vec\delta$, i.e.
+
+\[\vec d_0=\cfrac{4}{3}\pi R^3\rho\cdot \vec\delta=\cfrac{4}{3}\pi R^3\vec\sigma,\]
+
+and the vector $\vec\sigma$ is also obtained from the solution of the system of equations above. Thus:
+
+\ans{\[\vec{d_0}=4\pi R^3\cfrac{\varepsilon_0(\varepsilon-1)}{\varepsilon+2}\vec{E}_0\]}
+
+\qbox{B2}{Draw the pattern of electric field lines in the system (inside, near and far from the sphere), assuming $\varepsilon(\omega)=-3$.}{0.7}
+\ans{\phimg[336pt]{sfigs/img6.png}}
+
+\qbox{B3}{At a certain value $\varepsilon(\omega_{res})=\varepsilon_{res}$, the amplitude of the electric field inside the sphere $\left|\vec{E}_{in}\right|$ begins to grow without bound. Determine the value of $\varepsilon_{res}$.}{0.2}
+\ans{\[\varepsilon_{res}=-2\]}
+
+\Needspace{14\baselineskip}
+\qbox{B4}{An oscillating dipole radiates energy. Estimate the power $I$ of these losses using dimensional analysis and the fact that the intensity of dipole radiation depends only on the amplitude of the dipole moment $\left|\vec{d}_0\right|$, the frequency of its oscillations $\omega_{res}$, the speed of propagation of waves c and the electric constant $\varepsilon_0$.}{0.6}
+\[I=\varepsilon_0^\alpha\cdot |\vec d_{sp}|^\beta\cdot \omega_{res}^\gamma\cdot c^\zeta\]
+
+Let us write down the dimensions of the quantities
+
+$[I] = \text{N}\cdot \text{m}\cdot \text{s}^{-1}$
+
+$[\varepsilon_0]=\text{C}^2\cdot \text{N}^{-1}\cdot \text{m}^{-2}$
+
+$[d]=\text{C}\cdot \text{m}$
+
+$[\omega]=\text{s}^{-1}$
+
+$[c] = \text{m}\cdot \text{s}^{-1}$
+
+Solving the system, we obtain $\alpha=-1, \beta=2, \gamma=4, \zeta=-3$.
+
+\ans{\[I=\frac{\left|\vec{d}_{sp}\right|^2 \omega_{\text {res }}^4}{\varepsilon_0 c^3}\]}
+
+\qbox{B5}{Estimate the average energy pumped into the system by the external field under the conditions of plasmon resonance at $\omega=\omega_{res}$. From the energy balance condition, estimate the amplitude of the field inside the sphere at resonance.}{3.8}
+Let us estimate the energy pumped into the system as the average potential energy of the dipole over a period.
+
+\[W=-(\vec d, \vec E)=d_0E_0\cos^2\omega t=\cfrac{d_0E_0}{2}(1-\cos 2\omega t)\]
+
+\[\overline W=\cfrac{d_0E_0}{2}\]
+
+Thus, the average power over a period is equal to
+
+\[P=\overline W/T=\cfrac{d_0E_0\omega_{res}}{4\pi}\]
+
+and up to a factor can be estimated as
+
+\[P\sim d_0 E_0 \omega_{res}.\]
+
+In the equilibrium case, the pumped power must be carried away by radiation, $P=I$, or
+
+\[d_0 E_0 \omega_{res}=\frac{\left|\vec{d}_{0}\right|^2 \omega_{\text {res }}^4}{\varepsilon_0 c^3},\]
+
+taking into account that $d_0=\varepsilon_0 E_{in}R^3$ from question B1, we obtain the answer:
+
+\ans{\[E_{in}=E_0 \left(\cfrac{c}{\omega_{res}R}\right)^3\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Raman spectroscopy (1.3 points)}
+\qbox{C1}{Consider two weights of masses $m_1$ and $m_2$ connected to each other by a spring of stiffness $k$. Determine the frequency $\omega_0$ of small oscillations in the system.}{0.7}
+The classical problem of the reduced mass.
+
+Let the displacements of the weights relative to the equilibrium position be $x_1$ and $x_2$, respectively. Let us write the equations of motion:
+
+\[\begin{cases}
+ m_1 \ddot x_1 = -k (x_1 - x_2)\\
+ m_2 \ddot x_2 = +k(x_1 - x_2)
+ \end{cases},\]
+
+dividing the first equation by $m_1$ and the second by $m_2$ and subtracting the second from the first, we arrive at
+
+\[\ddot x_1 - \ddot x_2 = -\left(\cfrac{k}{m_1} + \cfrac{k}{m_2}\right)(x_1 - x_2).\]
+
+The equation above is the equation of harmonic oscillations with the frequency
+
+\phimg[225pt]{sfigs/img7.jpg}
+
+\ans{\[\omega_0=\sqrt{\cfrac{k(m_1 + m_2)}{m_1m_2}}\]}
+
+\qbox{C2}{Assuming the amplitude of the mechanical oscillations about the equilibrium position to be small, write an explicit expression for $\alpha(x)$ in the linear approximation, if $\alpha(0)=\alpha_0$ and $\frac{d\alpha}{dx}\bigg|_{x=0}=\beta_0$.}{0.2}
+\ans{\[\alpha(x)=\alpha_0 + \beta_0 x\]}
+
+\qbox{C3}{Calculate the dipole moment of the diatomic molecule in the external field $\vec{E}_0\cos\omega t$. Present the answer in the form:
+
+\[\vec{d}=\sum_i\vec{d}_i\cos\omega_it\]}{0.2}
+\[d = \varepsilon_0(\alpha_0 + \beta_0 x_0 \cos\omega_0 t)E_0\cos \omega t,\]
+
+which, after expanding the brackets, gives the answer
+
+\ans{\[d = \varepsilon_0\alpha_0E_0\cos\omega t + \\
+ + \cfrac{1}{2}\varepsilon_0\beta_0 x_0 E_0 \cos(\omega-\omega_0)t + \\
+ + \cfrac{1}{2}\varepsilon_0\beta_0 x_0 E_0 \cos(\omega+\omega_0)t\]}
+
+\qbox{C4}{The detector registers the dipole radiation of the molecule. The expression from the previous question corresponds to several peaks at the frequencies $\omega_i$. The height of each peak is equal to the intensity of radiation of the individual dipole $\vec{d}_i$ . For each peak, determine its frequency and height. Express the answer in terms of $\varepsilon_0$, $\alpha_0$, $\beta_0$, $x_0$, $\omega$, $\omega_0$ and $\vec{E}_0$.}{0.2}
+Using the value of the radiation intensity found in question B4, for each of the frequencies from question C3 we obtain
+
+\ans{\begin{center}\begin{tabular}{|c|c|}\hline
+Frequency & Amplitude \\ \hline
+$\omega$ & $\cfrac{\varepsilon_0 (\alpha_0 E_0)^2 \omega^4}{c^3}$ \\ \hline
+$\omega-\omega_0$ & $\cfrac{\varepsilon_0 (\beta_0 x_0 E_0)^2 (\omega-\omega_0)^4}{4c^3}$ \\ \hline
+$\omega+\omega_0$ & $\cfrac{\varepsilon_0 (\beta_0 x_0 E_0)^2 (\omega+\omega_0)^4}{4c^3}$ \\ \hline
+\end{tabular}\end{center}}
+
+\Needspace{10\baselineskip}
+\parthead{Part D. Surface-enhanced Raman spectroscopy (3.4 points)}
+\qbox{D1}{At what point in space should a molecule of the substance under study be placed so that it is in the electric field of maximum strength?}{1.2}
+The maximum field will be at the two points where the external field $\vec E_0$ and the dipole field created by the sphere are co-directed. These are diametrically opposite points of the sphere, with the diameter chosen collinear to the field $\vec E_0$.
+
+\ans{\phimg[130pt]{sfigs/img8.png}}
+
+\qbox{D2}{Calculate the enhancement factor $g(\omega)$ of the electric field at this point, $g(\omega)=\underset{\vec{r}}{\max}\frac{\left|\vec{E}(\vec{r})\right|}{\left|\vec{E}_0\right|}$. Express the answer in terms of the permittivity of the metal $\varepsilon(\omega)$.}{0.3}
+In the notation of question B1, the question asks for the ratio $E_{out}/E_0$, i.e.
+
+$\cfrac{E_{out}}{E_0}=\cfrac{\varepsilon(\omega)E_{in}}{E_0}=\cfrac{3\varepsilon(\omega)}{\varepsilon(\omega) + 2}$
+
+\ans{\[g(\omega)=\cfrac{3\varepsilon(\omega)}{\varepsilon(\omega) + 2}\]}
+
+\Needspace{8\baselineskip}
+\qbox{D3}{From the experimental data given in the figure above, estimate the enhancement factor $g$ of the electric field due to plasmon resonance (consider the peak at the Raman shift $\omega_0/c=1000~\text{cm}^{-1}$). Assume that the condition $\omega_0\ll{\omega}$ is satisfied.}{1.4}
+Let us read off the quantities needed for the calculations from the graph:
+
+\[I_{SERS}=3\cdot 10^6~\text{a.u.}\] \[I_{Raman}=0.45\cdot 10^6~\text{a.u.}\] \[N_{SERS} = 1.4\cdot 10^7\] \[N_{Raman}=1.3\cdot 10^{14}\]
+
+Let us calculate the enhancement factor
+
+\[g=\sqrt[4]{\cfrac{I_{SERS}/N_{SERS}}{I_{Raman}/N_{Raman}}}\]
+
+\ans{\[g\approx 92\]}
+
+\qbox{D4}{Using the results of the second part of the problem, estimate the size $R$ of the metal particles used in the experiment, if the wavelength of the incident radiation is $\lambda=785~\text{nm}$.}{0.5}
+Using the answers to questions B5 and D2, we obtain:
+
+\[\cfrac{E_{in}}{E_0}=\cfrac{g(\omega_{res})}{|\varepsilon(\omega_{res})|}=\left(\cfrac{c}{\omega_{res} R}\right)^3=\left(\cfrac{\lambda}{2\pi R}\right)^3,\] whence
+
+\[R\sim \cfrac{\lambda}{2\pi (g/\varepsilon)^{1/3}}.\]
+
+Let us carry out the calculations for $g=92, |\varepsilon|=2, \lambda=735~\text{nm}$ and obtain
+
+\ans{\[R\sim 35~\text{nm}\]}
+
+\end{document}

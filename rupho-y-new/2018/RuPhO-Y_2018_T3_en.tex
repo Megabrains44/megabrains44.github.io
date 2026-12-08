@@ -1,0 +1,158 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Gravitational Waves}
+\end{center}
+\vspace{13.4pt}
+
+Constant electric and gravitational fields are described by a similar set of equations (as long as we consider fields far from black holes). However, if we consider changes of the fields in time, the equations change. Therefore one cannot simply transfer the equations
+
+of electromagnetic waves to gravitational ones. Nevertheless, for the expressions given below, the difference will only be in a numerical coefficient.
+
+\parthead{Part A. Dipole radiation}
+
+Charges that move with acceleration lose kinetic energy by emitting electromagnetic waves. This radiation is called dipole radiation. The power of dipole radiation is expressed as follows:
+
+\[P_{ed}=\cfrac{\ddot{\vec{d}}^2}{6\pi\varepsilon_0c^3}\]
+
+where $\ddot{\vec{d}}$ is the second derivative of the dipole moment, $c$ is the speed of light, and $\varepsilon_0$ is the electric constant. The dipole moment of a system of charges is defined as $\vec{d}=\sum_i\vec{r}_iq_i$, where $\vec{r}_i$ is the radius vector of the charge $q_i$. If the dipole oscillates harmonically, the frequency of the emitted wave will be equal to the frequency of the oscillations.
+
+\qbox{A1}{Let an electron of charge $-e$ and mass $m$ revolve around an atomic nucleus of charge $+Ze$ at a distance $r$ from it. Consider this system to be NON-quantum. Find the total radiated power and the wavelength of the emitted waves. Express the answer in terms of $e$, $Z$, $m$, $r$ and fundamental constants.}{1.4}
+
+\qbox{A2}{One can try to calculate the power of dipole radiation for gravitational waves. The charge $q_i$ will correspond to the mass $m_i$, and the gravitational dipole moment will be $\vec{d}_g=\sum_i\vec{r}_im_i$. Show that $P_{gd}=0$.}{1.0}
+
+\parthead{Part B. Quadrupole radiation}
+
+Let a binary star consist of two identical stars of mass $M$, which revolve in a circular orbit of radius $R$ with angular frequency $\omega$.
+
+\qbox{B1}{Express $\omega$ in terms of $M$, $R$ and fundamental constants.}{1.0}
+
+\qbox{B2}{In question A2 you had to show that there is no dipole gravitational radiation. But there is quadrupole radiation. By analogy with dipole radiation, its power should be proportional to the second derivative (with respect to time) of the quadrupole moment.
+
+The gravitational quadrupole moment is proportional to the quantity $MR^2$. So, the power of quadrupole radiation will be $P_{gd}=AM^2R^4$, where the parameter $A$ depends on $\omega$ and fundamental constants. (Consider $\omega$ an independent quantity, although for a binary star it will be a function of $M$ and $R$.) Find the expression for $P_{gd}$ by dimensional analysis.}{0.5}
+
+\qbox{B3}{Gravitational waves are characterized by the following dimensionless quantity $h=\Delta{l}/l$, where $l$ is the distance between two points in space, and $\Delta{l}$ is the change of this distance due to the wave. The energy flux density $S$ is proportional to the square of the amplitude, $S=Kh^2_0$. Using dimensional analysis, find $K$ as a function of $\omega$ and fundamental constants.}{0.5}
+
+\qbox{B4}{The propagation of quadrupole radiation is, generally speaking, anisotropic. In a very rough model, assuming the radiation to be isotropic, find the amplitude $h_0$ of the gravitational wave at a distance $L$. Express the answer in terms of $M$, $R$ and physical constants.}{1.0}
+
+\parthead{Part C. The LIGO experiment}
+
+The energy of a binary star decreases due to the emission of gravitational waves. Thus, the distance between the two stars decreases. The process will continue until the stars collide with each other. In the LIGO experiment (11 February 2016), gravitational waves were observed that were emitted immediately before the merger of two black holes. As the radius of a black hole one can take the Schwarzschild radius $R_s$. Because of gravitational attraction, light propagating within a sphere of this radius cannot leave it. To calculate the value of $R_s$ correctly, knowledge of general relativity is needed.
+
+\qbox{C1}{Express $R_s$ in terms of the mass of the black hole $M$ and fundamental constants.
+
+\emph{Note:} If the calculation is carried out using only the knowledge of special relativity and the law of universal gravitation, the correct answer will be twice as large as the one found.}{1.0}
+
+In the LIGO experiment, the time dependence of the parameter $h$ of gravitational waves was measured with a laser interferometer (Fig.\,1).
+
+\phimg[375pt]{figs/f1.png}
+
+\qbox{C2}{Using the graph shown in Fig.\,1, estimate the mass $M$ of the black holes that merged, assuming their masses to be equal. The gravitational constant is $G=6.67\cdot{10^{-11}}~\text{m}^3/(\text{kg}\cdot{\text{s}}^2)$, the speed of light is $c=3\cdot{10^8}~\text{m}/\text{s}$.}{1.5}
+
+\qbox{C3}{Estimate the distance $L$ to these black holes.}{1.5}
+
+\end{document}

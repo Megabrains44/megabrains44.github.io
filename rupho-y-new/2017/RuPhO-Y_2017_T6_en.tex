@@ -1,0 +1,150 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont A Long Time Ago in a Galaxy Far, Far Away...}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Modification of Newtonian dynamics}
+
+\noindent The dependence of the orbital speed of stars and gas in a galaxy on the distance to the centre of the galaxy is called the rotation curve of the galaxy. According to Newtonian dynamics, the speed should decrease with distance from the centre of the galaxy (Fig.~1A), assuming that most of the mass of the galaxy is located in its centre. However, it turns out that in fact the speed is an almost constant function of the radius (Fig.~1B). One way of resolving this discrepancy can be obtained by modifying Newtonian dynamics as follows.
+
+\phimg[200pt]{figs/img1.png}\vspace{-2pt}\centerline{\fontsize{10}{12}\selectfont Fig.~1.}\par\vspace{4pt}
+
+\noindent The acceleration due to gravity depends not simply on the mass $m$, but on $m\cdot{\mu\left(\frac{a}{a_0}\right)}$, where $\mu(x)$ is some function whose value tends to one for large arguments ($x\gg{1}$) and to $x$ for small arguments ( $x$ slightly less than $1$), $a$ is the acceleration due to gravity, and $a_0$ is a constant. Thus Newton's $2$nd law takes the form: $F=m\cdot{\mu\left(\frac{a}{a_0}\right)a}$.
+
+The centripetal acceleration of stars and gas clouds at the outskirts of spiral galaxies will, as a rule, be smaller than $a_0$.
+
+The graph of the actually measured rotation curve of the Milky Way is shown in Figure~2.
+
+$1~kpc=\text{kiloparsec}$, $1~\text{parsec}=3\cdot{10^{16}}~\text{m}$.
+
+\phimg[300pt]{figs/img2.png}\vspace{-2pt}\centerline{\fontsize{10}{12}\selectfont Fig.~2.}\par\vspace{4pt}
+
+\qbox{A1}{How does the orbital speed of rotation depend on the distance to the nucleus of the galaxy in the case of ordinary Newtonian dynamics? Assume that the mass of the galaxy is concentrated in its nucleus.}{0.5}
+
+\qbox{A2}{Suppose that in reality the orbital speed of rotation}{1.0}
+
+\qbox{A3}{Using the part of the curve on the graph with $r<1~\text{parsec}$, estimate the mass of the nucleus of the Milky Way, assuming that Newtonian dynamics works near the nucleus at distances to the nucleus of the galaxy $r<1~\text{parsec}$. Assume that the main contribution to gravitation comes only from the mass in the nucleus.}{1.0}
+
+\qbox{A4}{Taking into account the modified Newtonian dynamics described above, prove that at large distances from the nucleus of the galaxy, where the acceleration due to gravity is small, the orbital speed does not depend on the distance to the centre and is equal to a constant. Let this speed far away be $v_\infty$. How are the constants $a_0$ and $v_\infty$ related? Using the graph, estimate $v_\infty$.}{1.0}
+
+\qbox{A5}{Estimate the value of the constant $a_0$ from the data of the graph, assuming that in reality the mass of the whole Milky Way is $k=10^6$ times larger than the mass of the nucleus.}{0.5}
+
+\parthead{Part B. Tidal forces}
+
+\qbox{B1}{It is known that the power of the tidal friction forces acting on the Earth, caused by the revolution of the Moon around it, is $N\approx{10^{12}~\text{W}}$. Estimate in order of magnitude the increase in the length of the Earth day $\Delta{T}_\text{E}$ and of the lunar month $\Delta{T}_\text{M}$ over the time $\tau=100~\text{million years}$.
+
+The mean radius of the Moon's orbit is $R=4\cdot{10^5}~\text{km}$, the mass of the Moon is $m_\text{M}=10^{22}~\text{kg}$, its orbital period is $T_\text{M}=27.3~\text{days}$, and the moment of inertia of the Earth is $I=8\cdot{10^{37}}~\text{kg}\cdot{\text{m}}^2$. The orbital motion of the Moon is in the same direction as the rotation of the Earth about its axis.}{3.0}
+
+\parthead{Part C. Relativistic processes}
+
+\qbox{C1}{A relativistic $\pi^0$ meson decayed into two gamma quanta with energies $E_1=81~\text{MeV}$ and $E_2=450~\text{MeV}$. Find the angle $\varphi$ between the directions in which the gamma quanta fly apart. The mass of the $\pi^0$ meson is $135~\text{MeV}$.}{1.0}
+
+\qbox{C2}{A positron with energy ($\gamma=3$) collides with an electron at rest. The resulting gamma quanta fly apart symmetrically with respect to the direction of the positron. Find the angle $\varphi$ between the directions in which the gamma quanta fly apart.}{2.0}
+
+\end{document}

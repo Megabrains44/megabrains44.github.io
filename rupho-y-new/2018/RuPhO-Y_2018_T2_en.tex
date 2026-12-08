@@ -1,0 +1,154 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Magnetars}
+\end{center}
+\vspace{13.4pt}
+
+Magnetic fields can be found everywhere. For example, the magnetic field of the Earth is $25-60~\mu\text{T}$, strong permanent magnets give a field of about $1~\text{T}$, magnetic fields created in laboratories can reach an induction of $45~\text{T}$, and the magnetic fields of neutron stars and magnetars are up to $10^{11}~\text{T}$. In this problem we will consider several effects associated with strong magnetic fields.
+
+The energy density of the magnetic field is $w=\frac{B^2}{2\mu\mu_0}$, where $\mu_0=1.3\cdot{10^{-6}}~\text{N}/\text{A}^2$ is the magnetic constant and $\mu$ is the relative magnetic permeability of the medium. Systems always try to occupy a state with lower energy, from which it follows that ferromagnets ($\mu\gg{1}$) are drawn into regions of strong magnetic fields, while diamagnetic substances ($\mu<1$) are pushed out. The magnetic susceptibility $\chi=\mu-1$ of diamagnets is a small quantity, $|\chi|\ll{1}$, so for the pushing-out force to be significant, the magnetic field must be strong. Water is a diamagnet ($\chi=-9\cdot{10^{-6}}$ ), and animals consist mainly of water. Therefore a frog can levitate in a sufficiently strong magnetic field.
+
+Let the height of the frog $H$ not exceed $h_0=10~\text{mm}$, and assume that the square of the field induction depends on the coordinate as shown in Fig.\,1.
+
+\phimg[375pt]{figs/f1.png}
+
+\centerline{\fontsize{10}{12}\selectfont Fig.\,1. A levitating frog and the dependence of the square of the magnetic field $B^2$ on the height $z$}
+
+\qbox{A1}{Find the values of the field induction $B_0~\text{(in T)}$ at which the frog will levitate. Assume that the frog consists entirely of water. The density of water is $\rho=1000~\text{kg}/\text{m}^3$. The free-fall acceleration is $g=9.8~\text{m}/\text{s}^2$.}{1.5}
+
+Stars consist of plasma, and it is a very good conductor of electricity. Therefore the magnetic field lines are as if ``frozen'' into the moving plasma (Fig.\,2). When a star contracts and turns into a neutron star, an instantaneous growth of the magnetic field induction of the star occurs.
+
+\phimg[130pt]{figs/f2.png}
+
+\centerline{\fontsize{10}{12}\selectfont Fig.\,2. Magnetic field lines during the compression of plasma}
+
+\qbox{B1}{Let the magnetic field induction at the pole of the star be $B_s=100~\mu\text{T}$ and its average density $\rho_s=1400~\text{kg}/\text{m}^3$. What will the magnetic field induction $B_n$ at the pole become when the star turns into a neutron star? The density of the matter of a neutron star is $\rho_n=5\cdot{10^{17}}~\text{kg}/\text{m}^3$.}{1.0}
+
+\qbox{B2}{In reality, the magnetic fields of a neutron star look different. Let us consider a very simplified model. The inner part of the star contracts to the size of a neutron star, while the outer part remains the same size. Let the star rotate with angular velocity $\omega_s$ before the contraction. Express the new angular velocity of rotation of the inner part of the star $\omega_n$ in terms of $\omega_s$, $\rho_s$ and $\rho_n$.}{1.0}
+
+Since the angular velocities of rotation of the inner and outer parts of the star are different, the field lines will look as shown in the figure.
+
+\phimg[375pt]{figs/f3.png}
+
+\centerline{\fontsize{10}{12}\selectfont Fig.\,3. Field lines inside a neutron star}
+
+Carry out the calculations under the following simplifying assumptions:~
+
+\begin{enumerate}
+\item solve the problem in the two-dimensional case, i.e. consider the star to be cylindrical;
+\item assume that the field was cylindrically symmetric at the initial moment of time;~
+\item the field lines begin on the inner cylinder and end on the outer one.
+\end{enumerate}
+
+\qbox{B3}{Let the initial field induction at the outer cylinder be $B_0$. Find the field induction $B$ as a function of time $t$ ($t\gg{1/\omega_n}$) in the region where the field lines are ``stretched''. Express the answer in terms of $B_0$, $\omega_n$ and $t$.}{1.5}
+
+\qbox{B4}{Let us adopt the following model. When the star contracts, the gravitational energy is converted into the kinetic energy of rotation (neglect the thermal energy), which is then converted into magnetic energy. Under these assumptions, estimate the maximum magnetic field induction $B_\text{max}$ of a neutron star of mass $M_n=4\cdot{10^{30}~\text{kg}}$ and radius $r_n=13~\text{km}$. The gravitational constant is $G=6.67\cdot{10^{-11}}~\text{m}^3/(\text{kg}\cdot{\text{s}}^2)$}{1.0}
+
+\qbox{C1}{Very strong magnetic fields can influence the chemical properties of a substance by changing the shapes of the electron orbits. This happens when the Lorentz force acting on the electron becomes greater than the Coulomb interaction with the nucleus. Estimate the magnetic field induction $B_H$ needed to bend the orbit in a hydrogen atom. The radius of the electron orbit is $R_H=5\cdot{10^{-11}~\text{m}}$. The electron charge is $e=1.6\cdot{10^{-19}~\text{C}}$, the electron mass is $m_e=9.1\cdot{10^{-31}}~\text{kg}$, the electric constant is $\varepsilon_0=8.85\cdot{10^{-12}~\text{F}/\text{m}}$.}{1.0}
+
+\end{document}

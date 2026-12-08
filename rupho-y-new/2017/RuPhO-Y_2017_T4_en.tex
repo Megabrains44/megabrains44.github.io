@@ -1,0 +1,189 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Theory of Elasticity}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Determination of the elastic moduli}
+
+\noindent Various kinds of deformation give rise to stresses in a solid body. Suppose that, upon deformation, some point of the body that had the coordinate $x$ is displaced by an amount $s$. If the displacement were the same for all points of the body, we would simply get a parallel translation of the solid body. Let us therefore assume that at the neighbouring point with coordinate $x+ dx$ the displacement differs slightly from $s$ and equals $s+ds$. The strain at a point is by definition equal to:
+\[\varepsilon = \frac{ds}{dx}.\]
+Forces that produce tensile (compressive) deformations are called tensile (compressive) forces. The stresses corresponding to these kinds of forces are defined as the force per unit of the corresponding area:
+\[\sigma = \frac{F}{S}\]
+The concept of stress has the advantage over the concept of force that it can be defined locally at every point. It is defined as the local vector of the force acting on a unit area of some imaginary plane inside the body.
+
+Strains and stresses of a solid body are related by:
+\[\sigma = E \varepsilon,\]
+where the quantity $E$ is called Young's modulus.
+
+Let us consider the strains and stresses in a bar. Let a homogeneous and isotropic body have the shape of a parallelepiped. Forces $F_x$, $F_y$ and $F_z$ are applied perpendicular to its opposite faces. Let us denote the corresponding stresses by $\sigma_x$, $\sigma_y$ and $\sigma_z$. Let us determine the strains that arise under the action of these forces. Assuming the strains to be small, we use the principle of superposition of small strains.
+
+Let us direct the coordinate axes parallel to the edges of the parallelepiped. Let $l_x$, $l_y$ and $l_z$ be the lengths of these edges.
+
+If only the force $F_x$ acted, the edge $l_x$ would receive an increment $\Delta_1 l_x$ determined by the relation
+\[\frac{\Delta_1 l_x}{l_x} =\frac{\sigma_x}{E}.\]
+If only the force $F_y$ acted, the dimensions of the bar perpendicular to the $y$ axis would decrease. In particular, the edge $l_x$ would then receive a negative increment $\Delta_2 l_x$, which can be calculated by the formula
+\[\frac{\Delta_2 l_x}{l_x} = - \frac{\mu \sigma_y}{E},\]
+where $\mu$ is called Poisson's ratio. Young's modulus and Poisson's ratio completely characterize the elastic properties of an isotropic material. All other elastic constants can be expressed in terms of $E$ and $\mu$. The relative increment of the edge $l_x$ under the action of the force $F_z$ alone would be
+\[\frac{\Delta_3 l_x}{l_x} =-\frac{\mu \sigma_z}{E}.\]
+If all the forces act simultaneously, then according to the principle of superposition of small strains the resulting elongation of the edge $l_x$ is
+\[\Delta l_x=\Delta_1 l_x+\Delta_2 l_x+\Delta_3 l_x.\]
+
+The elongations of the edges $l_y$ and $l_z$ are calculated similarly. As a result we find
+\[ \begin{cases} \varepsilon_x = \dfrac{\sigma_x}{E} - \dfrac{\mu }{E} (\sigma_y + \sigma_z)\\[2pt] \varepsilon_y = \dfrac{\sigma_y}{E} - \dfrac{\mu }{E} (\sigma_x + \sigma_z)\\[2pt] \varepsilon_z = \dfrac{\sigma_z}{E} - \dfrac{\mu }{E} (\sigma_x + \sigma_y) \end{cases} \]
+
+These equations are called the generalized Hooke's law.
+
+In this part of the problem you are asked to consider particular cases of deformation of elastic bodies and to find the elastic coefficients in these cases.
+
+\qbox{A1}{Consider the case of uniform (all-round) compression, when all the stresses $\sigma_x$, $\sigma_y$,$\sigma_z$ are equal and negative (a constant pressure acts on the bar from all sides, $P= -\sigma_x=-\sigma_y=-\sigma_z$). The bulk modulus is the quantity $K$ defined by the relation:
+\[\frac{\Delta V}{V}= - \frac{P}{K},\]
+where $V$ is the volume of the bar. Determine the bulk modulus $K$ in terms of $E$ and $\mu$.}{1.0}
+
+\qbox{A2}{Consider the case of uniaxial tension. In this case a homogeneous rod can be stretched or compressed only in one direction, along the axis that you should take as the coordinate axis $x$. The transverse dimensions of the rod do not change! (the surrounding medium prevents this). The uniaxial tension modulus is the quantity $E'$ defined by the relation:
+\[\frac{\Delta l_x}{l_x} =\frac{\sigma_x}{E'} .\]
+Determine the uniaxial tension modulus $E'$ in terms of $E$ and $\mu$.}{1.0}
+
+\parthead{Part B. Determination of the moment of elastic forces in bending}
+
+\noindent In this part of the problem you are required to determine the moment that arises in a homogeneous beam of arbitrary cross-section when it is bent. The cross-section of the beam is the same along its whole length. Let the beam be straight before the deformation. Drawing the sections $AB$ and $A'B'$ normal to the axis of the beam, let us mentally cut out of it an infinitesimal element $AA'B'B$ (see fig.) whose length we denote by $l_0$. Because the selected element is infinitesimal, we will assume that as a result of bending the lines $AA'$, $NN'$, $BB'$ and all lines parallel to them turn into circles with centres lying on the axis $O$ perpendicular to the plane of the figure. The outer fibres lying above the line $NN'$ are lengthened in bending, and the fibres lying below the line $NN'$ are shortened. The length of the line $NN'$ remains unchanged. This line is called the neutral line. The section of the (undeformed) beam through it by a plane perpendicular to the plane of the figure is called the neutral section. Let $R$ be the radius of curvature of the neutral line $NN'$. Then $l_0=R \alpha$, where $\alpha$ is the central angle subtended by the arc $NN'$.
+
+\phimg[120pt]{figs/img1.png}
+
+\qbox{B1}{Consider a fibre of the beam located at a distance $\xi$ from the neutral section (the quantity $\xi$ is positive if the fibre is above the neutral section and negative if it is below). Find the elongation $\Delta l(\xi)$ of this fibre. Express the answer in terms of $l_0$, $\alpha$, $\xi$.}{0.5}
+
+\qbox{B2}{Determine the tension $\tau$ acting along the fibre under consideration. Express the answer in terms of Young's modulus $E$, $\xi$, $\alpha$, $R$, $l_0$.}{0.5}
+
+\qbox{B3}{Let the neutral line and the neutral section pass through the centre of gravity of the cross-section of the beam. Then the sum of the forces in one section is equal to zero. Express in integral form (an integral over the area of the section, $dS$ being the area element of integration) the moment of the tension forces acting on the section $AB$. Express the answer in terms of $E$, $\xi$, $\alpha$, $R$, $l_0$.}{2.0}
+
+\qbox{B3}{Note the integral obtained in the previous part. Let us introduce the notation $I=\int \xi^2 dS$. The quantity $I$ is called the moment of inertia of the cross-section of the beam, by analogy with the corresponding quantity introduced when considering the rotation of a body about a fixed axis. However, unlike the latter quantity, which has the dimension of mass multiplied by length squared, $I$ is a purely geometric quantity with the dimension of length to the fourth power. Determine $I$ for different shapes of the cross-section of the beam:
+\begin{itemize}
+\item A rectangular section of width $w$ and height $h$.
+\item A circular section of radius $r$.
+\item The section of a cylindrical pipe with inner diameter $r_1$ and outer diameter $r_2$.
+\end{itemize}\vspace{-6pt}}{0.9}
+
+\parthead{Part C. Determination of the parameters of the deflection of a beam}
+
+\qbox{C1}{Consider a homogeneous rod with Young's modulus $E$, of circular cross-section of radius $r$ and length $l_0$, which rests on two symmetrically placed supports $C$ and $D$. Forces $F$ directed in the same way are applied to the ends $A$ and $B$ of the rod. Find the radius of curvature $R(x)$ of the bent beam at each point along its length (measure the coordinate $x$ along the unbent rod from its centre). Express the answer in terms of $E$, $F$, $a$, $r$, $l_0$.
+
+The force of gravity should be neglected compared with $F$. Assume also that $R \gg l_0$.}{1.5}
+
+\phimg[170pt]{figs/img2.png}
+
+\qbox{C2}{Consider a beam of rectangular cross-section of width $w$, height $h$ and length $l_0$, rigidly fixed in a wall at one of its ends (perpendicular to the wall at the point of fixing). A concentrated force $F$ acts on the other end of the beam. Let $x$ be the coordinate along the unbent beam measured from the wall, and $y(x)$ the vertical deviation from the unbent position of the beam. Determine the function $y(x)$. Express the answer in terms of $E$, $F$, $l_0$, $w$, $h$.
+
+The force of gravity should be neglected compared with $F$. Assume also that for any $x$: $y(x) \ll l_0$.
+
+In solving you may need the formula for the radius of curvature of a line given by the equation $y(x)$: $R=\frac{\left(1+y'(x)^2\right)^{3/2}}{y'' (x)}$.}{2.0}
+
+\phimg[129pt]{figs/img3.png}
+
+\qbox{C3}{Determine the deflection of the beam from part C2. The deflection is the displacement $\lambda$ of the free end of the beam under the action of the applied force $F$. Express the answer in terms of $E$, $F$, $l_0$, $w$, $h$.}{0.6}
+
+\end{document}

@@ -1,0 +1,206 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Plasmon Resonance and SERS}
+\end{center}
+\vspace{13.4pt}
+
+Surface-enhanced Raman spectroscopy (SERS) is one of the most striking optical phenomena discovered over the last 40 years. SERS is based on plasmon resonance, a strong enhancement of the electric field near metallic nanoparticles under certain conditions. To determine these conditions and to understand how SERS works, one has to learn how to describe the properties of a metal placed in an alternating electromagnetic field.
+
+Recall that the properties of a substance in an electric field obey the following relations:
+
+\[\vec{D}=\varepsilon_0\varepsilon\vec{E}\quad\vec{D}=\varepsilon_0\vec{E}+\vec{P}\]
+
+where $\vec{E}$ and $\vec{D}$ are the electric field strength and the electric displacement respectively, $\varepsilon$ is the permittivity of the substance, $\vec{P}$ is the polarization vector (the dipole moment per unit volume), and $\varepsilon_0=8.85\cdot{10^{-12}}~\text{F}/\text{m}$ is the electric constant.
+
+At the interface between two media in the absence of free charges, the tangential component of the electric field strength and the normal component of the electric displacement are continuous.
+
+In the case of an alternating electric field, the permittivity of a substance (including metals) depends on the frequency of the electromagnetic field.
+
+\parthead{Part A. Free electron gas (1.4 points)}
+
+Consider an infinite space filled with a metal: positively charged ions form a regular crystal lattice, free electrons move in the space between them, and the concentrations of charges of both signs are the same and equal to $n$.
+
+A uniform alternating electric field $\vec{E}\sin\omega t$ is created inside the metal. The ions are infinitely heavy and stationary, and the effective masses of the electrons are equal to $m$. Within the simplest model, one may assume that the field acting on an individual electron coincides with $\vec{E}\sin\omega t$. All other forces (including dissipative ones) are small.
+
+\qbox{A1}{The electric field leads to a collective displacement $\vec{r}(t)$ of the electrons in the direction of the field. Determine the dependence $\vec r(t)$ and the polarization vector of the medium $\vec P(t)$ in the steady state.}{1.1}
+
+\qbox{A2}{Calculate the permittivity of the metal $\varepsilon(\omega)$ and plot the graph of this dependence.}{0.3}
+
+\parthead{Part B. Plasmon resonance (7.9 points)}
+
+Consider a dielectric sphere with permittivity $\varepsilon$ in a uniform stationary electric field $\vec{E}$.
+
+In a uniform field, the mobile charges inside the sphere are displaced, and the field in the system can be represented as a superposition of the external field $\vec{E}$ and the field of two oppositely charged spheres separated by a small distance along the vector $\vec{E}$ (see Fig.\,1).
+
+\phimg[110pt]{figs/f1.png}
+
+\qbox{B1}{Determine the field $\vec{E}_{in}$ inside the sphere and its dipole moment $\vec{d}_0$ .}{2.6}
+
+Let us study the behaviour of a metallic sphere of radius $R$ in the field of a plane wave with frequency $\omega$ and amplitude $\vec{E}_0$. It turns out that if the wavelength and the penetration depth of the field into the metal are much larger than the size of the sphere, then its behaviour is similar to the behaviour of a dielectric sphere in a constant electric field, except that the permittivity to be used is the quantity $\varepsilon(\omega)$, similar to the one calculated in the previous question. As the wave passes, the amplitude of the external field at the location of the sphere changes, $\vec{E}=\vec{E}_0\cos\omega t$, and the dipole moment also changes, $\vec{d}=\vec{d}_0\cos\omega t$.
+
+\qbox{B2}{Draw the pattern of electric field lines in the system (inside, near and far from the sphere), assuming $\varepsilon(\omega)=-3$.}{0.7}
+
+\qbox{B3}{At a certain value $\varepsilon(\omega_{res})=\varepsilon_{res}$, the amplitude of the electric field inside the sphere $\left|\vec{E}_{in}\right|$ begins to grow without bound. Determine the value of $\varepsilon_{res}$.}{0.2}
+
+A significant increase of the amplitude of the electric field inside and outside the sphere at the frequency $\omega_{res}$ is called plasmon resonance. We obtained an infinite answer because we did not take energy dissipation into account. Now let us take dissipation into account and assume that the main losses in the system are associated with dipole radiation.
+
+\qbox{B4}{An oscillating dipole radiates energy. Estimate the power $I$ of these losses using dimensional analysis and the fact that the intensity of dipole radiation depends only on the amplitude of the dipole moment $\left|\vec{d}_0\right|$, the frequency of its oscillations $\omega_{res}$, the speed of propagation of waves c and the electric constant $\varepsilon_0$.}{0.6}
+
+\qbox{B5}{Estimate the average energy pumped into the system by the external field under the conditions of plasmon resonance at $\omega=\omega_{res}$. From the energy balance condition, estimate the amplitude of the field inside the sphere at resonance.}{3.8}
+
+\parthead{Part C. Raman spectroscopy (1.3 points)}
+
+Let us move on to the second part of the problem and consider Raman scattering, which also underlies SERS. We begin the discussion with the structure of molecules. We will represent a molecule as a set of weights (atoms) connected to each other by springs (chemical bonds). For simplicity, in what follows we consider a molecule consisting of only two atoms.
+
+\qbox{C1}{Consider two weights of masses $m_1$ and $m_2$ connected to each other by a spring of stiffness $k$. Determine the frequency $\omega_0$ of small oscillations in the system.}{0.7}
+
+A complex molecule is characterized not by a single frequency $\omega_0$, but by a whole spectrum of eigenfrequencies. Knowing this spectrum makes it possible to unambiguously identify the substance we are dealing with. This is the main idea of SERS.
+
+Let us study the behaviour of a molecule in an external electric field $\vec{E}_0\cos\omega t$. For simplicity, assume that the atoms are not charged, i.e. in the absence of an external field the molecule has no dipole moment. However, in an external field, like a metallic ball, the molecule becomes polarized, i.e. it acquires a dipole moment
+
+\[\vec{d}=\varepsilon_0\alpha\vec{E}_0\cos\omega t\]
+
+where $\alpha$ is the polarizability of the molecule. Here we assume that the direction of the induced dipole moment $\vec{d}$ coincides with the direction of the external field
+
+The mechanical oscillations studied in the previous question never stop; the atoms in the molecule are trembling all the time. This means that the deviation $x$ of the distance between the atoms from its equilibrium value changes with time, $x=x_0\cos\omega_0t$. In turn, the ability of the molecule to become polarized depends on the relative position of the atoms, that is, $\alpha=\alpha(x)$ (see Fig.\,2).
+
+\phimg[225pt]{figs/f2.png}
+
+\qbox{C2}{Assuming the amplitude of the mechanical oscillations about the equilibrium position to be small, write an explicit expression for $\alpha(x)$ in the linear approximation, if $\alpha(0)=\alpha_0$ and $\frac{d\alpha}{dx}\bigg|_{x=0}=\beta_0$.}{0.2}
+
+\qbox{C3}{Calculate the dipole moment of the diatomic molecule in the external field $\vec{E}_0\cos\omega t$. Present the answer in the form:
+
+\[\vec{d}=\sum_i\vec{d}_i\cos\omega_it\]}{0.2}
+
+\qbox{C4}{The detector registers the dipole radiation of the molecule. The expression from the previous question corresponds to several peaks at the frequencies $\omega_i$. The height of each peak is equal to the intensity of radiation of the individual dipole $\vec{d}_i$ . For each peak, determine its frequency and height. Express the answer in terms of $\varepsilon_0$, $\alpha_0$, $\beta_0$, $x_0$, $\omega$, $\omega_0$ and $\vec{E}_0$.}{0.2}
+
+The presence of peaks at frequencies different from $\omega$ is called Raman scattering. For a good signal to reach the detector, the molecule must be placed in a strong electric field. This strong field can be created by means of plasmon resonance. This is the main difference between the idea of SERS and ordinary Raman spectroscopy.
+
+\parthead{Part D. Surface-enhanced Raman spectroscopy (3.4 points)}
+
+Consider a sphere with permittivity $\varepsilon(\omega)$ in a uniform alternating field of amplitude $\left|\vec{E}_0\right|$ under the conditions of plasmon resonance.
+
+\qbox{D1}{At what point in space should a molecule of the substance under study be placed so that it is in the electric field of maximum strength?}{1.2}
+
+\qbox{D2}{Calculate the enhancement factor $g(\omega)$ of the electric field at this point, $g(\omega)=\underset{\vec{r}}{\max}\frac{\left|\vec{E}(\vec{r})\right|}{\left|\vec{E}_0\right|}$. Express the answer in terms of the permittivity of the metal $\varepsilon(\omega)$.}{0.3}
+
+The metal particle enhances not only the incident radiation with amplitude $\left|\vec{E}_0\right|$, but also the dipole radiation generated by the molecule. This process can also be characterized by an enhancement factor $g'(\omega, \omega_0)$. If the frequency $\omega$ of the external field is large compared with the frequency $\omega_0$ of the natural oscillations of the molecule, one may assume $g'\approx{g}$. Then the intensity of the signal in a SERS experiment increases by a factor of $g^4$ compared with ordinary Raman spectroscopy.
+
+In real experiments, to enhance the signal, one usually studies not a single molecule, but a large number of them at once. The radiation of different molecules in such experiments is incoherent, so the total intensity of radiation from $N$ molecules is $NI_0$, where $I_0$ is the intensity of radiation from one molecule. An example of the results of such measurements is shown in Fig.\,3.
+
+\phimg[360pt]{figs/f3.png}
+
+Spectrum of the Raman signal. The upper curve corresponds to the SERS experiment, the lower one to ordinary Raman spectroscopy. The horizontal axis shows the Raman shift, $k_0=\omega_0/c$, and the vertical axis shows the intensity of radiation in arbitrary units. Note that in these two experiments a different number of
+
+molecules took part in forming the signal, see the labels on the graph.
+
+\qbox{D3}{From the experimental data given in the figure above, estimate the enhancement factor $g$ of the electric field due to plasmon resonance (consider the peak at the Raman shift $\omega_0/c=1000~\text{cm}^{-1}$). Assume that the condition $\omega_0\ll{\omega}$ is satisfied.}{1.4}
+
+\qbox{D4}{Using the results of the second part of the problem, estimate the size $R$ of the metal particles used in the experiment, if the wavelength of the incident radiation is $\lambda=785~\text{nm}$.}{0.5}
+
+\end{document}

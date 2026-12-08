@@ -1,0 +1,194 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\newcommand{\absfig}[3]{\begin{tikzpicture}[remember picture,overlay]\node[anchor=north west,inner sep=0pt] at ([shift={(#1,-#2)}]current page.north west){#3};\end{tikzpicture}}
+\newcommand{\narrow}{\hangindent=-212pt\hangafter=0 }
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-26.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Analemma}
+\end{center}
+\vspace{-1pt}
+
+\noindent\absfig{345.8pt}{82.0pt}{\includegraphics[width=201.3pt,height=263.6pt]{figs/p1.png}}\absfig{345.8pt}{346.6pt}{\includegraphics[width=201.3pt,height=206.8pt]{figs/p2.png}}\absfig{345.8pt}{554.4pt}{\includegraphics[width=201.3pt,height=111.7pt]{figs/p3.png}}\hspace*{15pt}\narrow People of antiquity and the Middle Ages determined time by the position of the Sun in the sky, and linked the dates of religious holidays and the daily routine to it. Many rites were performed at noon, which was defined as the time when the sun occupies its highest position in the sky. At this time, a sunbeam passing through an opening in the roof of a temple or cathedral crossed the meridian line on the floor, which indicates the ``north--south'' direction (see fig.). The Latin designations of the time before (a.m., ante meridiem) and after noon (p.m., post meridiem), which originate from that time, have survived in English. From the angular altitude of the sun at noon (as well as from the position of the stars at midnight), travellers of the past determined the geographical latitude of a ship with the help of special astronomical instruments.
+
+\vspace{3pt}\narrow The time reference system associated with the sun is called ``apparent solar time'' (AST); in it the position of the sun is determined by the azimuth corresponding to the position of the sun on the celestial sphere. When accurate mechanical clocks appeared, it turned out to be easy to verify that apparent solar time is non-uniform: during the year, the duration of the apparent solar day (the time between solar noons) changes. Thus the system of mean solar time (MST) appeared: the duration of a day in this system coincides with the average duration of a day over the year, and time runs uniformly.
+
+\vspace{3pt}\narrow If at a certain moment mean solar time is synchronized with apparent solar time (at the moment of solar culmination, noon is set on a mechanical clock), then during the year a discrepancy arises between the times determined in the two different ways: for example, at 12:00 local time the sun is on different days now west, now east of the meridian line. If during the year one marks the position of the sunbeam of the sun at 12:00, instead of a straight line one obtains a ``figure eight'' (see fig. 1b). Obviously, this figure eight is related to the position of the sun on the celestial sphere, and if, using more modern technologies, one takes photographs of the sky at a certain place with a step of 12 hours, then during the year the sun also describes a curve having the shape of a ``figure eight'' (see fig.), which we will call the analemma.
+
+\vspace{3pt}\hangindent=-212pt\hangafter=-9 The problem proposes to analyse the various factors affecting the discrepancy between AST and MST, to estimate its magnitude and to explain the shape of the analemma. Although an exact calculation of the required discrepancy is complicated and leads to cumbersome results, in practice this discrepancy is described with good accuracy by a sum of several sinusoids, whose parameters we invite you to find. For simplicity, we will consider not the Earth but another, very similar planet (see fig. 1), which rotates about its axis with a period of $\tau=24$ Earth hours, and whose year lasts $\tau N_0$. The axis of the planet's own rotation makes a small angle $\theta$ ($\theta\ll 1$) with the normal to the plane of the orbit. Consider it to be given. Also consider the eccentricity $e$ to be given.
+
+\vspace{3pt}We will assume that on the first day of the year ($N=0$) the planet is closest to the star, and the axis of rotation lies in the plane defined by the ``planet--star'' radius vector and the normal to the plane of the trajectory. (For the Earth this condition is not true, although the deviation is small.) The directions of rotation of the planet around the star and about its own axis coincide (counterclockwise when viewed from the ``northern'' pole of the ecliptic). In the northern hemisphere, at the beginning of the year the day is shorter than the night.
+
+\newpage
+\noindent\absfig{210.5pt}{56.7pt}{\includegraphics[width=177.1pt]{figs/f1.png}}\absfig{210.5pt}{271.6pt}{\includegraphics[width=177.1pt]{figs/f2.png}}\absfig{221.1pt}{503.3pt}{\includegraphics[width=155.9pt]{figs/f3.png}}%
+\vspace*{146pt}
+
+\noindent{\fontsize{10}{12}\selectfont Fig.\,1. The position $N=0$ on the first day of the year. The orbit (with eccentricity $e$) and the axis of rotation (inclined at an angle $\theta$ to the normal vector to the trajectory) of the hypothetical planet considered in the problem. The directions of rotation of the planet around the star and about its own axis coincide (counterclockwise when viewed from the northern pole of the ecliptic).\par}
+
+\vspace*{209pt}
+
+\noindent{\fontsize{10}{12}\selectfont Fig.\,2. The angular system of celestial coordinates: $\varepsilon$ is the altitude of the sun, $\Delta\lambda$ is the azimuthal deviation from the mean (southern) direction to the noon sun.\par}
+
+\vspace*{250pt}
+
+\centerline{\fontsize{10}{12}\selectfont Fig.\,3. The longitude $\lambda$ and latitude $\varphi$ of a point on the surface of the planet.}
+
+\newpage
+\vspace*{-15.4pt}
+\par\vspace{-0.10pt}\parthead{Part A. Maximum altitude of the Sun (1 point)}
+
+\par\vspace{1.70pt}\qbox{A1}{The greatest angular altitude of the sun during a day depends on the time of year and on the latitude at which the observer is located. Solve a problem worthy of an ancient navigator and find the coefficients $A_0$, $k_0$ and $\phi_0$ in the approximate expression describing the dependence of the deviation of this angular altitude (Fig.\,2) from its value averaged over all days of the year ($N$ is the number of the day). Consider the orbit to be circular.
+
+\[\Delta{\varepsilon}=A_0\sin\left(k_0N+\phi_0\right)\]\vspace{-17pt}}{0.9}
+
+\par\vspace{-2.30pt}\qbox{A2}{Draw the curve that would be described during a year by the light beam on the floor of the temple, whose positions are measured every day at 12:00 AST, and mark the positions of the cardinal directions in the drawing. (The cardinal directions on the planet under consideration are defined in the same way as on the Earth, in accordance with the direction of rotation of the planet about its axis).}{0.1}
+
+\par\vspace{4.70pt}\parthead{Part B. Eccentric orbit with a perpendicular axis (3 points)}
+\noindent In Part \textbf{B}, assume that the axis of the planet is perpendicular to the plane of the orbit ($\theta=0$), and the orbit is close to a circle ($0<e\ll 1$).
+
+\par\vspace{-5.20pt}\qbox{B1}{Indicate at which point of the orbit the apparent solar day will be the longest? The shortest?}{0.1}
+
+\par\vspace{0.20pt}\qbox{B2}{By how much is the longest apparent day longer than the shortest one?}{2.0}
+
+\par\vspace{0.30pt}\qbox{B3}{Assuming that on the first day of the year ($N=0$) the planet is closest to the star, find the parameters $A_1$, $k_1$ and $\phi_1$ of the approximate equation describing the difference between the durations of the apparent and mean solar days as a function of the number of the day in the year $N$ ($0\leq{N}\leq{364}$):
+
+\[t_{\text{day}~\text{AST}}-t_{\text{day}~\text{MST}}=A_1\sin\left(k_1N+\phi_1\right)\]\vspace{-17pt}}{0.6}
+
+\par\vspace{-1.80pt}\qbox{B4}{What difference $\Delta_1(N)$ between AST and MST will accumulate over $N$ days if the systems were synchronized on the first day of the year?}{0.2}
+
+\par\vspace{0.60pt}\qbox{B5}{What value does the greatest discrepancy between AST and MST during the year reach ($\Delta_{1\,\text{max}}$)?}{0.1}
+
+\par\vspace{4.70pt}\parthead{Part C. Inclined axis with a circular orbit (3 points)}
+\noindent Now let the planet move in a circular orbit ($e=0$), and let the axis of its own rotation be inclined from the normal to the plane of the trajectory by a small angle $\theta$ ($\theta\ll{1}$). We will assume that on the first day of the year ($N=0$) the axis of its own rotation lies in the plane formed by the normal to the plane of the trajectory and the radius vector connecting the centres of the star and the planet. We will assume that the directions of rotation of the planet around the star and about its axis coincide (both motions are counterclockwise when viewed from the ``northern'' pole of the ecliptic). In the northern hemisphere, at the beginning of the year the day is shorter than the night.
+
+\par\vspace{6.70pt}\qbox{C1}{Let us mark a point on the equator of the planet at which the star is at the zenith at some moment of time. Let us assign zero longitude $\lambda=0$ to this point and follow the points for which the star will be at the zenith exactly 1 MST day later, 2 MST days later, etc. These points form a certain curve on the surface of the planet, which can be specified in terms of the latitude $\varphi$ and the longitude $\lambda$ (see Fig.\,3). Obtain the formula for this curve.}{1.0}
+
+\par\vspace{12.20pt}\qbox{C2}{Let at some moment during the construction of the curve described in question \textbf{C1}, the star be at the zenith at a point with longitude $\lambda$. Find $\Delta{\lambda}/\Delta{t}$, where $\Delta{\lambda}$ is the change in the longitude of the point during a time $\Delta{t}$ equal to one day.}{0.2}
+
+\newpage
+\vspace*{-16.1pt}
+\par\vspace{-0.10pt}\qbox{C3}{Find the parameters $A_2$, $k_2$ and $\phi_2$ of the approximate equation that best describe the difference between the durations of the apparent and mean solar days on such a planet:
+
+\[t_{\text{day}~\text{AST}}-t_{\text{day}~\text{MST}}=A_2\sin\left(k_2N+\phi_2\right).\]\vspace{-17pt}}{1.5}
+
+\par\vspace{-1.70pt}\qbox{C4}{What difference $\Delta_2(N)$ between AST and MST will accumulate over $N$ days if both systems were synchronized on the first day of the year?}{0.2}
+
+\par\vspace{0.50pt}\qbox{C5}{What value $\Delta_{2\,\text{max}}$ does the greatest discrepancy between AST and MST during the year reach?}{0.1}
+
+\par\vspace{4.80pt}\parthead{Part D. Combination of contributions (3 points)}
+\noindent In Part \textbf{D}, for simplicity, we will assume that the contributions of the axis inclination and of the ellipticity of the orbit to the angular coordinates of the sun on the celestial sphere (see fig.) add up.
+
+\par\vspace{-5.20pt}\qbox{D1}{Obtain the dependences of both angular coordinates of the sun, $\varepsilon(N)$ and $\Delta{\lambda}(N)$, at noon MST (12:00) on the number of the day in the year $N$ at latitude $\varphi$.}{1.0}
+
+\par\vspace{0.20pt}\qbox{D2}{Sketch, in the angular coordinates of the celestial sphere $\varepsilon$ and $\Delta{\lambda}$ (up to a constant), the analemmas for the cases described in Parts \textbf{B} and \textbf{C}.}{1.0}
+
+\par\vspace{0.30pt}\qbox{D3}{Using drawings and formulas, describe a method that allows one to determine $e$ and $\theta$ from the parameters of the analemma.}{0.2}
+
+\vspace{-4pt}\noindent\absfig{137.2pt}{416pt}{\includegraphics[width=323.1pt,height=302pt]{figs/f4.png}}\hspace*{15pt}The figure below shows the analemmas of four planets. The horizontal and vertical axes show $\Delta\lambda$ and $\varepsilon$ in degrees, respectively.
+
+\vspace*{300pt}
+
+\par\vspace{9.50pt}\qbox{D4}{Determine the numerical values of $e$ and $\theta$ for the planets whose analemmas are shown in the figure, and also indicate at which latitudes $\varphi$ the measurements of the curves shown were made (all measurements were made in the northern hemisphere). The horizontal and vertical axes show $\Delta\lambda$ and $\varepsilon$ in degrees, respectively.}{0.8}
+\end{document}

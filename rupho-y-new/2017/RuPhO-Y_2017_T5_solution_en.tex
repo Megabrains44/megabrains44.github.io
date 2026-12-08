@@ -1,0 +1,285 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Rocket Engine}
+\end{center}
+\vspace{13.4pt}
+
+\Needspace{10\baselineskip}
+\parthead{Part A. Dynamic relations for a gas (1.0 points)}
+\qbox{A1}{Write down the equation of motion of the cylinder. Determine the pressure gradient $dp/dx$. Express the answer in terms of $\rho$, $v$ and $dv/dx$.}{0.5}
+Let us write down the law of change of momentum, projected onto the $x$ axis, for the selected cylinder:
+\[dF_x=(p(x)-p(x+dx))S=-Sdp=a_xdm=\rho Sa_xdx{,}\]
+whence:
+\[\cfrac{dp}{dx}=-\rho a_x{.}\]
+Since the motion of the gas is steady, the gas velocity $v_x$ is a function of the coordinate $x$ only. Thus:
+\[a_x=\cfrac{dv_x}{dt}=\cfrac{dv_x}{dx}\cfrac{dx}{dt}=v_x\cfrac{dv_x}{dx}{.}\]
+Then for the pressure gradient we have:
+
+\ans{\[\cfrac{dp}{dx}=-\rho v\cfrac{dv}{dx}{.}\]}
+
+\qbox{A2}{Determine the speed of sound $c$ in the gas. Express the answer in terms of $p$, $\rho$ and the adiabatic index $\gamma$.}{0.5}
+The speed of sound $c$ in a gas is given by the expression:
+\[c=\sqrt{\left(\cfrac{\partial p}{\partial \rho}\right)_S}{,}\]
+where the partial derivative of $p$ with respect to $\rho$ is taken at constant entropy $S$.
+
+In an adiabatic process:
+\[pV^\gamma=const\Rightarrow p\rho^{-\gamma}=const\Rightarrow \cfrac{dp}{d\rho}=\cfrac{\gamma p}{\rho}{.}\]
+Thus:
+
+\ans{\[c=\sqrt{\cfrac{\gamma p}{\rho}}{.}\]}
+
+\Needspace{10\baselineskip}
+\parthead{Part B. Mach numbers and the nozzle profile (2.0 points)}
+\qbox{B1}{Denote the cross-sectional area of the nozzle by $A$. Determine the quantity $dA/dx$. Express the answer in terms of $A$, $v$, $c$ and $dv/dx$.}{1.0}
+The mass flow rate of the gas must be the same at every point of the pipe because the flow is steady. Hence:
+\[\rho vA=const\Rightarrow \cfrac{d\rho}{\rho}+\cfrac{dv}{v}+\cfrac{dA}{A}=0{.}\]
+Then for $dA/dx$ we have:
+\[\cfrac{dA}{dx}=-A\left(\cfrac{1}{v}\cfrac{dv}{dx}+\cfrac{1}{\rho}\cfrac{d\rho}{dx}\right)\]
+Let us get rid of the quantity $d\rho/dx$ using the adiabatic equation differentiated in $\mathrm{A2}$:
+\[\cfrac{d\rho}{dx}=\cfrac{\rho}{\gamma p}\cfrac{dp}{dx}=\cfrac{1}{c^2}\cfrac{dp}{dx}{.}\]
+Using the result of part $\mathrm{A1}$, we obtain:
+\[\cfrac{d\rho}{dx}=-\cfrac{\rho v}{c^2}\cfrac{dv}{dx}{.}\]
+Then for $dA/dx$ we have:
+
+\ans{\[\cfrac{dA}{dx}=-\cfrac{A}{v}\cfrac{dv}{dx}\left(1-\cfrac{v^2}{c^2}\right){.}\]}
+
+\qbox{B2}{Sketch qualitatively the profile of the nozzle cross-section $A(x)$ when the gas speed at the exit is $v{<}c$. You may assume that the gas speed at the entrance to the nozzle is negligibly small. Indicate the singular points (if there are any).}{0.5}
+\ans{\phimg[150pt]{sfigs/img1.png}}
+
+\qbox{B3}{Sketch qualitatively the profile of the nozzle cross-section $A(x)$ when the gas speed at the exit is $v{>}c$. You may assume that the gas speed at the entrance to the nozzle is negligibly small. Indicate the singular points (if there are any).}{0.5}
+\ans{\phimg[150pt]{sfigs/img2.png}}
+
+\ans{At the point $C$ the cross-sectional area takes its minimum value.}
+
+\Needspace{10\baselineskip}
+\parthead{Part C. Analysis of the flow leaving the nozzle (5.0 points)}
+\qbox{C1}{When a rocket engine is made, the desired pressure $p$ at the nozzle exit is specified. Find the speed $v$ of the gas outflow from the nozzle as a function of the ratio $p/p_c$. Express the answer in terms of $p_c$, $\rho_c$, $\gamma$ and the ratio $p/p_c$.}{2.0}
+On expansion the gas obeys Poisson's equation:
+\[pV^\gamma=const\Rightarrow p^{1-\gamma} T^{\gamma}=const\Rightarrow T\sim p^{(\gamma-1)/\gamma}{.}\]
+Next, to solve the problem we will need Bernoulli's equation for a streamline:
+\[\cfrac{v^2}{2}+\varphi+\cfrac{C_pT}{\mu}=const{.}\]
+Let us give two ways of deriving it.
+
+\textbf{First method: }let us move a mass $dm$ of gas from position $1$ to position $2$. Taking into account that the motion is steady, the law of conservation of energy is written as follows:
+\[\delta{A}_\text{ext}=p_1dV_1-p_2dV_2=dU+dW_p+dE_k=\cfrac{C_Vdm(T_2-T_1)}{\mu}+dm(\varphi_2-\varphi_1)+\cfrac{dm(v^2_2-v^2_1)}{2}{.}\]
+
+Since $dV=dm/\rho$, we obtain:
+\[\delta{A}_\text{ext}=dm\left(\cfrac{p_2}{\rho_2}-\cfrac{p_1}{\rho_1}\right)\Rightarrow \cfrac{v^2}{2}+\varphi+\cfrac{C_VT}{\mu}+\cfrac{p}{\rho}=const{.}\]
+
+Let us write down the Mendeleev--Clapeyron equation:
+\[pV=\nu RT\Rightarrow \cfrac{p}{\rho}=\cfrac{RT}{\mu}{.}\]
+
+Since $C_p=C_V+R$, we have:
+\[\cfrac{v^2}{2}+\varphi+\cfrac{C_pT}{\mu}=const{.}\]
+
+\textbf{Second method: }From Euler's equation we have:
+\[\vec{a}=-\cfrac{\nabla p}{\rho}-\nabla\varphi{.}\]
+
+Let us take the scalar product of the last expression with the vector $d\vec{l}$ directed along the given streamline:
+\[\vec{a}\cdot d\vec{l}=\vec{v}\cdot d\vec{v}=vdv=-\cfrac{dp}{\rho}-d\varphi{.}\]
+
+From the Mendeleev--Clapeyron equation we obtain:
+\[\cfrac{1}{\rho}=\cfrac{RT}{\mu p}\Rightarrow vdv=-\cfrac{RT}{\mu}\cfrac{dp}{p}-d\varphi{.}\]
+
+Let us differentiate Poisson's equation in $pT$ coordinates:
+\[T^\gamma p^{1-\gamma}=const\Rightarrow\gamma T^{\gamma-1}dTp^{1-\gamma}+(1-\gamma)T^{\gamma}p^{-\gamma}dp=0\Rightarrow \cfrac{dp}{p}=\cfrac{\gamma}{\gamma-1}\cfrac{dT}{T}{.}\]
+
+Thus:
+\[vdv+\cfrac{\gamma RdT}{(\gamma-1)\mu}+d\varphi=0\Rightarrow \cfrac{v^2}{2}+\varphi+\cfrac{C_pT}{\mu}=const{.}\]
+
+From Bernoulli's equation we have:
+\[\cfrac{C_pT_c}{\mu}=\cfrac{v^2}{2}+\cfrac{C_pT}{\mu}\Rightarrow v=\sqrt{\cfrac{2C_pT'}{\mu}\left(1-\cfrac{T}{T_c}\right)}{.}\]
+We determine the ratio $T/T_c$ from Poisson's equation:
+\[\cfrac{T}{T_c}=\left(\cfrac{p}{p_c}\right)^{(\gamma-1)/\gamma}{.}\]
+Finally, taking into account the Mendeleev--Clapeyron equation, we find:
+
+\ans{\[v=\sqrt{\cfrac{2\gamma}{\gamma-1}\cfrac{p_c}{\rho_c}\left(1-\left(\cfrac{p}{p_c}\right)^{(\gamma-1)/\gamma}\right)}{.}\]}
+
+\qbox{C2}{At what value of $p'$ does the speed of outflow from the nozzle reach its maximum value? What is this maximum speed $v_\text{max}$? Express the answers in terms of $p_c$, $\rho_c$ and $\gamma$.}{0.4}
+The maximum speed is reached at the minimum pressure $p$, therefore:
+
+\ans{\[p'=0{.}\]}
+
+\ans{\[v_{max}=\sqrt{\cfrac{2\gamma}{\gamma-1}\cfrac{p_c}{\rho_c}}{.}\]}
+
+\qbox{C3}{How does the area $A$ of the exit cross-section of the nozzle depend on the desired pressure $p$ at the nozzle exit (for fixed parameters at the nozzle entrance)? I.e.\ find the function $A(p/p_c)$, assuming that the mass flow rate in every cross-section of the nozzle is constant and equal to $\lambda$. Express the answer in terms of $\lambda$, $p_c$, $\rho_c$, $\gamma$ and the ratio $p/p_c$.}{1.1}
+At the exit we have:
+\[\lambda=Av\rho{.}\]
+The expression for the speed was obtained in part $\mathrm{C1}$, and we determine the density $\rho$ from Poisson's equation:
+\[p\rho^{-\gamma}=p_c\rho^{-\gamma}_c\Rightarrow \rho=\rho_c\left(\cfrac{p}{p_c}\right)^{1/\gamma}{.}\]
+Finally:
+
+\ans{\[A=\cfrac{\lambda}{\rho_c\sqrt{\cfrac{2\gamma}{\gamma-1}\cfrac{p_c}{\rho_c}}\left(\cfrac{p}{p_c}\right)^{1/\gamma}\left(1-\left(\cfrac{p}{p_c}\right)^{(\gamma-1)/\gamma}\right)^{1/2}}{.}\]}
+
+\qbox{C4}{Find the pressure ratio $p_t/p_c$ at the singular points for parts B2 and B3. Express the answer in terms of the adiabatic index of the gas $\gamma$. Such pressures are called critical.}{1.5}
+Let us use Bernoulli's equation:
+\[\cfrac{\gamma}{\gamma-1}\cfrac{p_c}{\rho_c}=\cfrac{v^2}{2}+\cfrac{\gamma}{\gamma-1}\cfrac{p_t}{\rho_t}{.}\]
+At the singular point $v=c=\sqrt{\gamma p_t/\rho_t}$, therefore:
+\[\cfrac{p_c}{\rho_c}=\cfrac{\gamma-1}{2}\cfrac{p_t}{\rho_t}+\cfrac{p_t}{\rho_t}=\cfrac{\gamma+1}{2}\cfrac{p_t}{\rho_t}{.}\]
+From Poisson's equation we have:
+\[\cfrac{\rho_t}{\rho_c}=\left(\cfrac{p_t}{p_c}\right)^{1/\gamma}{,}\]
+whence:
+
+\ans{\[\cfrac{p_t}{p_c}=\left(\cfrac{2}{\gamma+1}\right)^{\gamma/(\gamma-1)}{.}\]}
+
+\qbox{C5}{For the nozzle shape determined in part B3, determine the dependence of the quantity $v/c$ on the quantity $p/p_c$. Express the answer in terms of $\gamma$ and $p/p_c$.
+
+Sketch qualitative graphs of the gas flow speed $v/c$ along the nozzle for the cases when the pressure at the exit is greater than the critical one ( $p/p_c>p_t/p_c$) and when the pressure at the exit is less than the critical one ($p/p_c{<}p_t/p_c$).}{0.7}
+We obtain the required dependence:
+\[\cfrac{v}{c}=\cfrac{\sqrt{\cfrac{2\gamma}{\gamma-1}\cfrac{p_c}{\rho_c}\left(1-\left(\cfrac{p}{p_c}\right)\right)}}{\sqrt{\cfrac{\gamma p}{\rho}}}=\sqrt{\cfrac{2}{\gamma-1}\cfrac{p_c}{p}\cfrac{\rho}{\rho_c}\left(1-\left(\cfrac{p}{p_c}\right)^{(\gamma-1)/\gamma}\right)}{.}\]
+Taking into account Poisson's equation:
+\[\cfrac{v}{c}=\sqrt{\cfrac{2}{\gamma-1}\left(\left(\cfrac{p}{p_c}\right)^{(1-\gamma)/\gamma}-1\right)}{.}\]
+Since $dv/dx{>}0$, $dp/dx{<}0$ along the whole length of the pipe, and hence the quantity $v/c$ increases monotonically along the whole length of the pipe.
+
+Thus, for $p/p_c{>}p_t/p_c$ the maximum value is $v/c{<}1$, and for $p/p_c{<}p_t/p_c$ the maximum value is $v/c{>}1$.
+
+\ans{\phimg[150pt]{sfigs/img3.png}}
+
+\phimg[150pt]{sfigs/img4.png}
+
+\qbox{C6}{For the nozzle shape determined in part B3, the mass flow rate of the gas at the nozzle exit can be represented in the form:
+\[\lambda=C(A_\text{exit}{,}\gamma{,}p_c{,}\rho_c)\cdot f(p/p_c){,}\]
+where $C$ is a constant depending only on $A_\text{exit}$, $\gamma$, $p_c$ and $\rho_c$, and $f(p/p_c)$ is a function depending only on the ratio $p/p_c$ and $\gamma$.
+
+Determine the function $f(p/p_c)$. Express the answer in terms of $p/p_c$ and $\gamma$.
+
+Sketch a qualitative graph of the mass flow rate $\lambda$ versus the pressure at the nozzle exit ($p/p_c\in[0;1]$). If the graph has singular points, indicate them on the graph and obtain the corresponding analytical expressions for $p/p_c$.}{0.8}
+The qualitative dependence $\lambda(p/p_c)$ has the following form:
+\[\lambda=C\cdot\sqrt{\left(\cfrac{p}{p_c}\right)^{2/\gamma}-\left(\cfrac{p}{p_c}\right)^{(\gamma+1)/\gamma}}{,}\]
+i.e.:
+
+\ans{\[f(p/p_c)=\sqrt{\left(\cfrac{p}{p_c}\right)^{2/\gamma}-\left(\cfrac{p}{p_c}\right)^{(\gamma+1)/\gamma}}\]}
+
+Let us note at once that for $p/p_c=x=0{;}1$ the mass flow rate vanishes.
+
+The mass flow rate also has a maximum at the following value $x_m$:
+\[\cfrac{2}{\gamma}x^{(2-\gamma)/\gamma}-\cfrac{\gamma+1}{\gamma}x^{1/\gamma}=0\Rightarrow x_m=\left(\cfrac{2}{\gamma+1}\right)^{\gamma/(\gamma-1)}{.}\]
+The qualitative graph is shown in the figure below:
+
+\ans{\phimg[175pt]{sfigs/img5.png}}
+
+\Needspace{10\baselineskip}
+\parthead{Part D. Momentum acquired by the rocket (0.5 points)}
+\qbox{D1}{Find the specific impulse acquired by the rocket when flying in the atmosphere. Express the answer in terms of $p_0$, $p$, $A$ and $v$.}{0.5}
+The specific impulse is the additional momentum acquired by the rocket when a unit mass of fuel is ejected.
+
+When matter is ejected, the momentum received by the rocket per unit time is:
+\[\cfrac{dP}{dt}=F{,}\]
+where $F$ is the total force acting on the rocket.
+
+Then for the specific impulse due to the jet thrust we have:
+\[\cfrac{dP}{dm}=\cfrac{F}{\lambda}\]
+The force acting on the rocket is the sum of the jet thrust $F_\text{j}=\lambda v$ and the difference between the force of atmospheric pressure and the pressure acting on the outgoing gas, $F_\text{p}=-(p_0-p)A$.
+
+Thus:
+\[F=\lambda v-(p_0-p)A{,}\]
+or:
+
+\ans{\[\cfrac{dp}{dm}=\cfrac{F}{\lambda}=v-\cfrac{(p_0-p)}{\lambda}{.}\]}
+
+\end{document}

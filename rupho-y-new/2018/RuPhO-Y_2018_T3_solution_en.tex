@@ -1,0 +1,159 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Solution}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{11}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}\renewcommand{\qneedlines}{-3}
+\usepackage{longtable}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Gravitational Waves}
+\end{center}
+\vspace{13.4pt}
+
+No official solution has been published for this problem; the official marking scheme is given below.
+
+\parthead{Marking scheme}
+
+{\small\renewcommand{\arraystretch}{1.7}
+\setlength{\LTleft}{0pt}\setlength{\LTright}{0pt}
+\begin{longtable}{|c|p{380pt}|c|}\hline
+\multicolumn{2}{|l|}{\textbf{A1}} & \textbf{1.4}\\ \hline
+3 & Answer for $P_{ed}$: $\displaystyle P_{ed}=\cfrac{1}{6\pi\varepsilon_0c^3}\left(\cfrac{Ze^3}{4\pi\varepsilon_0mr^2}\right)^2$ & 0.2\\ \hline
+4 & Wavelength: $\displaystyle \lambda=\cfrac{2\pi c}{\omega}$ & 0.2\\ \hline
+5 & Finding $\omega$ from Newton's 2nd law. & 0.3\\ \hline
+6 & Answer for $\lambda$: $\displaystyle \lambda=\cfrac{2\pi rc}{e}\sqrt{\cfrac{4\pi\varepsilon_0mr}{Z}}$ & 0.1\\ \hline
+\multicolumn{2}{|l|}{\textbf{A2}} & \textbf{1.0}\\ \hline
+1 & An expression for $d_g$ or $\ddot{\vec{d}_g}$ is given. & 0.5\\ \hline
+2 & Justification that $\ddot{\vec{d}_g}=0$ (Newton's 3rd law or the theorem on the motion of the centre of mass). & 0.5\\ \hline
+\multicolumn{2}{|l|}{\textbf{B1}} & \textbf{1.0}\\ \hline
+1 & Newton's 2nd law for a star is written correctly: & 0.8\\ \hline
+2 & Answer for $\omega$: $\displaystyle \omega=\sqrt{\cfrac{GM}{4R^3}}$ & 0.2\\ \hline
+\multicolumn{2}{|l|}{\textbf{B2}} & \textbf{0.5}\\ \hline
+1 & The dimension of $A$ or $P$ is stated. & 0.1\\ \hline
+2 & Idea: the expression for $A$ contains only $c$, $G$, $\omega$. & 0.1\\ \hline
+3 & Answer for $P_{gq}$ (0.1 for each exponent): $\displaystyle P_{gq}=\cfrac{G\omega^6}{c^5}M^2R^4$ & 3 $\times$ 0.1\\ \hline
+\multicolumn{2}{|l|}{\textbf{B3}} & \textbf{0.5}\\ \hline
+1 & The dimension of $K$ or $S$ is stated. & 0.1\\ \hline
+2 & Idea: the expression for $K$ contains only $c$, $G$, $\omega$. & 0.1\\ \hline
+3 & Answer for $K$ (0.1 for each exponent): $\displaystyle K=\cfrac{\omega^2c^3}{G}$ & 3 $\times$ 0.1\\ \hline
+\multicolumn{2}{|l|}{\textbf{B4}} & \textbf{1.0}\\ \hline
+1 & Idea: the power $P_{gq}$ is equal to the energy flux through a sphere of radius $L$. & 0.4\\ \hline
+2 & Substitution of $S=Kh_0$ and $P_{gq}=AM^2R^4$. & 0.4\\ \hline
+3 & The answer is obtained: $\displaystyle h_0=\cfrac{G^2M^2}{8\sqrt{\pi}c^4RL}$ & 0.2\\ \hline
+\multicolumn{2}{|l|}{\textbf{C1}} & \textbf{1.0}\\ \hline
+1 & Idea: use of the relativistic mass of a photon (or of the expression $E=mc^2$). & 0.7\\ \hline
+3 & Answer: $\displaystyle R_S=\cfrac{2GM}{c^2}$ & 0.3\\ \hline
+\multicolumn{2}{|l|}{\textbf{C2}} & \textbf{1.5}\\ \hline
+1 & Idea: the amplitude $h$ is maximal when the radius of the orbit of the black holes is $\sim{R_s}$. & 0.3\\ \hline
+2 & Idea: finding the angular velocity of the orbital motion from question $\mathrm B1$. & 0.3\\ \hline
+3 & Finding the period $T$ from the graph: $\displaystyle T\in\left[4~\text{ms}{;}7~\text{ms}\right]$ & 0.3\\ \hline
+4 & Substitution of $R_S$ from $\mathrm C1$ into $\mathrm B1$ (only the fact that it is present is assessed) & 0.2\\ \hline
+5 & The formula for $M$ is obtained: $\displaystyle M=\cfrac{c^3T}{8\sqrt{2}\pi G}$ & 0.2\\ \hline
+6 & Numerical value: $\displaystyle M\sim{\left[10^{31}~\text{kg}{;}10^{32}~\text{kg}\right]}$ & 0.2\\ \hline
+\multicolumn{2}{|l|}{\textbf{C3}} & \textbf{1.5}\\ \hline
+1 & Finding $h_0$ from the graph: $\displaystyle h_0\in\left[0.8{;}1.2\right]\cdot{10^{-21}}$ & 0.4\\ \hline
+2 & Substitution of $R_S$ from $\mathrm C1$ into $\mathrm B4$ (only the fact that it is present is assessed) & 0.5\\ \hline
+3 & The formula for $L$ is obtained: $\displaystyle L=\cfrac{GM}{16\sqrt{\pi}c^2h_0}$ & 0.3\\ \hline
+4 & Numerical value: $\displaystyle L\sim{10^{24}~\text{m}}$ & 0.3\\ \hline
+\end{longtable}}
+\end{document}

@@ -1,0 +1,170 @@
+% !TeX program = xelatex
+\documentclass[10pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage{lastpage}
+\usepackage[export]{adjustbox}
+\newcommand{\DocKind}{Problem}
+\providecommand{\HeaderText}{Road to IPhO}
+\newcommand{\qptsize}{12}
+\newcommand{\qneedlines}{1}
+
+\geometry{
+  paperwidth=595.276pt, paperheight=841.89pt,
+  left=51.06pt, right=48.20pt,
+  top=55pt, bottom=50pt,
+  head=0pt, headsep=0pt, foot=0pt
+}
+\setlength{\textwidth}{496.1pt}
+
+\setmainfont{PT Serif}
+\newfontfamily\ptsans{PT Sans}
+
+\definecolor{headgray}{gray}{0.502}
+
+\newcommand{\HeadFoot}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \node[anchor=base west, inner sep=0pt, text=headgray,
+          font=\ptsans\fontsize{40}{40}\selectfont]
+      at ([shift={(51.0pt,-43.3pt)}]current page.north west) {\HeaderText};
+    \node[anchor=base east, inner sep=0pt, text=black,
+          font=\ptsans\fontsize{15}{15}\selectfont]
+      at ([shift={(574.3pt,-818.1pt)}]current page.north west)
+      {\DocKind: page \thepage\ of \pageref{LastPage}};
+  \end{tikzpicture}%
+}
+\AddToShipoutPictureFG{\HeadFoot}
+\pagestyle{empty}
+
+\setlength{\parindent}{15pt}
+\setlength{\parskip}{5.65pt}
+\linespread{1.0}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}%
+  \setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayshortskip}{6pt}}
+
+% Part heading: \parthead{text}; first baseline of following text 22.1pt below heading baseline
+\newcommand{\parthead}[1]{\par\Needspace{\dimexpr\numexpr\qneedlines+6\relax\baselineskip\relax}\vspace{\headpre}\noindent{\bfseries\fontsize{12}{14.4}\selectfont #1\par}\nobreak\vspace{\dimexpr 22.1pt-12pt-\parskip\relax}}
+\newlength{\headpre}\setlength{\headpre}{12.1pt}
+
+% Question box, geometry measured from the original:
+% frame path x = 15.2..580.1pt (page), rule 2pt; label at x=26, text 51..547, points at x=555;
+% path top 14.2pt above first baseline, path bottom 7.7pt below last baseline.
+\newsavebox{\qtext}
+\newif\ifafterbox
+\newcommand{\qbox}[3]{%
+  \par\Needspace{\qneedlines\baselineskip}
+  \dimen0=\prevdepth\ifdim\dimen0<0pt\dimen0=0pt\fi\ifdim\dimen0>4pt\dimen0=2.5pt\fi
+  \ifafterbox\vskip 3.9pt\else\vskip\dimexpr 11.7pt-\dimen0-\parskip\relax\fi
+  \nointerlineskip
+  \sbox{\qtext}{\parbox[t]{496pt}{\setlength{\parskip}{0pt}\setlength{\parindent}{0pt}\linespread{1}\selectfont\strut #2\strut}}%
+  \noindent\hspace*{-35.86pt}\begin{tikzpicture}[baseline={(0,-\dimexpr\dp\qtext+4.1pt\relax)}]
+    % origin = first baseline of the text, x = text left edge (page x 51.06)
+    \pgfmathsetlengthmacro{\qbot}{-(\dp\qtext+4.1pt)}
+    \pgfmathsetlengthmacro{\qtop}{max(14.2pt,\ht\qtext+5.2pt)}
+    \useasboundingbox (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \draw[line width=2pt] (-35.86pt,\qtop) rectangle (529.04pt,\qbot);
+    \node[anchor=base west,inner sep=0pt] at (0,0) {\usebox{\qtext}};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{12}{12}\selectfont] at (-25.06pt,0) {#1};
+    \node[anchor=base west,inner sep=0pt,font=\bfseries\fontsize{\qptsize}{\qptsize}\selectfont] at (503.94pt,0) {#3};
+  \end{tikzpicture}\par
+  \prevdepth=0pt \vskip 0.45pt\afterboxtrue
+  \everypar{\afterboxfalse\everypar{}}%
+}
+
+% \fig{file}{space-above}{space-below}
+\newcommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+
+% answer box: \ans{content}; content may be display math, text or a table
+\newcommand{\ans}[1]{\par\nobreak\vspace{2pt}\noindent{\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{6pt}%
+  \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}%
+  \setlength{\abovedisplayskip}{2pt}\setlength{\abovedisplayshortskip}{0pt}\setlength{\belowdisplayskip}{0pt}\setlength{\belowdisplayshortskip}{0pt}%
+  Answer: #1\par}}}\par\prevdepth=0pt}
+% picture from the web source: \phimg[max width]{file}
+\newcommand{\phimg}[2][0.7\textwidth]{\par\vspace{4pt}\noindent\centerline{\includegraphics[width=#1]{#2}}\par\vspace{4pt}}
+% figure cropped from a Road to IPhO PDF: \fig{file}{space-above}{space-below}
+\providecommand{\fig}[3]{\par\vspace*{#2}\noindent\centerline{\includegraphics{#1}}\par\vspace{#3}}
+% figure with caption: \figc{file}{caption}{space-above}
+\newcommand{\figc}[3]{\par\vspace*{#3}\noindent\centerline{\includegraphics{#1}}\par\vspace{7.5pt}\centerline{\fontsize{10}{12}\selectfont #2}\par}
+\setlength{\headpre}{2pt}
+\begin{document}
+\setlength{\emergencystretch}{12pt}
+
+\vspace*{-20.5pt}
+\begin{center}
+  {\fontsize{18}{21.6}\selectfont Phased Antenna Array}
+\end{center}
+\vspace{13.4pt}
+
+\parthead{Part A. Braun's antenna system}
+
+In a number of works by the 1909 Nobel laureate Karl Ferdinand Braun and his students, methods of building antenna systems for the directional emission and reception of electromagnetic waves were studied theoretically and experimentally. One of the methods is illustrated in the figure. The transmitter is loaded on three vertical antennas installed at the vertices of an equilateral triangle, and in antennas 2 and 3 the oscillations begin simultaneously, but with a delay of a quarter of a period from the start of the oscillations of antenna 1. Then, according to Braun's calculations, the maximum radiation will occur in the direction from antenna 1 to the midpoint between antennas 2 and 3. With the help of an antenna switch, the direction of maximum radiation can be changed by 60 and by 120 degrees. An experimental test at a military training ground near Strasbourg showed a fairly close agreement of the results with the theory.
+
+\phimg[193pt]{figs/f1.png}
+
+\qbox{A1}{Determine the ratio of the minimum distances between the antennas to the wavelength of the radio wave.}{0.5}
+
+\qbox{A2}{What phase shifts of the oscillations between antennas 1, 2 and 3 should there be in this system for the maximum radiation to arise in the direction from the 1st to the 2nd antenna?}{0.5}
+
+Radar antennas are an indispensable element of the equipment of space communication systems, air or missile defence, an airport or a seaport. It is clear that in all cases it is necessary to create a narrowly directed ``beam'', which
+
+must either follow a given object or scan a given solid angle. The direction of the beam can be changed mechanically by rotating the antenna. However, antennas can be very bulky, and the required speed of rotation of the beam may turn out to be
+
+very considerable. Besides, it is sometimes necessary for this speed to change rather quickly (for example, if one needs the beam to pass ``slowly'' through the most important directions, where the appearance of a ``target'' is most probable, and to ``skip quickly'' through those directions where scanning is still necessary but the appearance of a ``target'' is unlikely). In all these cases, mechanical methods of rotating the beam become ineffective, and one has to switch to electronic control of the beam. This task is solved with the help of $\textit{phased antenna arrays}$ (PAA) --- systems in which coherent emitters of electromagnetic waves are arranged in an ordered way, and their emission is controlled by an electronic circuit. Let us consider some of its elements.
+
+\parthead{Part B. Phase shifter}
+
+\emph{Phase shifter.} This is a device for a controlled shift of the phase of a wave. There are several varieties of phase shifters, but we will consider only one of them. It is a ferroelectric rod whose permittivity depends on the applied ``transverse'' voltage: $\varepsilon=\overline{\varepsilon}\left[1+\alpha U(t)\right]$. The control voltage varies within $-20~\text{V}\leq{U(t)}\leq{+20~\text{V}}$, and the coefficient is $\alpha=10^{-3}~\text{V}^{-1}$. An electromagnetic signal from a generator arrives at the ``input'' of the rod. The variation of the electric field strength in this signal is described by the expression $E_{in} (t)=E_0\cos\omega t$. The signal propagates along the rod and reaches the emitter (denoted by a circle in the figure). The refractive index of the substance of the rod at zero control signal is $\overline{n}=8$. The length of the rod is $L=20\pi c/\omega$, where $c$ is the speed of light in vacuum.
+
+\phimg[148pt]{figs/f2.png}
+
+\qbox{B1}{Neglecting losses, write down the expression for the variation of the electric field strength $E_{out}(t)$ in the signal at the ``output'' of the rod.}{0.5}
+
+\qbox{B2}{What phase shifts of the signal can the phase shifter create?}{0.5}
+
+\parthead{Part C. Phased antenna array}
+
+\emph{Linear chain.} Let us now consider $N=100$ emitters to which the same signal is supplied through independent phase shifters. The control voltage is applied to the phase shifters in such a way that the output signal of the $(n+1)-\text{th}$ phase shifter leads in phase the output signal of the $n-\text{th}$ one by $\Delta{\varphi}=\varphi_0\sin\Omega t$, $(\Omega\ll{\omega})$.
+
+\phimg[200pt]{figs/f3.png}
+
+\qbox{C1}{According to what law should the control voltage of the $n-\text{th}$ phase shifter vary to provide such a signal with $\varphi_0=3\pi/4$..}{1.0}
+
+Let the distance between the emitters be equal to half the wavelength of the radiation: $d=\pi c/\omega=\lambda/2$. Study the radiation of the chain in the plane formed by the chain of emitters and the normal to this chain.
+
+\qbox{C2}{How will the angle $\theta$ between the normal and the direction of the beam change with time?}{2.5}
+
+It should be assumed that the radiation pattern of each of the emitters is such that in all directions in the plane under consideration within the values $-80^{\circ}\leq{\theta}\leq{+80^{\circ}}$ it emits waves with the same amplitude.
+
+\qbox{C3}{Find the angular width of the beam. Take as the boundary of the beam the direction in which the radiation intensity is 4 times smaller than the maximum intensity in this beam.}{1.0}
+
+\qbox{C4}{Find the maximum angular velocity of the motion of the beam.}{0.5}
+
+\qbox{C5}{How many times does the maximum energy flux in the beam exceed the energy flux from one emitter?}{0.5}
+
+In fact, a beam with the intensity found in question $\mathrm C3$ does not always exist during the whole scanning period, and it is not always unique. Therefore, we introduce two additional characteristics of the antenna:
+\begin{enumerate}
+\item ~scanning density $\beta=t_\text{op}/T_\text{sc}$ --- the ratio of the duration of the time intervals within the scanning period during which such a beam exists to the value of the scanning period;~
+\item scanning multiplicity $K$ --- the number of such beams.
+\end{enumerate}
+
+For example, for the antenna studied in questions C2-C5, $\beta=1$ and $K=1$. From the technical point of view, these are the ``optimal'' values of these characteristics --- the parameters of real antennas are usually chosen so that their values are exactly these.
+
+\qbox{C6}{Find $\beta$ and $K$ for an antenna with $d=\lambda/4$ that uses the same laws of variation of the control voltages. Indicate the scanning region (the interval of angles $\theta$ within which the scanning beams move).}{1.0}
+
+\qbox{C7}{Similarly, find $\beta$ and $K$ for an antenna with $d=\lambda$. Also indicate the scanning region.}{1.5}
+
+\end{document}
